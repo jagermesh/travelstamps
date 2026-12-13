@@ -1,0 +1,199 @@
+{
+ "places": [
+  {
+   "id": "wd:Q35",
+   "name": "Yosemite National Park",
+   "countryCodes": [
+    "US"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "biome": "mountain",
+   "latitude": 37.8651,
+   "longitude": -119.5383
+  },
+  {
+   "id": "wd:Q36",
+   "name": "Arches National Park",
+   "countryCodes": [
+    "US"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "biome": "desert",
+   "latitude": 38.7331,
+   "longitude": -109.5925
+  },
+  {
+   "id": "wd:Q37",
+   "name": "Grand Canyon National Park",
+   "countryCodes": [
+    "US"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "biome": "canyon",
+   "latitude": 36.1069,
+   "longitude": -112.1129
+  },
+  {
+   "id": "wd:Q38",
+   "name": "Big Sur State Park",
+   "countryCodes": [
+    "US"
+   ],
+   "kind": "regional",
+   "subtype": "state_park",
+   "biome": "coast",
+   "latitude": 36.2704,
+   "longitude": -121.8081
+  },
+  {
+   "id": "wd:Q39",
+   "name": "Tongass National Forest",
+   "countryCodes": [
+    "US"
+   ],
+   "kind": "protected",
+   "subtype": "national_forest",
+   "biome": "forest",
+   "latitude": 56.0,
+   "longitude": -132.0
+  },
+  {
+   "id": "wd:Q40",
+   "name": "Statue of Liberty",
+   "countryCodes": [
+    "US"
+   ],
+   "kind": "landmark",
+   "subtype": "monument",
+   "biome": "monument",
+   "latitude": 40.6892,
+   "longitude": -74.0445
+  },
+  {
+   "id": "wd:Q41",
+   "name": "Vanoise National Park",
+   "countryCodes": [
+    "FR"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "biome": "glacier",
+   "latitude": 45.35,
+   "longitude": 6.9
+  },
+  {
+   "id": "wd:Q42",
+   "name": "Mont Saint-Michel",
+   "countryCodes": [
+    "FR"
+   ],
+   "kind": "landmark",
+   "subtype": "world_heritage",
+   "biome": "historic",
+   "latitude": 48.636,
+   "longitude": -1.5115
+  },
+  {
+   "id": "wd:Q43",
+   "name": "Camargue Regional Park",
+   "countryCodes": [
+    "FR"
+   ],
+   "kind": "regional",
+   "subtype": "regional_park",
+   "biome": "wetland",
+   "latitude": 43.5,
+   "longitude": 4.6
+  },
+  {
+   "id": "wd:Q44",
+   "name": "Fuji-Hakone-Izu National Park",
+   "countryCodes": [
+    "JP"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "biome": "volcano",
+   "latitude": 35.36,
+   "longitude": 138.73
+  },
+  {
+   "id": "wd:Q45",
+   "name": "Himeji Castle",
+   "countryCodes": [
+    "JP"
+   ],
+   "kind": "landmark",
+   "subtype": "world_heritage",
+   "biome": "historic",
+   "latitude": 34.8394,
+   "longitude": 134.6939
+  },
+  {
+   "id": "wd:Q46",
+   "name": "Swiss National Park",
+   "countryCodes": [
+    "CH"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "biome": "forest",
+   "latitude": 46.7,
+   "longitude": 10.2
+  },
+  {
+   "id": "wd:Q47",
+   "name": "Lake Geneva Shore",
+   "countryCodes": [
+    "CH",
+    "FR"
+   ],
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "biome": "lake",
+   "latitude": 46.45,
+   "longitude": 6.55
+  },
+  {
+   "id": "wd:Q48",
+   "name": "Kyoto Old Town",
+   "countryCodes": [
+    "JP"
+   ],
+   "kind": "landmark",
+   "subtype": "world_heritage",
+   "biome": "city",
+   "latitude": 35.0116,
+   "longitude": 135.7681
+  }
+ ],
+ "countries": [
+  {
+   "countryCode": "US",
+   "name": "United States",
+   "regionalLabel": "State Parks",
+   "hasNationalParks": true
+  },
+  {
+   "countryCode": "FR",
+   "name": "France",
+   "regionalLabel": "Regional Nature Parks",
+   "hasNationalParks": true
+  },
+  {
+   "countryCode": "JP",
+   "name": "Japan",
+   "regionalLabel": "Quasi-National Parks",
+   "hasNationalParks": true
+  },
+  {
+   "countryCode": "CH",
+   "name": "Switzerland",
+   "regionalLabel": "Cantonal Parks",
+   "hasNationalParks": true
+  }
+ ]
+}
