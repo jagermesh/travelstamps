@@ -236,7 +236,7 @@ struct VisitChip: View {
             UIAccessibility.post(notification: .announcement, argument: text)
             // Longer for people who need more time: assistive technology or accessibility text sizes.
             let assistive = UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning
-            let seconds: Double = assistive ? 15 : (dynamicTypeSize.isAccessibilitySize ? 12 : 4)
+            let seconds: Double = assistive ? 15 : (dynamicTypeSize.isAccessibilitySize ? 12 : 8)
             try? await Task.sleep(for: .seconds(seconds))
             if !Task.isCancelled, confirming { center.activeID = nil }
         }

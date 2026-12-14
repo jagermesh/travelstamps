@@ -53,7 +53,7 @@ struct GenericArtChoice: Equatable, Sendable {
         "beach": "beach", "ski_resort": "ski", "sacred_site": "sacred", "airport": "airport", "theme_park": "themepark",
         "zoo": "zoo", "garden": "garden", "dive_site": "divesite", "capital": "capital", "city": "metropolis",
         "cave": "cavern", "mountain": "peak", "state_park": "statepark", "provincial_park": "statepark",
-        "regional_park": "statepark", "skyscraper": "skyscraper",
+        "regional_park": "statepark", "national_recreation_area": "statepark", "skyscraper": "skyscraper",
         "lighthouse": "lighthouse", "castle": "castle", "bridge": "bridge", "archaeological_site": "ruins", "tower": "tower",
         "temple": "temple", "cathedral": "cathedral", "basilica": "cathedral", "mosque": "mosque", "gate": "gate",
     ]

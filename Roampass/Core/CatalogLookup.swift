@@ -381,6 +381,8 @@ struct CatalogLookup: Sendable {
             if let kind, p.kind != kind { continue }
             // Deliberately duplicated for speed; must stay identical to the `Catalog.places(in:)` scope semantics.
             if scope == .home && !p.countryCodes.contains(home) { continue }
+            // Suggestions never include a place that lists RU (any position); the rest of the catalog is unaffected.
+            if p.countryCodes.contains("RU") { continue }
             if !p.isShown(enabled: interests, hiddenBase: hiddenBase) || excluding.contains(p.id) { continue }
             result.append(p)
             if result.count == limit { break }

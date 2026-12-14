@@ -128,7 +128,7 @@ struct SearchView: View {
                     let value = Progress.summary(catalog: catalog, visits: visitList, scope: summaryID.scope, homeCountry: summaryID.home,
                                               interests: summaryID.interests, hiddenBase: summaryID.hiddenBase)
                     // Popular (featured) places not yet visited, for the selected country.
-                    let top = catalog.popular(in: summaryID.scope, homeCountry: summaryID.home, kind: nil, limit: 6,
+                    let top = catalog.popular(in: summaryID.scope, homeCountry: summaryID.home, kind: nil, limit: Self.suggestionPool,
                                               excluding: Set(visitList.map(\.placeID)), interests: summaryID.interests,
                                               hiddenBase: summaryID.hiddenBase)
                     return (value, top)
@@ -270,9 +270,28 @@ struct SearchView: View {
             } else if summary.suggestions.isEmpty {
                 Text("No suggestions here yet").font(.subheadline).foregroundStyle(Theme.slate)
             } else {
-                suggestedList(summary.suggestions, visits: visits)
+                suggestedList(Self.visibleSuggestions(summary.suggestions, visited: Set(visits.keys)), visits: visits)
             }
         }
+    }
+
+    /// How many popular unvisited places are fetched; the list shows the first `suggestionCount` unvisited ones.
+    private static let suggestionPool = 40
+    private static let suggestionCount = 6
+
+    /// The pool places in popularity order up to the sixth unvisited one. A place marked since the pool was fetched stays in
+    /// its position (with its Visited state, so a mistaken tap can be undone) and the next popular place is pulled in at the end:
+    /// always six unvisited places while the pool lasts.
+    static func visibleSuggestions(_ pool: [Place], visited: Set<String>) -> [Place] {
+        var shown: [Place] = [], unvisited = 0
+        for p in pool {
+            shown.append(p)
+            if !visited.contains(p.id) {
+                unvisited += 1
+                if unvisited == suggestionCount { break }
+            }
+        }
+        return shown
     }
 
     @ViewBuilder

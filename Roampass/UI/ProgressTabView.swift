@@ -159,7 +159,7 @@ struct ProgressTabView: View {
         let region = place.countryCodes.count == 1 ? place.allRegions.first : nil
         return NavigationLink(value: place) {
             VisaStamp(placeName: place.name, region: region, country: name, date: visit.visitedAt,
-                      symbol: .forBiome(place.biome, subtype: place.subtype), ink: .forCountry(code),
+                      symbol: .forPlace(place), ink: .forCountry(code),
                       rotation: VisaStamp.rotation(for: place.id, seed: visit.stampSeed), size: side)
                 .frame(maxWidth: .infinity)
                 .contentShape(Rectangle())

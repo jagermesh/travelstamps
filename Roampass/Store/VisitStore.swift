@@ -37,6 +37,11 @@ final class VisitStore {
         Set(VisitResolver.resolve(fetch(FetchDescriptor<VisitEntity>()).map(\.visit)).map(\.placeID))
     }
 
+    /// Place ids whose visit has a check-in time right now.
+    func checkedInPlaceIDs() -> Set<String> {
+        Set(VisitResolver.resolve(fetch(FetchDescriptor<VisitEntity>()).map(\.visit)).filter { $0.checkedInAt != nil }.map(\.placeID))
+    }
+
     func markVisited(placeID: String, date: Date? = Date()) {
         guard entities(for: placeID).isEmpty else { return }
         let now = Date()

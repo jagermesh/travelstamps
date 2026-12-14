@@ -25,6 +25,8 @@ enum PassportInk: Int, CaseIterable {
 enum VisaStampSymbol: String, CaseIterable {
     case mountain, coast, forest, desert, lake, river, waterfall, canyon, cave
     case plains, wetland, island, city, historic, monument, glacier, volcano
+    case bridge, castle, lighthouse, tower, skyscraper, capital, ruins, temple
+    case cathedral, mosque, sacred, gate, airport, beach, ski, dive, zoo, garden, themePark, landmark
 
     static func forBiome(_ biome: String) -> Self {
         Self(rawValue: biome.lowercased()) ?? .plains
@@ -35,9 +37,37 @@ enum VisaStampSymbol: String, CaseIterable {
         case "river": return .river
         case "waterfall": return .waterfall
         case "island": return .island
-        case "skyscraper", "tower": return .city
+        case "mountain": return .mountain
+        case "cave": return .cave
+        case "bridge": return .bridge
+        case "castle": return .castle
+        case "lighthouse": return .lighthouse
+        case "monument": return .monument
+        case "tower": return .tower
+        case "skyscraper": return .skyscraper
+        case "city": return .city
+        case "capital": return .capital
+        case "archaeological_site": return .ruins
+        case "temple": return .temple
+        case "cathedral", "basilica": return .cathedral
+        case "mosque": return .mosque
+        case "sacred_site": return .sacred
+        case "gate": return .gate
+        case "airport": return .airport
+        case "beach": return .beach
+        case "ski_resort": return .ski
+        case "dive_site": return .dive
+        case "zoo": return .zoo
+        case "garden": return .garden
+        case "theme_park": return .themePark
+        case "landmark", "tourist_attraction": return .landmark
+        // Protected areas and mixed heritage sites retain their landscape engraving.
         default: return forBiome(biome.rawValue)
         }
+    }
+
+    static func forPlace(_ place: Place) -> Self {
+        forBiome(place.biome, subtype: place.subtype)
     }
 
     /// All coordinates are in a 60 × 44 engraving space, independent of stamp size.
@@ -159,6 +189,130 @@ enum VisaStampSymbol: String, CaseIterable {
             line((5, 39), (55, 39)); line((12, 34), (48, 34), (48, 39), (12, 39), (12, 34))
             line((22, 34), (25, 8), (30, 3), (35, 8), (38, 34))
             line((27, 12), (27, 28))
+        case .bridge:
+            // Suspension bridge: twin towers, cables and a straight deck.
+            line((3, 30), (57, 30)); line((3, 34), (57, 34))
+            for x: CGFloat in [14, 46] {
+                line((x - 2, 39), (x - 2, 8), (x + 2, 8), (x + 2, 39))
+            }
+            line((3, 23), (14, 8)); line((46, 8), (57, 23))
+            p.move(to: CGPoint(x: 16, y: 9))
+            p.addQuadCurve(to: CGPoint(x: 44, y: 9), control: CGPoint(x: 30, y: 42))
+            line((22, 19), (22, 30)); line((30, 25), (30, 30)); line((38, 19), (38, 30))
+        case .castle:
+            line((5, 39), (5, 10), (9, 10), (9, 16), (14, 16), (14, 10), (19, 10),
+                 (19, 24), (25, 24), (25, 19), (35, 19), (35, 24), (41, 24),
+                 (41, 10), (46, 10), (46, 16), (51, 16), (51, 10), (55, 10), (55, 39), (5, 39))
+            line((25, 39), (25, 32), (30, 27), (35, 32), (35, 39))
+        case .lighthouse:
+            line((18, 35), (21, 14), (39, 14), (42, 35), (18, 35))
+            line((21, 14), (21, 5), (39, 5), (39, 14))
+            line((18, 5), (30, 0), (42, 5)); line((30, 5), (30, 14))
+            line((4, 5), (14, 10)); line((56, 5), (46, 10))
+            line((5, 16), (14, 13)); line((55, 16), (46, 13))
+            wave(3, 40, 27, 3); wave(30, 40, 27, 3)
+        case .tower:
+            line((14, 39), (46, 39)); line((23, 39), (28, 20), (32, 20), (37, 39))
+            line((18, 20), (18, 14), (42, 14), (42, 20), (18, 20))
+            line((18, 14), (30, 8), (42, 14)); line((30, 8), (30, 2))
+        case .skyscraper:
+            line((7, 39), (53, 39)); line((17, 39), (17, 13), (24, 13), (24, 6),
+                 (36, 6), (36, 13), (43, 13), (43, 39))
+            line((30, 6), (30, 1)); line((26, 16), (26, 34)); line((34, 16), (34, 34))
+        case .capital:
+            // A civic dome, not a particular government building.
+            line((7, 39), (53, 39)); line((10, 34), (50, 34)); line((10, 21), (50, 21))
+            p.move(to: CGPoint(x: 18, y: 17))
+            p.addQuadCurve(to: CGPoint(x: 30, y: 4), control: CGPoint(x: 18, y: 9))
+            p.addQuadCurve(to: CGPoint(x: 42, y: 17), control: CGPoint(x: 42, y: 9))
+            line((15, 17), (45, 17))
+            for x: CGFloat in [15, 25, 35, 45] { line((x, 23), (x, 33)) }
+        case .ruins:
+            line((5, 39), (55, 39)); line((8, 34), (52, 34))
+            line((11, 34), (11, 12), (19, 12), (19, 34))
+            line((25, 34), (25, 19), (29, 15), (34, 19), (34, 34))
+            line((41, 34), (41, 6), (49, 6), (49, 34))
+            line((8, 12), (22, 12)); line((38, 6), (52, 6))
+        case .temple:
+            // A generic tiered temple, with no religious emblem.
+            line((9, 39), (51, 39)); line((15, 34), (45, 34)); line((17, 23), (17, 34)); line((43, 23), (43, 34))
+            line((7, 23), (30, 11), (53, 23), (7, 23))
+            line((16, 12), (30, 3), (44, 12)); line((25, 25), (25, 33)); line((35, 25), (35, 33))
+        case .cathedral:
+            line((7, 39), (53, 39)); line((10, 39), (10, 16), (18, 5), (26, 16), (26, 39))
+            line((34, 39), (34, 16), (42, 5), (50, 16), (50, 39))
+            line((26, 23), (30, 17), (34, 23)); ellipse(27, 25, 6, 6)
+            line((26, 39), (26, 34), (30, 30), (34, 34), (34, 39))
+        case .mosque:
+            line((7, 39), (53, 39)); line((13, 39), (13, 24), (47, 24), (47, 39))
+            p.move(to: CGPoint(x: 16, y: 24))
+            p.addQuadCurve(to: CGPoint(x: 30, y: 7), control: CGPoint(x: 12, y: 17))
+            p.addQuadCurve(to: CGPoint(x: 44, y: 24), control: CGPoint(x: 48, y: 17))
+            line((6, 39), (6, 9), (10, 4), (14, 9), (14, 21))
+            line((46, 21), (46, 9), (50, 4), (54, 9), (54, 39))
+            line((26, 39), (26, 32), (30, 28), (34, 32), (34, 39))
+        case .sacred:
+            // A quiet light above an open stepped platform, independent of faith.
+            ellipse(24, 5, 12, 12)
+            line((30, 1), (30, 3)); line((17, 11), (21, 11)); line((39, 11), (43, 11))
+            line((18, 3), (21, 6)); line((42, 3), (39, 6))
+            line((22, 26), (38, 26)); line((16, 32), (44, 32)); line((9, 39), (51, 39))
+            line((22, 26), (16, 32), (9, 39)); line((38, 26), (44, 32), (51, 39))
+        case .gate:
+            line((7, 39), (7, 9), (53, 9), (53, 39)); line((4, 9), (56, 9)); line((4, 39), (56, 39))
+            p.move(to: CGPoint(x: 20, y: 39))
+            p.addLine(to: CGPoint(x: 20, y: 26))
+            p.addQuadCurve(to: CGPoint(x: 40, y: 26), control: CGPoint(x: 30, y: 4))
+            p.addLine(to: CGPoint(x: 40, y: 39))
+            line((13, 15), (13, 33)); line((47, 15), (47, 33))
+        case .airport:
+            // Top view of an anonymous airliner, without markings.
+            line((30, 2), (33, 7), (33, 16), (54, 28), (54, 32), (33, 25), (33, 35),
+                 (40, 40), (40, 43), (30, 40), (20, 43), (20, 40), (27, 35), (27, 25),
+                 (6, 32), (6, 28), (27, 16), (27, 7), (30, 2))
+        case .beach:
+            p.move(to: CGPoint(x: 8, y: 24))
+            p.addQuadCurve(to: CGPoint(x: 48, y: 24), control: CGPoint(x: 28, y: -1))
+            line((8, 24), (48, 24)); line((28, 24), (28, 36)); line((20, 36), (37, 36))
+            ellipse(46, 3, 9, 9); wave(2, 41, 26, 2); wave(30, 41, 26, 2)
+        case .ski:
+            line((8, 8), (10, 4), (14, 4), (48, 39), (44, 42), (8, 8))
+            line((49, 8), (47, 4), (43, 4), (9, 39), (13, 42), (27, 27))
+            line((34, 18), (43, 9))
+        case .dive:
+            line((7, 14), (25, 14), (30, 18), (35, 14), (51, 14), (51, 26),
+                 (46, 33), (36, 33), (30, 27), (24, 33), (13, 33), (7, 26), (7, 14))
+            line((51, 23), (56, 23), (56, 5), (51, 5))
+            ellipse(12, 3, 4, 4); ellipse(19, 5, 6, 6)
+        case .zoo:
+            // A paw print represents animal encounters, not one particular species.
+            ellipse(8, 14, 9, 12); ellipse(20, 4, 9, 13); ellipse(32, 4, 9, 13); ellipse(44, 14, 9, 12)
+            p.move(to: CGPoint(x: 30, y: 21))
+            p.addQuadCurve(to: CGPoint(x: 47, y: 36), control: CGPoint(x: 40, y: 21))
+            p.addQuadCurve(to: CGPoint(x: 30, y: 39), control: CGPoint(x: 50, y: 43))
+            p.addQuadCurve(to: CGPoint(x: 13, y: 36), control: CGPoint(x: 10, y: 43))
+            p.addQuadCurve(to: CGPoint(x: 30, y: 21), control: CGPoint(x: 20, y: 21))
+        case .garden:
+            ellipse(27, 12, 6, 6)
+            ellipse(23, 2, 14, 12); ellipse(34, 10, 12, 12); ellipse(23, 19, 14, 12); ellipse(14, 10, 12, 12)
+            line((30, 31), (30, 41))
+            p.move(to: CGPoint(x: 30, y: 39)); p.addQuadCurve(to: CGPoint(x: 46, y: 31), control: CGPoint(x: 43, y: 39))
+            p.move(to: CGPoint(x: 30, y: 39)); p.addQuadCurve(to: CGPoint(x: 14, y: 31), control: CGPoint(x: 17, y: 39))
+        case .themePark:
+            ellipse(13, 2, 34, 34); ellipse(27, 16, 6, 6)
+            line((30, 2), (30, 16)); line((30, 22), (30, 36))
+            line((13, 19), (27, 19)); line((33, 19), (47, 19))
+            line((18, 7), (28, 17)); line((32, 21), (42, 31))
+            line((42, 7), (32, 17)); line((28, 21), (18, 31))
+            line((27, 22), (18, 41), (42, 41), (33, 22))
+        case .landmark:
+            // An original map marker for an otherwise unspecified attraction.
+            p.move(to: CGPoint(x: 30, y: 40))
+            p.addQuadCurve(to: CGPoint(x: 15, y: 17), control: CGPoint(x: 15, y: 25))
+            p.addQuadCurve(to: CGPoint(x: 30, y: 3), control: CGPoint(x: 15, y: 3))
+            p.addQuadCurve(to: CGPoint(x: 45, y: 17), control: CGPoint(x: 45, y: 3))
+            p.addQuadCurve(to: CGPoint(x: 30, y: 40), control: CGPoint(x: 45, y: 25))
+            ellipse(25, 12, 10, 10)
         case .volcano:
             line((3, 37), (21, 13), (39, 13), (57, 37), (3, 37))
             line((21, 13), (28, 20), (36, 17), (39, 13))
@@ -449,10 +603,10 @@ struct VisaStampPreviewSheet: View {
         .init(name: "Baaj Nwaavjo I'tah Kukveni – Ancestral Footprints of the Grand Canyon National Monument",
               region: "Arizona", country: "United States", code: "US", symbol: .canyon, tilt: 0),
         .init(name: "Denali National Park and Preserve", region: "Alaska", country: "United States", code: "US", symbol: .glacier, tilt: -8),
-        .init(name: "One World Trade Center", region: "New York", country: "United States", code: "US", symbol: .city, tilt: 4),
+        .init(name: "One World Trade Center", region: "New York", country: "United States", code: "US", symbol: .skyscraper, tilt: 4),
         .init(name: "Caves and Ice Age Art in the Swabian Jura", region: "Baden-Württemberg", country: "Germany", code: "DE", symbol: .cave, tilt: 0),
         .init(name: "Stari Most", region: "Federation of Bosnia and Herzegovina", country: "Bosnia and Herzegovina",
-              code: "BA", symbol: .historic, tilt: -18, undated: true),
+              code: "BA", symbol: .bridge, tilt: -18, undated: true),
         .init(name: "Iguazú Falls", region: "Misiones", country: "Argentina", code: "AR", symbol: .waterfall, tilt: 7)
     ]
 
@@ -493,5 +647,18 @@ struct VisaStampPreviewSheet: View {
 
 #Preview("Round visit stamps — midnight paper", traits: .sizeThatFitsLayout) {
     VisaStampPreviewSheet(tone: .midnightBlue)
+}
+
+#Preview("Round visit stamps — engraving studies", traits: .sizeThatFitsLayout) {
+    LazyVGrid(columns: Array(repeating: GridItem(.fixed(170)), count: 4), spacing: 10) {
+        ForEach(VisaStampSymbol.allCases, id: \.self) { symbol in
+            VisaStamp(placeName: symbol.rawValue, region: nil, country: "Sample",
+                      date: Date(timeIntervalSince1970: 1_654_776_000), symbol: symbol,
+                      ink: .graphite, rotation: .zero)
+        }
+    }
+    .padding(16)
+    .background { PassportPaper(tone: .cream) }
+    .environment(\.colorScheme, .light)
 }
 #endif

@@ -194,10 +194,13 @@ struct SkyscraperArtTests {
         ("lighthouse", "lighthouse"), ("castle", "castle"), ("bridge", "bridge"), ("archaeological_site", "ruins"),
         ("tower", "tower"), ("temple", "temple"), ("cathedral", "cathedral"), ("basilica", "cathedral"),
         ("mosque", "mosque"), ("gate", "gate"),
+        // National recreation areas get park scenery whatever their biome.
+        ("national_recreation_area", "statepark"),
     ]
 
     /// Subtypes without an art-only category (they keep the biome art).
-    static let unmappedSubtypes = ["monument", "waterfall", "national_park", "landmark", "world_heritage", "nature_reserve", "", "x"]
+    static let unmappedSubtypes = ["monument", "waterfall", "national_park", "landmark", "world_heritage", "nature_reserve", "national_forest", "national_monument",
+                                    "national_preserve", "national_seashore", "nature_park", "", "x"]
 
     /// The nine categories delivered in round 4 and the number of images the real registry must hold for each (at least 3).
     static let round4Categories = ["lighthouse": 8, "castle": 7, "bridge": 9, "ruins": 8, "temple": 6, "tower": 5,
@@ -397,5 +400,58 @@ struct SkyscraperArtTests {
         #expect(try pick("state_park", biome: "forest")?.biome == "statepark")
         // Unmapped subtypes keep their biome.
         #expect(try pick("national_park", biome: "forest")?.biome == "forest")
+    }
+
+    // MARK: national recreation areas
+
+    @Test(arguments: ["forest", "desert", "coast", "mountain", "canyon", "city", "cave", "wetland"], Climate.allCases)
+    func aNationalRecreationAreaGetsParkSceneryInEveryBiomeAndClimate(biome: String, climate: Climate) throws {
+        let p = try place("wd:Q1456206", subtype: "national_recreation_area", biome: biome, lat: Self.lat[climate]!)
+        var available = avail("statepark", Climate.allCases, variants: [1, 2])
+        for b in ["forest", "desert", "coast", "mountain", "canyon", "city", "cave", "wetland"] {
+            for c in Climate.allCases { available["\(b)_\(c.rawValue)"] = [7] }
+        }
+        let r = try #require(GenericArtChoice.pick(for: p, available: available))
+        #expect(r.biome == "statepark" && r.climate == climate, "\(biome) \(climate)")
+    }
+
+    @Test(arguments: ["national_forest", "national_monument", "national_preserve", "national_seashore", "nature_park"])
+    func otherNationalSubtypesStillFallBackToTheBiome(_ subtype: String) throws {
+        var available = avail("statepark", Climate.allCases)
+        for c in Climate.allCases { available["forest_\(c.rawValue)"] = [3] }
+        let p = try place("wd:Q9", subtype: subtype, biome: "forest")
+        let r = try #require(GenericArtChoice.pick(for: p, available: available))
+        #expect(r.biome == "forest")
+        #expect(GenericArtChoice.category(forSubtype: subtype) == nil)
+    }
+
+    @Test func recreationAreaMappingIsAKnownGenericCategory() throws {
+        #expect(GenericArtChoice.category(forSubtype: "national_recreation_area") == "statepark")
+        #expect(GenericArtChoice.knownCategories.contains("statepark"))
+    }
+
+    @Test func stateparkArtForRecreationAreasResolvesInTheRealRegistry() throws {
+        let available = try registry()
+        let p = try place("wd:Q1456206", subtype: "national_recreation_area", biome: "forest", lat: 37.8)
+        let r = try #require(GenericArtChoice.pick(for: p, available: available))
+        #expect(r.biome == "statepark")
+        #expect(available["statepark_\(r.climate.rawValue)"]?.contains(r.variant) == true)
+    }
+
+    @Test func nationalForestStaysOnTheBiomeInTheRealRegistry() throws {
+        let available = try registry()
+        let p = try place("wd:Q5", subtype: "national_forest", biome: "forest", lat: 45)
+        #expect(try #require(GenericArtChoice.pick(for: p, available: available)).biome == "forest")
+    }
+
+    @Test func everyRealRecreationAreaGetsParkArt() throws {
+        let catalog = try CatalogDataTests.load()
+        let available = try registry()
+        let places = catalog.places.filter { !$0.retired && $0.subtype == "national_recreation_area" }
+        #expect(places.count >= 40)
+        let bad = places.filter { GenericArtChoice.pick(for: $0, available: available)?.biome != "statepark" }.map(\.id)
+        #expect(bad.isEmpty, "\(bad.prefix(5)) (\(bad.count) of \(places.count))")
+        let golden = try #require(catalog.place(id: "wd:Q1456206"))
+        #expect(GenericArtChoice.pick(for: golden, available: available)?.biome == "statepark")
     }
 }

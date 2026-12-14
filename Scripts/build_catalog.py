@@ -100,6 +100,8 @@ EXCLUDED_IDS = {
     "Q2652980",  # Crimean Bridge: owner decision 2026-12-14
     "Q2011735",  # Chushka Spit: a Russian mainland (Taman) spit that falls inside the Crimea test box
 }
+# Display-name overrides applied after pinning (owner decision 2026-12-14); codes and regions stay as Wikidata gives them.
+NAME_OVERRIDES = {"Q1367167": "Golden Gate, Jerusalem"}
 COUNTRY_OVERRIDES = {"Q2370029": ["UA"], "Q4482233": ["UA"]}  # Tuzla Spit (Kerch Strait), Fedotova Spit (Zaporizhzhia Oblast)
 # Places added on purpose (normal places, no interest tag unless a threshold gives one): applied after the filters.
 OWNER_ADDED_IDS = {"Q43421", "Q42308", "Q72"}  # Richmond VA (check-in test location); Kharkiv, Zurich: owner decision 2026-12-14
@@ -805,6 +807,9 @@ def build(refresh, pin_existing=True):
     places.sort(key=lambda p: int(p["id"][4:]))
     if pin_existing:
         pin_from_previous(places)
+    for p in places:
+        if p["id"][3:] in NAME_OVERRIDES:
+            p["name"] = NAME_OVERRIDES[p["id"][3:]]
     for p in places:  # pinning can restore an older subtype: castle / lighthouse tags follow the final subtype
         if "interests" in p:
             keep = [i for i in p["interests"]

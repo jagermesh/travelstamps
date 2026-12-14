@@ -133,3 +133,9 @@ The brief total is now 85 pictures (73 capitals and cities, 12 airports); Batch 
 ## Production tracking
 
 The ordered file-level prompts, status and SHA-256 checksums are tracked in `Art/art-round-5-plan.json`. Resume from the first pending row.
+
+### Completion (2026-12-14)
+
+All 85 planned original PNG masters are complete: C1 25/25, C2 25/25, K 13/13, C3 10/10, A 12/12. No places were skipped. Dimensions and SHA-256 verified against `Art/art-round-5-plan.json`; all batches visually reviewed. Four early city scenes were refined to remove foreground travelers. Illustrations generated with OpenAI image tools.
+
+Bundle check: 85 of 85 HEIC copies current. All round-5 bundle copies are current.

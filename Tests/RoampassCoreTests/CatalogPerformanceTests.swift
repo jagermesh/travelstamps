@@ -59,6 +59,8 @@ struct CatalogPerformanceTests {
                                  limit: Int, excluding: Set<String>) -> [Place] {
         let rows: [(Place, String)] = catalog.places.compactMap { p in
             if p.retired || !p.isFeatured || excluding.contains(p.id) { return nil }
+            // Suggestions never contain a place with RU among its country codes (owner decision).
+            if p.countryCodes.contains("RU") { return nil }
             if scope == .home && !p.countryCodes.contains(home) { return nil }
             if let kind, p.kind != kind { return nil }
             return (p, fold(p.name))

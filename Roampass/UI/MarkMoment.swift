@@ -21,6 +21,12 @@ final class MarkMoment {
     private(set) var stampedPlaceID: String?
     private(set) var banners: [MilestoneBanner] = []
     private var task: Task<Void, Never>?
+    private var awardsTask: Task<Void, Never>?
+    /// The earned award ids after the last mark, for the visited ids then: the next mark starts from them.
+    private var lastEarned: (state: AwardState, earned: Set<String>)?
+
+    /// What the awards depend on: the visited places and the places with a check-in.
+    struct AwardState: Equatable, Sendable { var visited: Set<String>; var checkedIn: Set<String> }
     /// True while a finger is on a notice: the dismiss timer pauses.
     private var touching = false
     func setTouching(_ value: Bool) { touching = value }
@@ -30,25 +36,40 @@ final class MarkMoment {
     func mark(_ place: Place, visitedBefore: Set<String>, catalog: Catalog, home: String, store: VisitStore, stamp: Bool = true,
               checkedIn: Bool = false, announceCheckIn: Bool = true) {
         let isNew = !visitedBefore.contains(place.id)
+        let checkedBefore = store.checkedInPlaceIDs()
         let milestones = VisitMilestones.after(marking: place.id, visitedBefore: visitedBefore, catalog: catalog, homeCountry: home)
         if checkedIn { store.checkIn(placeID: place.id) } else { store.markVisited(placeID: place.id) }
         guard isNew || checkedIn else { return }
         var lines: [MilestoneBanner] = []
-        var awards: [Award] = []
+        if checkedIn && announceCheckIn {
+            lines.append(.init(icon: "location.fill", tint: Theme.bannerBlue, title: "Checked in",
+                               subtitle: isNew ? "\(place.name) \u{00B7} added to your passport" : place.name))
+        }
         if isNew {
             if stamp { stampedPlaceID = place.id }
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            // Badges earned by this very mark: compared by award id before and after (dates do not change ids).
-            let earned = Self.newAwards(before: visitedBefore, adding: place.id, catalog: catalog, home: home)
-            lines = Self.banners(for: milestones, catalog: catalog, dropPlaceCount: earned.contains { $0.series == .places })
-            awards = earned
         }
-        if checkedIn && announceCheckIn {
-            lines.insert(.init(icon: "location.fill", tint: Theme.bannerBlue, title: "Checked in",
-                               subtitle: isNew ? "\(place.name) \u{00B7} added to your passport" : place.name), at: 0)
+        // Badges earned by this very action (a new visit, or a first check-in of a visited place), compared by award id
+        // before and after (dates do not change ids). The diff runs off the main thread; the notices appear as soon as it
+        // is ready (a few milliseconds).
+        let addsCheckIn = checkedIn && !checkedBefore.contains(place.id)
+        guard isNew || addsCheckIn else { show(lines); return }
+        let key = AwardState(visited: visitedBefore, checkedIn: checkedBefore)
+        let cached = lastEarned.flatMap { $0.state == key ? $0.earned : nil }
+        awardsTask?.cancel()
+        awardsTask = Task { [weak self] in
+            let diff = await Task.detached(priority: .userInitiated) {
+                Self.diff(before: key, adding: place.id, checkIn: checkedIn, catalog: catalog, home: home, knownBefore: cached)
+            }.value
+            guard !Task.isCancelled, let self else { return }
+            var after = key
+            after.visited.insert(place.id)
+            if checkedIn { after.checkedIn.insert(place.id) }
+            self.lastEarned = (after, diff.earnedAfter)
+            let short = isNew ? Self.banners(for: milestones, catalog: catalog, dropPlaceCount: diff.awards.contains { $0.series == .places }) : []
+            // Short notices first (check-in, country, stamp, count), then the medal cards; never more than three in one action.
+            self.show(Array((lines + short + diff.awards.map(Self.awardBanner)).prefix(3)))
         }
-        // Short notices first, then the medal cards; never more than three in one action.
-        show(Array((lines + awards.map(Self.awardBanner)).prefix(3)))
     }
 
     /// A quiet one-line message in the banner style (no stamp, no milestones).
@@ -65,7 +86,7 @@ final class MarkMoment {
 
     /// Award ids in `after` that are not in `before`, in series order and highest threshold first within a series; at most two.
     /// Pure: the whole diff logic of the live award notices.
-    static func newlyEarned(before: Set<String>, after: [AwardSeriesResult], limit: Int = 2) -> [Award] {
+    nonisolated static func newlyEarned(before: Set<String>, after: [AwardSeriesResult], limit: Int = 2) -> [Award] {
         var fresh: [Award] = []
         for series in after {
             fresh += series.earned.filter { !before.contains($0.id) }.reversed()
@@ -73,21 +94,34 @@ final class MarkMoment {
         return Array(fresh.prefix(limit))
     }
 
-    /// The awards that marking `placeID` earns on top of `visitedBefore`. Awards depend on the visited places only (dates move
-    /// an earned date, never an id), so the sets are built from ids; about a millisecond for hundreds of visits.
-    static func newAwards(before visitedBefore: Set<String>, adding placeID: String, catalog: Catalog, home: String) -> [Award] {
-        func results(_ ids: Set<String>) -> [AwardSeriesResult] {
+    /// The awards that marking (or checking in at) `placeID` earns on top of `before`, and the earned ids after. Awards depend on
+    /// the visited and checked-in places only (dates move an earned date, never an id), so the sets are built from ids.
+    /// `knownBefore` skips the first pass.
+    nonisolated static func diff(before: AwardState, adding placeID: String, checkIn: Bool, catalog: Catalog, home: String,
+                                 knownBefore: Set<String>? = nil) -> (awards: [Award], earnedAfter: Set<String>) {
+        func results(_ state: AwardState) -> [AwardSeriesResult] {
             let now = Date()
-            let visits = ids.map { Visit(id: UUID(), placeID: $0, visitedAt: now, note: "", inscription: "", stampSeed: 0, createdAt: now, updatedAt: now) }
+            let visits = state.visited.map {
+                Visit(id: UUID(), placeID: $0, visitedAt: now, note: "", inscription: "", stampSeed: 0, createdAt: now, updatedAt: now,
+                      checkedInAt: state.checkedIn.contains($0) ? now : nil)
+            }
             return Awards.compute(visits: visits, catalog: catalog, homeCountry: home)
         }
-        let before = Set(results(visitedBefore).flatMap(\.earned).map(\.id))
-        return newlyEarned(before: before, after: results(visitedBefore.union([placeID])))
+        var next = before
+        next.visited.insert(placeID)
+        if checkIn { next.checkedIn.insert(placeID) }
+        let beforeIDs = knownBefore ?? Set(results(before).flatMap(\.earned).map(\.id))
+        let after = results(next)
+        return (newlyEarned(before: beforeIDs, after: after), Set(after.flatMap(\.earned).map(\.id)))
+    }
+
+    nonisolated static func newAwards(before visitedBefore: Set<String>, adding placeID: String, catalog: Catalog, home: String) -> [Award] {
+        diff(before: AwardState(visited: visitedBefore, checkedIn: []), adding: placeID, checkIn: false, catalog: catalog, home: home).awards
     }
 
     /// The visit was removed: the stamp fades out (the owner animates on this change) and banners go.
     func unmarked() {
-        task?.cancel()
+        task?.cancel(); awardsTask?.cancel()
         stampedPlaceID = nil
         banners = []
     }
@@ -103,7 +137,7 @@ final class MarkMoment {
 
     /// Leaving the screen cancels everything pending.
     func cancel() {
-        task?.cancel()
+        task?.cancel(); awardsTask?.cancel()
         banners = []
         stampedPlaceID = nil
     }
@@ -117,8 +151,8 @@ final class MarkMoment {
         UIAccessibility.post(notification: .announcement,
                              argument: lines.map { "\($0.title). \($0.subtitle)" }.joined(separator: ". "))
         task = Task { [weak self] in
-            // A short pause lets a previous notice leave first.
-            try? await Task.sleep(for: .milliseconds(150))
+            // A very short pause lets a previous notice leave first.
+            try? await Task.sleep(for: .milliseconds(30))
             for line in lines {
                 guard !Task.isCancelled, let self else { return }
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { self.banners = [line] }
@@ -132,7 +166,7 @@ final class MarkMoment {
                     elapsed += 0.1
                 }
                 if !self.banners.isEmpty { withAnimation(.easeIn(duration: 0.3)) { self.banners = [] } }
-                try? await Task.sleep(for: .milliseconds(350))
+                try? await Task.sleep(for: .milliseconds(150))
             }
         }
     }
@@ -256,7 +290,7 @@ struct MarkedStamp: View {
                       region: place.countryCodes.count == 1 ? place.allRegions.first : nil,
                       country: catalog.profile(for: code)?.name ?? code,
                       date: visit.visitedAt,
-                      symbol: .forBiome(place.biome, subtype: place.subtype),
+                      symbol: .forPlace(place),
                       ink: ink,
                       rotation: VisaStamp.rotation(for: place.id, seed: visit.stampSeed),
                       size: size)
