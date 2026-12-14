@@ -79,7 +79,7 @@ Aurora is reserved for a few polar variants only. All boreal and warmer generic 
 
 The offline selection order is named place-ID artwork (including known aliases), exact art-category and climate group, closest climate group in the same art category, and finally the existing native vector fallback when no usable generic group exists. Select among a group's variants deterministically by stable place ID, not random per render. Both postcards and die-cut stickers share the choice. The art-only skyscraper category is intended for selection by the catalog subtype, before the general biome category; its selector is part of the separate application integration work. The asset registry itself does not select artwork.
 
-The generic artwork registry comprises 365 distinct variants in 115 art-category/climate groups:
+The generic artwork registry comprises 367 distinct variants in 116 art-category/climate groups:
 
 | Art category | Polar | Boreal | Temperate | Subtropical | Tropical |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -117,7 +117,8 @@ The generic artwork registry comprises 365 distinct variants in 115 art-category
 | ruins | – | 1 | 2 | 3 | 2 |
 | temple | – | – | 2 | 2 | 2 |
 | tower | – | 1 | 2 | 2 | – |
-| **Total** | **9** | **60** | **132** | **86** | **78** |
+| cathedral | – | – | 2 | – | – |
+| **Total** | **9** | **60** | **134** | **86** | **78** |
 
 Coastal variants include both sandy and rocky shorelines; temperate canyon variants include a waterfall and a river valley. The 11 skyscraper variants cover boreal, temperate, subtropical and tropical settings. Neutral modern city scenes (tree-lined residential street, waterfront bridge and urban park) now occupy `city_temperate_01–03.png`; the former European-style city originals are preserved byte-for-byte as `historic_temperate_07–09.png`. The registry is the source of truth for actual asset counts.
 
@@ -171,7 +172,7 @@ Use standard system typography with Dynamic Type for UI; artwork, including stam
 ## Provenance of artwork
 - **Code-drawn art** (biome kits, stamps, standalone passport papers and cover): written by us in SwiftUI / Python, fully ours.
 - **App icon:** original artwork generated with OpenAI image tools specifically for Roampass, with no logos, official emblems or copied designs. The bundled PNG is resized from the original square image. The same OpenAI output rights and caveats below apply.
-- **Place illustrations** (`Art/places/wd_Q<id>.png`, 172 files at the time of writing) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 365 files): original illustrations generated with OpenAI image tools for Roampass, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
+- **Place illustrations** (`Art/places/wd_Q<id>.png`, 172 files at the time of writing) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 367 files): original illustrations generated with OpenAI image tools for Roampass, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
 - **Caveats the owner accepted:** purely AI-generated images generally get no copyright protection of their own in the US, so competitors could copy them; human-made composition and collection design can be protected. Third-party rights still apply: never add logos, park-service emblems or copies of existing illustrations; never present products as official NPS souvenirs; a lawyer should check trademarks and product wording before mass-producing merchandise.
 - **Disclosure:** the About screen must say: "Roampass features original AI-generated travel illustrations created specifically for our collection. Roampass is an independent project and is not affiliated with the National Park Service." (UI task: add it to Settings > About.)
 - New named illustrations retain `wd_Q<id>.png` (or `.svg`); generic PNGs retain the biome/climate/variant naming and registry described above. Both collections follow the same visual grammar; record in the PR/commit message how each was produced.
