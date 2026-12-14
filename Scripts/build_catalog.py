@@ -377,12 +377,18 @@ def owner_added_rows(refresh):
     vals = " ".join("wd:" + x for x in ids)
     q = f"""SELECT DISTINCT ?item ?sl ?coord WHERE {{ VALUES ?item {{ {vals} }} ?item wikibase:sitelinks ?sl . ?item wdt:P625 ?coord }}"""
     out = []
+    # explicit (non-US-state-capital) ids take their own country (P17); state capitals are US
+    extra = " ".join("wd:" + x for x in sorted(OWNER_ADDED_IDS))
+    own_c = {}
+    for b in sparql(f"SELECT DISTINCT ?item ?c WHERE {{ VALUES ?item {{ {extra} }} ?item wdt:P17 ?c }}", refresh)["results"]["bindings"]:
+        own_c.setdefault(qid(b["item"]["value"]), b["c"]["value"])
     for b in sparql(q, refresh)["results"]["bindings"]:
         i = qid(b["item"]["value"])
         if i in EXCLUDED_IDS:
             continue
         OWNER_ADDED.add(i)
-        out.append(dict(b, c={"value": "http://www.wikidata.org/entity/Q30"}))
+        c = own_c.get(i, "http://www.wikidata.org/entity/Q30") if i != "Q43421" else "http://www.wikidata.org/entity/Q30"
+        out.append(dict(b, c={"value": c}))
     print(f"  owner-added places: {len(OWNER_ADDED)}", file=sys.stderr)
     return out
 

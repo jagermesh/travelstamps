@@ -27,6 +27,8 @@ enum VisaStampSymbol: String, CaseIterable {
     case plains, wetland, island, city, historic, monument, glacier, volcano
     case bridge, castle, lighthouse, tower, skyscraper, capital, ruins, temple
     case cathedral, mosque, sacred, gate, airport, beach, ski, dive, zoo, garden, themePark, landmark
+    case liberty, eiffel, bigBen, tajMahal, giza, sydneyOpera, sagradaFamilia, pisa, notreDame, christRedeemer
+    case greatWall, stonehenge, petra, angkorWat, sphinx, burjKhalifa
 
     static func forBiome(_ biome: String) -> Self {
         Self(rawValue: biome.lowercased()) ?? .plains
@@ -67,7 +69,26 @@ enum VisaStampSymbol: String, CaseIterable {
     }
 
     static func forPlace(_ place: Place) -> Self {
-        forBiome(place.biome, subtype: place.subtype)
+        // A small collection of named engravings, independent of catalog subtype.
+        switch place.id {
+        case "wd:Q9202", "wd:Q359939": return .liberty
+        case "wd:Q243": return .eiffel
+        case "wd:Q41225": return .bigBen
+        case "wd:Q9141": return .tajMahal
+        case "wd:Q12508", "wd:Q37200", "wd:Q208358", "wd:Q238623": return .giza
+        case "wd:Q45178": return .sydneyOpera
+        case "wd:Q48435": return .sagradaFamilia
+        case "wd:Q39054": return .pisa
+        case "wd:Q2981": return .notreDame
+        case "wd:Q79961": return .christRedeemer
+        case "wd:Q65961372": return .greatWall
+        case "wd:Q587584": return .stonehenge
+        case "wd:Q5788": return .petra
+        case "wd:Q43473": return .angkorWat
+        case "wd:Q130958": return .sphinx
+        case "wd:Q12495": return .burjKhalifa
+        default: return forBiome(place.biome, subtype: place.subtype)
+        }
     }
 
     /// All coordinates are in a 60 × 44 engraving space, independent of stamp size.
@@ -313,6 +334,152 @@ enum VisaStampSymbol: String, CaseIterable {
             p.addQuadCurve(to: CGPoint(x: 45, y: 17), control: CGPoint(x: 45, y: 3))
             p.addQuadCurve(to: CGPoint(x: 30, y: 40), control: CGPoint(x: 45, y: 25))
             ellipse(25, 12, 10, 10)
+        case .liberty:
+            // Crown, raised torch, tablet and flowing robe, on a small plinth.
+            line((17, 41), (45, 41), (45, 37), (17, 37), (17, 41))
+            line((23, 37), (26, 25), (25, 19), (18, 12), (15, 8), (18, 6), (27, 16), (31, 18))
+            line((37, 18), (41, 21), (43, 36), (36, 37)); line((28, 37), (32, 26))
+            ellipse(30, 10, 8, 8)
+            line((29, 12), (26, 7)); line((31, 10), (30, 5)); line((34, 10), (34, 4))
+            line((37, 10), (40, 5)); line((39, 12), (44, 8))
+            line((15, 8), (12, 5), (19, 5), (18, 6))
+            line((13, 5), (12, 2), (16, 0), (19, 3), (18, 5))
+            line((41, 21), (34, 22), (34, 29), (41, 28))
+        case .eiffel:
+            // Splayed lattice legs, platforms and the open central arch.
+            line((8, 40), (20, 26), (25, 15), (28, 5), (28, 2),
+                 (32, 2), (32, 5), (35, 15), (40, 26), (52, 40))
+            line((30, 0), (30, 2)); line((24, 15), (36, 15)); line((18, 26), (42, 26))
+            line((20, 26), (30, 15), (40, 26)); line((27, 5), (33, 5))
+            p.move(to: CGPoint(x: 18, y: 40))
+            p.addQuadCurve(to: CGPoint(x: 42, y: 40), control: CGPoint(x: 30, y: 23))
+            line((5, 40), (18, 40)); line((42, 40), (55, 40))
+        case .bigBen:
+            // Square clock tower with a tiered pointed roof.
+            line((15, 40), (45, 40)); line((21, 40), (21, 14), (39, 14), (39, 40))
+            line((18, 14), (22, 9), (27, 9), (30, 1), (33, 9), (38, 9), (42, 14))
+            line((18, 27), (42, 27)); ellipse(24, 16, 12, 10)
+            line((30, 18), (30, 21), (33, 22))
+            line((25, 30), (25, 37)); line((30, 30), (30, 37)); line((35, 30), (35, 37))
+            line((18, 39), (42, 39))
+        case .tajMahal:
+            // Central onion dome, arched entrance and four distant minarets.
+            line((2, 40), (58, 40)); line((13, 36), (47, 36), (47, 40), (13, 40), (13, 36))
+            line((16, 36), (16, 22), (44, 22), (44, 36))
+            p.move(to: CGPoint(x: 20, y: 22))
+            p.addQuadCurve(to: CGPoint(x: 30, y: 6), control: CGPoint(x: 14, y: 14))
+            p.addQuadCurve(to: CGPoint(x: 40, y: 22), control: CGPoint(x: 46, y: 14))
+            line((30, 6), (30, 2)); line((26, 36), (26, 30), (30, 26), (34, 30), (34, 36))
+            for x: CGFloat in [5, 11, 49, 55] {
+                line((x - 1.5, 40), (x - 1.5, 18), (x, 15), (x + 1.5, 18), (x + 1.5, 40))
+            }
+        case .giza:
+            // Three pyramid peaks and their receding faces.
+            line((2, 37), (13, 19), (23, 37), (2, 37)); line((13, 19), (17, 37))
+            line((18, 29), (30, 3), (47, 37), (23, 37)); line((30, 3), (37, 37))
+            line((43, 29), (49, 16), (59, 37), (47, 37)); line((49, 16), (53, 37))
+            line((2, 40), (58, 40))
+        case .sydneyOpera:
+            // Overlapping shell sails rising from the waterfront podium.
+            line((3, 38), (57, 38)); line((7, 34), (53, 34), (57, 38), (3, 38), (7, 34))
+            p.move(to: CGPoint(x: 8, y: 34))
+            p.addQuadCurve(to: CGPoint(x: 18, y: 9), control: CGPoint(x: 6, y: 19))
+            p.addQuadCurve(to: CGPoint(x: 30, y: 34), control: CGPoint(x: 28, y: 18))
+            p.move(to: CGPoint(x: 23, y: 24))
+            p.addQuadCurve(to: CGPoint(x: 33, y: 3), control: CGPoint(x: 26, y: 13))
+            p.addQuadCurve(to: CGPoint(x: 43, y: 34), control: CGPoint(x: 43, y: 16))
+            p.move(to: CGPoint(x: 40, y: 20))
+            p.addQuadCurve(to: CGPoint(x: 49, y: 12), control: CGPoint(x: 45, y: 15))
+            p.addQuadCurve(to: CGPoint(x: 54, y: 34), control: CGPoint(x: 56, y: 21))
+            wave(11, 41, 38, 1.5)
+        case .sagradaFamilia:
+            // Four narrow, tapering basilica spires and central arched facade.
+            line((5, 40), (55, 40)); line((10, 40), (10, 28), (50, 28), (50, 40))
+            for (x, y): (CGFloat, CGFloat) in [(13, 9), (24, 3), (36, 3), (47, 9)] {
+                line((x - 4, 28), (x - 3, y + 8), (x, y), (x + 3, y + 8), (x + 4, 28))
+                line((x, y + 10), (x, 22))
+            }
+            line((24, 40), (24, 34), (30, 29), (36, 34), (36, 40))
+        case .pisa:
+            // Slightly leaning cylindrical tower with horizontal arcades.
+            line((9, 40), (51, 40))
+            line((19, 40), (28, 4), (43, 8), (35, 40))
+            line((28, 4), (30, 1), (43, 4), (43, 8))
+            for y: CGFloat in [13, 20, 27, 34] {
+                let x = 28 - (y - 4) / 4
+                line((x, y), (x + 15, y + 4))
+                if y < 34 { line((x + 7, y + 2), (x + 5, y + 7)) }
+            }
+        case .notreDame:
+            // Broad Gothic facade, square bell towers and round rose window.
+            line((6, 40), (54, 40))
+            line((10, 40), (10, 4), (23, 4), (23, 16), (37, 16), (37, 4), (50, 4), (50, 40))
+            line((12, 11), (21, 11)); line((39, 11), (48, 11))
+            line((15, 14), (15, 22)); line((18, 14), (18, 22))
+            line((42, 14), (42, 22)); line((45, 14), (45, 22))
+            line((10, 27), (50, 27)); ellipse(26, 18, 8, 8)
+            line((25, 40), (25, 34), (30, 29), (35, 34), (35, 40))
+            line((13, 40), (13, 35), (17, 32), (21, 35), (21, 40))
+            line((39, 40), (39, 35), (43, 32), (47, 35), (47, 40))
+        case .christRedeemer:
+            // Outstretched arms and a long robe above the small hilltop pedestal.
+            ellipse(26, 1, 8, 8)
+            line((26, 9), (22, 12), (4, 13), (4, 18), (22, 18), (20, 35),
+                 (40, 35), (38, 18), (56, 18), (56, 13), (38, 12), (34, 9))
+            line((27, 19), (24, 35)); line((33, 19), (36, 35))
+            line((22, 35), (22, 39), (38, 39), (38, 35)); line((16, 42), (44, 42))
+        case .greatWall:
+            // Battlemented wall snaking uphill between two watchtowers.
+            line((3, 36), (10, 28), (17, 28), (24, 20), (31, 20), (38, 11), (47, 11))
+            line((3, 41), (12, 34), (19, 34), (26, 26), (34, 26), (40, 17), (55, 17))
+            line((7, 31), (7, 21), (11, 21), (11, 24), (15, 24), (15, 21), (19, 21), (19, 30))
+            line((44, 12), (44, 3), (48, 3), (48, 6), (52, 6), (52, 3), (56, 3), (56, 17))
+            line((22, 23), (22, 19), (26, 19), (26, 16), (30, 16), (30, 20))
+            line((34, 22), (34, 15), (38, 15), (38, 12))
+        case .stonehenge:
+            // Three lintelled trilithons with staggered stone uprights.
+            line((3, 40), (57, 40))
+            line((5, 39), (6, 15), (14, 14), (15, 39))
+            line((20, 39), (19, 15), (26, 14), (27, 39))
+            line((3, 10), (28, 9), (28, 14), (4, 15), (3, 10))
+            line((32, 39), (33, 8), (40, 7), (41, 39))
+            line((47, 39), (46, 8), (54, 9), (55, 39))
+            line((30, 3), (56, 4), (56, 9), (31, 8), (30, 3))
+        case .petra:
+            // Rock-cut Treasury facade framed by canyon edges.
+            line((2, 41), (5, 23), (3, 6)); line((58, 41), (55, 23), (57, 6))
+            line((9, 41), (51, 41)); line((12, 38), (12, 25), (48, 25), (48, 38))
+            line((10, 25), (26, 16), (26, 25)); line((34, 25), (34, 16), (50, 25))
+            line((21, 16), (30, 9), (39, 16), (21, 16))
+            line((27, 9), (27, 5), (33, 5), (33, 9))
+            for x: CGFloat in [17, 23, 37, 43] { line((x, 27), (x, 38)) }
+            line((26, 41), (26, 32), (34, 32), (34, 41))
+        case .angkorWat:
+            // Three tiered lotus-bud towers rising above the galleries.
+            line((3, 41), (57, 41)); line((6, 36), (54, 36)); line((9, 31), (51, 31))
+            for (x, y): (CGFloat, CGFloat) in [(14, 12), (30, 2), (46, 12)] {
+                line((x - 8, 31), (x - 8, y + 17), (x - 5, y + 17), (x - 5, y + 11),
+                     (x - 3, y + 11), (x - 3, y + 5), (x, y),
+                     (x + 3, y + 5), (x + 3, y + 11), (x + 5, y + 11),
+                     (x + 5, y + 17), (x + 8, y + 17), (x + 8, 31))
+            }
+            line((26, 41), (26, 31)); line((34, 31), (34, 41))
+        case .sphinx:
+            // Human profile, striped headdress silhouette and recumbent lion body.
+            line((2, 40), (58, 40))
+            line((5, 37), (5, 34), (18, 34), (18, 23), (15, 18), (10, 16),
+                 (12, 12), (10, 8), (14, 3), (24, 3), (28, 10), (28, 21))
+            line((14, 3), (16, 10), (16, 18)); line((24, 5), (23, 19))
+            line((28, 21), (37, 22), (48, 22), (55, 28), (56, 37), (5, 37))
+            line((20, 34), (26, 37)); line((46, 27), (48, 34), (39, 37))
+        case .burjKhalifa:
+            // Familiar tapered tower with multiple stepped, asymmetric setbacks.
+            line((9, 41), (51, 41))
+            line((16, 41), (16, 30), (20, 30), (20, 23), (24, 23), (24, 16),
+                 (28, 16), (28, 8), (32, 8), (32, 14), (35, 14), (35, 22),
+                 (39, 22), (39, 29), (44, 29), (44, 41))
+            line((30, 0), (30, 8)); line((23, 30), (23, 38)); line((30, 19), (30, 38))
+            line((37, 31), (37, 38))
         case .volcano:
             line((3, 37), (21, 13), (39, 13), (57, 37), (3, 37))
             line((21, 13), (28, 20), (36, 17), (39, 13))
