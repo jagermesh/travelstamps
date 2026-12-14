@@ -43,9 +43,15 @@ add('catalog', 'isa = PBXFileReference; lastKnownFileType = text.json; path = ca
 add('details', 'isa = PBXFileReference; lastKnownFileType = text.json; path = details.json; sourceTree = "<group>";')
 add('privacy', 'isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>";')
 add('place-art', 'isa = PBXFileReference; lastKnownFileType = folder; path = PlaceArt; sourceTree = "<group>";')
-for key in ['assets', 'privacy', 'catalog', 'details', 'place-art']:
+# geo.json (place boundaries for check-in) is optional: it joins the bundle only when the file exists.
+has_geo = (app / 'Resources/geo.json').is_file()
+resource_keys = ['assets', 'privacy', 'catalog', 'details'] + (['geo'] if has_geo else []) + ['place-art']
+if has_geo:
+    add('geo', 'isa = PBXFileReference; lastKnownFileType = text.json; path = geo.json; sourceTree = "<group>";')
+for key in resource_keys:
     add('build-'+key, f'isa = PBXBuildFile; fileRef = {uid(key)};')
-add('resources-group', f'isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = ({uid("assets")},{uid("privacy")},{uid("catalog")},{uid("details")},{uid("place-art")},);')
+resource_children = ''.join(f'{uid(k)},' for k in resource_keys)
+add('resources-group', f'isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = ({resource_children});')
 add('product', 'isa = PBXFileReference; explicitFileType = wrapper.application; path = Roampass.app; sourceTree = BUILT_PRODUCTS_DIR;')
 source_children = ','.join(core_children + store_children + ui_children + [uid('resources-group'), uid('entitlements'), uid('infoplist')] + root_children)
 add('source-group', f'isa = PBXGroup; path = Roampass; sourceTree = "<group>"; children = ({source_children},);')
@@ -53,7 +59,7 @@ add('products-group', f'isa = PBXGroup; name = Products; sourceTree = "<group>";
 add('root-group', f'isa = PBXGroup; sourceTree = "<group>"; children = ({uid("source-group")},{uid("products-group")},);')
 builds = ','.join(uid(key) for key in core_builds + store_builds + ui_builds + root_builds)
 add('sources', f'isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ({builds},); runOnlyForDeploymentPostprocessing = 0;')
-add('resources', f'isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ({uid("build-assets")},{uid("build-privacy")},{uid("build-catalog")},{uid("build-details")},{uid("build-place-art")},); runOnlyForDeploymentPostprocessing = 0;')
+add('resources', f'isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ({"".join(uid("build-"+k)+"," for k in resource_keys)}); runOnlyForDeploymentPostprocessing = 0;')
 add('frameworks', 'isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;')
 for scope in ['project', 'app']:
     for config in ['Debug', 'Release']:
@@ -103,7 +109,7 @@ add('project', f'''isa = PBXProject; attributes = {{ LastUpgradeCheck = 1600; }}
 
 PLIST_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n'
 (app / 'Resources').mkdir(parents=True, exist_ok=True)
-(app / 'Info.plist').write_text(PLIST_HEAD + '<dict>\n\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>\n\t<key>NSLocationWhenInUseUsageDescription</key>\n\t<string>Roampass shows where you are on the map. Your location stays on your device.</string>\n\t<key>UIBackgroundModes</key>\n\t<array>\n\t\t<string>remote-notification</string>\n\t</array>\n</dict>\n</plist>\n')
+(app / 'Info.plist').write_text(PLIST_HEAD + '<dict>\n\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>\n\t<key>NSLocationWhenInUseUsageDescription</key>\n\t<string>Roampass shows where you are on the map and checks you in at places you visit. Your location stays on your device.</string>\n\t<key>UIBackgroundModes</key>\n\t<array>\n\t\t<string>remote-notification</string>\n\t</array>\n</dict>\n</plist>\n')
 (app / 'Roampass.entitlements').write_text(PLIST_HEAD + """<dict>
 \t<key>aps-environment</key>
 \t<string>development</string>

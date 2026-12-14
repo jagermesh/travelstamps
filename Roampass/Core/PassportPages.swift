@@ -26,12 +26,15 @@ enum PassportPages {
     /// A place sits on the page group of its first country code. Countries are ordered by their earliest
     /// dated visit (countries with only undated visits last, then by code); within a country stamps are
     /// ordered by visit date (undated last), then folded name, then id. Duplicate visits use the earliest dated one.
-    static func build(visits: [Visit], catalog: Catalog) -> PassportBook {
+    static func build(visits: [Visit], catalog: Catalog, homeCountry: String) -> PassportBook {
         var dateByPlace: [String: Date?] = [:]
         for v in visits {
             guard let p = catalog.place(id: v.placeID), !p.retired else { continue }
             if let existing = dateByPlace[v.placeID] {
-                if let d = v.visitedAt, existing == nil || d < existing! { dateByPlace[v.placeID] = .some(d) }
+                if let d = v.visitedAt {
+                    if let e = existing { if d < e { dateByPlace[v.placeID] = .some(d) } }
+                    else { dateByPlace[v.placeID] = .some(d) }
+                }
             } else {
                 dateByPlace[v.placeID] = .some(v.visitedAt)
             }
@@ -46,7 +49,7 @@ enum PassportPages {
         struct Stamp { let place: Place; let key: String; let date: Date? }
         var byCountry: [String: [Stamp]] = [:]
         for (id, date) in dateByPlace {
-            guard let p = catalog.place(id: id), let code = p.countryCodes.first else { continue }
+            guard let p = catalog.place(id: id), let code = p.primaryCountry(home: homeCountry) else { continue }
             byCountry[code, default: []].append(Stamp(place: p, key: Catalog.fold(p.name), date: date))
         }
         func before(_ a: Stamp, _ b: Stamp) -> Bool {

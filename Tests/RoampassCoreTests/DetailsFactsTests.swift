@@ -20,7 +20,7 @@ import Testing
         """)
         let labels = d.facts(unit: .metric).map(\.label)
         #expect(labels == ["Established", "Managed by", "Area", "Elevation", "Annual visitors",
-                           "World Heritage", "Address", "Phone", "Email"])
+                           "UNESCO World Heritage", "Address", "Phone", "Email"])
     }
 
     @Test func onlyPresentFieldsProduceFacts() throws {
@@ -33,7 +33,7 @@ import Testing
         let d = try details("\"inceptionYear\":1890,\"unescoYear\":1984")
         let facts = d.facts(unit: .metric)
         #expect(facts.first { $0.label == "Established" }?.value == "1890")
-        #expect(facts.first { $0.label == "World Heritage" }?.value == "1984")
+        #expect(facts.first { $0.label == "UNESCO World Heritage" }?.value == "1984")
     }
 
     @Test func metricAreaIsGroupedWithUnit() throws {

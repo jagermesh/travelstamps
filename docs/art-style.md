@@ -4,7 +4,7 @@ Everything visual is **ours**: drawn in code (SwiftUI `Canvas` / `Shape`) or as 
 
 ## Mood
 
-A personal atlas and collection of travel postcards. Deep forest-graphite in dark appearance, cool light surfaces in light appearance, blue accents, and calm, crisp typography. Art is the hero: original AI-generated painterly landscape postcards with brush texture, atmospheric depth, region-appropriate natural tones, and generous negative space. The native vector fallback uses flat, layered shapes without gradients or noisy outlines. Neither source dims artwork for unvisited places.
+A personal atlas and collection of travel postcards. Deep navy-graphite in dark appearance, cool light surfaces in light appearance, blue accents, and calm, crisp typography. Art is the hero: original AI-generated painterly landscape postcards with brush texture, atmospheric depth, region-appropriate natural tones, and generous negative space. The native vector fallback uses flat, layered shapes without gradients or noisy outlines. Neither source dims artwork for unvisited places.
 
 ## Palette
 
@@ -12,17 +12,25 @@ All UI and native drawing colors are tokens in `Theme.swift`; never hard-code he
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `canvas` | #EEF2EC | #0D1919 | background |
-| `surface` | #FFFFFF | #192C28 | cards, rows |
-| `ink` | #14231A | #F1F5EE | primary text |
-| `slate` | #52665D | #A6B9B3 | secondary text |
-| `line` | #D8E2D7 | #30443C | dividers, tracks |
-| `accent` / `forest` | #2B6CB0 | #8CCBFF | app accent, actions (blue in both themes; same blue as visited map markers) |
-| `actionFill` | #1F4E8C | #1F4E8C | solid fills for primary buttons, selected chips, the Map card capsule and the shared Visited badge (0.96 opacity on art); white text (8.3:1). Map visited markers keep #2B6CB0 / #8CCBFF |
-| `groupNational` | #355C8C text, #3F6C9E fill (white on it) | #9DBBDC | National (muted blue) |
-| `groupNature` | #2E6764 text, #3E7B78 fill (white on it) | #8CC0BC | Nature & Protected (muted teal) |
-| `groupRegional` | #62568A text, #6E6296 fill (white on it) | #B8AED8 | Regional (muted violet) |
-| `groupLandmark` | #765F2B text, #A98A3F fill (dark ink on it) | #DCC285 | Landmarks (muted gold) |
+| `canvas` | #EEF2F8 | #0A1018 | background |
+| `surface` | #FFFFFF | #141D2A | cards, rows |
+| `ink` | #0E1B33 | #EEF3FA | primary text |
+| `slate` | #4B5C73 | #9FAEC4 | secondary text |
+| `line` | #D6DEEA | #263449 | dividers, tracks |
+| `accent` / `forest` | #2B6CB0 | #8CCBFF | app accent, actions (blue in both themes) |
+| `actionFill` | #1F4E8C | #1F4E8C | solid fills for primary buttons, selected chips, the Map card capsule and the shared Visited badge (0.96 opacity on art); white text (8.3:1). |
+| `mapVisited` | #5AB0FF | #5AB0FF | visited map markers (22 pt pin with a white ring and check) and the Map legend swatch; brighter than `accent` for contrast on the dark map. Unvisited places are 8 pt `slate` dots |
+| `dangerFill` | #B03B3B | #B03B3B | removal confirmations (visit chip prompt, place-page bar); white text |
+| `chipScrim` | #0A1429 at 50% | clear | darkening over the frosted "Mark as visited" chip in light mode, so its white label is legible on pale art |
+| `cardScrim` | #F5F8FC | #0A0F1A | Map card scrim under its theme-coloured text (`ink`, `slate`) |
+| `bannerSurface`, `bannerBlue`, `bannerGold` | fixed | fixed | milestone banner surface, ring and icon tints |
+| `groupNational` | #355C8C text, #3F6C9E fill (white on it) | #9DBBDC | National parks, symbol `tree` (muted blue) |
+| `groupNature` | #2F7391 text, #3E86A6 fill (white on it) | #8EC3DB | Nature reserves, `pawprint` (steel blue) |
+| `groupRegional` | #62568A text, #6E6296 fill (white on it) | #B8AED8 | State and regional parks, `tent` (muted violet) |
+| `groupLandmark` | #7A6A55 text, #8C7B65 fill (white on it) | #D2C3A8 | Landmarks, `mappin.and.ellipse` (stone) |
+| `groupWorldHeritage` | #4C5BAE | #A9B4F0 | Heritage sites (display name; raw value `worldHeritage`; plain words only, no UNESCO emblem; the place page still names the designation "UNESCO World Heritage"), `globe.europe.africa` (indigo) |
+| `groupHistoric` | #84507F | #D3A6CE | Historic sites, `building.columns` (mauve) |
+| | | | The six `PlaceGroup` colours are used by the Journey rings, Explore rows and chips; no green, amber or red. |
 | `danger` / `coral` | #9E4946 | #FF9E9A | errors and destructive actions only; never a group colour |
 | `paper` / `paperInk` / `paperSlate` / `paperLine` | #E8EFEB / #243F35 / #516C60 / #BACBC0 | same | passport pages and stamp background |
 | `art*` | natural fixed palette | same | native fallback artwork |
@@ -151,3 +159,15 @@ Use standard system typography with Dynamic Type for UI; artwork, including stam
 - Masters (print quality) live in `Art/places/` and `Art/generic/`; never edit them for the app.
 - The app bundles compressed copies: `Scripts/optimize_art.py` writes HEIC (max width 1600 px, quality 80) into `Roampass/Resources/PlaceArt/` (same structure and base names). It runs automatically from `Scripts/generate_project.py` and `Scripts/check.sh`, and is idempotent.
 - Never edit `Roampass/Resources/PlaceArt/` by hand; it is regenerated and orphaned files are removed. `Art/` is not part of the app target.
+
+## Awards
+
+Medals (shown to the user as "badges", first segment "Badges") are drawn on the Awards tab (screen title "Awards & Progress"): earned = filled 16% tint disc with a 4 pt ring in the series colour and an SF Symbol; the next, locked medal = dashed `line` ring and a grey symbol with "N of M" under it. Series colours reuse existing tokens (`awardPlaces` = `accent`, `awardCountries` = `groupNature` cyan, `awardContinents` = `groupRegional` violet; "firsts" use their `PlaceGroup` colour). Symbols: places `mappin` (1), `mappin.and.ellipse` (up to 10), `star.fill` (up to 100), `trophy.fill`; countries `flag.fill`; continents `globe.europe.africa`; firsts the group symbol (`mountain.2`, `tree`, `pawprint`, `globe.europe.africa`, `building.columns`, `mappin.and.ellipse`). No green, amber or red.
+
+Interest group tokens (light / dark): `groupLighthouses` #2C5F9E / #8FB6E8, `groupCastles` #6B4F9A / #C1A9E6, `groupMountains` #3A6E86 / #9CCADF, `groupDive` #2A7A8C / #86D0DE, `groupCaves` #56637A / #B7C3D6, `groupCapitals` #84489A / #D9A6EA, `groupCities` #3F5F8F / #A3BCE0 (blue, violet, cyan and slate families; no green, amber or red). Symbols: `light.beacon.max`, `shield` (castles), `mountain.2`, `water.waves`, `circle.dotted`, `building.2` (capitals), `building.2.crop.circle` (iconic cities). Later interests (light / dark; muted, no green, red or amber): `groupBeaches` #978455 / #E0D199 (sand, `beach.umbrella`), `groupSki` #5B7FA6 / #B5CDE6 (icy blue, `figure.skiing.downhill`), `groupSacred` #8E6470 / #DDB8C2 (rose-grey, `moon.stars`), `groupAirports` #4A6572 / #AFC4CF (steel slate, `airplane`), `groupEntertainment` #6C5BA8 / #C4BBF0 (periwinkle, `ticket`), `groupZoos` #7E6A5A / #D0BFAF (taupe, `hare`). Every group has its own symbol: national parks `tree`, state and regional `tent`, nature reserves `pawprint`, UNESCO World Heritage `globe.europe.africa`, historic sites `building.columns`, landmarks `mappin.and.ellipse`. Interest medals use the group colour and symbol.
+
+Explore "Explore by category" (and the Awards rings) list only groups with more than one place in the current scope; smaller groups are left out even if visited. Up to five groups are one-column rows (emblem, title, progress bar, "N of M visited"). With more than five (and not at accessibility text sizes) the same content becomes compact two-column plates in a `Grid` spaced by `ScopeLayout.spacing`: emblem on top, title below (up to three lines, never truncated), progress bar and caption at the bottom, equal heights per row, an odd last plate sits left. Accessibility label stays "Title, X of Y visited".
+
+Awards > Progress rings show only groups with more than one place in scope AND at least one visited place there (they ignore the Settings group switches); Explore plates show only the enabled groups.
+
+Awards tab display rules: a badge series appears only once its first badge is earned (earned badges, then the single dashed next badge at the end of the flat grid); series with nothing earned are hidden. When a segment has nothing to show it uses one centred empty state (`EmptyStateView`: 56 pt `slate` symbol, title, one secondary line, about 55% of the height): Badges `rosette` "No badges yet" (a second line names the badge categories: national parks, heritage sites, castles and so on), Progress `chart.pie` "No progress yet" ("Nothing visited here yet" in a country scope when visits exist elsewhere; the scope switcher stays on top), Activity `clock.arrow.circlepath` "No activity yet".

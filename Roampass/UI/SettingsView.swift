@@ -4,11 +4,18 @@ struct SettingsView: View {
     let catalog: Catalog
     @Environment(AppSettings.self) private var settings
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppRouter.self) private var router
 
     private var iCloudSignedIn: Bool { FileManager.default.ubiquityIdentityToken != nil }
 
+    /// All groups, alphabetical by display title (the stored and enum order are unchanged).
+    private var sortedGroups: [PlaceGroup] {
+        PlaceGroup.allCases.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+    }
+
     var body: some View {
         NavigationStack {
+            ScrollViewReader { proxy in
             Form {
                 Section("Home country") {
                     Picker("Home country", selection: Binding(
@@ -19,6 +26,23 @@ struct SettingsView: View {
                         }
                     }
                 }.listRowBackground(Theme.surface)
+                Section {
+                    ForEach(sortedGroups, id: \.self) { group in
+                        Toggle(isOn: Binding(
+                            get: { settings.enabledGroups.contains(group) },
+                            set: { settings.setGroup(group, enabled: $0) })) {
+                            HStack(spacing: 12) {
+                                Image(systemName: group.symbol).foregroundStyle(Theme.color(for: group))
+                                    .frame(width: 28).accessibilityHidden(true)
+                                Text(group.title)
+                            }
+                        }
+                            .accessibilityLabel(group.title)
+                            // The scroll target is the first row: a header cannot be aligned reliably under the bar.
+                            .id(group == sortedGroups.first ? "interests" : group.rawValue)
+                    }
+                } header: { Text("Interests") } footer: { Text("Choose which places appear in your lists and on the map. Badges and progress always count everything you visit.") }
+                .listRowBackground(Theme.surface)
                 Section("iCloud") {
                     switch settings.persistence {
                     case .cloudKit:
@@ -50,13 +74,22 @@ struct SettingsView: View {
                         .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
                 }.listRowBackground(Theme.surface)
             }
-            .listRowBackground(Theme.surface)
             .scrollContentBackground(.hidden)
             .task { await settings.refreshAccountStatus() }
             .background(Theme.canvas)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .onAppear {
+                guard router.settingsScrollsToInterests else { return }
+                router.settingsScrollsToInterests = false
+                // Wait one layout pass so the section positions are known; the y anchor leaves room for the header above the first row.
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(250))
+                    proxy.scrollTo("interests", anchor: UnitPoint(x: 0.5, y: 0.17))
+                }
+            }
+            }
         }
     }
 }

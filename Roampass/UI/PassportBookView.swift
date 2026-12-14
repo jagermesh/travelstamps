@@ -10,12 +10,14 @@ struct PassportView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var entities: [VisitEntity]
 
+    private struct BuildKey: Hashable { let keys: Set<VisitKey>; let home: String }
     @State private var book: PassportBook?
     @State private var currentPage: String?
 
     var body: some View {
         let visits = resolvedVisits(entities)
         let keys = Set(visits.values.map(\.key))
+        let home = settings.homeCountry(in: catalog)
         NavigationStack {
             VStack(spacing: 12) {
                 PersistenceWarning(mode: settings.persistence)
@@ -46,11 +48,11 @@ struct PassportView: View {
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
         }
         // Pages are rebuilt off-main whenever the set of visits (or a visit date) changes.
-        .task(id: keys) {
+        .task(id: BuildKey(keys: keys, home: home)) {
             let catalog = catalog
             let list = Array(visits.values)
             let result = await Task.detached(priority: .userInitiated) {
-                PassportPages.build(visits: list, catalog: catalog)
+                PassportPages.build(visits: list, catalog: catalog, homeCountry: home)
             }.value
             if !Task.isCancelled { book = result }
         }
@@ -77,7 +79,8 @@ struct PassportView: View {
                 LazyHStack(spacing: 0) {
                     ForEach(Array(pages.enumerated()), id: \.element.id) { index, page in
                         PassportPageView(page: page, number: index + 1, total: pages.count, catalog: catalog, visits: visits)
-                            .padding(.horizontal, 4)
+                            // Room for the page shadow: the scroll views clip it otherwise (a grey strip in light mode).
+                            .padding(.horizontal, 12).padding(.vertical, 12)
                             .containerRelativeFrame(.horizontal)
                             .id(page.id)
                             .scrollTransition(axis: .horizontal) { content, phase in

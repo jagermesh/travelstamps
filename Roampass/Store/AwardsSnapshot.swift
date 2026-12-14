@@ -1,0 +1,51 @@
+import Foundation
+
+/// Everything the Awards screen shows, computed once per input change off the main thread.
+struct AwardsSnapshot: Sendable {
+    struct Input: Hashable, Sendable {
+        var scope: Scope
+        /// The real Home country (primary-country rule for medals and the journal).
+        var home: String
+        /// The country the Progress rings are scoped to (Home, or the chosen country).
+        var progressHome: String
+        var keys: Set<VisitKey>
+        var interests: Set<Interest> = []
+        var hiddenBase: Set<PlaceGroup> = []
+    }
+    struct Month: Identifiable, Sendable {
+        let id: String      // "2026-11"
+        let title: String   // "November 2026"
+        let events: [ActivityEvent]
+    }
+
+    var input: Input
+    var awards: [AwardSeriesResult]
+    var groups: [GroupProgress]
+    var months: [Month]
+    var hasVisits: Bool
+
+    static func compute(_ input: Input, visits: [Visit], catalog: Catalog) -> AwardsSnapshot {
+        let awards = Awards.compute(visits: visits, catalog: catalog, homeCountry: input.home, interests: input.interests,
+                                     hiddenBase: input.hiddenBase)
+        let events = ActivityJournal.build(visits: visits, catalog: catalog, homeCountry: input.home, interests: input.interests,
+                                         hiddenBase: input.hiddenBase)
+        let summary = Progress.summary(catalog: catalog, visits: visits, scope: input.scope, homeCountry: input.progressHome, interests: input.interests,
+                                       hiddenBase: input.hiddenBase)
+        let calendar = Calendar.current
+        let formatter = DateFormatter()
+        formatter.setLocalizedDateFormatFromTemplate("MMMM yyyy")
+        var months: [Month] = []
+        var current: (key: String, title: String, events: [ActivityEvent])?
+        for e in events {
+            let c = calendar.dateComponents([.year, .month], from: e.date)
+            let key = "\(c.year ?? 0)-\(c.month ?? 0)"
+            if current?.key != key {
+                if let done = current { months.append(Month(id: done.key, title: done.title, events: done.events)) }
+                current = (key, formatter.string(from: e.date), [])
+            }
+            current?.events.append(e)
+        }
+        if let done = current { months.append(Month(id: done.key, title: done.title, events: done.events)) }
+        return AwardsSnapshot(input: input, awards: awards, groups: summary.groups, months: months, hasVisits: !events.isEmpty)
+    }
+}

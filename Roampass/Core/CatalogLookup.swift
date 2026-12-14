@@ -20,6 +20,35 @@ struct CatalogLookup: Sendable {
     private let featByKind: [PlaceKind: [Int32]]
     private let featByCountry: [String: [Int32]]
     private let featByCountryKind: [String: [PlaceKind: [Int32]]]
+    /// Group buckets, same shapes (a group is a subset of a kind, so they are built in the same pass).
+    private let byGroup: [PlaceGroup: [Int32]]
+    private let byCountryGroup: [String: [PlaceGroup: [Int32]]]
+    private let featByGroup: [PlaceGroup: [Int32]]
+    private let featByCountryGroup: [String: [PlaceGroup: [Int32]]]
+
+    /// Buckets for a non-empty interest set, built on first use from the base buckets and kept (one filter pass each).
+    private let cache = BucketCache()
+
+    private struct BucketKey: Hashable {
+        let home: String?          // nil = worldwide
+        let group: PlaceGroup?
+        let kind: PlaceKind?
+        let featuredOnly: Bool
+        let interests: Set<Interest>
+        let hiddenBase: Set<PlaceGroup>
+    }
+
+    private final class BucketCache: @unchecked Sendable {
+        private let lock = NSLock()
+        private var store: [BucketKey: [Int32]] = [:]
+        func value(_ key: BucketKey, build: () -> [Int32]) -> [Int32] {
+            lock.lock(); defer { lock.unlock() }
+            if let v = store[key] { return v }
+            let v = build()
+            store[key] = v
+            return v
+        }
+    }
 
     enum Bucket {
         case all
@@ -27,6 +56,7 @@ struct CatalogLookup: Sendable {
     }
 
     private static let none = Bucket.positions([])
+    private static let baseSet = Set(PlaceGroup.baseGroups)
 
     init(places: [Place]) {
         var rows: [(place: Place, key: String, region: String)] = []
@@ -53,6 +83,10 @@ struct CatalogLookup: Sendable {
         var featByKind: [PlaceKind: [Int32]] = [:]
         var featByCountry: [String: [Int32]] = [:]
         var featByCountryKind: [String: [PlaceKind: [Int32]]] = [:]
+        var byGroup: [PlaceGroup: [Int32]] = [:]
+        var byCountryGroup: [String: [PlaceGroup: [Int32]]] = [:]
+        var featByGroup: [PlaceGroup: [Int32]] = [:]
+        var featByCountryGroup: [String: [PlaceGroup: [Int32]]] = [:]
         for (i, row) in rows.enumerated() {
             let pos = Int32(i)
             sorted.append(row.place)
@@ -60,17 +94,22 @@ struct CatalogLookup: Sendable {
             bytes.append(contentsOf: row.key.utf8)
             regionStarts.append(Int32(regionBytes.count))
             regionBytes.append(contentsOf: row.region.utf8)
+            let group = row.place.group
             byKind[row.place.kind, default: []].append(pos)
+            byGroup[group, default: []].append(pos)
             if row.place.isFeatured {
                 featAll.append(pos)
                 featByKind[row.place.kind, default: []].append(pos)
+                featByGroup[group, default: []].append(pos)
             }
             for code in Set(row.place.countryCodes) {
                 byCountry[code, default: []].append(pos)
                 byCountryKind[code, default: [:]][row.place.kind, default: []].append(pos)
+                byCountryGroup[code, default: [:]][group, default: []].append(pos)
                 if row.place.isFeatured {
                     featByCountry[code, default: []].append(pos)
                     featByCountryKind[code, default: [:]][row.place.kind, default: []].append(pos)
+                    featByCountryGroup[code, default: [:]][group, default: []].append(pos)
                 }
             }
         }
@@ -92,6 +131,10 @@ struct CatalogLookup: Sendable {
         self.featByKind = featByKind
         self.featByCountry = featByCountry
         self.featByCountryKind = featByCountryKind
+        self.byGroup = byGroup
+        self.byCountryGroup = byCountryGroup
+        self.featByGroup = featByGroup
+        self.featByCountryGroup = featByCountryGroup
     }
 
     /// Same result as `Catalog.fold`, with an ASCII shortcut.
@@ -106,7 +149,40 @@ struct CatalogLookup: Sendable {
         return ascii ? String(decoding: out, as: UTF8.self) : Catalog.fold(s)
     }
 
-    func bucket(scope: Scope, home: String, kind: PlaceKind?, featuredOnly: Bool = false) -> Bucket {
+    /// Positions of the scope's places, ascending (all non-retired places worldwide, or those listing `home`).
+    private func scopePositions(_ scope: Scope, _ home: String) -> [Int32] {
+        scope == .global ? Array(sorted.indices.map { Int32($0) }) : (byCountry[home] ?? [])
+    }
+
+    /// Shown-predicate bucket for a non-empty interest set (kind variant). Featured-only keeps featured places and the
+    /// enabled interests' places; otherwise every place.
+    private func interestBucket(scope: Scope, home: String, kind: PlaceKind?, featuredOnly: Bool, interests: Set<Interest>,
+                                hiddenBase: Set<PlaceGroup>) -> [Int32] {
+        let key = BucketKey(home: scope == .home ? home : nil, group: nil, kind: kind, featuredOnly: featuredOnly, interests: interests, hiddenBase: hiddenBase)
+        return cache.value(key) {
+            let base: [Int32]
+            if let kind {
+                base = scope == .global ? (byKind[kind] ?? []) : (byCountryKind[home]?[kind] ?? [])
+            } else {
+                base = scopePositions(scope, home)
+            }
+            return featuredOnly ? base.filter { sorted[Int($0)].isShown(enabled: interests, hiddenBase: hiddenBase) } : base
+        }
+    }
+
+    /// An interest group holds every place of the scope that carries the interest (any featured flag); cached per interest.
+    private func interestGroupBucket(scope: Scope, home: String, interest: Interest) -> [Int32] {
+        let key = BucketKey(home: scope == .home ? home : nil, group: PlaceGroup(rawValue: interest.rawValue), kind: nil,
+                            featuredOnly: false, interests: [interest], hiddenBase: [])
+        return cache.value(key) { scopePositions(scope, home).filter { sorted[Int($0)].interests.contains(interest) } }
+    }
+
+    func bucket(scope: Scope, home: String, kind: PlaceKind?, featuredOnly: Bool = false, interests: Set<Interest> = [],
+                hiddenBase: Set<PlaceGroup> = []) -> Bucket {
+        let hiddenBase = featuredOnly ? hiddenBase.intersection(Self.baseSet) : []
+        if !interests.isEmpty || !hiddenBase.isEmpty {
+            return .positions(interestBucket(scope: scope, home: home, kind: kind, featuredOnly: featuredOnly, interests: interests, hiddenBase: hiddenBase))
+        }
         if featuredOnly {
             switch (scope, kind) {
             case (.global, nil): return .positions(featAll)
@@ -123,7 +199,36 @@ struct CatalogLookup: Sendable {
         }
     }
 
-    func count(scope: Scope, home: String, kind: PlaceKind, featuredOnly: Bool = false) -> Int {
+    /// Membership bucket of a group. A base group holds its places (featured ones only when `featuredOnly`, and none when
+    /// the group is hidden); an interest group holds every place carrying that interest while the interest is enabled.
+    /// A place may be in several groups.
+    func bucket(scope: Scope, home: String, group: PlaceGroup, featuredOnly: Bool = false, interests: Set<Interest> = [],
+                hiddenBase: Set<PlaceGroup> = []) -> Bucket {
+        if let interest = group.interest {
+            return interests.contains(interest) ? .positions(interestGroupBucket(scope: scope, home: home, interest: interest)) : Self.none
+        }
+        if featuredOnly && hiddenBase.contains(group) { return Self.none }
+        switch (scope, featuredOnly) {
+        case (.global, false): return .positions(byGroup[group] ?? [])
+        case (.home, false): return .positions(byCountryGroup[home]?[group] ?? [])
+        case (.global, true): return .positions(featByGroup[group] ?? [])
+        case (.home, true): return .positions(featByCountryGroup[home]?[group] ?? [])
+        }
+    }
+
+    func count(scope: Scope, home: String, group: PlaceGroup, featuredOnly: Bool = false, interests: Set<Interest> = [],
+                hiddenBase: Set<PlaceGroup> = []) -> Int {
+        if case .positions(let p) = bucket(scope: scope, home: home, group: group, featuredOnly: featuredOnly,
+                                           interests: interests, hiddenBase: hiddenBase) { return p.count }
+        return 0
+    }
+
+    func count(scope: Scope, home: String, kind: PlaceKind, featuredOnly: Bool = false, interests: Set<Interest> = [],
+                hiddenBase: Set<PlaceGroup> = []) -> Int {
+        let hiddenBase = featuredOnly ? hiddenBase.intersection(Self.baseSet) : []
+        if !interests.isEmpty || !hiddenBase.isEmpty {
+            return interestBucket(scope: scope, home: home, kind: kind, featuredOnly: featuredOnly, interests: interests, hiddenBase: hiddenBase).count
+        }
         switch (scope, featuredOnly) {
         case (.global, false): return byKind[kind]?.count ?? 0
         case (.home, false): return byCountryKind[home]?[kind]?.count ?? 0
@@ -140,7 +245,7 @@ struct CatalogLookup: Sendable {
             case .positions(let ps): return ps.map { sorted[Int($0)] }
             }
         }
-        if needle.contains(0) { return [] }
+        if needle.contains(0) || needle.contains(0x1F) { return [] }
         let byName = CatalogLookup.hits(buffer: bytes, starts: starts, needle: needle)
         let byRegion = CatalogLookup.hits(buffer: regionBytes, starts: regionStarts, needle: needle)
         // Union of two ascending position lists.
@@ -215,14 +320,16 @@ struct CatalogLookup: Sendable {
     }
 
     /// Most popular places of the bucket's scope / kind, skipping `excluding`, up to `limit`.
-    func popular(scope: Scope, home: String, kind: PlaceKind?, limit: Int, excluding: Set<String>) -> [Place] {
+    func popular(scope: Scope, home: String, kind: PlaceKind?, limit: Int, excluding: Set<String>,
+                 interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place] {
         guard limit > 0 else { return [] }
         var result: [Place] = []
         for pos in popOrder {
             let p = sorted[Int(pos)]
             if let kind, p.kind != kind { continue }
+            // Deliberately duplicated for speed; must stay identical to the `Catalog.places(in:)` scope semantics.
             if scope == .home && !p.countryCodes.contains(home) { continue }
-            if !p.isFeatured || excluding.contains(p.id) { continue }
+            if !p.isShown(enabled: interests, hiddenBase: hiddenBase) || excluding.contains(p.id) { continue }
             result.append(p)
             if result.count == limit { break }
         }

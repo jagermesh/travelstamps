@@ -46,7 +46,6 @@ struct PlaceCard: View {
                     Text(place.name)
                         .font(.title2.bold())
                         .foregroundStyle(Theme.ink)
-                        
                         .fixedSize(horizontal: false, vertical: true)
                     Text(country)
                         .font(.caption).foregroundStyle(Theme.slate)
@@ -85,18 +84,21 @@ struct ListedPlaceCard: View {
     let visits: [String: Visit]
     let catalog: Catalog
     @Environment(VisitStore.self) private var store
+    @Environment(AppSettings.self) private var settings
     @Environment(MarkMoment.self) private var moment: MarkMoment?
-    @MainActor private static var lastMark = Date.distantPast
+    @State private var lastMark = Date.distantPast
 
     var body: some View {
-        PlaceCard(place: place, country: place.locationLine(in: catalog), visit: visits[place.id]) {
-            // Suggestion lists swap in the next card under the finger: a quick second tap must not mark that one too.
+        PlaceCard(place: place, country: place.locationLine(in: catalog, home: settings.homeCountry(in: catalog)), visit: visits[place.id]) {
+            // Guards a double delivery of the same confirmation; the chip is keyed by place, so a list that swaps in
+            // another card cannot carry this prompt over to it.
             let now = Date()
-            guard now.timeIntervalSince(Self.lastMark) > 0.8 else { return }
-            Self.lastMark = now
+            guard now.timeIntervalSince(lastMark) > 0.8 else { return }
+            lastMark = now
             let before = store.visitedPlaceIDs()  // lists such as Suggested places carry no visits of their own
-            if let moment { moment.mark(place, visitedBefore: before, catalog: catalog, store: store, stamp: false) }
+            if let moment { moment.mark(place, visitedBefore: before, catalog: catalog, home: settings.homeCountry(in: catalog), store: store, stamp: false) }
             else { store.markVisited(placeID: place.id) }
+            UIAccessibility.post(notification: .announcement, argument: "Marked as visited")
         } onRemove: {
             store.unmark(placeID: place.id)
         }
@@ -119,22 +121,17 @@ struct PlaceList: View {
     }
 }
 
-/// Small category emblem used in the Home directory, never as a substitute for place art.
+/// Small category emblem used in the Explore directory, never as a substitute for place art.
 struct GroupEmblem: View {
-    let kind: PlaceKind
-    private var biome: Biome {
-        switch kind {
-        case .national: return .mountain
-        case .regional: return .forest
-        case .protected: return .lake
-        case .landmark: return .monument
-        }
-    }
+    let group: PlaceGroup
 
     var body: some View {
-        BiomeGlyph(biome: biome, color: Theme.color(for: kind))
-            .padding(8).frame(width: 40, height: 40)
-            .background(Theme.color(for: kind).opacity(0.13), in: RoundedRectangle(cornerRadius: 12))
+        Image(systemName: group.symbol)
+            .font(.system(size: 18, weight: .semibold))
+            .foregroundStyle(Theme.color(for: group))
+            .frame(width: 40, height: 40)
+            .background(Theme.color(for: group).opacity(0.13), in: RoundedRectangle(cornerRadius: 12))
+            .accessibilityHidden(true)
     }
 }
 
@@ -193,18 +190,6 @@ struct FlowLayout: Layout {
 }
 
 
-// Match corresponding text rows across a grid or shelf. Accessible text sizes can expand.
-extension View {
-    @ViewBuilder func reservedCardLines(_ lines: Int, compact: Bool) -> some View {
-        if compact {
-            self.lineLimit(lines, reservesSpace: true)
-        } else {
-            self.lineLimit(nil)
-        }
-    }
-}
-
-
 /// Which `VisitChip` is showing its inline confirmation. Only one at a time: opening another collapses the previous.
 @MainActor @Observable
 final class MarkConfirmCenter {
@@ -214,7 +199,7 @@ final class MarkConfirmCenter {
 
 /// The top-right chip of art (listing cards and the Map card), the one place a visit is marked or removed from a card.
 /// Unvisited: a blur "Mark as visited" capsule. Visited: the solid blue `VisitedBadge`. Tapping either morphs it in place into
-/// an inline "Yes | No" prompt (dark blue to mark, muted red to remove); only "Yes" acts. "No", a 4 s timeout, scrolling away or
+/// an inline "Yes | No" prompt (dark blue to mark, muted red to remove); only "Yes" acts. "No", a 4 s timeout (longer with VoiceOver, Switch Control or accessibility text sizes), scrolling away or
 /// leaving the screen collapse it with no change.
 struct VisitChip: View {
     let placeName: String
@@ -230,7 +215,6 @@ struct VisitChip: View {
 
     private let center = MarkConfirmCenter.shared
     private let icon = Image(systemName: "mappin.and.ellipse")
-    private static let removeRed = Color(red: 0.69, green: 0.23, blue: 0.23)
     private var confirming: Bool { center.activeID == id }
 
     var body: some View {
@@ -247,7 +231,10 @@ struct VisitChip: View {
             guard confirming else { return }
             let text = visited ? "Remove \(placeName) from visited? Yes or No" : "Mark \(placeName) as visited? Yes or No"
             UIAccessibility.post(notification: .announcement, argument: text)
-            try? await Task.sleep(for: .seconds(4))
+            // Longer for people who need more time: assistive technology or accessibility text sizes.
+            let assistive = UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning
+            let seconds: Double = assistive ? 15 : (dynamicTypeSize.isAccessibilitySize ? 12 : 4)
+            try? await Task.sleep(for: .seconds(seconds))
             if !Task.isCancelled, confirming { center.activeID = nil }
         }
     }
@@ -308,7 +295,7 @@ struct VisitChip: View {
     private var prompt: some View {
         let long = visited ? "Remove visit?" : "Mark as visited?"
         let short = visited ? "Remove?" : "Mark?"
-        let tint: Color = visited ? Self.removeRed : Theme.actionFill.opacity(0.9)
+        let tint: Color = visited ? Theme.dangerFill : Theme.actionFill.opacity(0.9)
         let yes = choice("Yes", label: visited ? "Yes, remove \(placeName) from visited" : "Yes, mark \(placeName) as visited", confirm: true)
         let no = choice("No", label: "No", confirm: false)
         return ViewThatFits(in: .horizontal) {
@@ -363,6 +350,7 @@ private struct BlurChrome<S: InsettableShape>: ViewModifier {
                 else if reduceTransparency { shape.fill(tint.map { _ in Theme.actionFill } ?? Color(white: 0.18)) }
                 else {
                     shape.fill(.ultraThinMaterial)
+                    if tint == nil { shape.fill(Theme.chipScrim) }
                     if let tint { shape.fill(tint) }
                 }
             }

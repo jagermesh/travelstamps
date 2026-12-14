@@ -1,0 +1,178 @@
+import Testing
+import Foundation
+@testable import RoampassCore
+
+/// `GenericArtChoice.pick(for:available:)`: skyscrapers get the "skyscraper" art category, everything else
+/// keeps using its biome. Catalog subtypes are lowercase snake case, so matching is exact.
+struct SkyscraperArtTests {
+    private func place(_ id: String, subtype: String = "skyscraper", biome: String = "city",
+                       lat: Double = 40) throws -> Place {
+        let json = "{\"id\":\"\(id)\",\"name\":\"N \(id)\",\"countryCodes\":[\"US\"],\"kind\":\"landmark\","
+            + "\"subtype\":\"\(subtype)\",\"biome\":\"\(biome)\",\"latitude\":\(lat),\"longitude\":0}"
+        return try #require(try TestFixtures.catalog(places: [json]).places.first)
+    }
+
+    private func sky(_ climates: [Climate], variants: [Int] = [1, 2, 3]) -> [String: [Int]] {
+        Dictionary(uniqueKeysWithValues: climates.map { ("skyscraper_\($0.rawValue)", variants) })
+    }
+
+    private static let lat: [Climate: Double] = [.polar: 80, .boreal: 55, .temperate: 40, .subtropical: 30, .tropical: 10]
+
+    @Test(arguments: [Climate.boreal, .temperate, .subtropical, .tropical, .polar])
+    func skyscraperPicksSkyscraperCategoryWithExactClimate(_ c: Climate) throws {
+        let p = try place("wd:Q1", lat: Self.lat[c]!)
+        #expect(p.climate == c)
+        var avail = sky(Climate.allCases, variants: [4, 5])
+        avail["city_\(c.rawValue)"] = [9]
+        let r = try #require(GenericArtChoice.pick(for: p, available: avail))
+        #expect(r.biome == "skyscraper")
+        #expect(r.climate == c)
+        #expect([4, 5].contains(r.variant))
+    }
+
+    @Test func southernHemisphereLatitudeUsesAbsoluteValue() throws {
+        let p = try place("wd:Q2", lat: -33.9)
+        let r = try #require(GenericArtChoice.pick(for: p, available: sky(Climate.allCases)))
+        #expect(r.climate == .subtropical)
+    }
+
+    @Test func polarSkyscraperFallsBackToNearestClimate() throws {
+        let p = try place("wd:Q3", lat: 80)
+        // Real art has no polar skyscrapers: boreal is nearest.
+        #expect(GenericArtChoice.pick(for: p, available: sky([.boreal, .temperate, .subtropical, .tropical]))?.climate == .boreal)
+        #expect(GenericArtChoice.pick(for: p, available: sky([.temperate, .tropical]))?.climate == .temperate)
+        #expect(GenericArtChoice.pick(for: p, available: sky([.tropical]))?.climate == .tropical)
+    }
+
+    @Test func equidistantFallbackGoesToTheClimateNearerTemperate() throws {
+        // Wanted boreal; polar and temperate are both one step away: temperate is nearer temperate.
+        let boreal = try place("wd:Q4", lat: 55)
+        #expect(GenericArtChoice.pick(for: boreal, available: sky([.polar, .temperate]))?.climate == .temperate)
+        // Wanted subtropical; temperate and tropical: temperate.
+        let subtropical = try place("wd:Q5", lat: 30)
+        #expect(GenericArtChoice.pick(for: subtropical, available: sky([.temperate, .tropical]))?.climate == .temperate)
+    }
+
+    @Test func temperateWithOnlyTheTwoEquidistantNeighboursPicksTheColderOne() throws {
+        let p = try place("wd:Q6", lat: 40)
+        #expect(GenericArtChoice.pick(for: p, available: sky([.boreal, .subtropical]))?.climate == .boreal)
+    }
+
+    @Test func variantIsDeterministicPerIdAndComesFromTheList() throws {
+        let avail = sky([.temperate], variants: [3, 7, 11, 12])
+        let first = try #require(GenericArtChoice.pick(for: try place("wd:Q7"), available: avail))
+        let again = try #require(GenericArtChoice.pick(for: try place("wd:Q7"), available: avail))
+        #expect(first == again)
+        var seen = Set<Int>()
+        for i in 0..<60 {
+            let r = try #require(GenericArtChoice.pick(for: try place("wd:Q\(i)"), available: avail))
+            #expect([3, 7, 11, 12].contains(r.variant))
+            seen.insert(r.variant)
+        }
+        #expect(seen.count > 1)
+    }
+
+    @Test func variantMatchesTheBiomeBasedPickForTheSameId() throws {
+        let avail = sky([.temperate], variants: [1, 2, 3, 4, 5])
+        let p = try place("tsp:abc")
+        let viaPlace = try #require(GenericArtChoice.pick(for: p, available: avail))
+        let viaBiome = try #require(GenericArtChoice.pick(biome: "city", climate: .temperate, placeID: "tsp:abc",
+                                                          available: ["city_temperate": [1, 2, 3, 4, 5]]))
+        #expect(viaPlace.variant == viaBiome.variant)
+    }
+
+    @Test(arguments: ["tower", "landmark", "cathedral"])
+    func nonSkyscraperCityPlacesStillUseTheCityCategory(_ subtype: String) throws {
+        let p = try place("wd:Q8", subtype: subtype, biome: "city")
+        let avail = sky(Climate.allCases).merging(["city_temperate": [2]]) { a, _ in a }
+        let r = try #require(GenericArtChoice.pick(for: p, available: avail))
+        #expect(r.biome == "city")
+        #expect(r.climate == .temperate)
+        #expect(r.variant == 2)
+    }
+
+    @Test(arguments: ["forest", "mountain", "coast", "desert", "canyon"])
+    func otherBiomesAreUnaffected(_ biome: String) throws {
+        let p = try place("wd:Q9", subtype: "national_park", biome: biome)
+        let expected = GenericArtChoice.pick(biome: biome, climate: .temperate, placeID: "wd:Q9",
+                                             available: ["\(biome)_temperate": [1, 2, 3]])
+        let avail = sky(Climate.allCases).merging(["\(biome)_temperate": [1, 2, 3]]) { a, _ in a }
+        #expect(GenericArtChoice.pick(for: p, available: avail) == expected)
+        #expect(expected != nil)
+    }
+
+    @Test func biomeAliasStillWorksThroughTheBiomePick() {
+        // "river" is only an alias in the category table, not a catalog Biome.
+        let r = GenericArtChoice.pick(biome: "river", climate: .temperate, placeID: "x", available: ["canyon_temperate": [1]])
+        #expect(r?.biome == "canyon")
+    }
+
+    @Test(arguments: ["skyscrapers", "Skyscraper", "SKYSCRAPER", "sky_scraper", "skyscraper ", " skyscraper", "skyscraper_tower"])
+    func subtypeMatchingIsExact(_ subtype: String) throws {
+        let p = try place("wd:Q10", subtype: subtype, biome: "city")
+        let avail = sky(Climate.allCases).merging(["city_temperate": [6]]) { a, _ in a }
+        let r = try #require(GenericArtChoice.pick(for: p, available: avail))
+        #expect(r.biome == "city", "subtype '\(subtype)'")
+    }
+
+    @Test func skyscraperWithoutSkyscraperFilesFallsBackToCity() throws {
+        let p = try place("wd:Q11", lat: 10)
+        let avail = ["city_tropical": [1, 2], "forest_tropical": [1]]
+        let r = try #require(GenericArtChoice.pick(for: p, available: avail))
+        #expect(r.biome == "city")
+        #expect(r.climate == .tropical)
+        // City fallback also uses nearest climate.
+        let far = try #require(GenericArtChoice.pick(for: p, available: ["city_temperate": [4]]))
+        #expect(far.biome == "city")
+        #expect(far.climate == .temperate)
+        #expect(far.variant == 4)
+    }
+
+    @Test func emptySkyscraperListsCountAsNoFiles() throws {
+        let p = try place("wd:Q12", lat: 40)
+        let r = try #require(GenericArtChoice.pick(for: p, available: ["skyscraper_temperate": [], "city_temperate": [1]]))
+        #expect(r.biome == "city")
+    }
+
+    @Test func skyscraperFilesInAnyClimateBeatCityFilesInTheExactClimate() throws {
+        let p = try place("wd:Q13", lat: 40)
+        let r = try #require(GenericArtChoice.pick(for: p, available: ["skyscraper_tropical": [1], "city_temperate": [1]]))
+        #expect(r.biome == "skyscraper")
+        #expect(r.climate == .tropical)
+    }
+
+    @Test func noArtForEitherCategoryGivesNil() throws {
+        let p = try place("wd:Q14")
+        #expect(GenericArtChoice.pick(for: p, available: ["forest_temperate": [1], "cave_temperate": [1]]) == nil)
+    }
+
+    @Test func emptyAvailableGivesNil() throws {
+        #expect(GenericArtChoice.pick(for: try place("wd:Q15"), available: [:]) == nil)
+        #expect(GenericArtChoice.pick(for: try place("wd:Q16", subtype: "tower"), available: [:]) == nil)
+        #expect(GenericArtChoice.pick(for: try place("wd:Q17", subtype: "x", biome: "forest"), available: [:]) == nil)
+    }
+
+    @Test func unknownBiomeNonSkyscraperGivesNil() throws {
+        let p = try place("wd:Q18", subtype: "tower", biome: "city")
+        #expect(GenericArtChoice.pick(for: p, available: sky(Climate.allCases)) == nil)
+    }
+
+    // MARK: Real catalog and registry
+
+    @Test func everyBundledSkyscraperResolvesToSkyscraperArt() throws {
+        let catalog = try CatalogDataTests.load()
+        let json = GenericArtNameTests.genericDir.appendingPathComponent("generic.json")
+        let data = try Data(contentsOf: json)
+        struct Entry: Decodable { let biome: String; let climate: String; let file: String }
+        var available: [String: [Int]] = [:]
+        for e in try JSONDecoder().decode([Entry].self, from: data) {
+            let n = try #require(GenericArtName.parse(e.file), Comment(rawValue: "unparseable \(e.file)"))
+            available["\(e.biome)_\(e.climate)", default: []].append(n.variant)
+        }
+        try #require(available.keys.contains { $0.hasPrefix("skyscraper_") }, "no skyscraper art registered")
+        let skyscrapers = catalog.places.filter { !$0.retired && $0.subtype == "skyscraper" }
+        #expect(skyscrapers.count >= 40, "only \(skyscrapers.count) skyscrapers")
+        let bad = skyscrapers.filter { GenericArtChoice.pick(for: $0, available: available)?.biome != "skyscraper" }.map(\.id)
+        #expect(bad.isEmpty, "not resolved to skyscraper art: \(bad.prefix(10)) (\(bad.count))")
+    }
+}

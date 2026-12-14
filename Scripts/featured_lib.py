@@ -65,5 +65,18 @@ def annotate(places, det):
             for p in L[:MIN_GUARANTEE]: p['_feat'] = True
         feat = [p for p in L if p['_feat']]
         if len(feat) > CAP:
-            for p in feat[CAP:]: p['_feat'] = False   # L is score-sorted
+            for p in feat[CAP:]:   # L is score-sorted; World Heritage places always stay featured
+                if p.get('subtype') != 'world_heritage': p['_feat'] = False
+    # A country listed anywhere in countryCodes (not only first) with >= MIN_GUARANTEE places keeps >= MIN_GUARANTEE featured.
+    anywhere = collections.defaultdict(list)
+    for p in places:
+        for c in set(p.get('countryCodes') or []): anywhere[c].append(p)
+    for c, L in anywhere.items():
+        if len(L) >= MIN_GUARANTEE:
+            have = sum(1 for p in L if p['_feat'])
+            if have < MIN_GUARANTEE:
+                for p in sorted(L, key=lambda p: (-p['_score'], -p['_pop'], p['name'], p['id'])):
+                    if have >= MIN_GUARANTEE: break
+                    if not p['_feat']:
+                        p['_feat'] = True; have += 1
     return by

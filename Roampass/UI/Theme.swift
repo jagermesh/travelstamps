@@ -13,13 +13,13 @@ extension Color {
 
 /// Modern Explorer palette. Artwork and stamp inks are fixed so print and screen agree.
 enum Theme {
-    static let canvas = Color(light: 0xEEF2EC, dark: 0x0A1018)
+    static let canvas = Color(light: 0xEEF2F8, dark: 0x0A1018)
     static let surface = Color(light: 0xFFFFFF, dark: 0x141D2A)
-    static let ink = Color(light: 0x14231A, dark: 0xEEF3FA)
-    static let slate = Color(light: 0x52665D, dark: 0x9FAEC4)
-    static let line = Color(light: 0xD8E2D7, dark: 0x263449)
+    static let ink = Color(light: 0x0E1B33, dark: 0xEEF3FA)
+    static let slate = Color(light: 0x4B5C73, dark: 0x9FAEC4)
+    static let line = Color(light: 0xD6DEEA, dark: 0x263449)
     static let accent = Color(light: 0x2B6CB0, dark: 0x8CCBFF)
-    static let forest = Color(light: 0x2C6942, dark: 0x6FD0F0)
+    static let forest = Color(light: 0x2B6CB0, dark: 0x6FD0F0)
     static let ocean = Color(light: 0x286A7B, dark: 0x86A8FF)
     static let violet = Color(light: 0x63558B, dark: 0xC2B0FF)
     static let coral = Color(light: 0x9E4946, dark: 0xFF9E9A)
@@ -77,6 +77,19 @@ enum Theme {
     static let artPine = Color(light: 0x244C46, dark: 0x244C46)
     /// Solid blue for filled chrome (primary buttons, selected chips): white text on it is 8.3:1 in both themes.
     static let actionFill = Color(light: 0x1F4E8C, dark: 0x1F4E8C)
+    /// Muted red fill for removal confirmations (white text on it).
+    static let dangerFill = Color(red: 0.69, green: 0.23, blue: 0.23)  // #B03B3B
+    /// Visited markers on the map and the legend swatch: bright blue in both appearances for contrast on the dark map.
+    static let mapVisited = Color(red: 0.353, green: 0.690, blue: 1.0)  // #5AB0FF
+    /// Map card scrim under its text: near-white in light mode, dark navy in dark mode.
+    static let cardScrim = Color(light: 0xF5F8FC, dark: 0x0A0F1A)
+    /// Darkening laid over the frosted material of the "Mark as visited" chip in light mode, so its white label
+    /// stays legible on pale art; clear in dark mode.
+    static let chipScrim = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .clear : UIColor(red: 0.04, green: 0.08, blue: 0.16, alpha: 0.5) })
+    /// Milestone banner: surface, accent ring and the two icon tints.
+    static let bannerSurface = Color(red: 0.07, green: 0.11, blue: 0.19)
+    static let bannerBlue = Color(red: 0.55, green: 0.80, blue: 1.0)
+    static let bannerGold = Color(red: 0.93, green: 0.78, blue: 0.35)
     static let artEvergreen = Color(light: 0x153A34, dark: 0x153A34)
     static let artWater = Color(light: 0x407E80, dark: 0x407E80)
     static let artBlue = Color(light: 0x436D70, dark: 0x436D70)
@@ -95,13 +108,33 @@ enum Theme {
     // Group colours (UI only). No red, coral, orange or amber: those mean "problem" and are reserved for `danger`.
     // Muted, dusty tones (saturation <= 65%), like a printed map. Dark mode uses soft light tints (<= 40%).
     static let groupNational = Color(light: 0x355C8C, dark: 0x9DBBDC)   // blue
-    static let groupNature = Color(light: 0x2E6764, dark: 0x8CC0BC)     // teal
+    static let groupNature = Color(light: 0x2F7391, dark: 0x8EC3DB)     // steel blue
     static let groupRegional = Color(light: 0x62568A, dark: 0xB8AED8)   // violet
-    static let groupLandmark = Color(light: 0x765F2B, dark: 0xDCC285)   // gold / ochre
+    static let groupLandmark = Color(light: 0x7A6A55, dark: 0xD2C3A8)   // stone
+    static let groupWorldHeritage = Color(light: 0x4C5BAE, dark: 0xA9B4F0) // indigo
+    static let groupHistoric = Color(light: 0x84507F, dark: 0xD3A6CE)   // mauve
     private static let fillNational = Color(light: 0x3F6C9E, dark: 0x9DBBDC)
-    private static let fillNature = Color(light: 0x3E7B78, dark: 0x8CC0BC)
+    private static let fillNature = Color(light: 0x3E86A6, dark: 0x8EC3DB)
     private static let fillRegional = Color(light: 0x6E6296, dark: 0xB8AED8)
-    private static let fillLandmark = Color(light: 0xA98A3F, dark: 0xDCC285)
+    private static let fillLandmark = Color(light: 0x8C7B65, dark: 0xD2C3A8)
+    // Interest groups (UI only): blue, violet, cyan and slate families; no green, amber or red.
+    static let groupLighthouses = Color(light: 0x2C5F9E, dark: 0x8FB6E8)
+    static let groupCastles = Color(light: 0x6B4F9A, dark: 0xC1A9E6)
+    static let groupMountains = Color(light: 0x3A6E86, dark: 0x9CCADF)
+    static let groupDive = Color(light: 0x2A7A8C, dark: 0x86D0DE)
+    static let groupCaves = Color(light: 0x56637A, dark: 0xB7C3D6)
+    static let groupCapitals = Color(light: 0x84489A, dark: 0xD9A6EA)
+    static let groupCities = Color(light: 0x3F5F8F, dark: 0xA3BCE0)
+    static let groupBeaches = Color(light: 0x978455, dark: 0xE0D199)
+    static let groupSki = Color(light: 0x5B7FA6, dark: 0xB5CDE6)
+    static let groupSacred = Color(light: 0x8E6470, dark: 0xDDB8C2)
+    static let groupAirports = Color(light: 0x4A6572, dark: 0xAFC4CF)
+    static let groupEntertainment = Color(light: 0x6C5BA8, dark: 0xC4BBF0)
+    static let groupZoos = Color(light: 0x7E6A5A, dark: 0xD0BFAF)
+    // Award series tints (reuse the existing tokens: blue family, cyan, violet; firsts use their group colour).
+    static let awardPlaces = accent
+    static let awardCountries = groupNature
+    static let awardContinents = groupRegional
     /// Errors and destructive actions only.
     static let danger = coral
 
@@ -112,6 +145,31 @@ enum Theme {
         case .regional: return groupRegional
         case .protected: return groupNature
         case .landmark: return groupLandmark
+        }
+    }
+
+    /// Tint of a `PlaceGroup` (the six group colours).
+    static func color(for group: PlaceGroup) -> Color {
+        switch group {
+        case .nationalParks: return groupNational
+        case .stateAndRegionalParks: return groupRegional
+        case .natureReserves: return groupNature
+        case .worldHeritage: return groupWorldHeritage
+        case .historicSites: return groupHistoric
+        case .landmarks: return groupLandmark
+        case .lighthouses: return groupLighthouses
+        case .castles: return groupCastles
+        case .mountains: return groupMountains
+        case .diveSites: return groupDive
+        case .caves: return groupCaves
+        case .capitals: return groupCapitals
+        case .cities: return groupCities
+        case .beaches: return groupBeaches
+        case .skiResorts: return groupSki
+        case .sacredPlaces: return groupSacred
+        case .airports: return groupAirports
+        case .entertainmentParks: return groupEntertainment
+        case .zoosAndGardens: return groupZoos
         }
     }
 
@@ -127,7 +185,7 @@ enum Theme {
 
     /// Text on `fill(for:)`: white on the dark light-mode fills, dark ink on the gold fill and on all dark-mode fills (>= 5:1).
     static func onFill(for kind: PlaceKind) -> Color {
-        kind == .landmark ? Color(light: 0x14231A, dark: 0x0A1018) : Color(light: 0xFFFFFF, dark: 0x0A1018)
+        Color(light: 0xFFFFFF, dark: 0x0A1018)
     }
 
     /// Stamps are always shown on passport paper; their inks never change with appearance.
@@ -149,11 +207,94 @@ enum Theme {
 extension Place {
     /// The one type label shown everywhere ("National Park", "State Park", ...); falls back to the group name.
     var typeLabel: String {
+        if group == .worldHeritage { return PlaceGroup.worldHeritage.title }
         let subtype = self.subtype.replacingOccurrences(of: "_", with: " ").capitalized
         return subtype.isEmpty ? kind.chipTitle : subtype
     }
     /// The one colour of the type label everywhere; one distinct colour per group.
-    var typeColor: Color { Theme.color(for: kind) }
+    var typeColor: Color { Theme.color(for: group) }
+}
+
+extension GroupProgress {
+    /// The single rule for showing a category plate (Explore) or ring (Awards > Progress): the group must hold more than
+    /// one place in the current scope (`total` is the membership count the plate already uses). A group with one place or
+    /// none is left out, even if visited; the visit stays in badges, Activity and Passport.
+    var isListed: Bool { total > 1 }
+}
+
+extension PlaceGroup {
+    /// Short title (rings, chips, rows).
+    var title: String {
+        switch self {
+        case .nationalParks: return "National parks"
+        case .stateAndRegionalParks: return "State and regional"
+        case .natureReserves: return "Nature reserves"
+        case .worldHeritage: return "Heritage sites"
+        case .historicSites: return "Historic sites"
+        case .landmarks: return "Landmarks"
+        case .lighthouses: return "Lighthouses"
+        case .castles: return "Castles"
+        case .mountains: return "Mountains"
+        case .diveSites: return "Dive sites"
+        case .caves: return "Caves"
+        case .capitals: return "Capitals"
+        case .cities: return "Iconic cities"
+        case .beaches: return "Beaches"
+        case .skiResorts: return "Ski resorts"
+        case .sacredPlaces: return "Sacred places"
+        case .airports: return "Airports"
+        case .entertainmentParks: return "Entertainment parks"
+        case .zoosAndGardens: return "Zoos and gardens"
+        }
+    }
+    /// Long title for list headers.
+    var longTitle: String {
+        self == .stateAndRegionalParks ? "State and regional parks" : title
+    }
+    var symbol: String {
+        switch self {
+        case .nationalParks: return "tree"
+        case .stateAndRegionalParks: return "tent"
+        case .natureReserves: return "pawprint"
+        case .worldHeritage: return "globe.europe.africa"
+        case .historicSites: return "building.columns"
+        case .landmarks: return "mappin.and.ellipse"
+        case .lighthouses: return "light.beacon.max"
+        case .castles: return "shield"
+        case .mountains: return "mountain.2"
+        case .diveSites: return "water.waves"
+        case .caves: return "circle.dotted"
+        case .capitals: return "building.2"
+        case .cities: return "building.2.crop.circle"
+        case .beaches: return "beach.umbrella"
+        case .skiResorts: return "figure.skiing.downhill"
+        case .sacredPlaces: return "moon.stars"
+        case .airports: return "airplane"
+        case .entertainmentParks: return "ticket"
+        case .zoosAndGardens: return "hare"
+        }
+    }
+}
+
+extension Interest {
+    var title: String {
+        switch self {
+        case .lighthouses: return "Lighthouses"
+        case .castles: return "Castles"
+        case .mountains: return "Mountains"
+        case .diveSites: return "Dive sites"
+        case .caves: return "Caves"
+        case .capitals: return "Capitals"
+        case .cities: return "Iconic cities"
+        case .beaches: return "Beaches"
+        case .skiResorts: return "Ski resorts"
+        case .sacredPlaces: return "Sacred places"
+        case .airports: return "Airports"
+        case .entertainmentParks: return "Entertainment parks"
+        case .zoosAndGardens: return "Zoos and gardens"
+        }
+    }
+    var group: PlaceGroup { PlaceGroup(rawValue: rawValue) ?? .landmarks }
 }
 
 extension PlaceKind {
@@ -175,17 +316,21 @@ enum Flag {
 }
 
 extension Place {
-    /// "Region, Country" for one-line display; just the country when there is no region, and once when they are equal.
-    func locationLine(in catalog: Catalog) -> String {
-        let country = countryNames(in: catalog)
-        let all = allRegions
-        guard let first = all.first, !first.isEmpty, !(all.count == 1 && first == country) else { return country }
-        return "\(first)\(all.count > 1 ? " +\(all.count - 1)" : ""), \(country)"
+    /// "Region, Country" for one-line display, from the Home country's point of view: one country, at most one region.
+    func locationLine(in catalog: Catalog, home: String) -> String {
+        let country = countryNames(in: catalog, home: home)
+        guard let region = displayRegion(home: home), region != country else { return country }
+        return "\(region), \(country)"
     }
 
-    func countryNames(in catalog: Catalog) -> String {
-        countryCodes.map { catalog.profile(for: $0)?.name ?? $0 }.joined(separator: ", ")
+    /// The primary country's name only (Home when the place lists it, else the first code).
+    func countryNames(in catalog: Catalog, home: String) -> String {
+        guard let code = primaryCountry(home: home) else { return "" }
+        return catalog.profile(for: code)?.name ?? code
     }
+
+    /// The one region shown for the place: the region of its primary country.
+    func displayRegion(home: String) -> String? { primaryRegion(home: home) }
 }
 
 /// Shared empty state: icon (no frame), bold title, secondary text and an optional plain button.

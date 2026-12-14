@@ -45,6 +45,21 @@ struct GenericArtChoice: Equatable, Sendable {
     static func pick(biome: String, climate: Climate, placeID: String,
                      available: [String: [Int]]) -> GenericArtChoice? {
         guard let category = categories[biome] else { return nil }
+        return pick(category: category, climate: climate, placeID: placeID, available: available)
+    }
+
+    /// Skyscrapers (subtype exactly "skyscraper") use the "skyscraper" art category with their own climate; when no
+    /// skyscraper art exists at all they fall back to their biome's category. Every other place picks by biome.
+    static func pick(for place: Place, available: [String: [Int]]) -> GenericArtChoice? {
+        if place.subtype == "skyscraper",
+           let choice = pick(category: "skyscraper", climate: place.climate, placeID: place.id, available: available) {
+            return choice
+        }
+        return pick(biome: place.biome.rawValue, climate: place.climate, placeID: place.id, available: available)
+    }
+
+    private static func pick(category: String, climate: Climate, placeID: String,
+                             available: [String: [Int]]) -> GenericArtChoice? {
         var best: (climate: Climate, dist: Int, temperateDist: Int)?
         for c in Climate.allCases {
             guard let list = available["\(category)_\(c.rawValue)"], !list.isEmpty else { continue }

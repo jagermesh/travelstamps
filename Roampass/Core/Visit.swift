@@ -10,6 +10,8 @@ struct Visit: Hashable, Sendable, Identifiable {
     var stampSeed: Int
     var createdAt: Date
     var updatedAt: Date
+    /// When the user checked in at the place on site (nil for manual marks). Additive; never affects counts or badges.
+    var checkedInAt: Date? = nil
 }
 
 /// Collapses duplicate visits (possible after CloudKit sync) on read.
@@ -36,6 +38,7 @@ enum VisitResolver {
     private static func merge(_ group: [Visit]) -> Visit {
         var result = group[0]
         result.visitedAt = group.compactMap(\.visitedAt).min()
+        result.checkedInAt = group.compactMap(\.checkedInAt).min()
         result.note = longest(group, \.note)
         result.inscription = longest(group, \.inscription)
         return result

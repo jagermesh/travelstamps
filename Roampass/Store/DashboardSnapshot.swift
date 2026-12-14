@@ -18,6 +18,8 @@ struct DashboardSnapshot: Sendable {
         var scope: Scope
         var home: String
         var keys: Set<VisitKey>
+        var interests: Set<Interest> = []
+        var hiddenBase: Set<PlaceGroup> = []
     }
 
     /// What this snapshot was computed for.
@@ -27,7 +29,8 @@ struct DashboardSnapshot: Sendable {
     var inScopeIsEmpty: Bool
     var summary: ProgressSummary
     var countries: Int
-    var thisYear: Int
+    /// Distinct continents of the visited places primary countries (Continent.of).
+    var continents: Int
     var visited: [Place]
     var suggestions: [Place]
 
@@ -40,25 +43,28 @@ struct DashboardSnapshot: Sendable {
             let rhs = visits[$1.id]?.visitedAt ?? visits[$1.id]?.createdAt ?? .distantPast
             return lhs == rhs ? $0.id < $1.id : lhs > rhs
         }
-        let summary = Progress.summary(catalog: catalog, visits: visitList, scope: input.scope, homeCountry: input.home)
-        let year = Calendar.current.component(.year, from: now)
-        let thisYear = collected.filter {
-            visits[$0.id]?.visitedAt.map { Calendar.current.component(.year, from: $0) == year } ?? false
-        }.count
+        let summary = Progress.summary(catalog: catalog, visits: visitList, scope: input.scope, homeCountry: input.home,
+                                   interests: input.interests, hiddenBase: input.hiddenBase)
+        let continents = Set(collected.compactMap { p in
+            p.primaryCountry(home: input.home).flatMap { Continent.of(countryCode: $0) }
+        }).count
         return DashboardSnapshot(
             input: input,
             visitedVisits: Dictionary(uniqueKeysWithValues: visitedAll.compactMap { p in visits[p.id].map { (p.id, $0) } }),
             inScopeIsEmpty: inScope.isEmpty,
             summary: summary,
-            countries: Set(collected.flatMap(\.countryCodes)).count,
-            thisYear: thisYear,
+            countries: Set(collected.compactMap { $0.primaryCountry(home: input.home) }).count,
+            continents: continents,
             visited: visitedAll,
-            suggestions: suggested(catalog: catalog, visits: visits, scope: input.scope, home: input.home))
+            suggestions: suggested(catalog: catalog, visits: visits, scope: input.scope, home: input.home, interests: input.interests,
+                                     hiddenBase: input.hiddenBase))
     }
 
     /// The six most popular unvisited places in scope.
-    private static func suggested(catalog: Catalog, visits: [String: Visit], scope: Scope, home: String) -> [Place] {
-        catalog.popular(in: scope, homeCountry: home, kind: nil, limit: 6, excluding: Set(visits.keys))
+    private static func suggested(catalog: Catalog, visits: [String: Visit], scope: Scope, home: String,
+                                  interests: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> [Place] {
+        catalog.popular(in: scope, homeCountry: home, kind: nil, limit: 6, excluding: Set(visits.keys), interests: interests,
+                        hiddenBase: hiddenBase)
     }
 }
 
@@ -66,7 +72,9 @@ struct DashboardSnapshot: Sendable {
 struct PlaceQuery: Hashable, Sendable {
     var scope: Scope
     var home: String
-    var kind: PlaceKind?
+    var group: PlaceGroup?
+    var interests: Set<Interest> = []
+    var hiddenBase: Set<PlaceGroup> = []
     var text: String
     /// Empty-query browsing lists only featured places; a typed query searches everything.
     var featuredOnly: Bool = false
@@ -79,8 +87,14 @@ struct PlaceQuery: Hashable, Sendable {
             if Task.isCancelled { return nil }
         }
         let result = await Task.detached(priority: .userInitiated) {
-            catalog.places(in: query.scope, homeCountry: query.home, kind: query.kind, query: query.text,
-                           featuredOnly: query.featuredOnly)
+            if let group = query.group {
+                return catalog.places(in: query.scope, homeCountry: query.home, group: group, query: query.text,
+                                      featuredOnly: query.featuredOnly, interests: query.interests,
+                                      hiddenBase: query.hiddenBase)
+            }
+            return catalog.places(in: query.scope, homeCountry: query.home, kind: nil, query: query.text,
+                                  featuredOnly: query.featuredOnly, interests: query.interests,
+                                  hiddenBase: query.hiddenBase)
         }.value
         return Task.isCancelled ? nil : result
     }

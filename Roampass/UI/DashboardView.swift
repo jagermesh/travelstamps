@@ -2,30 +2,47 @@ import SwiftUI
 import SwiftData
 
 /// Navigation value for the full category directory.
-struct GroupRoute: Hashable { let kind: PlaceKind }
+struct GroupRoute: Hashable {
+    let group: PlaceGroup
+    /// The scope and country the list shows: exactly what the row or ring that opened it was counting.
+    let scope: Scope
+    let home: String
+}
 
 struct DashboardView: View {
     let catalog: Catalog
     /// Switches to the Explore tab.
     var openExplore: () -> Void = {}
     @Environment(AppSettings.self) private var settings
-    @AppStorage(AppSettings.scopeKey) private var scope: Scope = .home
     @Query private var entities: [VisitEntity]
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     @State private var snapshot: DashboardSnapshot?
+    /// Local filter over the visited list; not persisted.
+    @State private var visitedQuery = ""
+    /// Ids matching `visitedQuery` (computed off the main thread, debounced); nil while the query is empty.
+    @State private var visitedMatches: Set<String>?
+    @AppStorage("journey.visitedCompact") private var compact = false
 
     var body: some View {
         let home = settings.homeCountry(in: catalog)
         let visits = resolvedVisits(entities)
-        let input = DashboardSnapshot.Input(scope: scope, home: home, keys: Set(visits.values.map(\.key)))
+        let target = settings.scopeTarget(in: catalog)
+        let scope = target.scope
+        let input = DashboardSnapshot.Input(scope: scope, home: target.home, keys: Set(visits.values.map(\.key)),
+                                            interests: settings.interests, hiddenBase: settings.hiddenBase)
 
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 22) {
                     PersistenceWarning(mode: settings.persistence)
-                    ScopeSwitcher(catalog: catalog)
-                    if let snapshot, snapshot.input.scope == scope, snapshot.input.home == home {
+                    // Same spacing as Explore (`ScopeLayout`); the page's own 22 pt rhythm resumes below the content gap.
+                    VStack(spacing: ScopeLayout.spacing) {
+                        PlaceSearchField(text: $visitedQuery, prompt: "Search visited places")
+                        ScopeSwitcher(catalog: catalog)
+                    }
+                    .padding(.bottom, ScopeLayout.spacing - 22)
+                    if let snapshot, snapshot.input.scope == scope, snapshot.input.home == target.home {
                         // Same scope: when only the visits changed the old content stays, dimmed, until the new one is ready.
                         let stale = snapshot.input != input
                         content(snapshot, home: home)
@@ -38,11 +55,30 @@ struct DashboardView: View {
                 }
                 .padding(.horizontal, ScreenTitle.horizontalPadding).padding(.top, 4).padding(.bottom, 24)
             }
+            .scrollDismissesKeyboard(.interactively)
             .background(Theme.canvas)
             .screenHeader("Roampass")
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
-            .navigationDestination(for: GroupRoute.self) { GroupListView(catalog: catalog, kind: $0.kind) }
+            .navigationDestination(for: GroupRoute.self) { GroupListView(catalog: catalog, route: $0).id($0) }
+        }
+        // Live filter of the visited list: 150 ms debounce, matching done off the main thread.
+        .task(id: "\(visitedQuery)|\(snapshot?.visited.count ?? 0)|\(snapshot?.visited.first?.id ?? "")") {
+            let query = visitedQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !query.isEmpty, let places = snapshot?.visited else { visitedMatches = nil; return }
+            try? await Task.sleep(for: .milliseconds(150))
+            if Task.isCancelled { return }
+            let catalog = catalog
+            let ids = await Task.detached(priority: .userInitiated) { () -> Set<String> in
+                let needle = Catalog.fold(query)
+                var out = Set<String>()
+                for p in places {
+                    let hay = [p.name] + p.countryCodes.map { catalog.profile(for: $0)?.name ?? $0 } + p.allRegions
+                    if hay.contains(where: { Catalog.fold($0).contains(needle) }) { out.insert(p.id) }
+                }
+                return out
+            }.value
+            if !Task.isCancelled { visitedMatches = ids }
         }
         // Recomputed once per change of scope, home country or visit fingerprint.
         .task(id: input) {
@@ -57,17 +93,32 @@ struct DashboardView: View {
 
     @ViewBuilder
     private func content(_ snap: DashboardSnapshot, home: String) -> some View {
-        summaryCard(snap.summary, countries: snap.countries, thisYear: snap.thisYear)
+        summaryCard(snap.summary, countries: snap.countries, continents: snap.continents)
         if snap.inScopeIsEmpty {
             EmptyStateView(title: "No places here yet", message: "Switch to Worldwide to explore more places.")
         } else {
             if !snap.visited.isEmpty {
+                let query = visitedQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+                let visibleVisited = query.isEmpty ? snap.visited
+                    : snap.visited.filter { visitedMatches?.contains($0.id) ?? false }
                 VStack(alignment: .leading, spacing: 12) {
-                    sectionTitle("Visited places")
-                    if scope == .global {
-                        CountryGroupedVisited(places: snap.visited, visits: snap.visitedVisits, catalog: catalog)
+                    HStack {
+                        sectionTitle("Visited places")
+                        Spacer()
+                        Button { compact.toggle() } label: {
+                            Image(systemName: compact ? "rectangle.grid.1x2" : "list.bullet")
+                                .font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.accent)
+                                .frame(width: 44, height: 44).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(compact ? "Show large cards" : "Show compact list")
+                    }
+                    if !query.isEmpty && visibleVisited.isEmpty && visitedMatches != nil {
+                        EmptyStateView(title: "No visited places match", message: "Try another spelling.", systemImage: "magnifyingglass")
+                    } else if settings.scopeChoice == .worldwide {
+                        CountryGroupedVisited(places: visibleVisited, visits: snap.visitedVisits, catalog: catalog, home: home, compact: compact)
                     } else {
-                        PagedPlaceGrid(places: snap.visited, visits: snap.visitedVisits, catalog: catalog)
+                        PagedPlaceGrid(places: visibleVisited, visits: snap.visitedVisits, catalog: catalog, compact: compact)
                     }
                 }
             } else {
@@ -90,7 +141,7 @@ struct DashboardView: View {
             .accessibilityAddTraits(.isHeader)
     }
 
-    private func summaryCard(_ summary: ProgressSummary, countries: Int, thisYear: Int) -> some View {
+    private func summaryCard(_ summary: ProgressSummary, countries: Int, continents: Int) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             if dynamicTypeSize < .accessibility1 {
                 HStack(spacing: 0) {
@@ -98,13 +149,13 @@ struct DashboardView: View {
                     Divider().frame(height: 44)
                     stat(countries, "Countries")
                     Divider().frame(height: 44)
-                    stat(thisYear, "This year")
+                    stat(continents, "Continents", accessibility: "\(continents) continents visited")
                 }
             } else {
                 VStack(spacing: 10) {
                     stat(summary.visited, "Places")
                     stat(countries, "Countries")
-                    stat(thisYear, "This year")
+                    stat(continents, "Continents", accessibility: "\(continents) continents visited")
                 }
             }
             ProgressBar(value: Double(summary.visited), total: Double(summary.total), tint: Theme.accent)
@@ -119,7 +170,7 @@ struct DashboardView: View {
         .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18))
     }
 
-    private func stat(_ value: Int, _ title: String) -> some View {
+    private func stat(_ value: Int, _ title: String, accessibility: String? = nil) -> some View {
         VStack(spacing: 3) {
             Text(value.formatted()).font(.title.bold()).monospacedDigit().foregroundStyle(Theme.accent)
             Text(title).font(.footnote).foregroundStyle(Theme.slate)
@@ -128,6 +179,7 @@ struct DashboardView: View {
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
+        .accessibilityLabel(accessibility ?? "\(value.formatted()) \(title)")
     }
 
     private var proBanner: some View {
@@ -169,37 +221,38 @@ struct ProgressBar: View {
 /// Whole group as a lazy grid, searchable with the same catalog filter (debounced, filtered off the main thread).
 struct GroupListView: View {
     let catalog: Catalog
-    let kind: PlaceKind
+    let route: GroupRoute
     @Environment(AppSettings.self) private var settings
-    @AppStorage(AppSettings.scopeKey) private var scope: Scope = .home
     @Query private var entities: [VisitEntity]
     @State private var query = ""
     @State private var found: (request: PlaceQuery, places: [Place])?
 
     var body: some View {
-        let home = settings.homeCountry(in: catalog)
         let visits = resolvedVisits(entities)
-        let request = PlaceQuery(scope: scope, home: home, kind: kind, text: query.trimmingCharacters(in: .whitespacesAndNewlines),
+        let request = PlaceQuery(scope: route.scope, home: route.home, group: route.group, interests: settings.interests, hiddenBase: settings.hiddenBase, text: query.trimmingCharacters(in: .whitespacesAndNewlines),
                                 featuredOnly: true)
         ScrollView {
-            if let found {
-                let stale = found.request != request
-                VStack(spacing: 0) {
-                    if stale { ProgressView().padding(.top, 8) }
+            // The same field and metrics as Explore and Journey: page margins, `ScopeLayout.spacing` below.
+            VStack(alignment: .leading, spacing: ScopeLayout.spacing) {
+                PlaceSearchField(text: $query, prompt: "Search this group")
+                if let found {
+                    let stale = found.request != request
+                    if stale { ProgressView().frame(maxWidth: .infinity) }
                     if found.places.isEmpty && !stale {
                         EmptyStateView(title: "No places found", message: "Try another spelling.", systemImage: "magnifyingglass")
                     }
-                    PagedPlaceGrid(places: found.places, visits: visits, catalog: catalog).padding()
+                    PagedPlaceGrid(places: found.places, visits: visits, catalog: catalog)
                         .opacity(stale ? 0.5 : 1)
+                } else {
+                    LoadingRow()
                 }
-            } else {
-                LoadingRow()
             }
+            .padding(.horizontal, ScreenTitle.horizontalPadding).padding(.top, 4).padding(.bottom, 24)
         }
+        .scrollDismissesKeyboard(.interactively)
         .background(Theme.canvas)
-        .navigationTitle(catalog.label(for: kind, homeCountry: home, scope: scope))
+        .navigationTitle(route.group.longTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $query, prompt: "Search this group")
         .task(id: request) {
             if let result = await PlaceQuery.run(request, catalog: catalog) { found = (request, result) }
         }
@@ -213,13 +266,15 @@ private struct CountryGroupedVisited: View {
     let places: [Place]
     let visits: [String: Visit]
     let catalog: Catalog
+    let home: String
+    var compact = false
 
     private struct Group: Identifiable { let code: String; let places: [Place]; var id: String { code } }
 
     private var groups: [Group] {
         var order: [String] = [], byCode: [String: [Place]] = [:]
         for p in places {
-            let code = p.countryCodes.first ?? "ZZ"
+            let code = p.primaryCountry(home: home) ?? "ZZ"
             if byCode[code] == nil { order.append(code) }
             byCode[code, default: []].append(p)
         }
@@ -236,7 +291,7 @@ private struct CountryGroupedVisited: View {
                         .foregroundStyle(Theme.slate)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityLabel("\(name), \(group.places.count) places")
-                    PagedPlaceGrid(places: group.places, visits: visits, catalog: catalog)
+                    PagedPlaceGrid(places: group.places, visits: visits, catalog: catalog, compact: compact)
                 }
             }
         }

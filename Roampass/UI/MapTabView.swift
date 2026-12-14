@@ -3,18 +3,20 @@ import SwiftData
 import MapKit
 import CoreLocation
 
-/// The Map tab: the whole catalog (or only visited places) on a muted Apple map, clustered by `Catalog.mapItems`.
+/// The Map tab: catalog places on a muted Apple map (`MKMapView`) with tiered annotation sets and native clustering;
+/// visited places are always shown.
 /// MapKit loads its own tiles; the app makes no network requests. Location is requested only when the user taps the locate button.
 struct MapTabView: View {
     let catalog: Catalog
     @Environment(VisitStore.self) private var store
+    @Environment(AppSettings.self) private var settings
     @Query private var entities: [VisitEntity]
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.colorScheme) private var scheme
 
-    @State private var handle = MapHandle()
+    @State private var model = MapScreenModel()
     @State private var initialRegion: MKCoordinateRegion?
     @State private var camera: CameraRequest?
     @State private var bottomInset: CGFloat = 0
@@ -22,8 +24,9 @@ struct MapTabView: View {
     @State private var selectedID: String?
     @State private var showingList = false
     @State private var started = false
+    /// The region last fitted to the scope's places; a refit happens only while the camera is still there.
+    @State private var lastFit: MKCoordinateRegion?
     @State private var moment = MarkMoment()
-    @State private var locator = LocationHelper()
     @State private var showingLocationOff = false
     @Namespace private var mapScope
     @Environment(\.openURL) private var openURL
@@ -33,10 +36,13 @@ struct MapTabView: View {
         let visitedIDs = Set(visits.keys)
         NavigationStack {
             mapView(visits: visits, visitedIDs: visitedIDs)
+                // Keeps the corner controls (locate, compass) below the Explore header buttons floating over the map.
+                .safeAreaInset(edge: .top, spacing: 0) { Color.clear.frame(height: 60) }
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
         }
         .onAppear { start(visitedIDs) }
+        .task(id: FitKey(scope: settings.scopeTarget(in: catalog).scope, home: settings.scopeTarget(in: catalog).home, interests: settings.interests, hiddenBase: settings.hiddenBase)) { await fitScope() }
         .overlay(alignment: .top) { MilestoneBanners(moment: moment) }
         .onChange(of: selectedID) { _, _ in moment.endStamp() }
         .onDisappear { moment.cancel() }
@@ -46,8 +52,8 @@ struct MapTabView: View {
     private func mapView(visits: [String: Visit], visitedIDs: Set<String>) -> some View {
         Color.clear
             .background {
-                PlaceMapView(catalog: catalog, visitedIDs: visitedIDs, selectedID: $selectedID, handle: handle,
-                             initialRegion: initialRegion, camera: camera, showsUser: locator.isAuthorized,
+                PlaceMapView(catalog: catalog, visitedIDs: visitedIDs, interests: settings.interests, hiddenBase: settings.hiddenBase, selectedID: $selectedID, handle: model.handle,
+                             initialRegion: initialRegion, camera: camera, showsUser: model.locator.isAuthorized,
                              bottomInset: bottomInset, reduceMotion: reduceMotion) { ids in
                     stackedIDs = ids; showingList = true
                 }
@@ -55,11 +61,10 @@ struct MapTabView: View {
             }
             .overlay(alignment: .topTrailing) {
                 VStack(spacing: 12) {
-                    SettingsButton(onMap: true)
-                    CircleIconButton(systemImage: locator.isAuthorized ? "location.fill" : "location", label: "Show my location", onMap: true) {
+                    CircleIconButton(systemImage: model.locator.isAuthorized ? "location.fill" : "location", label: "Show my location", onMap: true) {
                         locate()
                     }
-                    MapCompassButton(handle: handle)
+                    MapCompassButton(handle: model.handle)
                 }
                 .padding(12)
             }
@@ -67,11 +72,14 @@ struct MapTabView: View {
                 Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }
                 Button("Cancel", role: .cancel) {}
             } message: { Text("Location is off for Roampass. You can turn it on in Settings.") }
-            .onChange(of: locator.fixCount) { _, _ in
+            .onChange(of: model.locator.failed) { _, failed in
+                if failed { model.locator.failed = false; showingLocationOff = true }
+            }
+            .onChange(of: model.locator.fixCount) { _, _ in
                 // One-shot fix after tapping the locate button: centre the camera (about 25 km) and drop the fix.
-                guard let coordinate = locator.fix else { return }
+                guard let coordinate = model.locator.fix else { return }
                 camera = CameraRequest(region: MKCoordinateRegion(center: coordinate, latitudinalMeters: 25_000, longitudinalMeters: 25_000))
-                locator.fix = nil
+                model.locator.fix = nil
             }
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Map of places")
@@ -80,7 +88,7 @@ struct MapTabView: View {
                     HStack { legend; Spacer() }
                     if voiceOver {
                         Button { stackedIDs = nil; showingList = true } label: { Label("Places list", systemImage: "list.bullet") }
-                            .buttonStyle(.bordered).tint(MapPalette.visited)
+                            .buttonStyle(.bordered).tint(Theme.mapVisited)
                     }
                     if let id = selectedID, let place = catalog.place(id: id) {
                         card(place, visit: visits[id])
@@ -97,7 +105,7 @@ struct MapTabView: View {
     /// Decorative legend; VoiceOver users get the same information from each marker's label.
     private var legend: some View {
         HStack(spacing: 12) {
-            HStack(spacing: 5) { Circle().fill(MapPalette.visited).frame(width: 12, height: 12).overlay(Circle().strokeBorder(.white, lineWidth: 1.5)); Text("Visited") }
+            HStack(spacing: 5) { Circle().fill(Theme.mapVisited).frame(width: 12, height: 12).overlay(Circle().strokeBorder(.white, lineWidth: 1.5)); Text("Visited") }
             HStack(spacing: 5) { Circle().fill(Theme.slate).frame(width: 8, height: 8); Text("Not visited") }
         }
         .font(.caption.weight(.medium)).dynamicTypeSize(...DynamicTypeSize.xLarge).foregroundStyle(Theme.ink)
@@ -109,83 +117,21 @@ struct MapTabView: View {
     }
 
     private func card(_ place: Place, visit: Visit?) -> some View {
-        let navy = Color(red: 0.04, green: 0.06, blue: 0.10)
         let justMarked = moment.stampedPlaceID == place.id && visit != nil
-        return HStack(alignment: .bottom, spacing: 10) {
-            NavigationLink(value: place) {
-                VStack(alignment: .leading, spacing: 3) {
-                    HStack(spacing: 6) {
-                        Circle().fill(place.typeColor).frame(width: 7, height: 7)
-                        Text(place.typeLabel.uppercased())
-                            .font(.caption2.weight(.bold)).tracking(0.8).foregroundStyle(.white.opacity(0.9))
-                            .lineLimit(1)
-                    }
-                    Text(place.name).font(Theme.rounded(.headline, weight: .semibold)).foregroundStyle(.white)
-                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : (justMarked ? 3 : 2)).multilineTextAlignment(.leading)
-                    Text(subtitle(place, visit))
-                        .font(.footnote).foregroundStyle(.white.opacity(0.82))
-                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2).multilineTextAlignment(.leading)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(visit.map { v in
-                "\(place.name), " + (v.visitedAt.map { "Visited on \($0.formatted(date: .long, time: .omitted))" } ?? "Visited, date unknown")
-            } ?? place.name)
-            .accessibilityHint("Opens the place page")
-        }
-        .environment(\.colorScheme, .dark)  // text sits on the art's dark gradient in both appearances
-        .padding(.trailing, justMarked ? 80 : 0)  // keep text clear of the fresh stamp
-        .padding(14)
-        .frame(maxWidth: .infinity, minHeight: 132, alignment: .bottomLeading)
-        .background {
-            ZStack {
-                PlaceArtwork(place: place, visit: nil, style: .card)
-                LinearGradient(stops: [.init(color: .clear, location: 0.0),
-                                       .init(color: navy.opacity(0.6), location: 0.3),
-                                       .init(color: navy.opacity(0.88), location: 0.55),
-                                       .init(color: navy.opacity(0.92), location: 1)],
-                               startPoint: .top, endPoint: .bottom)
-            }
-        }
-        .overlay {
-            ZStack(alignment: .bottomTrailing) {
-                if justMarked, let visit {
-                    MarkedStamp(place: place, visit: visit, catalog: catalog, size: 84)
-                        .padding(.trailing, 10).padding(.bottom, 6)
-                        .transition(.opacity)
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-        }
-        .overlay(alignment: .topTrailing) {
-            if !justMarked {
-                VisitChip(placeName: place.name, visited: visit != nil, onMark: {
-                    moment.mark(place, visitedBefore: Set(resolvedVisits(entities).keys), catalog: catalog, store: store)
-                }, onRemove: {
-                    store.unmark(placeID: place.id)
-                    moment.unmarked()
-                })
-                .id(place.id)
-            }
-        }
+        return PlaceMapCard(place: place, visit: visit, catalog: catalog, home: settings.homeCountry(in: catalog),
+                            stamped: justMarked, onMark: {
+            moment.mark(place, visitedBefore: Set(resolvedVisits(entities).keys), catalog: catalog, home: settings.homeCountry(in: catalog), store: store)
+        }, onRemove: {
+            store.unmark(placeID: place.id)
+            moment.unmarked()
+        })
         .animation(.easeOut(duration: 0.25), value: moment.stampedPlaceID)
         .onChange(of: visit == nil) { _, gone in if gone { moment.unmarked() } }
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .shadow(color: .black.opacity(0.25), radius: 8, y: 3)
-    }
-
-    private func subtitle(_ place: Place, _ visit: Visit?) -> String {
-        let location = place.locationLine(in: catalog)
-        guard let visit else { return location }
-        let when = visit.visitedAt.map { $0.formatted(date: .abbreviated, time: .omitted) } ?? "date unknown"
-        return "\(location)\nVisited \u{00B7} \(when)"
     }
 
     private func listSheet(visits: [String: Visit], visitedIDs: Set<String>) -> some View {
         // Visited places first, then other places currently on screen (max 50 in total).
-        let onScreen = handle.visiblePlaceIDs(limit: 50).filter { !visitedIDs.contains($0) }
+        let onScreen = model.handle.visiblePlaceIDs(limit: 50).filter { !visitedIDs.contains($0) }
         let ids: [String] = stackedIDs ?? Array((visitedIDs.sorted() + onScreen).prefix(50))
         let places = ids.compactMap { catalog.place(id: $0) }
         return NavigationStack {
@@ -204,13 +150,43 @@ struct MapTabView: View {
     private func start(_ visitedIDs: Set<String>) {
         guard !started else { return }
         started = true
-        initialRegion = Self.fitRegion(catalog.mapExtent(of: Array(visitedIDs)))
+    }
+
+    private struct FitKey: Hashable { let scope: Scope; let home: String; let interests: Set<Interest>; let hiddenBase: Set<PlaceGroup> }
+
+    /// Fits the camera to the places of the current scope: as the initial region, and again when the scope (or Home)
+    /// changes, unless the user has already moved the map away from the last fit.
+    private func fitScope() async {
+        let target = settings.scopeTarget(in: catalog)
+        let (scope, home, interests, hiddenBase, catalog) = (target.scope, target.home, settings.interests, settings.hiddenBase, catalog)
+        let box = await Task.detached(priority: .userInitiated) { () -> MapBounds? in
+            guard scope == .home else { return nil }
+            let ids = catalog.places(in: .home, homeCountry: home, kind: nil, query: "", featuredOnly: true, interests: interests,
+                                       hiddenBase: hiddenBase).map(\.id)
+            return catalog.mapExtent(of: ids)
+        }.value
+        if Task.isCancelled { return }
+        let region = Self.fitRegion(box)
+        if initialRegion == nil {
+            initialRegion = region
+        } else if !userMovedCamera() {
+            camera = CameraRequest(region: region)
+        }
+        lastFit = region
+    }
+
+    private func userMovedCamera() -> Bool {
+        guard let fit = lastFit else { return false }
+        let now = model.handle.mapView.region
+        return abs(now.center.latitude - fit.center.latitude) > fit.span.latitudeDelta * 0.1
+            || abs(now.center.longitude - fit.center.longitude) > fit.span.longitudeDelta * 0.1
+            || now.span.latitudeDelta > fit.span.latitudeDelta * 1.3 || now.span.latitudeDelta < fit.span.latitudeDelta * 0.7
     }
 
     private func locate() {
-        switch locator.status {
+        switch model.locator.status {
         case .denied, .restricted: showingLocationOff = true
-        default: locator.requestFix()
+        default: model.locator.requestFix()
         }
     }
 
@@ -230,18 +206,28 @@ struct MapTabView: View {
     }
 }
 
+/// Owns the heavy map objects. SwiftUI may rebuild the view struct (and this holder) many times and keeps only the first
+/// `@State` value; `lazy` makes the real `MKMapView` and `CLLocationManager` once, when first used.
+@MainActor
+final class MapScreenModel {
+    lazy var handle = MapHandle()
+    lazy var locator = LocationHelper()
+}
+
 private struct InsetKey: PreferenceKey {
     static let defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
 }
 
 /// Location for the locate button only: one-shot fixes, never stored or sent anywhere.
-@Observable
+@MainActor @Observable
 final class LocationHelper: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     private(set) var status: CLAuthorizationStatus
     var fix: CLLocationCoordinate2D?
     private(set) var fixCount = 0
+    /// Set when the fix failed; the Map tab shows the "Location is off" alert for it.
+    var failed = false
     private var wantsFix = false
 
     var isAuthorized: Bool { status == .authorizedWhenInUse || status == .authorizedAlways }
@@ -259,17 +245,32 @@ final class LocationHelper: NSObject, CLLocationManagerDelegate {
         else if isAuthorized { manager.requestLocation() }
     }
 
-    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-        status = manager.authorizationStatus
-        if wantsFix, isAuthorized { manager.requestLocation() }
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        let new = manager.authorizationStatus
+        Task { @MainActor in
+            self.status = new
+            // A pending request belongs to the tap that started it: drop it on denial, and never act on a later
+            // authorization change (for example turning location on in Settings days later).
+            if new == .denied || new == .restricted { self.wantsFix = false }
+            else if self.wantsFix, self.isAuthorized { self.manager.requestLocation() }
+        }
     }
 
-    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        guard wantsFix, let last = locations.last else { return }
-        wantsFix = false
-        fix = last.coordinate
-        fixCount += 1
+    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard let last = locations.last else { return }
+        Task { @MainActor in
+            guard self.wantsFix else { return }
+            self.wantsFix = false
+            self.fix = last.coordinate
+            self.fixCount += 1
+        }
     }
 
-    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) { wantsFix = false }
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        Task { @MainActor in
+            guard self.wantsFix else { return }
+            self.wantsFix = false
+            self.failed = true
+        }
+    }
 }

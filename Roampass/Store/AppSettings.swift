@@ -2,6 +2,27 @@ import Foundation
 import Observation
 import CloudKit
 
+/// What the place lists cover: the Home country, the whole world, or one specific country.
+enum ScopeChoice: Hashable, Sendable {
+    case home, worldwide
+    case country(String)
+
+    var stored: String {
+        switch self {
+        case .home: return "home"
+        case .worldwide: return "worldwide"
+        case .country(let code): return "country:\(code)"
+        }
+    }
+    init(stored: String?) {
+        switch stored {
+        case "worldwide", "global": self = .worldwide
+        case let s? where s.hasPrefix("country:"): self = .country(String(s.dropFirst(8)))
+        default: self = .home
+        }
+    }
+}
+
 /// App-wide settings. Home country lives in iCloud key-value storage (local fallback);
 /// the Home/Global scope is persisted with `@AppStorage(AppSettings.scopeKey)` by every screen.
 @MainActor
@@ -9,8 +30,25 @@ import CloudKit
 final class AppSettings {
     static let scopeKey = "scope"
     private static let homeKey = "homeCountry"
+    private static let groupsKey = "enabledGroups"   // the old "interests" key is ignored (no released users)
+    private static let scopeChoiceKey = "scopeChoice"
+    private static let recentKey = "recentCountries"
 
     private(set) var storedHome: String?
+    /// Groups the user wants in lists, rings and awards (any of the 19; first launch: national parks, landmarks and iconic cities only).
+    /// Kept like the home country in iCloud key-value storage with a local fallback, as a comma-separated
+    /// string (an empty string means all off): not part of the SwiftData / CloudKit schema.
+    private(set) var enabledGroups: Set<PlaceGroup> = AppSettings.defaultGroups
+    static let defaultGroups: Set<PlaceGroup> = [.nationalParks, .landmarks, .cities]
+    /// The enabled interest groups, as the Core queries take them.
+    var interests: Set<Interest> { Set(enabledGroups.compactMap(\.interest)) }
+    /// The base groups switched off, as the Core queries take them.
+    var hiddenBase: Set<PlaceGroup> { Set(PlaceGroup.baseGroups).subtracting(enabledGroups) }
+    /// The shared place scope of Journey, Explore, Awards and the map. Device-local (UserDefaults); a stored legacy
+    /// "scope" value (home / global) is migrated on first read.
+    private(set) var scopeChoice: ScopeChoice = .home
+    /// The last three other countries picked, newest first (device-local, never includes Home).
+    private(set) var recentCountries: [String] = []
     var persistence: PersistenceMode = .localDevice
     /// Why CloudKit was not used (nil when it is). Diagnostic text for Settings.
     var fallbackReason: String?
@@ -21,14 +59,61 @@ final class AppSettings {
     init() {
         let kv = NSUbiquitousKeyValueStore.default
         storedHome = kv.string(forKey: Self.homeKey) ?? UserDefaults.standard.string(forKey: Self.homeKey)
+        if let raw = kv.string(forKey: Self.groupsKey) ?? UserDefaults.standard.string(forKey: Self.groupsKey) { enabledGroups = Self.parse(raw) }
+        let defaults = UserDefaults.standard
+        scopeChoice = ScopeChoice(stored: defaults.string(forKey: Self.scopeChoiceKey) ?? defaults.string(forKey: "scope"))
+        recentCountries = (defaults.string(forKey: Self.recentKey) ?? "").split(separator: ",").map(String.init)
         kv.synchronize()
         observer = NotificationCenter.default.addObserver(
             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
                 if let value = NSUbiquitousKeyValueStore.default.string(forKey: Self.homeKey) { self?.storedHome = value }
+                if let value = NSUbiquitousKeyValueStore.default.string(forKey: Self.groupsKey) { self?.enabledGroups = Self.parse(value) }
             }
         }
+    }
+
+    private static func parse(_ raw: String) -> Set<PlaceGroup> {
+        Set(raw.split(separator: ",").compactMap { PlaceGroup(rawValue: String($0)) })
+    }
+
+    /// Switches one group on or off. Visits are never touched; only what the lists and awards show changes.
+    func setGroup(_ group: PlaceGroup, enabled: Bool) {
+        if enabled { enabledGroups.insert(group) } else { enabledGroups.remove(group) }
+        let raw = PlaceGroup.allCases.filter { enabledGroups.contains($0) }.map(\.rawValue).joined(separator: ",")
+        UserDefaults.standard.set(raw, forKey: Self.groupsKey)
+        NSUbiquitousKeyValueStore.default.set(raw, forKey: Self.groupsKey)
+    }
+
+    /// Picks a scope. A country becomes the newest recent (deduplicated, at most 3; Home is never a recent).
+    func setScope(_ choice: ScopeChoice, catalog: Catalog) {
+        let home = homeCountry(in: catalog)
+        var choice = choice
+        if case .country(let code) = choice {
+            if code == home { choice = .home } else {
+                recentCountries = Array(([code] + recentCountries.filter { $0 != code }).prefix(3))
+                UserDefaults.standard.set(recentCountries.joined(separator: ","), forKey: Self.recentKey)
+            }
+        }
+        scopeChoice = choice
+        UserDefaults.standard.set(choice.stored, forKey: Self.scopeChoiceKey)
+    }
+
+    /// The choice as the `(scope, homeCountry)` pair every query takes. An unknown country falls back to Home.
+    func scopeTarget(in catalog: Catalog) -> (scope: Scope, home: String) {
+        let home = homeCountry(in: catalog)
+        switch scopeChoice {
+        case .home: return (.home, home)
+        case .worldwide: return (.global, home)
+        case .country(let code): return catalog.profile(for: code) != nil ? (.home, code) : (.home, home)
+        }
+    }
+
+    /// Recent countries that still exist in the catalog and are not Home.
+    func recents(in catalog: Catalog) -> [String] {
+        let home = homeCountry(in: catalog)
+        return recentCountries.filter { $0 != home && catalog.profile(for: $0) != nil }
     }
 
     /// Stored choice if the catalog knows it, else the device-region default.
@@ -38,6 +123,8 @@ final class AppSettings {
     }
 
     func setHomeCountry(_ code: String) {
+        recentCountries.removeAll { $0 == code }
+        if scopeChoice == .country(code) { scopeChoice = .home; UserDefaults.standard.set("home", forKey: Self.scopeChoiceKey) }
         storedHome = code
         UserDefaults.standard.set(code, forKey: Self.homeKey)
         NSUbiquitousKeyValueStore.default.set(code, forKey: Self.homeKey)

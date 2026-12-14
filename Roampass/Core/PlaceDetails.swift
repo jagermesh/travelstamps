@@ -124,7 +124,7 @@ public struct PlaceDetails: Codable, Equatable, Sendable {
             out.append(Fact(label: "Elevation", value: number(value, fractionDigits: 0) + (unit == .metric ? " m" : " ft")))
         }
         if let v = annualVisitors { out.append(Fact(label: "Annual visitors", value: number(Double(v), fractionDigits: 0))) }
-        if let y = unescoYear { out.append(Fact(label: "World Heritage", value: String(y))) }
+        if let y = unescoYear { out.append(Fact(label: "UNESCO World Heritage", value: String(y))) }
         if let a = text(address) { out.append(Fact(label: "Address", value: a)) }
         if let p = text(phone) { out.append(Fact(label: "Phone", value: p)) }
         if let e = text(email) { out.append(Fact(label: "Email", value: e)) }

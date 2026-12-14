@@ -5,6 +5,9 @@ import SwiftUI
 struct ScreenTitle: View {
     static let horizontalPadding: CGFloat = 18
     let title: String
+    /// Extra round controls placed before the settings gear (Explore's map toggle).
+    var trailing: AnyView? = nil
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
@@ -12,8 +15,12 @@ struct ScreenTitle: View {
                 .font(Theme.rounded(.largeTitle, weight: .heavy))
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
+                // One line (down to 80%) at default sizes so a long title fits beside the buttons; it wraps at accessibility sizes.
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.8)
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
+            trailing
             SettingsButton()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -25,8 +32,8 @@ struct ScreenTitle: View {
 
 extension View {
     /// Pins the shared title block above a root screen's scrolling content.
-    func screenHeader(_ title: String) -> some View {
-        safeAreaInset(edge: .top, spacing: 0) { ScreenTitle(title: title) }
+    func screenHeader(_ title: String, trailing: AnyView? = nil) -> some View {
+        safeAreaInset(edge: .top, spacing: 0) { ScreenTitle(title: title, trailing: trailing) }
     }
 }
 
@@ -44,6 +51,8 @@ struct PagedPlaceGrid: View {
     let places: [Place]
     let visits: [String: Visit]
     let catalog: Catalog
+    /// Short one-line plates instead of the large cards (Journey's compact mode).
+    var compact = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var limit = Self.pageSize
@@ -54,6 +63,18 @@ struct PagedPlaceGrid: View {
 
     var body: some View {
         let shown = places.prefix(limit)
+        if compact {
+            LazyVStack(spacing: 12) {
+                ForEach(shown) { place in
+                    CompactPlaceRow(place: place, visit: visits[place.id], catalog: catalog)
+                        .onAppear {
+                            if place.id == shown.last?.id, limit < places.count { limit += Self.pageSize }
+                        }
+                }
+            }
+            .onChange(of: places.first?.id) { _, _ in limit = Self.pageSize }
+            .onChange(of: places.count) { _, _ in limit = Self.pageSize }
+        } else {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16, alignment: .top), count: columnCount),
                   alignment: .leading, spacing: 16) {
             ForEach(shown) { place in
@@ -65,6 +86,7 @@ struct PagedPlaceGrid: View {
         }
         .onChange(of: places.first?.id) { _, _ in limit = Self.pageSize }
         .onChange(of: places.count) { _, _ in limit = Self.pageSize }
+        }
     }
 }
 

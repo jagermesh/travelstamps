@@ -47,8 +47,7 @@ enum BundledPlaceArt {
         for id in candidates {
             if let url = urls[id.replacingOccurrences(of: ":", with: "_")] { return url }
         }
-        guard let choice = GenericArtChoice.pick(biome: place.biome.rawValue, climate: place.climate,
-                                                 placeID: place.id, available: generic.available) else { return nil }
+        guard let choice = GenericArtChoice.pick(for: place, available: generic.available) else { return nil }
         return generic.urls["\(choice.biome)_\(choice.climate.rawValue)_\(choice.variant)"]
     }
 

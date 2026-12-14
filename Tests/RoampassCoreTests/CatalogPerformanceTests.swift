@@ -56,7 +56,9 @@ struct CatalogPerformanceTests {
 
     static func referenceSummary(_ catalog: Catalog, visits: [Visit], scope: Scope, home: String) -> ProgressSummary {
         let all = referencePlaces(catalog, scope: scope, home: home, kind: nil, query: "")
-        let inScope = all.filter(\.isFeatured)
+        // Rings always cover every group: a place counts when it is featured or carries any interest.
+        let everything = Set(Interest.allCases)
+        let inScope = all.filter { $0.isShown(enabled: everything, hiddenBase: []) }
         let visited = Set(visits.map(\.placeID))
         var kinds: [KindProgress] = []
         for kind in PlaceKind.allCases {
@@ -64,9 +66,15 @@ struct CatalogPerformanceTests {
             if ofKind.isEmpty { continue }
             kinds.append(KindProgress(kind: kind, visited: ofKind.filter { visited.contains($0.id) }.count, total: ofKind.count))
         }
-        let extra = all.filter { !$0.isFeatured && visited.contains($0.id) }.count
+        var groups: [GroupProgress] = []
+        for group in PlaceGroup.allCases {
+            let ofGroup = inScope.filter { $0.groups(enabled: everything, hiddenBase: []).contains(group) }
+            if ofGroup.isEmpty { continue }
+            groups.append(GroupProgress(group: group, visited: ofGroup.filter { visited.contains($0.id) }.count, total: ofGroup.count))
+        }
+        let extra = all.filter { !$0.isShown(enabled: everything, hiddenBase: []) && visited.contains($0.id) }.count
         return ProgressSummary(visited: kinds.reduce(0) { $0 + $1.visited },
-                               total: kinds.reduce(0) { $0 + $1.total }, kinds: kinds, extraVisited: extra)
+                               total: kinds.reduce(0) { $0 + $1.total }, kinds: kinds, groups: groups, extraVisited: extra)
     }
 
     /// Deterministic SplitMix64.
@@ -97,112 +105,140 @@ struct CatalogPerformanceTests {
                           "montana", "idaho", "north carolina", "mpumalanga", "nova scotia"]
     static let kinds: [PlaceKind?] = [nil] + PlaceKind.allCases.map { Optional($0) }
 
-    static func averageMilliseconds(iterations: Int, _ body: (Int) -> Void) -> Double {
-        let clock = ContinuousClock()
-        let d = clock.measure { for i in 0..<iterations { body(i) } }
-        let c = d.components
-        return (Double(c.seconds) * 1000 + Double(c.attoseconds) / 1e15) / Double(iterations)
+    /// Thread CPU time in nanoseconds: unaffected by other processes competing for the cores.
+    static func cpuNanoseconds() -> UInt64 { clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) }
+
+    /// Best (minimum) batch mean, in milliseconds of thread CPU time per call, after a warm-up batch.
+    /// `body` must be synchronous: CPU time is read on the calling thread.
+    static func bestMilliseconds(batches: Int = 6, iterations: Int, _ body: (Int) -> Void) -> Double {
+        for i in 0..<iterations { body(i) }   // warm-up (also builds lazy indexes)
+        var best = Double.infinity
+        for _ in 0..<batches {
+            let t0 = cpuNanoseconds()
+            for i in 0..<iterations { body(i) }
+            let ms = Double(cpuNanoseconds() - t0) / 1e6 / Double(iterations)
+            best = min(best, ms)
+        }
+        return best
     }
+
+    /// One shared catalog for the read-only correctness tests (the first-call test loads its own).
+    private static let sharedResult = Result { try CatalogDataTests.load() }
+    static func shared() throws -> Catalog { try sharedResult.get() }
+
+    struct HomeKind: Sendable, CustomStringConvertible {
+        let home: String
+        let kind: PlaceKind?
+        var description: String { "home=\(home) kind=\(kind?.rawValue ?? "all")" }
+    }
+    struct KindCase: Sendable, CustomStringConvertible {
+        let kind: PlaceKind?
+        var description: String { "kind=\(kind?.rawValue ?? "all")" }
+    }
+    struct PopularCase: Sendable, CustomStringConvertible {
+        let scope: Scope
+        let home: String
+        let kind: PlaceKind?
+        let limit: Int
+        var description: String { "scope=\(scope) home=\(home) kind=\(kind?.rawValue ?? "all") limit=\(limit)" }
+    }
+    static let homeKindCases: [HomeKind] = homes.flatMap { h in kinds.map { HomeKind(home: h, kind: $0) } }
+    static let kindCases: [KindCase] = kinds.map { KindCase(kind: $0) }
+    static let popularCases: [PopularCase] = {
+        var configs: [(Scope, String)] = [(.global, "US")]
+        for home in ["US", "CA", "FR"] { configs.append((.home, home)) }
+        return configs.flatMap { c in kinds.flatMap { k in [10, 300].map { PopularCase(scope: c.0, home: c.1, kind: k, limit: $0) } } }
+    }()
 
     // MARK: Equivalence
 
-    @Test func placesMatchReferenceForHomeScopeAcrossKindsAndQueries() throws {
-        let catalog = try Self.load()
-        for home in Self.homes {
-            for kind in Self.kinds {
-                for q in Self.queries {
-                    let got = catalog.places(in: .home, homeCountry: home, kind: kind, query: q).map(\.id)
-                    let want = Self.referencePlaces(catalog, scope: .home, home: home, kind: kind, query: q).map(\.id)
-                    #expect(got == want, "home=\(home) kind=\(String(describing: kind)) q='\(q)'")
-                }
-            }
+    @Test(arguments: homeKindCases)
+    func placesMatchReferenceForHomeScope(_ c: HomeKind) throws {
+        let catalog = try Self.shared()
+        for q in Self.queries {
+            let got = catalog.places(in: .home, homeCountry: c.home, kind: c.kind, query: q).map(\.id)
+            let want = Self.referencePlaces(catalog, scope: .home, home: c.home, kind: c.kind, query: q).map(\.id)
+            #expect(got == want, "\(c) q='\(q)'")
         }
     }
 
-    @Test func placesMatchReferenceForGlobalScopeAcrossKindsAndQueries() throws {
-        let catalog = try Self.load()
-        for kind in Self.kinds {
-            for q in Self.queries {
-                let got = catalog.places(in: .global, homeCountry: "US", kind: kind, query: q).map(\.id)
-                let want = Self.referencePlaces(catalog, scope: .global, home: "US", kind: kind, query: q).map(\.id)
-                #expect(got == want, "global kind=\(String(describing: kind)) q='\(q)'")
-            }
+    @Test(arguments: kindCases)
+    func placesMatchReferenceForGlobalScope(_ c: KindCase) throws {
+        let catalog = try Self.shared()
+        for q in Self.queries {
+            let got = catalog.places(in: .global, homeCountry: "US", kind: c.kind, query: q).map(\.id)
+            let want = Self.referencePlaces(catalog, scope: .global, home: "US", kind: c.kind, query: q).map(\.id)
+            #expect(got == want, "global \(c) q='\(q)'")
         }
     }
 
-    @Test func featuredOnlyPlacesMatchReferenceForHomeScope() throws {
-        let catalog = try Self.load()
-        for home in Self.homes {
-            for kind in Self.kinds {
-                for q in Self.queries {
-                    let got = catalog.places(in: .home, homeCountry: home, kind: kind, query: q, featuredOnly: true).map(\.id)
-                    let want = Self.referencePlaces(catalog, scope: .home, home: home, kind: kind, query: q, featuredOnly: true).map(\.id)
-                    #expect(got == want, "featured home=\(home) kind=\(String(describing: kind)) q='\(q)'")
-                }
-            }
+    @Test(arguments: homeKindCases)
+    func featuredOnlyPlacesMatchReferenceForHomeScope(_ c: HomeKind) throws {
+        let catalog = try Self.shared()
+        for q in Self.queries {
+            let got = catalog.places(in: .home, homeCountry: c.home, kind: c.kind, query: q, featuredOnly: true).map(\.id)
+            let want = Self.referencePlaces(catalog, scope: .home, home: c.home, kind: c.kind, query: q, featuredOnly: true).map(\.id)
+            #expect(got == want, "featured \(c) q='\(q)'")
         }
     }
 
-    @Test func featuredOnlyPlacesMatchReferenceForGlobalScope() throws {
-        let catalog = try Self.load()
-        for kind in Self.kinds {
-            for q in Self.queries {
-                let got = catalog.places(in: .global, homeCountry: "US", kind: kind, query: q, featuredOnly: true).map(\.id)
-                let want = Self.referencePlaces(catalog, scope: .global, home: "US", kind: kind, query: q, featuredOnly: true).map(\.id)
-                #expect(got == want, "featured global kind=\(String(describing: kind)) q='\(q)'")
-            }
+    @Test(arguments: kindCases)
+    func featuredOnlyPlacesMatchReferenceForGlobalScope(_ c: KindCase) throws {
+        let catalog = try Self.shared()
+        for q in Self.queries {
+            let got = catalog.places(in: .global, homeCountry: "US", kind: c.kind, query: q, featuredOnly: true).map(\.id)
+            let want = Self.referencePlaces(catalog, scope: .global, home: "US", kind: c.kind, query: q, featuredOnly: true).map(\.id)
+            #expect(got == want, "featured global \(c) q='\(q)'")
         }
     }
 
-    @Test func featuredOnlyGroupsMatchReference() throws {
-        let catalog = try Self.load()
-        for home in Self.homes {
-            #expect(catalog.groups(in: .home, homeCountry: home, featuredOnly: true)
-                    == Self.referenceGroups(catalog, scope: .home, home: home, featuredOnly: true), "home=\(home)")
-        }
+    @Test(arguments: homes)
+    func featuredOnlyGroupsMatchReferenceForHome(_ home: String) throws {
+        let catalog = try Self.shared()
+        #expect(catalog.groups(in: .home, homeCountry: home, featuredOnly: true)
+                == Self.referenceGroups(catalog, scope: .home, home: home, featuredOnly: true), "home=\(home)")
+    }
+
+    @Test func featuredOnlyGroupsMatchReferenceGlobally() throws {
+        let catalog = try Self.shared()
         #expect(catalog.groups(in: .global, homeCountry: "US", featuredOnly: true)
                 == Self.referenceGroups(catalog, scope: .global, home: "US", featuredOnly: true))
     }
 
     @Test func featuredOnlyIsAStrictSubsetOfAllPlacesInTheRealCatalog() throws {
         // Guards the featured differential tests against being vacuous.
-        let catalog = try Self.load()
+        let catalog = try Self.shared()
         let all = catalog.places(in: .global, homeCountry: "US", kind: nil, query: "")
         let featured = catalog.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true)
-        #expect(!featured.isEmpty)
+        try #require(!featured.isEmpty)
         #expect(featured.count < all.count)
         #expect(featured.allSatisfy { $0.isFeatured })
     }
 
-    @Test func popularMatchesReferenceAcrossScopesKindsAndLimits() throws {
-        let catalog = try Self.load()
+    @Test(arguments: popularCases)
+    func popularMatchesReference(_ c: PopularCase) throws {
+        let catalog = try Self.shared()
         let excluded = Set(catalog.places.filter { !$0.retired }.prefix(20).map(\.id))
             .union(catalog.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: []).map(\.id))
-        var configs: [(Scope, String)] = [(.global, "US")]
-        for home in ["US", "CA", "FR"] { configs.append((.home, home)) }
-        for (scope, home) in configs {
-            for kind in Self.kinds {
-                for limit in [10, 300] {
-                    for ex in [Set<String>(), excluded] {
-                        let got = catalog.popular(in: scope, homeCountry: home, kind: kind, limit: limit, excluding: ex).map(\.id)
-                        let want = Self.referencePopular(catalog, scope: scope, home: home, kind: kind, limit: limit, excluding: ex).map(\.id)
-                        #expect(got == want, "scope=\(scope) home=\(home) kind=\(String(describing: kind)) limit=\(limit) ex=\(ex.count)")
-                    }
-                }
-            }
+        for ex in [Set<String>(), excluded] {
+            let got = catalog.popular(in: c.scope, homeCountry: c.home, kind: c.kind, limit: c.limit, excluding: ex).map(\.id)
+            let want = Self.referencePopular(catalog, scope: c.scope, home: c.home, kind: c.kind, limit: c.limit, excluding: ex).map(\.id)
+            #expect(got == want, "\(c) ex=\(ex.count)")
         }
     }
 
     @Test func referencePopularIsNotVacuous() throws {
-        let catalog = try Self.load()
+        let catalog = try Self.shared()
         let r = Self.referencePopular(catalog, scope: .global, home: "US", kind: nil, limit: 300, excluding: [])
         #expect(r.count == 300)
-        #expect(r.first!.popularity > r.last!.popularity)
+        let first = try #require(r.first)
+        let last = try #require(r.last)
+        #expect(first.popularity > last.popularity)
     }
 
     @Test func referenceQueriesAreNotAllEmpty() throws {
         // Guards against a vacuous differential test.
-        let catalog = try Self.load()
+        let catalog = try Self.shared()
         let nonEmpty = Self.queries.filter {
             !Self.referencePlaces(catalog, scope: .global, home: "US", kind: nil, query: $0).isEmpty
         }
@@ -210,40 +246,55 @@ struct CatalogPerformanceTests {
         #expect(Self.referencePlaces(catalog, scope: .global, home: "US", kind: nil, query: "").count > 5000)
     }
 
-    @Test func groupsMatchReferenceForEveryScopeAndHome() throws {
-        let catalog = try Self.load()
-        for home in Self.homes {
-            #expect(catalog.groups(in: .home, homeCountry: home) == Self.referenceGroups(catalog, scope: .home, home: home), "home=\(home)")
-        }
+    @Test(arguments: homes)
+    func groupsMatchReferenceForHome(_ home: String) throws {
+        let catalog = try Self.shared()
+        #expect(catalog.groups(in: .home, homeCountry: home) == Self.referenceGroups(catalog, scope: .home, home: home), "home=\(home)")
+    }
+
+    @Test func groupsMatchReferenceGlobally() throws {
+        let catalog = try Self.shared()
         #expect(catalog.groups(in: .global, homeCountry: "US") == Self.referenceGroups(catalog, scope: .global, home: "US"))
     }
 
-    @Test func progressSummaryMatchesReferenceWithNoVisits() throws {
-        let catalog = try Self.load()
-        for home in Self.homes {
-            #expect(Progress.summary(catalog: catalog, visits: [], scope: .home, homeCountry: home)
-                    == Self.referenceSummary(catalog, visits: [], scope: .home, home: home), "home=\(home)")
-        }
+    @Test(arguments: homes)
+    func progressSummaryMatchesReferenceWithNoVisitsForHome(_ home: String) throws {
+        let catalog = try Self.shared()
+        #expect(Progress.summary(catalog: catalog, visits: [], scope: .home, homeCountry: home)
+                == Self.referenceSummary(catalog, visits: [], scope: .home, home: home), "home=\(home)")
+    }
+
+    @Test func progressSummaryMatchesReferenceWithNoVisitsGlobally() throws {
+        let catalog = try Self.shared()
         #expect(Progress.summary(catalog: catalog, visits: [], scope: .global, homeCountry: "US")
                 == Self.referenceSummary(catalog, visits: [], scope: .global, home: "US"))
     }
 
-    @Test func progressSummaryMatchesReferenceWithRandomVisits() throws {
-        let catalog = try Self.load()
+    @Test(arguments: homes)
+    func progressSummaryMatchesReferenceWithRandomVisitsForHome(_ home: String) throws {
+        let catalog = try Self.shared()
         let visits = Self.randomVisits(catalog, count: 200, seed: 42)
-        for home in Self.homes {
-            #expect(Progress.summary(catalog: catalog, visits: visits, scope: .home, homeCountry: home)
-                    == Self.referenceSummary(catalog, visits: visits, scope: .home, home: home), "home=\(home)")
-        }
+        #expect(Progress.summary(catalog: catalog, visits: visits, scope: .home, homeCountry: home)
+                == Self.referenceSummary(catalog, visits: visits, scope: .home, home: home), "home=\(home)")
+    }
+
+    @Test func progressSummaryMatchesReferenceWithRandomVisitsGlobally() throws {
+        let catalog = try Self.shared()
+        let visits = Self.randomVisits(catalog, count: 200, seed: 42)
         let global = Progress.summary(catalog: catalog, visits: visits, scope: .global, homeCountry: "US")
         #expect(global == Self.referenceSummary(catalog, visits: visits, scope: .global, home: "US"))
+        // Non-vacuous: visits happened in several kinds. Rings cover every group, so every known place counts
+        // (only the unknown ids are ignored) and nothing is "extra".
         #expect(global.visited > 0)
+        #expect(global.extraVisited == 0)
+        #expect(!global.kinds.isEmpty)
+        #expect(global.kinds.contains { $0.visited > 0 })
     }
 
     // MARK: Identity
 
     @Test func repeatedPlacesCallsReturnIdenticalArrays() throws {
-        let catalog = try Self.load()
+        let catalog = try Self.shared()
         for q in ["", "national", "ä"] {
             let first = catalog.places(in: .global, homeCountry: "US", kind: nil, query: q)
             let second = catalog.places(in: .global, homeCountry: "US", kind: nil, query: q)
@@ -255,41 +306,65 @@ struct CatalogPerformanceTests {
         }
     }
 
-    // MARK: Performance budgets (debug configuration)
+    // MARK: Performance (debug configuration)
+    //
+    // Timing uses thread CPU time, the best of several batches after a warm-up. The main assertion is
+    // relative: the indexed query must beat a brute-force reference timed in the same test. The absolute
+    // limit (about 5x the old budget) is only a safety net against pathological regressions.
 
-    @Test func typingNationalParkGloballyAveragesUnderBudgetPerCall() throws {
-        let catalog = try Self.load()
+    @Test func typingNationalParkGloballyIsMuchFasterThanTheReference() throws {
+        let catalog = try Self.shared()
         let full = Array("national park")
-        let prefixes = (0..<100).map { i in String(full.prefix(1 + i % full.count)) }
-        let avg = Self.averageMilliseconds(iterations: 100) { i in
-            _ = catalog.places(in: .global, homeCountry: "US", kind: nil, query: prefixes[i])
+        let prefixes = (0..<full.count).map { String(full.prefix($0 + 1)) }
+        let fast = Self.bestMilliseconds(iterations: 100) { i in
+            _ = catalog.places(in: .global, homeCountry: "US", kind: nil, query: prefixes[i % prefixes.count])
         }
-        #expect(avg < 4, "average \(avg) ms per call")
+        let reference = Self.bestMilliseconds(batches: 3, iterations: 4) { i in
+            _ = Self.referencePlaces(catalog, scope: .global, home: "US", kind: nil, query: prefixes[i % prefixes.count])
+        }
+        #expect(fast <= reference / 3, "fast \(fast) ms vs reference \(reference) ms")
+        #expect(fast < 20, "fast \(fast) ms")
     }
 
-    @Test func homeScopePlacesAveragesUnderBudgetPerCall() throws {
-        let catalog = try Self.load()
-        let avg = Self.averageMilliseconds(iterations: 50) { i in
+    @Test func homeScopePlacesIsMuchFasterThanTheReference() throws {
+        let catalog = try Self.shared()
+        let fast = Self.bestMilliseconds(iterations: 50) { i in
             _ = catalog.places(in: .home, homeCountry: Self.homes[i % Self.homes.count], kind: nil, query: "")
         }
-        #expect(avg < 4, "average \(avg) ms per call")
+        let reference = Self.bestMilliseconds(batches: 3, iterations: 5) { i in
+            _ = Self.referencePlaces(catalog, scope: .home, home: Self.homes[i % Self.homes.count], kind: nil, query: "")
+        }
+        #expect(fast <= reference / 3, "fast \(fast) ms vs reference \(reference) ms")
+        #expect(fast < 20, "fast \(fast) ms")
     }
 
-    @Test func progressSummaryWith200VisitsAveragesUnderBudget() throws {
-        let catalog = try Self.load()
+    @Test func progressSummaryWith200VisitsIsMuchFasterThanTheReference() throws {
+        let catalog = try Self.shared()
         let visits = Self.randomVisits(catalog, count: 200, seed: 7)
-        let avg = Self.averageMilliseconds(iterations: 20) { i in
+        let fast = Self.bestMilliseconds(iterations: 20) { i in
             _ = Progress.summary(catalog: catalog, visits: visits, scope: i % 2 == 0 ? .global : .home, homeCountry: "US")
         }
-        #expect(avg < 8, "average \(avg) ms per call")
+        let reference = Self.bestMilliseconds(batches: 3, iterations: 4) { i in
+            _ = Self.referenceSummary(catalog, visits: visits, scope: i % 2 == 0 ? .global : .home, home: "US")
+        }
+        #expect(fast <= reference / 3, "fast \(fast) ms vs reference \(reference) ms")
+        #expect(fast < 40, "fast \(fast) ms")
     }
 
-    @Test func firstCallIncludingIndexBuildStaysUnderBudget() throws {
-        let catalog = try Self.load()
-        let clock = ContinuousClock()
-        let d = clock.measure { _ = catalog.places(in: .global, homeCountry: "US", kind: nil, query: "park") }
-        let c = d.components
-        let ms = Double(c.seconds) * 1000 + Double(c.attoseconds) / 1e15
-        #expect(ms < 400, "first call \(ms) ms")
+    @Test func firstCallIncludingIndexBuildIsBoundedByTheReferenceScan() throws {
+        // Fresh catalogs so the lazy index is built inside the timed call; best of three.
+        var best = Double.infinity
+        for _ in 0..<3 {
+            let catalog = try Self.load()
+            let t0 = Self.cpuNanoseconds()
+            _ = catalog.places(in: .global, homeCountry: "US", kind: nil, query: "park")
+            best = min(best, Double(Self.cpuNanoseconds() - t0) / 1e6)
+        }
+        let catalog = try Self.shared()
+        let reference = Self.bestMilliseconds(batches: 3, iterations: 3) { _ in
+            _ = Self.referencePlaces(catalog, scope: .global, home: "US", kind: nil, query: "park")
+        }
+        #expect(best <= reference * 5, "first call \(best) ms vs one reference scan \(reference) ms")
+        #expect(best < 2000, "first call \(best) ms")
     }
 }

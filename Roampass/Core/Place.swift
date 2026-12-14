@@ -5,6 +5,93 @@ enum PlaceKind: String, Codable, CaseIterable, Sendable {
     case national, regional, protected, landmark
 }
 
+/// Presentation group of a place: a finer split than `PlaceKind` (landmarks are divided) used for the Journey rings and
+/// Explore. Declaration order is the display order. Derived from kind and subtype only; see `Place.group`.
+enum PlaceGroup: String, CaseIterable, Codable, Sendable {
+    case nationalParks, stateAndRegionalParks, natureReserves, worldHeritage, historicSites, landmarks
+    // Interest groups: only present while the matching `Interest` is enabled.
+    case lighthouses, castles, mountains, diveSites, caves, capitals, cities,
+         beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens
+
+    /// The interest behind an interest group; nil for the six base groups.
+    var interest: Interest? { Interest(rawValue: rawValue) }
+
+    static let baseGroups: [PlaceGroup] = [.nationalParks, .stateAndRegionalParks, .natureReserves, .worldHeritage,
+                                           .historicSites, .landmarks]
+
+    /// The base groups, then the enabled interests' groups in `Interest` order.
+    static func groups(enabling interests: Set<Interest>) -> [PlaceGroup] {
+        groups(enabling: interests, hiddenBase: [])
+    }
+
+    /// Same, without the base groups in `hiddenBase` (interest groups listed there are ignored).
+    static func groups(enabling interests: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> [PlaceGroup] {
+        baseGroups.filter { !hiddenBase.contains($0) }
+            + Interest.allCases.filter { interests.contains($0) }.compactMap { PlaceGroup(rawValue: $0.rawValue) }
+    }
+}
+
+/// An optional topic (JSON `interest`) whose places are shown only when the user turns it on. Every interest is off by
+/// default; a place with an interest is still listed in its base group while the interest is off, if it is featured.
+enum Interest: String, CaseIterable, Codable, Sendable {
+    case lighthouses, castles, mountains, diveSites, caves, capitals, cities,
+         beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens
+}
+
+extension Place {
+    /// national -> nationalParks, regional -> stateAndRegionalParks, protected -> natureReserves. Landmarks by exact
+    /// (case-sensitive) subtype: world_heritage -> worldHeritage; archaeological_site, castle, temple, mosque,
+    /// cathedral, basilica, gate -> historicSites; anything else -> landmarks.
+    var group: PlaceGroup {
+        baseGroup
+    }
+
+    /// Single-valued group for labels: the group of the first enabled interest the place carries, else the base group.
+    func group(enabled: Set<Interest>) -> PlaceGroup {
+        if let i = interests.first(where: enabled.contains), let g = PlaceGroup(rawValue: i.rawValue) { return g }
+        return baseGroup
+    }
+
+    /// Every group the place belongs to: its base group when featured and not hidden, then the group of each enabled
+    /// interest it carries (canonical order).
+    func groups(enabled: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> [PlaceGroup] {
+        var out: [PlaceGroup] = []
+        if isFeatured && !hiddenBase.contains(baseGroup) { out.append(baseGroup) }
+        for i in interests where enabled.contains(i) { if let g = PlaceGroup(rawValue: i.rawValue) { out.append(g) } }
+        return out
+    }
+
+    static func canonical(_ list: [Interest]) -> [Interest] {
+        Interest.allCases.filter(list.contains)
+    }
+
+    /// Featured, or belonging to an enabled interest.
+    func isShown(enabled: Set<Interest>) -> Bool {
+        isFeatured || interests.contains(where: enabled.contains)
+    }
+
+    /// Shown when its interest is enabled (whatever happens to its base group), else when featured and its base group is
+    /// not in `hiddenBase`. Interest groups listed in `hiddenBase` have no effect.
+    func isShown(enabled: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> Bool {
+        if interests.contains(where: enabled.contains) { return true }
+        return isFeatured && !hiddenBase.contains(baseGroup)
+    }
+
+    private var baseGroup: PlaceGroup {
+        switch kind {
+        case .national: return .nationalParks
+        case .regional: return .stateAndRegionalParks
+        case .protected: return .natureReserves
+        case .landmark:
+            switch subtype {
+            case "world_heritage": return .worldHeritage
+            case "archaeological_site", "castle", "temple", "mosque", "cathedral", "basilica", "gate": return .historicSites
+            default: return .landmarks
+            }
+        }
+    }
+}
+
 enum Biome: String, Codable, CaseIterable, Sendable {
     case mountain, forest, desert, canyon, coast, lake, glacier, volcano
     case wetland, plains, cave, historic, city, monument
@@ -29,15 +116,23 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
     let region: String?
     /// All first-level regions of a place spanning several; empty when absent (JSON key `regions`).
     let regions: [String]
+    /// Region name -> uppercased ISO country code (JSON `regionCountries`); empty when absent, partial or malformed.
+    let regionCountries: [String: String]
     /// Shown in browse lists and counted in progress totals (JSON `feat`; absent = true).
     let isFeatured: Bool
     /// Popularity score from the catalog (`pop`); 0 when absent.
     let popularity: Int
+    /// Optional topics of the place (JSON `interests` array; the legacy single `interest` key is accepted when `interests`
+    /// is missing): canonical `Interest` order, no duplicates, unknown or malformed values dropped.
+    let interests: [Interest]
+    /// The first interest, for callers that only need one.
+    var interest: Interest? { interests.first }
 
     init(id: String, name: String, countryCodes: [String], kind: PlaceKind, subtype: String,
          biome: Biome, latitude: Double, longitude: Double, retired: Bool = false,
          region: String? = nil, popularity: Int = 0,
-         regions: [String] = [], isFeatured: Bool = true) {
+         regions: [String] = [], isFeatured: Bool = true, interest: Interest? = nil, interests: [Interest] = [],
+         regionCountries: [String: String] = [:]) {
         self.id = id
         self.name = name
         self.countryCodes = countryCodes
@@ -49,13 +144,16 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         self.retired = retired
         self.region = region
         self.regions = regions
+        self.regionCountries = regionCountries.mapValues { $0.uppercased() }
         self.isFeatured = isFeatured
         self.popularity = popularity
+        self.interests = Place.canonical(interests + (interest.map { [$0] } ?? []))
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, countryCodes, kind, subtype, biome, latitude, longitude, retired, region, regions
+        case id, name, countryCodes, kind, subtype, biome, latitude, longitude, retired, region, regions, regionCountries
         case isFeatured = "feat"
+        case interest, interests
         case popularity = "pop"
     }
 
@@ -72,14 +170,55 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         retired = try c.decodeIfPresent(Bool.self, forKey: .retired) ?? false
         region = try c.decodeIfPresent(String.self, forKey: .region)
         regions = try c.decodeIfPresent([String].self, forKey: .regions) ?? []
+        regionCountries = (((try? c.decodeIfPresent([String: String].self, forKey: .regionCountries)) ?? nil) ?? [:])
+            .mapValues { $0.uppercased() }
         isFeatured = try c.decodeIfPresent(Bool.self, forKey: .isFeatured) ?? true
         popularity = try c.decodeIfPresent(Int.self, forKey: .popularity) ?? 0
+        if c.contains(.interests) {
+            let raw = (try? c.decode([String].self, forKey: .interests)) ?? []
+            interests = Place.canonical(raw.compactMap(Interest.init(rawValue:)))
+        } else {
+            let legacy = ((try? c.decodeIfPresent(String.self, forKey: .interest)) ?? nil).flatMap(Interest.init(rawValue:))
+            interests = legacy.map { [$0] } ?? []
+        }
+    }
+
+    /// The country a place belongs to for passport, milestones and grouping: `home` when the place lists it
+    /// (case-insensitive, returned in the catalog's own spelling), otherwise the first code in the data. Nil only
+    /// when `countryCodes` is empty.
+    func primaryCountry(home: String) -> String? {
+        if !home.isEmpty, let match = countryCodes.first(where: { $0.caseInsensitiveCompare(home) == .orderedSame }) {
+            return match
+        }
+        return countryCodes.first
+    }
+
+    /// `countryCodes` with the primary country first and the rest in data order.
+    func countryCodesOrdered(home: String) -> [String] {
+        guard let primary = primaryCountry(home: home), let i = countryCodes.firstIndex(of: primary) else { return countryCodes }
+        var rest = countryCodes
+        rest.remove(at: i)
+        return [primary] + rest
     }
 
     /// `regions` if non-empty, else the single `region` if present, else empty.
     var allRegions: [String] {
         if !regions.isEmpty { return regions }
         return region.map { [$0] } ?? []
+    }
+
+    /// The one region shown for the primary country (`primaryCountry(home:)`): the first of `region`, then `regions`,
+    /// that `regionCountries` assigns to it. With no such entry, `region` (else the first region) only when the primary
+    /// country is the first country code, the one the catalog built `region` for; otherwise nil.
+    func primaryRegion(home: String) -> String? {
+        guard let primary = primaryCountry(home: home) else { return nil }
+        let wanted = primary.uppercased()
+        var candidates = allRegions
+        if let region, !candidates.contains(region) { candidates.insert(region, at: 0) }
+        else if let region, let i = candidates.firstIndex(of: region), i != 0 { candidates.remove(at: i); candidates.insert(region, at: 0) }
+        if let match = candidates.first(where: { regionCountries[$0] == wanted }) { return match }
+        guard primary == countryCodes.first else { return nil }
+        return region ?? regions.first
     }
 
     func encode(to encoder: Encoder) throws {
@@ -95,8 +234,10 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         try c.encode(retired, forKey: .retired)
         try c.encodeIfPresent(region, forKey: .region)
         if !regions.isEmpty { try c.encode(regions, forKey: .regions) }
+        if !regionCountries.isEmpty { try c.encode(regionCountries, forKey: .regionCountries) }
         try c.encode(popularity, forKey: .popularity)
         if !isFeatured { try c.encode(false, forKey: .isFeatured) }
+        if !interests.isEmpty { try c.encode(interests.map(\.rawValue), forKey: .interests) }
     }
 }
 

@@ -5,9 +5,11 @@ struct PlaceDetailView: View {
     let place: Place
     let catalog: Catalog
     @Environment(VisitStore.self) private var store
+    @Environment(AppSettings.self) private var settings
     @Environment(DetailsLoader.self) private var detailsLoader
     @State private var details: PlaceDetails?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @Query private var entities: [VisitEntity]
     @State private var note = ""
@@ -17,6 +19,8 @@ struct PlaceDetailView: View {
     @State private var showingDatePicker = false
     @State private var draftDate = Date()
     @State private var moment = MarkMoment()
+    @Environment(CheckInService.self) private var checkInService
+    @State private var checkInNote: CheckInNote?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private enum Field { case note }
     @FocusState private var focus: Field?
@@ -32,15 +36,18 @@ struct PlaceDetailView: View {
                         .frame(height: max(240, geo.size.width * 0.75) + geo.safeAreaInsets.top)
                         .overlay(alignment: .bottom) { markMomentOverlay }
                     VStack(alignment: .leading, spacing: 18) {
+                        wrongPictureLink
                         header
                         primaryButton
+                        checkInButton
                         if visit != nil {
                             dateCard
                         }
                         locationCard
                         // Order: About, Facts, Contact, then the visit Notes, then Sources.
                         ForEach([PlaceDetailsSection.Piece.about, .facts, .contact], id: \.self) {
-                            PlaceDetailsSection(piece: $0, place: place, details: details, accent: tint)
+                            PlaceDetailsSection(piece: $0, place: place, details: details, accent: tint,
+                                                searchCountry: place.countryNames(in: catalog, home: home))
                         }
                         if visit != nil { noteCard }
                         PlaceDetailsSection(piece: .sources, place: place, details: details, accent: tint)
@@ -76,11 +83,12 @@ struct PlaceDetailView: View {
             .padding(12)
         }
         // Above the back button; hit testing is off while no banner is showing.
-        .overlay(alignment: .top) { MilestoneBanners(moment: moment) }
+        .overlay(alignment: .top) { MilestoneBanners(moment: moment).padding(.top, 56) }
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focus = nil } }
         }
         .sheet(isPresented: $showingDatePicker) { datePickerSheet }
+
         .task { details = await detailsLoader.details(for: place.id) }
         .onAppear { syncFields() }
         .onDisappear { commitText() }
@@ -90,19 +98,20 @@ struct PlaceDetailView: View {
         .onChange(of: visit == nil) { _, _ in confirmingUnvisit = false }
     }
 
+    private var home: String { settings.homeCountry(in: catalog) }
+
     private var header: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        let countries = place.countryNames(in: catalog, home: home)
+        return VStack(alignment: .leading, spacing: 10) {
             Text(place.name).font(Theme.rounded(.largeTitle, weight: .heavy)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             FlowLayout(spacing: 8) {
-                ForEach(place.allRegions.filter { $0 != place.countryNames(in: catalog) }, id: \.self) { region in
-                    chip(region, color: Theme.ink)
-                }
-                chip((place.countryCodes.first.map(Flag.emoji) ?? "") + " " + place.countryNames(in: catalog), color: Theme.ink)
+                if let region = place.displayRegion(home: home), region != countries { chip(region, color: Theme.ink) }
+                chip((place.primaryCountry(home: home).map(Flag.emoji) ?? "") + " " + countries, color: Theme.ink)
                 chip(place.typeLabel, color: place.typeColor)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(([place.typeLabel] + place.allRegions + [place.countryNames(in: catalog)]).joined(separator: ", "))
+            .accessibilityLabel(([place.typeLabel] + [place.displayRegion(home: home)].compactMap { $0 } + [countries]).joined(separator: ", "))
         }
     }
 
@@ -135,9 +144,16 @@ struct PlaceDetailView: View {
                     .transition(.opacity)
                 } else {
                     HStack(spacing: 8) {
-                        Text(visit.visitedAt.map { "Visited on \($0.formatted(.dateTime.day().month(.abbreviated).year()))" } ?? "Visited")
-                            .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        HStack(spacing: 8) {
+                            Text(visit.visitedAt.map { "Visited on \($0.formatted(.dateTime.day().month(.abbreviated).year()))" } ?? "Visited")
+                                .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
+                            if visit.checkedInAt != nil {
+                                Image(systemName: "location.fill").font(.footnote).foregroundStyle(.white.opacity(0.8))
+                                    .accessibilityLabel("checked in")
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         Button { setConfirming(true) } label: {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.system(size: 28))
@@ -155,17 +171,105 @@ struct PlaceDetailView: View {
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 64)
-            .background(confirmingUnvisit ? Color(red: 0.69, green: 0.23, blue: 0.23) : Theme.actionFill,  // visited = badge blue; muted red only while confirming
+            .background(confirmingUnvisit ? Theme.dangerFill : Theme.actionFill,  // visited = badge blue; muted red only while confirming
                         in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: confirmingUnvisit)
         } else {
             Button {
-                moment.mark(place, visitedBefore: Set(resolvedVisits(entities).keys), catalog: catalog, store: store)
+                moment.mark(place, visitedBefore: Set(resolvedVisits(entities).keys), catalog: catalog, home: home, store: store)
             } label: {
                 Label("Mark as visited", systemImage: "checkmark.circle")
                     .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
                     .frame(maxWidth: .infinity, minHeight: 64)
                     .background(Theme.actionFill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            }
+        }
+    }
+
+    /// A small link under the picture: opens a mail the user edits and sends.
+    private var wrongPictureLink: some View {
+        Link(destination: WrongPictureMail.url(placeName: place.name, placeID: place.id)) {
+            Text("Wrong picture?").font(.footnote).foregroundStyle(Theme.slate).underline()
+                .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .padding(.bottom, -22)
+        .accessibilityHint("Opens a mail to report a wrong picture")
+    }
+
+    /// One fix, then: at this place = check in (creates or confirms the visit); elsewhere = say how far, nothing blocked.
+    private var checkInButton: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            checkInControl
+            if let note = checkInNote { checkInCard(note) }
+        }
+    }
+
+    private func checkInCard(_ note: CheckInNote) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: note.icon).font(.body.weight(.semibold)).foregroundStyle(Theme.accent).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(note.title).font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(Theme.ink)
+                if let detail = note.detail { Text(detail).font(.footnote).foregroundStyle(Theme.slate) }
+                if note.opensSettings {
+                    Button("Open Settings") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                    }
+                    .font(Theme.rounded(.footnote, weight: .semibold)).frame(minHeight: 44, alignment: .leading)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Button { checkInNote = nil } label: {
+                Image(systemName: "xmark").font(.footnote.weight(.bold)).foregroundStyle(Theme.slate)
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).accessibilityLabel("Dismiss message")
+        }
+        .padding(.leading, 14).padding(.vertical, 2)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.line, lineWidth: 0.5))
+        .accessibilityElement(children: .contain)
+    }
+
+    private func show(_ note: CheckInNote) {
+        checkInNote = note
+        UIAccessibility.post(notification: .announcement, argument: [note.title, note.detail].compactMap { $0 }.joined(separator: ". "))
+    }
+
+    private var checkInControl: some View {
+        Button { Task { await checkIn() } } label: {
+            HStack(spacing: 8) {
+                if checkInService.isLocating { ProgressView() } else { Image(systemName: "location") }
+                Text(checkInService.isLocating ? "Finding you…" : "Check in here")
+            }
+            .font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(Theme.accent)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .disabled(checkInService.isLocating)
+        .accessibilityHint("Uses your location once, on this device only")
+    }
+
+    private func checkIn() async {
+        checkInNote = nil
+        let result = await checkInService.locateAndMatch(catalog: catalog)
+        switch result {
+        case .failed(let failure):
+            show(CheckInNote(icon: "location.slash", title: failure.message,
+                             detail: failure == .denied ? "Allow location in Settings." : "Try again in a moment.",
+                             opensSettings: failure == .denied))
+        case .found(let position, let matches):
+            if matches.contains(where: { $0.place.id == place.id }) {
+                moment.mark(place, visitedBefore: Set(resolvedVisits(entities).keys), catalog: catalog, home: home, store: store,
+                            checkedIn: true, announceCheckIn: false)
+                show(CheckInNote(icon: "location.fill", title: "Checked in at \(place.name)", detail: nil))
+            } else {
+                let matcher = await checkInService.matcher(catalog: catalog)
+                let away = matcher.distance(from: position, to: place).map(checkInDistanceText) ?? "far"
+                show(CheckInNote(icon: "location.slash", title: "You are not at \(place.name) yet.",
+                                 detail: "The closest point is \(away) away."))
             }
         }
     }
@@ -326,4 +430,12 @@ private struct SwipeBackEnabler: UIViewControllerRepresentable {
     }
     func makeUIViewController(context: Context) -> Controller { Controller() }
     func updateUIViewController(_ controller: Controller, context: Context) {}
+}
+
+/// An inline check-in result under the button; stays until dismissed.
+struct CheckInNote: Equatable {
+    let icon: String
+    let title: String
+    let detail: String?
+    var opensSettings = false
 }

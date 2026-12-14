@@ -7,7 +7,8 @@ import UIKit
 /// Owns the `MKMapView` so SwiftUI siblings (the compass button, the list sheet) can reach it.
 @MainActor
 final class MapHandle {
-    let mapView = MKMapView()
+    /// Created on first use, so a discarded `MapHandle()` costs nothing.
+    lazy var mapView = MKMapView()
 
     /// Ids of the places currently on screen (singles only), at most `limit`.
     func visiblePlaceIDs(limit: Int) -> [String] {
@@ -51,7 +52,7 @@ enum MarkerImages {
                 if visited {
                     // Bright blue disc, thick white ring, dark outer ring and a check: unmistakable on dark and light maps.
                     let d: CGFloat = selected ? 28 : 22
-                    Circle().fill(MapPalette.visitedPin)
+                    Circle().fill(Theme.mapVisited)
                         .frame(width: d, height: d)
                         .overlay(Circle().strokeBorder(.white, lineWidth: 2))
                         .overlay(Image(systemName: "checkmark").font(.system(size: d * 0.45, weight: .heavy)).foregroundStyle(.white))
@@ -76,11 +77,11 @@ enum MarkerImages {
                 .padding(.horizontal, 6)
                 .frame(minWidth: 38, minHeight: 38)
                 .background(Theme.slate.opacity(0.95), in: Circle())
-                .overlay(Circle().strokeBorder(visited ? MapPalette.visitedPin : .white.opacity(0.5), lineWidth: visited ? 3.5 : 1.5))
+                .overlay(Circle().strokeBorder(visited ? Theme.mapVisited : .white.opacity(0.5), lineWidth: visited ? 3.5 : 1.5))
                 .overlay(alignment: .topTrailing) {
                     if visited {
                         Image(systemName: "checkmark.circle.fill").font(.system(size: 14))
-                            .foregroundStyle(MapPalette.visitedPin, .white)
+                            .foregroundStyle(Theme.mapVisited, .white)
                             .offset(x: 4, y: -4)
                     }
                 }
@@ -97,13 +98,6 @@ enum MarkerImages {
         cache[key] = result
         return result
     }
-}
-
-/// Map-only colours: visited is blue in both appearances.
-enum MapPalette {
-    static let visited = Color(light: 0x2B6CB0, dark: 0x8CCBFF)
-    /// Visited map markers: bright blue in both appearances.
-    static let visitedPin = Color(red: 0.353, green: 0.690, blue: 1.0)  // #5AB0FF
 }
 
 // MARK: annotation views
@@ -198,6 +192,10 @@ final class PlaceClusterView: MKAnnotationView {
 struct PlaceMapView: UIViewRepresentable {
     let catalog: Catalog
     let visitedIDs: Set<String>
+    /// Enabled interests: their places are shown next to the featured ones.
+    var interests: Set<Interest> = []
+    /// Base groups switched off in Settings: their places are not shown (visited ones always are).
+    var hiddenBase: Set<PlaceGroup> = []
     @Binding var selectedID: String?
     let handle: MapHandle
     let initialRegion: MKCoordinateRegion?
@@ -221,8 +219,17 @@ struct PlaceMapView: UIViewRepresentable {
         map.register(PlaceAnnotationView.self, forAnnotationViewWithReuseIdentifier: PlaceAnnotationView.reuseID)
         map.register(VisitedPinView.self, forAnnotationViewWithReuseIdentifier: VisitedPinView.visitedReuseID)
         map.register(PlaceClusterView.self, forAnnotationViewWithReuseIdentifier: MKMapViewDefaultClusterAnnotationViewReuseIdentifier)
+        // The handle's map outlives this representable: a re-made view starts from a clean annotation set.
+        map.removeAnnotations(map.annotations)
         map.delegate = context.coordinator
         return map
+    }
+
+    static func dismantleUIView(_ map: MKMapView, coordinator: Coordinator) {
+        // A newer representable may already own the map: only the current delegate may tear it down.
+        guard map.delegate === coordinator else { return }
+        map.removeAnnotations(map.annotations)
+        map.delegate = nil
     }
 
     func updateUIView(_ map: MKMapView, context: Context) {
@@ -238,19 +245,28 @@ struct PlaceMapView: UIViewRepresentable {
         private var visited: Set<String> = []
         private var loaded = false
         private var appliedInitial = false
+        private var appliedInterests: Set<Interest> = []
+        private var appliedHidden: Set<PlaceGroup> = []
         private var lastCamera: UUID?
         private var syncingSelection = false
 
         init(_ parent: PlaceMapView) { self.parent = parent }
-
 
         func apply(_ map: MKMapView) {
             if let region = parent.initialRegion, !appliedInitial {
                 appliedInitial = true
                 map.setRegion(map.regionThatFits(region), animated: false)
             }
+            if loaded && (parent.interests != appliedInterests || parent.hiddenBase != appliedHidden) {
+                // The set of shown places changed (an interest was switched): rebuild the annotation set.
+                map.removeAnnotations(map.annotations)
+                byID = [:]; present = []; ranked = []
+                loaded = false
+            }
             if !loaded {
                 loaded = true
+                appliedInterests = parent.interests
+                appliedHidden = parent.hiddenBase
                 visited = parent.visitedIDs
                 load(map)
             } else if parent.visitedIDs != visited {
@@ -309,7 +325,7 @@ struct PlaceMapView: UIViewRepresentable {
 
         private func load(_ map: MKMapView) {
             var main: [Place] = []
-            for p in parent.catalog.places where !p.retired && p.isFeatured { main.append(p) }
+            for p in parent.catalog.places where !p.retired && p.isShown(enabled: parent.interests, hiddenBase: parent.hiddenBase) { main.append(p) }
             main.sort { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
             ranked = main.map(\.id)
             for p in main { byID[p.id] = PlaceAnnotation(place: p, visited: visited.contains(p.id)) }
@@ -475,8 +491,6 @@ struct PlaceMapView: UIViewRepresentable {
                 withAnimation(.snappy) { self.parent.selectedID = nil }
             }
         }
-
-        func mapViewWillStartLoadingMap(_ mapView: MKMapView) {}
 
         func mapView(_ mapView: MKMapView, regionWillChangeAnimated animated: Bool) { cameraWillChange() }
         func mapView(_ mapView: MKMapView, regionDidChangeAnimated animated: Bool) { cameraDidChange(mapView) }

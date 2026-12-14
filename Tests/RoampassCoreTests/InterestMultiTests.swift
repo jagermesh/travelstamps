@@ -1,0 +1,281 @@
+import Testing
+import Foundation
+@testable import RoampassCore
+
+/// A place may carry several interests (`interests` array) and belongs to its base group AND to the group of every
+/// enabled interest it carries.
+struct InterestMultiTests {
+    typealias I = InterestFixture
+    typealias A = AwardFixture
+
+    private func decode(_ interests: String?, legacy: String? = nil) throws -> Place {
+        var extra = ""
+        if let interests { extra += ",\"interests\":\(interests)" }
+        if let legacy { extra += ",\"interest\":\(legacy)" }
+        let json = "{\"id\":\"a\",\"name\":\"A\",\"countryCodes\":[\"US\"],\"kind\":\"landmark\",\"subtype\":\"x\","
+            + "\"biome\":\"city\",\"latitude\":1,\"longitude\":1\(extra)}"
+        return try I.single(json)
+    }
+
+    // MARK: Decoding
+
+    @Test func interestsArrayDecodesInCanonicalOrderWithoutDuplicates() throws {
+        #expect(try decode("[\"cities\",\"capitals\"]").interests == [.capitals, .cities])
+        #expect(try decode("[\"caves\",\"castles\",\"caves\",\"castles\"]").interests == [.castles, .caves])
+        #expect(try decode("[]").interests == [])
+    }
+
+    @Test func unknownValuesInsideTheArrayAreDropped() throws {
+        #expect(try decode("[\"castles\",\"bogus\",\"Cities\"]").interests == [.castles])
+        #expect(try decode("[\"bogus\"]").interests.isEmpty)
+    }
+
+    @Test(arguments: ["\"capitals\"", "7", "null", "true", "{\"a\":1}", "[1,2]", "[null]", "[[\"capitals\"]]"])
+    func junkDecodesToEmptyWithoutThrowing(_ raw: String) throws {
+        let p = try decode(raw)
+        #expect(p.interests.isEmpty, "interests \(raw)")
+        #expect(p.id == "a")
+    }
+
+    @Test func legacySingleKeyIsAcceptedWhenInterestsIsMissing() throws {
+        #expect(try decode(nil, legacy: "\"castles\"").interests == [.castles])
+        #expect(try decode(nil, legacy: "\"bogus\"").interests.isEmpty)
+        #expect(try decode(nil, legacy: "7").interests.isEmpty)
+        #expect(try decode(nil).interests.isEmpty)
+    }
+
+    @Test func interestsKeyWinsOverTheLegacyKey() throws {
+        #expect(try decode("[\"caves\"]", legacy: "\"castles\"").interests == [.caves])
+        #expect(try decode("[]", legacy: "\"castles\"").interests.isEmpty)
+    }
+
+    @Test func interestConvenienceIsTheFirstCanonicalInterest() throws {
+        #expect(try decode("[\"cities\",\"capitals\"]").interest == .capitals)
+        #expect(try decode("[]").interest == nil)
+    }
+
+    @Test func encodingWritesTheInterestsArrayAndRoundTrips() throws {
+        let p = try decode("[\"cities\",\"capitals\"]")
+        let data = try JSONEncoder().encode(p)
+        let back = try JSONDecoder().decode(Place.self, from: data)
+        #expect(back.interests == [.capitals, .cities])
+        #expect(back == p)
+        let object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(object["interests"] as? [String] == ["capitals", "cities"])
+        #expect(object["interest"] == nil)
+    }
+
+    // MARK: Cities interest / group
+
+    @Test func citiesIsTheSeventhInterestAndThirteenthGroup() {
+        #expect(Interest.allCases.count >= 7 && Interest.allCases[6] == .cities)
+        #expect(Interest.cities.rawValue == "cities")
+        #expect(PlaceGroup.allCases.count >= 13 && PlaceGroup.allCases[12] == .cities)
+        #expect(PlaceGroup.cities.rawValue == "cities")
+        #expect(PlaceGroup.cities.interest == .cities)
+        #expect(PlaceGroup.groups(enabling: Set(Interest.allCases)) == PlaceGroup.allCases)
+    }
+
+    // MARK: Memberships
+
+    /// lon: capital + city, featured landmark ("London"); par: capital only; nyc: city only; bras: UNESCO + capital;
+    /// hid: both interests, not featured; other: plain featured landmark.
+    private func catalog() throws -> Catalog {
+        try I.catalog([
+            I.place("lon", ["GB"], "landmark", "x", feat: true, interests: ["capitals", "cities"]),
+            I.place("par", ["FR"], "landmark", "x", feat: true, interests: ["capitals"]),
+            I.place("nyc", ["US"], "landmark", "x", feat: false, interests: ["cities"]),
+            I.place("bras", ["BR"], "landmark", "world_heritage", feat: true, interests: ["capitals"]),
+            I.place("hid", ["US"], "landmark", "x", feat: false, interests: ["capitals", "cities"]),
+            I.place("castle", ["US"], "landmark", "castle", feat: true, interests: ["castles"]),
+            I.place("other", ["US"], "landmark", "tower"),
+            I.place("n1"),
+        ])
+    }
+
+    private func ids(_ c: Catalog, _ g: PlaceGroup, _ enabled: Set<Interest> = [], hidden: Set<PlaceGroup> = [],
+                     featuredOnly: Bool = true) -> [String] {
+        I.ids(c.places(in: .global, homeCountry: "US", group: g, query: "", featuredOnly: featuredOnly,
+                       interests: enabled, hiddenBase: hidden))
+    }
+
+    @Test func isShownWhenAnyCarriedInterestIsEnabled() throws {
+        let c = try catalog()
+        let hid = try #require(c.place(id: "hid"))
+        #expect(!hid.isShown(enabled: [], hiddenBase: []))
+        #expect(hid.isShown(enabled: [.capitals], hiddenBase: []))
+        #expect(hid.isShown(enabled: [.cities], hiddenBase: []))
+        #expect(!hid.isShown(enabled: [.castles, .caves], hiddenBase: []))
+        let lon = try #require(c.place(id: "lon"))
+        #expect(lon.isShown(enabled: [], hiddenBase: []))
+        #expect(!lon.isShown(enabled: [], hiddenBase: [.landmarks]))
+        #expect(lon.isShown(enabled: [.cities], hiddenBase: [.landmarks]))
+    }
+
+    @Test func groupsListsEveryMembershipBaseFirstThenInterestsInOrder() throws {
+        let c = try catalog()
+        let lon = try #require(c.place(id: "lon"))
+        #expect(lon.groups(enabled: [], hiddenBase: []) == [.landmarks])
+        #expect(lon.groups(enabled: [.cities, .capitals], hiddenBase: []) == [.landmarks, .capitals, .cities])
+        #expect(lon.groups(enabled: [.cities], hiddenBase: []) == [.landmarks, .cities])
+        #expect(lon.groups(enabled: [.capitals, .cities], hiddenBase: [.landmarks]) == [.capitals, .cities])
+        #expect(lon.groups(enabled: [], hiddenBase: [.landmarks]).isEmpty)
+        let hid = try #require(c.place(id: "hid"))
+        #expect(hid.groups(enabled: [], hiddenBase: []).isEmpty)
+        #expect(hid.groups(enabled: [.cities], hiddenBase: []) == [.cities])
+    }
+
+    @Test func singleValuedGroupIsTheFirstEnabledInterestElseBase() throws {
+        let c = try catalog()
+        let lon = try #require(c.place(id: "lon"))
+        #expect(lon.group(enabled: [.capitals, .cities]) == .capitals)
+        #expect(lon.group(enabled: [.cities]) == .cities)
+        #expect(lon.group(enabled: [.castles]) == .landmarks)
+        #expect(lon.group == .landmarks && lon.group(enabled: []) == .landmarks)
+    }
+
+    @Test func londonLikePlaceIsListedInBaseAndBothInterestGroups() throws {
+        let c = try catalog()
+        let on: Set<Interest> = [.capitals, .cities]
+        #expect(ids(c, .capitals, on).contains("lon") && ids(c, .cities, on).contains("lon"))
+        #expect(ids(c, .landmarks, on).contains("lon"))
+        #expect(Set(ids(c, .capitals, on)) == ["lon", "par", "bras", "hid"])
+        #expect(Set(ids(c, .cities, on)) == ["lon", "nyc", "hid"])
+        #expect(ids(c, .cities, [.capitals]).isEmpty)
+        #expect(Set(ids(c, .capitals, [.cities])).isEmpty)
+        #expect(!ids(c, .cities, []).contains("nyc"))
+    }
+
+    @Test func brasiliaLikeCapitalFollowsWhichGroupsAreShown() throws {
+        let c = try catalog()
+        #expect(ids(c, .worldHeritage, [.capitals]) == ["bras"])
+        #expect(ids(c, .capitals, [.capitals]).contains("bras"))                    // both rings and both lists
+        #expect(ids(c, .worldHeritage, [.capitals], hidden: [.worldHeritage]).isEmpty) // only capitals
+        #expect(ids(c, .capitals, [.capitals], hidden: [.worldHeritage]).contains("bras"))
+        #expect(ids(c, .worldHeritage, []) == ["bras"])                              // only UNESCO
+        #expect(!ids(c, .capitals, []).contains("bras"))
+    }
+
+    @Test func castleWithHistoricSitesShownAndCastlesEnabledIsInBoth() throws {
+        let c = try catalog()
+        #expect(ids(c, .historicSites, [.castles]) == ["castle"])
+        #expect(ids(c, .castles, [.castles]) == ["castle"])
+        #expect(ids(c, .historicSites, [.castles], hidden: [.historicSites]).isEmpty)
+        #expect(ids(c, .castles, [.castles], hidden: [.historicSites]) == ["castle"])
+    }
+
+    // MARK: Progress
+
+    private func summary(_ c: Catalog, _ visits: [String], _ interests: Set<Interest>, hidden: Set<PlaceGroup> = []) -> ProgressSummary {
+        Progress.summary(catalog: c, visits: visits.map { A.visit($0, day: 1) }, scope: .global, homeCountry: "US",
+                         interests: interests, hiddenBase: hidden)
+    }
+
+    @Test func londonCountsInEveryGroupButOnceOverall() throws {
+        let c = try catalog()
+        let s = summary(c, ["lon"], [.capitals, .cities])
+        func g(_ g: PlaceGroup) -> GroupProgress? { s.groups.first { $0.group == g } }
+        #expect(g(.landmarks)?.visited == 1)
+        #expect(g(.capitals)?.visited == 1 && g(.capitals)?.total == 4)    // lon, par, bras, hid
+        #expect(g(.cities)?.visited == 1 && g(.cities)?.total == 3)        // lon, nyc, hid
+        #expect(s.visited == 1)
+        // Overall: shown places = n1, lon, par, bras, hid, nyc, castle? (castle interest off) other.
+        let uniqueShown = c.places.filter { $0.isShown(enabled: Set(Interest.allCases), hiddenBase: []) }.count
+        #expect(s.total == uniqueShown)
+        #expect(s.groups.reduce(0) { $0 + $1.total } > s.total)
+        #expect(s.groups.reduce(0) { $0 + $1.visited } > s.visited)
+        #expect(s.extraVisited == 0)
+    }
+
+    @Test func groupSumsCoverOverallTotalsAndEqualWhenNothingOverlaps() throws {
+        let c = try catalog()
+        for interests in [Set<Interest>(), [.capitals], [.cities], [.capitals, .cities], [.castles], Set(Interest.allCases)] {
+            for hidden in [Set<PlaceGroup>(), [.landmarks], [.worldHeritage, .landmarks], Set(PlaceGroup.baseGroups)] {
+                for visits in [[], ["lon"], ["lon", "par", "bras", "hid", "nyc", "other", "n1", "castle"]] {
+                    let s = summary(c, visits, interests, hidden: hidden)
+                    let gt = s.groups.reduce(0) { $0 + $1.total }, gv = s.groups.reduce(0) { $0 + $1.visited }
+                    #expect(gt >= s.total && gv >= s.visited, "\(interests) \(hidden)")
+                    #expect(s.kinds.reduce(0) { $0 + $1.total } == s.total, "\(interests) \(hidden)")
+                    #expect(s.kinds.reduce(0) { $0 + $1.visited } == s.visited, "\(interests) \(hidden)")
+                    // Rings always cover every group: the result does not depend on the enabled ones.
+                    let everything = Set(Interest.allCases)
+                    #expect(s == summary(c, visits, everything), "\(interests) \(hidden)")
+                    let shown = c.places.filter { $0.isShown(enabled: everything, hiddenBase: []) }
+                    #expect(s.total == shown.count, "\(interests) \(hidden)")
+                    let overlap = shown.contains { $0.groups(enabled: everything, hiddenBase: []).count > 1 }
+                    if !overlap { #expect(gt == s.total && gv == s.visited, "\(interests) \(hidden)") }
+                    #expect(shown.allSatisfy { !$0.groups(enabled: everything, hiddenBase: []).isEmpty })
+                    #expect(s.groups.allSatisfy { $0.total > 0 })
+                }
+            }
+        }
+    }
+
+    // MARK: Awards and journal
+
+    private func manyCapitalCities(_ n: Int) throws -> Catalog {
+        try I.catalog((1...n).map { I.place(String(format: "cc%03d", $0), ["FR"], "landmark", "x", feat: $0 % 2 == 0,
+                                              interests: ["capitals", "cities"]) } + [I.place("n1")])
+    }
+
+    private func visits(_ n: Int) -> [Visit] { (1...n).map { A.visit(String(format: "cc%03d", $0), day: Double($0)) } }
+
+    @Test func aVisitCountsInEveryInterestSeriesThePlaceCarries() throws {
+        let c = try manyCapitalCities(6)
+        let r = Awards.compute(visits: visits(5), catalog: c, homeCountry: "US", interests: [.capitals, .cities])
+        let capitals = try #require(r.interest(.capitals)), cities = try #require(r.interest(.cities))
+        #expect(capitals.earned.map(\.id) == ["interest.capitals.1", "interest.capitals.5"])
+        #expect(cities.earned.map(\.id) == ["interest.cities.1", "interest.cities.5"])
+        #expect(capitals.earned.map(\.earnedAt) == cities.earned.map(\.earnedAt))
+        // Whatever is enabled, both series are there and identical.
+        for enabled in [Set<Interest>(), [.cities], [.castles]] {
+            let other = Awards.compute(visits: visits(5), catalog: c, homeCountry: "US", interests: enabled)
+            #expect(A.snapshot(other) == A.snapshot(r))
+        }
+        // Places counted once in the base series.
+        #expect(try A.series(r, .places).earned.map(\.id) == ["places.1", "places.5"])
+    }
+
+    @Test func visitedMultiInterestPlacesCountRegardlessOfFeatured() throws {
+        let c = try manyCapitalCities(2)
+        let r = Awards.compute(visits: [A.visit("cc001", day: 1)], catalog: c, homeCountry: "US", interests: [.capitals, .cities])
+        #expect(r.interest(.capitals)?.earned.count == 1 && r.interest(.cities)?.earned.count == 1)   // cc001 is not featured
+    }
+
+    @Test func firstsStayBaseGroupBasedWhateverInterestsAreEnabled() throws {
+        let c = try catalog()
+        let r = Awards.compute(visits: [A.visit("lon", day: 1)], catalog: c, homeCountry: "US", interests: Set(Interest.allCases))
+        #expect(try A.series(r, .firsts).earned.map(\.id) == ["firsts.landmarks"])
+    }
+
+    @Test func journalHasAwardEventsForEveryInterestSeriesOfAVisit() throws {
+        let c = try manyCapitalCities(5)
+        let events = ActivityJournal.build(visits: visits(5), catalog: c, homeCountry: "US", interests: [.capitals, .cities])
+        let labels = Set(events.compactMap { e -> String? in if case .award(let id) = e.kind { return id } else { return nil } })
+        #expect(labels.isSuperset(of: ["interest.capitals.1", "interest.capitals.5", "interest.cities.1", "interest.cities.5"]))
+        let off = ActivityJournal.build(visits: visits(5), catalog: c, homeCountry: "US", interests: [])
+        #expect(off.map(\.id) == events.map(\.id), "the journal does not depend on the enabled interests")
+    }
+
+    // MARK: Real catalog (red until the data is tagged)
+
+    @Test func realCatalogHasAbout120TaggedCities() throws {
+        let c = try CatalogDataTests.load()
+        let cities = c.places.filter { !$0.retired && $0.interests.contains(.cities) }
+        #expect((80...170).contains(cities.count), "tagged cities: \(cities.count)")
+    }
+
+    @Test(arguments: [("wd:Q60", "New York"), ("wd:Q65", "Los Angeles"), ("wd:Q406", "Istanbul"),
+                      ("wd:Q8686", "Shanghai"), ("wd:Q3130", "Sydney")])
+    func famousCitiesAreTaggedAsCities(_ pair: (String, String)) throws {
+        let c = try CatalogDataTests.load()
+        let p = try #require(c.place(id: pair.0), "\(pair.1) (\(pair.0)) missing")
+        #expect(p.interests.contains(.cities), "\(pair.1) is not tagged as a city")
+    }
+
+    @Test func londonIsBothACapitalAndACity() throws {
+        let p = try #require(try CatalogDataTests.load().place(id: "wd:Q84"), "London (wd:Q84) missing")
+        #expect(p.interests.contains(.capitals) && p.interests.contains(.cities), "London interests: \(p.interests)")
+        #expect(p.interests == [.capitals, .cities])
+    }
+}

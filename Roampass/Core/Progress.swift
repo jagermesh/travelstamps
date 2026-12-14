@@ -6,38 +6,61 @@ struct KindProgress: Hashable, Sendable {
     let total: Int
 }
 
+struct GroupProgress: Hashable, Sendable {
+    let group: PlaceGroup
+    let visited: Int
+    let total: Int
+}
+
 struct ProgressSummary: Hashable, Sendable {
     let visited: Int
     let total: Int
     let kinds: [KindProgress]
+    /// The same counts split by `PlaceGroup` (groups with no featured place in scope are omitted).
+    let groups: [GroupProgress]
     /// Distinct visited non-featured places in scope; not part of `visited` / `total`.
     let extraVisited: Int
 
-    init(visited: Int, total: Int, kinds: [KindProgress], extraVisited: Int = 0) {
+    init(visited: Int, total: Int, kinds: [KindProgress], groups: [GroupProgress] = [], extraVisited: Int = 0) {
         self.visited = visited
         self.total = total
         self.kinds = kinds
+        self.groups = groups
         self.extraVisited = extraVisited
     }
 }
 
 enum Progress {
     /// Visited / total in scope. Only featured places count toward visited / total; visits to non-featured places go to `extraVisited`. Retired, unknown and out-of-scope places are not counted; each place once.
-    static func summary(catalog: Catalog, visits: [Visit], scope: Scope, homeCountry: String) -> ProgressSummary {
+    static func summary(catalog: Catalog, visits: [Visit], scope: Scope, homeCountry: String,
+                        interests _: Set<Interest> = [], hiddenBase _: Set<PlaceGroup> = []) -> ProgressSummary {
+        // Independent of the enabled groups: every interest counts, no base group is hidden (the parameters are ignored).
+        let interests = Set(Interest.allCases), hiddenBase = Set<PlaceGroup>()
         var visitedByKind: [PlaceKind: Int] = [:]
+        var visitedByGroup: [PlaceGroup: Int] = [:]
         var extra = 0
         var seen = Set<String>()
         for v in visits where seen.insert(v.placeID).inserted {
             if let kind = catalog.activeKind(ofID: v.placeID, in: scope, homeCountry: homeCountry) {
-                if catalog.place(id: v.placeID)?.isFeatured == true { visitedByKind[kind, default: 0] += 1 } else { extra += 1 }
+                if let place = catalog.place(id: v.placeID), place.isShown(enabled: interests, hiddenBase: hiddenBase) {
+                    visitedByKind[kind, default: 0] += 1
+                    for g in place.groups(enabled: interests, hiddenBase: hiddenBase) { visitedByGroup[g, default: 0] += 1 }
+                } else { extra += 1 }
             }
         }
         let kinds = PlaceKind.allCases.compactMap { kind -> KindProgress? in
-            let total = catalog.featuredCount(in: scope, homeCountry: homeCountry, kind: kind)
+            let total = catalog.featuredCount(in: scope, homeCountry: homeCountry, kind: kind, interests: interests,
+                                              hiddenBase: hiddenBase)
             guard total > 0 else { return nil }
             return KindProgress(kind: kind, visited: visitedByKind[kind] ?? 0, total: total)
         }
+        let groups = PlaceGroup.groups(enabling: interests, hiddenBase: hiddenBase).compactMap { group -> GroupProgress? in
+            let total = catalog.featuredCount(in: scope, homeCountry: homeCountry, group: group, interests: interests,
+                                              hiddenBase: hiddenBase)
+            guard total > 0 else { return nil }
+            return GroupProgress(group: group, visited: visitedByGroup[group] ?? 0, total: total)
+        }
         return ProgressSummary(visited: kinds.reduce(0) { $0 + $1.visited },
-                               total: kinds.reduce(0) { $0 + $1.total }, kinds: kinds, extraVisited: extra)
+                               total: kinds.reduce(0) { $0 + $1.total }, kinds: kinds, groups: groups, extraVisited: extra)
     }
 }

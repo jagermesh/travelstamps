@@ -16,34 +16,33 @@ struct FeaturedDataTests {
     @Test func everyWorldHeritagePlaceIsFeatured() throws {
         let c = try Self.load()
         let wh = active(c).filter { $0.subtype == "world_heritage" }
-        #expect(!wh.isEmpty)
+        try #require(!wh.isEmpty)
         let bad = wh.filter { !$0.isFeatured }.map(\.id)
         #expect(bad.isEmpty, "non-featured world heritage: \(bad.prefix(10)) (\(bad.count))")
     }
 
-    // The build script caps by FIRST country code (1,200); multi-country places listing US
-    // in countryCodes add a few more here, so the upper bound is 1,250.
+    // Coupled to CAP = 1200 in Scripts/featured_lib.py: it caps by FIRST country code, while this counts
+    // every place listing US anywhere in countryCodes, so allow about 50 more. Update both together.
     @Test func usFeaturedCountIsBetween800And1250() throws {
         let n = active(try Self.load()).filter { $0.countryCodes.contains("US") && $0.isFeatured }.count
         #expect((800...1_250).contains(n), "US featured: \(n)")
     }
 
-    @Test func famousPlacesAreFeatured() throws {
+    /// Looked up by stable Wikidata QID; the name is only for the failure message.
+    static let famousPlaces: [(id: String, name: String)] = [
+        ("wd:Q351", "Yellowstone National Park"), ("wd:Q220289", "Grand Canyon National Park"),
+        ("wd:Q337396", "Acadia National Park"), ("wd:Q41858", "Banff National Park"),
+        ("wd:Q243", "Eiffel Tower"), ("wd:Q17117964", "Mont-Saint-Michel and its Bay"),
+        ("wd:Q180402", "Yosemite National Park"), ("wd:Q205325", "Zion National Park"),
+        ("wd:Q9202", "Statue of Liberty"), ("wd:Q9188", "Empire State Building"),
+    ]
+
+    @Test(arguments: famousPlaces)
+    func famousPlaceIsFeatured(_ famous: (id: String, name: String)) throws {
         let c = try Self.load()
-        let names = ["Yellowstone National Park", "Grand Canyon National Park", "Acadia National Park",
-                     "Banff National Park", "Eiffel Tower", "Mont-Saint-Michel and its Bay",
-                     "Yosemite National Park", "Zion National Park", "Statue of Liberty",
-                     "Empire State Building"]
-        var found = 0
-        var notFeatured: [String] = []
-        for name in names {
-            let matches = active(c).filter { $0.name == name }
-            if matches.isEmpty { continue }
-            found += 1
-            if !matches.contains(where: \.isFeatured) { notFeatured.append(name) }
-        }
-        #expect(found == names.count, "only \(found) of the named places exist in the catalog")
-        #expect(notFeatured.isEmpty, "not featured: \(notFeatured)")
+        let p = try #require(c.place(id: famous.id), "\(famous.name) (\(famous.id)) is missing from the catalog")
+        #expect(!p.retired, "\(famous.name) (\(famous.id)) is retired")
+        #expect(p.isFeatured, "\(famous.name) (\(famous.id)) is not featured")
     }
 
     @Test func everyCountryWith40PlacesHasAtLeast40Featured() throws {
@@ -63,7 +62,7 @@ struct FeaturedDataTests {
 
     @Test func fewerThan25PercentOfRegionalPlacesAreFeatured() throws {
         let regional = active(try Self.load()).filter { $0.kind == .regional }
-        #expect(!regional.isEmpty)
+        try #require(!regional.isEmpty)
         let ratio = Double(regional.filter(\.isFeatured).count) / Double(regional.count)
         #expect(ratio < 0.25, "regional featured ratio: \(ratio)")
     }

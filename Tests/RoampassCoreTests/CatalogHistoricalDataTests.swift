@@ -5,7 +5,7 @@ import Foundation
 /// Data rules for the bundled catalog.json: no dissolved entities as regions, consistent region lists,
 /// Crimea under internationally recognised borders.
 struct CatalogHistoricalDataTests {
-    private static let historicalMarkers = ["soviet", "socialist", "federative socialist"]
+    private static let historicalMarkers = ["soviet", "socialist", "ussr", "yugoslav", "czechoslovak", "east germany"]
 
     @Test func noRegionNamesADissolvedEntity() throws {
         let c = try CatalogDataTests.load()
@@ -52,10 +52,11 @@ struct CatalogHistoricalDataTests {
     @Test func crimeaCheckIsNotVacuous() throws {
         let c = try CatalogDataTests.load()
         let inBox = crimea(c)
-        #expect(inBox.count >= 8, "only \(inBox.count) places in the Crimea box")
-        let names = Set(inBox.map(\.name))
-        for n in ["Chersonesus", "Livadia Palace", "Crimean Bridge"] {
-            #expect(names.contains(n), "\(n) not found in the Crimea box")
+        try #require(inBox.count >= 8, "only \(inBox.count) places in the Crimea box")
+        // Looked up by Wikidata QID; the names are only for the failure messages.
+        let ids = Set(inBox.map(\.id))
+        for (id, name) in [("wd:Q638445", "Chersonesus"), ("wd:Q1055311", "Livadia Palace"), ("wd:Q2652980", "Crimean Bridge")] {
+            #expect(ids.contains(id), "\(name) (\(id)) not found in the Crimea box")
         }
     }
 }

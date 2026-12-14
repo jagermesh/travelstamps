@@ -22,14 +22,28 @@ final class MarkMoment {
 
     /// Marks the place and starts the moment. `visitedBefore` must be the visited ids from before this call,
     /// so the new place is not counted in its own milestones.
-    func mark(_ place: Place, visitedBefore: Set<String>, catalog: Catalog, store: VisitStore, stamp: Bool = true) {
+    func mark(_ place: Place, visitedBefore: Set<String>, catalog: Catalog, home: String, store: VisitStore, stamp: Bool = true,
+              checkedIn: Bool = false, announceCheckIn: Bool = true) {
         let isNew = !visitedBefore.contains(place.id)
-        let milestones = VisitMilestones.after(marking: place.id, visitedBefore: visitedBefore, catalog: catalog)
-        store.markVisited(placeID: place.id)
-        guard isNew else { return }
-        if stamp { stampedPlaceID = place.id }
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        show(Self.banners(for: milestones, catalog: catalog))
+        let milestones = VisitMilestones.after(marking: place.id, visitedBefore: visitedBefore, catalog: catalog, homeCountry: home)
+        if checkedIn { store.checkIn(placeID: place.id) } else { store.markVisited(placeID: place.id) }
+        guard isNew || checkedIn else { return }
+        var lines: [MilestoneBanner] = []
+        if isNew {
+            if stamp { stampedPlaceID = place.id }
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            lines = Self.banners(for: milestones, catalog: catalog)
+        }
+        if checkedIn && announceCheckIn {
+            lines.insert(.init(icon: "location.fill", tint: Theme.bannerBlue, title: "Checked in at \(place.name)",
+                               subtitle: isNew ? "Added to your passport" : "Visit confirmed"), at: 0)
+        }
+        show(lines)
+    }
+
+    /// A quiet one-line message in the banner style (no stamp, no milestones).
+    func say(icon: String, title: String, subtitle: String) {
+        show([.init(icon: icon, tint: Theme.bannerBlue, title: title, subtitle: subtitle)])
     }
 
     /// The visit was removed: the stamp fades out (the owner animates on this change) and banners go.
@@ -69,7 +83,7 @@ final class MarkMoment {
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { self.banners.append(line) }
                 try? await Task.sleep(for: .milliseconds(150))
             }
-            try? await Task.sleep(for: .seconds(4))
+            try? await Task.sleep(for: .seconds(6))
             guard !Task.isCancelled else { return }
             withAnimation(.easeIn(duration: 0.3)) { self?.banners = [] }
         }
@@ -77,8 +91,8 @@ final class MarkMoment {
 
     /// New country first, then first stamp, then the place count; at most two are shown.
     static func banners(for milestones: [VisitMilestone], catalog: Catalog) -> [MilestoneBanner] {
-        let gold = Color(red: 0.93, green: 0.78, blue: 0.35)
-        let blue = Color(red: 0.55, green: 0.80, blue: 1.0)
+        let gold = Theme.bannerGold
+        let blue = Theme.bannerBlue
         var lines: [MilestoneBanner] = []
         for m in milestones {
             if case let .newCountry(code, ordinal) = m {
@@ -102,16 +116,18 @@ final class MarkMoment {
 /// Notification-style banners that drop in from the top edge. Solid dark navy in both appearances.
 struct MilestoneBanners: View {
     let moment: MarkMoment
+    /// `.bottom` keeps the banners clear of the header buttons of root screens (they sit above the tab bar).
+    var edge: Edge = .top
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: 8) {
             ForEach(moment.banners) { banner in
                 row(banner)
-                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                    .transition(reduceMotion ? .opacity : .move(edge: edge).combined(with: .opacity))
             }
         }
-        .padding(.horizontal, 14).padding(.top, 6)
+        .padding(.horizontal, 14).padding(.top, 6).padding(.bottom, 8)
         .frame(maxWidth: .infinity)
         .contentShape(Rectangle())
         .allowsHitTesting(!moment.banners.isEmpty)
@@ -134,8 +150,8 @@ struct MilestoneBanners: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
-        .background(Color(red: 0.07, green: 0.11, blue: 0.19), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color(red: 0.55, green: 0.80, blue: 1.0), lineWidth: 1))
+        .background(Theme.bannerSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.bannerBlue, lineWidth: 1))
         .shadow(color: .black.opacity(0.3), radius: 10, y: 4)
         .accessibilityHidden(true)
     }
@@ -147,13 +163,14 @@ struct MarkedStamp: View {
     let visit: Visit
     let catalog: Catalog
     var size: CGFloat = 160
+    @Environment(AppSettings.self) private var settings
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var landed = false
     @State private var ring = false
 
     var body: some View {
-        let code = place.countryCodes.first ?? ""
+        let code = place.primaryCountry(home: settings.homeCountry(in: catalog)) ?? ""
         let ink = PassportInk.forCountry(code)
         ZStack {
             if !reduceMotion {

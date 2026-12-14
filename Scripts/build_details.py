@@ -242,6 +242,8 @@ def extract_wikidata(entity):
             f["areaSquareKm"] = float("%.4g" % (a * fac)) if a * fac < 10 else round(a * fac, 1)
             break
 
+    # Elevation: the first preferred-rank value, else the median of the normal-rank values (several are common).
+    elev_pref, elev_all = [], []
     for st in _statements(claims, "P2044"):
         v = _value(st)
         fac = LENGTH_FACTORS.get(_unit_qid(v))
@@ -249,8 +251,13 @@ def extract_wikidata(entity):
         if fac is not None and a is not None:
             m = round(a * fac, 1)
             if -500 <= m <= 9000:
-                f["elevationMeters"] = m
-                break
+                (elev_pref if st.get("rank") == "preferred" else elev_all).append(m)
+    if elev_pref:
+        f["elevationMeters"] = elev_pref[0]
+    elif elev_all:
+        srt = sorted(elev_all)
+        mid = len(srt) // 2
+        f["elevationMeters"] = srt[mid] if len(srt) % 2 else round((srt[mid - 1] + srt[mid]) / 2, 1)
 
     best = None  # (time, amount)
     for st in _statements(claims, "P1174"):

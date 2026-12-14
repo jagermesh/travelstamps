@@ -12,6 +12,8 @@ final class VisitEntity {
     var stampSeed: Int = 0
     var createdAt: Date = Date()
     var updatedAt: Date = Date()
+    /// Additive optional CloudKit field: when the visit was created by an on-site check-in.
+    var checkedInAt: Date? = nil
 
     init() {}
 
@@ -25,10 +27,11 @@ final class VisitEntity {
         stampSeed = visit.stampSeed
         createdAt = visit.createdAt
         updatedAt = visit.updatedAt
+        checkedInAt = visit.checkedInAt
     }
 
     var visit: Visit {
         Visit(id: id, placeID: placeID, visitedAt: visitedAt, note: note, inscription: inscription,
-              stampSeed: stampSeed, createdAt: createdAt, updatedAt: updatedAt)
+              stampSeed: stampSeed, createdAt: createdAt, updatedAt: updatedAt, checkedInAt: checkedInAt)
     }
 }

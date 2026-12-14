@@ -40,32 +40,54 @@ struct RootView: View {
     }
 }
 
+/// Shared navigation state of the tab bar: the selected tab and a group that Explore should open next.
+@MainActor @Observable
+final class AppRouter {
+    enum Tab: Hashable { case journey, explore, passport, awards }
+    var tab: Tab = .journey
+    /// Set by a Journey ring; Explore consumes it (resets to its root, then pushes the group's list).
+    var pendingGroup: (group: PlaceGroup, scope: Scope, home: String)?
+    /// Set by Explore's "Customize": Settings scrolls to the Interests section when it opens.
+    var settingsScrollsToInterests = false
+
+    func openInExplore(_ group: PlaceGroup, scope: Scope, home: String) {
+        pendingGroup = (group, scope, home)
+        tab = .explore
+    }
+}
+
 struct MainTabs: View {
     let catalog: Catalog
     @Environment(VisitStore.self) private var store
     @Query private var entities: [VisitEntity]
-    private enum Tab: Hashable { case journey, explore, map, passport }
-    @State private var tab: Tab = .journey
+    private typealias Tab = AppRouter.Tab
+    @State private var router = AppRouter()
+    private var tab: Tab {
+        get { router.tab }
+        nonmutating set { router.tab = newValue }
+    }
     @State private var showingSettings = false
     /// Shared by the listing cards: milestone banners only, no stamp.
     @State private var listingMoment = MarkMoment()
 
     var body: some View {
-        TabView(selection: $tab) {
+        TabView(selection: $router.tab) {
             DashboardView(catalog: catalog, openExplore: { tab = .explore })
                 .tabItem { Label("Journey", systemImage: "figure.hiking") }.tag(Tab.journey)
             SearchView(catalog: catalog)
                 .tabItem { Label("Explore", systemImage: "safari") }.tag(Tab.explore)
-            MapTabView(catalog: catalog)
-                .tabItem { Label("Map", systemImage: "map") }.tag(Tab.map)
             PassportView(catalog: catalog, openExplore: { tab = .explore })
                 // Custom passport-booklet icon (Assets.xcassets): outline, and filled with cut-outs when selected.
                 .tabItem { Label("Passport", image: tab == .passport ? "TabPassportSelected" : "TabPassport") }.tag(Tab.passport)
+            AwardsView(catalog: catalog)
+                .tabItem { Label("Awards", systemImage: "rosette") }.tag(Tab.awards)
         }
         .environment(\.openSettings, { showingSettings = true })
         .environment(listingMoment)
-        .overlay(alignment: .top) { MilestoneBanners(moment: listingMoment) }
-        .sheet(isPresented: $showingSettings) { SettingsView(catalog: catalog) }
+        .environment(router)
+        .overlay(alignment: .bottom) { MilestoneBanners(moment: listingMoment, edge: .bottom) }
+        // A sheet inherits the environment of where it is attached, not of modifiers applied inside it: pass the router explicitly.
+        .sheet(isPresented: $showingSettings) { SettingsView(catalog: catalog).environment(router) }
         .onAppear { store.cleanupDuplicates() }
         .onChange(of: entities.count) { _, _ in store.cleanupDuplicates() }
     }

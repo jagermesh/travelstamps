@@ -10,14 +10,20 @@ struct PlaceDetailsSection: View {
     let place: Place
     let details: PlaceDetails?
     let accent: Color
+    /// Primary country name for the "Search on Google" link (nil omits it from the query).
+    var searchCountry: String? = nil
 
     @State private var expanded = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private static let summaryLimit = 600
 
     var body: some View {
-        if let details, details.hasContent {
+        // The website action (official site, else a web search) shows with or without bundled details.
+        if piece == .contact {
+            contactSection(details)
+        } else if let details, details.hasContent {
             switch piece {
             case .about:
                 if let text = fullSummary(details) { aboutCard(details, full: text) }
@@ -32,7 +38,7 @@ struct PlaceDetailsSection: View {
                     }
                 }
             case .contact:
-                if hasContact(details) { contactCard(details) }
+                EmptyView()
             case .sources:
                 sourcesCard(details)
             }
@@ -60,6 +66,15 @@ struct PlaceDetailsSection: View {
 
     private func hasContact(_ d: PlaceDetails) -> Bool {
         clean(d.website) != nil || clean(d.phone) != nil || clean(d.email) != nil || clean(d.address) != nil
+    }
+
+    /// Place name and primary country only; the app opens it in the browser and makes no request itself.
+    private var googleSearchURL: URL? {
+        var parts = URLComponents(string: "https://www.google.com/search")
+        let query = [place.name, searchCountry].compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }.joined(separator: " ")
+        parts?.queryItems = [URLQueryItem(name: "q", value: query)]
+        return parts?.url
     }
 
     private func url(_ s: String?) -> URL? { clean(s).flatMap { URL(string: $0) } }
@@ -189,19 +204,56 @@ struct PlaceDetailsSection: View {
         }
     }
 
+    /// One full-width website button (no card around it), then the other contact rows in their card when there are any.
+    @ViewBuilder private func contactSection(_ d: PlaceDetails?) -> some View {
+        let site = url(d?.website)
+        let search = googleSearchURL
+        let others = hasOtherContact(d)
+        if site != nil || search != nil || others {
+            VStack(alignment: .leading, spacing: 18) {
+                let buttons = webButtons(site: site, search: search)
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(spacing: 10) { buttons }
+                } else {
+                    // Side by side, equal widths and heights; a single button takes the full width.
+                    HStack(alignment: .top, spacing: 10) { buttons }.fixedSize(horizontal: false, vertical: true)
+                }
+                if others, let d { contactCard(d) }
+            }
+        }
+    }
+
+    @ViewBuilder private func webButtons(site: URL?, search: URL?) -> some View {
+        if let site {
+            websiteButton(site, title: "Official website", symbol: "globe",
+                          label: "Open official website of \(place.name)", hint: "Opens in your browser")
+        }
+        if let search {
+            websiteButton(search, title: "Search on Google", symbol: "magnifyingglass",
+                          label: "Search for \(place.name) on Google", hint: "Opens in your browser")
+        }
+    }
+
+    private func websiteButton(_ destination: URL, title: String, symbol: String, label: String, hint: String) -> some View {
+        Link(destination: destination) {
+            Label(title, systemImage: symbol)
+                .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(Theme.onFill(for: place.kind))
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity).padding(.vertical, 12).padding(.horizontal, 10)
+                .background(Theme.fill(for: place.kind), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .accessibilityLabel(label)
+        .accessibilityHint(hint)
+    }
+
+    private func hasOtherContact(_ d: PlaceDetails?) -> Bool {
+        guard let d else { return false }
+        return clean(d.phone) != nil || clean(d.email) != nil || clean(d.address) != nil
+    }
+
     private func contactCard(_ d: PlaceDetails) -> some View {
         card("Contact") {
             VStack(alignment: .leading, spacing: 12) {
-                if let site = url(d.website) {
-                    Link(destination: site) {
-                        Label("Official website", systemImage: "safari")
-                            .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(Theme.onFill(for: place.kind))
-                            .frame(maxWidth: .infinity).padding(.vertical, 12).padding(.horizontal, 16)
-                            .background(Theme.fill(for: place.kind), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    }
-                    .accessibilityLabel("Official website")
-                    .accessibilityHint("Opens the website in your browser")
-                }
                 if let phone = clean(d.phone), let tel = telURL(phone) {
                     Link(destination: tel) { Label(phone, systemImage: "phone") }
                         .font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(accent)

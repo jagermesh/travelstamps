@@ -12,7 +12,6 @@ struct Catalog: Sendable {
     let countries: [CountryProfile]
     private let index: [String: Place]
     private let lookup: CatalogLookup
-    let mapBox = MapIndexBox()
 
     private struct Payload: Decodable {
         let places: [Place]
@@ -54,16 +53,33 @@ struct Catalog: Sendable {
 
     /// The single scope / kind / text filter (name or region). Retired places are excluded; sorted by folded name, then id.
     func places(in scope: Scope, homeCountry: String, kind: PlaceKind?, query: String,
-                featuredOnly: Bool = false) -> [Place] {
+                featuredOnly: Bool = false, interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place] {
         let needle = Array(Catalog.fold(query.trimmingCharacters(in: .whitespacesAndNewlines)).utf8)
-        let bucket = lookup.bucket(scope: scope, home: homeCountry, kind: kind, featuredOnly: featuredOnly)
+        let bucket = lookup.bucket(scope: scope, home: homeCountry, kind: kind, featuredOnly: featuredOnly, interests: interests,
+                                   hiddenBase: hiddenBase)
         return lookup.select(bucket, needle: needle)
+    }
+
+    /// Same filter as the kind variant, for a `PlaceGroup`: shared scope buckets and text search, so results are the
+    /// kind variant's places that belong to the group, in the same order.
+    func places(in scope: Scope, homeCountry: String, group: PlaceGroup, query: String,
+                featuredOnly: Bool = false, interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place] {
+        let needle = Array(Catalog.fold(query.trimmingCharacters(in: .whitespacesAndNewlines)).utf8)
+        return lookup.select(lookup.bucket(scope: scope, home: homeCountry, group: group, featuredOnly: featuredOnly,
+                                           interests: interests, hiddenBase: hiddenBase), needle: needle)
+    }
+
+    /// Number of non-retired featured places of `group` in scope.
+    func featuredCount(in scope: Scope, homeCountry: String, group: PlaceGroup, interests: Set<Interest> = [],
+                       hiddenBase: Set<PlaceGroup> = []) -> Int {
+        lookup.count(scope: scope, home: homeCountry, group: group, featuredOnly: true, interests: interests, hiddenBase: hiddenBase)
     }
 
     /// Non-retired places featured only, by popularity descending, then folded name, then id; scope / kind as `places`.
     func popular(in scope: Scope, homeCountry: String, kind: PlaceKind?, limit: Int,
-                 excluding: Set<String>) -> [Place] {
-        lookup.popular(scope: scope, home: homeCountry, kind: kind, limit: limit, excluding: excluding)
+                 excluding: Set<String>, interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place] {
+        lookup.popular(scope: scope, home: homeCountry, kind: kind, limit: limit, excluding: excluding, interests: interests,
+                       hiddenBase: hiddenBase)
     }
 
     /// Kinds that have at least one place in scope, in fixed order.
@@ -77,13 +93,15 @@ struct Catalog: Sendable {
     }
 
     /// Number of non-retired featured places of `kind` in scope.
-    func featuredCount(in scope: Scope, homeCountry: String, kind: PlaceKind) -> Int {
-        lookup.count(scope: scope, home: homeCountry, kind: kind, featuredOnly: true)
+    func featuredCount(in scope: Scope, homeCountry: String, kind: PlaceKind, interests: Set<Interest> = [],
+                       hiddenBase: Set<PlaceGroup> = []) -> Int {
+        lookup.count(scope: scope, home: homeCountry, kind: kind, featuredOnly: true, interests: interests, hiddenBase: hiddenBase)
     }
 
     /// Kind of a non-retired place that is in scope, else nil.
     func activeKind(ofID id: String, in scope: Scope, homeCountry: String) -> PlaceKind? {
         guard let p = index[id], !p.retired else { return nil }
+        // Deliberately duplicated for speed; must stay identical to the `places(in:)` scope semantics.
         if scope == .home && !p.countryCodes.contains(homeCountry) { return nil }
         return p.kind
     }

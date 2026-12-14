@@ -46,6 +46,19 @@ final class VisitStore {
         save()
     }
 
+    /// Records an on-site check-in: creates the visit (today) when there is none, and stamps `checkedInAt` with now.
+    /// An existing check-in time is kept (the earliest wins), and an existing visit date is never changed.
+    func checkIn(placeID: String, now: Date = Date()) {
+        if entities(for: placeID).isEmpty {
+            let visit = Visit(id: UUID(), placeID: placeID, visitedAt: now, note: "", inscription: "",
+                              stampSeed: Int.random(in: 0..<1_000_000), createdAt: now, updatedAt: now, checkedInAt: now)
+            context.insert(VisitEntity(visit: visit))
+            save()
+        } else {
+            edit(placeID: placeID) { if $0.checkedInAt == nil { $0.checkedInAt = now } }
+        }
+    }
+
     /// Deletes every visit of the place.
     func unmark(placeID: String) {
         for e in entities(for: placeID) { context.delete(e) }
@@ -77,7 +90,7 @@ final class VisitStore {
         for e in all {
             if duplicates.contains(e.id) { context.delete(e) }
             else if let m = merged[e.id] {
-                e.visitedAt = m.visitedAt; e.note = m.note; e.inscription = m.inscription
+                e.visitedAt = m.visitedAt; e.checkedInAt = m.checkedInAt; e.note = m.note; e.inscription = m.inscription
             }
         }
         save()

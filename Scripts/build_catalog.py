@@ -11,6 +11,7 @@ Usage:
 """
 import argparse
 import datetime
+import http.client
 import hashlib
 import json
 import re
@@ -75,14 +76,76 @@ JOBS = [
     dict(kind="landmark", subtype="monument", seeds=["Q4989906", "Q179700", "Q5003624"], minsl=25, limit=350),
     dict(kind="landmark", subtype="gate", seeds=["Q82117"], minsl=25, limit=60),
     dict(kind="landmark", subtype="archaeological_site", seeds=["Q839954", "Q1081138"], minsl=30, limit=300),
-    dict(kind="landmark", subtype="castle", seeds=["Q23413", "Q16560", "Q1785071"], minsl=40, limit=250),
+    dict(kind="landmark", subtype="castle", seeds=["Q23413", "Q16560", "Q1785071"], minsl=30, limit=350),
     dict(kind="landmark", subtype="temple", seeds=["Q44539", "Q16970", "Q5393308"], minsl=50, limit=250),
     dict(kind="landmark", subtype="cathedral", seeds=["Q2977"], exact=True, minsl=45, limit=120),
     dict(kind="landmark", subtype="mosque", seeds=["Q32815"], exact=True, minsl=45, limit=80),
     dict(kind="landmark", subtype="skyscraper", seeds=["Q11303"], minsl=40, limit=100),
-    dict(kind="landmark", subtype="lighthouse", seeds=["Q39715"], minsl=25, limit=60),
+    dict(kind="landmark", subtype="lighthouse", seeds=["Q39715"], minsl=11, limit=200),
     dict(kind="landmark", subtype="waterfall", seeds=["Q34038"], minsl=40, limit=100),
+    # interests: mountains (peaks and volcanoes), caves
+    dict(kind="landmark", subtype="mountain", seeds=["Q8502", "Q207326", "Q8072"], minsl=40, limit=400),
+    dict(kind="landmark", subtype="mountain", special="mountain_sets", minsl=0, limit=200),
+    dict(kind="landmark", subtype="mountain", special="country_highs", minsl=0, limit=400),
+    dict(kind="landmark", subtype="capital", special="capitals", minsl=0, limit=400),
+    dict(kind="landmark", subtype="city", special="cities", minsl=0, limit=400),
+    dict(kind="landmark", subtype="city", special="owner_added", minsl=0, limit=400),
+    dict(kind="landmark", subtype="cave", seeds=["Q35509"], minsl=15, limit=300),
 ]
+
+# Items that are in the Wikidata mountain class tree but are not mountains to visit.
+# Places removed on purpose; never rebuilt (applied to every job result before details, tags and featured).
+EXCLUDED_IDS = {"Q2652980"}  # Crimean Bridge: owner decision 2026-12-14
+# Places added on purpose (normal places, no interest tag unless a threshold gives one): applied after the filters.
+OWNER_ADDED_IDS = {"Q43421"}  # Richmond, Virginia: owner decision 2026-12-14, check-in test location
+# ... and every US state capital (P36 of the items that are instances of "U.S. state", Q35657): the owner's wish-list.
+US_STATE_CLASS = "Q35657"
+OWNER_ADDED = set()  # qids found by the "owner_added" job (filled at build time)
+MOUNTAIN_EXCLUDE = {"Q83497"}  # Mount Rushmore (a sculpture site)
+
+# Always included mountains: the 14 eight-thousanders and the Seven Summits (through P361/P31/P4552 of the set item).
+# (US state high points are not added: the interest groups are tops only, see README-catalog.md.)
+MOUNTAIN_SET_QUERY = """SELECT DISTINCT ?item ?sl ?coord ?c WHERE {
+  { ?item wdt:P361 wd:Q185552 } UNION { ?item wdt:P4552 wd:Q185552 } UNION { ?item wdt:P31 wd:Q185552 }
+  UNION { ?item wdt:P361 wd:Q208126 } UNION { ?item wdt:P4552 wd:Q208126 } UNION { ?item wdt:P31 wd:Q208126 }
+  ?item wikibase:sitelinks ?sl . ?item wdt:P625 ?coord . OPTIONAL { ?item wdt:P17 ?c } }"""
+
+# Highest point (P610) of every current country with at least HIGH_POINT_MIN_SL sitelinks, plus the four most famous US
+# lower-48 state high points (state high points need >= US_STATE_HIGH_MIN_SL sitelinks and are only these four).
+# Only mountain-like items qualify (mountain / volcano / peak classes, plus the hill and massif ALLOW entries);
+# settlements, islands and hills with a town are dropped (EXCLUDE).
+HIGH_POINT_MIN_SL = 45
+US_STATE_HIGH_MIN_SL = 33
+US_STATE_HIGHS = ["Q657225", "Q275662", "Q615337", "Q572801"]  # Elbert, Hood, Mitchell, Washington
+HIGH_POINT_ALLOW = {"Q54050": "hill", "Q46831": "massif"}  # classes accepted besides the mountain closure (Suur Munamagi, Vinson)
+HIGH_POINT_EXCLUDE = {"Q139595932", "Q23442"}  # island classes (Banaba Island)
+HIGH_POINT_EXCLUDE_NAMES = {"Banaba Island", "Vatican Hill", "Møllehøj", "Monte Titano"}  # settlements / hills with a city
+HIGH_POINT_CLAIM = {}  # peak qid -> country qid whose P610 it is (fallback country)
+
+# Capitals: the capital (P36, current, not deprecated) of every sovereign state (P31 sovereign state Q3624078, not
+# dissolved), at most 3 per country (most sitelinks first). Every capital is tagged `capitals`; tags are a list (`interests`).
+CAPITALS = set()
+INTEREST_ORDER = ["lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities"]  # Core Interest order
+CAPITAL_REPORT = {}  # country qid -> [capital qids] (for the build report)
+MAX_CAPITALS = 3
+
+# Iconic cities: cities (class Q515 and subclasses, not dissolved, English label, not an agglomeration / region item)
+# with (sitelinks >= CITY_MIN_SL and population >= CITY_MIN_POP) or (population >= CITY_BIG_POP and sitelinks >= CITY_BIG_SL).
+# Capitals are allowed (they carry both tags); no per-country caps. See Scripts/probe_cities.py.
+CITIES = set()
+CITY_MIN_SL, CITY_MIN_POP = 200, 200_000
+CITY_BIG_POP, CITY_BIG_SL = 5_000_000, 120
+CITY_NAME_EXCLUDE = re.compile(r"^(Greater|Metropolitan)|metropolitan|agglomeration|Region|Province|County|District|"
+                               r"Municipality|Prefecture|Metro |New Area", re.I)
+
+# Interest tag by candidate membership (landmark-kind places only): peaks, volcanoes and caves found by class.
+INTEREST_BY_CANDIDATE = {"mountain": "mountains", "cave": "caves"}
+
+# The catalog holds all popular places; only the super-popular tops carry the `interest` tag: a place is tagged when it
+# has at least this many sitelinks (global threshold, no per-country caps). The 14 eight-thousanders and the Seven
+# Summits are always tagged as mountains.
+TAG_MIN_SITELINKS = {"lighthouses": 13, "castles": 38, "mountains": 55, "caves": 30}
+FORCED_TOP = set()  # qids found by the "mountain_sets" job
 
 # Small override table (each QID verified by English label with --verify). These items exist on Wikidata
 # but are not reachable through the class rules above (wrong class, or no coordinates on the "national park" item).
@@ -94,6 +157,8 @@ OVERRIDES = {
     # Basilica and Expiatory Church of the Holy Family; the label "Sagrada Família" belongs to a neighbourhood item.
     "Q48435": dict(kind="landmark", subtype="basilica", name="Sagrada Família"),
 }
+# Optional interests (catalog key `interest`): tagged from the final subtype. mountains / diveSites / caves later.
+INTEREST_BY_SUBTYPE = {"lighthouse": "lighthouses", "castle": "castles"}
 KIND_PRIORITY = {"national": 0, "regional": 1, "protected": 2, "landmark": 3}
 
 # Direct P31 classes that imply a biome (verified with --verify).
@@ -104,13 +169,13 @@ TYPE_BIOME = {
     "Q150784": "canyon",
     "Q23413": "historic", "Q16560": "historic", "Q839954": "historic", "Q1081138": "historic",
     "Q44539": "historic", "Q16970": "historic", "Q12518": "monument", "Q12280": "monument",
-    "Q4989906": "monument", "Q179700": "monument", "Q39715": "monument", "Q11303": "city",
+    "Q4989906": "monument", "Q179700": "monument", "Q39715": "coast", "Q11303": "city",
 }
 SUBTYPE_BIOME = {
     "national_seashore": "coast", "marine_protected_area": "coast", "national_forest": "forest",
     "wilderness": "mountain", "wildlife_refuge": "wetland", "archaeological_site": "historic",
     "castle": "historic", "temple": "historic", "tower": "monument", "bridge": "monument",
-    "skyscraper": "city", "lighthouse": "coast", "monument": "monument", "basilica": "historic",
+    "skyscraper": "city", "capital": "city", "city": "city", "lighthouse": "coast", "monument": "monument", "basilica": "historic",
     "cathedral": "historic", "mosque": "historic", "gate": "historic", "waterfall": "canyon",
 }
 NAME_BIOME = [
@@ -130,7 +195,7 @@ DEFAULT_REGIONAL_LABEL = "Regional Parks"
 
 
 def all_qids():
-    ids = CRIMEA_ENTITIES | {TRANSPARENT_REGION} | set(TYPE_BIOME) | set(OVERRIDES) | set(NATIONAL_EXCLUDED_CLASSES)
+    ids = {"Q35657", "Q185552", "Q208126"} | CRIMEA_ENTITIES | {TRANSPARENT_REGION} | set(TYPE_BIOME) | set(OVERRIDES) | set(NATIONAL_EXCLUDED_CLASSES)
     for j in JOBS:
         ids.update(j.get("seeds", []))
         if j.get("not_country"):
@@ -174,7 +239,7 @@ def sparql(query, refresh=False):
                 delay *= 2
                 continue
             raise
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, http.client.HTTPException, ConnectionError) as e:
             print(f"  attempt {attempt + 1}/3: {type(e).__name__}: {e}, retry in {delay:.0f}s", file=sys.stderr)
             time.sleep(delay)
             delay *= 2
@@ -233,7 +298,18 @@ def fetch_classes(job, classes, refresh):
 
 def run_job(job, refresh):
     """Return {item_qid: (sitelinks, coord_wkt, set(country_qids))} for the top `limit` items by sitelinks."""
-    if "seeds" in job:
+    if job.get("special") == "mountain_sets":
+        rows = sparql(MOUNTAIN_SET_QUERY, refresh)["results"]["bindings"]
+        FORCED_TOP.update(qid(b["item"]["value"]) for b in rows)
+    elif job.get("special") == "owner_added":
+        rows = owner_added_rows(refresh)
+    elif job.get("special") == "cities":
+        rows = city_rows(refresh)
+    elif job.get("special") == "capitals":
+        rows = capital_rows(refresh)
+    elif job.get("special") == "country_highs":
+        rows = country_high_rows(refresh)
+    elif "seeds" in job:
         if job.get("exact"):
             classes = list(job["seeds"])
         else:
@@ -252,6 +328,101 @@ def run_job(job, refresh):
             it[2].add(qid(b["c"]["value"]))
     keep = sorted(found, key=lambda q: (-found[q][0], int(q[1:])))[:job["limit"]]
     return {q: found[q] for q in keep}
+
+
+def capital_rows(refresh):
+    """Rows (item, sl, coord, c) of the capitals of sovereign states, at most MAX_CAPITALS per state."""
+    q = """SELECT ?c ?item ?sl ?coord WHERE { ?c wdt:P31 wd:Q3624078 . FILTER NOT EXISTS { ?c wdt:P576 [] }
+  ?c p:P36 ?st . ?st ps:P36 ?item . ?st wikibase:rank ?rk . FILTER(?rk != wikibase:DeprecatedRank)
+  FILTER NOT EXISTS { ?st pq:P582 [] } ?item wikibase:sitelinks ?sl . ?item wdt:P625 ?coord }"""
+    rows = sparql(q, refresh)["results"]["bindings"]
+    per = {}
+    for b in rows:
+        per.setdefault(qid(b["c"]["value"]), {})[qid(b["item"]["value"])] = b
+    out = []
+    for c, items in sorted(per.items()):
+        top = sorted(items, key=lambda i: (-int(items[i]["sl"]["value"]), int(i[1:])))[:MAX_CAPITALS]
+        CAPITAL_REPORT[c] = top
+        for i in top:
+            out.append(items[i])
+            CAPITALS.add(i)
+    print(f"  capitals: {len(CAPITALS)} for {len(per)} sovereign states", file=sys.stderr)
+    return out
+
+
+def owner_added_rows(refresh):
+    """Rows (item, sl, coord, c) for OWNER_ADDED_IDS and the capitals of all US states (country: United States)."""
+    q1 = f"""SELECT DISTINCT ?item WHERE {{ ?st wdt:P31 wd:{US_STATE_CLASS} . FILTER NOT EXISTS {{ ?st wdt:P576 [] }}
+  ?st wdt:P36 ?item }}"""
+    ids = sorted({qid(b["item"]["value"]) for b in sparql(q1, refresh)["results"]["bindings"]} | OWNER_ADDED_IDS,
+                 key=lambda x: int(x[1:]))
+    vals = " ".join("wd:" + x for x in ids)
+    q = f"""SELECT DISTINCT ?item ?sl ?coord WHERE {{ VALUES ?item {{ {vals} }} ?item wikibase:sitelinks ?sl . ?item wdt:P625 ?coord }}"""
+    out = []
+    for b in sparql(q, refresh)["results"]["bindings"]:
+        i = qid(b["item"]["value"])
+        if i in EXCLUDED_IDS:
+            continue
+        OWNER_ADDED.add(i)
+        out.append(dict(b, c={"value": "http://www.wikidata.org/entity/Q30"}))
+    print(f"  owner-added places: {len(OWNER_ADDED)}", file=sys.stderr)
+    return out
+
+
+def city_rows(refresh):
+    """Rows (item, sl, coord, c) of the iconic cities (see CITY_* constants)."""
+    import probe_cities
+    cities, items = probe_cities.collect(refresh)
+    out = []
+    for x in cities:
+        if not x["name"] or x["dead"] or not x["cc"] or CITY_NAME_EXCLUDE.search(x["name"]):
+            continue
+        if (x["sl"] >= CITY_MIN_SL and x["pop"] >= CITY_MIN_POP) or (x["pop"] >= CITY_BIG_POP and x["sl"] >= CITY_BIG_SL):
+            it = items[x["id"]]
+            CITIES.add(x["id"])
+            row = {"item": {"value": "http://www.wikidata.org/entity/" + x["id"]}, "sl": {"value": str(x["sl"])},
+                   "coord": {"value": it["wkt"]}}
+            if x["id"] in CAPITALS:  # a capital keeps the country of the capitals job (Jerusalem: IL only)
+                out.append(row)
+                continue
+            for c in sorted(it["cs"]):
+                out.append(dict(row, c={"value": "http://www.wikidata.org/entity/" + c}))
+    print(f"  iconic cities: {len(CITIES)}", file=sys.stderr)
+    return out
+
+
+def country_high_rows(refresh):
+    """Rows (item, sl, coord) of country highest points (P610, sitelinks >= HIGH_POINT_MIN_SL) and the four US state highs."""
+    vals = " ".join("wd:" + q for q in US_STATE_HIGHS)
+    q1 = f"""SELECT ?s ?item ?sl WHERE {{ ?s wdt:P297 [] . FILTER NOT EXISTS {{ ?s wdt:P576 [] }}
+  ?s wdt:P610 ?item . ?item wikibase:sitelinks ?sl . FILTER(?sl >= {HIGH_POINT_MIN_SL}) }}"""
+    q2 = f"""SELECT ?item ?sl WHERE {{ VALUES ?item {{ {vals} }} ?item wikibase:sitelinks ?sl . FILTER(?sl >= {US_STATE_HIGH_MIN_SL}) }}"""
+    rows = sparql(q1, refresh)["results"]["bindings"] + sparql(q2, refresh)["results"]["bindings"]
+    ids0 = sorted({qid(b["item"]["value"]) for b in rows}, key=lambda x: int(x[1:]))
+    coords = {}
+    for k in range(0, len(ids0), 300):
+        values = " ".join("wd:" + x for x in ids0[k:k + 300])
+        for b in sparql(f"SELECT ?item ?coord WHERE {{ VALUES ?item {{ {values} }} ?item wdt:P625 ?coord }}", refresh)["results"]["bindings"]:
+            coords.setdefault(qid(b["item"]["value"]), b["coord"])
+    rows = [dict(b, coord=coords[qid(b["item"]["value"])]) for b in rows if qid(b["item"]["value"]) in coords]
+    ids = sorted({qid(b["item"]["value"]) for b in rows}, key=lambda x: int(x[1:]))
+    info = details(ids, refresh)
+    ok_classes = set(subclasses(["Q8502", "Q207326", "Q8072"], refresh)) | set(HIGH_POINT_ALLOW)
+    good = set()
+    for i in ids:
+        d = info.get(i)
+        if d and d["types"] & ok_classes and not d["types"] & HIGH_POINT_EXCLUDE and d["name"] not in HIGH_POINT_EXCLUDE_NAMES:
+            good.add(i)
+    out = []
+    for b in rows:
+        i = qid(b["item"]["value"])
+        if i in good:
+            if "s" in b:
+                HIGH_POINT_CLAIM.setdefault(i, qid(b["s"]["value"]))
+            out.append(b | {"sl": b["sl"]})
+    FORCED_TOP.update(good)
+    print(f"  country/state high points: {len(good)} of {len(ids)} kept", file=sys.stderr)
+    return out
 
 
 def country_map(refresh):
@@ -294,6 +465,8 @@ def parse_point(wkt):
 
 
 def biome_for(kind, subtype, name, types):
+    if subtype == "lighthouse":
+        return "coast"  # also when the item is typed tower/monument as well
     for t in sorted(types):
         if t in TYPE_BIOME:
             return TYPE_BIOME[t]
@@ -471,7 +644,29 @@ def dedupe_national(places):
     return [p for p in places if p["id"] not in dropped], len(dropped)
 
 
-def build(refresh):
+def pin_from_previous(places):
+    """Stability: a place already in the current catalog.json keeps its name, kind, subtype, biome, region and regions. Live Wikidata
+    labels and P131 statements drift between runs (renames, vandalism); rebuilds must only add places."""
+    if not OUT.exists():
+        return
+    old = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]}
+    pinned = 0
+    for p in places:
+        o = old.get(p["id"])
+        if o is None:
+            continue
+        before = (p["name"], p.get("region"), p.get("regions"), p["kind"], p["subtype"], p["biome"])
+        p["name"], p["kind"], p["subtype"], p["biome"] = o["name"], o["kind"], o["subtype"], o["biome"]
+        for key in ("region", "regions"):
+            if key in o:
+                p[key] = o[key]
+            else:
+                p.pop(key, None)
+        pinned += before != (p["name"], p.get("region"), p.get("regions"), p["kind"], p["subtype"], p["biome"])
+    print(f"pinned name/region of {pinned} existing places to the previous catalog", file=sys.stderr)
+
+
+def build(refresh, pin_existing=True):
     ccmap = country_map(refresh)
     found = {}  # qid -> dict(sl, wkt, cs, cands)
     for job in JOBS:
@@ -480,10 +675,14 @@ def build(refresh):
         res = run_job(job, refresh)
         print(f"  {label}: {len(res)} items", file=sys.stderr)
         for q, (sl, wkt, cs) in res.items():
+            if q in EXCLUDED_IDS or (q in MOUNTAIN_EXCLUDE and job["subtype"] == "mountain"):
+                continue
             it = found.setdefault(q, dict(sl=sl, wkt=wkt, cs=set(), cands=set()))
             it["cs"] |= cs
             it["cands"].add((job["kind"], job["subtype"]))
     for q, (sl, wkt, cs) in override_rows(refresh).items():
+        if q in EXCLUDED_IDS:
+            continue
         it = found.setdefault(q, dict(sl=sl, wkt=wkt, cs=set(), cands=set()))
         it["cs"] |= cs
         it["cands"] = {(OVERRIDES[q]["kind"], OVERRIDES[q]["subtype"])}  # an override replaces rule matches
@@ -494,14 +693,21 @@ def build(refresh):
     print(f"{len(lost)} items without a current country; trying P131 ...", file=sys.stderr)
     for q, cs in countries_via_location(lost, ccmap, refresh).items():
         found[q]["cs"] = cs
+    for q, it in found.items():
+        if not it["cs"] and HIGH_POINT_CLAIM.get(q) in ccmap:
+            it["cs"] = {HIGH_POINT_CLAIM[q]}  # a country's highest point without any country of its own (Vinson Massif)
     found = {q: it for q, it in found.items() if it["cs"]}
     print(f"details for {len(found)} items ...", file=sys.stderr)
     info = details(found, refresh)
+    missing = [q for q in found if q not in info and q in CAPITALS]
+    if missing:  # a chunk response can lack rows (e.g. Oslo): ask again in a different, small chunk
+        print(f"  re-fetching details of {len(missing)} capitals", file=sys.stderr)
+        info.update(details(missing, refresh))
 
     places = []
     for q, it in found.items():
         d = info.get(q)
-        if d is None or (d["dissolved"] and q not in OVERRIDES):
+        if d is None or (d["dissolved"] and q not in OVERRIDES and q not in CAPITALS):  # P1366 on a capital (Monaco) is not a dissolution
             continue
         name = OVERRIDES.get(q, {}).get("name") or d["name"].strip()
         if not name or len(name) > 120 or re.fullmatch(r"Q\d+", name):
@@ -512,12 +718,16 @@ def build(refresh):
         kind, subtype = min(it["cands"], key=lambda c: (KIND_PRIORITY[c[0]], c[1]))
         if kind == "landmark" and any(c[1] == "world_heritage" for c in it["cands"]):
             subtype = "world_heritage"
+        elif kind == "landmark" and q in CAPITALS:
+            subtype = "capital"
+        elif kind == "landmark" and (q in CITIES or q in OWNER_ADDED):
+            subtype = "city"
         # deterministic order: alphabetical (Wikidata gives no ranked "primary" country)
         codes = sorted({ccmap[c][0] for c in it["cs"]})
         places.append({
             "id": "wd:" + q, "name": name, "countryCodes": codes, "kind": kind,
             "subtype": subtype, "biome": biome_for(kind, subtype, name, d["types"]),
-            "latitude": pt[0], "longitude": pt[1], "_sl": it["sl"],
+            "latitude": pt[0], "longitude": pt[1], "_sl": it["sl"], "_cands": sorted(c[1] for c in it["cands"]),
         })
     places, n_dup = dedupe_national(places)
     print(f"national near-duplicates dropped: {n_dup}", file=sys.stderr)
@@ -547,10 +757,32 @@ def build(refresh):
                     p["regions"] = ["Autonomous Republic of Crimea", "Sevastopol"]
             else:
                 p["region"] = "Sevastopol"
+        tags = set()
+        cand_tags = {INTEREST_BY_SUBTYPE[c] for c in p["_cands"] if c in INTEREST_BY_SUBTYPE}
+        cand_tags |= {INTEREST_BY_CANDIDATE[c] for c in p["_cands"] if c in INTEREST_BY_CANDIDATE}
+        if p["subtype"] in INTEREST_BY_SUBTYPE:
+            cand_tags.add(INTEREST_BY_SUBTYPE[p["subtype"]])
+        if p["kind"] != "landmark":
+            cand_tags = set()
+        for interest in cand_tags:
+            if (p["_sl"] >= TAG_MIN_SITELINKS[interest]
+                    or (interest == "mountains" and p["id"][3:] in FORCED_TOP)):
+                tags.add(interest)
+        if p["id"][3:] in CAPITALS:
+            tags.add("capitals")
+        if p["id"][3:] in CITIES:
+            tags.add("cities")
+        if tags:
+            p["interests"] = [i for i in INTEREST_ORDER if i in tags]  # a place may carry several tags
+        del p["_cands"]
         if p["_sl"] > 0:
             p["pop"] = p["_sl"]
         del p["_sl"]
     places.sort(key=lambda p: int(p["id"][4:]))
+    if pin_existing:
+        pin_from_previous(places)
+    import region_countries  # per-place region -> country mapping for multi-country places
+    region_countries.apply(places, refresh)
 
     present = sorted({c for p in places for c in p["countryCodes"]})
     national = {c for p in places if p["kind"] == "national" for c in p["countryCodes"]}
@@ -590,12 +822,13 @@ def verify(refresh):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh", action="store_true", help="ignore cached responses")
+    ap.add_argument("--no-pin", action="store_true", help="do not keep name/region of existing places")
     ap.add_argument("--verify", action="store_true", help="print labels of all QIDs used")
     args = ap.parse_args()
     if args.verify:
         verify(args.refresh)
         return
-    places, countries = build(args.refresh)
+    places, countries = build(args.refresh, pin_existing=not args.no_pin)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     counts = {k: sum(1 for p in places if p["kind"] == k) for k in ("national", "regional", "protected", "landmark")}
     counts["places"] = len(places)
