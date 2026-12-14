@@ -78,27 +78,32 @@ struct CheckInSheet: View {
         }
     }
 
+    /// A card of the places the position is at: tap = check in. The top-right chip is the same Mark / Visited chip as on the
+    /// other place cards; a "Checked in" marker stays on the left once the visit carries a check-in.
     private func matchCard(_ match: CheckInMatch) -> some View {
         let place = match.place
-        let done = checkedIn.contains(place.id)
         let visit = resolvedVisits(entities)[place.id]
+        let done = visit?.checkedInAt != nil || checkedIn.contains(place.id)
         let home = settings.homeCountry(in: catalog)
         return Button { checkIn(place) } label: {
-            PlateText(place: place, subtitle: done ? "Checked in" : (visit != nil ? "Visited \u{00B7} tap to confirm check-in"
-                                                                    : place.locationLine(in: catalog, home: home)))
-                .frame(maxWidth: .infinity, minHeight: 100, alignment: .bottomLeading)
-                .padding(14)
-                .background { PlateBackground(place: place) }
-                .overlay(alignment: .topTrailing) {
-                    Image(systemName: done ? "checkmark.circle.fill" : "location")
-                        .font(.title3).foregroundStyle(done ? Theme.accent : Theme.ink)
-                        .padding(12).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 6) {
+                if done {
+                    CheckedInMarker()
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                PlateText(place: place, subtitle: place.locationLine(in: catalog, home: home))
+            }
+            .frame(maxWidth: .infinity, minHeight: 100, alignment: .bottomLeading)
+            .padding(14)
+            .background { PlateBackground(place: place) }
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(done ? "\(place.name), checked in" : "Check in at \(place.name)")
+        .overlay(alignment: .topTrailing) {
+            VisitChip(placeName: place.name, visited: visit != nil, onMark: { checkIn(place) }, onRemove: { store.unmark(placeID: place.id) })
+                .id(place.id)
+        }
     }
 
     private func nothingHere(position: GeoPosition, near: [NearbyPlace]) -> some View {
@@ -132,10 +137,7 @@ struct CheckInSheet: View {
             Button {
                 openURL(SuggestPlaceMail.url(position: position))
             } label: {
-                Label("Suggest this place", systemImage: "envelope")
-                    .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 52)
-                    .background(Theme.actionFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                Label("Suggest this place", systemImage: "envelope").placeAction(.primary)
             }
             .accessibilityHint("Opens a mail you can edit before sending")
             Text("Your position is added to the mail only because you just checked in. It is your mail to edit before you send it.")
@@ -156,9 +158,7 @@ struct CheckInSheet: View {
     }
 
     private func checkIn(_ place: Place) {
-        let visited = Set(resolvedVisits(entities).keys)
-        moment.mark(place, visitedBefore: visited, catalog: catalog, home: settings.homeCountry(in: catalog), store: store,
-                    stamp: false, checkedIn: true, announceCheckIn: false)
+        ListMarking.mark(place, catalog: catalog, home: settings.homeCountry(in: catalog), store: store, moment: moment, checkedIn: true)
         checkedIn.insert(place.id)
     }
 }

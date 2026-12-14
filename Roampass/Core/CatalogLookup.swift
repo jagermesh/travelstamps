@@ -267,26 +267,78 @@ struct CatalogLookup: Sendable {
             }
         }
         if matched.isEmpty { return [] }
-        var result: [Place] = []
-        sorted.withUnsafeBufferPointer { sp in
-            matched.withUnsafeBufferPointer { mp in
-                switch bucket {
-                case .all:
-                    if mp.count == sp.count { result = sorted; return }
-                    result.reserveCapacity(mp.count)
-                    for m in mp { result.append(sp[Int(m)]) }
-                case .positions(let ps):
-                    // Intersect the ascending bucket positions with the ascending matches.
-                    result.reserveCapacity(min(ps.count, mp.count))
-                    var x = 0, y = 0
-                    while x < ps.count && y < mp.count {
-                        let u = ps[x], v = mp[y]
-                        if u < v { x += 1 } else if v < u { y += 1 } else { result.append(sp[Int(u)]); x += 1; y += 1 }
-                    }
+        // Positions of the bucket that match, ascending (= folded name, then id order).
+        var found: [Int32]
+        switch bucket {
+        case .all:
+            found = matched
+        case .positions(let ps):
+            // Intersect the ascending bucket positions with the ascending matches.
+            found = []
+            found.reserveCapacity(min(ps.count, matched.count))
+            var x = 0, y = 0
+            while x < ps.count && y < matched.count {
+                let u = ps[x], v = matched[y]
+                if u < v { x += 1 } else if v < u { y += 1 } else { found.append(u); x += 1; y += 1 }
+            }
+        }
+        if found.isEmpty { return [] }
+        // Rank only the matches: tier 1 name prefix, 2 prefix of a later word, 3 inside a word, 4 region only; then
+        // popularity descending, then position (folded name, id). Keys are built once, then one sort.
+        var keys: [(tier: UInt8, pop: Int, pos: Int32)] = []
+        keys.reserveCapacity(found.count)
+        bytes.withUnsafeBufferPointer { buf in
+            needle.withUnsafeBufferPointer { nb in
+                for pos in found {
+                    let lo = Int(starts[Int(pos)]), hi = Int(starts[Int(pos) + 1])
+                    keys.append((CatalogLookup.tier(buf, lo, hi, nb), sorted[Int(pos)].popularity, pos))
                 }
             }
         }
-        return result
+        keys.sort { l, r in
+            if l.tier != r.tier { return l.tier < r.tier }
+            if l.pop != r.pop { return l.pop > r.pop }
+            return l.pos < r.pos
+        }
+        return keys.map { sorted[Int($0.pos)] }
+    }
+
+    /// True when the character just before byte index `i` (not before `lo`) is a letter or digit, in Unicode. ASCII is
+    /// decided from the byte; a multi-byte scalar is decoded only here, around a match.
+    private static func endsWithWordCharacter(_ buf: UnsafeBufferPointer<UInt8>, _ lo: Int, _ i: Int) -> Bool {
+        let c = buf[i - 1]
+        if c < 0x80 { return (c >= 0x30 && c <= 0x39) || (c >= 0x61 && c <= 0x7A) || (c >= 0x41 && c <= 0x5A) }
+        var start = i - 1
+        while start > lo, buf[start] & 0xC0 == 0x80, i - start < 4 { start -= 1 }
+        var scalar: Unicode.Scalar?
+        var decoder = UTF8()
+        var it = buf[start..<i].makeIterator()
+        if case .scalarValue(let v) = decoder.decode(&it) { scalar = v }
+        guard let scalar else { return true }
+        switch scalar.properties.generalCategory {
+        case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter,
+             .decimalNumber, .letterNumber, .otherNumber, .nonspacingMark, .spacingMark, .enclosingMark: return true
+        default: return false
+        }
+    }
+
+    /// Match tier of the name bytes `lo..<hi` for `needle` (1 prefix, 2 later word start, 3 inside a word, 4 not in the name).
+    private static func tier(_ buf: UnsafeBufferPointer<UInt8>, _ lo: Int, _ hi: Int, _ needle: UnsafeBufferPointer<UInt8>) -> UInt8 {
+        let n = needle.count
+        guard hi - lo >= n else { return 4 }
+        var best: UInt8 = 4
+        var i = lo
+        while i + n <= hi {
+            var j = 0
+            while j < n && buf[i + j] == needle[j] { j += 1 }
+            if j == n {
+                if i == lo { return 1 }
+                if !endsWithWordCharacter(buf, lo, i) { return 2 }
+                best = 3
+            }
+            i += 1
+        }
+        return best
     }
 
     /// One memmem sweep over a whole buffer; ascending positions of the places whose range contains `needle`.

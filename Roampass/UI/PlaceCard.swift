@@ -38,6 +38,9 @@ struct PlaceCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 PlaceArtwork(place: place, visit: visit, style: .card)
                     .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                    .overlay(alignment: .topLeading) {
+                        if visit?.checkedInAt != nil { CheckedInMarker().padding(12) }
+                    }
                 VStack(alignment: .leading, spacing: 5) {
                     Text(place.typeLabel.uppercased())
                         .font(.caption2.weight(.bold)).tracking(0.8)
@@ -73,8 +76,9 @@ struct PlaceCard: View {
     private var accessibilityText: String {
         let location = country
         guard let visit else { return "\(place.name), \(location), not visited yet" }
-        if let d = visit.visitedAt { return "\(place.name), \(location), visited \(d.formatted(.dateTime.month(.wide).year()))" }
-        return "\(place.name), \(location), visited, date unknown"
+        let checked = visit.checkedInAt != nil ? ", checked in" : ""
+        if let d = visit.visitedAt { return "\(place.name), \(location), visited \(d.formatted(.dateTime.month(.wide).year()))\(checked)" }
+        return "\(place.name), \(location), visited, date unknown\(checked)"
     }
 }
 
@@ -95,10 +99,7 @@ struct ListedPlaceCard: View {
             let now = Date()
             guard now.timeIntervalSince(lastMark) > 0.8 else { return }
             lastMark = now
-            let before = store.visitedPlaceIDs()  // lists such as Suggested places carry no visits of their own
-            if let moment { moment.mark(place, visitedBefore: before, catalog: catalog, home: settings.homeCountry(in: catalog), store: store, stamp: false) }
-            else { store.markVisited(placeID: place.id) }
-            UIAccessibility.post(notification: .announcement, argument: "Marked as visited")
+            ListMarking.mark(place, catalog: catalog, home: settings.homeCountry(in: catalog), store: store, moment: moment)
         } onRemove: {
             store.unmark(placeID: place.id)
         }
@@ -121,17 +122,15 @@ struct PlaceList: View {
     }
 }
 
-/// Small category emblem used in the Explore directory, never as a substitute for place art.
-struct GroupEmblem: View {
-    let group: PlaceGroup
-
+/// The quiet "Checked in" marker (`location.fill`) shown over the art of every card whose visit has a check-in time.
+/// Readable over any picture: it sits on the card scrim token.
+struct CheckedInMarker: View {
     var body: some View {
-        Image(systemName: group.symbol)
-            .font(.system(size: 18, weight: .semibold))
-            .foregroundStyle(Theme.color(for: group))
-            .frame(width: 40, height: 40)
-            .background(Theme.color(for: group).opacity(0.13), in: RoundedRectangle(cornerRadius: 12))
-            .accessibilityHidden(true)
+        Label("Checked in", systemImage: "location.fill")
+            .font(.caption2.weight(.bold)).foregroundStyle(Theme.ink)
+            .padding(.horizontal, 8).padding(.vertical, 4)
+            .background(Theme.cardScrim.opacity(0.85), in: Capsule())
+            .accessibilityHidden(true)  // the card's own label says "checked in"
     }
 }
 
@@ -372,5 +371,18 @@ struct VisitedBadge: View {
             .overlay(Capsule().strokeBorder(.white.opacity(0.35), lineWidth: 1))  // separates it from dark placeholders
             .padding(padded ? 10 : 0)
             .accessibilityHidden(true)
+    }
+}
+
+/// The one "Mark as visited" path of list cards and compact rows: milestone banner, haptic and the VoiceOver announcement.
+enum ListMarking {
+    @MainActor
+    static func mark(_ place: Place, catalog: Catalog, home: String, store: VisitStore, moment: MarkMoment?, checkedIn: Bool = false) {
+        let before = store.visitedPlaceIDs()  // lists such as Suggested places carry no visits of their own
+        if let moment {
+            moment.mark(place, visitedBefore: before, catalog: catalog, home: home, store: store, stamp: false, checkedIn: checkedIn,
+                        announceCheckIn: false)
+        } else if checkedIn { store.checkIn(placeID: place.id) } else { store.markVisited(placeID: place.id) }
+        UIAccessibility.post(notification: .announcement, argument: checkedIn ? "Checked in at \(place.name)" : "Marked as visited")
     }
 }

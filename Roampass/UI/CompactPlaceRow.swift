@@ -8,11 +8,13 @@ struct PlateBackground: View {
     var body: some View {
         ZStack {
             PlaceArtwork(place: place, visit: nil, style: .card)
-            // Almost clear over the top quarter so the picture reads; the veil builds up only behind the text block.
-            LinearGradient(stops: [.init(color: .clear, location: 0.0),
-                                   .init(color: .clear, location: 0.25),
-                                   .init(color: Theme.cardScrim.opacity(scheme == .dark ? 0.5 : 0.5), location: 0.5),
-                                   .init(color: Theme.cardScrim.opacity(scheme == .dark ? 0.8 : 0.84), location: 1)],
+            // The top third stays clear so the picture reads. Dark: a navy veil with ink text. Light: a darker navy band
+            // anchored at the bottom with white text (a pale veil fogs the art and leaves the text low in contrast).
+            LinearGradient(stops: scheme == .dark
+                           ? [.init(color: .clear, location: 0.0), .init(color: .clear, location: 0.25),
+                              .init(color: Theme.cardScrim.opacity(0.5), location: 0.5), .init(color: Theme.cardScrim.opacity(0.8), location: 1)]
+                           : [.init(color: .clear, location: 0.0), .init(color: .clear, location: 0.3),
+                              .init(color: Theme.ink.opacity(0.62), location: 0.58), .init(color: Theme.ink.opacity(0.9), location: 1)],
                            startPoint: .top, endPoint: .bottom)
         }
     }
@@ -26,6 +28,12 @@ struct PlateText: View {
     var subtitleLines = 2
     /// A quiet "checked in" marker after the subtitle.
     var checkedIn = false
+    @Environment(\.colorScheme) private var scheme
+
+    /// Light cards sit on a dark bottom band (white text); dark cards keep ink text on the navy veil.
+    private var titleColor: Color { scheme == .dark ? Theme.ink : .white }
+    private var subtitleColor: Color { scheme == .dark ? Theme.slate : Color.white.opacity(0.92) }
+    private var textShadow: Color { scheme == .dark ? Theme.cardScrim.opacity(0.9) : Theme.ink.opacity(0.6) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
@@ -38,13 +46,13 @@ struct PlateText: View {
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Theme.cardScrim.opacity(0.85), in: Capsule())
             }
-            Text(place.name).font(Theme.rounded(.headline, weight: .semibold)).foregroundStyle(Theme.ink)
+            Text(place.name).font(Theme.rounded(.headline, weight: .semibold)).foregroundStyle(titleColor)
                 .lineLimit(nameLines).multilineTextAlignment(.leading)
-                .shadow(color: Theme.cardScrim.opacity(0.9), radius: 3)
+                .shadow(color: textShadow, radius: 3)
             (checkedIn ? Text(subtitle) + Text("  ") + Text(Image(systemName: "location.fill")) : Text(subtitle))
-                .font(.footnote).foregroundStyle(Theme.slate)
+                .font(.footnote).foregroundStyle(subtitleColor)
                 .lineLimit(subtitleLines).multilineTextAlignment(.leading)
-                .shadow(color: Theme.cardScrim.opacity(0.9), radius: 3)
+                .shadow(color: textShadow, radius: 3)
         }
     }
 }
@@ -74,7 +82,7 @@ struct PlaceMapCard: View {
         HStack(alignment: .bottom, spacing: 10) {
             NavigationLink(value: place) {
                 PlateText(place: place, subtitle: subtitle, nameLines: dynamicTypeSize.isAccessibilitySize ? 3 : (stamped ? 3 : 2),
-                          subtitleLines: 2, checkedIn: visit?.checkedInAt != nil)
+                          subtitleLines: 2)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
@@ -101,6 +109,9 @@ struct PlaceMapCard: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
         }
+        .overlay(alignment: .topLeading) {
+            if visit?.checkedInAt != nil { CheckedInMarker().padding(10) }
+        }
         .overlay(alignment: .topTrailing) {
             if !stamped {
                 VisitChip(placeName: place.name, visited: visit != nil, onMark: onMark, onRemove: onRemove)
@@ -120,11 +131,18 @@ struct CompactPlaceRow: View {
     let catalog: Catalog
     @Environment(AppSettings.self) private var settings
     @Environment(VisitStore.self) private var store
+    @Environment(MarkMoment.self) private var moment: MarkMoment?
     @State private var confirmingRemove = false
+    @State private var lastMark = Date.distantPast
 
     var body: some View {
         PlaceMapCard(place: place, visit: visit, catalog: catalog, home: settings.homeCountry(in: catalog),
-                     onMark: {}, onRemove: { store.unmark(placeID: place.id) })
+                     onMark: {
+                        let now = Date()
+                        guard now.timeIntervalSince(lastMark) > 0.8 else { return }
+                        lastMark = now
+                        ListMarking.mark(place, catalog: catalog, home: settings.homeCountry(in: catalog), store: store, moment: moment)
+                     }, onRemove: { store.unmark(placeID: place.id) })
             .confirmationDialog("Remove visit?", isPresented: $confirmingRemove, titleVisibility: .visible) {
                 Button("Remove \(place.name) from visited", role: .destructive) { store.unmark(placeID: place.id) }
                 Button("Cancel", role: .cancel) {}

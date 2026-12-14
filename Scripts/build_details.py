@@ -654,6 +654,29 @@ def run_extracts(titles, priority=None, on_progress=None, every=20):
     return result
 
 
+GEO_PATH = os.path.join(ROOT, "Roampass/Resources/geo.json")
+
+
+def load_geo_sources():
+    """{place id: src} from geo.json (written by Scripts/build_geo.py), so each polygon is credited in `sources`."""
+    try:
+        with open(GEO_PATH, encoding="utf-8") as f:
+            return {ft["id"]: ft["properties"]["src"] for ft in json.load(f)["features"]}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def geo_source(src, pid):
+    if src == "nps":
+        return {"name": "National Park Service", "license": "US Government work, public domain",
+                "url": "https://www.nps.gov/subjects/geospatialdata/index.htm"}
+    return {"name": "Wikidata geoshape (Wikimedia Commons)", "license": "CC0 1.0",
+            "url": "https://www.wikidata.org/wiki/" + pid[3:]}
+
+
+GEO_SOURCES = load_geo_sources()
+
+
 def main_build():
     with open(CATALOG, encoding="utf-8") as f:
         places = [p for p in json.load(f)["places"] if not p.get("retired")]
@@ -712,6 +735,8 @@ def main_build():
             rec["sources"] = sources
             if i in nps:
                 apply_nps(rec, nps[i])
+            if i in GEO_SOURCES:
+                rec["sources"].append(geo_source(GEO_SOURCES[i], i))
             if not any(k != "sources" for k in rec) or not rec["sources"]:
                 continue
             records[i] = rec

@@ -196,6 +196,8 @@ struct PlaceMapView: UIViewRepresentable {
     var interests: Set<Interest> = []
     /// Base groups switched off in Settings: their places are not shown (visited ones always are).
     var hiddenBase: Set<PlaceGroup> = []
+    /// The category chosen with the Explore chips: only its places (visited ones styled as visited) are on the map.
+    var groups: Set<PlaceGroup> = []
     @Binding var selectedID: String?
     let handle: MapHandle
     let initialRegion: MKCoordinateRegion?
@@ -247,6 +249,7 @@ struct PlaceMapView: UIViewRepresentable {
         private var appliedInitial = false
         private var appliedInterests: Set<Interest> = []
         private var appliedHidden: Set<PlaceGroup> = []
+        private var appliedGroups: Set<PlaceGroup> = []
         private var lastCamera: UUID?
         private var syncingSelection = false
 
@@ -257,16 +260,16 @@ struct PlaceMapView: UIViewRepresentable {
                 appliedInitial = true
                 map.setRegion(map.regionThatFits(region), animated: false)
             }
-            if loaded && (parent.interests != appliedInterests || parent.hiddenBase != appliedHidden) {
-                // The set of shown places changed (an interest was switched): rebuild the annotation set.
-                map.removeAnnotations(map.annotations)
-                byID = [:]; present = []; ranked = []
-                loaded = false
+            if loaded && (parent.interests != appliedInterests || parent.hiddenBase != appliedHidden || parent.groups != appliedGroups) {
+                // The set of shown places changed (an interest or a category chip): bring the annotation set in line by a
+                // diff. Removing every annotation and adding them again in one pass leaves MapKit's clustering stuck off.
+                rebuild(map)
             }
             if !loaded {
                 loaded = true
                 appliedInterests = parent.interests
                 appliedHidden = parent.hiddenBase
+                appliedGroups = parent.groups
                 visited = parent.visitedIDs
                 load(map)
             } else if parent.visitedIDs != visited {
@@ -323,13 +326,47 @@ struct PlaceMapView: UIViewRepresentable {
             }
         }
 
+        /// The shown set changed while the map is live: remove what left, create what is new, keep the rest untouched.
+        private func rebuild(_ map: MKMapView) {
+            let (enabled, hidden, groups) = (parent.interests, parent.hiddenBase, parent.groups)
+            appliedInterests = enabled; appliedHidden = hidden; appliedGroups = groups
+            var main: [Place] = []
+            for p in parent.catalog.places where !p.retired && p.isShown(enabled: enabled, hiddenBase: hidden) {
+                if !groups.isEmpty, groups.isDisjoint(with: p.groups(enabled: enabled, hiddenBase: hidden)) { continue }
+                main.append(p)
+            }
+            main.sort { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
+            var keep = Set(main.map(\.id))
+            if groups.isEmpty { for id in visited where parent.catalog.place(id: id).map({ !$0.retired }) == true { keep.insert(id) } }
+            // Leaving annotations first (from the old table), then the table itself.
+            let leaving = present.filter { !keep.contains($0) }
+            if !leaving.isEmpty {
+                map.removeAnnotations(leaving.compactMap { byID[$0] })
+                present.subtract(leaving)
+            }
+            byID = byID.filter { keep.contains($0.key) }
+            for p in main where byID[p.id] == nil { byID[p.id] = PlaceAnnotation(place: p, visited: visited.contains(p.id)) }
+            if groups.isEmpty {
+                for id in visited where byID[id] == nil {
+                    if let p = parent.catalog.place(id: id), !p.retired { byID[id] = PlaceAnnotation(place: p, visited: true) }
+                }
+            }
+            ranked = main.map(\.id)
+            syncAnnotations(map)
+        }
+
         private func load(_ map: MKMapView) {
             var main: [Place] = []
-            for p in parent.catalog.places where !p.retired && p.isShown(enabled: parent.interests, hiddenBase: parent.hiddenBase) { main.append(p) }
+            let (enabled, hidden, groups) = (parent.interests, parent.hiddenBase, parent.groups)
+            for p in parent.catalog.places where !p.retired && p.isShown(enabled: enabled, hiddenBase: hidden) {
+                if !groups.isEmpty, groups.isDisjoint(with: p.groups(enabled: enabled, hiddenBase: hidden)) { continue }
+                main.append(p)
+            }
             main.sort { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
             ranked = main.map(\.id)
             for p in main { byID[p.id] = PlaceAnnotation(place: p, visited: visited.contains(p.id)) }
-            for id in visited where byID[id] == nil {
+            // With a category chosen, visited places of other categories stay off the map.
+            for id in visited where byID[id] == nil && parent.groups.isEmpty {
                 if let p = parent.catalog.place(id: id), !p.retired { byID[id] = PlaceAnnotation(place: p, visited: true) }
             }
             tier = Self.rawTier(span: map.region.span.latitudeDelta)
@@ -420,7 +457,7 @@ struct PlaceMapView: UIViewRepresentable {
             visited = new
             for id in changed {
                 let on = new.contains(id)
-                if byID[id] == nil, on, let p = parent.catalog.place(id: id), !p.retired { byID[id] = PlaceAnnotation(place: p, visited: true) }
+                if byID[id] == nil, on, parent.groups.isEmpty, let p = parent.catalog.place(id: id), !p.retired { byID[id] = PlaceAnnotation(place: p, visited: true) }
                 guard let a = byID[id] else { continue }
                 a.isVisited = on
                 if !present.contains(id) {

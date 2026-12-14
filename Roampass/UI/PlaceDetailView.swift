@@ -36,10 +36,10 @@ struct PlaceDetailView: View {
                         .frame(height: max(240, geo.size.width * 0.75) + geo.safeAreaInsets.top)
                         .overlay(alignment: .bottom) { markMomentOverlay }
                     VStack(alignment: .leading, spacing: 18) {
-                        wrongPictureLink
                         header
                         primaryButton
-                        checkInButton
+                        // A checked-in visit is already verified: the button (and its result) only upgrades a plain visit.
+                        if visit?.checkedInAt == nil { checkInButton }
                         if visit != nil {
                             dateCard
                         }
@@ -50,6 +50,7 @@ struct PlaceDetailView: View {
                                                 searchCountry: place.countryNames(in: catalog, home: home))
                         }
                         if visit != nil { noteCard }
+                        reportErrorSection
                         PlaceDetailsSection(piece: .sources, place: place, details: details, accent: tint)
                     }
                     .padding(.horizontal, 18)
@@ -128,16 +129,16 @@ struct PlaceDetailView: View {
                 if confirmingUnvisit {
                     HStack(spacing: 0) {
                         Text("Mark as not visited?")
-                            .font(Theme.rounded(.subheadline, weight: .bold)).foregroundStyle(.white)
-                            .padding(.horizontal, 14).frame(maxWidth: .infinity, alignment: .leading)
+                            .font(Theme.rounded(.headline, weight: .semibold)).foregroundStyle(.white)
+                            .padding(.horizontal, PlaceActionMetrics.horizontalPadding).frame(maxWidth: .infinity, alignment: .leading)
                         segmentDivider
                         Button { setConfirming(false); loaded = false; focus = nil; store.unmark(placeID: place.id) } label: {
-                            Text("Yes").font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
+                            Text("Yes").font(Theme.rounded(.headline, weight: .semibold)).foregroundStyle(.white)
                                 .frame(width: 64).frame(maxHeight: .infinity).contentShape(Rectangle())
                         }
                         segmentDivider
                         Button { setConfirming(false) } label: {
-                            Text("No").font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
+                            Text("No").font(Theme.rounded(.headline, weight: .semibold)).foregroundStyle(.white)
                                 .frame(width: 64).frame(maxHeight: .infinity).contentShape(Rectangle())
                         }
                     }
@@ -145,14 +146,14 @@ struct PlaceDetailView: View {
                 } else {
                     HStack(spacing: 8) {
                         HStack(spacing: 8) {
+                            // Proof of presence: the same marker as on the cards, at the left of the bar content.
+                            if visit.checkedInAt != nil { CheckedInMarker() }
                             Text(visit.visitedAt.map { "Visited on \($0.formatted(.dateTime.day().month(.abbreviated).year()))" } ?? "Visited")
-                                .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
-                            if visit.checkedInAt != nil {
-                                Image(systemName: "location.fill").font(.footnote).foregroundStyle(.white.opacity(0.8))
-                                    .accessibilityLabel("checked in")
-                            }
+                                .font(Theme.rounded(.headline, weight: .semibold)).foregroundStyle(.white)
                         }
-                        .accessibilityElement(children: .combine)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel((visit.visitedAt.map { "Visited on \($0.formatted(date: .long, time: .omitted))" } ?? "Visited")
+                                            + (visit.checkedInAt != nil ? ", checked in" : ""))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         Button { setConfirming(true) } label: {
                             Image(systemName: "xmark.circle.fill")
@@ -165,36 +166,34 @@ struct PlaceDetailView: View {
                         .accessibilityLabel("Remove visit")
                         .accessibilityHint("Asks to confirm before removing this visit")
                     }
-                    .padding(.leading, 16).padding(.trailing, 10)
+                    .padding(.leading, PlaceActionMetrics.horizontalPadding).padding(.trailing, 4)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                     .transition(.opacity)
                 }
             }
-            .frame(maxWidth: .infinity, minHeight: 64)
+            .frame(maxWidth: .infinity, minHeight: PlaceActionMetrics.minHeight)
             .background(confirmingUnvisit ? Theme.dangerFill : Theme.actionFill,  // visited = badge blue; muted red only while confirming
-                        in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        in: RoundedRectangle(cornerRadius: PlaceActionMetrics.cornerRadius, style: .continuous))
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: confirmingUnvisit)
         } else {
             Button {
                 moment.mark(place, visitedBefore: Set(resolvedVisits(entities).keys), catalog: catalog, home: home, store: store)
             } label: {
-                Label("Mark as visited", systemImage: "checkmark.circle")
-                    .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 64)
-                    .background(Theme.actionFill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                Label("Mark as visited", systemImage: "checkmark.circle").placeAction(.primary)
             }
         }
     }
 
-    /// A small link under the picture: opens a mail the user edits and sends.
-    private var wrongPictureLink: some View {
-        Link(destination: WrongPictureMail.url(placeName: place.name, placeID: place.id)) {
-            Text("Wrong picture?").font(.footnote).foregroundStyle(Theme.slate).underline()
-                .frame(minHeight: 44).contentShape(Rectangle())
+    /// Full-width button before the Sources: opens a mail the user edits and sends (no network request in the app).
+    private var reportErrorSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Link(destination: ReportErrorMail.url(placeName: place.name, placeID: place.id)) {
+                Label("Report error", systemImage: "exclamationmark.bubble").placeAction(.secondary)
+            }
+            .accessibilityHint("Opens a mail you can edit before sending")
+            Text("Tell us if the picture, the description or anything else about this place is wrong.")
+                .font(.footnote).foregroundStyle(Theme.slate).fixedSize(horizontal: false, vertical: true)
         }
-        .frame(maxWidth: .infinity, alignment: .trailing)
-        .padding(.bottom, -22)
-        .accessibilityHint("Opens a mail to report a wrong picture")
     }
 
     /// One fix, then: at this place = check in (creates or confirms the visit); elsewhere = say how far, nothing blocked.
@@ -244,9 +243,7 @@ struct PlaceDetailView: View {
                 if checkInService.isLocating { ProgressView() } else { Image(systemName: "location") }
                 Text(checkInService.isLocating ? "Finding you…" : "Check in here")
             }
-            .font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(Theme.accent)
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .placeAction(.secondary)
         }
         .disabled(checkInService.isLocating)
         .accessibilityHint("Uses your location once, on this device only")

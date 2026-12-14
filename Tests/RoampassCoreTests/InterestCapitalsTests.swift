@@ -133,6 +133,7 @@ struct InterestCapitalsTests {
                 case .visited(let id): return "visited:\(id)"
                 case .newCountry(let code): return "country:\(code)"
                 case .award(let id): return "award:\(id)"
+                case .checkedIn(let id): return "checkin:\(id)"
                 }
             })
         }

@@ -6,13 +6,22 @@ struct VisitKey: Hashable, Sendable {
     let placeID: String
     let visitedAt: Date?
     let createdAt: Date
+    /// A check-in changes what the cards show, so it must retrigger the snapshots too.
+    var checkedInAt: Date? = nil
 }
 
 extension Visit {
-    var key: VisitKey { VisitKey(placeID: placeID, visitedAt: visitedAt, createdAt: createdAt) }
+    var key: VisitKey { VisitKey(placeID: placeID, visitedAt: visitedAt, createdAt: createdAt, checkedInAt: checkedInAt) }
 }
 
-/// Everything the Home screen shows, computed once per input change off the main thread.
+/// A month of the Journey timeline (or the final "Date unknown" group). `places` are newest visit first.
+struct JourneyMonth: Identifiable, Sendable {
+    let id: String
+    let title: String
+    let places: [Place]
+}
+
+/// Everything the Journey screen shows, computed once per input change off the main thread.
 struct DashboardSnapshot: Sendable {
     struct Input: Hashable, Sendable {
         var scope: Scope
@@ -24,51 +33,71 @@ struct DashboardSnapshot: Sendable {
 
     /// What this snapshot was computed for.
     var input: Input
-    /// The visits of the listed `visited` places, as they were when computed (never the live ones).
+    /// The visits of the listed places, as they were when computed (never the live ones).
     var visitedVisits: [String: Visit]
-    var inScopeIsEmpty: Bool
-    var summary: ProgressSummary
+    /// Visited places in scope.
+    var places: Int
     var countries: Int
-    /// Distinct continents of the visited places primary countries (Continent.of).
+    /// Distinct continents of the visited places' primary countries (Continent.of).
     var continents: Int
-    var visited: [Place]
-    var suggestions: [Place]
+    /// The "N of M places explored" figures behind the single bar (visited / total listed places of the scope).
+    var summary: ProgressSummary
+    /// Groups in which at least one visited place of the scope lies, all groups counted (Settings' switches ignored).
+    var groupsPresent: [PlaceGroup]
+    /// Newest month first, then "Date unknown". Months come from `visitedAt` only, never from the creation date.
+    var months: [JourneyMonth]
 
-    static func compute(_ input: Input, visits visitList: [Visit], catalog: Catalog, now: Date = Date()) -> DashboardSnapshot {
-        let visits = Dictionary(uniqueKeysWithValues: visitList.map { ($0.placeID, $0) })
-        let inScope = catalog.places(in: input.scope, homeCountry: input.home, kind: nil, query: "")
-        let collected = inScope.filter { visits[$0.id] != nil }
-        let visitedAll = collected.sorted {
-            let lhs = visits[$0.id]?.visitedAt ?? visits[$0.id]?.createdAt ?? .distantPast
-            let rhs = visits[$1.id]?.visitedAt ?? visits[$1.id]?.createdAt ?? .distantPast
-            return lhs == rhs ? $0.id < $1.id : lhs > rhs
-        }
-        let summary = Progress.summary(catalog: catalog, visits: visitList, scope: input.scope, homeCountry: input.home,
-                                   interests: input.interests, hiddenBase: input.hiddenBase)
+    static func compute(_ input: Input, visits visitList: [Visit], catalog: Catalog, calendar: Calendar = .current) -> DashboardSnapshot {
+        let visits = Dictionary(visitList.map { ($0.placeID, $0) }, uniquingKeysWith: { a, _ in a })
+        let collected = catalog.places(in: input.scope, homeCountry: input.home, kind: nil, query: "")
+            .filter { visits[$0.id] != nil }
         let continents = Set(collected.compactMap { p in
             p.primaryCountry(home: input.home).flatMap { Continent.of(countryCode: $0) }
         }).count
+
+        // Dated places by visit date (newest first), grouped by calendar month; undated ones last, newest created first.
+        let dated = collected.filter { visits[$0.id]?.visitedAt != nil }.sorted {
+            let l = visits[$0.id]!.visitedAt!, r = visits[$1.id]!.visitedAt!
+            return l == r ? $0.id < $1.id : l > r
+        }
+        var months: [JourneyMonth] = []
+        var currentKey = "", bucket: [Place] = [], currentTitle = ""
+        func flush() { if !bucket.isEmpty { months.append(JourneyMonth(id: currentKey, title: currentTitle, places: bucket)) } }
+        for p in dated {
+            let date = visits[p.id]!.visitedAt!
+            let c = calendar.dateComponents([.year, .month], from: date)
+            let key = "\(c.year ?? 0)-\(c.month ?? 0)"
+            if key != currentKey {
+                flush()
+                currentKey = key; bucket = []
+                currentTitle = date.formatted(Date.FormatStyle(calendar: calendar).month(.wide).year())
+            }
+            bucket.append(p)
+        }
+        flush()
+        let undated = collected.filter { visits[$0.id]?.visitedAt == nil }.sorted {
+            let l = visits[$0.id]!.createdAt, r = visits[$1.id]!.createdAt
+            return l == r ? $0.id < $1.id : l > r
+        }
+        if !undated.isEmpty { months.append(JourneyMonth(id: "unknown", title: "Date unknown", places: undated)) }
+
+        let allInterests = Set(Interest.allCases)
+        var present = Set<PlaceGroup>()
+        for p in collected { present.formUnion(p.groups(enabled: allInterests, hiddenBase: [])) }
+        let summary = Progress.summary(catalog: catalog, visits: visitList, scope: input.scope, homeCountry: input.home)
         return DashboardSnapshot(
             input: input,
-            visitedVisits: Dictionary(uniqueKeysWithValues: visitedAll.compactMap { p in visits[p.id].map { (p.id, $0) } }),
-            inScopeIsEmpty: inScope.isEmpty,
-            summary: summary,
+            visitedVisits: Dictionary(uniqueKeysWithValues: collected.compactMap { p in visits[p.id].map { (p.id, $0) } }),
+            places: collected.count,
             countries: Set(collected.compactMap { $0.primaryCountry(home: input.home) }).count,
             continents: continents,
-            visited: visitedAll,
-            suggestions: suggested(catalog: catalog, visits: visits, scope: input.scope, home: input.home, interests: input.interests,
-                                     hiddenBase: input.hiddenBase))
-    }
-
-    /// The six most popular unvisited places in scope.
-    private static func suggested(catalog: Catalog, visits: [String: Visit], scope: Scope, home: String,
-                                  interests: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> [Place] {
-        catalog.popular(in: scope, homeCountry: home, kind: nil, limit: 6, excluding: Set(visits.keys), interests: interests,
-                        hiddenBase: hiddenBase)
+            summary: summary,
+            groupsPresent: PlaceGroup.allCases.filter(present.contains),
+            months: months)
     }
 }
 
-/// Search results computed off the main thread; see `SearchView` and `GroupListView`.
+/// Search results computed off the main thread; see `SearchView`.
 struct PlaceQuery: Hashable, Sendable {
     var scope: Scope
     var home: String

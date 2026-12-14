@@ -43,8 +43,8 @@ struct RootView: View {
 /// Shared navigation state of the tab bar: the selected tab and a group that Explore should open next.
 @MainActor @Observable
 final class AppRouter {
-    enum Tab: Hashable { case journey, explore, passport, awards }
-    var tab: Tab = .journey
+    enum Tab: Hashable { case journey, explore, progress, awards }
+    var tab: Tab = .explore
     /// Set by a Journey ring; Explore consumes it (resets to its root, then pushes the group's list).
     var pendingGroup: (group: PlaceGroup, scope: Scope, home: String)?
     /// Set by Explore's "Customize": Settings scrolls to the Interests section when it opens.
@@ -72,13 +72,12 @@ struct MainTabs: View {
 
     var body: some View {
         TabView(selection: $router.tab) {
-            DashboardView(catalog: catalog, openExplore: { tab = .explore })
-                .tabItem { Label("Journey", systemImage: "figure.hiking") }.tag(Tab.journey)
             SearchView(catalog: catalog)
                 .tabItem { Label("Explore", systemImage: "safari") }.tag(Tab.explore)
-            PassportView(catalog: catalog, openExplore: { tab = .explore })
-                // Custom passport-booklet icon (Assets.xcassets): outline, and filled with cut-outs when selected.
-                .tabItem { Label("Passport", image: tab == .passport ? "TabPassportSelected" : "TabPassport") }.tag(Tab.passport)
+            DashboardView(catalog: catalog, openExplore: { tab = .explore })
+                .tabItem { Label("Journey", systemImage: "figure.hiking") }.tag(Tab.journey)
+            ProgressTabView(catalog: catalog, openExplore: { tab = .explore })
+                .tabItem { Label("Progress", systemImage: "chart.bar") }.tag(Tab.progress)
             AwardsView(catalog: catalog)
                 .tabItem { Label("Awards", systemImage: "rosette") }.tag(Tab.awards)
         }

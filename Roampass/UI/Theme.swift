@@ -351,7 +351,7 @@ struct EmptyStateView: View {
             }
             .accessibilityElement(children: .combine)
             if let actionTitle, let action {
-                Button(actionTitle, action: action).buttonStyle(.bordered).tint(Theme.accent)
+                Button(actionTitle, action: action).buttonStyle(.borderedProminent).tint(Theme.accent)
             }
         }
         .padding(32).frame(maxWidth: .infinity)

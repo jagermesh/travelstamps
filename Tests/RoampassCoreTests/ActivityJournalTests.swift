@@ -10,6 +10,7 @@ struct ActivityJournalTests {
         case .visited(let id): return "visited:\(id)"
         case .newCountry(let code): return "country:\(code)"
         case .award(let id): return "award:\(id)"
+        case .checkedIn(let id): return "checkin:\(id)"
         }
     }
 
@@ -37,7 +38,7 @@ struct ActivityJournalTests {
     @Test func sameDayEventsAreOrderedAwardThenCountryThenVisitedNewestOnTop() throws {
         let e = try build([A.visit("us1", day: 3)], specs)
         let kindRank: (ActivityEvent) -> Int = {
-            switch $0.kind { case .award: return 0; case .newCountry: return 1; case .visited: return 2 }
+            switch $0.kind { case .award: return 0; case .newCountry: return 1; case .visited: return 2; case .checkedIn: return 3 }
         }
         #expect(e.map(kindRank) == e.map(kindRank).sorted())
         let awards = e.filter { kindRank($0) == 0 }

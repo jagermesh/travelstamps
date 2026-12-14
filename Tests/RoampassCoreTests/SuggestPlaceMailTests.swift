@@ -70,10 +70,10 @@ struct SuggestPlaceMailTests {
     }
 }
 
-// Assumed Core API:  enum WrongPictureMail { static func url(placeName: String, placeID: String) -> URL }
-struct WrongPictureMailTests {
+// Assumed Core API:  enum ReportErrorMail { static func url(placeName: String, placeID: String) -> URL }
+struct ReportErrorMailTests {
     private func parts(_ name: String, _ id: String) throws -> (URL, [String: String], [String]) {
-        let url = WrongPictureMail.url(placeName: name, placeID: id)
+        let url = ReportErrorMail.url(placeName: name, placeID: id)
         let comps = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false))
         var q: [String: String] = [:]
         for item in comps.queryItems ?? [] { q[item.name] = item.value ?? "" }
@@ -84,10 +84,10 @@ struct WrongPictureMailTests {
         let (url, q, lines) = try parts("Yosemite National Park", "wd:Q123")
         let comps = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false))
         #expect(comps.scheme == "mailto" && comps.path == "apps@jagermesh.com")
-        #expect(q["subject"] == "Roampass: wrong picture")
+        #expect(q["subject"] == "Roampass: report error")
         #expect(Set(q.keys) == ["subject", "body"])
-        #expect(lines.filter { !$0.isEmpty } == ["Place: Yosemite National Park", "ID: wd:Q123",
-                                                   "Tell me what is wrong with the picture (optional):"])
+        #expect(q["body"] == "Place: Yosemite National Park\nID: wd:Q123\n\nWhat is wrong:")
+        #expect(lines == ["Place: Yosemite National Park", "ID: wd:Q123", "", "What is wrong:"])
     }
 
     @Test func slugIdsWork() throws {
@@ -98,7 +98,7 @@ struct WrongPictureMailTests {
     @Test(arguments: ["Fish & Chips Bay", "Hash # Point", "Plus + Peak", "Quote \"Rock\" and 'Cove'", "Zürich Älpli Café",
                       "Mount Fuji 🗻 🌋", "Line\nBreak", "100% Natural =  Park ?x=1&y=2", "日本アルプス"])
     func namesRoundTripThroughPercentEncoding(_ name: String) throws {
-        let url = WrongPictureMail.url(placeName: name, placeID: "wd:Q9")
+        let url = ReportErrorMail.url(placeName: name, placeID: "wd:Q9")
         let s = url.absoluteString
         #expect(s.hasPrefix("mailto:apps@jagermesh.com?"))
         #expect(!s.contains(" ") && !s.contains("\n") && !s.contains("#") && s.filter { $0 == "?" }.count == 1,
@@ -109,15 +109,14 @@ struct WrongPictureMailTests {
         let expectedName = name.replacingOccurrences(of: "\n", with: " ")
         #expect(body.contains("Place: \(name)") || body.contains("Place: \(expectedName)"), "\(body)")
         #expect(body.contains("ID: wd:Q9"))
-        #expect(comps.queryItems?.first { $0.name == "subject" }?.value == "Roampass: wrong picture")
+        #expect(comps.queryItems?.first { $0.name == "subject" }?.value == "Roampass: report error")
         #expect(URL(string: s) == url)
     }
 
     @Test func nothingElseIsInTheBody() throws {
         let (_, q, _) = try parts("Name", "wd:Q1")
-        #expect(q["body"] == "Place: Name\nID: wd:Q1\n\nTell me what is wrong with the picture (optional):"
-                || q["body"] == "Place: Name\nID: wd:Q1\nTell me what is wrong with the picture (optional):")
+        #expect(q["body"] == "Place: Name\nID: wd:Q1\n\nWhat is wrong:")
         let lower = (q["body"] ?? "").lowercased()
-        for word in ["location", "device", "ios", "version", "user", "latitude"] { #expect(!lower.contains(word), "\(word)") }
+        for word in ["location", "device", "ios", "version", "user", "latitude", "accuracy", "longitude"] { #expect(!lower.contains(word), "\(word)") }
     }
 }

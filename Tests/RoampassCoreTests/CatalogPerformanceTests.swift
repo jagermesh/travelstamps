@@ -18,7 +18,23 @@ struct CatalogPerformanceTests {
     static func referencePlaces(_ catalog: Catalog, scope: Scope, home: String, kind: PlaceKind?, query: String,
                                 featuredOnly: Bool = false) -> [Place] {
         let needle = fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
-        let rows: [(Place, String)] = catalog.places.compactMap { p in
+        // Rank of a text match: 1 whole-name prefix, 2 prefix of a later word, 3 inside a word, 4 region only.
+        func tier(_ key: String, _ p: Place) -> Int {
+            if needle.isEmpty { return 0 }
+            if key.hasPrefix(needle) { return 1 }
+            var from = key.startIndex
+            var inside = false
+            while let r = key.range(of: needle, range: from..<key.endIndex) {
+                let before = key[key.index(before: r.lowerBound)]   // r.lowerBound > start: the prefix case returned above
+                // A word starts after any character that is neither a letter nor a digit: spaces, hyphens, en and em
+                // dashes, apostrophes ("d'Arguin"), quotes, brackets, slashes.
+                if !before.isLetter && !before.isNumber { return 2 }
+                inside = true
+                from = key.index(after: r.lowerBound)
+            }
+            return inside ? 3 : 4
+        }
+        let rows: [(Place, String, Int)] = catalog.places.compactMap { p in
             if p.retired || (featuredOnly && !p.isFeatured) { return nil }
             if scope == .home && !p.countryCodes.contains(home) { return nil }
             if let kind, p.kind != kind { return nil }
@@ -28,9 +44,14 @@ struct CatalogPerformanceTests {
                 let regionHit = p.allRegions.contains { fold($0).range(of: needle) != nil }
                 if !nameHit && !regionHit { return nil }
             }
-            return (p, key)
+            return (p, key, tier(key, p))
         }
-        return rows.sorted { a, b in a.1 != b.1 ? a.1 < b.1 : a.0.id < b.0.id }.map(\.0)
+        // Empty query: folded name, then id. Otherwise tier, popularity descending, folded name, id.
+        return rows.sorted { a, b in
+            if a.2 != b.2 { return a.2 < b.2 }
+            if a.2 != 0, a.0.popularity != b.0.popularity { return a.0.popularity > b.0.popularity }
+            return a.1 != b.1 ? a.1 < b.1 : a.0.id < b.0.id
+        }.map(\.0)
     }
 
     /// Reference for `popular`: popularity desc, then folded name, then id.
@@ -283,10 +304,14 @@ struct CatalogPerformanceTests {
         let visits = Self.randomVisits(catalog, count: 200, seed: 42)
         let global = Progress.summary(catalog: catalog, visits: visits, scope: .global, homeCountry: "US")
         #expect(global == Self.referenceSummary(catalog, visits: visits, scope: .global, home: "US"))
-        // Non-vacuous: visits happened in several kinds. Rings cover every group, so every known place counts
-        // (only the unknown ids are ignored) and nothing is "extra".
+        // Non-vacuous: visits happened in several kinds. Rings cover every group, so a visit is "extra" only when
+        // the place is neither featured nor tagged with an interest (untagged obscure places exist in the catalog).
+        let everything = Set(Interest.allCases)
+        let visited = Set(visits.map(\.placeID))
+        let expectedExtra = catalog.places.filter { visited.contains($0.id) && !$0.isShown(enabled: everything, hiddenBase: []) }.count
         #expect(global.visited > 0)
-        #expect(global.extraVisited == 0)
+        #expect(global.extraVisited > 0)
+        #expect(global.extraVisited == expectedExtra)
         #expect(!global.kinds.isEmpty)
         #expect(global.kinds.contains { $0.visited > 0 })
     }

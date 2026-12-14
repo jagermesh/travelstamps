@@ -95,10 +95,13 @@ struct CatalogRegionDataTests {
     }
 
     @Test(arguments: ["Eiffel Tower", "Taj Mahal", "Yellowstone National Park", "Grand Canyon National Park"])
-    func famousPlacesAreInTheGlobalTop300(name: String) throws {
+    func famousPlacesAreInTheGlobalTop400OutsideCapitalsAndCities(name: String) throws {
+        // Over 300 capitals and cities carry the highest popularity scores and crowd the global ranking, so the
+        // rank is taken among the other places (capitals and cities are removed from the list first).
         let c = try Self.load()
-        let top = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 300, excluding: [])
-        #expect(top.count == 300)
-        #expect(top.contains { $0.name == name }, "\(name) not in top 300")
+        let ranked = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 1_500, excluding: [])
+        #expect(ranked.count == 1_500)
+        let top = ranked.filter { !$0.interests.contains(.capitals) && !$0.interests.contains(.cities) }.prefix(400)
+        #expect(top.contains { $0.name == name }, "\(name) not in the top 400 outside capitals and cities")
     }
 }

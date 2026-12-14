@@ -20,11 +20,12 @@ enum SuggestPlaceMail {
     }
 }
 
-enum WrongPictureMail {
+/// "Report error" on a place page: the place name and id only, and an empty line for the user to say what is wrong.
+enum ReportErrorMail {
     static func url(placeName: String, placeID: String) -> URL {
         let name = placeName.replacingOccurrences(of: "\n", with: " ").replacingOccurrences(of: "\r", with: " ")
-        let body = "Place: \(name)\nID: \(placeID)\n\nTell me what is wrong with the picture (optional):"
-        return MailURL.make(address: SuggestPlaceMail.address, subject: "Roampass: wrong picture", body: body)
+        let body = "Place: \(name)\nID: \(placeID)\n\nWhat is wrong:"
+        return MailURL.make(address: SuggestPlaceMail.address, subject: "Roampass: report error", body: body)
     }
 }
 

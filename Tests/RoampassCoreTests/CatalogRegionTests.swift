@@ -224,16 +224,17 @@ struct CatalogRegionTests {
         let c = try Self.regionCatalog()
         for q in ["maine", "MAINE", "MaInE", "  maine  "] {
             let r = c.places(in: .global, homeCountry: "US", kind: nil, query: q)
-            #expect(Self.ids(r) == ["wd:2", "wd:3", "wd:4"], "query \(q)")
+            // wd:4 matches by name (ranked first); wd:2 and wd:3 only by region (then by popularity and name).
+            #expect(Self.ids(r) == ["wd:4", "wd:2", "wd:3"], "query \(q)")
         }
     }
 
     @Test func queryRegionIsDiacriticInsensitive() throws {
         let c = try Self.regionCatalog()
         let r = c.places(in: .global, homeCountry: "US", kind: nil, query: "zurich")
-        #expect(Self.ids(r) == ["wd:6", "wd:5"]) // folded names: uetliberg < zurich old town
+        #expect(Self.ids(r) == ["wd:5", "wd:6"]) // name match (Zürich Old Town) before the region-only match (Uetliberg)
         let r2 = c.places(in: .global, homeCountry: "US", kind: nil, query: "zürich")
-        #expect(Self.ids(r2) == ["wd:6", "wd:5"])
+        #expect(Self.ids(r2) == ["wd:5", "wd:6"])
     }
 
     @Test func queryMatchesRegionOfPlaceWhoseNameDoesNotMatch() throws {
@@ -255,8 +256,9 @@ struct CatalogRegionTests {
         let c = try Self.regionCatalog()
         // name matches wd:4 ("Maine Coast Heritage") and wd:7 retired; region matches wd:2, wd:3, wd:4.
         let r = c.places(in: .global, homeCountry: "US", kind: nil, query: "maine")
-        #expect(Self.ids(r) == ["wd:2", "wd:3", "wd:4"]) // Acadia, Baxter..., Maine Coast...
-        #expect(r.map(\.name) == r.map(\.name).sorted { Catalog.fold($0) < Catalog.fold($1) })
+        // Name match first (Maine Coast Heritage), then the region-only matches by popularity, then name.
+        #expect(Self.ids(r) == ["wd:4", "wd:2", "wd:3"])
+        #expect(r.dropFirst().map(\.name) == r.dropFirst().map(\.name).sorted { Catalog.fold($0) < Catalog.fold($1) })
     }
 
     @Test func queryRegionDoesNotReturnRetiredPlaces() throws {
@@ -268,7 +270,7 @@ struct CatalogRegionTests {
     @Test func queryRegionHonorsScopeAndKind() throws {
         let c = try Self.regionCatalog()
         let home = c.places(in: .home, homeCountry: "CH", kind: nil, query: "zurich")
-        #expect(Self.ids(home) == ["wd:6", "wd:5"])
+        #expect(Self.ids(home) == ["wd:5", "wd:6"])
         let us = c.places(in: .home, homeCountry: "US", kind: nil, query: "zurich")
         #expect(us.isEmpty)
         let kind = c.places(in: .global, homeCountry: "US", kind: .regional, query: "maine")

@@ -175,4 +175,169 @@ struct SkyscraperArtTests {
         let bad = skyscrapers.filter { GenericArtChoice.pick(for: $0, available: available)?.biome != "skyscraper" }.map(\.id)
         #expect(bad.isEmpty, "not resolved to skyscraper art: \(bad.prefix(10)) (\(bad.count))")
     }
+
+    // MARK: Subtype art categories (all mapped subtypes, not only skyscrapers)
+    // Assumed Core API next to `pick(for:available:)`:
+    //   GenericArtChoice.category(forSubtype: String) -> String?     // exact, case-sensitive; nil = no art-only category
+    //   GenericArtChoice.knownCategories: Set<String>                // every category the app can select (biomes + subtype ones)
+    // `pick(for:available:)` uses the subtype category when `available` has at least one non-empty entry in it,
+    // otherwise the biome path as before. A named place-ID artwork and the sticker / postcard choice live in the
+    // UI layer (BundledPlaceArt) and go through this same function; they are not testable from Core.
+
+    static let subtypeCategories: [(String, String)] = [
+        ("beach", "beach"), ("ski_resort", "ski"), ("sacred_site", "sacred"), ("airport", "airport"),
+        ("theme_park", "themepark"), ("zoo", "zoo"), ("garden", "garden"), ("dive_site", "divesite"),
+        ("capital", "capital"), ("city", "metropolis"), ("cave", "cavern"), ("mountain", "peak"),
+        ("state_park", "statepark"), ("provincial_park", "statepark"), ("regional_park", "statepark"),
+        ("skyscraper", "skyscraper"),
+    ]
+
+    static let unmappedSubtypes = ["bridge", "castle", "archaeological_site", "tower", "temple", "cathedral", "basilica", "mosque",
+                                   "gate", "lighthouse", "national_park", "landmark", "world_heritage", "", "x"]
+
+    private func avail(_ category: String, _ climates: [Climate], variants: [Int] = [1, 2, 3]) -> [String: [Int]] {
+        Dictionary(uniqueKeysWithValues: climates.map { ("\(category)_\($0.rawValue)", variants) })
+    }
+
+    @Test(arguments: subtypeCategories)
+    func theMappingTableMatchesTheOwnersList(_ c: (String, String)) {
+        #expect(GenericArtChoice.category(forSubtype: c.0) == c.1)
+        #expect(GenericArtChoice.knownCategories.contains(c.1))
+    }
+
+    @Test(arguments: unmappedSubtypes + ["Beach", "BEACH", "beach ", " zoo", "ski", "ski_resorts", "themepark", "national park"])
+    func unmappedOrInexactSubtypesHaveNoCategory(_ subtype: String) {
+        #expect(GenericArtChoice.category(forSubtype: subtype) == nil, "'\(subtype)'")
+    }
+
+    @Test(arguments: subtypeCategories)
+    func aMappedSubtypePicksItsCategoryWithTheExactClimate(_ c: (String, String)) throws {
+        for climate in Climate.allCases {
+            let p = try place("wd:Q1", subtype: c.0, biome: "forest", lat: Self.lat[climate]!)
+            var available = avail(c.1, Climate.allCases, variants: [4, 5])
+            available["forest_\(climate.rawValue)"] = [9]
+            let r = try #require(GenericArtChoice.pick(for: p, available: available))
+            #expect(r.biome == c.1 && r.climate == climate && [4, 5].contains(r.variant), "\(c.0) \(climate)")
+        }
+    }
+
+    @Test(arguments: subtypeCategories)
+    func aMappedSubtypeFallsBackToTheClosestClimateInsideItsCategory(_ c: (String, String)) throws {
+        // Polar place, art only in boreal and tropical: boreal is closest. Biome art exists in the exact climate.
+        let polar = try place("wd:Q2", subtype: c.0, biome: "forest", lat: 80)
+        var available = avail(c.1, [.boreal, .tropical])
+        available["forest_polar"] = [9]
+        let r = try #require(GenericArtChoice.pick(for: polar, available: available))
+        #expect(r.biome == c.1 && r.climate == .boreal, "\(c.0)")
+        // Tropical place with only temperate art in the category: temperate, not the biome's exact tropical file.
+        let tropical = try place("wd:Q3", subtype: c.0, biome: "forest", lat: 5)
+        var onlyTemperate = avail(c.1, [.temperate])
+        onlyTemperate["forest_tropical"] = [9]
+        let t = try #require(GenericArtChoice.pick(for: tropical, available: onlyTemperate))
+        #expect(t.biome == c.1 && t.climate == .temperate, "\(c.0)")
+    }
+
+    @Test(arguments: subtypeCategories)
+    func theVariantIsDeterministicPerPlaceIdAndComesFromTheCategoryList(_ c: (String, String)) throws {
+        let available = avail(c.1, [.temperate], variants: [3, 7, 11, 12])
+        var seen = Set<Int>()
+        for i in 0..<60 {
+            let p = try place("wd:Q\(i)", subtype: c.0, biome: "forest", lat: 40)
+            let r = try #require(GenericArtChoice.pick(for: p, available: available))
+            #expect(r == GenericArtChoice.pick(for: p, available: available))
+            #expect([3, 7, 11, 12].contains(r.variant))
+            seen.insert(r.variant)
+        }
+        #expect(seen.count > 1)
+    }
+
+    @Test(arguments: subtypeCategories)
+    func aCategoryWithoutArtFallsBackToTheBiomeExactlyAsBefore(_ c: (String, String)) throws {
+        let p = try place("tsp:abc", subtype: c.0, biome: "forest", lat: 40)
+        let biomeOnly = ["forest_temperate": [1, 2, 3], "forest_tropical": [4]]
+        let expected = GenericArtChoice.pick(biome: "forest", climate: .temperate, placeID: "tsp:abc", available: biomeOnly)
+        #expect(expected != nil)
+        #expect(GenericArtChoice.pick(for: p, available: biomeOnly) == expected, "\(c.0)")
+        // Empty lists in the category count as no art; other categories do not help either.
+        var emptyCategory = biomeOnly
+        for climate in Climate.allCases { emptyCategory["\(c.1)_\(climate.rawValue)"] = [] }
+        emptyCategory["zoo_temperate"] = c.1 == "zoo" ? [] : [1]
+        #expect(GenericArtChoice.pick(for: p, available: emptyCategory) == expected, "\(c.0) empty lists")
+        #expect(GenericArtChoice.pick(for: p, available: [:]) == nil)
+    }
+
+    @Test(arguments: unmappedSubtypes)
+    func unmappedSubtypesKeepTheBiomeEvenWhenEveryCategoryHasArt(_ subtype: String) throws {
+        var available: [String: [Int]] = [:]
+        for (_, category) in Self.subtypeCategories { for c in Climate.allCases { available["\(category)_\(c.rawValue)"] = [1, 2] } }
+        available["forest_temperate"] = [7]
+        let p = try place("wd:Q9", subtype: subtype, biome: "forest", lat: 40)
+        let r = try #require(GenericArtChoice.pick(for: p, available: available))
+        #expect(r.biome == "forest" && r.variant == 7, "'\(subtype)'")
+    }
+
+    @Test func theSameChoiceForTheSamePlaceEveryTime() throws {
+        // Stickers and postcards both call pick(for:available:): equal inputs give equal outputs.
+        let p = try place("wd:Q77", subtype: "beach", biome: "coast", lat: 20)
+        let available = avail("beach", Climate.allCases, variants: [1, 2, 3, 4, 5])
+        let all = (0..<5).map { _ in GenericArtChoice.pick(for: p, available: available) }
+        #expect(Set(all.map { $0?.variant }).count == 1 && all[0] != nil)
+    }
+
+    // MARK: Real registry
+
+    private struct RegistryEntry: Decodable { let biome: String; let climate: String; let file: String }
+
+    private func registry() throws -> [String: [Int]] {
+        let data = try Data(contentsOf: GenericArtNameTests.genericDir.appendingPathComponent("generic.json"))
+        var available: [String: [Int]] = [:]
+        for e in try JSONDecoder().decode([RegistryEntry].self, from: data) {
+            let n = try #require(GenericArtName.parse(e.file), Comment(rawValue: "unparseable \(e.file)"))
+            available["\(e.biome)_\(e.climate)", default: []].append(n.variant)
+        }
+        return available
+    }
+
+    @Test func everyMappedCategoryHasEntriesInTheRealRegistry() throws {
+        let available = try registry()
+        for category in Set(Self.subtypeCategories.map(\.1)) {
+            #expect(available.keys.contains { $0.hasPrefix("\(category)_") && !(available[$0] ?? []).isEmpty }, "no art for \(category)")
+        }
+    }
+
+    @Test func everyRegistryCategoryAndClimateIsKnownToCore() throws {
+        let available = try registry()
+        let climates = Set(Climate.allCases.map(\.rawValue))
+        // Reachable categories: what each catalog biome selects, plus the subtype categories.
+        var reachable = Set(Self.subtypeCategories.map(\.1))
+        var everything = available
+        for b in Biome.allCases { for c in Climate.allCases { everything["\(b.rawValue)_\(c.rawValue)"] = [1] } }
+        for b in Biome.allCases {
+            if let r = GenericArtChoice.pick(biome: b.rawValue, climate: .temperate, placeID: "x", available: everything) { reachable.insert(r.biome) }
+        }
+        for key in available.keys {
+            let parts = key.split(separator: "_").map(String.init)
+            #expect(parts.count == 2 && climates.contains(parts[1]), "bad registry key \(key)")
+            #expect(reachable.contains(parts[0]), "orphan category '\(parts[0])': the app can never select it")
+            #expect(GenericArtChoice.knownCategories.contains(parts[0]), "unknown category '\(parts[0])'")
+        }
+        #expect(GenericArtChoice.knownCategories.isSuperset(of: reachable))
+    }
+
+    @Test func everyRealPlaceOfAMappedSubtypeGetsItsCategoryArt() throws {
+        let catalog = try CatalogDataTests.load()
+        let available = try registry()
+        for (subtype, category) in Self.subtypeCategories {
+            let places = catalog.places.filter { !$0.retired && $0.subtype == subtype }
+            let bad = places.filter { GenericArtChoice.pick(for: $0, available: available)?.biome != category }.map(\.id)
+            #expect(bad.isEmpty, "\(subtype) -> \(category): \(bad.prefix(5)) (\(bad.count) of \(places.count))")
+        }
+        // Places of unmapped subtypes keep their biome category.
+        let unmapped = catalog.places.filter { !$0.retired && GenericArtChoice.category(forSubtype: $0.subtype) == nil }
+        let wrong = unmapped.filter { p in
+            guard let r = GenericArtChoice.pick(for: p, available: available) else { return false }
+            return r.biome != GenericArtChoice.pick(biome: p.biome.rawValue, climate: p.climate, placeID: p.id, available: available)?.biome
+        }
+        #expect(wrong.isEmpty, "unmapped subtype places not on their biome art: \(wrong.prefix(5).map { $0.id })")
+    }
 }

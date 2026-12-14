@@ -52,7 +52,7 @@ struct CheckInMatchTests {
         ("castle", 1000), ("monument", 1000), ("tower", 1000), ("skyscraper", 1000), ("gate", 1000), ("bridge", 1000),
         ("temple", 1000), ("mosque", 1000), ("lighthouse", 1000), ("cave", 1000), ("waterfall", 1000),
         ("archaeological_site", 1000), ("landmark", 1000),
-        ("mountain", 4000), ("city", 10000), ("capital", 10000), ("world_heritage", 2000),
+        ("mountain", 4000), ("city", 25000), ("capital", 25000), ("world_heritage", 2000),
         ("state_park", 5000), ("regional_park", 5000), ("nature_park", 5000), ("provincial_park", 5000),
         ("national_park", 10000), ("national_forest", 10000), ("wilderness", 10000), ("wildlife_refuge", 10000),
         ("nature_reserve", 10000), ("marine_protected_area", 10000), ("national_monument", 10000),
@@ -89,6 +89,26 @@ struct CheckInMatchTests {
         #expect(abs((inside.first?.distance ?? 0) - (c.1 - 50)) < 10)
         #expect(inside.first?.basis == .typeRadius)
         #expect(m.matches(at: Self.pos(Self.north(45, c.1 + 200))).isEmpty, "\(c.0) outside")
+    }
+
+    @Test(arguments: ["city", "capital"])
+    func cityAndCapitalCoverTheMetroAreaUpTo25Km(_ subtype: String) throws {
+        let m = try Self.matcher([Self.place("p", subtype: subtype, kind: "landmark")])
+        let suburb = m.matches(at: Self.pos(Self.north(45, 21_000)))
+        #expect(ids(suburb) == ["p"] && suburb.first?.basis == .typeRadius, "21 km out in the suburbs")
+        #expect(abs((suburb.first?.distance ?? 0) - 21_000) < 50)
+        #expect(m.matches(at: Self.pos(Self.north(45, 30_000))).isEmpty, "30 km is not here")
+        #expect(CheckInMatcher.radius(subtype: subtype, areaKm2: nil).meters == 25_000)
+        // An area still wins over the type radius, with the usual clamp.
+        let small = try Self.matcher([Self.place("p", subtype: subtype)], areas: ["p": 100])
+        #expect(small.matches(at: Self.pos(Self.north(45, 21_000))).isEmpty, "area radius (5.6 km) applies, not the metro radius")
+    }
+
+    @Test(arguments: ["castle", "landmark", "mountain", "world_heritage", "national_park", "something_new"])
+    func otherSubtypesAreUnaffectedByTheMetroRadius(_ subtype: String) throws {
+        let m = try Self.matcher([Self.place("p", subtype: subtype)])
+        #expect(m.matches(at: Self.pos(Self.north(45, 21_000))).isEmpty, "\(subtype) at 21 km")
+        #expect(CheckInMatcher.radius(subtype: subtype, areaKm2: nil).meters <= 10_000)
     }
 
     @Test func accuracyWidensTheRadiusUpToOneHundredMetres() throws {

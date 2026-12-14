@@ -48,11 +48,25 @@ struct GenericArtChoice: Equatable, Sendable {
         return pick(category: category, climate: climate, placeID: placeID, available: available)
     }
 
-    /// Skyscrapers (subtype exactly "skyscraper") use the "skyscraper" art category with their own climate; when no
-    /// skyscraper art exists at all they fall back to their biome's category. Every other place picks by biome.
+    /// Art-only categories chosen by a place's catalog subtype (exact, case-sensitive); the biome decides for any other subtype.
+    private static let subtypeCategories: [String: String] = [
+        "beach": "beach", "ski_resort": "ski", "sacred_site": "sacred", "airport": "airport", "theme_park": "themepark",
+        "zoo": "zoo", "garden": "garden", "dive_site": "divesite", "capital": "capital", "city": "metropolis",
+        "cave": "cavern", "mountain": "peak", "state_park": "statepark", "provincial_park": "statepark",
+        "regional_park": "statepark", "skyscraper": "skyscraper",
+    ]
+
+    /// The art category a subtype selects, or nil when the subtype has none (the biome is used then).
+    static func category(forSubtype subtype: String) -> String? { subtypeCategories[subtype] }
+
+    /// Every art category the app can select: the biome categories and the subtype ones.
+    static var knownCategories: Set<String> { Set(categories.values).union(subtypeCategories.values) }
+
+    /// A mapped subtype uses its own art category (with the place's climate) when `available` has at least one non-empty
+    /// entry in it; otherwise, and for every other subtype, the biome's category decides.
     static func pick(for place: Place, available: [String: [Int]]) -> GenericArtChoice? {
-        if place.subtype == "skyscraper",
-           let choice = pick(category: "skyscraper", climate: place.climate, placeID: place.id, available: available) {
+        if let category = subtypeCategories[place.subtype],
+           let choice = pick(category: category, climate: place.climate, placeID: place.id, available: available) {
             return choice
         }
         return pick(biome: place.biome.rawValue, climate: place.climate, placeID: place.id, available: available)

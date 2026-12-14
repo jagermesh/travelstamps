@@ -213,10 +213,10 @@ struct PlaceDetailsSection: View {
             VStack(alignment: .leading, spacing: 18) {
                 let buttons = webButtons(site: site, search: search)
                 if dynamicTypeSize.isAccessibilitySize {
-                    VStack(spacing: 10) { buttons }
+                    VStack(spacing: PlaceActionMetrics.spacing) { buttons }
                 } else {
                     // Side by side, equal widths and heights; a single button takes the full width.
-                    HStack(alignment: .top, spacing: 10) { buttons }.fixedSize(horizontal: false, vertical: true)
+                    HStack(alignment: .top, spacing: PlaceActionMetrics.spacing) { buttons }.fixedSize(horizontal: false, vertical: true)
                 }
                 if others, let d { contactCard(d) }
             }
@@ -236,11 +236,7 @@ struct PlaceDetailsSection: View {
 
     private func websiteButton(_ destination: URL, title: String, symbol: String, label: String, hint: String) -> some View {
         Link(destination: destination) {
-            Label(title, systemImage: symbol)
-                .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(Theme.onFill(for: place.kind))
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity).padding(.vertical, 12).padding(.horizontal, 10)
-                .background(Theme.fill(for: place.kind), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            Label(title, systemImage: symbol).placeAction(.secondary).frame(maxHeight: .infinity)
         }
         .accessibilityLabel(label)
         .accessibilityHint(hint)
@@ -283,11 +279,13 @@ struct PlaceDetailsSection: View {
         let sources = d.requiredAttributions()
         if !sources.isEmpty {
             card("Sources") {
+                // Rows are 44 pt tall links already: no extra spacing between them.
+                VStack(alignment: .leading, spacing: 0) {
                 ForEach(sources, id: \.self) { s in
                     if let link = URL(string: s.url) {
                         Link(destination: link) {
                             HStack(alignment: .firstTextBaseline) {
-                                Text("\(s.name), \(s.license)").font(Theme.rounded(.subheadline))
+                                Text("\(s.name), \(s.license)").font(.footnote)
                                     .foregroundStyle(Theme.ink).multilineTextAlignment(.leading)
                                 Spacer(minLength: 8)
                                 Image(systemName: "arrow.up.right").font(.caption.weight(.semibold)).foregroundStyle(accent)
@@ -298,8 +296,9 @@ struct PlaceDetailsSection: View {
                         }
                         .accessibilityLabel("Source: \(s.name), \(s.license)")
                     } else {
-                        Text("\(s.name), \(s.license)").font(Theme.rounded(.subheadline)).foregroundStyle(Theme.ink)
+                        Text("\(s.name), \(s.license)").font(.footnote).foregroundStyle(Theme.ink)
                     }
+                }
                 }
             }
         }

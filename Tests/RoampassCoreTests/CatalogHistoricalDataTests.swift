@@ -55,7 +55,7 @@ struct CatalogHistoricalDataTests {
         try #require(inBox.count >= 8, "only \(inBox.count) places in the Crimea box")
         // Looked up by Wikidata QID; the names are only for the failure messages.
         let ids = Set(inBox.map(\.id))
-        for (id, name) in [("wd:Q638445", "Chersonesus"), ("wd:Q1055311", "Livadia Palace"), ("wd:Q2652980", "Crimean Bridge")] {
+        for (id, name) in [("wd:Q638445", "Chersonesus"), ("wd:Q1055311", "Livadia Palace"), ("wd:Q1353643", "Swallow's Nest")] {
             #expect(ids.contains(id), "\(name) (\(id)) not found in the Crimea box")
         }
     }

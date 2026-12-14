@@ -51,7 +51,7 @@ struct Catalog: Sendable {
         countries.first { $0.countryCode == countryCode }
     }
 
-    /// The single scope / kind / text filter (name or region). Retired places are excluded; sorted by folded name, then id.
+    /// The single scope / kind / text filter (name or region). Retired places are excluded. Empty query: folded name, then id. Non-empty: tier (name prefix, later-word prefix, inside a word, region only), then popularity descending, folded name, id.
     func places(in scope: Scope, homeCountry: String, kind: PlaceKind?, query: String,
                 featuredOnly: Bool = false, interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place] {
         let needle = Array(Catalog.fold(query.trimmingCharacters(in: .whitespacesAndNewlines)).utf8)

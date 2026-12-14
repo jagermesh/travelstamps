@@ -54,7 +54,7 @@ struct CheckInMatcher: Sendable {
         case "castle", "monument", "tower", "skyscraper", "gate", "bridge", "temple", "mosque", "lighthouse", "cave",
              "waterfall", "archaeological_site", "landmark": meters = 1000
         case "mountain": meters = 4000
-        case "city", "capital": meters = 10_000
+        case "city", "capital": meters = 25_000
         case "world_heritage": meters = 2000
         case "state_park", "regional_park", "nature_park", "provincial_park": meters = 5000
         case "national_park", "national_forest", "wilderness", "wildlife_refuge", "nature_reserve", "marine_protected_area",

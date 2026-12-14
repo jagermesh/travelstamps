@@ -1,17 +1,28 @@
 import SwiftUI
 import SwiftData
 
-/// Awards tab: an Awards / Progress / Activity switch over one card each. Everything is computed from the visits.
+/// A centred empty state shared by the Awards and Progress tabs: quiet symbol, title and text in the middle of the screen.
+struct TabEmptyState: View {
+    let title: String
+    let text: String
+    let symbol: String
+    var actionTitle: String? = nil
+    var action: (() -> Void)? = nil
+
+    var body: some View {
+        EmptyStateView(title: title, message: text, systemImage: symbol, actionTitle: actionTitle, action: action)
+            .frame(maxWidth: .infinity)
+            .containerRelativeFrame(.vertical, alignment: .center) { height, _ in height * 0.55 }
+    }
+}
+
+/// Awards tab: the badges, computed from the visits.
 struct AwardsView: View {
     let catalog: Catalog
     @Environment(AppSettings.self) private var settings
-    @Environment(AppRouter.self) private var router
     @Query private var entities: [VisitEntity]
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var snapshot: AwardsSnapshot?
-    private enum Segment: String, CaseIterable { case awards = "Badges", progress = "Progress", activity = "Activity" }
-    // New key: older stored values (Progress / Medals / Awards) are dropped, so everyone starts on the Badges segment.
-    @AppStorage("awards.segment.v3") private var segment: Segment = .awards
 
     var body: some View {
         let home = settings.homeCountry(in: catalog)
@@ -21,32 +32,18 @@ struct AwardsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    if dynamicTypeSize >= .accessibility1 {
-                        segmentPicker.pickerStyle(.menu)
-                    } else {
-                        segmentPicker.pickerStyle(.segmented)
-                    }
-                    // The only segment that follows the scope; medals and activity always cover all countries.
-                    if segment == .progress { ScopeSwitcher(catalog: catalog) }
                     if let snapshot {
-                        switch segment {
-                        case .progress: progressCard(snapshot, home: home, hasVisits: !visits.isEmpty)
-                        case .awards: medalsCard(snapshot).accessibilityHint("Includes all countries")
-                        case .activity: journalCard(snapshot).accessibilityHint("Includes all countries")
-                        }
+                        medalsCard(snapshot).accessibilityHint("Includes all countries")
                     } else {
                         LoadingRow()
                     }
                 }
                 .opacity(snapshot.map { $0.input == input } ?? true ? 1 : 0.6)
-                .padding(.horizontal, ScreenTitle.horizontalPadding).padding(.top, 4).padding(.bottom, 24)
+                .padding(.horizontal, ScreenTitle.horizontalPadding).padding(.top, ScreenTitle.contentTop).padding(.bottom, 24)
             }
-            // Each segment starts at the top.
-            .id(segment)
             .background(Theme.canvas)
-            .screenHeader("Awards & Progress")
+            .screenHeader("Awards")
             .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
         }
         .task(id: input) {
             let catalog = catalog
@@ -58,84 +55,28 @@ struct AwardsView: View {
         }
     }
 
-    // MARK: Cards
-
-    /// A boxed section; the segment control above it already names it.
-    private func card<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 14) { content() }
-            .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18))
-    }
-
-    /// The one empty state of all three segments: centred in the available height, quiet colours.
-    private func emptyState(_ title: String, _ text: String, symbol: String) -> some View {
-        EmptyStateView(title: title, message: text, systemImage: symbol)
-            .frame(maxWidth: .infinity)
-            .containerRelativeFrame(.vertical, alignment: .center) { height, _ in height * 0.55 }
-    }
-
-    private var segmentPicker: some View {
-        Picker("Awards section", selection: $segment) {
-            ForEach(Segment.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-        }
-    }
-
     private var columns: [GridItem] {
         Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: dynamicTypeSize >= .accessibility1 ? 2 : 3)
     }
 
     /// One flat grid: earned medals first (series order, date order within a series), the dashed next medals last.
+    /// Only series with at least one earned badge appear.
     private func medalsCard(_ snap: AwardsSnapshot) -> some View {
-        // Only series with at least one earned badge appear: their badges, then the single dashed next one.
         let shown = snap.awards.filter { !$0.earned.isEmpty }
         let medals = shown.flatMap(\.earned) + shown.compactMap(\.next)
         return Group {
             if medals.isEmpty {
-                emptyState("No badges yet", "Mark a place as visited to earn your first badge.\n\nCollect badges for national parks, heritage sites, castles, lighthouses, mountains, caves, beaches, airports and more.", symbol: "rosette")
+                TabEmptyState(title: "No badges yet",
+                              text: "Mark a place as visited to earn your first badge.\n\nCollect badges for national parks, heritage sites, castles, lighthouses, mountains, caves, beaches, airports and more.",
+                              symbol: "rosette")
             } else {
-                card {
+                VStack(alignment: .leading, spacing: 14) {
                     LazyVGrid(columns: columns, spacing: 16) {
                         ForEach(medals) { MedalCell(award: $0) }
                     }
                 }
-            }
-        }
-    }
-
-    private func progressCard(_ snap: AwardsSnapshot, home: String, hasVisits: Bool) -> some View {
-        let rings = snap.groups.filter { $0.isListed && $0.visited >= 1 }
-        return Group {
-            if rings.isEmpty {
-                emptyState(hasVisits && snap.input.scope != .global ? "Nothing visited here yet" : "No progress yet",
-                           "Mark places as visited and your categories fill up here.", symbol: "chart.pie")
-            } else {
-                card { RingGrid(columns: dynamicTypeSize >= .accessibility1 ? 2 : 3, spacing: 14) {
-                    ForEach(rings, id: \.group) { progress in
-                        Button { router.openInExplore(progress.group, scope: snap.input.scope, home: snap.input.progressHome) } label: {
-                            RingCell(progress: progress)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("\(progress.group.title), \(progress.visited) of \(progress.total) visited")
-                        .accessibilityHint("Opens in Explore")
-                    }
-                } }
-            }
-        }
-    }
-
-    private func journalCard(_ snap: AwardsSnapshot) -> some View {
-        Group {
-            if snap.months.isEmpty {
-                emptyState("No activity yet", "Visits, new countries and badges show up here, newest first.", symbol: "clock.arrow.circlepath")
-            } else {
-                card { LazyVStack(alignment: .leading, spacing: 0) {
-                    ForEach(snap.months) { month in
-                        Text(month.title).font(.footnote.weight(.semibold)).textCase(.uppercase).tracking(0.6)
-                            .foregroundStyle(Theme.slate).padding(.top, 12).padding(.bottom, 4)
-                            .accessibilityAddTraits(.isHeader)
-                        ForEach(month.events) { JournalRow(event: $0, catalog: catalog) }
-                    }
-                } }
+                .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18))
             }
         }
     }
@@ -143,7 +84,7 @@ struct AwardsView: View {
 
 // MARK: Medals
 
-private func dateText(_ date: Date) -> String {
+func dateText(_ date: Date) -> String {
     let sameYear = Calendar.current.isDate(date, equalTo: Date(), toGranularity: .year)
     return date.formatted(sameYear ? .dateTime.month(.abbreviated).day() : .dateTime.month(.abbreviated).day().year())
 }
@@ -262,7 +203,7 @@ extension Award {
 
 // MARK: Activity
 
-private struct JournalRow: View {
+struct JournalRow: View {
     let event: ActivityEvent
     let catalog: Catalog
 
@@ -272,6 +213,13 @@ private struct JournalRow: View {
             if let place = catalog.place(id: id) {
                 NavigationLink(value: place) {
                     row(icon: "checkmark", tint: Theme.accent, text: "Visited \(place.name)")
+                }
+                .buttonStyle(.plain)
+            }
+        case .checkedIn(let id):
+            if let place = catalog.place(id: id) {
+                NavigationLink(value: place) {
+                    row(icon: "location.fill", tint: Theme.slate, text: "Checked in at \(place.name)")
                 }
                 .buttonStyle(.plain)
             }
@@ -290,9 +238,6 @@ private struct JournalRow: View {
             Image(systemName: icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(tint)
                 .frame(width: 32, height: 32).background(tint.opacity(0.14), in: Circle())
             Text(text).font(.subheadline).foregroundStyle(Theme.ink).frame(maxWidth: .infinity, alignment: .leading)
-            if event.checkedIn {
-                Image(systemName: "location.fill").font(.caption).foregroundStyle(Theme.slate).accessibilityLabel("checked in")
-            }
             Text(dateText(event.date)).font(.caption).foregroundStyle(Theme.slate)
         }
         .padding(.vertical, 6).frame(minHeight: 44).contentShape(Rectangle())

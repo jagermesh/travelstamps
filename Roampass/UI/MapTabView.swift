@@ -8,6 +8,10 @@ import CoreLocation
 /// MapKit loads its own tiles; the app makes no network requests. Location is requested only when the user taps the locate button.
 struct MapTabView: View {
     let catalog: Catalog
+    /// The Explore category filter (union); empty shows every place.
+    var groups: Set<PlaceGroup> = []
+    /// True while a place page is pushed on the map's own stack; the parent hides its header buttons and chips then.
+    @Binding var detailShown: Bool
     @Environment(VisitStore.self) private var store
     @Environment(AppSettings.self) private var settings
     @Query private var entities: [VisitEntity]
@@ -16,6 +20,7 @@ struct MapTabView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.colorScheme) private var scheme
 
+    @State private var path = NavigationPath()
     @State private var model = MapScreenModel()
     @State private var initialRegion: MKCoordinateRegion?
     @State private var camera: CameraRequest?
@@ -29,18 +34,31 @@ struct MapTabView: View {
     @State private var moment = MarkMoment()
     @State private var showingLocationOff = false
     @Namespace private var mapScope
+    /// Extra lift of the legend above the block's 8 pt bottom padding: about a 20 pt gap above the tab bar.
+    private static let legendLift: CGFloat = 12
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         let visits = resolvedVisits(entities)
         let visitedIDs = Set(visits.keys)
-        NavigationStack {
+        NavigationStack(path: $path) {
             mapView(visits: visits, visitedIDs: visitedIDs)
                 // Keeps the corner controls (locate, compass) below the Explore header buttons floating over the map.
-                .safeAreaInset(edge: .top, spacing: 0) { Color.clear.frame(height: 60) }
+                .safeAreaInset(edge: .top, spacing: 0) { Color.clear.frame(height: ScreenTitle.topPadding + 44 + ScreenTitle.bottomPadding + ScreenTitle.contentTop + 44 + 4) }
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
         }
+        // The left end of Explore's header button row (the right end holds check-in, map toggle and settings). Applied after
+        // the top inset so it sits in that row, at the same offsets as those buttons.
+        .overlay(alignment: .topLeading) {
+            CircleIconButton(systemImage: model.locator.isAuthorized ? "location.fill" : "location", label: "Show my location", onMap: true) {
+                locate()
+            }
+            .padding(.leading, ScreenTitle.horizontalPadding).padding(.top, ScreenTitle.topPadding)
+            // These overlays live outside the stack, so they are removed while a place page is on top.
+            .opacity(path.isEmpty ? 1 : 0).allowsHitTesting(path.isEmpty).accessibilityHidden(!path.isEmpty)
+        }
+        .onChange(of: path.count) { _, count in detailShown = count > 0 }
         .onAppear { start(visitedIDs) }
         .task(id: FitKey(scope: settings.scopeTarget(in: catalog).scope, home: settings.scopeTarget(in: catalog).home, interests: settings.interests, hiddenBase: settings.hiddenBase)) { await fitScope() }
         .overlay(alignment: .top) { MilestoneBanners(moment: moment) }
@@ -52,7 +70,7 @@ struct MapTabView: View {
     private func mapView(visits: [String: Visit], visitedIDs: Set<String>) -> some View {
         Color.clear
             .background {
-                PlaceMapView(catalog: catalog, visitedIDs: visitedIDs, interests: settings.interests, hiddenBase: settings.hiddenBase, selectedID: $selectedID, handle: model.handle,
+                PlaceMapView(catalog: catalog, visitedIDs: visitedIDs, interests: settings.interests, hiddenBase: settings.hiddenBase, groups: groups, selectedID: $selectedID, handle: model.handle,
                              initialRegion: initialRegion, camera: camera, showsUser: model.locator.isAuthorized,
                              bottomInset: bottomInset, reduceMotion: reduceMotion) { ids in
                     stackedIDs = ids; showingList = true
@@ -60,13 +78,12 @@ struct MapTabView: View {
                 .ignoresSafeArea()
             }
             .overlay(alignment: .topTrailing) {
-                VStack(spacing: 12) {
-                    CircleIconButton(systemImage: model.locator.isAuthorized ? "location.fill" : "location", label: "Show my location", onMap: true) {
-                        locate()
-                    }
+                // Below the header buttons and the chip row.
+                HStack(alignment: .top) {
+                    Spacer()
                     MapCompassButton(handle: model.handle)
                 }
-                .padding(12)
+                .padding(.horizontal, ScreenTitle.horizontalPadding).padding(.top, 4)
             }
             .alert("Location is off", isPresented: $showingLocationOff) {
                 Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }
@@ -85,7 +102,10 @@ struct MapTabView: View {
             .accessibilityLabel("Map of places")
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 VStack(spacing: 8) {
-                    HStack { legend; Spacer() }
+                    // Centred above the tab bar; hidden while a place card is showing.
+                    if selectedID == nil {
+                        HStack { Spacer(); legend; Spacer() }.padding(.bottom, Self.legendLift).transition(.opacity)
+                    }
                     if voiceOver {
                         Button { stackedIDs = nil; showingList = true } label: { Label("Places list", systemImage: "list.bullet") }
                             .buttonStyle(.bordered).tint(Theme.mapVisited)
@@ -95,6 +115,7 @@ struct MapTabView: View {
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: selectedID)
                 .padding(.horizontal, 16).padding(.bottom, 8)
                 .background(GeometryReader { Color.clear.preference(key: InsetKey.self, value: $0.size.height) })
             }

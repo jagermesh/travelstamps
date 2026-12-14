@@ -4,9 +4,15 @@ import SwiftUI
 /// Every root screen uses `screenHeader`, so position, font and spacing are identical by construction.
 struct ScreenTitle: View {
     static let horizontalPadding: CGFloat = 18
+    /// Header padding and the content's top padding: the search field starts `topPadding + 44 + bottomPadding + contentTop` below the safe area.
+    static let topPadding: CGFloat = 8
+    static let bottomPadding: CGFloat = 12
+    static let contentTop: CGFloat = 4
     let title: String
     /// Extra round controls placed before the settings gear (Explore's map toggle).
     var trailing: AnyView? = nil
+    /// No canvas strip behind the title (a full-screen background shows through).
+    var plain = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -25,15 +31,15 @@ struct ScreenTitle: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Self.horizontalPadding)
-        .padding(.top, 8).padding(.bottom, 12)
-        .background(Theme.canvas)
+        .padding(.top, Self.topPadding).padding(.bottom, Self.bottomPadding)
+        .background(plain ? Color.clear : Theme.canvas)
     }
 }
 
 extension View {
     /// Pins the shared title block above a root screen's scrolling content.
-    func screenHeader(_ title: String, trailing: AnyView? = nil) -> some View {
-        safeAreaInset(edge: .top, spacing: 0) { ScreenTitle(title: title, trailing: trailing) }
+    func screenHeader(_ title: String, trailing: AnyView? = nil, plain: Bool = false) -> some View {
+        safeAreaInset(edge: .top, spacing: 0) { ScreenTitle(title: title, trailing: trailing, plain: plain) }
     }
 }
 

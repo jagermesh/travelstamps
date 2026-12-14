@@ -22,7 +22,7 @@ All UI and native drawing colors are tokens in `Theme.swift`; never hard-code he
 | `mapVisited` | #5AB0FF | #5AB0FF | visited map markers (22 pt pin with a white ring and check) and the Map legend swatch; brighter than `accent` for contrast on the dark map. Unvisited places are 8 pt `slate` dots |
 | `dangerFill` | #B03B3B | #B03B3B | removal confirmations (visit chip prompt, place-page bar); white text |
 | `chipScrim` | #0A1429 at 50% | clear | darkening over the frosted "Mark as visited" chip in light mode, so its white label is legible on pale art |
-| `cardScrim` | #F5F8FC | #0A0F1A | Map card scrim under its theme-coloured text (`ink`, `slate`) |
+| `cardScrim` | #F5F8FC | #0A0F1A | Dark-mode plate veil (ink, slate text) and the fill of the small label capsules; light mode uses a bottom band of `ink` with white text instead |
 | `bannerSurface`, `bannerBlue`, `bannerGold` | fixed | fixed | milestone banner surface, ring and icon tints |
 | `groupNational` | #355C8C text, #3F6C9E fill (white on it) | #9DBBDC | National parks, symbol `tree` (muted blue) |
 | `groupNature` | #2F7391 text, #3E86A6 fill (white on it) | #8EC3DB | Nature reserves, `pawprint` (steel blue) |
@@ -54,7 +54,7 @@ Home begins with compact statistics and the shared Home / Global switcher. Recen
 ## Postcards and stickers
 
 - The full-bleed postcard and die-cut sticker first use optimized, bundled copies of our original AI-generated PNG artwork from `Art/places/wd_Q<id>.png`, matched by stable place ID (including known aliases). When no named illustration is present, use the generic painterly artwork collection by art category and climate (see below); `PlaceIllustration` is the native vector fallback.
-- The named master collection contains 75 individually generated PNG compositions: 64 US national parks, seven US/shared landmarks and four Canadian national parks (Banff, Jasper, Yoho and Kootenay). Named artwork is registered by stable place ID, including known aliases. Other places use deterministic generic illustrations or the native fallback. Generic and procedural artwork are stylized interpretations, not assertions of an actual vista.
+- The named master collection contains 114 individually generated PNG compositions, including US and Canadian parks and worldwide landmarks. Named artwork is registered by stable place ID, including known aliases. Other places use deterministic generic illustrations or the native fallback. Generic and procedural artwork are stylized interpretations, not assertions of an actual vista.
 - The native scene primitives are normalized paths and fills; composition includes sky, distant landscape, a recognizable focal element, foreground, and one accent (sun, moon, bird). Bundled illustrations are aspect-filled, downsampled and cached at display resolution, with the original PNGs retained for future printing. Both sources work without device networking.
 - Die-cut shapes: circle, rounded square, shield, arch-top, arrowhead-free pennant. No NPS arrowhead. A white border separates the sticker silhouette from the artwork. No text or visit badge is part of the illustration.
 - These assets can be reused for a future print service; no print export, print ordering, or purchases are offered today.
@@ -63,7 +63,7 @@ Home begins with compact statistics and the shared Home / Global switcher. Recen
 
 The original generated postcard collection now extends beyond the 64 named US national parks. Generic images illustrate a biome and approximate latitude band, not a particular park or landmark. They must not contain place names, copies of specific copyrighted illustrations, text, borders, logos, or official emblems. Maintain the same painterly travel-postcard grammar as the named PNG collection: 16:9 landscape compositions, region-appropriate vegetation and landforms, atmospheric perspective, varied seasons, lighting, and focal subjects. Each source PNG is 1672 × 941 pixels.
 
-Generic source images live in `Art/generic/` and use `<biome>_<climate>_<NN>.png` (e.g. `forest_boreal_01.png`). The registry `Art/generic/generic.json` is a JSON array of objects with exactly `biome`, `climate`, and `file` string keys; `file` is the PNG basename, not a path. Only actual existing images belong in the registry. Keep entries and filenames unique, with stable names, and use Core `Biome` raw values as art categories, plus the art-only `skyscraper` key. The latter corresponds to the catalog subtype for skyscrapers; it does not add a Core biome.
+Generic source images live in `Art/generic/` and use `<biome>_<climate>_<NN>.png` (e.g. `forest_boreal_01.png`). The registry `Art/generic/generic.json` is a JSON array of objects with exactly `biome`, `climate`, and `file` string keys; `file` is the PNG basename, not a path. Only actual existing images belong in the registry. Keep entries and filenames unique, with stable names, and use Core `Biome` raw values as art categories, plus art-only category keys from the design briefs (including `skyscraper` and round 3 categories). These keys do not add Core biomes; subtype mapping is separate application integration.
 
 Climate keys are defined by absolute latitude in degrees, identically in both hemispheres:
 
@@ -77,30 +77,43 @@ Climate keys are defined by absolute latitude in degrees, identically in both he
 
 The offline selection order is named place-ID artwork (including known aliases), exact art-category and climate group, closest climate group in the same art category, and finally the existing native vector fallback when no usable generic group exists. Select among a group's variants deterministically by stable place ID, not random per render. Both postcards and die-cut stickers share the choice. The art-only skyscraper category is intended for selection by the catalog subtype, before the general biome category; its selector is part of the separate application integration work. The asset registry itself does not select artwork.
 
-The completed generic artwork registry comprises 214 distinct variants in 47 art-category/climate groups:
+The generic artwork registry comprises 322 distinct variants in 94 art-category/climate groups:
 
 | Art category | Polar | Boreal | Temperate | Subtropical | Tropical |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| mountain | 2 | 8 | 10 | 3 | 3 |
-| forest | 2 | 10 | 14 | 11 | 11 |
-| desert | – | – | 2 | 3 | – |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| airport | – | 2 | 3 | 2 | 2 |
+| beach | – | 1 | 3 | 3 | 4 |
 | canyon | – | – | 3 | 3 | 2 |
+| capital | – | 2 | 4 | 3 | 3 |
+| cave | – | – | 3 | 2 | 2 |
+| city | – | – | 3 | 2 | – |
 | coast | – | 8 | 10 | 3 | 8 |
-| lake | – | 3 | 10 | 3 | 3 |
+| desert | – | – | 2 | 3 | – |
+| forest | 2 | 10 | 14 | 11 | 11 |
 | glacier | 3 | – | – | – | – |
+| historic | – | 3 | 9 | 5 | 3 |
+| lake | – | 3 | 10 | 3 | 3 |
+| metropolis | – | 1 | 4 | 3 | 3 |
+| monument | – | 3 | 6 | 3 | 3 |
+| mountain | 2 | 8 | 10 | 3 | 3 |
+| plains | – | – | 3 | – | 3 |
+| sacred | – | 1 | 3 | 3 | 2 |
+| ski | 1 | 3 | 3 | 1 | – |
+| skyscraper | – | 2 | 3 | 3 | 3 |
 | volcano | – | – | – | – | 3 |
 | wetland | – | – | 3 | 3 | 3 |
-| plains | – | – | 3 | – | 3 |
-| cave | – | – | 3 | 2 | 2 |
-| historic | – | 3 | 9 | 5 | 3 |
-| city | – | – | 3 | 2 | – |
-| monument | – | 3 | 6 | 3 | 3 |
-| skyscraper | – | 2 | 3 | 3 | 3 |
-| **Total** | **7** | **37** | **79** | **44** | **47** |
+| themepark | – | – | 3 | 2 | 1 |
+| zoo | – | – | 3 | 2 | 2 |
+| garden | – | – | 3 | 2 | 1 |
+| divesite | – | – | 1 | 2 | 3 |
+| cavern | – | – | 2 | 2 | 1 |
+| peak | 1 | 3 | 3 | 2 | 2 |
+| statepark | – | 2 | 3 | 2 | – |
+| **Total** | **9** | **52** | **117** | **73** | **71** |
 
 Coastal variants include both sandy and rocky shorelines; temperate canyon variants include a waterfall and a river valley. The 11 skyscraper variants cover boreal, temperate, subtropical and tropical settings. Neutral modern city scenes (tree-lined residential street, waterfront bridge and urban park) now occupy `city_temperate_01–03.png`; the former European-style city originals are preserved byte-for-byte as `historic_temperate_07–09.png`. The registry is the source of truth for actual asset counts.
 
-Production queue metadata is kept separately in `Art/generic-plan.json`, `Art/landmarks-plan.json` and `Art/canada-parks-plan.json`; only actual verified PNG masters belong in the generic registry.
+Production queue metadata is kept separately in `Art/generic-plan.json`, `Art/landmarks-plan.json`, `Art/canada-parks-plan.json` and `Art/art-round-3-plan.json`; only actual verified PNG masters belong in the generic registry.
 
 ## Stamps
 
@@ -140,7 +153,7 @@ The “Passport papers”, “Closed passport cover”, and light/dark stamp-fra
 
 ## Icon and empty states
 
-The original app icon is a dark forest-green circular ink stamp on cream passport paper, with a location pin and a check mark representing the collection of visited places. It is a text-free, opaque 1024 × 1024 RGB PNG in `Roampass/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png`, with no baked-in rounded corners. The project generator preserves this checked-in icon asset. Empty states use a single system symbol and concise, helpful copy.
+The app icon shows a single warm cream location pin with a midnight-navy check mark in negative space, set against a dark midnight-navy background. The large, clean silhouette keeps the symbol readable at small icon sizes. It represents a personal collection of visited places. It is a text-free, opaque 1024 × 1024 RGB PNG in `Roampass/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png`, with no baked-in rounded corners. The project generator preserves this checked-in icon asset. Empty states use a single system symbol and concise, helpful copy.
 
 ## Accessibility
 
@@ -150,7 +163,7 @@ Use standard system typography with Dynamic Type for UI; artwork, including stam
 ## Provenance of artwork
 - **Code-drawn art** (biome kits, stamps, standalone passport papers and cover): written by us in SwiftUI / Python, fully ours.
 - **App icon:** original artwork generated with OpenAI image tools specifically for Roampass, with no logos, official emblems or copied designs. The bundled PNG is resized from the original square image. The same OpenAI output rights and caveats below apply.
-- **Place illustrations** (`Art/places/wd_Q<id>.png`, 75 files at the time of writing) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 214 files): original illustrations generated with OpenAI image tools for Roampass, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
+- **Place illustrations** (`Art/places/wd_Q<id>.png`, 119 files at the time of writing) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 322 files): original illustrations generated with OpenAI image tools for Roampass, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
 - **Caveats the owner accepted:** purely AI-generated images generally get no copyright protection of their own in the US, so competitors could copy them; human-made composition and collection design can be protected. Third-party rights still apply: never add logos, park-service emblems or copies of existing illustrations; never present products as official NPS souvenirs; a lawyer should check trademarks and product wording before mass-producing merchandise.
 - **Disclosure:** the About screen must say: "Roampass features original AI-generated travel illustrations created specifically for our collection. Roampass is an independent project and is not affiliated with the National Park Service." (UI task: add it to Settings > About.)
 - New named illustrations retain `wd_Q<id>.png` (or `.svg`); generic PNGs retain the biome/climate/variant naming and registry described above. Both collections follow the same visual grammar; record in the PR/commit message how each was produced.
@@ -166,8 +179,27 @@ Medals (shown to the user as "badges", first segment "Badges") are drawn on the 
 
 Interest group tokens (light / dark): `groupLighthouses` #2C5F9E / #8FB6E8, `groupCastles` #6B4F9A / #C1A9E6, `groupMountains` #3A6E86 / #9CCADF, `groupDive` #2A7A8C / #86D0DE, `groupCaves` #56637A / #B7C3D6, `groupCapitals` #84489A / #D9A6EA, `groupCities` #3F5F8F / #A3BCE0 (blue, violet, cyan and slate families; no green, amber or red). Symbols: `light.beacon.max`, `shield` (castles), `mountain.2`, `water.waves`, `circle.dotted`, `building.2` (capitals), `building.2.crop.circle` (iconic cities). Later interests (light / dark; muted, no green, red or amber): `groupBeaches` #978455 / #E0D199 (sand, `beach.umbrella`), `groupSki` #5B7FA6 / #B5CDE6 (icy blue, `figure.skiing.downhill`), `groupSacred` #8E6470 / #DDB8C2 (rose-grey, `moon.stars`), `groupAirports` #4A6572 / #AFC4CF (steel slate, `airplane`), `groupEntertainment` #6C5BA8 / #C4BBF0 (periwinkle, `ticket`), `groupZoos` #7E6A5A / #D0BFAF (taupe, `hare`). Every group has its own symbol: national parks `tree`, state and regional `tent`, nature reserves `pawprint`, UNESCO World Heritage `globe.europe.africa`, historic sites `building.columns`, landmarks `mappin.and.ellipse`. Interest medals use the group colour and symbol.
 
-Explore "Explore by category" (and the Awards rings) list only groups with more than one place in the current scope; smaller groups are left out even if visited. Up to five groups are one-column rows (emblem, title, progress bar, "N of M visited"). With more than five (and not at accessibility text sizes) the same content becomes compact two-column plates in a `Grid` spaced by `ScopeLayout.spacing`: emblem on top, title below (up to three lines, never truncated), progress bar and caption at the bottom, equal heights per row, an odd last plate sits left. Accessibility label stays "Title, X of Y visited".
+Explore "Explore by category" (and the Awards rings) list only groups with more than one place in the current scope; smaller groups are left out even if visited. Always (except at accessibility text sizes, where they are one-column rows with emblem, title, progress bar and "N of M visited") the plates are two columns in a `Grid` spaced by `ScopeLayout.spacing`: a 32 pt emblem on top, the title below in a fixed 14 pt semibold style on ONE line (`minimumScaleFactor` 0.7, so "Entertainment parks" fits), progress bar and caption at the bottom, equal heights per row, an odd last plate sits left. Accessibility label stays "Title, X of Y visited".
 
 Awards > Progress rings show only groups with more than one place in scope AND at least one visited place there (they ignore the Settings group switches); Explore plates show only the enabled groups.
 
 Awards tab display rules: a badge series appears only once its first badge is earned (earned badges, then the single dashed next badge at the end of the flat grid); series with nothing earned are hidden. When a segment has nothing to show it uses one centred empty state (`EmptyStateView`: 56 pt `slate` symbol, title, one secondary line, about 55% of the height): Badges `rosette` "No badges yet" (a second line names the badge categories: national parks, heritage sites, castles and so on), Progress `chart.pie` "No progress yet" ("Nothing visited here yet" in a country scope when visits exist elsewhere; the scope switcher stays on top), Activity `clock.arrow.circlepath` "No activity yet".
+
+
+Explore layout, top to bottom: search field, country filter, ONE horizontally scrolling row of category chips, then the "Suggested places" header with the compact / large toggle (`explore.listCompact.v2`, default large cards) and the list. A chip is a capsule with the group symbol (group colour) and the title on one line: neutral `surface` fill when off; selected = soft group-colour fill plus a 1.5 pt group-colour border (trait selected, label = title). Chips are MULTI-select filters combined as a union: tapping toggles a chip, nothing selected means no filter, and VoiceOver announces "N categories selected". Only groups that are enabled in Settings and have more than one place in scope appear, followed by a neutral "Customize" chip (`slider.horizontal.3`) that opens Settings at Interests. The selection survives scope and tab changes, categories that stop being listed drop out, and a ring on Awards or Journey replaces the selection with that one category (scrolled into view). The search field reads "Search <category>" (one selected) or "Search selected categories" and searches inside the selection. With no selection the list is the short suggested list; with a selection it is every unvisited place of any selected category in scope by popularity (windowed, about 30 rows at a time), or the empty state "You have visited every place here". The same chip row (same selection) floats over the map under the header buttons on a `regularMaterial` capsule per chip; with a selection the map shows only pins of those categories (visited ones styled as visited). Visited places live only in Journey. There are no category plates, progress bars or group list screen on Explore. Tab order: Explore (start tab), Journey, Passport, Awards.
+
+Journey (screen title "Visited places"; the compact / large toggle is a round header button beside the gear), top to bottom: the search field, the scope switcher, one `surface` card with three numbers (Places, Countries, Continents; `title` bold numerals in the accent colour, `footnote` labels, dividers between them, stacked at accessibility sizes) and one thin accent `ProgressBar` with the caption "N of M places explored", the category chip row (same chips as Explore; only groups with a visited place in the scope; hidden below two), then the visits newest first under pinned month headers (uppercase footnote on the canvas colour, e.g. "DECEMBER 2026"; a final "DATE UNKNOWN" group). Rows are the large `ListedPlaceCard` or the compact `PlaceMapCard` row, with the quiet checked-in marker. Empty: the standard centred empty state (56 pt slate `safari` symbol, "Nothing marked yet", one line) and a prominent "Find places" button.
+
+Awards tab (screen title "Awards"): only the badges, in one flat grid on a `surface` card; no segmented control. Progress tab (screen title "Progress", tab symbol `chart.bar`, same slot as the old Passport tab): a segmented control "Progress | Stamps | Activity" (menu style at accessibility sizes). Progress = the ring grid (only groups with a visited place) under the scope switcher; Activity = the journal under month headers; Stamps = `PassportPaper` filling the whole screen (the header strip is transparent, so the paper shows under the status bar, the title and the tab bar) with one long sheet of `VisaStamp`s in two columns (160 pt, 200 pt on regular widths; one column at accessibility sizes), under country headers in the paper ink colour (flag emoji, name); stamp rotation, ink and labels as before; tapping a stamp opens the place. Empty Stamps: the standard empty state "No stamps yet" with a "Find places" button.
+
+Checked-in marker: every place card whose visit has a check-in time (large cards, compact and map cards, the Check-in sheet) shows a small capsule `location.fill` + "Checked in" at the top left over the art (`CheckedInMarker`: `cardScrim` fill at 85%, ink text, so it reads over any picture), level with the Visited badge at the top right; the card's VoiceOver label ends with "checked in". On the place page the same marker sits at the left of the Visited bar content (VoiceOver "Visited on <date>, checked in"), and the "Check in here" button is hidden once the visit has a check-in; a plain visit keeps the button, which only adds `checkedInAt` and never changes the visit date.
+
+Activity journal: a check-in is its own row ("Checked in at <place>", `location.fill` in a slate disc like the other rows, tapping opens the place) next to the plain "Visited <place>" row, which carries no check-in marker.
+
+Place page: the "Wrong picture?" link under the hero is gone. A full-width "Report error" button (same style as "Official website": group fill, `exclamationmark.bubble`) sits right before the Sources card, with the caption "Tell us if the picture, the description or anything else about this place is wrong." in secondary footnote text. Source rows are footnote text in 44 pt link rows with no extra spacing between them.
+
+Place plate (map card, compact row, Check-in match): the top third of the art stays clear. Dark: `cardScrim` veil with `ink`/`slate` text. Light: a bottom-anchored `ink` (navy) gradient up to 90% with white title and 92% white subtitle plus a soft `ink` shadow, so title, location and the Visited line stay readable over any picture, also beside the fresh stamp; the group label and Checked-in capsules keep their `cardScrim` fill. On the map, a pushed place page hides the floating locate, check-in, map, settings buttons and the chips (they live outside the navigation stack, so the stack's path drives their visibility).
+
+Place page buttons: every action button on the place page (and "Suggest this place" in the Check-in sheet) uses one look, `.placeAction(_:)` in `UI/PlaceActionButton.swift`: minimum height 52 pt, corner radius 14, headline semibold rounded font (Dynamic Type aware), 16 pt horizontal padding, icon before the title via `Label`, 10 pt between buttons. Variants differ only by fill: primary (`actionFill`, white text: Mark as visited, the Visited bar), secondary (`surface` with a `line` hairline, `accent` text: Check in here, Official website, Search on Google, Report error), destructive (`dangerFill`, white: the removal confirmation only). Official website and Search on Google sit side by side with equal widths and heights, and stack at accessibility text sizes. The Visited bar keeps its blue fill, the checked-in marker and the 44 pt remove X, with the same height, radius and font. Table rows inside cards (Visited on, contact rows) are not action buttons and keep their row style.
+
+Generic art categories by subtype: besides the biome categories (forest, mountain, desert, glacier, volcano, city, cave, historic, monument, lake, wetland, canyon, plains, coast), `GenericArtChoice.category(forSubtype:)` maps exact catalog subtypes to art-only categories: beach to `beach`, ski_resort `ski`, sacred_site `sacred`, airport `airport`, theme_park `themepark`, zoo `zoo`, garden `garden`, dive_site `divesite`, capital `capital`, city `metropolis`, cave `cavern`, mountain `peak`, state_park / provincial_park / regional_park `statepark`, skyscraper `skyscraper`. `pick(for:available:)` uses that category (with the place's climate and the nearest-climate fallback) only when the bundle has at least one file for it; otherwise, and for every unmapped subtype (bridge, castle, temple, cathedral, lighthouse, national_park, ...), the biome decides. A named illustration still wins over any generic art. `GenericArtChoice.knownCategories` lists every selectable category; files are named `<category>_<climate>_<NN>`, so a new category needs no code or script change beyond this table.

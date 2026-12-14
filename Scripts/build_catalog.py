@@ -90,6 +90,7 @@ JOBS = [
     dict(kind="landmark", subtype="capital", special="capitals", minsl=0, limit=400),
     dict(kind="landmark", subtype="city", special="cities", minsl=0, limit=400),
     dict(kind="landmark", subtype="city", special="owner_added", minsl=0, limit=400),
+    dict(kind="landmark", subtype="new_interests", special="new_interests", minsl=0, limit=10000),
     dict(kind="landmark", subtype="cave", seeds=["Q35509"], minsl=15, limit=300),
 ]
 
@@ -125,7 +126,8 @@ HIGH_POINT_CLAIM = {}  # peak qid -> country qid whose P610 it is (fallback coun
 # Capitals: the capital (P36, current, not deprecated) of every sovereign state (P31 sovereign state Q3624078, not
 # dissolved), at most 3 per country (most sitelinks first). Every capital is tagged `capitals`; tags are a list (`interests`).
 CAPITALS = set()
-INTEREST_ORDER = ["lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities"]  # Core Interest order
+INTEREST_ORDER = ["lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities", "beaches", "skiResorts",
+                  "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens"]  # Core Interest order
 CAPITAL_REPORT = {}  # country qid -> [capital qids] (for the build report)
 MAX_CAPITALS = 3
 
@@ -133,6 +135,8 @@ MAX_CAPITALS = 3
 # with (sitelinks >= CITY_MIN_SL and population >= CITY_MIN_POP) or (population >= CITY_BIG_POP and sitelinks >= CITY_BIG_SL).
 # Capitals are allowed (they carry both tags); no per-country caps. See Scripts/probe_cities.py.
 CITIES = set()
+NEW_TAGS = {}     # qid -> {interest, ...} for beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens, diveSites
+NEW_SUBTYPE = {}  # qid -> subtype of a NEW place of those interests (existing places keep theirs by pinning)
 CITY_MIN_SL, CITY_MIN_POP = 200, 200_000
 CITY_BIG_POP, CITY_BIG_SL = 5_000_000, 120
 CITY_NAME_EXCLUDE = re.compile(r"^(Greater|Metropolitan)|metropolitan|agglomeration|Region|Province|County|District|"
@@ -175,7 +179,9 @@ SUBTYPE_BIOME = {
     "national_seashore": "coast", "marine_protected_area": "coast", "national_forest": "forest",
     "wilderness": "mountain", "wildlife_refuge": "wetland", "archaeological_site": "historic",
     "castle": "historic", "temple": "historic", "tower": "monument", "bridge": "monument",
-    "skyscraper": "city", "capital": "city", "city": "city", "lighthouse": "coast", "monument": "monument", "basilica": "historic",
+    "skyscraper": "city", "capital": "city", "city": "city",
+    "beach": "coast", "ski_resort": "mountain", "sacred_site": "historic", "airport": "city", "theme_park": "city",
+    "zoo": "plains", "garden": "forest", "dive_site": "coast", "lighthouse": "coast", "monument": "monument", "basilica": "historic",
     "cathedral": "historic", "mosque": "historic", "gate": "historic", "waterfall": "canyon",
 }
 NAME_BIOME = [
@@ -239,7 +245,7 @@ def sparql(query, refresh=False):
                 delay *= 2
                 continue
             raise
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, http.client.HTTPException, ConnectionError) as e:
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, http.client.HTTPException, OSError) as e:
             print(f"  attempt {attempt + 1}/3: {type(e).__name__}: {e}, retry in {delay:.0f}s", file=sys.stderr)
             time.sleep(delay)
             delay *= 2
@@ -301,6 +307,11 @@ def run_job(job, refresh):
     if job.get("special") == "mountain_sets":
         rows = sparql(MOUNTAIN_SET_QUERY, refresh)["results"]["bindings"]
         FORCED_TOP.update(qid(b["item"]["value"]) for b in rows)
+    elif job.get("special") == "new_interests":
+        import interest_sets
+        rows, tags, subs = interest_sets.build_sets(refresh, frozenset(CAPITALS))
+        NEW_TAGS.update(tags)
+        NEW_SUBTYPE.update(subs)
     elif job.get("special") == "owner_added":
         rows = owner_added_rows(refresh)
     elif job.get("special") == "cities":
@@ -704,6 +715,7 @@ def build(refresh, pin_existing=True):
         print(f"  re-fetching details of {len(missing)} capitals", file=sys.stderr)
         info.update(details(missing, refresh))
 
+    OLD_IDS = {p["id"] for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if OUT.exists() else set()
     places = []
     for q, it in found.items():
         d = info.get(q)
@@ -722,6 +734,8 @@ def build(refresh, pin_existing=True):
             subtype = "capital"
         elif kind == "landmark" and (q in CITIES or q in OWNER_ADDED):
             subtype = "city"
+        elif kind == "landmark" and q in NEW_SUBTYPE and "wd:" + q not in OLD_IDS:
+            subtype = NEW_SUBTYPE[q]  # only for new places; existing ones keep their subtype (pinning)
         # deterministic order: alphabetical (Wikidata gives no ranked "primary" country)
         codes = sorted({ccmap[c][0] for c in it["cs"]})
         places.append({
@@ -758,12 +772,14 @@ def build(refresh, pin_existing=True):
             else:
                 p["region"] = "Sevastopol"
         tags = set()
-        cand_tags = {INTEREST_BY_SUBTYPE[c] for c in p["_cands"] if c in INTEREST_BY_SUBTYPE}
-        cand_tags |= {INTEREST_BY_CANDIDATE[c] for c in p["_cands"] if c in INTEREST_BY_CANDIDATE}
+        # lighthouses / castles: by the final subtype only; mountains / caves: by job candidate (landmark kind only)
+        cand_tags = {INTEREST_BY_CANDIDATE[c] for c in p["_cands"] if c in INTEREST_BY_CANDIDATE}
         if p["subtype"] in INTEREST_BY_SUBTYPE:
             cand_tags.add(INTEREST_BY_SUBTYPE[p["subtype"]])
         if p["kind"] != "landmark":
             cand_tags = set()
+        if "mountains" in cand_tags and p["biome"] not in ("mountain", "volcano", "glacier") and p["subtype"] != "mountain":
+            cand_tags.discard("mountains")  # Temple Mount, Mount Nemrut tomb ... are not peaks to climb
         for interest in cand_tags:
             if (p["_sl"] >= TAG_MIN_SITELINKS[interest]
                     or (interest == "mountains" and p["id"][3:] in FORCED_TOP)):
@@ -772,6 +788,7 @@ def build(refresh, pin_existing=True):
             tags.add("capitals")
         if p["id"][3:] in CITIES:
             tags.add("cities")
+        tags |= NEW_TAGS.get(p["id"][3:], set())
         if tags:
             p["interests"] = [i for i in INTEREST_ORDER if i in tags]  # a place may carry several tags
         del p["_cands"]
@@ -781,6 +798,14 @@ def build(refresh, pin_existing=True):
     places.sort(key=lambda p: int(p["id"][4:]))
     if pin_existing:
         pin_from_previous(places)
+    for p in places:  # pinning can restore an older subtype: castle / lighthouse tags follow the final subtype
+        if "interests" in p:
+            keep = [i for i in p["interests"]
+                    if not (i == "castles" and p["subtype"] != "castle") and not (i == "lighthouses" and p["subtype"] != "lighthouse")]
+            if keep:
+                p["interests"] = keep
+            else:
+                del p["interests"]
     import region_countries  # per-place region -> country mapping for multi-country places
     region_countries.apply(places, refresh)
 

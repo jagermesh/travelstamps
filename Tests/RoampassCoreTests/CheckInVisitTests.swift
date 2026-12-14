@@ -86,42 +86,138 @@ struct CheckInVisitTests {
                 == A.snapshot(Awards.compute(visits: checked, catalog: c, homeCountry: "US")))
         #expect(Progress.summary(catalog: c, visits: plain, scope: .global, homeCountry: "US")
                 == Progress.summary(catalog: c, visits: checked, scope: .global, homeCountry: "US"))
-        #expect(ActivityJournal.build(visits: plain, catalog: c, homeCountry: "US").map(\.id)
-                == ActivityJournal.build(visits: checked, catalog: c, homeCountry: "US").map(\.id))
-        #expect(ActivityJournal.build(visits: plain, catalog: c, homeCountry: "US").map(\.date)
-                == ActivityJournal.build(visits: checked, catalog: c, homeCountry: "US").map(\.date))
+        // The journal only gains the checkin:* events; everything else is identical.
+        let jp = ActivityJournal.build(visits: plain, catalog: c, homeCountry: "US")
+        let jc = ActivityJournal.build(visits: checked, catalog: c, homeCountry: "US")
+        let rest = jc.filter { !$0.id.hasPrefix("checkin:") }
+        #expect(rest.map(\.id) == jp.map(\.id) && rest.map(\.date) == jp.map(\.date))
+        let expected = checked.filter { $0.checkedInAt != nil }.map { "checkin:\($0.placeID)" }
+        #expect(jc.filter { $0.id.hasPrefix("checkin:") }.map(\.id).sorted() == expected.sorted())
+        #expect(jp.count + expected.count == jc.count)
     }
 
-    @Test func journalVisitedEventsCarryTheCheckedInFlag() throws {
+    // MARK: Journal: a separate "checked in" event
+    // Assumed API: ActivityEvent.Kind gets `case checkedIn(placeID: String)`, event id "checkin:<place>".
+
+    private func label(_ e: ActivityEvent) -> String {
+        switch e.kind {
+        case .visited(let id): return "visited:\(id)"
+        case .newCountry(let code): return "country:\(code)"
+        case .award(let id): return "award:\(id)"
+        case .checkedIn(let id): return "checkin:\(id)"
+        }
+    }
+
+    @Test func aCheckedInVisitProducesBothAVisitedAndACheckedInEvent() throws {
         let c = try catalog()
         var v = (1...4).map { A.visit("p\($0)", day: Double($0)) }
-        v[1].checkedInAt = t(77)
+        v[1].checkedInAt = A.date(2)
         let events = ActivityJournal.build(visits: v, catalog: c, homeCountry: "US")
-        for e in events {
-            if case .visited(let id) = e.kind { #expect(e.checkedIn == (id == "p2"), "\(id)") }
-            else { #expect(!e.checkedIn, "only visited events can be checked in: \(e.id)") }
-        }
-        #expect(events.filter(\.checkedIn).count == 1)
+        let names = events.map(label)
+        #expect(names.contains("visited:p2") && names.contains("checkin:p2"))
+        #expect(names.filter { $0.hasPrefix("checkin:") } == ["checkin:p2"], "only the checked-in visit")
+        #expect(names.filter { $0.hasPrefix("visited:") }.count == 4)
+        #expect(Set(events.map(\.id)).count == events.count)
+        #expect(events.first { $0.id == "checkin:p2" }?.id == "checkin:p2")
+        // No marker on the visited event any more: it is identical with and without the check-in.
+        let plain = ActivityJournal.build(visits: (1...4).map { A.visit("p\($0)", day: Double($0)) }, catalog: c, homeCountry: "US")
+        #expect(events.filter { !label($0).hasPrefix("checkin:") }.map(\.id) == plain.map(\.id))
     }
 
-    @Test func journalFlagDefaultsToFalseAndEventIdsAreUnchanged() throws {
-        let c = try catalog()
-        let events = ActivityJournal.build(visits: [A.visit("p1", day: 1)], catalog: c, homeCountry: "US")
-        #expect(events.allSatisfy { !$0.checkedIn })
+    @Test func aVisitWithoutCheckedInAtOnlyProducesTheVisitedEvent() throws {
+        let events = ActivityJournal.build(visits: [A.visit("p1", day: 1)], catalog: try catalog(), homeCountry: "US")
+        #expect(!events.contains { label($0).hasPrefix("checkin:") })
         #expect(events.contains { $0.id == "visited:p1" })
-        let manual = ActivityEvent(id: "visited:x", date: t(1), kind: .visited(placeID: "x"))
-        #expect(manual.checkedIn == false)
     }
 
-    @Test func journalFlagIsTrueWhenAnyDuplicateVisitWasCheckedIn() throws {
+    @Test func theCheckedInEventIsDatedByCheckedInAt() throws {
         let c = try catalog()
-        let a = A.visit("p1", day: 5, created: 10)
-        var b = A.visit("p1", day: 6, created: 20)
-        b.checkedInAt = t(6)
-        for order in [[a, b], [b, a]] {
-            let e = try #require(ActivityJournal.build(visits: order, catalog: c, homeCountry: "US").first { $0.id == "visited:p1" })
-            #expect(e.checkedIn)
-            #expect(e.date == t(5) || e.date == A.date(5), "the earliest dated visit still dates the event")
+        var v = A.visit("p1", day: 3)
+        v.checkedInAt = A.date(10)
+        let events = ActivityJournal.build(visits: [v], catalog: c, homeCountry: "US")
+        let visited = try #require(events.first { $0.id == "visited:p1" })
+        let checkin = try #require(events.first { $0.id == "checkin:p1" })
+        #expect(visited.date == A.date(3), "visited keeps the visit date")
+        #expect(Calendar.current.isDate(checkin.date, inSameDayAs: A.date(10)))
+        // The later check-in is above the visit in a newest-first list.
+        let order = events.map(label)
+        #expect(try #require(order.firstIndex(of: "checkin:p1")) < (try #require(order.firstIndex(of: "visited:p1"))))
+    }
+
+    @Test func sameDayOrderIsAwardCountryVisitedThenCheckedIn() throws {
+        let c = try catalog()
+        var v = A.visit("p1", day: 3)
+        v.checkedInAt = A.date(3)
+        let order = ActivityJournal.build(visits: [v], catalog: c, homeCountry: "US").map(label)
+        #expect(order.last == "checkin:p1")
+        let iVisited = try #require(order.firstIndex(of: "visited:p1")), iCountry = try #require(order.firstIndex(of: "country:US"))
+        let iAward = try #require(order.firstIndex { $0.hasPrefix("award:") })
+        #expect(iAward < iCountry && iCountry < iVisited && iVisited < order.count - 1)
+    }
+
+    @Test func sameDayCheckedInEventsTieBreakByPlaceId() throws {
+        let c = try catalog()
+        var a = A.visit("p3", day: 5), b = A.visit("p1", day: 5), d = A.visit("p2", day: 5)
+        
+        a.checkedInAt = A.date(5); b.checkedInAt = A.date(5); d.checkedInAt = A.date(5)
+        for visits in [[a, b, d], [d, b, a]] {
+            let order = ActivityJournal.build(visits: visits, catalog: c, homeCountry: "US").map(label)
+            #expect(order.filter { $0.hasPrefix("checkin:") } == ["checkin:p1", "checkin:p2", "checkin:p3"])
+            #expect(order.suffix(3) == ["checkin:p1", "checkin:p2", "checkin:p3"], "checked-in events come last of the day")
         }
+    }
+
+    @Test func anUndatedVisitStillGetsItsCheckedInEvent() throws {
+        let c = try catalog()
+        var v = A.visit("p1", day: nil, created: 12)
+        v.checkedInAt = A.date(40)
+        let events = ActivityJournal.build(visits: [v], catalog: c, homeCountry: "US")
+        let visited = try #require(events.first { $0.id == "visited:p1" })
+        #expect(visited.date == A.date(12), "undated handling is unchanged: created date")
+        let checkin = try #require(events.first { $0.id == "checkin:p1" })
+        #expect(Calendar.current.isDate(checkin.date, inSameDayAs: A.date(40)))
+    }
+
+    @Test func duplicateVisitsGiveOneCheckedInEventWithTheEarliestCheckIn() throws {
+        let c = try catalog()
+        var a = A.visit("p1", day: 5, created: 10), b = A.visit("p1", day: 6, created: 20)
+        a.checkedInAt = A.date(30); b.checkedInAt = A.date(20)
+        for order in [[a, b], [b, a]] {
+            let events = ActivityJournal.build(visits: order, catalog: c, homeCountry: "US")
+            let checkins = events.filter { $0.id == "checkin:p1" }
+            #expect(checkins.count == 1)
+            #expect(Calendar.current.isDate(try #require(checkins.first).date, inSameDayAs: A.date(20)))
+            #expect(events.filter { $0.id == "visited:p1" }.count == 1)
+        }
+    }
+
+    @Test func unknownAndRetiredPlacesGiveNoCheckedInEvents() throws {
+        var unknown = A.visit("nope", day: 1)
+        unknown.checkedInAt = A.date(1)
+        #expect(ActivityJournal.build(visits: [unknown], catalog: try catalog(), homeCountry: "US").isEmpty)
+    }
+
+    @Test func checkedInEventsAreIndependentOfTheEnabledGroupsAndKeepNewestFirst() throws {
+        let c = try catalog()
+        var v = (1...4).map { A.visit("p\($0)", day: Double($0)) }
+        v[0].checkedInAt = A.date(9); v[2].checkedInAt = A.date(2)
+        let reference = ActivityJournal.build(visits: v, catalog: c, homeCountry: "US", interests: Set(Interest.allCases))
+        for enabled in [Set<Interest>(), [.castles]] {
+            for hidden in [Set<PlaceGroup>(), Set(PlaceGroup.baseGroups)] {
+                #expect(ActivityJournal.build(visits: v, catalog: c, homeCountry: "US", interests: enabled, hiddenBase: hidden).map(\.id)
+                        == reference.map(\.id))
+            }
+        }
+        #expect(reference.map(\.date) == reference.map(\.date).sorted(by: >))
+        #expect(reference.filter { $0.id.hasPrefix("checkin:") }.count == 2)
+    }
+
+    @Test func awardsAndCountsIgnoreTheCheckInEvent() throws {
+        let c = try catalog()
+        var v = (1...6).map { A.visit("p\($0)", day: Double($0)) }
+        let plain = ActivityJournal.build(visits: v, catalog: c, homeCountry: "US").filter { !$0.id.hasPrefix("checkin:") }
+        v[3].checkedInAt = A.date(50)
+        let with = ActivityJournal.build(visits: v, catalog: c, homeCountry: "US").filter { !$0.id.hasPrefix("checkin:") }
+        #expect(with.map(\.id) == plain.map(\.id) && with.map(\.date) == plain.map(\.date))
     }
 }

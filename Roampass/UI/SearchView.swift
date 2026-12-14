@@ -6,20 +6,26 @@ struct SearchView: View {
     @Environment(AppSettings.self) private var settings
     @Query private var entities: [VisitEntity]
     @State private var query = ""
-    @State private var kind: PlaceGroup?
-    /// True once the user picked a chip (including All); until then the first group is selected.
-    @State private var kindChosen = false
+    /// The category filter chosen with a plate (nil = none). It survives scope changes and tab switches; it is cleared when
+    /// the category stops being listed.
+    @State private var selectedGroups: Set<PlaceGroup> = []
+    /// What the places list was computed for; suggestions stay pinned while the user marks places (see `refreshToken`).
+    private struct FilterKey: Hashable { let groups: Set<PlaceGroup>; let scope: Scope; let home: String; let interests: Set<Interest>
+        let hiddenBase: Set<PlaceGroup>; let refresh: Int }
+    @State private var filtered: (key: FilterKey, suggestions: [Place])?
     /// Group filter over the results of a non-empty query (nil = all groups).
     @State private var queryKind: PlaceGroup?
-    @State private var groups: [PlaceGroup]?
-    @State private var counts: [PlaceGroup: Int] = [:]
     @State private var path = NavigationPath()
     /// Explore's map mode. The map is created the first time it is opened and then kept (camera included).
     @State private var mapMode = false
+    /// A place page is pushed on the map's stack: the floating header buttons and chips step aside.
+    @State private var mapDetailShown = false
     @State private var mapLoaded = false
     @Environment(AppRouter.self) private var router
     @Environment(\.openSettings) private var openSettings
     @State private var summary: (id: SummaryID, value: ProgressSummary, suggestions: [Place])?
+    /// Compact rows (several places on the first screen) by default; the toggle switches to the large cards.
+    @AppStorage("explore.listCompact.v2") private var listCompact = false
     /// Suggested places stay as they are while the user marks some of them (so a mistaken tap can be undone); they are
     /// recomputed when the scope, groups or interests change, or when the screen disappears and comes back.
     @State private var suggestionsStale = false
@@ -31,7 +37,7 @@ struct SearchView: View {
     /// What the category rows were computed for (country selection and visit fingerprint).
     private struct SummaryID: Hashable { let scope: Scope; let home: String; let keys: Set<VisitKey>; let interests: Set<Interest>
         let hiddenBase: Set<PlaceGroup> }
-    @State private var found: (request: PlaceQuery, places: [Place])?
+    @State private var found: (request: PlaceQuery, groups: Set<PlaceGroup>, places: [Place])?
 
     private func target(home: String) -> (scope: Scope, home: String) { settings.scopeTarget(in: catalog) }
 
@@ -44,23 +50,25 @@ struct SearchView: View {
         let visitList = Array(visits.values)
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
         // A non-empty query searches every group of the selected country; the chips then filter those results by group.
-        let request = PlaceQuery(scope: t.scope, home: t.home, group: text.isEmpty ? kind : nil, interests: settings.interests, hiddenBase: settings.hiddenBase, text: text,
-                                featuredOnly: text.isEmpty)
+        // A typed query searches inside the selected category, or everything when none is selected.
+        let request = PlaceQuery(scope: t.scope, home: t.home, group: selectedGroups.count == 1 ? selectedGroups.first : nil, interests: settings.interests,
+                                hiddenBase: settings.hiddenBase, text: text, featuredOnly: !selectedGroups.isEmpty)
         ZStack {
         NavigationStack(path: $path) {
+            Group {
             ScrollView {
                 VStack(alignment: .leading, spacing: ScopeLayout.spacing) {
                     searchField
                     ScopeSwitcher(catalog: catalog)
                     if text.isEmpty && settings.enabledGroups.isEmpty { noCategories } else if text.isEmpty { categories(t: t, id: summaryID, visits: visits) .transition(.opacity) }
-                    if !text.isEmpty, let found, found.request.text == text, !found.places.isEmpty {
+                    if !text.isEmpty, selectedGroups.isEmpty, let found, found.request.text == text, !found.places.isEmpty {
                         queryChips(found.places).transition(.opacity)
                     }
                     // The empty screen is only the category rows; results appear once the user types.
                     if text.isEmpty {
                         EmptyView()
-                    } else if let found, groups != nil {
-                        let stale = found.request != request
+                    } else if let found {
+                        let stale = found.request != request || found.groups != selectedGroups
                         if stale { ProgressView().frame(maxWidth: .infinity) }
                         if shown(found, text: text).isEmpty && !stale {
                             EmptyStateView(title: "No places found",
@@ -73,37 +81,38 @@ struct SearchView: View {
                         LoadingRow()
                     }
                 }
-                .padding(.horizontal, ScreenTitle.horizontalPadding).padding(.top, 4).padding(.bottom, 24)
+                .padding(.horizontal, ScreenTitle.horizontalPadding).padding(.top, ScreenTitle.contentTop).padding(.bottom, 24)
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Theme.canvas)
             .screenHeader("Explore", trailing: AnyView(HStack(spacing: 12) { checkInButton; mapToggle }))
             .toolbar(.hidden, for: .navigationBar)
-            // The groups available for the chosen country; the first one is selected until the user chooses.
-            .task(id: "\(t.scope.rawValue)|\(t.home)|\(settings.enabledGroups.map(\.rawValue).sorted())") {
-                let (scope, code, interests, hiddenBase) = (t.scope, t.home, settings.interests, settings.hiddenBase)
-                let catalog = catalog
-                // Counts use the public `places` filter per group (cached per selection by this task id).
-                let (present, perKind) = await Task.detached(priority: .userInitiated) { () -> ([PlaceGroup], [PlaceGroup: Int]) in
-                    var counts: [PlaceGroup: Int] = [:]
-                    for k in PlaceGroup.groups(enabling: interests, hiddenBase: hiddenBase) {
-                        let n = catalog.featuredCount(in: scope, homeCountry: code, group: k, interests: interests, hiddenBase: hiddenBase)
-                        if n > 0 { counts[k] = n }
-                    }
-                    return (PlaceGroup.groups(enabling: interests, hiddenBase: hiddenBase).filter { counts[$0] != nil }, counts)
-                }.value
-                if Task.isCancelled { return }
-                counts = perKind
-                groups = present
-                if !kindChosen || (kind != nil && !present.contains(kind!)) { kind = present.first }
-            }
             .task(id: request) {
-                guard groups != nil else { return }
-                if let result = await PlaceQuery.run(request, catalog: catalog) { found = (request, result) }
+                guard !text.isEmpty else { return }
+                let groups = selectedGroups
+                if groups.count > 1 {
+                    // The union of the selected categories: per-group results merged and deduplicated, most popular first.
+                    try? await Task.sleep(for: .milliseconds(250))
+                    if Task.isCancelled { return }
+                    let (catalog, q) = (catalog, request)
+                    let merged = await Task.detached(priority: .userInitiated) { () -> [Place] in
+                        var seen = Set<String>(), all: [Place] = []
+                        for g in groups {
+                            for p in catalog.places(in: q.scope, homeCountry: q.home, group: g, query: q.text, featuredOnly: true,
+                                                    interests: q.interests, hiddenBase: q.hiddenBase) where seen.insert(p.id).inserted { all.append(p) }
+                        }
+                        return all.sorted { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
+                    }.value
+                    if !Task.isCancelled { found = (request, groups, merged) }
+                } else if let result = await PlaceQuery.run(request, catalog: catalog) { found = (request, groups, result) }
             }
             .onChange(of: text) { _, _ in queryKind = nil }
-            // A Journey ring asks for a group: back to the Explore root, clear the search, push that group's list.
+            // A ring asks for a category: back to the Explore root, clear the search, select that category.
             .onChange(of: router.pendingGroup?.group) { _, _ in openPendingGroup() }
+            .onChange(of: selectedGroups) { _, now in
+                let text = now.isEmpty ? "No category selected" : now.count == 1 ? "1 category selected" : "\(now.count) categories selected"
+                UIAccessibility.post(notification: .announcement, argument: text)
+            }
             .onAppear { openPendingGroup() }
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: text.isEmpty)
             .onDisappear { if summary != nil { suggestionsStale = true } }
@@ -127,24 +136,53 @@ struct SearchView: View {
                 if !Task.isCancelled {
                     summary = (summaryID, value, keepSuggestions ? (previous?.suggestions ?? suggested) : suggested)
                     suggestionsStale = false
+                    let listed = Set(value.groups.filter { $0.isListed && settings.enabledGroups.contains($0.group) }.map(\.group))
+                    if !selectedGroups.isSubset(of: listed) { selectedGroups.formIntersection(listed) }
                 }
             }
-            .navigationDestination(for: GroupRoute.self) { GroupListView(catalog: catalog, route: $0).id($0) }
+            // The places of the selected category: the pinned suggestions and the whole category by popularity.
+            .task(id: filterKey(t)) {
+                guard let key = filterKey(t) else { filtered = nil; return }
+                let catalog = catalog
+                let owned = Set(visitList.map(\.placeID))
+                // Every unvisited place of the category by popularity (pinned until the screen is refreshed); the list
+                // below is windowed, so thousands of places are never all built at once.
+                let result = await Task.detached(priority: .userInitiated) { () -> [Place] in
+                    var seen = Set<String>(), all: [Place] = []
+                    for g in key.groups {
+                        for p in catalog.places(in: key.scope, homeCountry: key.home, group: g, query: "", featuredOnly: true,
+                                                interests: key.interests, hiddenBase: key.hiddenBase)
+                        where !owned.contains(p.id) && seen.insert(p.id).inserted { all.append(p) }
+                    }
+                    return all
+                        .sorted { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
+                }.value
+                if !Task.isCancelled { filtered = (key, result) }
+            }
+            }
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
         }
         .accessibilityHidden(mapMode)
         if mapLoaded {
             // The map fills the screen; the Explore header buttons (same spot and size as in search mode) float on top.
             ZStack(alignment: .top) {
-                MapTabView(catalog: catalog)
-                HStack(spacing: 12) {
-                    Spacer()
-                    checkInButton
-                    mapToggle
-                    SettingsButton()
+                MapTabView(catalog: catalog, groups: selectedGroups, detailShown: $mapDetailShown)
+                // The chip row sits where the search field sits in list mode: header row, then the same gap.
+                VStack(spacing: ScreenTitle.bottomPadding + ScreenTitle.contentTop) {
+                    HStack(spacing: 12) {
+                        Spacer()
+                        checkInButton
+                        mapToggle
+                        SettingsButton()
+                    }
+                    .padding(.horizontal, ScreenTitle.horizontalPadding)
+                    // The same chips and selection as the list, over the map under the header buttons.
+                    if !settings.enabledGroups.isEmpty, let listed = listedGroups {
+                        chipRow(listed, onMap: true).padding(.horizontal, ScreenTitle.horizontalPadding)
+                    }
                 }
-                .padding(.horizontal, ScreenTitle.horizontalPadding)
-                .padding(.top, 8)
+                .padding(.top, ScreenTitle.topPadding)
+                .opacity(mapDetailShown ? 0 : 1).allowsHitTesting(!mapDetailShown).accessibilityHidden(mapDetailShown)
             }
                 .opacity(mapMode ? 1 : 0)
                 .allowsHitTesting(mapMode)
@@ -173,57 +211,74 @@ struct SearchView: View {
         // The Explore root takes over the ring's scope, so the root rows and the pushed list agree.
         settings.setScope(request.scope == .global ? .worldwide : (request.home == settings.homeCountry(in: catalog) ? .home : .country(request.home)),
                           catalog: catalog)
-        var fresh = NavigationPath()
-        fresh.append(GroupRoute(group: request.group, scope: request.scope, home: request.home))
-        path = fresh
+        path = NavigationPath()
+        selectedGroups = [request.group]
     }
 
-    /// One row per group: featured-only progress (Progress.summary), opens the full group list.
+    private func filterKey(_ t: (scope: Scope, home: String)) -> FilterKey? {
+        selectedGroups.isEmpty ? nil : FilterKey(groups: selectedGroups, scope: t.scope, home: t.home, interests: settings.interests,
+                                                 hiddenBase: settings.hiddenBase, refresh: refreshToken)
+    }
+
+    /// Category chips (single-select filters) and the list below them.
     @ViewBuilder
     private func categories(t: (scope: Scope, home: String), id: SummaryID, visits: [String: Visit]) -> some View {
         if let summary, summary.id.scope == id.scope, summary.id.home == id.home {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Text("Explore by category").font(.title3.bold()).foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Spacer()
-                    // Only while some group is off: opens Settings, where the groups are switched on.
-                    if settings.enabledGroups.count < PlaceGroup.allCases.count {
-                        Button { router.settingsScrollsToInterests = true; openSettings() } label: {
-                            Label("Customize", systemImage: "slider.horizontal.3").font(.subheadline.weight(.medium))
-                                .frame(minHeight: 44)
-                        }
-                        .buttonStyle(.plain).foregroundStyle(Theme.accent)
-                        .accessibilityHint("Opens Settings to add more categories")
-                    }
-                }
-                let listed = summary.value.groups.filter { $0.isListed && settings.enabledGroups.contains($0.group) }
-                if listed.isEmpty {
-                    EmptyView()
-                } else if listed.count > 5 && !dynamicTypeSize.isAccessibilitySize {
-                    categoryGrid(listed, t: t)
-                } else {
-                    VStack(spacing: 0) {
-                        ForEach(listed, id: \.group) { progress in
-                            categoryRow(progress, t: t)
-                            if progress.group != listed.last?.group {
-                                Divider().overlay(Theme.line).padding(.leading, 68)
-                            }
-                        }
-                    }
-                    .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18))
-                }
-            }
-            .opacity(summary.id == id ? 1 : 0.5)
-            if !summary.suggestions.isEmpty {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Suggested places").font(.title3.bold()).foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    PlaceList(places: summary.suggestions, visits: visits, catalog: catalog)
-                }
+            chipRow(listedGroups ?? [], onMap: false)
+            placesSection(summary: summary, visits: visits, t: t)
                 .opacity(summary.id == id ? 1 : 0.5)
+        }
+    }
+
+    /// One scrolling row: a chip per listed group, then "Customize". Tapping a chip selects it; tapping it again clears it.
+    private var listedGroups: [PlaceGroup]? {
+        summary.map { $0.value.groups.filter { $0.isListed && settings.enabledGroups.contains($0.group) }.map(\.group) }
+    }
+
+    private func chipRow(_ groups: [PlaceGroup], onMap: Bool) -> some View {
+        CategoryChipRow(groups: groups, selection: $selectedGroups, onMap: onMap) {
+            router.settingsScrollsToInterests = true; openSettings()
+        }
+    }
+
+    /// "Suggested places" with the compact / large toggle. A selected category lists all its unvisited places by popularity.
+    @ViewBuilder
+    private func placesSection(summary: (id: SummaryID, value: ProgressSummary, suggestions: [Place]),
+                               visits: [String: Visit], t: (scope: Scope, home: String)) -> some View {
+        let group: Bool? = selectedGroups.isEmpty ? nil : true
+        let ready = filtered.flatMap { f in filterKey(t) == f.key ? f : nil }
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Text("Suggested places").font(.title3.bold()).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button { listCompact.toggle() } label: {
+                    Image(systemName: listCompact ? "rectangle.grid.1x2" : "list.bullet")
+                        .font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.accent)
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(listCompact ? "Show large cards" : "Show compact list")
+            }
+            if group != nil && ready == nil {
+                LoadingRow()
+            } else if group != nil {
+                let places = ready?.suggestions ?? []
+                if places.isEmpty {
+                    EmptyStateView(title: "You have visited every place here", message: "Pick another category or country for more.",
+                                   systemImage: "checkmark.seal")
+                } else { PagedPlaceGrid(places: places, visits: visits, catalog: catalog, compact: listCompact) }
+            } else if summary.suggestions.isEmpty {
+                Text("No suggestions here yet").font(.subheadline).foregroundStyle(Theme.slate)
+            } else {
+                suggestedList(summary.suggestions, visits: visits)
             }
         }
+    }
+
+    @ViewBuilder
+    private func suggestedList(_ places: [Place], visits: [String: Visit]) -> some View {
+        if listCompact { PagedPlaceGrid(places: places, visits: visits, catalog: catalog, compact: true) }
+        else { PlaceList(places: places, visits: visits, catalog: catalog) }
     }
 
     /// Every group is switched off: nothing to browse until at least one is turned on in Settings.
@@ -234,70 +289,12 @@ struct SearchView: View {
         }
     }
 
-    /// More than five groups: two columns of compact plates (equal heights per row, an odd last plate stays left).
-    private func categoryGrid(_ groups: [GroupProgress], t: (scope: Scope, home: String)) -> some View {
-        let rows = stride(from: 0, to: groups.count, by: 2).map { Array(groups[$0..<min($0 + 2, groups.count)]) }
-        return Grid(horizontalSpacing: ScopeLayout.spacing, verticalSpacing: ScopeLayout.spacing) {
-            ForEach(rows, id: \.first?.group) { row in
-                GridRow {
-                    ForEach(row, id: \.group) { categoryPlate($0, t: t).gridCellColumns(1) }
-                    if row.count == 1 { Color.clear.frame(height: 0) }
-                }
-            }
-        }
-    }
-
-    private func categoryPlate(_ progress: GroupProgress, t: (scope: Scope, home: String)) -> some View {
-        NavigationLink(value: GroupRoute(group: progress.group, scope: t.scope, home: t.home)) {
-            VStack(alignment: .leading, spacing: 8) {
-                GroupEmblem(group: progress.group)
-                Text(progress.group.title)
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
-                    .lineLimit(3).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-                ProgressBar(value: Double(progress.visited), total: Double(progress.total),
-                            tint: Theme.color(for: progress.group))
-                Text("\(progress.visited) of \(progress.total) visited")
-                    .font(.caption).foregroundStyle(Theme.slate).lineLimit(2)
-            }
-            .padding(12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(progress.group.title), \(progress.visited) of \(progress.total) visited")
-    }
-
-    private func categoryRow(_ progress: GroupProgress, t: (scope: Scope, home: String)) -> some View {
-        NavigationLink(value: GroupRoute(group: progress.group, scope: t.scope, home: t.home)) {
-            HStack(spacing: 12) {
-                GroupEmblem(group: progress.group)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(progress.group.title)
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
-                    ProgressBar(value: Double(progress.visited), total: Double(progress.total),
-                                tint: Theme.color(for: progress.group))
-                    Text("\(progress.visited) of \(progress.total) visited")
-                        .font(.caption).foregroundStyle(Theme.slate)
-                }
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold)).foregroundStyle(Theme.slate)
-                    .accessibilityHidden(true)
-            }
-            .padding(14).contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-    }
-
     private var searchField: some View {
-        PlaceSearchField(text: $query, prompt: "Search places, states, countries")
+        PlaceSearchField(text: $query, prompt: selectedGroups.count == 1 ? "Search \(selectedGroups.first!.title.lowercased())" : selectedGroups.count > 1 ? "Search selected categories" : "Search places")
     }
 
     /// The found places narrowed to the chosen group (only for a non-empty query).
-    private func shown(_ found: (request: PlaceQuery, places: [Place]), text: String) -> [Place] {
+    private func shown(_ found: (request: PlaceQuery, groups: Set<PlaceGroup>, places: [Place]), text: String) -> [Place] {
         guard !text.isEmpty, let queryKind, found.request.text == text else { return found.places }
         return found.places.filter {
             let gs = $0.groups(enabled: settings.interests, hiddenBase: settings.hiddenBase)
@@ -336,3 +333,4 @@ struct SearchView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
+
