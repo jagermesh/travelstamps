@@ -89,3 +89,7 @@ Already done (Priority C in brief 3): Paris, London, New York City, Tokyo, Rome,
 | 50 | Tallinn | wd:Q1770 | EE |
 
 Stop after B2 for now. The remaining capitals (about 200) use the generic `capital` and `metropolis` pictures.
+
+## Production tracking
+
+File-level order, prompts, status and SHA-256 are tracked in `Art/art-round-4-plan.json`. Resume at the first pending entry. The round 3 aurora audit is complete; the current icon asset is a cream location pin with a navy check, and its description in art-style.md already matches.
