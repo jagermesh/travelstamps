@@ -3,6 +3,7 @@
 set -eu
 setopt nullglob
 cd "${0:A:h}/.."
+python3 Scripts/optimize_art.py
 build_root="${TMPDIR:-/tmp}/trailstamp-checks"
 mkdir -p "$build_root"
 export CLANG_MODULE_CACHE_PATH="$build_root/clang-cache"

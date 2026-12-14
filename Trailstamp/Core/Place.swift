@@ -25,9 +25,19 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
     let latitude: Double
     let longitude: Double
     let retired: Bool
+    /// Admin region (state, province, canton); nil when the catalog has none.
+    let region: String?
+    /// All first-level regions of a place spanning several; empty when absent (JSON key `regions`).
+    let regions: [String]
+    /// Shown in browse lists and counted in progress totals (JSON `feat`; absent = true).
+    let isFeatured: Bool
+    /// Popularity score from the catalog (`pop`); 0 when absent.
+    let popularity: Int
 
     init(id: String, name: String, countryCodes: [String], kind: PlaceKind, subtype: String,
-         biome: Biome, latitude: Double, longitude: Double, retired: Bool = false) {
+         biome: Biome, latitude: Double, longitude: Double, retired: Bool = false,
+         region: String? = nil, popularity: Int = 0,
+         regions: [String] = [], isFeatured: Bool = true) {
         self.id = id
         self.name = name
         self.countryCodes = countryCodes
@@ -37,10 +47,16 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         self.latitude = latitude
         self.longitude = longitude
         self.retired = retired
+        self.region = region
+        self.regions = regions
+        self.isFeatured = isFeatured
+        self.popularity = popularity
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, countryCodes, kind, subtype, biome, latitude, longitude, retired
+        case id, name, countryCodes, kind, subtype, biome, latitude, longitude, retired, region, regions
+        case isFeatured = "feat"
+        case popularity = "pop"
     }
 
     init(from decoder: Decoder) throws {
@@ -54,6 +70,33 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         latitude = try c.decode(Double.self, forKey: .latitude)
         longitude = try c.decode(Double.self, forKey: .longitude)
         retired = try c.decodeIfPresent(Bool.self, forKey: .retired) ?? false
+        region = try c.decodeIfPresent(String.self, forKey: .region)
+        regions = try c.decodeIfPresent([String].self, forKey: .regions) ?? []
+        isFeatured = try c.decodeIfPresent(Bool.self, forKey: .isFeatured) ?? true
+        popularity = try c.decodeIfPresent(Int.self, forKey: .popularity) ?? 0
+    }
+
+    /// `regions` if non-empty, else the single `region` if present, else empty.
+    var allRegions: [String] {
+        if !regions.isEmpty { return regions }
+        return region.map { [$0] } ?? []
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(name, forKey: .name)
+        try c.encode(countryCodes, forKey: .countryCodes)
+        try c.encode(kind, forKey: .kind)
+        try c.encode(subtype, forKey: .subtype)
+        try c.encode(biome, forKey: .biome)
+        try c.encode(latitude, forKey: .latitude)
+        try c.encode(longitude, forKey: .longitude)
+        try c.encode(retired, forKey: .retired)
+        try c.encodeIfPresent(region, forKey: .region)
+        if !regions.isEmpty { try c.encode(regions, forKey: .regions) }
+        try c.encode(popularity, forKey: .popularity)
+        if !isFeatured { try c.encode(false, forKey: .isFeatured) }
     }
 }
 

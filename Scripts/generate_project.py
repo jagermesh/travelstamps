@@ -2,8 +2,6 @@
 from pathlib import Path
 import hashlib
 import json
-import zlib
-import struct
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -23,6 +21,9 @@ def swift_group(folder, label):
     return [uid(label)], ['build-'+str(file.relative_to(ROOT)) for file in files]
 
 app = ROOT / 'Trailstamp'
+import subprocess, sys
+# App art is generated from the print masters in Art/; run first so the bundle cannot drift.
+subprocess.run([sys.executable, str(ROOT / 'Scripts/optimize_art.py')], check=True)
 core_children, core_builds = swift_group(app / 'Core', 'core-group')
 ui_children, ui_builds = swift_group(app / 'UI', 'ui-group')
 store_children, store_builds = swift_group(app / 'Store', 'store-group')
@@ -39,10 +40,12 @@ add('entitlements', 'isa = PBXFileReference; lastKnownFileType = text.plist.enti
 add('infoplist', 'isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";')
 add('assets', 'isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>";')
 add('catalog', 'isa = PBXFileReference; lastKnownFileType = text.json; path = catalog.json; sourceTree = "<group>";')
+add('details', 'isa = PBXFileReference; lastKnownFileType = text.json; path = details.json; sourceTree = "<group>";')
 add('privacy', 'isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>";')
-for key in ['assets', 'privacy', 'catalog']:
+add('place-art', 'isa = PBXFileReference; lastKnownFileType = folder; path = PlaceArt; sourceTree = "<group>";')
+for key in ['assets', 'privacy', 'catalog', 'details', 'place-art']:
     add('build-'+key, f'isa = PBXBuildFile; fileRef = {uid(key)};')
-add('resources-group', f'isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = ({uid("assets")},{uid("privacy")},{uid("catalog")},);')
+add('resources-group', f'isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = ({uid("assets")},{uid("privacy")},{uid("catalog")},{uid("details")},{uid("place-art")},);')
 add('product', 'isa = PBXFileReference; explicitFileType = wrapper.application; path = Trailstamp.app; sourceTree = BUILT_PRODUCTS_DIR;')
 source_children = ','.join(core_children + store_children + ui_children + [uid('resources-group'), uid('entitlements'), uid('infoplist')] + root_children)
 add('source-group', f'isa = PBXGroup; path = Trailstamp; sourceTree = "<group>"; children = ({source_children},);')
@@ -50,7 +53,7 @@ add('products-group', f'isa = PBXGroup; name = Products; sourceTree = "<group>";
 add('root-group', f'isa = PBXGroup; sourceTree = "<group>"; children = ({uid("source-group")},{uid("products-group")},);')
 builds = ','.join(uid(key) for key in core_builds + store_builds + ui_builds + root_builds)
 add('sources', f'isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ({builds},); runOnlyForDeploymentPostprocessing = 0;')
-add('resources', f'isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ({uid("build-assets")},{uid("build-privacy")},{uid("build-catalog")},); runOnlyForDeploymentPostprocessing = 0;')
+add('resources', f'isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ({uid("build-assets")},{uid("build-privacy")},{uid("build-catalog")},{uid("build-details")},{uid("build-place-art")},); runOnlyForDeploymentPostprocessing = 0;')
 add('frameworks', 'isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;')
 for scope in ['project', 'app']:
     for config in ['Debug', 'Release']:
@@ -130,54 +133,15 @@ PLIST_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-/
 </plist>
 """)
 
-def chunk(tag, data): return struct.pack('!I', len(data))+tag+data+struct.pack('!I', zlib.crc32(tag+data)&0xffffffff)
-
-# App icon: a circular rust stamp (double ring) with one pine and a sun on paper. Analytic anti-aliasing.
-import math
-N = 1024
-WHITE, CORAL, OCEAN, FOREST, SUN, MINT = (255, 255, 255), (255, 93, 115), (30, 144, 240), (18, 166, 114), (255, 194, 46), (95, 224, 183)
-def convex(points):
-    edges = []
-    for k in range(len(points)):
-        (x1, y1), (x2, y2) = points[k], points[(k+1) % len(points)]
-        length = math.hypot(x2-x1, y2-y1)
-        edges.append(((y2-y1)/length, -(x2-x1)/length, x1, y1))  # outward normal for clockwise points (y down)
-    xs, ys = [p[0] for p in points], [p[1] for p in points]
-    return ('poly', edges, (min(xs)-2, min(ys)-2, max(xs)+2, max(ys)+2))
-def disc(cx, cy, r): return ('disc', (cx, cy, r), (cx-r-2, cy-r-2, cx+r+2, cy+r+2))
-def ring(cx, cy, r, w): return ('ring', (cx, cy, r, w), (cx-r-w, cy-r-w, cx+r+w, cy+r+w))
-def tri(ax, ay, half, base): return convex([(ax, ay), (ax+half, base), (ax-half, base)])
-def box(x1, y1, x2, y2): return convex([(x1, y1), (x2, y1), (x2, y2), (x1, y2)])
-shapes = [(ring(512, 512, 440, 26), CORAL), (ring(512, 512, 396, 10), CORAL), (disc(512, 512, 384), OCEAN), (disc(650, 360, 62), SUN),
-          (tri(450, 300, 95, 470), FOREST), (tri(450, 390, 130, 580), FOREST), (tri(450, 480, 165, 690), FOREST),
-          (box(430, 690, 470, 760), FOREST), (box(300, 760, 724, 782), MINT)]
-def coverage(shape, x, y):
-    kind, data, (x1, y1, x2, y2) = shape
-    if x < x1 or x > x2 or y < y1 or y > y2: return 0.0
-    if kind == 'disc': d = math.hypot(x-data[0], y-data[1]) - data[2]
-    elif kind == 'ring': d = abs(math.hypot(x-data[0], y-data[1]) - data[2]) - data[3]/2
-    else: d = max((nx*(x-px) + ny*(y-py)) for nx, ny, px, py in data)
-    return min(1.0, max(0.0, 0.5 - d))
-rows = []
-for yi in range(N):
-    row = bytearray()
-    y = yi + 0.5
-    for xi in range(N):
-        x = xi + 0.5
-        col = [float(c) for c in WHITE]
-        for shape, color in shapes:
-            a = coverage(shape, x, y)
-            if a > 0:
-                for k in range(3): col[k] = col[k]*(1-a) + color[k]*a
-        row.extend(bytes(round(v) for v in col))
-    rows.append(b'\0'+row)
-png = b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR', struct.pack('!2I5B', N, N, 8, 2, 0, 0, 0))+chunk(b'IDAT', zlib.compress(b''.join(rows)))+chunk(b'IEND', b'')
+# The original AppIcon.png is a checked-in asset, not generated by this script.
 icon = ROOT / 'Trailstamp/Resources/Assets.xcassets/AppIcon.appiconset'
-icon.mkdir(parents=True, exist_ok=True)
+if not (icon / 'AppIcon.png').is_file() or not (icon / 'Contents.json').is_file():
+    raise FileNotFoundError(f'Missing checked-in app icon asset: {icon}')
 assets_contents = ROOT / 'Trailstamp/Resources/Assets.xcassets/Contents.json'
 if not assets_contents.exists():
     assets_contents.write_text(json.dumps({'info': {'author': 'xcode', 'version': 1}}))
-if True:
-    (icon / 'AppIcon.png').write_bytes(png)
-    (icon / 'Contents.json').write_text(json.dumps({'images': [{'filename': 'AppIcon.png', 'idiom': 'universal', 'platform': 'ios', 'size': '1024x1024'}], 'info': {'author': 'xcode', 'version': 1}}, indent=2))
-    print('Generated Trailstamp.xcodeproj and app icon')
+print('Generated Trailstamp.xcodeproj')
+
+# Passport tab icons (template PNG imagesets); skipped when already generated.
+import runpy
+runpy.run_path(str(ROOT / 'Scripts/make_tab_icons.py'), run_name='tab_icons')['write_all']()

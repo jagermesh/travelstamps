@@ -1,44 +1,43 @@
 import SwiftUI
 
-/// The one place card used on Dashboard, Search and group screens: wide artwork, name, caption.
-/// Visited places carry their real stamp on the artwork; others are slightly muted with a "Not yet" tag.
+/// Artwork-forward cards use the same complete illustration whether visited or not.
 struct PlaceCard: View {
     let place: Place
-    let catalog: Catalog
+    /// Precomputed country names, so the card does no catalog lookups in `body`.
+    let country: String
     let visit: Visit?
-
-    private var accessibilityText: String {
-        guard let visit else { return "\(place.name), \(place.countryNames(in: catalog)), not visited yet" }
-        if let d = visit.visitedAt { return "\(place.name), visited \(d.formatted(.dateTime.month(.wide).year()))" }
-        return "\(place.name), visited, date unknown"
-    }
-
-    private var caption: String {
-        let flag = place.countryCodes.first.map(Flag.emoji) ?? ""
-        let sub = place.subtype.replacingOccurrences(of: "_", with: " ").capitalized
-        let names = place.countryNames(in: catalog)
-        return [flag + " " + names, sub].filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.joined(separator: " · ")
-    }
 
     var body: some View {
         NavigationLink(value: place) {
-            VStack(alignment: .leading, spacing: 8) {
-                artwork
-                VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 0) {
+                PlaceArtwork(place: place, visit: visit, style: .card)
+                    .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(place.typeLabel.uppercased())
+                        .font(.caption2.weight(.bold)).tracking(0.8)
+                        .foregroundStyle(place.typeColor)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(place.name)
-                        .font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(Theme.ink)
-                        .lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
-                    Text(caption)
-                        .font(Theme.rounded(.caption)).foregroundStyle(Theme.slate)
-                        .lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
+                        .font(.title2.bold())
+                        .foregroundStyle(Theme.ink)
+                        
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(country)
+                        .font(.caption).foregroundStyle(Theme.slate)
+                        .lineLimit(1).truncationMode(.tail)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let visit {
+                        Text(visit.visitedAt.map { $0.formatted(.dateTime.month(.abbreviated).year()) } ?? "Date unknown")
+                            .font(.caption2).foregroundStyle(Theme.slate)
+                    }
                 }
-                .padding(.horizontal, 4).padding(.bottom, 4)
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(8)
-            .frame(maxWidth: .infinity, alignment: .topLeading)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .shadow(color: Theme.ink.opacity(0.08), radius: 6, y: 2)
-            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20))
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .overlay { RoundedRectangle(cornerRadius: 20).strokeBorder(Theme.line, lineWidth: 0.7) }
+            .contentShape(RoundedRectangle(cornerRadius: 20))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
@@ -46,28 +45,31 @@ struct PlaceCard: View {
         .accessibilityAddTraits(.isButton)
     }
 
-    private var artwork: some View { PlaceArtwork(place: place, visit: visit, style: .card) }
+    private var accessibilityText: String {
+        let location = country
+        guard let visit else { return "\(place.name), \(location), not visited yet" }
+        if let d = visit.visitedAt { return "\(place.name), \(location), visited \(d.formatted(.dateTime.month(.wide).year()))" }
+        return "\(place.name), \(location), visited, date unknown"
+    }
 }
 
-/// Two flexible columns (three on wide screens), 12 pt spacing.
-struct PlaceGrid: View {
+/// Every place card occupies the full available content width at every size class.
+struct PlaceList: View {
     let places: [Place]
     let visits: [String: Visit]
     let catalog: Catalog
-    @Environment(\.horizontalSizeClass) private var sizeClass
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        let count = dynamicTypeSize >= .accessibility3 ? 1 : (sizeClass == .regular ? 3 : 2)
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: count), spacing: 12) {
+        LazyVStack(alignment: .leading, spacing: 16) {
             ForEach(places) { place in
-                PlaceCard(place: place, catalog: catalog, visit: visits[place.id])
+                PlaceCard(place: place, country: place.locationLine(in: catalog), visit: visits[place.id])
+                    .frame(maxWidth: .infinity)
             }
         }
     }
 }
 
-/// Small emblem built from our own biome glyphs, one per group.
+/// Small category emblem used in the Home directory, never as a substitute for place art.
 struct GroupEmblem: View {
     let kind: PlaceKind
     private var biome: Biome {
@@ -78,71 +80,52 @@ struct GroupEmblem: View {
         case .landmark: return .monument
         }
     }
+
     var body: some View {
-        BiomeGlyph(biome: biome, color: .white).padding(6)
-            .frame(width: 34, height: 34)
-            .background(Theme.color(for: kind), in: Circle())
+        BiomeGlyph(biome: biome, color: Theme.color(for: kind))
+            .padding(8).frame(width: 40, height: 40)
+            .background(Theme.color(for: kind).opacity(0.13), in: RoundedRectangle(cornerRadius: 12))
     }
 }
 
-
-/// Artwork scene plus the real stamp for visited places. Used at two sizes: grid card and detail hero.
+/// A postcard is independent of the collected stamp. No dimming or "Not yet" badge.
 struct PlaceArtwork: View {
     enum Style { case card, hero }
     let place: Place
     let visit: Visit?
     let style: Style
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var stampScale = 1.0
-    @State private var stampOpacity = 1.0
+    @Environment(\.displayScale) private var displayScale
+    @State private var warmedKey = ""
 
-    private var tint: Color { Theme.color(for: place.kind) }
-    private var hero: Bool { style == .hero }
-
-    @ViewBuilder var body: some View {
-        if hero { content } else { content.aspectRatio(4 / 3, contentMode: .fit) }
-    }
-
-    private var content: some View {
+    var body: some View {
+        // Every place image goes through `BundledPlaceArt`. The bitmap is decoded off the main thread first;
+        // until it is cached a plain placeholder shows, so `body` only ever does cache hits.
         GeometryReader { geo in
-            ZStack(alignment: hero ? .bottomLeading : .topLeading) {
-                StickerScene(place: place)
-                    .saturation(visit != nil || hero ? 1 : 0.75)
-                    .opacity(visit != nil || hero ? 1 : 0.85)
-                    .clipShape(RoundedRectangle(cornerRadius: hero ? 0 : 14, style: .continuous))
-                if !hero {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(Theme.snow.opacity(0.9), lineWidth: 2.5)
-                }
-                if visit == nil {
-                    if !hero {
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .strokeBorder(tint, style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
-                    }
-                    Text("Not yet")
-                        .font(.system(size: hero ? 13 : 11, weight: .bold, design: .rounded))
-                        .foregroundStyle(hero ? Theme.ink : Color.white)
-                        .padding(.horizontal, 8).padding(.vertical, 3)
-                        .background(hero ? Theme.surface : tint, in: Capsule()).padding(hero ? 16 : 8)
+            let key = "\(place.id)|\(BundledPlaceArt.maxPixels(area: geo.size, displayScale: displayScale))"
+            Group {
+                if warmedKey == key || BundledPlaceArt.isReady(place, area: geo.size, displayScale: displayScale) {
+                    StickerScene(place: place)
+                } else {
+                    Theme.line
                 }
             }
-            .overlay(alignment: .bottomTrailing) {
-                if let visit {
-                    let side = hero ? min(190, geo.size.width * 0.5) : geo.size.width * 0.48
-                    StampView(place: place, visit: visit)
-                        .frame(width: side, height: side)
-                        .background(Circle().fill(Theme.surface.opacity(0.95)).padding(-6))
-                        .shadow(color: .black.opacity(0.2), radius: 3, y: 1)
-                        .scaleEffect(stampScale).opacity(stampOpacity)
-                        .offset(x: hero ? -16 : 8, y: hero ? side * 0.3 : 10)
-                }
+            .task(id: key) {
+                guard warmedKey != key else { return }
+                await BundledPlaceArt.warm(place, area: geo.size, displayScale: displayScale)
+                warmedKey = key
             }
         }
-        .onChange(of: visit?.id) { old, new in
-            guard hero, old == nil, new != nil, !reduceMotion else { return }
-            stampScale = 1.4; stampOpacity = 0
-            withAnimation(.spring(response: 0.28, dampingFraction: 0.55)) { stampScale = 1; stampOpacity = 1 }
-        }
+            .overlay(alignment: .topTrailing) {
+                if visit != nil && style == .card {
+                    Label("Visited", systemImage: "checkmark")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(Theme.paper)
+                        .padding(.horizontal, 9).padding(.vertical, 6)
+                        .background(Theme.artEvergreen, in: Capsule())
+                        .padding(10)
+                        .accessibilityHidden(true)
+                }
+            }
     }
 }
 
@@ -166,5 +149,17 @@ struct FlowLayout: Layout {
             x += sz.width + spacing; rowH = max(rowH, sz.height); maxW = max(maxW, x - spacing)
         }
         return (frames, CGSize(width: maxW, height: y + rowH))
+    }
+}
+
+
+// Match corresponding text rows across a grid or shelf. Accessible text sizes can expand.
+extension View {
+    @ViewBuilder func reservedCardLines(_ lines: Int, compact: Bool) -> some View {
+        if compact {
+            self.lineLimit(lines, reservesSpace: true)
+        } else {
+            self.lineLimit(nil)
+        }
     }
 }

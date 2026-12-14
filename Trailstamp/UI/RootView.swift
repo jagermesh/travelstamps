@@ -43,15 +43,20 @@ struct MainTabs: View {
     let catalog: Catalog
     @Environment(VisitStore.self) private var store
     @Query private var entities: [VisitEntity]
+    private enum Tab: Hashable { case journey, explore, passport, settings }
+    @State private var tab: Tab = .journey
 
     var body: some View {
-        TabView {
-            DashboardView(catalog: catalog)
-                .tabItem { Label("Dashboard", systemImage: "square.grid.2x2") }
+        TabView(selection: $tab) {
+            DashboardView(catalog: catalog, openExplore: { tab = .explore })
+                .tabItem { Label("Journey", systemImage: "figure.hiking") }.tag(Tab.journey)
             SearchView(catalog: catalog)
-                .tabItem { Label("Search", systemImage: "magnifyingglass") }
+                .tabItem { Label("Explore", systemImage: "safari") }.tag(Tab.explore)
+            PassportView(catalog: catalog)
+                // Custom passport-booklet icon (Assets.xcassets): outline, and filled with cut-outs when selected.
+                .tabItem { Label("Passport", image: tab == .passport ? "TabPassportSelected" : "TabPassport") }.tag(Tab.passport)
             SettingsView(catalog: catalog)
-                .tabItem { Label("Settings", systemImage: "gearshape") }
+                .tabItem { Label("Settings", systemImage: "gearshape") }.tag(Tab.settings)
         }
         .onAppear { store.cleanupDuplicates() }
         .onChange(of: entities.count) { _, _ in store.cleanupDuplicates() }

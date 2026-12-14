@@ -19,7 +19,7 @@ struct ProPreviewView: View {
                     .font(Theme.rounded(.body)).foregroundStyle(Theme.slate)
                 ForEach(Self.items, id: \.0) { feature, icon, title, text in
                     HStack(alignment: .top, spacing: 12) {
-                        Image(systemName: icon).font(.title2).foregroundStyle(Theme.coral).frame(width: 32)
+                        Image(systemName: icon).font(.title2).foregroundStyle(Theme.accent).frame(width: 32)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(title).font(Theme.rounded(.headline))
                             Text(text).font(Theme.rounded(.subheadline)).foregroundStyle(Theme.slate)
@@ -32,7 +32,7 @@ struct ProPreviewView: View {
                 Button { showUnavailable = true } label: { Text("Subscribe").frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).controlSize(.large)
                 if showUnavailable {
-                    Text("Not available yet").font(Theme.rounded(.subheadline)).foregroundStyle(Theme.coralText)
+                    Text("Not available yet").font(Theme.rounded(.subheadline)).foregroundStyle(Theme.slate)
                         .frame(maxWidth: .infinity).accessibilityAddTraits(.updatesFrequently)
                 }
             }

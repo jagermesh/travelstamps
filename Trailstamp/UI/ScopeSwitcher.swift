@@ -13,7 +13,7 @@ struct ScopeSwitcher: View {
         let name = catalog.profile(for: code)?.name ?? code
         Picker("Scope", selection: $scope) {
             Text("\(Flag.emoji(code)) \(name)").tag(Scope.home)
-            Text("Global").tag(Scope.global)
+            Text("Worldwide").tag(Scope.global)
         }
         .pickerStyle(.segmented)
         .environment(\.colorScheme, onGradient ? .dark : colorScheme)

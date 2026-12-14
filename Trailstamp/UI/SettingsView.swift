@@ -9,7 +9,6 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section { ScopeSwitcher(catalog: catalog) }.listRowBackground(Theme.surface)
                 Section("Home country") {
                     Picker("Home country", selection: Binding(
                         get: { settings.homeCountry(in: catalog) },
@@ -32,9 +31,6 @@ struct SettingsView: View {
                         PersistenceWarning(mode: .memoryOnly)
                     }
                 }.listRowBackground(Theme.surface)
-                Section("Data") {
-                    NavigationLink("Other visits") { OtherVisitsView(catalog: catalog) }
-                }.listRowBackground(Theme.surface)
                 Section("Trailstamp Pro") {
                     NavigationLink("What is coming") { ProPreviewView() }
                 }.listRowBackground(Theme.surface)
@@ -47,7 +43,8 @@ struct SettingsView: View {
             .listRowBackground(Theme.surface)
             .scrollContentBackground(.hidden)
             .background(Theme.canvas)
-            .navigationTitle("Settings")
+            .toolbar(.hidden, for: .navigationBar)
+            .screenHeader("Settings")
         }
     }
 }

@@ -5,14 +5,17 @@ struct PlaceDetailView: View {
     let place: Place
     let catalog: Catalog
     @Environment(VisitStore.self) private var store
+    @Environment(DetailsLoader.self) private var detailsLoader
+    @State private var details: PlaceDetails?
+    @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @Query private var entities: [VisitEntity]
     @State private var note = ""
-    @State private var inscription = ""
     @State private var date = Date()
     @State private var loaded = false
-    @State private var confirmUnvisit = false
-    private enum Field { case inscription, note }
+    @State private var confirmingUnvisit = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private enum Field { case note }
     @FocusState private var focus: Field?
 
     private var visit: Visit? { resolvedVisits(entities)[place.id] }
@@ -21,40 +24,62 @@ struct PlaceDetailView: View {
     var body: some View {
         GeometryReader { geo in
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 18) {
                     PlaceArtwork(place: place, visit: visit, style: .hero)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 280 + geo.safeAreaInsets.top)
-                        .zIndex(1)
-                    VStack(alignment: .leading, spacing: 16) {
+                        .frame(height: max(240, geo.size.width * 0.75) + geo.safeAreaInsets.top)
+                    VStack(alignment: .leading, spacing: 18) {
                         header
                         primaryButton
-                        if visit != nil { dateCard; inscriptionCard; noteCard }
+                        if visit != nil {
+                            dateCard
+                        }
                         locationCard
+                        // Order: About, Facts, Contact, then the visit Notes, then Sources.
+                        ForEach([PlaceDetailsSection.Piece.about, .facts, .contact], id: \.self) {
+                            PlaceDetailsSection(piece: $0, place: place, details: details, accent: tint)
+                        }
+                        if visit != nil { noteCard }
+                        PlaceDetailsSection(piece: .sources, place: place, details: details, accent: tint)
                     }
-                    .padding(.horizontal)
-                    .padding(.top, visit != nil ? 56 : 0)
+                    .padding(.horizontal, 18)
                     .padding(.bottom, 24)
                 }
             }
             .ignoresSafeArea(edges: .top)
             .scrollDismissesKeyboard(.interactively)
         }
-        .background(
-            LinearGradient(colors: [tint.opacity(0.22), Theme.canvas], startPoint: .top, endPoint: .center)
-                .background(Theme.canvas).ignoresSafeArea())
+        .background(Theme.canvas.ignoresSafeArea())
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
-        .toolbar { ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focus = nil } } }
+        .navigationBarBackButtonHidden(true)
+        // The system bar is hidden: on iOS 26 a toolbar item is wrapped in a glass capsule, so the back button is drawn here.
+        .toolbar(.hidden, for: .navigationBar)
+        .background(SwipeBackEnabler())
+        .overlay(alignment: .topLeading) {
+            Button { dismiss() } label: {
+                Image(systemName: "chevron.left")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .background(.ultraThinMaterial, in: Circle())
+                    .overlay(Circle().strokeBorder(.white.opacity(0.15), lineWidth: 0.5))
+                    .environment(\.colorScheme, .dark)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Back")
+            .padding(12)
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focus = nil } }
+        }
+        .task { details = await detailsLoader.details(for: place.id) }
         .onAppear { syncFields() }
         .onDisappear { commitText() }
         .onChange(of: focus) { _, _ in commitText() }
         .onChange(of: scenePhase) { _, phase in if phase != .active { commitText() } }
         .onChange(of: visit?.id) { _, _ in loaded = false; syncFields() }
-        .confirmationDialog("Remove this visit?", isPresented: $confirmUnvisit, titleVisibility: .visible) {
-            Button("Mark as not visited", role: .destructive) { loaded = false; focus = nil; store.unmark(placeID: place.id) }
-        } message: { Text("The stamp, date, note and inscription for this place will be deleted.") }
+        .onChange(of: visit == nil) { _, _ in confirmingUnvisit = false }
     }
 
     private var header: some View {
@@ -62,44 +87,81 @@ struct PlaceDetailView: View {
             Text(place.name).font(Theme.rounded(.largeTitle, weight: .heavy)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             FlowLayout(spacing: 8) {
-                chip((place.countryCodes.first.map(Flag.emoji) ?? "") + " " + place.countryNames(in: catalog))
-                chip(catalog.label(for: place.kind, homeCountry: place.countryCodes.first ?? "", scope: .home))
-                let sub = place.subtype.replacingOccurrences(of: "_", with: " ").capitalized
-                if !sub.isEmpty { chip(sub) }
+                ForEach(place.allRegions.filter { $0 != place.countryNames(in: catalog) }, id: \.self) { region in
+                    chip(region, color: Theme.ink)
+                }
+                chip((place.countryCodes.first.map(Flag.emoji) ?? "") + " " + place.countryNames(in: catalog), color: Theme.ink)
+                chip(place.typeLabel, color: place.typeColor)
             }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(([place.typeLabel] + place.allRegions + [place.countryNames(in: catalog)]).joined(separator: ", "))
         }
     }
 
-    private func chip(_ text: String) -> some View {
-        Text(text).font(Theme.rounded(.footnote, weight: .semibold)).foregroundStyle(Theme.ink)
+    private func chip(_ text: String, color: Color) -> some View {
+        Text(text).font(Theme.rounded(.footnote, weight: .semibold)).foregroundStyle(color)
             .padding(.horizontal, 10).padding(.vertical, 5)
-            .background(tint.opacity(0.2), in: Capsule())
+            .background(tint.opacity(0.12), in: Capsule())
     }
 
+    /// One rounded bar: "Mark as visited", or the visited status which morphs into [question | Yes | No].
     @ViewBuilder private var primaryButton: some View {
         if let visit {
-            Menu {
-                Button(role: .destructive) { confirmUnvisit = true } label: { Label("Mark as not visited", systemImage: "xmark.circle") }
-            } label: {
-                HStack {
-                    Image(systemName: "checkmark.circle.fill")
-                    Text(visit.visitedAt.map { "Visited on \($0.formatted(.dateTime.day().month(.abbreviated).year()))" } ?? "Visited")
-                    Spacer()
-                    Image(systemName: "chevron.down").font(.footnote)
+            ZStack {
+                if confirmingUnvisit {
+                    HStack(spacing: 0) {
+                        Text("Mark as not visited?")
+                            .font(Theme.rounded(.subheadline, weight: .bold)).foregroundStyle(Theme.ink)
+                            .padding(.horizontal, 14).frame(maxWidth: .infinity, alignment: .leading)
+                        segmentDivider
+                        Button { setConfirming(false); loaded = false; focus = nil; store.unmark(placeID: place.id) } label: {
+                            Text("Yes").font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(Theme.danger)
+                                .frame(width: 64).frame(maxHeight: .infinity).contentShape(Rectangle())
+                        }
+                        segmentDivider
+                        Button { setConfirming(false) } label: {
+                            Text("No").font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(Theme.ink)
+                                .frame(width: 64).frame(maxHeight: .infinity).contentShape(Rectangle())
+                        }
+                    }
+                    .transition(.opacity)
+                } else {
+                    Button { setConfirming(true) } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "checkmark.circle.fill")
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(visit.visitedAt.map { "Visited on \($0.formatted(.dateTime.day().month(.abbreviated).year()))" } ?? "Visited")
+                                    .font(Theme.rounded(.headline, weight: .bold))
+                                Text("Mark as not visited").font(Theme.rounded(.caption)).foregroundStyle(Theme.slate)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, 16).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                    }
+                    .accessibilityHint("Asks to confirm before removing this visit")
+                    .transition(.opacity)
                 }
-                .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(Theme.ink)
-                .padding().frame(maxWidth: .infinity)
-                .background(tint.opacity(0.2), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
-            .accessibilityHint("Opens options, including marking as not visited")
+            .frame(maxWidth: .infinity, minHeight: 64)
+            .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         } else {
             Button { store.markVisited(placeID: place.id) } label: {
                 Label("Mark as visited", systemImage: "checkmark.circle")
-                    .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity).padding()
-                    .background(tint, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(Theme.paper)
+                    .frame(maxWidth: .infinity, minHeight: 64)
+                    .background(Theme.artEvergreen, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
         }
+    }
+
+    private var segmentDivider: some View {
+        Rectangle().fill(Theme.slate.opacity(0.35)).frame(width: 1).padding(.vertical, 12)
+    }
+
+    private func setConfirming(_ value: Bool) {
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { confirmingUnvisit = value }
     }
 
     private func card<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
@@ -126,25 +188,20 @@ struct PlaceDetailView: View {
         }
     }
 
-    private var inscriptionCard: some View {
-        card("Stamp inscription") {
-            TextField("A few words for the stamp", text: $inscription)
-                .textFieldStyle(.roundedBorder)
-                .focused($focus, equals: .inscription)
-                .submitLabel(.done)
-                .onSubmit { commitText() }
-                .onChange(of: inscription) { _, new in
-                    if new.count > Inscription.maxLength { inscription = String(new.prefix(Inscription.maxLength)) }
-                }
-            Text("\(inscription.count)/\(Inscription.maxLength)").font(Theme.rounded(.caption)).foregroundStyle(Theme.slate)
-        }
-    }
-
+    /// Notes card: a native-looking TextEditor on the card background with an overlay placeholder.
     private var noteCard: some View {
-        card("Note") {
-            TextField("Memories, tips, who came along", text: $note, axis: .vertical)
-                .lineLimit(3...8).textFieldStyle(.roundedBorder)
-                .focused($focus, equals: .note)
+        card("Notes") {
+            ZStack(alignment: .topLeading) {
+                TextEditor(text: $note)
+                    .scrollContentBackground(.hidden)
+                    .focused($focus, equals: .note)
+                    .frame(minHeight: 110)
+                    .padding(.horizontal, -5).padding(.vertical, -8)
+                if note.isEmpty {
+                    Text("Memories, tips, who came along")
+                        .foregroundStyle(Theme.slate).allowsHitTesting(false)
+                }
+            }
         }
     }
 
@@ -162,14 +219,11 @@ struct PlaceDetailView: View {
     private func commitText() {
         guard loaded, let visit else { return }
         if note != visit.note { store.setNote(placeID: place.id, to: note) }
-        let normalized = Inscription.normalize(inscription)
-        if normalized != visit.inscription { store.setInscription(placeID: place.id, to: inscription) }
     }
 
     private func syncFields() {
         guard !loaded, let visit else { return }
         note = visit.note
-        inscription = visit.inscription
         date = visit.visitedAt ?? Date()
         loaded = true
     }
@@ -185,4 +239,18 @@ struct PlaceDetailView: View {
                          URLQueryItem(name: "q", value: place.name)]
         return c?.url
     }
+}
+
+/// Keeps the edge-swipe back gesture working while the system navigation bar is hidden.
+private struct SwipeBackEnabler: UIViewControllerRepresentable {
+    final class Controller: UIViewController {
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            guard let pop = navigationController?.interactivePopGestureRecognizer else { return }
+            pop.delegate = nil
+            pop.isEnabled = true
+        }
+    }
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+    func updateUIViewController(_ controller: Controller, context: Context) {}
 }

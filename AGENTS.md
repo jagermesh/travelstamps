@@ -19,13 +19,13 @@ Trailstamp is a global "passport" for visited parks, protected areas and landmar
 - Scope (`Home` / `Global`) is applied by one function in Core, used by every screen. No screen filters by country itself.
 - Monetization is a stub: `Entitlements` (Core) answers "is this feature available"; Pro features are declared, never implemented, until the user asks. The paywall screen only describes the future plan and says it is not available yet. Do not add StoreKit purchases, friend feeds or print ordering.
 
-**Art (hard):** every stamp, sticker and icon follows `docs/art-style.md`. All artwork is drawn by us (code-drawn SwiftUI shapes or our own vector/PNG files). Never trace, copy or imitate a specific copyrighted illustration (including National Park Passport / NPS stickers, park logos, UNESCO emblem). No park logos or official emblems; no real photographs we do not own.
+**Art (hard):** every stamp, sticker and icon follows `docs/art-style.md`. All artwork is ours: code-drawn SwiftUI shapes, our own vector/PNG files, or original illustrations generated with OpenAI image tools for this project (provenance and licence notes in `docs/art-style.md`, "Provenance"). Never trace, copy or imitate a specific copyrighted illustration (including National Park Passport / NPS stickers, park logos, UNESCO emblem). No park logos or official emblems; no real photographs we do not own.
 
 **Data licensing (hard):** bundled data may come only from sources whose licence allows redistribution inside an app: Wikidata (CC0), Wikipedia text (CC BY-SA 4.0: show the attribution "Text from Wikipedia, CC BY-SA 4.0" and a link to the article next to the text, never edit the text beyond truncating at a sentence), NPS Data API (US public domain, credit "National Park Service"), other public-domain government data. Every details record carries its `sources` (name, licence, url) and the UI shows them. Forbidden: OpenStreetMap (ODbL), Google Places and any source that forbids caching, scraping, Protected Planet, photos without a per-file licence check. Optional fields are shown only when present: never show empty rows or invent data.
 
 **Privacy:** no personal data leaves the device except through the user's own iCloud. `PrivacyInfo.xcprivacy` stays accurate.
 
-**Do not** run `xcodebuild` with signing for device, archive, or upload. Simulator builds and `swift test` only.
+**Do not** run `xcodebuild` with signing for archive or upload. Signed device builds (team 836JZC63SK, `-allowProvisioningUpdates`, install with `xcrun devicectl`) only when the user asks for one in that message; otherwise simulator builds and `swift test` only. The iCloud container is not registered on the team yet: until the user adds it in Xcode, device builds pass `CODE_SIGN_ENTITLEMENTS` with an empty entitlements file (local storage only).
 
 # Agent pipeline
 

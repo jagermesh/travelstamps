@@ -11,57 +11,147 @@ extension Color {
     }
 }
 
-/// Palette tokens from docs/art-style.md ("bright travel sticker"). No hex values anywhere else.
+/// Modern Explorer palette. Artwork and stamp inks are fixed so print and screen agree.
 enum Theme {
-    // Surfaces and text
-    static let canvas = Color(light: 0xF4F7FB, dark: 0x0E1726)
-    static let surface = Color(light: 0xFFFFFF, dark: 0x17233A)
-    static let ink = Color(light: 0x14213D, dark: 0xEAF0FA)
-    /// Secondary text (>= 4.5:1 on canvas and surface).
-    static let slate = Color(light: 0x52627A, dark: 0xA9B7CC)
-    // Vivid accents
-    static let forest = Color(light: 0x12A672, dark: 0x2BD18F)
-    static let ocean = Color(light: 0x1E90F0, dark: 0x4BA8FF)
-    static let violet = Color(light: 0x7C5CFF, dark: 0x9B82FF)
-    static let coral = Color(light: 0xFF5D73, dark: 0xFF7A8C)
-    static let sun = Color(light: 0xFFC22E, dark: 0xFFD04D)
-    static let mint = Color(light: 0x5FE0B7, dark: 0x5FE0B7)
-    static let navy = Color(light: 0x1B2B55, dark: 0x9DB4F0)
-    /// Distant shapes inside stickers.
-    static let fog = Color(light: 0x9FB3D1, dark: 0x6F86AD)
-    /// Small coral text (>= 4.5:1).
-    static let coralText = Color(light: 0xCC2F49, dark: 0xFF8A9A)
-    /// Fixed colors that do not change in dark mode: snow and highlights in stickers, die-cut border,
-    /// hero gradient ends (white text on top), text on bright cards.
+    static let canvas = Color(light: 0xEEF2EC, dark: 0x0A1018)
+    static let surface = Color(light: 0xFFFFFF, dark: 0x141D2A)
+    static let ink = Color(light: 0x14231A, dark: 0xEEF3FA)
+    static let slate = Color(light: 0x52665D, dark: 0x9FAEC4)
+    static let line = Color(light: 0xD8E2D7, dark: 0x263449)
+    static let accent = Color(light: 0x2C6942, dark: 0x8CCBFF)
+    static let forest = Color(light: 0x2C6942, dark: 0x6FD0F0)
+    static let ocean = Color(light: 0x286A7B, dark: 0x86A8FF)
+    static let violet = Color(light: 0x63558B, dark: 0xC2B0FF)
+    static let coral = Color(light: 0x9E4946, dark: 0xFF9E9A)
+    static let coralText = coral
+    static let paper = Color(light: 0xE8EFEB, dark: 0xE8EFEB)
+    static let paperInk = Color(light: 0x243F35, dark: 0x243F35)
+    static let paperSlate = Color(light: 0x516C60, dark: 0x516C60)
+    static let paperLine = Color(light: 0xBACBC0, dark: 0xBACBC0)
+    // Standalone passport artwork. These swatches are fixed; PassportPaper selects its tone.
+    static let passportCream = Color(light: 0xF3EBD7, dark: 0xF3EBD7)
+    static let passportCreamLine = Color(light: 0x998365, dark: 0x998365)
+    static let passportCreamInk = Color(light: 0x544733, dark: 0x544733)
+    static let passportBlue = Color(light: 0xE1EAF0, dark: 0xE1EAF0)
+    static let passportBlueLine = Color(light: 0x768EA4, dark: 0x768EA4)
+    static let passportBlueInk = Color(light: 0x334F66, dark: 0x334F66)
+    static let passportMidnight = Color(light: 0x263B54, dark: 0x263B54)
+    static let passportMidnightLine = Color(light: 0x809EB8, dark: 0x809EB8)
+    static let passportMidnightInk = Color(light: 0xCFDFEF, dark: 0xCFDFEF)
+
+    // Visit stamp inks: fixed print swatches on cream and their lighter equivalents on midnight.
+    static func visaInk(_ ink: PassportInk, dark: Bool) -> Color {
+        let hex: UInt32 = switch (ink, dark) {
+        case (.blue, false): 0x284A7C
+        case (.blue, true): 0xB5C9E9
+        case (.graphite, false): 0x383E43
+        case (.graphite, true): 0xD5D6D9
+        case (.pine, false): 0x285941
+        case (.pine, true): 0xA4CFB2
+        case (.violet, false): 0x594474
+        case (.violet, true): 0xD1BFE7
+        case (.wine, false): 0x72384C
+        case (.wine, true): 0xE5AEBB
+        case (.ochre, false): 0x795C2A
+        case (.ochre, true): 0xE2C890
+        }
+        return Color(red: Double((hex >> 16) & 255) / 255,
+                     green: Double((hex >> 8) & 255) / 255,
+                     blue: Double(hex & 255) / 255)
+    }
+
+    static let passportCover = Color(light: 0x203A42, dark: 0x203A42)
+    static let passportCoverLight = Color(light: 0x34535A, dark: 0x34535A)
+    static let passportCoverShade = Color(light: 0x10282F, dark: 0x10282F)
+    static let passportCoverEdge = Color(light: 0x15272C, dark: 0x15272C)
+    static let passportFoil = Color(light: 0xD1B477, dark: 0xD1B477)
+    static let passportFoilLight = Color(light: 0xF0D8A0, dark: 0xF0D8A0)
+    static let passportFoilShade = Color(light: 0x735B35, dark: 0x735B35)
+    static let onBright = Color(light: 0x14231A, dark: 0x14231A)
     static let snow = Color.white
     static let dieCut = Color.white
-    static let heroStart = Color(light: 0x1B7FDD, dark: 0x1B7FDD)
-    static let heroEnd = Color(light: 0x6A4BF0, dark: 0x6A4BF0)
-    static let onBright = Color(light: 0x14213D, dark: 0x14213D)
 
+    // The print palette is fixed independently of interface appearance.
+    static let artSky = Color(light: 0x789D9A, dark: 0x789D9A)
+    static let artFog = Color(light: 0xA8C0B5, dark: 0xA8C0B5)
+    static let artPine = Color(light: 0x244C46, dark: 0x244C46)
+    static let artEvergreen = Color(light: 0x153A34, dark: 0x153A34)
+    static let artWater = Color(light: 0x407E80, dark: 0x407E80)
+    static let artBlue = Color(light: 0x436D70, dark: 0x436D70)
+    static let artNight = Color(light: 0x344553, dark: 0x344553)
+    static let artSun = Color(light: 0xF6C977, dark: 0xF6C977)
+    static let artStone = Color(light: 0xD1DCD2, dark: 0xD1DCD2)
+    static let artMoss = Color(light: 0x77956E, dark: 0x77956E)
+    static let artReed = Color(light: 0xADC994, dark: 0xADC994)
+    static let artRose = Color(light: 0xCB8A71, dark: 0xCB8A71)
+    static let artClay = Color(light: 0xA6665A, dark: 0xA6665A)
+    static let artPlum = Color(light: 0x804F57, dark: 0x804F57)
+    static let artDusk = Color(light: 0x594752, dark: 0x594752)
+    static let artSand = Color(light: 0xE2BC8A, dark: 0xE2BC8A)
+    static let artCream = Color(light: 0xF4F0DF, dark: 0xF4F0DF)
+
+    // Group colours (UI only). No red, coral, orange or amber: those mean "problem" and are reserved for `danger`.
+    // Muted, dusty tones (saturation <= 65%), like a printed map. Dark mode uses soft light tints (<= 40%).
+    static let groupNational = Color(light: 0x355C8C, dark: 0x9DBBDC)   // blue
+    static let groupNature = Color(light: 0x2E6764, dark: 0x8CC0BC)     // teal
+    static let groupRegional = Color(light: 0x62568A, dark: 0xB8AED8)   // violet
+    static let groupLandmark = Color(light: 0x765F2B, dark: 0xDCC285)   // gold / ochre
+    private static let fillNational = Color(light: 0x3F6C9E, dark: 0x9DBBDC)
+    private static let fillNature = Color(light: 0x3E7B78, dark: 0x8CC0BC)
+    private static let fillRegional = Color(light: 0x6E6296, dark: 0xB8AED8)
+    private static let fillLandmark = Color(light: 0xA98A3F, dark: 0xDCC285)
+    /// Errors and destructive actions only.
+    static let danger = coral
+
+    /// Text / tint colour of a group (contrast >= 4.5:1 on canvas, surface and its own 12% tint, light and dark).
     static func color(for kind: PlaceKind) -> Color {
         switch kind {
-        case .national: return forest
-        case .regional: return violet
-        case .protected: return ocean
-        case .landmark: return coral
+        case .national: return groupNational
+        case .regional: return groupRegional
+        case .protected: return groupNature
+        case .landmark: return groupLandmark
         }
     }
 
-    /// Legacy `StampInk` names (rust, pine, plum, sky, ink) map to the new palette.
+    /// Solid fill of a group. Pair it with `onFill(for:)`.
+    static func fill(for kind: PlaceKind) -> Color {
+        switch kind {
+        case .national: return fillNational
+        case .regional: return fillRegional
+        case .protected: return fillNature
+        case .landmark: return fillLandmark
+        }
+    }
+
+    /// Text on `fill(for:)`: white on the dark light-mode fills, dark ink on the gold fill and on all dark-mode fills (>= 5:1).
+    static func onFill(for kind: PlaceKind) -> Color {
+        kind == .landmark ? Color(light: 0x14231A, dark: 0x0A1018) : Color(light: 0xFFFFFF, dark: 0x0A1018)
+    }
+
+    /// Stamps are always shown on passport paper; their inks never change with appearance.
     static func color(for stampInk: StampInk) -> Color {
         switch stampInk {
-        case .rust: return coral
-        case .pine: return forest
-        case .plum: return violet
-        case .sky: return ocean
-        case .ink: return navy
+        case .rust: return Color(light: 0x97433D, dark: 0x97433D)
+        case .pine: return Color(light: 0x285C50, dark: 0x285C50)
+        case .plum: return Color(light: 0x665078, dark: 0x665078)
+        case .sky: return Color(light: 0x405B80, dark: 0x405B80)
+        case .ink: return Color(light: 0x344553, dark: 0x344553)
         }
     }
 
     static func rounded(_ style: Font.TextStyle, weight: Font.Weight = .regular) -> Font {
-        .system(style, design: .rounded, weight: weight)
+        .system(style, weight: weight)
     }
+}
+
+extension Place {
+    /// The one type label shown everywhere ("National Park", "State Park", ...); falls back to the group name.
+    var typeLabel: String {
+        let subtype = self.subtype.replacingOccurrences(of: "_", with: " ").capitalized
+        return subtype.isEmpty ? kind.chipTitle : subtype
+    }
+    /// The one colour of the type label everywhere; one distinct colour per group.
+    var typeColor: Color { Theme.color(for: kind) }
 }
 
 extension PlaceKind {
@@ -83,28 +173,41 @@ enum Flag {
 }
 
 extension Place {
+    /// "Region, Country" for one-line display; just the country when there is no region, and once when they are equal.
+    func locationLine(in catalog: Catalog) -> String {
+        let country = countryNames(in: catalog)
+        let all = allRegions
+        guard let first = all.first, !first.isEmpty, !(all.count == 1 && first == country) else { return country }
+        return "\(first)\(all.count > 1 ? " +\(all.count - 1)" : ""), \(country)"
+    }
+
     func countryNames(in catalog: Catalog) -> String {
         countryCodes.map { catalog.profile(for: $0)?.name ?? $0 }.joined(separator: ", ")
     }
 }
 
-/// One large unfilled sticker silhouette and one line of copy.
+/// Shared empty state: icon (no frame), bold title, secondary text and an optional plain button.
 struct EmptyStateView: View {
     let title: String
     var message: String? = nil
     var systemImage: String = "leaf"
+    var actionTitle: String? = nil
+    var action: (() -> Void)? = nil
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: systemImage)
-                .font(.system(size: 56)).foregroundStyle(Theme.slate)
-                .padding(28)
-                .overlay(Circle().strokeBorder(Theme.slate, style: StrokeStyle(lineWidth: 2, dash: [6, 5])))
-                .accessibilityHidden(true)
-            Text(title).font(Theme.rounded(.headline, weight: .semibold)).foregroundStyle(Theme.ink)
-            if let message { Text(message).font(Theme.rounded(.subheadline)).foregroundStyle(Theme.slate).multilineTextAlignment(.center) }
+            VStack(spacing: 12) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 56)).foregroundStyle(Theme.slate)
+                    .accessibilityHidden(true)
+                Text(title).font(Theme.rounded(.headline, weight: .semibold)).foregroundStyle(Theme.ink)
+                if let message { Text(message).font(Theme.rounded(.subheadline)).foregroundStyle(Theme.slate).multilineTextAlignment(.center) }
+            }
+            .accessibilityElement(children: .combine)
+            if let actionTitle, let action {
+                Button(actionTitle, action: action).buttonStyle(.bordered).tint(Theme.accent)
+            }
         }
         .padding(32).frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
     }
 }
 

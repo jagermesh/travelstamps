@@ -1,52 +1,152 @@
-# Trailstamp art style ("ranger-station print")
+# Trailstamp art style ("Modern Explorer")
 
-Everything visual is **ours**: drawn in code (SwiftUI `Canvas` / `Shape`) or as our own vector/PNG assets. Never trace, recolor or imitate a specific copyrighted illustration: not National Park Passport stickers, NPS arrowhead or park logos, WPA poster originals, UNESCO emblem, or any park authority's branding. We use generic visual grammar (mountain, pine, wave, dome) in our own shapes.
+Everything visual is **ours**: drawn in code (SwiftUI `Canvas` / `Shape`) or as our own vector/PNG assets. Never trace, recolor or imitate a specific copyrighted illustration: not National Park Passport stickers, NPS arrowhead or park logos, WPA poster originals, UNESCO emblem, or any park authority's branding. Our artwork is an interpretation, not an official representation or a photograph.
 
 ## Mood
-Bright travel-sticker: clean, saturated and playful. Flat shapes, no gradients inside artwork, white die-cut borders, a calm cool canvas. No browns, tans or beige anywhere. (The only gradient allowed is the Dashboard hero card, ocean to violet.)
 
-## Palette (tokens in `Theme.swift`; never hard-code hex elsewhere)
+A personal atlas and collection of travel postcards. Deep forest-graphite in dark appearance, cool light surfaces in light appearance, pale green accents, and calm, crisp typography. Art is the hero: original AI-generated painterly landscape postcards with brush texture, atmospheric depth, region-appropriate natural tones, and generous negative space. The native vector fallback uses flat, layered shapes without gradients or noisy outlines. Neither source dims artwork for unvisited places.
+
+## Palette
+
+All UI and native drawing colors are tokens in `Theme.swift`; never hard-code hex elsewhere in code. UI colors adapt to light and dark appearance. Primary UI text on canvas and surface and secondary UI text maintain accessible contrast. The native artwork and paper swatches are fixed; the round Passport stamps keep the same six ink families in both appearances, with lighter values on midnight paper. The generated PNG illustrations retain their original colors.
+
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `canvas` | #F4F7FB | #0E1726 | app background |
-| `surface` | #FFFFFF | #17233A | cards, rows |
-| `ink` | #14213D | #EAF0FA | text, outlines |
-| `slate` | #52627A | #A9B7CC | secondary text (>= 4.5:1 on canvas and surface) |
-| `forest` | #12A672 | #2BD18F | National, trees |
-| `ocean` | #1E90F0 | #4BA8FF | Nature & Protected, water, sky, app tint |
-| `violet` | #7C5CFF | #9B82FF | Regional |
-| `coral` | #FF5D73 | #FF7A8C | Landmarks |
-| `sun` | #FFC22E | #FFD04D | highlights |
-| `mint` | #5FE0B7 | #5FE0B7 | sky/ground accent |
-| `navy` | #1B2B55 | #9DB4F0 | deep shapes, stamp ink |
-| `fog` | #9FB3D1 | #6F86AD | distant shapes in stickers |
-| `coralText` | #CC2F49 | #FF8A9A | small coral text (>= 4.5:1) |
-| `snow`, `dieCut` | #FFFFFF | #FFFFFF | snow caps, highlights and the die-cut border; fixed in dark mode |
-| `heroStart`/`heroEnd` | #1B7FDD / #6A4BF0 | same | Dashboard hero gradient (white text on top; fixed) |
-| `onBright` | #14213D | #14213D | text on bright cards (fixed) |
+| `canvas` | #EEF2EC | #0D1919 | background |
+| `surface` | #FFFFFF | #192C28 | cards, rows |
+| `ink` | #14231A | #F1F5EE | primary text |
+| `slate` | #52665D | #A6B9B3 | secondary text |
+| `line` | #D8E2D7 | #30443C | dividers, tracks |
+| `accent` / `forest` | #2C6942 | #6FD0F0 / #8CCBFF | app accent, actions |
+| `groupNational` | #355C8C text, #3F6C9E fill (white on it) | #9DBBDC | National (muted blue) |
+| `groupNature` | #2E6764 text, #3E7B78 fill (white on it) | #8CC0BC | Nature & Protected (muted teal) |
+| `groupRegional` | #62568A text, #6E6296 fill (white on it) | #B8AED8 | Regional (muted violet) |
+| `groupLandmark` | #765F2B text, #A98A3F fill (dark ink on it) | #DCC285 | Landmarks (muted gold) |
+| `danger` / `coral` | #9E4946 | #FF9E9A | errors and destructive actions only; never a group colour |
+| `paper` / `paperInk` / `paperSlate` / `paperLine` | #E8EFEB / #243F35 / #516C60 / #BACBC0 | same | passport pages and stamp background |
+| `art*` | natural fixed palette | same | native fallback artwork |
 
-Group colors: National = forest, Regional = violet, Nature & Protected = ocean, Landmarks = coral. A sticker uses **at most 5** palette colors plus `snow` and the white die-cut border.
+The native fallback `art*` colors are organized into natural families: blue-green sky, distant fog, deep pine, water, mountains, moss, sandstone, clay, and sun. Use a few complementary tones per scene, not random category colors. White die-cut borders and white snow are fixed.
 
-Stamp inks: Core `StampInk` cases keep their legacy names (`rust`, `pine`, `plum`, `sky`, `ink`) and map to `coral`, `forest`, `violet`, `ocean`, `navy` in `Theme`.
+The standalone passport design kit uses additional fixed swatches in `Theme.swift`:
 
-## Cards
-`PlaceCard` (grid) and the Place detail hero are the same object at two sizes (`PlaceArtwork`): a wide scene (biome kit, ~4:3 on cards, edge to edge ~280 pt on detail), the real stamp on the artwork bottom-right for visited places, and a dashed group-colored outline plus a "Not yet" tag otherwise. Dashboard, Search and group screens all use `PlaceGrid`.
+| Paper tone | Ground | Engraved linework | Suggested text / custom stamp ink |
+| --- | --- | --- | --- |
+| Cream | #F3EBD7 | #998365 | #544733 |
+| Pale blue | #E1EAF0 | #768EA4 | #334F66 |
+| Midnight blue | #263B54 | #809EB8 | #CFDFEF |
 
-## Stickers
-- Die-cut look: shape silhouette + 3 pt white border + soft shadow (y 1, blur 2, 15% ink). Shapes: circle, rounded square, shield, arch-top, arrowhead-free "pennant". (No NPS arrowhead.)
-- Scene in 3-5 flat layers: sky band, far ridge, mid shapes, foreground, one accent (sun/moon/bird). Biome kits: `mountain`, `forest`, `desert`, `canyon`, `coast`, `lake`, `glacier`, `volcano`, `wetland`, `plains`, `cave`, `historic`, `city`, `monument`. Variation comes from the place ID seed (layer offsets, accent position, palette pairing from the group colors), so one kit yields many distinct but related stickers.
-- No text inside stickers. Outline: none on shapes except the border; contrast comes from value steps.
-- Not collected (silhouette): same shape filled with the group color at 12% opacity, a dashed outline in the group color and the biome glyph in the group color.
-- Iconic places later get hand-authored stickers in the same grammar (same border, same layer count, same palette), registered by place ID.
+The cover uses deep blue-green leather (#203A42), shaded blue-green edges and warm gold foil (#D1B477). The paper linework is translucent so the collected content remains dominant.
+
+## Home, Explore, and cards
+
+Home begins with compact statistics and the shared Home / Global switcher. Recently collected and suggested places use the same single-column `PlaceList` as Explore and category screens. Category rows have counts and progress. Every place card uses the entire available content width with a 16:9 landscape illustration, then category, place name and country; visits have a compact checkmark badge and date. Unvisited artwork is just as beautiful; there is no empty silhouette or “Not yet” badge. The detail page starts with full-bleed postcard art, then place details and the collected sticker. Earned stamps live in My Passport, not on the postcard or detail.
+
+## Postcards and stickers
+
+- The full-bleed postcard and die-cut sticker first use optimized, bundled copies of our original AI-generated PNG artwork from `Art/places/wd_Q<id>.png`, matched by stable place ID (including known aliases). When no named illustration is present, use the generic painterly artwork collection by art category and climate (see below); `PlaceIllustration` is the native vector fallback.
+- The named master collection contains 75 individually generated PNG compositions: 64 US national parks, seven US/shared landmarks and four Canadian national parks (Banff, Jasper, Yoho and Kootenay). Named artwork is registered by stable place ID, including known aliases. Other places use deterministic generic illustrations or the native fallback. Generic and procedural artwork are stylized interpretations, not assertions of an actual vista.
+- The native scene primitives are normalized paths and fills; composition includes sky, distant landscape, a recognizable focal element, foreground, and one accent (sun, moon, bird). Bundled illustrations are aspect-filled, downsampled and cached at display resolution, with the original PNGs retained for future printing. Both sources work without device networking.
+- Die-cut shapes: circle, rounded square, shield, arch-top, arrowhead-free pennant. No NPS arrowhead. A white border separates the sticker silhouette from the artwork. No text or visit badge is part of the illustration.
+- These assets can be reused for a future print service; no print export, print ordering, or purchases are offered today.
+
+## Generic painterly postcard collection
+
+The original generated postcard collection now extends beyond the 64 named US national parks. Generic images illustrate a biome and approximate latitude band, not a particular park or landmark. They must not contain place names, copies of specific copyrighted illustrations, text, borders, logos, or official emblems. Maintain the same painterly travel-postcard grammar as the named PNG collection: 16:9 landscape compositions, region-appropriate vegetation and landforms, atmospheric perspective, varied seasons, lighting, and focal subjects. Each source PNG is 1672 × 941 pixels.
+
+Generic source images live in `Art/generic/` and use `<biome>_<climate>_<NN>.png` (e.g. `forest_boreal_01.png`). The registry `Art/generic/generic.json` is a JSON array of objects with exactly `biome`, `climate`, and `file` string keys; `file` is the PNG basename, not a path. Only actual existing images belong in the registry. Keep entries and filenames unique, with stable names, and use Core `Biome` raw values as art categories, plus the art-only `skyscraper` key. The latter corresponds to the catalog subtype for skyscrapers; it does not add a Core biome.
+
+Climate keys are defined by absolute latitude in degrees, identically in both hemispheres:
+
+| Key | Absolute latitude |
+| --- | --- |
+| `polar` | > 66° |
+| `boreal` | 50°–66° inclusive |
+| `temperate` | 35° to less than 50° |
+| `subtropical` | 23° to less than 35° |
+| `tropical` | Less than 23° |
+
+The offline selection order is named place-ID artwork (including known aliases), exact art-category and climate group, closest climate group in the same art category, and finally the existing native vector fallback when no usable generic group exists. Select among a group's variants deterministically by stable place ID, not random per render. Both postcards and die-cut stickers share the choice. The art-only skyscraper category is intended for selection by the catalog subtype, before the general biome category; its selector is part of the separate application integration work. The asset registry itself does not select artwork.
+
+The completed generic artwork registry comprises 214 distinct variants in 47 art-category/climate groups:
+
+| Art category | Polar | Boreal | Temperate | Subtropical | Tropical |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| mountain | 2 | 8 | 10 | 3 | 3 |
+| forest | 2 | 10 | 14 | 11 | 11 |
+| desert | – | – | 2 | 3 | – |
+| canyon | – | – | 3 | 3 | 2 |
+| coast | – | 8 | 10 | 3 | 8 |
+| lake | – | 3 | 10 | 3 | 3 |
+| glacier | 3 | – | – | – | – |
+| volcano | – | – | – | – | 3 |
+| wetland | – | – | 3 | 3 | 3 |
+| plains | – | – | 3 | – | 3 |
+| cave | – | – | 3 | 2 | 2 |
+| historic | – | 3 | 9 | 5 | 3 |
+| city | – | – | 3 | 2 | – |
+| monument | – | 3 | 6 | 3 | 3 |
+| skyscraper | – | 2 | 3 | 3 | 3 |
+| **Total** | **7** | **37** | **79** | **44** | **47** |
+
+Coastal variants include both sandy and rocky shorelines; temperate canyon variants include a waterfall and a river valley. The 11 skyscraper variants cover boreal, temperate, subtropical and tropical settings. Neutral modern city scenes (tree-lined residential street, waterfront bridge and urban park) now occupy `city_temperate_01–03.png`; the former European-style city originals are preserved byte-for-byte as `historic_temperate_07–09.png`. The registry is the source of truth for actual asset counts.
+
+Production queue metadata is kept separately in `Art/generic-plan.json`, `Art/landmarks-plan.json` and `Art/canada-parks-plan.json`; only actual verified PNG masters belong in the generic registry.
 
 ## Stamps
-- Ink-stamp look: one ink color per stamp (legacy names `rust`, `pine`, `plum`, `sky`, `ink`), opacity 0.85, rotation within +/-6 degrees chosen by `stampSeed`, a grain mask that knocks out ~6% of the ink, edges slightly irregular.
-- Templates (shape): double-ring circle, rounded rectangle with notched corners, oval, octagon, scalloped postal cancel, ticket (rectangle with side notches). The template is chosen by `stampSeed`.
-- Content: place name (arc text on round templates, two lines max on others), small biome glyph, date (or "visited" when the date is unknown), country code, and the user's optional inscription as a short hand-lettered line (script-like font, <= 24 chars).
-- Typography: stamp text uses the system serif (New York) bold caps with wide tracking; UI uses SF Rounded. Dynamic Type applies to UI, not to the stamp artwork (the stamp scales as an image).
+
+- Collected visit stamps in My Passport use one original round design, `VisaStamp`, with two fine concentric rings and optional small dot or star accents. Transparent ink sits directly on cream, sepia-leaning engraved passport paper, or midnight paper in dark appearance.
+- The upper name follows a left-to-right arc of up to 220°. Fixed-size bold type fits using measured glyph advances, down to 60% of its starting size; when necessary, common descriptive phrases are shortened and the label is capped at 34 characters including an ellipsis. The lower arc reads region and country left to right (upright), reducing its type and dropping the country if needed.
+- The date is centered in tracked monospaced capitals (`JUN 09 2022`) with an optional original monochrome engraving beneath. An undated stamp uses a larger engraving instead. Biome symbols are drawn using our own single-color paths; never use a real park seal, emblem or logo.
+- Six country-stable ink families (blue, graphite, pine, violet, wine, ochre) have corresponding light and dark paper swatches in `Theme.swift`. Small deterministic variations in rotation and position, pinprick-sized ink wear and a lightly faded edge give the impression character.
+- Country pages show up to six stamps in two columns, sized at 160 pt (200 pt on larger pages) and proportionally fitted only when the available slot is smaller. Stamp lettering is not independently affected by Dynamic Type. Tapping an impression opens the place detail; the accessibility name retains the full place name and visit date or unknown-date state.
+- Twelve example impressions in each theme are available as Xcode previews and in [the light proof](../Art/passport/visa-stamps-light.png) and [the dark proof](../Art/passport/visa-stamps-dark.png). The proof dates are illustrative.
+
+## Passport design kit (standalone components)
+
+Three scalable, code-drawn packages are available for passport layouts. These separate drawing components do not select visits or change stored stamp seeds. The production visit impression is the round `VisaStamp` described above.
+
+- **Paper:** `PassportPaper(tone: .cream)`, `PassportPaper(tone: .paleBlue)`, and `PassportPaper(tone: .midnightBlue)` provide interwoven guilloché, engraved border ribbons and an abstract globe watermark. The flexible background fills its supplied dimensions without introducing any page text or stamp positions. Use `PassportPaper()` for cream in light appearance and midnight blue in dark appearance. Use the selected `PassportPaperTone.ink` for custom text and stamps (particularly on midnight blue); round visit-stamp inks choose contrast appropriate to the paper appearance.
+- **Cover:** `ClosedPassportCover()` is a closed notebook in a 5:7 aspect ratio. The layered cover boards, page block, spine groove, fine leather grain, original globe-compass emblem and gold-foil “TRAILSTAMP” title are all rendered locally. The cover contains no government seal, park logo or borrowed design.
+- **Frames:** `VisaStampFrame(shape:ink:angle:)` gives an empty frame. Add a `text:` argument for a centered, automatically fitted inscription, or use a trailing view-builder closure for a fully custom interior. All six legacy `StampTemplate` shapes share their double-stroke geometry with the standalone `StampView`; the frame and custom content rotate together. The custom content is laid out in a central 156 × 134 safe region of a 300 × 300 design (`VisaStampFrame<EmptyView>.safeTextArea`) and scales with the whole frame. Strokes and content can use the paper tone's contrasting ink or any caller-selected color. The earlier `StampFrame(template:color:angle:)` spelling remains an alias for compatibility.
+
+```swift
+VisaStampFrame(shape: .notchedRect, ink: PassportPaperTone.cream.ink, angle: .degrees(-4)) {
+    VStack(spacing: 8) {
+        Text("YELLOWSTONE")
+            .font(.system(size: 24, weight: .bold, design: .serif))
+        Text("13 DEC 2026")
+            .font(.system(size: 18, weight: .medium, design: .monospaced))
+    }
+    .multilineTextAlignment(.center)
+}
+```
+
+The “Passport papers”, “Closed passport cover”, and light/dark stamp-frame Xcode previews demonstrate the design kit independently of any production screen. The native SwiftUI drawings are the scalable source of truth. The PNG proofs in [`Art/passport/`](../Art/passport/) are not bundled by the app:
+
+- [`preview.png`](../Art/passport/preview.png) — design sheet (1500 × 1760) rendered from the native linework on macOS, with example custom text; not an iOS app screenshot.
+- `paper_cream.png`, `paper_pale_blue.png`, `paper_midnight_blue.png` — unlettered 1200 × 1680 paper samples.
+- `cover.png` — 900 × 1260 cover with transparent surroundings.
+- `frames/frame_*.png` — six 900 × 900 transparent, unrotated and empty frames in the pale-blue paper ink, ready for visual layout experiments. Use the SwiftUI component to customize ink, rotation, and content at any scale in the app.
 
 ## Icon and empty states
-App icon: a coral double-ring stamp on white with an ocean sky, a forest pine, a sun and a mint ground line, drawn by `Scripts/generate_project.py`. Empty states use one large unfilled sticker silhouette and one line of copy.
+
+The original app icon is a dark forest-green circular ink stamp on cream passport paper, with a location pin and a check mark representing the collection of visited places. It is a text-free, opaque 1024 × 1024 RGB PNG in `Trailstamp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png`, with no baked-in rounded corners. The project generator preserves this checked-in icon asset. Empty states use a single system symbol and concise, helpful copy.
 
 ## Accessibility
-Every sticker and stamp has an accessibility label ("Yosemite National Park, visited June 2024"). Do not rely on color alone for visited state (check mark + filled vs outlined). Contrast of `ink` on `canvas` >= 7:1.
+
+Use standard system typography with Dynamic Type for UI; artwork, including stamp text, scales as a fixed design. Card and round Passport stamp accessibility labels describe the full place name and visit state including date; the legacy standalone `StampView` label also includes any stored inscription. Never rely on color alone for visit state (use a checkmark and explicit text). Artwork described by its parent may be decorative.
+
+
+## Provenance of artwork
+- **Code-drawn art** (biome kits, stamps, standalone passport papers and cover): written by us in SwiftUI / Python, fully ours.
+- **App icon:** original artwork generated with OpenAI image tools specifically for Trailstamp, with no logos, official emblems or copied designs. The bundled PNG is resized from the original square image. The same OpenAI output rights and caveats below apply.
+- **Place illustrations** (`Art/places/wd_Q<id>.png`, 75 files at the time of writing) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 214 files): original illustrations generated with OpenAI image tools for Trailstamp, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
+- **Caveats the owner accepted:** purely AI-generated images generally get no copyright protection of their own in the US, so competitors could copy them; human-made composition and collection design can be protected. Third-party rights still apply: never add logos, park-service emblems or copies of existing illustrations; never present products as official NPS souvenirs; a lawyer should check trademarks and product wording before mass-producing merchandise.
+- **Disclosure:** the About screen must say: "Trailstamp features original AI-generated travel illustrations created specifically for our collection. Trailstamp is an independent project and is not affiliated with the National Park Service." (UI task: add it to Settings > About.)
+- New named illustrations retain `wd_Q<id>.png` (or `.svg`); generic PNGs retain the biome/climate/variant naming and registry described above. Both collections follow the same visual grammar; record in the PR/commit message how each was produced.
+
+## Pipeline
+- Masters (print quality) live in `Art/places/` and `Art/generic/`; never edit them for the app.
+- The app bundles compressed copies: `Scripts/optimize_art.py` writes HEIC (max width 1600 px, quality 80) into `Trailstamp/Resources/PlaceArt/` (same structure and base names). It runs automatically from `Scripts/generate_project.py` and `Scripts/check.sh`, and is idempotent.
+- Never edit `Trailstamp/Resources/PlaceArt/` by hand; it is regenerated and orphaned files are removed. `Art/` is not part of the app target.

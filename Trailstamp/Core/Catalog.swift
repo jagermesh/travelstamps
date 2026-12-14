@@ -11,6 +11,7 @@ struct Catalog: Sendable {
     let places: [Place]
     let countries: [CountryProfile]
     private let index: [String: Place]
+    private let lookup: CatalogLookup
 
     private struct Payload: Decodable {
         let places: [Place]
@@ -21,6 +22,7 @@ struct Catalog: Sendable {
         self.places = places
         self.countries = countries
         self.index = Dictionary(uniqueKeysWithValues: places.map { ($0.id, $0) })
+        self.lookup = CatalogLookup(places: places)
     }
 
     static func decode(from data: Data) throws -> Catalog {
@@ -49,29 +51,40 @@ struct Catalog: Sendable {
         countries.first { $0.countryCode == countryCode }
     }
 
-    /// The single scope / kind / text filter. Retired places are excluded; sorted by name.
-    func places(in scope: Scope, homeCountry: String, kind: PlaceKind?, query: String) -> [Place] {
-        let needle = Catalog.fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
-        var result: [(place: Place, key: String)] = []
-        for p in places {
-            if p.retired { continue }
-            if scope == .home && !p.countryCodes.contains(homeCountry) { continue }
-            if let kind = kind, p.kind != kind { continue }
-            let key = Catalog.fold(p.name)
-            if !needle.isEmpty && key.range(of: needle) == nil { continue }
-            result.append((p, key))
-        }
-        result.sort { (a, b) -> Bool in
-            if a.key != b.key { return a.key < b.key }
-            return a.place.id < b.place.id
-        }
-        return result.map { $0.place }
+    /// The single scope / kind / text filter (name or region). Retired places are excluded; sorted by folded name, then id.
+    func places(in scope: Scope, homeCountry: String, kind: PlaceKind?, query: String,
+                featuredOnly: Bool = false) -> [Place] {
+        let needle = Array(Catalog.fold(query.trimmingCharacters(in: .whitespacesAndNewlines)).utf8)
+        let bucket = lookup.bucket(scope: scope, home: homeCountry, kind: kind, featuredOnly: featuredOnly)
+        return lookup.select(bucket, needle: needle)
+    }
+
+    /// Non-retired places featured only, by popularity descending, then folded name, then id; scope / kind as `places`.
+    func popular(in scope: Scope, homeCountry: String, kind: PlaceKind?, limit: Int,
+                 excluding: Set<String>) -> [Place] {
+        lookup.popular(scope: scope, home: homeCountry, kind: kind, limit: limit, excluding: excluding)
     }
 
     /// Kinds that have at least one place in scope, in fixed order.
-    func groups(in scope: Scope, homeCountry: String) -> [PlaceKind] {
-        let present = Set(places(in: scope, homeCountry: homeCountry, kind: nil, query: "").map(\.kind))
-        return PlaceKind.allCases.filter(present.contains)
+    func groups(in scope: Scope, homeCountry: String, featuredOnly: Bool = false) -> [PlaceKind] {
+        PlaceKind.allCases.filter { lookup.count(scope: scope, home: homeCountry, kind: $0, featuredOnly: featuredOnly) > 0 }
+    }
+
+    /// Number of non-retired places of `kind` in scope (bucket size, no allocation).
+    func activeCount(in scope: Scope, homeCountry: String, kind: PlaceKind) -> Int {
+        lookup.count(scope: scope, home: homeCountry, kind: kind)
+    }
+
+    /// Number of non-retired featured places of `kind` in scope.
+    func featuredCount(in scope: Scope, homeCountry: String, kind: PlaceKind) -> Int {
+        lookup.count(scope: scope, home: homeCountry, kind: kind, featuredOnly: true)
+    }
+
+    /// Kind of a non-retired place that is in scope, else nil.
+    func activeKind(ofID id: String, in scope: Scope, homeCountry: String) -> PlaceKind? {
+        guard let p = index[id], !p.retired else { return nil }
+        if scope == .home && !p.countryCodes.contains(homeCountry) { return nil }
+        return p.kind
     }
 
     func label(for kind: PlaceKind, homeCountry: String, scope: Scope) -> String {

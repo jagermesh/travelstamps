@@ -5,6 +5,7 @@ import SwiftData
 struct TrailstampApp: App {
     private let setup: PersistenceSetup
     @State private var loader = CatalogLoader()
+    @State private var detailsLoader = DetailsLoader()
     @State private var settings = AppSettings()
     @State private var store: VisitStore
 
@@ -18,9 +19,10 @@ struct TrailstampApp: App {
         WindowGroup {
             RootView(setup: setup)
                 .environment(loader)
+                .environment(detailsLoader)
                 .environment(settings)
                 .environment(store)
-                .tint(Theme.ocean)
+                .tint(Theme.accent)
         }
         .modelContainer(setup.container)
     }

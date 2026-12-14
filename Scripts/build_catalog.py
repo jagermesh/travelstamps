@@ -10,6 +10,7 @@ Usage:
     python3 Scripts/build_catalog.py --verify   # print the English label of every QID used
 """
 import argparse
+import datetime
 import hashlib
 import json
 import re
@@ -31,12 +32,27 @@ PACE_SECONDS = 2.0
 # --- Class tables (every QID verified against Wikidata labels with --verify) -------------------
 # Job: kind, subtype, seeds (P31/P279* match), minimum sitelinks, row cap, optional country QID.
 Q_US = "Q30"
+# National parks: P31 must be one of these classes (closure of "national park" minus the junk classes below).
+# US national parks are taken only from Q34918903 (the closure of Q46169 pulls in urban parks, forts, districts).
+NATIONAL_EXCLUDED_CLASSES = [
+    "Q8011197",    # national geopark of China
+    "Q10594812",   # national urban park
+    "Q26810467",   # national urban park
+    "Q118256174",  # proposed national park
+    "Q111594459",  # CCA Zone 1 National Park
+    "Q111594558",  # CCA Zone 3 State Conservation Area
+    "Q1125269",    # Indian National Parks and Wildlife Sanctuaries (aggregate)
+    "Q34918903",   # handled by its own job below
+]
+Q_US_NATIONAL_PARK = "Q34918903"  # National Park of the United States
+
 JOBS = [
     # national
-    dict(kind="national", subtype="national_park", seeds=["Q46169"], minsl=0, limit=4000),
+    dict(kind="national", subtype="national_park", seeds=["Q46169"], exclude_classes=NATIONAL_EXCLUDED_CLASSES,
+         not_country=Q_US, minsl=0, limit=4000),
+    dict(kind="national", subtype="national_park", seeds=[Q_US_NATIONAL_PARK], exact=True, minsl=0, limit=200),
     # regional
-    dict(kind="regional", subtype="state_park", seeds=["Q1761072"], minsl=0, limit=3000, country=Q_US),
-    dict(kind="regional", subtype="state_park", seeds=["Q1761072"], minsl=3, limit=1500, not_country=Q_US),
+    dict(kind="regional", subtype="state_park", seeds=["Q1761072"], minsl=0, limit=4000),
     dict(kind="regional", subtype="provincial_park", seeds=["Q52063214", "Q2006279"], minsl=0, limit=1500),
     dict(kind="regional", subtype="regional_park", seeds=["Q6063204"], minsl=2, limit=1500),
     dict(kind="regional", subtype="nature_park", seeds=["Q728904"], minsl=2, limit=1500),
@@ -48,26 +64,44 @@ JOBS = [
     dict(kind="protected", subtype="national_preserve", seeds=["Q841646"], minsl=0, limit=50),
     dict(kind="protected", subtype="wildlife_refuge", seeds=["Q1410668"], minsl=3, limit=250),
     dict(kind="protected", subtype="wilderness", seeds=["Q27995042", "Q2445527"], minsl=2, limit=250),
-    dict(kind="protected", subtype="marine_protected_area", seeds=["Q3575871"], minsl=0, limit=100),
+    dict(kind="protected", subtype="marine_protected_area", seeds=["Q1367500", "Q1185274", "Q2616170"], minsl=1, limit=200),
     dict(kind="protected", subtype="nature_reserve", seeds=["Q179049", "Q544008"], minsl=8, limit=800),
-    # landmark
-    dict(kind="landmark", subtype="world_heritage", property="P1435", value="Q9259", minsl=0, limit=3000),
-    dict(kind="landmark", subtype="tower", seeds=["Q12518"], minsl=40, limit=200),
-    dict(kind="landmark", subtype="bridge", seeds=["Q12280"], minsl=40, limit=150),
-    dict(kind="landmark", subtype="monument", seeds=["Q4989906", "Q179700"], minsl=40, limit=250),
-    dict(kind="landmark", subtype="archaeological_site", seeds=["Q839954", "Q1081138"], minsl=40, limit=250),
-    dict(kind="landmark", subtype="castle", seeds=["Q23413", "Q16560"], minsl=60, limit=150),
-    dict(kind="landmark", subtype="temple", seeds=["Q44539", "Q16970"], minsl=70, limit=150),
-    dict(kind="landmark", subtype="skyscraper", seeds=["Q11303"], minsl=50, limit=60),
-    dict(kind="landmark", subtype="lighthouse", seeds=["Q39715"], minsl=25, limit=40),
+    # landmark: main World Heritage inscriptions only (items that are "part of" something are serial-site components)
+    dict(kind="landmark", subtype="world_heritage", property="P1435", value="Q9259", no_part_of=True, minsl=0, limit=1300),
+    dict(kind="landmark", subtype="landmark", seeds=["Q2319498", "Q1128637"], exact=True, minsl=25, limit=500),
+    dict(kind="landmark", subtype="tourist_attraction", seeds=["Q570116"], exact=True, minsl=60, limit=300),
+    dict(kind="landmark", subtype="tower", seeds=["Q12518"], minsl=25, limit=250),
+    dict(kind="landmark", subtype="bridge", seeds=["Q12280"], minsl=25, limit=200),
+    dict(kind="landmark", subtype="monument", seeds=["Q4989906", "Q179700", "Q5003624"], minsl=25, limit=350),
+    dict(kind="landmark", subtype="gate", seeds=["Q82117"], minsl=25, limit=60),
+    dict(kind="landmark", subtype="archaeological_site", seeds=["Q839954", "Q1081138"], minsl=30, limit=300),
+    dict(kind="landmark", subtype="castle", seeds=["Q23413", "Q16560", "Q1785071"], minsl=40, limit=250),
+    dict(kind="landmark", subtype="temple", seeds=["Q44539", "Q16970", "Q5393308"], minsl=50, limit=250),
+    dict(kind="landmark", subtype="cathedral", seeds=["Q2977"], exact=True, minsl=45, limit=120),
+    dict(kind="landmark", subtype="mosque", seeds=["Q32815"], exact=True, minsl=45, limit=80),
+    dict(kind="landmark", subtype="skyscraper", seeds=["Q11303"], minsl=40, limit=100),
+    dict(kind="landmark", subtype="lighthouse", seeds=["Q39715"], minsl=25, limit=60),
+    dict(kind="landmark", subtype="waterfall", seeds=["Q34038"], minsl=40, limit=100),
 ]
+
+# Small override table (each QID verified by English label with --verify). These items exist on Wikidata
+# but are not reachable through the class rules above (wrong class, or no coordinates on the "national park" item).
+OVERRIDES = {
+    "Q712296": dict(kind="national", subtype="national_park"),    # Lake Clark National Park and Preserve
+    "Q7011245": dict(kind="national", subtype="national_park"),   # New River Gorge National Park and Preserve
+    # Virgin Islands National Park: carries a wrong "dissolved 2017" (P576) statement; overrides skip the dissolved filter.
+    "Q491005": dict(kind="national", subtype="national_park"),
+    # Basilica and Expiatory Church of the Holy Family; the label "Sagrada Família" belongs to a neighbourhood item.
+    "Q48435": dict(kind="landmark", subtype="basilica", name="Sagrada Família"),
+}
 KIND_PRIORITY = {"national": 0, "regional": 1, "protected": 2, "landmark": 3}
 
 # Direct P31 classes that imply a biome (verified with --verify).
 TYPE_BIOME = {
     "Q35666": "glacier", "Q8072": "volcano", "Q8514": "desert", "Q23397": "lake",
     "Q35509": "cave", "Q170321": "wetland", "Q40080": "coast", "Q23442": "coast",
-    "Q8502": "mountain", "Q4421": "forest", "Q34038": "mountain", "Q150784": "canyon",
+    "Q8502": "mountain", "Q4421": "forest", "Q34038": "canyon",  # waterfall: closest existing biome
+    "Q150784": "canyon",
     "Q23413": "historic", "Q16560": "historic", "Q839954": "historic", "Q1081138": "historic",
     "Q44539": "historic", "Q16970": "historic", "Q12518": "monument", "Q12280": "monument",
     "Q4989906": "monument", "Q179700": "monument", "Q39715": "monument", "Q11303": "city",
@@ -76,7 +110,8 @@ SUBTYPE_BIOME = {
     "national_seashore": "coast", "marine_protected_area": "coast", "national_forest": "forest",
     "wilderness": "mountain", "wildlife_refuge": "wetland", "archaeological_site": "historic",
     "castle": "historic", "temple": "historic", "tower": "monument", "bridge": "monument",
-    "skyscraper": "city", "lighthouse": "coast", "monument": "monument",
+    "skyscraper": "city", "lighthouse": "coast", "monument": "monument", "basilica": "historic",
+    "cathedral": "historic", "mosque": "historic", "gate": "historic", "waterfall": "canyon",
 }
 NAME_BIOME = [
     (r"\bglacier|icefield", "glacier"), (r"volcan|\bvolcano|\bcrater", "volcano"),
@@ -95,9 +130,12 @@ DEFAULT_REGIONAL_LABEL = "Regional Parks"
 
 
 def all_qids():
-    ids = set(TYPE_BIOME) | {Q_US}
+    ids = {TRANSPARENT_REGION} | set(TYPE_BIOME) | set(OVERRIDES) | set(NATIONAL_EXCLUDED_CLASSES)
     for j in JOBS:
         ids.update(j.get("seeds", []))
+        if j.get("not_country"):
+            ids.add(j["not_country"])
+        ids.update(j.get("exclude_classes", []))
         if "value" in j:
             ids.add(j["value"])
     return sorted(ids)
@@ -151,7 +189,12 @@ def subclasses(seeds, refresh):
     return sorted({qid(b["c"]["value"]) for b in sparql(q, refresh)["results"]["bindings"]})
 
 
+def qid(uri):
+    return uri.rsplit("/", 1)[1]
+
+
 def job_query(job, classes=None):
+    """Step 1: light query returning only item, sitelinks, coordinate and country QID (no label joins)."""
     if classes:
         values = " ".join("wd:" + c for c in classes)
         match = f"?item wdt:P31 ?seed . VALUES ?seed {{ {values} }}"
@@ -161,47 +204,85 @@ def job_query(job, classes=None):
     if job.get("country"):
         extra += f"?item wdt:P17 wd:{job['country']} ."
     if job.get("not_country"):
-        extra += f"FILTER NOT EXISTS {{ ?item wdt:P17 wd:{job['not_country']} }}"
-    return f"""SELECT ?item ?name ?coord ?sl ?cc ?t WHERE {{
-  {{ SELECT DISTINCT ?item ?sl WHERE {{
-      {match}
-      ?item wikibase:sitelinks ?sl . FILTER(?sl >= {job['minsl']})
-      ?item wdt:P625 [] .
-      FILTER NOT EXISTS {{ ?item wdt:P576 [] }}
-      {extra}
-    }} ORDER BY DESC(?sl) LIMIT {job['limit']} }}
-  ?item rdfs:label ?name . FILTER(LANG(?name) = "en")
+        extra += f"FILTER NOT EXISTS {{ ?item wdt:P17 wd:{job['not_country']} }} "
+    if job.get("no_part_of"):
+        extra += "FILTER NOT EXISTS { ?item wdt:P361 [] } "
+    return f"""SELECT DISTINCT ?item ?sl ?coord ?c WHERE {{
+  {match}
+  ?item wikibase:sitelinks ?sl . FILTER(?sl >= {job['minsl']})
   ?item wdt:P625 ?coord .
-  ?item wdt:P17 ?c . ?c wdt:P297 ?cc .
-  OPTIONAL {{ ?item wdt:P31 ?t }}
+  {extra}
+  OPTIONAL {{ ?item wdt:P17 ?c }}
 }}"""
 
 
-CHUNK = 120
+CHUNK = 60
+
+
+def fetch_classes(job, classes, refresh):
+    """Query a class chunk; on failure split it in half (a single failing class is an error)."""
+    try:
+        return sparql(job_query(job, classes), refresh)["results"]["bindings"]
+    except Exception as e:
+        if len(classes) == 1:
+            raise
+        print(f"  chunk of {len(classes)} classes failed ({type(e).__name__}); splitting", file=sys.stderr)
+        mid = len(classes) // 2
+        return fetch_classes(job, classes[:mid], refresh) + fetch_classes(job, classes[mid:], refresh)
 
 
 def run_job(job, refresh):
-    """Run one job; class lists are chunked so every query stays well under the 60 s limit."""
-    if "seeds" not in job:
-        return sparql(job_query(job), refresh)["results"]["bindings"]
-    classes = subclasses(job["seeds"], refresh)
-    print(f"  {len(classes)} classes", file=sys.stderr)
-    rows = []
-    for k in range(0, len(classes), CHUNK):
-        rows += sparql(job_query(job, classes[k:k + CHUNK]), refresh)["results"]["bindings"]
-    # global cap: keep the items with most sitelinks
-    best = {}
+    """Return {item_qid: (sitelinks, coord_wkt, set(country_qids))} for the top `limit` items by sitelinks."""
+    if "seeds" in job:
+        if job.get("exact"):
+            classes = list(job["seeds"])
+        else:
+            classes = [c for c in subclasses(job["seeds"], refresh) if c not in job.get("exclude_classes", [])]
+        print(f"  {len(classes)} classes", file=sys.stderr)
+        rows = []
+        for k in range(0, len(classes), CHUNK):
+            rows += fetch_classes(job, classes[k:k + CHUNK], refresh)
+    else:
+        rows = sparql(job_query(job), refresh)["results"]["bindings"]
+    found = {}
     for b in rows:
-        best[b["item"]["value"]] = int(b["sl"]["value"])
-    keep = set(sorted(best, key=lambda u: -best[u])[:job["limit"]])
-    return [b for b in rows if b["item"]["value"] in keep]
+        q = qid(b["item"]["value"])
+        it = found.setdefault(q, [int(b["sl"]["value"]), b["coord"]["value"], set()])
+        if "c" in b:
+            it[2].add(qid(b["c"]["value"]))
+    keep = sorted(found, key=lambda q: (-found[q][0], int(q[1:])))[:job["limit"]]
+    return {q: found[q] for q in keep}
+
+
+def country_map(refresh):
+    """QID -> (alpha-2 code, English name) for every entity with an ISO 3166-1 alpha-2 code."""
+    q = ('SELECT ?c ?cc ?name WHERE { ?c wdt:P297 ?cc . ?c rdfs:label ?name . FILTER(LANG(?name) = "en") '
+         'FILTER NOT EXISTS { ?c wdt:P576 [] } FILTER NOT EXISTS { ?c wdt:P582 [] } }')
+    out = {}
+    for b in sparql(q, refresh)["results"]["bindings"]:
+        out.setdefault(qid(b["c"]["value"]), (b["cc"]["value"], b["name"]["value"]))
+    return out
+
+
+def details(qids, refresh):
+    """Step 3: English label, dissolved flag and direct P31 classes, in small VALUES chunks."""
+    info = {}
+    qids = sorted(qids, key=lambda q: int(q[1:]))
+    for k in range(0, len(qids), 300):
+        values = " ".join("wd:" + q for q in qids[k:k + 300])
+        q = f"""SELECT ?item ?name ?d ?t WHERE {{ VALUES ?item {{ {values} }}
+  ?item rdfs:label ?name . FILTER(LANG(?name) = "en")
+  OPTIONAL {{ ?item wdt:P576 ?d }} OPTIONAL {{ ?item wdt:P1366 ?d }} OPTIONAL {{ ?item wdt:P31 ?t }} }}"""
+        for b in sparql(q, refresh)["results"]["bindings"]:
+            d = info.setdefault(qid(b["item"]["value"]), dict(name=b["name"]["value"], dissolved=False, types=set()))
+            if "d" in b:
+                d["dissolved"] = True
+            if "t" in b:
+                d["types"].add(qid(b["t"]["value"]))
+    return info
 
 
 # --- Build -------------------------------------------------------------------------------------
-def qid(uri):
-    return uri.rsplit("/", 1)[1]
-
-
 def parse_point(wkt):
     m = re.match(r"Point\(\s*(-?[\d.eE+-]+)\s+(-?[\d.eE+-]+)\s*\)", wkt)
     if not m:
@@ -213,7 +294,7 @@ def parse_point(wkt):
 
 
 def biome_for(kind, subtype, name, types):
-    for t in types:
+    for t in sorted(types):
         if t in TYPE_BIOME:
             return TYPE_BIOME[t]
     if subtype in SUBTYPE_BIOME:
@@ -225,52 +306,203 @@ def biome_for(kind, subtype, name, types):
     return "monument" if kind == "landmark" else "forest"
 
 
+def override_rows(refresh):
+    """Step 1 for the OVERRIDES table: sitelinks, coordinate and country of the listed items."""
+    values = " ".join("wd:" + q for q in OVERRIDES)
+    q = f"""SELECT DISTINCT ?item ?sl ?coord ?c WHERE {{ VALUES ?item {{ {values} }}
+  ?item wikibase:sitelinks ?sl . ?item wdt:P625 ?coord . OPTIONAL {{ ?item wdt:P17 ?c }} }}"""
+    found = {}
+    for b in sparql(q, refresh)["results"]["bindings"]:
+        it = found.setdefault(qid(b["item"]["value"]), [int(b["sl"]["value"]), b["coord"]["value"], set()])
+        if "c" in b:
+            it[2].add(qid(b["c"]["value"]))
+    return found
+
+
+def countries_via_location(qids, ccmap, refresh):
+    """For items without a current country: walk P131 (located in) up to something with a current P17."""
+    out = {}
+    qids = sorted(qids, key=lambda q: int(q[1:]))
+    for k in range(0, len(qids), 200):
+        values = " ".join("wd:" + q for q in qids[k:k + 200])
+        q = f"SELECT DISTINCT ?item ?c WHERE {{ VALUES ?item {{ {values} }} ?item wdt:P131+ ?x . ?x wdt:P17 ?c }}"
+        for b in sparql(q, refresh)["results"]["bindings"]:
+            c = qid(b["c"]["value"])
+            if c in ccmap:
+                out.setdefault(qid(b["item"]["value"]), set()).add(c)
+    return out
+
+
+# Territories that are not subdivisions of another ISO country: the territory name is the region.
+TERRITORY_CODES = {"AS", "VI", "PR", "GU", "MP", "UM", "GL", "FO", "AW", "BM", "KY", "GI", "IM", "JE", "GG",
+                   "HK", "MO", "NC", "PF", "RE", "GP", "MQ", "GF", "YT", "CW", "SX", "FK", "PM", "WF", "AX"}
+
+
+TRANSPARENT_REGION = "Q212429"  # metropolitan France
+
+
+def regions_for(qids, ccmap, refresh):
+    """First-level administrative division per item.
+
+    Walk up P131 (located in; P276 as a fallback for the item itself) level by level with small VALUES queries
+    (property paths are too slow on the public endpoint). Every ancestor whose own parent is a country is a
+    first-level division. With several candidates the one with the most sitelinks wins, then the alphabetically
+    first label, so the result is deterministic. Ancestor lookups are shared and cached.
+    """
+    parents = {}     # node -> set of parent qids
+    country_ids = set()
+    todo = sorted(set(qids), key=lambda q: int(q[1:]))
+    depth = 0
+    while todo and depth < 8:
+        print(f"  region walk depth {depth}: {len(todo)} nodes", file=sys.stderr)
+        nxt = set()
+        for k in range(0, len(todo), 300):
+            values = " ".join("wd:" + q for q in todo[k:k + 300])
+            props = "wdt:P131|wdt:P276" if depth == 0 else "wdt:P131"
+            q = f"""SELECT DISTINCT ?a ?p ?pc WHERE {{ VALUES ?a {{ {values} }}
+  ?a ({props}) ?p . BIND(EXISTS {{ ?p wdt:P297 [] }} AS ?pc) }}"""
+            for b in sparql(q, refresh)["results"]["bindings"]:
+                a, p = qid(b["a"]["value"]), qid(b["p"]["value"])
+                if not re.fullmatch(r"Q\d+", p):  # "unknown value" statements come back as blank nodes
+                    continue
+                parents.setdefault(a, set()).add(p)
+                if b["pc"]["value"] == "true":
+                    country_ids.add(p)
+                else:
+                    nxt.add(p)
+        todo = sorted((n for n in nxt if n not in parents and n not in country_ids), key=lambda q: int(q[1:]))
+        depth += 1
+    # "metropolitan France" (verified label) sits between the country and its regions: look through it.
+    country_ids.add(TRANSPARENT_REGION)
+    regions_of, territory_of = {}, {}
+    for item in qids:
+        seen, stack, found = set(), [item], set()
+        while stack:
+            n = stack.pop()
+            if n in seen:
+                continue
+            seen.add(n)
+            for p in parents.get(n, ()):
+                if p in country_ids:
+                    if n != item and n != TRANSPARENT_REGION:
+                        found.add(n)
+                    elif n == item and p != TRANSPARENT_REGION:
+                        territory_of.setdefault(item, set()).add(p)
+                else:
+                    stack.append(p)
+        if found:
+            regions_of[item] = found
+    wanted = sorted({r for rs in regions_of.values() for r in rs}, key=lambda q: int(q[1:]))
+    info = {}
+    for k in range(0, len(wanted), 300):
+        values = " ".join("wd:" + q for q in wanted[k:k + 300])
+        q = f"""SELECT ?r ?rl ?rsl WHERE {{ VALUES ?r {{ {values} }}
+  ?r rdfs:label ?rl . FILTER(LANG(?rl) = "en") ?r wikibase:sitelinks ?rsl }}"""
+        for b in sparql(q, refresh)["results"]["bindings"]:
+            info[qid(b["r"]["value"])] = (int(b["rsl"]["value"]), b["rl"]["value"].strip())
+    out, many = {}, {}
+    for item, rs in regions_of.items():
+        options = [info[r] for r in rs if r in info]
+        if not options:
+            continue
+        label = min(options, key=lambda v: (-v[0], v[1]))[1]
+        if label and len(label) <= 60 and not re.fullmatch(r"Q\d+", label):
+            out[item] = label
+            others = sorted({v[1] for v in options
+                             if v[1] != label and v[1] and len(v[1]) <= 60 and not re.fullmatch(r"Q\d+", v[1])})
+            if others:
+                many[item] = [label] + others[:5]
+    return out, territory_of, many
+
+
+def dedupe_national(places):
+    """Drop a national place when another within 0.3 degrees has a name that is a prefix of (or extends) it
+    and more sitelinks (e.g. "Denali National Park" vs "Denali National Park and Preserve")."""
+    nat = sorted((p for p in places if p["kind"] == "national"), key=lambda p: (-p["_sl"], p["id"]))
+    kept, dropped = [], set()
+    for p in nat:
+        dup = False
+        for k in kept:
+            if (abs(k["latitude"] - p["latitude"]) <= 0.3 and abs(k["longitude"] - p["longitude"]) <= 0.3
+                    and k["name"] != p["name"]
+                    and (k["name"].startswith(p["name"]) or p["name"].startswith(k["name"]))):
+                dup = True
+                break
+        if dup:
+            dropped.add(p["id"])
+        else:
+            kept.append(p)
+    return [p for p in places if p["id"] not in dropped], len(dropped)
+
+
 def build(refresh):
-    items = {}  # qid -> dict
+    ccmap = country_map(refresh)
+    found = {}  # qid -> dict(sl, wkt, cs, cands)
     for job in JOBS:
         label = f"{job['kind']}/{job['subtype']}"
         print(f"query {label} ...", file=sys.stderr)
-        rows = run_job(job, refresh)
-        got = 0
-        for b in rows:
-            q = qid(b["item"]["value"])
-            name = b["name"]["value"].strip()
-            if not name or len(name) > 120 or re.fullmatch(r"Q\d+", name):
-                continue
-            pt = parse_point(b["coord"]["value"])
-            if pt is None:
-                continue
-            it = items.get(q)
-            if it is None:
-                it = items[q] = dict(name=name, coord=pt, sl=int(b["sl"]["value"]), cc=set(),
-                                     types=set(), cands=set())
-            it["cc"].add(b["cc"]["value"])
-            if "t" in b:
-                it["types"].add(qid(b["t"]["value"]))
-            if (job["kind"], job["subtype"]) not in it["cands"]:
-                it["cands"].add((job["kind"], job["subtype"]))
-                got += 1
-        print(f"  {label}: {len(rows)} rows, {got} item matches", file=sys.stderr)
-
-    names = {}
-    for b in sparql('SELECT ?cc ?name WHERE { ?c wdt:P297 ?cc . ?c rdfs:label ?name . FILTER(LANG(?name) = "en") }',
-                    refresh)["results"]["bindings"]:
-        names.setdefault(b["cc"]["value"], b["name"]["value"])
+        res = run_job(job, refresh)
+        print(f"  {label}: {len(res)} items", file=sys.stderr)
+        for q, (sl, wkt, cs) in res.items():
+            it = found.setdefault(q, dict(sl=sl, wkt=wkt, cs=set(), cands=set()))
+            it["cs"] |= cs
+            it["cands"].add((job["kind"], job["subtype"]))
+    for q, (sl, wkt, cs) in override_rows(refresh).items():
+        it = found.setdefault(q, dict(sl=sl, wkt=wkt, cs=set(), cands=set()))
+        it["cs"] |= cs
+        it["cands"] = {(OVERRIDES[q]["kind"], OVERRIDES[q]["subtype"])}  # an override replaces rule matches
+    # keep only current countries; items left without one are located through P131
+    for it in found.values():
+        it["cs"] = {c for c in it["cs"] if c in ccmap}
+    lost = [q for q, it in found.items() if not it["cs"]]
+    print(f"{len(lost)} items without a current country; trying P131 ...", file=sys.stderr)
+    for q, cs in countries_via_location(lost, ccmap, refresh).items():
+        found[q]["cs"] = cs
+    found = {q: it for q, it in found.items() if it["cs"]}
+    print(f"details for {len(found)} items ...", file=sys.stderr)
+    info = details(found, refresh)
 
     places = []
-    for q, it in items.items():
-        kind, subtype = min(it["cands"], key=lambda c: (KIND_PRIORITY[c[0]], c[1]))
-        if kind == "landmark" and subtype != "world_heritage" and any(c[1] == "world_heritage" for c in it["cands"]):
-            subtype = "world_heritage"
-        codes = sorted(c for c in it["cc"] if c in names)
-        if not codes:
+    for q, it in found.items():
+        d = info.get(q)
+        if d is None or (d["dissolved"] and q not in OVERRIDES):
             continue
-        lat, lon = it["coord"]
+        name = OVERRIDES.get(q, {}).get("name") or d["name"].strip()
+        if not name or len(name) > 120 or re.fullmatch(r"Q\d+", name):
+            continue
+        pt = parse_point(it["wkt"])
+        if pt is None:
+            continue
+        kind, subtype = min(it["cands"], key=lambda c: (KIND_PRIORITY[c[0]], c[1]))
+        if kind == "landmark" and any(c[1] == "world_heritage" for c in it["cands"]):
+            subtype = "world_heritage"
+        # deterministic order: alphabetical (Wikidata gives no ranked "primary" country)
+        codes = sorted({ccmap[c][0] for c in it["cs"]})
         places.append({
-            "id": "wd:" + q, "name": it["name"], "countryCodes": codes, "kind": kind,
-            "subtype": subtype, "biome": biome_for(kind, subtype, it["name"], it["types"]),
-            "latitude": lat, "longitude": lon,
+            "id": "wd:" + q, "name": name, "countryCodes": codes, "kind": kind,
+            "subtype": subtype, "biome": biome_for(kind, subtype, name, d["types"]),
+            "latitude": pt[0], "longitude": pt[1], "_sl": it["sl"],
         })
+    places, n_dup = dedupe_national(places)
+    print(f"national near-duplicates dropped: {n_dup}", file=sys.stderr)
+    names = {cc: n for cc, n in ccmap.values()}
+    print(f"regions for {len(places)} places ...", file=sys.stderr)
+    regions, territory_of, many = regions_for([p["id"][3:] for p in places], ccmap, refresh)
+    for p in places:
+        region = regions.get(p["id"][3:])
+        if region is None:
+            # directly inside a territory with its own ISO code (American Samoa, US Virgin Islands ...)
+            for t in sorted(territory_of.get(p["id"][3:], ())):
+                if t in ccmap and ccmap[t][0] in TERRITORY_CODES:
+                    region = ccmap[t][1]
+                    break
+        if region:
+            p["region"] = region
+            if p["id"][3:] in many and many[p["id"][3:]][0] == region:
+                p["regions"] = many[p["id"][3:]]
+        if p["_sl"] > 0:
+            p["pop"] = p["_sl"]
+        del p["_sl"]
     places.sort(key=lambda p: int(p["id"][4:]))
 
     present = sorted({c for p in places for c in p["countryCodes"]})
@@ -318,7 +550,11 @@ def main():
         return
     places, countries = build(args.refresh)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps({"places": places, "countries": countries}, ensure_ascii=False,
+    counts = {k: sum(1 for p in places if p["kind"] == k) for k in ("national", "regional", "protected", "landmark")}
+    counts["places"] = len(places)
+    counts["countries"] = len(countries)
+    text = json.dumps({"generatedAt": datetime.date.today().isoformat(), "counts": counts,
+                       "places": places, "countries": countries}, ensure_ascii=False,
                       separators=(",", ":"))
     OUT.write_text(text + "\n", encoding="utf-8")
     report(places, countries, OUT.stat().st_size)
