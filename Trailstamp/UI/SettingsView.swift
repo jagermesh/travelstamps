@@ -39,6 +39,10 @@ struct SettingsView: View {
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
                     Text("A passport for parks, protected areas and landmarks. All stamps and stickers are drawn by us. Place data comes from open sources and is bundled in the app. Your visits stay on your device and in your own iCloud.")
                         .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
+                    Text("Trailstamp features original AI-generated travel illustrations created specifically for our collection. Trailstamp is an independent project and is not affiliated with the National Park Service.")
+                        .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
+                    Text("Place data: Wikidata (CC0). Descriptions: Wikipedia (CC BY-SA 4.0), shown with attribution and a link.")
+                        .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
                 }.listRowBackground(Theme.surface)
             }
             .listRowBackground(Theme.surface)

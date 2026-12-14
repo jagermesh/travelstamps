@@ -4,7 +4,7 @@ import MapKit
 import CoreLocation
 
 /// The Map tab: the whole catalog (or only visited places) on a muted Apple map, clustered by `Catalog.mapItems`.
-/// MapKit loads its own tiles; the app makes no network requests and never asks for the user's location.
+/// MapKit loads its own tiles; the app makes no network requests. Location is requested only when the user taps the locate button.
 struct MapTabView: View {
     let catalog: Catalog
     @Environment(VisitStore.self) private var store
