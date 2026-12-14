@@ -271,6 +271,7 @@ struct InterestHiddenBaseTests {
                 case .newCountry(let c): return "country:\(c)"
                 case .award(let id): return "award:\(id)"
                 case .checkedIn(let id): return "checkin:\(id)"
+                case .tip(let id): return "tip:\(id)"
                 }
             }
         }

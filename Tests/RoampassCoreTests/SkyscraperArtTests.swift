@@ -190,10 +190,18 @@ struct SkyscraperArtTests {
         ("capital", "capital"), ("city", "metropolis"), ("cave", "cavern"), ("mountain", "peak"),
         ("state_park", "statepark"), ("provincial_park", "statepark"), ("regional_park", "statepark"),
         ("skyscraper", "skyscraper"),
+        // Round 4: landmark subtypes with their own art.
+        ("lighthouse", "lighthouse"), ("castle", "castle"), ("bridge", "bridge"), ("archaeological_site", "ruins"),
+        ("tower", "tower"), ("temple", "temple"), ("cathedral", "cathedral"), ("basilica", "cathedral"),
+        ("mosque", "mosque"), ("gate", "gate"),
     ]
 
-    static let unmappedSubtypes = ["bridge", "castle", "archaeological_site", "tower", "temple", "cathedral", "basilica", "mosque",
-                                   "gate", "lighthouse", "national_park", "landmark", "world_heritage", "", "x"]
+    /// Subtypes without an art-only category (they keep the biome art).
+    static let unmappedSubtypes = ["monument", "waterfall", "national_park", "landmark", "world_heritage", "nature_reserve", "", "x"]
+
+    /// The nine categories delivered in round 4 and the number of images the real registry must hold for each (at least 3).
+    static let round4Categories = ["lighthouse": 8, "castle": 7, "bridge": 9, "ruins": 8, "temple": 6, "tower": 5,
+                                   "cathedral": 4, "mosque": 3, "gate": 3]
 
     private func avail(_ category: String, _ climates: [Climate], variants: [Int] = [1, 2, 3]) -> [String: [Int]] {
         Dictionary(uniqueKeysWithValues: climates.map { ("\(category)_\($0.rawValue)", variants) })
@@ -339,5 +347,55 @@ struct SkyscraperArtTests {
             return r.biome != GenericArtChoice.pick(biome: p.biome.rawValue, climate: p.climate, placeID: p.id, available: available)?.biome
         }
         #expect(wrong.isEmpty, "unmapped subtype places not on their biome art: \(wrong.prefix(5).map { $0.id })")
+    }
+
+    @Test func theNineRound4CategoriesHaveTheirImagesInTheRealRegistry() throws {
+        let available = try registry()
+        for (category, expected) in Self.round4Categories {
+            let count = available.filter { $0.key.hasPrefix("\(category)_") }.values.reduce(0) { $0 + $1.count }
+            #expect(count >= 3, "\(category): \(count) images")
+            #expect(count == expected, "\(category): registry holds \(count), delivered \(expected)")
+            #expect(GenericArtChoice.knownCategories.contains(category))
+        }
+        #expect(Set(Self.subtypeCategories.map(\.1)).isSuperset(of: Set(Self.round4Categories.keys)))
+    }
+
+    @Test func everyNewSubtypeHasRealCatalogPlacesAndTheyAllPickTheirCategory() throws {
+        let catalog = try CatalogDataTests.load()
+        let available = try registry()
+        let newSubtypes = ["lighthouse", "castle", "bridge", "archaeological_site", "tower", "temple", "cathedral", "basilica", "mosque", "gate"]
+        var counts: [String: Int] = [:]
+        for subtype in newSubtypes {
+            let places = catalog.places.filter { !$0.retired && $0.subtype == subtype }.sorted { $0.id < $1.id }
+            counts[subtype] = places.count
+            #expect(!places.isEmpty, "no catalog place with subtype \(subtype)")
+            let category = try #require(GenericArtChoice.category(forSubtype: subtype), "unmapped: \(subtype)")
+            for p in places {
+                let r = try #require(GenericArtChoice.pick(for: p, available: available), "no art for \(p.id)")
+                #expect(r.biome == category, "\(p.id) (\(subtype)) got \(r.biome), want \(category)")
+                let again = GenericArtChoice.pick(for: p, available: available)
+                #expect(r == again, "deterministic for \(p.id)")
+            }
+        }
+        // Reference counts of the current catalog (non-retired): a drop means places lost their subtype.
+        #expect((counts["lighthouse"] ?? 0) >= 40 && (counts["castle"] ?? 0) >= 150 && (counts["bridge"] ?? 0) >= 100)
+        #expect((counts["archaeological_site"] ?? 0) >= 120 && (counts["tower"] ?? 0) >= 30 && (counts["temple"] ?? 0) >= 30)
+        #expect((counts["cathedral"] ?? 0) >= 1 && (counts["basilica"] ?? 0) >= 1 && (counts["mosque"] ?? 0) >= 10 && (counts["gate"] ?? 0) >= 10)
+    }
+
+    @Test func olderMappingsStillBehaveWithTheNewCategoriesPresent() throws {
+        let available = try registry()
+        func pick(_ subtype: String, biome: String = "city", lat: Double = 40) throws -> GenericArtChoice? {
+            GenericArtChoice.pick(for: try place("wd:Q42", subtype: subtype, biome: biome, lat: lat), available: available)
+        }
+        #expect(try pick("beach", biome: "coast")?.biome == "beach")
+        #expect(try pick("capital")?.biome == "capital")
+        #expect(try pick("city")?.biome == "metropolis")
+        #expect(try pick("mountain", biome: "mountain")?.biome == "peak")
+        #expect(try pick("skyscraper")?.biome == "skyscraper")
+        #expect(try pick("cave", biome: "cave")?.biome == "cavern")
+        #expect(try pick("state_park", biome: "forest")?.biome == "statepark")
+        // Unmapped subtypes keep their biome.
+        #expect(try pick("national_park", biome: "forest")?.biome == "forest")
     }
 }

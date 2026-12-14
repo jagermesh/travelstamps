@@ -3,21 +3,37 @@ import SwiftUI
 /// Art as a full-bleed background under the card scrim; shared by the map card and the Journey compact card.
 struct PlateBackground: View {
     let place: Place
-    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         ZStack {
             PlaceArtwork(place: place, visit: nil, style: .card)
-            // The top third stays clear so the picture reads. Dark: a navy veil with ink text. Light: a darker navy band
-            // anchored at the bottom with white text (a pale veil fogs the art and leaves the text low in contrast).
-            LinearGradient(stops: scheme == .dark
-                           ? [.init(color: .clear, location: 0.0), .init(color: .clear, location: 0.25),
-                              .init(color: Theme.cardScrim.opacity(0.5), location: 0.5), .init(color: Theme.cardScrim.opacity(0.8), location: 1)]
-                           : [.init(color: .clear, location: 0.0), .init(color: .clear, location: 0.3),
-                              .init(color: Theme.ink.opacity(0.62), location: 0.58), .init(color: Theme.ink.opacity(0.9), location: 1)],
-                           startPoint: .top, endPoint: .bottom)
+            PlateScrim()
         }
     }
+}
+
+/// The bottom-anchored scrim of every plate (place cards and tip cards); see `PlateText` for the text colours.
+struct PlateScrim: View {
+    /// Anchor the veil at the bottom-right corner (diagonal) instead of the bottom edge (tip cards, text in the corner).
+    var trailing = false
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        // The top third stays clear so the picture reads. Dark: a navy veil with ink text. Light: a darker navy band
+        // anchored at the bottom with white text (a pale veil fogs the art and leaves the text low in contrast).
+        LinearGradient(stops: scheme == .dark
+                       ? [.init(color: .clear, location: 0.0), .init(color: .clear, location: 0.25),
+                          .init(color: Theme.cardScrim.opacity(0.5), location: 0.5), .init(color: Theme.cardScrim.opacity(0.8), location: 1)]
+                       : [.init(color: .clear, location: 0.0), .init(color: .clear, location: 0.3),
+                          .init(color: Theme.ink.opacity(0.62), location: 0.58), .init(color: Theme.ink.opacity(0.9), location: 1)],
+                       startPoint: trailing ? .topLeading : .top, endPoint: trailing ? .bottomTrailing : .bottom)
+    }
+}
+
+/// Title colour on `PlateScrim`: ink on the dark veil, white on the light-mode band.
+extension ColorScheme {
+    var plateTitleColor: Color { self == .dark ? Theme.ink : .white }
+    var plateShadow: Color { self == .dark ? Theme.cardScrim.opacity(0.9) : Theme.ink.opacity(0.6) }
 }
 
 /// Group label with its coloured dot, place name and a location line; shared by the map card and the compact card.
@@ -38,7 +54,6 @@ struct PlateText: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 6) {
-                Circle().fill(place.typeColor).frame(width: 7, height: 7)
                 Text(place.typeLabel.uppercased())
                     .font(.caption2.weight(.bold)).tracking(0.8).foregroundStyle(Theme.ink)
                     .lineLimit(1)
@@ -109,12 +124,9 @@ struct PlaceMapCard: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
         }
-        .overlay(alignment: .topLeading) {
-            if visit?.checkedInAt != nil { CheckedInMarker().padding(10) }
-        }
         .overlay(alignment: .topTrailing) {
             if !stamped {
-                VisitChip(placeName: place.name, visited: visit != nil, onMark: onMark, onRemove: onRemove)
+                VisitChip(placeName: place.name, visited: visit != nil, checkedIn: visit?.checkedInAt != nil, onMark: onMark, onRemove: onRemove)
                     .id(place.id)
             }
         }

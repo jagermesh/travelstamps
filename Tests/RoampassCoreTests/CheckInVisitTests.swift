@@ -82,18 +82,21 @@ struct CheckInVisitTests {
         let plain = (1...6).map { A.visit("p\($0)", day: Double($0)) }
         var checked = plain
         for i in checked.indices where i % 2 == 0 { checked[i].checkedInAt = t(Double(i) + 100) }
-        #expect(A.snapshot(Awards.compute(visits: plain, catalog: c, homeCountry: "US"))
-                == A.snapshot(Awards.compute(visits: checked, catalog: c, homeCountry: "US")))
+        // Check-ins only feed the check-in series; every other series is identical.
+        let otherSeries: ([AwardSeriesResult]) -> [AwardSeriesResult] = { $0.filter { $0.series != .checkIns } }
+        #expect(A.snapshot(otherSeries(Awards.compute(visits: plain, catalog: c, homeCountry: "US")))
+                == A.snapshot(otherSeries(Awards.compute(visits: checked, catalog: c, homeCountry: "US"))))
         #expect(Progress.summary(catalog: c, visits: plain, scope: .global, homeCountry: "US")
                 == Progress.summary(catalog: c, visits: checked, scope: .global, homeCountry: "US"))
         // The journal only gains the checkin:* events; everything else is identical.
         let jp = ActivityJournal.build(visits: plain, catalog: c, homeCountry: "US")
         let jc = ActivityJournal.build(visits: checked, catalog: c, homeCountry: "US")
-        let rest = jc.filter { !$0.id.hasPrefix("checkin:") }
+        let rest = jc.filter { !$0.id.hasPrefix("checkin:") && !$0.id.hasPrefix("award:checkins.") }
         #expect(rest.map(\.id) == jp.map(\.id) && rest.map(\.date) == jp.map(\.date))
         let expected = checked.filter { $0.checkedInAt != nil }.map { "checkin:\($0.placeID)" }
         #expect(jc.filter { $0.id.hasPrefix("checkin:") }.map(\.id).sorted() == expected.sorted())
-        #expect(jp.count + expected.count == jc.count)
+        #expect(jc.filter { $0.id.hasPrefix("award:checkins.") }.map(\.id) == ["award:checkins.1"], "three check-ins: the first check-in medal")
+        #expect(jp.count + expected.count + 1 == jc.count)
     }
 
     // MARK: Journal: a separate "checked in" event
@@ -105,6 +108,7 @@ struct CheckInVisitTests {
         case .newCountry(let code): return "country:\(code)"
         case .award(let id): return "award:\(id)"
         case .checkedIn(let id): return "checkin:\(id)"
+        case .tip(let id): return "tip:\(id)"
         }
     }
 
@@ -121,7 +125,7 @@ struct CheckInVisitTests {
         #expect(events.first { $0.id == "checkin:p2" }?.id == "checkin:p2")
         // No marker on the visited event any more: it is identical with and without the check-in.
         let plain = ActivityJournal.build(visits: (1...4).map { A.visit("p\($0)", day: Double($0)) }, catalog: c, homeCountry: "US")
-        #expect(events.filter { !label($0).hasPrefix("checkin:") }.map(\.id) == plain.map(\.id))
+        #expect(events.filter { !label($0).hasPrefix("checkin:") && !$0.id.hasPrefix("award:checkins.") }.map(\.id) == plain.map(\.id))
     }
 
     @Test func aVisitWithoutCheckedInAtOnlyProducesTheVisitedEvent() throws {
@@ -217,7 +221,8 @@ struct CheckInVisitTests {
         var v = (1...6).map { A.visit("p\($0)", day: Double($0)) }
         let plain = ActivityJournal.build(visits: v, catalog: c, homeCountry: "US").filter { !$0.id.hasPrefix("checkin:") }
         v[3].checkedInAt = A.date(50)
-        let with = ActivityJournal.build(visits: v, catalog: c, homeCountry: "US").filter { !$0.id.hasPrefix("checkin:") }
+        let with = ActivityJournal.build(visits: v, catalog: c, homeCountry: "US")
+            .filter { !$0.id.hasPrefix("checkin:") && !$0.id.hasPrefix("award:checkins.") }
         #expect(with.map(\.id) == plain.map(\.id) && with.map(\.date) == plain.map(\.date))
     }
 }

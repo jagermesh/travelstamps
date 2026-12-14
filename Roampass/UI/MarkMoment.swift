@@ -10,6 +10,8 @@ struct MilestoneBanner: Identifiable, Equatable {
     let tint: Color
     let title: String
     let subtitle: String
+    /// Set for an award notice (title "Badge earned", the line below is the badge name); nil for a milestone notice.
+    var award: Award? = nil
 }
 
 @MainActor @Observable
@@ -19,6 +21,9 @@ final class MarkMoment {
     private(set) var stampedPlaceID: String?
     private(set) var banners: [MilestoneBanner] = []
     private var task: Task<Void, Never>?
+    /// True while a finger is on a notice: the dismiss timer pauses.
+    private var touching = false
+    func setTouching(_ value: Bool) { touching = value }
 
     /// Marks the place and starts the moment. `visitedBefore` must be the visited ids from before this call,
     /// so the new place is not counted in its own milestones.
@@ -29,21 +34,55 @@ final class MarkMoment {
         if checkedIn { store.checkIn(placeID: place.id) } else { store.markVisited(placeID: place.id) }
         guard isNew || checkedIn else { return }
         var lines: [MilestoneBanner] = []
+        var awards: [Award] = []
         if isNew {
             if stamp { stampedPlaceID = place.id }
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            lines = Self.banners(for: milestones, catalog: catalog)
+            // Badges earned by this very mark: compared by award id before and after (dates do not change ids).
+            let earned = Self.newAwards(before: visitedBefore, adding: place.id, catalog: catalog, home: home)
+            lines = Self.banners(for: milestones, catalog: catalog, dropPlaceCount: earned.contains { $0.series == .places })
+            awards = earned
         }
         if checkedIn && announceCheckIn {
-            lines.insert(.init(icon: "location.fill", tint: Theme.bannerBlue, title: "Checked in at \(place.name)",
-                               subtitle: isNew ? "Added to your passport" : "Visit confirmed"), at: 0)
+            lines.insert(.init(icon: "location.fill", tint: Theme.bannerBlue, title: "Checked in",
+                               subtitle: isNew ? "\(place.name) \u{00B7} added to your passport" : place.name), at: 0)
         }
-        show(lines)
+        // Short notices first, then the medal cards; never more than three in one action.
+        show(Array((lines + awards.map(Self.awardBanner)).prefix(3)))
     }
 
     /// A quiet one-line message in the banner style (no stamp, no milestones).
     func say(icon: String, title: String, subtitle: String) {
         show([.init(icon: icon, tint: Theme.bannerBlue, title: title, subtitle: subtitle)])
+    }
+
+    /// An award notice (the medal card): the badge, its title and what it means.
+    func announce(award: Award) { show([Self.awardBanner(award)]) }
+
+    static func awardBanner(_ award: Award) -> MilestoneBanner {
+        .init(icon: award.symbol, tint: award.tint, title: "Badge earned", subtitle: award.title, award: award)
+    }
+
+    /// Award ids in `after` that are not in `before`, in series order and highest threshold first within a series; at most two.
+    /// Pure: the whole diff logic of the live award notices.
+    static func newlyEarned(before: Set<String>, after: [AwardSeriesResult], limit: Int = 2) -> [Award] {
+        var fresh: [Award] = []
+        for series in after {
+            fresh += series.earned.filter { !before.contains($0.id) }.reversed()
+        }
+        return Array(fresh.prefix(limit))
+    }
+
+    /// The awards that marking `placeID` earns on top of `visitedBefore`. Awards depend on the visited places only (dates move
+    /// an earned date, never an id), so the sets are built from ids; about a millisecond for hundreds of visits.
+    static func newAwards(before visitedBefore: Set<String>, adding placeID: String, catalog: Catalog, home: String) -> [Award] {
+        func results(_ ids: Set<String>) -> [AwardSeriesResult] {
+            let now = Date()
+            let visits = ids.map { Visit(id: UUID(), placeID: $0, visitedAt: now, note: "", inscription: "", stampSeed: 0, createdAt: now, updatedAt: now) }
+            return Awards.compute(visits: visits, catalog: catalog, homeCountry: home)
+        }
+        let before = Set(results(visitedBefore).flatMap(\.earned).map(\.id))
+        return newlyEarned(before: before, after: results(visitedBefore.union([placeID])))
     }
 
     /// The visit was removed: the stamp fades out (the owner animates on this change) and banners go.
@@ -56,9 +95,9 @@ final class MarkMoment {
     /// The stamp moment is over (another place was selected); the card shows only the Visited badge again.
     func endStamp() { stampedPlaceID = nil }
 
+    /// Dismisses the notice on screen; the next one in the queue follows.
     func dismissBanners() {
         guard !banners.isEmpty else { return }
-        task?.cancel()
         withAnimation(.easeIn(duration: 0.25)) { banners = [] }
     }
 
@@ -69,6 +108,8 @@ final class MarkMoment {
         stampedPlaceID = nil
     }
 
+    /// Notices show one at a time, in the order given, each for 5 seconds (medals included). The timer pauses while the
+    /// notice is touched and never runs out with VoiceOver on (the user dismisses it); a dismissal moves on to the next.
     private func show(_ lines: [MilestoneBanner]) {
         task?.cancel()
         withAnimation(.easeIn(duration: 0.2)) { banners = [] }
@@ -76,36 +117,47 @@ final class MarkMoment {
         UIAccessibility.post(notification: .announcement,
                              argument: lines.map { "\($0.title). \($0.subtitle)" }.joined(separator: ". "))
         task = Task { [weak self] in
-            // Staggered entrance, 0.15 s apart; a short pause lets a previous banner leave first.
-            try? await Task.sleep(for: .milliseconds(120))
+            // A short pause lets a previous notice leave first.
+            try? await Task.sleep(for: .milliseconds(150))
             for line in lines {
                 guard !Task.isCancelled, let self else { return }
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { self.banners.append(line) }
-                try? await Task.sleep(for: .milliseconds(150))
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { self.banners = [line] }
+                var elapsed = 0.0
+                while elapsed < Self.noticeDuration {
+                    try? await Task.sleep(for: .milliseconds(100))
+                    guard !Task.isCancelled else { return }
+                    if self.banners.isEmpty { break }          // dismissed by the user
+                    if self.touching { continue }
+                    if UIAccessibility.isVoiceOverRunning { elapsed = 0; continue }
+                    elapsed += 0.1
+                }
+                if !self.banners.isEmpty { withAnimation(.easeIn(duration: 0.3)) { self.banners = [] } }
+                try? await Task.sleep(for: .milliseconds(350))
             }
-            try? await Task.sleep(for: .seconds(6))
-            guard !Task.isCancelled else { return }
-            withAnimation(.easeIn(duration: 0.3)) { self?.banners = [] }
         }
     }
 
+    /// How long one notice stays, in seconds.
+    static let noticeDuration = 5.0
+
     /// New country first, then first stamp, then the place count; at most two are shown.
-    static func banners(for milestones: [VisitMilestone], catalog: Catalog) -> [MilestoneBanner] {
+    static func banners(for milestones: [VisitMilestone], catalog: Catalog, dropPlaceCount: Bool = false) -> [MilestoneBanner] {
         let gold = Theme.bannerGold
         let blue = Theme.bannerBlue
         var lines: [MilestoneBanner] = []
         for m in milestones {
             if case let .newCountry(code, ordinal) = m {
-                lines.append(.init(icon: "globe.europe.africa.fill", tint: blue, title: "New country!",
+                lines.append(.init(icon: "flag.fill", tint: blue, title: "New country!",
                                    subtitle: "\(catalog.profile(for: code)?.name ?? code) \u{00B7} country #\(ordinal)"))
             }
         }
         for m in milestones {
             switch m {
             case .firstStampEver:
-                lines.append(.init(icon: "sparkles", tint: gold, title: "Your first stamp!", subtitle: "Welcome to your passport"))
+                lines.append(.init(icon: "mappin", tint: gold, title: "Your first stamp!", subtitle: "Welcome to your passport"))
+            case .placeCount where dropPlaceCount: break
             case let .placeCount(n):
-                lines.append(.init(icon: "star.fill", tint: gold, title: "\(n) places visited", subtitle: "Keep exploring"))
+                lines.append(.init(icon: "mappin", tint: gold, title: "\(n) places visited", subtitle: "Keep exploring"))
             case .newCountry: break
             }
         }
@@ -113,17 +165,25 @@ final class MarkMoment {
     }
 }
 
-/// Notification-style banners that drop in from the top edge. Solid dark navy in both appearances.
+/// Notices that drop in from the top edge, one at a time: a soft card for short milestones, a medal card for awards.
+/// Tap or swipe up dismisses.
 struct MilestoneBanners: View {
     let moment: MarkMoment
-    /// `.bottom` keeps the banners clear of the header buttons of root screens (they sit above the tab bar).
     var edge: Edge = .top
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(spacing: 8) {
             ForEach(moment.banners) { banner in
-                row(banner)
+                card(banner)
+                    .shadow(color: scheme == .dark ? .black.opacity(0.45) : Theme.ink.opacity(0.16), radius: 18, y: 6)
+                    // Announced on appearance; reachable (to dismiss) only when VoiceOver is running.
+                    .accessibilityHidden(!UIAccessibility.isVoiceOverRunning)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityHint("Double tap to dismiss")
+                    .accessibilityAddTraits(.isButton)
                     .transition(reduceMotion ? .opacity : .move(edge: edge).combined(with: .opacity))
             }
         }
@@ -132,29 +192,41 @@ struct MilestoneBanners: View {
         .contentShape(Rectangle())
         .allowsHitTesting(!moment.banners.isEmpty)
         .onTapGesture { moment.dismissBanners() }
-        .gesture(DragGesture(minimumDistance: 8).onEnded { if $0.translation.height < -8 { moment.dismissBanners() } })
+        .simultaneousGesture(DragGesture(minimumDistance: 0)
+            .onChanged { _ in moment.setTouching(true) }
+            .onEnded { value in
+                moment.setTouching(false)
+                if value.translation.height < -8 { moment.dismissBanners() }
+            })
     }
 
-    private func row(_ b: MilestoneBanner) -> some View {
-        HStack(spacing: 12) {
+    /// The one notice for every kind (frosted glass): a 40 pt circle at the left with a tinted fill holding the symbol (the
+    /// badge symbol in its series tint for awards, mappin / flag.fill / location.fill in the accent colour for milestones),
+    /// then a bold title and one secondary line, each on one line. One fixed height for all kinds, so the queue never jumps;
+    /// at accessibility sizes every kind grows the same way (text wraps, the card gets taller). No border.
+    private func card(_ b: MilestoneBanner) -> some View {
+        let large = dynamicTypeSize >= .accessibility1
+        let tint = b.award != nil ? b.tint : Theme.accent
+        return HStack(spacing: 12) {
             Image(systemName: b.icon)
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(b.tint)
-                .frame(width: 36, height: 36)
-                .background(b.tint.opacity(0.18), in: Circle())
+                .font(.system(size: 17, weight: .semibold)).foregroundStyle(tint)
+                .frame(width: 40, height: 40).background(tint.opacity(0.2), in: Circle())
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(b.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
-                Text(b.subtitle).font(.system(size: 13)).foregroundStyle(.white.opacity(0.72))
+                Text(b.title).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.ink)
+                Text(b.subtitle).font(.system(size: 13)).foregroundStyle(Theme.slate)
             }
+            .lineLimit(large ? nil : 1)
+            .fixedSize(horizontal: false, vertical: large)
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, 12).padding(.vertical, 10)
-        .background(Theme.bannerSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.bannerBlue, lineWidth: 1))
-        .shadow(color: .black.opacity(0.3), radius: 10, y: 4)
-        .accessibilityHidden(true)
+        .padding(.horizontal, 14).padding(.vertical, 10)
+        .frame(maxWidth: .infinity, minHeight: Self.cardHeight, maxHeight: large ? nil : Self.cardHeight, alignment: .leading)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
+
+    private static let cardHeight: CGFloat = 60
 }
 
 /// A real passport stamp (same look as the Passport pages) pressing onto a picture.

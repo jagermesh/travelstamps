@@ -12,6 +12,8 @@ struct Catalog: Sendable {
     let countries: [CountryProfile]
     private let index: [String: Place]
     private let lookup: CatalogLookup
+    /// Award totals derived from the whole catalog, computed once per catalog (shared by copies of the struct).
+    private let totals = AwardTotalsCache()
 
     private struct Payload: Decodable {
         let places: [Place]
@@ -43,6 +45,12 @@ struct Catalog: Sendable {
     private static func isValid(_ code: String) -> Bool {
         code.utf8.count == 2 && code.utf8.allSatisfy { $0 >= 65 && $0 <= 90 }
     }
+
+    /// Non-retired places per interest (any featured flag). Computed once.
+    func interestTotals() -> [Interest: Int] { totals.interestTotals(places) }
+
+    /// Distinct `primaryCountry(home:)` codes of the non-retired places. Computed once per `home`.
+    func countryTotal(home: String) -> Int { totals.countryTotal(places, home: home) }
 
     /// Lookup by ID; includes retired places so old visits still resolve.
     func place(id: String) -> Place? { index[id] }
@@ -128,5 +136,30 @@ enum HomeCountry {
         if let region = regionIdentifier?.uppercased(), catalog.profile(for: region) != nil { return region }
         if catalog.profile(for: "US") != nil { return "US" }
         return catalog.countries.first?.countryCode ?? "US"
+    }
+}
+
+/// Lock-protected memo of the catalog-wide award totals (the catalog never changes after decoding).
+final class AwardTotalsCache: @unchecked Sendable {
+    private let lock = NSLock()
+    private var interests: [Interest: Int]?
+    private var countries: [String: Int] = [:]
+
+    func interestTotals(_ places: [Place]) -> [Interest: Int] {
+        lock.lock(); defer { lock.unlock() }
+        if let interests { return interests }
+        var t: [Interest: Int] = [:]
+        for p in places where !p.retired { for i in p.interests { t[i, default: 0] += 1 } }
+        interests = t
+        return t
+    }
+
+    func countryTotal(_ places: [Place], home: String) -> Int {
+        lock.lock(); defer { lock.unlock() }
+        if let n = countries[home] { return n }
+        var codes = Set<String>()
+        for p in places where !p.retired { if let c = p.primaryCountry(home: home) { codes.insert(c) } }
+        countries[home] = codes.count
+        return codes.count
     }
 }

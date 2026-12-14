@@ -55,18 +55,20 @@ struct AwardsTests {
 
     @Test func emptyVisitsEarnNothingAndPointAtTheFirstMedals() throws {
         let r = try compute([], [A.Spec("a")])
-        // Four base series, then one series per interest (always, whatever is enabled in Settings).
-        #expect(r.map(\.series) == [.places, .countries, .continents, .firsts]
+        // Six base series, then one series per interest (always, whatever is enabled in Settings).
+        #expect(r.map(\.series) == [.places, .checkIns, .countries, .continents, .firsts, .curiosity]
                 + Array(repeating: AwardSeries.interest, count: Interest.allCases.count))
         #expect(r.compactMap(\.interest) == Interest.allCases)
-        #expect(AwardSeries.allCases == [.places, .countries, .continents, .firsts, .interest])
+        #expect(AwardSeries.allCases == [.places, .checkIns, .countries, .continents, .firsts, .curiosity, .interest, .supporter])
         #expect(r.allSatisfy { $0.earned.isEmpty })
         let next = r.map(\.next)
-        #expect(next.map { $0?.id } == ["places.1", "countries.3", "continents.next", "firsts.nationalParks"]
-                + Interest.allCases.map { "interest.\($0.rawValue).1" })
+        // The catalog has one country, so only the completion medal exists for countries; no interest has a place, so
+        // the interest series have no medal at all.
+        #expect(next.prefix(6).map { $0?.id } == ["places.1", "checkins.1", "countries.all", "continents.next", "firsts.nationalParks", "curiosity.next"])
+        #expect(next.dropFirst(6).allSatisfy { $0 == nil })
         #expect(next.allSatisfy { $0?.earnedAt == nil })
-        #expect(next.map { $0?.progress.current } == Array(repeating: 0, count: next.count))
-        #expect(next.map { $0?.progress.target } == [1, 3, 6, 1] + Array(repeating: 1, count: Interest.allCases.count))
+        #expect(next.prefix(6).map { $0?.progress.current } == Array(repeating: 0, count: 6))
+        #expect(next.prefix(6).map { $0?.progress.target } == [1, 1, 1, 6, 1, 19])
     }
 
     // MARK: Places
@@ -184,22 +186,23 @@ struct AwardsTests {
         var visits = (0..<7).map { A.visit("c\($0)", day: Double($0 + 1)) }
         visits.append(A.visit("c0b", day: 0.5))
         let countries = try A.series(try compute(visits, specs), .countries)
-        #expect(countries.earned.map(\.id) == ["countries.3", "countries.5"])
-        #expect(countries.earned.map(\.earnedAt) == [A.date(3), A.date(5)])
-        #expect(countries.next?.id == "countries.10")
-        #expect(countries.next?.progress.current == 7 && countries.next?.progress.target == 10)
+        // The catalog has 7 countries: thresholds 3 and 5 are below it, then the completion medal.
+        #expect(countries.earned.map(\.id) == ["countries.3", "countries.5", "countries.all"])
+        #expect(countries.earned.map(\.earnedAt) == [A.date(3), A.date(5), A.date(7)])
+        #expect(countries.next == nil)
     }
 
     @Test func twoCountriesAreNotEnoughForTheFirstCountryMedal() throws {
         let countries = try A.series(try compute([A.visit("c0", day: 1), A.visit("c1", day: 2)], countrySpecs(3)), .countries)
+        // Three countries in the catalog: 3 is not below it, so only the completion medal exists.
         #expect(countries.earned.isEmpty)
-        #expect(countries.next?.id == "countries.3" && countries.next?.progress.current == 2)
+        #expect(countries.next?.id == "countries.all" && countries.next?.progress.current == 2 && countries.next?.progress.target == 3)
     }
 
     @Test func fiftyCountriesEarnEverythingAndLeaveNoNext() throws {
         let visits = (0..<50).map { A.visit("c\($0)", day: Double($0 + 1)) }
         let countries = try A.series(try compute(visits, countrySpecs(50)), .countries)
-        #expect(countries.earned.map(\.id) == ["countries.3", "countries.5", "countries.10", "countries.25", "countries.50"])
+        #expect(countries.earned.map(\.id) == ["countries.3", "countries.5", "countries.10", "countries.25", "countries.all"])
         #expect(countries.earned.last?.earnedAt == A.date(50))
         #expect(countries.next == nil)
     }
@@ -230,8 +233,9 @@ struct AwardsTests {
         let specs = codes.enumerated().map { A.Spec("k\($0.offset)", [$0.element]) }
         let visits = codes.indices.map { A.visit("k\($0)", day: Double($0 + 1)) }
         let c = try A.series(try compute(visits, specs), .continents)
-        #expect(c.earned.map(\.id) == ["africa", "asia", "europe", "northAmerica", "oceania", "southAmerica"]
+        #expect(c.earned.map(\.id).filter { $0 != "continents.all" } == ["africa", "asia", "europe", "northAmerica", "oceania", "southAmerica"]
                     .map { "continents.\($0)" })
+        #expect(c.earned.last?.id == "continents.all" || c.earned.contains { $0.id == "continents.all" })
         #expect(c.next == nil)
     }
 
@@ -254,7 +258,7 @@ struct AwardsTests {
         let specs = codes.enumerated().map { A.Spec("k\($0.offset)", [$0.element]) }
         let visits = codes.indices.map { A.visit("k\($0)", day: Double($0 + 1)) }
         let all = try A.series(try compute(visits, specs), .continents)
-        #expect(all.earned.count == 6)
+        #expect(all.earned.count == 7, "six continents plus the completion medal")
         #expect(!all.earned.contains { $0.id == "continents.antarctica" })
         #expect(all.next == nil)
     }
@@ -303,20 +307,25 @@ struct AwardsTests {
         let specs = [A.Spec("niagara", ["CA", "US"]), A.Spec("u1", ["US"])]
         let visitsOne = [A.visit("niagara", day: 1)]
         let us = try compute(visitsOne, specs, home: "US"), ca = try compute(visitsOne, specs, home: "CA")
-        #expect(A.snapshot(us) == A.snapshot(ca))     // one place: same countries count, continents, firsts
+        // One place: continents, firsts and places agree. The country completion differs (the catalog has 1 country with
+        // home US and 2 with home CA), so only the countries series is compared separately.
+        for s in AwardSeries.allCases where s != .countries {
+            #expect(A.snapshot(us.filter { $0.series == s }) == A.snapshot(ca.filter { $0.series == s }), "\(s)")
+        }
         // With a second US place the number of distinct primary countries differs.
         let visitsTwo = [A.visit("niagara", day: 1), A.visit("u1", day: 2)]
         let usTwo = try A.series(try compute(visitsTwo, specs, home: "US"), .countries)
         let caTwo = try A.series(try compute(visitsTwo, specs, home: "CA"), .countries)
-        #expect(usTwo.next?.progress.current == 1)
-        #expect(caTwo.next?.progress.current == 2)
+        #expect(usTwo.earned.map(\.id) == ["countries.all"] && usTwo.earned.first?.progress.target == 1)   // one primary country
+        #expect(caTwo.earned.map(\.id) == ["countries.all"] && caTwo.earned.first?.progress.target == 2)   // two primary countries
         #expect(try A.series(try compute(visitsTwo, specs, home: "US"), .continents).earned.map(\.id) == ["continents.northAmerica"])
     }
 
     @Test func placesWithoutCountryCodesCountAsPlacesOnly() throws {
         let r = try compute([A.visit("none", day: 1)], [A.Spec("none", [])])
         #expect(try A.series(r, .places).earned.map(\.id) == ["places.1"])
-        #expect(try A.series(r, .countries).next?.progress.current == 0)
+        let countries = try A.series(r, .countries)
+        #expect(countries.earned.isEmpty && countries.next == nil, "no country in the catalog: no country medal at all")
         #expect(try A.series(r, .continents).earned.isEmpty)
         #expect(try A.series(r, .firsts).earned.map(\.id) == ["firsts.nationalParks"])
     }

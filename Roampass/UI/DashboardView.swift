@@ -146,24 +146,24 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: 12) {
             if dynamicTypeSize < .accessibility1 {
                 HStack(spacing: 0) {
-                    stat(snap.places, "Places", accessibility: "\(snap.places.formatted()) places visited")
+                    stat(snap.places, "Places", accessibility: "\(snap.places.formatted()) \(snap.places == 1 ? "place" : "places") visited")
                     Divider().frame(height: 44)
-                    stat(snap.countries, "Countries", accessibility: "\(snap.countries.formatted()) countries visited")
+                    stat(snap.countries, "Countries", accessibility: "\(snap.countries.formatted()) \(snap.countries == 1 ? "country" : "countries") visited")
                     Divider().frame(height: 44)
-                    stat(snap.continents, "Continents", accessibility: "\(snap.continents.formatted()) continents visited")
+                    stat(snap.continents, "Continents", accessibility: "\(snap.continents.formatted()) \(snap.continents == 1 ? "continent" : "continents") visited")
                 }
             } else {
                 VStack(spacing: 10) {
-                    stat(snap.places, "Places", accessibility: "\(snap.places.formatted()) places visited")
-                    stat(snap.countries, "Countries", accessibility: "\(snap.countries.formatted()) countries visited")
-                    stat(snap.continents, "Continents", accessibility: "\(snap.continents.formatted()) continents visited")
+                    stat(snap.places, "Places", accessibility: "\(snap.places.formatted()) \(snap.places == 1 ? "place" : "places") visited")
+                    stat(snap.countries, "Countries", accessibility: "\(snap.countries.formatted()) \(snap.countries == 1 ? "country" : "countries") visited")
+                    stat(snap.continents, "Continents", accessibility: "\(snap.continents.formatted()) \(snap.continents == 1 ? "continent" : "continents") visited")
                 }
             }
             ProgressBar(value: Double(snap.summary.visited), total: Double(snap.summary.total), tint: Theme.accent)
             Text("\(snap.summary.visited) of \(snap.summary.total) places explored")
                 .font(.caption).foregroundStyle(Theme.slate)
             if snap.summary.extraVisited > 0 {
-                Text("+\(snap.summary.extraVisited) more places outside the main list")
+                Text("+\(snap.summary.extraVisited) more \(snap.summary.extraVisited == 1 ? "place" : "places") outside the main list")
                     .font(.caption2).foregroundStyle(Theme.slate)
             }
         }

@@ -252,7 +252,8 @@ struct InterestMultiTests {
         let c = try manyCapitalCities(5)
         let events = ActivityJournal.build(visits: visits(5), catalog: c, homeCountry: "US", interests: [.capitals, .cities])
         let labels = Set(events.compactMap { e -> String? in if case .award(let id) = e.kind { return id } else { return nil } })
-        #expect(labels.isSuperset(of: ["interest.capitals.1", "interest.capitals.5", "interest.cities.1", "interest.cities.5"]))
+        // Five places carry both tags: 5 is the completion medal of each interest.
+        #expect(labels.isSuperset(of: ["interest.capitals.1", "interest.capitals.all", "interest.cities.1", "interest.cities.all"]))
         let off = ActivityJournal.build(visits: visits(5), catalog: c, homeCountry: "US", interests: [])
         #expect(off.map(\.id) == events.map(\.id), "the journal does not depend on the enabled interests")
     }

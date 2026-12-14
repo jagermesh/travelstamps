@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the app's compressed illustration copies from the print masters.
 
-Art/places/*.png and Art/generic/**/*.png (masters, never edited here) are written as HEIC
+Art/places/*.png, Art/generic/**/*.png and Art/tips/*.png (masters, never edited here) are written as HEIC
 (max width 1600 px, quality 80) to Roampass/Resources/PlaceArt/, mirroring the structure.
 Idempotent: outputs newer than their source are skipped; orphaned outputs are removed.
 Uses only the stdlib and macOS `sips`.
@@ -13,8 +13,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'Roampass/Resources/PlaceArt'
-SOURCES = [ROOT / 'Art/places', ROOT / 'Art/generic']
+SOURCES = [ROOT / 'Art/places', ROOT / 'Art/generic', ROOT / 'Art/tips']
 MAX_WIDTH, QUALITY = 1600, 80
+
+
+def max_width_for(src):
+    return MAX_WIDTH
 
 
 def sips(*args):
@@ -33,7 +37,7 @@ def main():
         if base.is_dir():
             for src in sorted(base.rglob('*.png')):
                 pairs[OUT / src.relative_to(ROOT / 'Art').with_suffix('.heic')] = src
-    # Layout in the bundle: PlaceArt/places/x.heic and PlaceArt/generic/... mirror Art/.
+    # Layout in the bundle: PlaceArt/places/, PlaceArt/generic/ and PlaceArt/tips/ mirror Art/.
     failures, converted, skipped = [], 0, 0
     for dst, src in pairs.items():
         if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
@@ -43,8 +47,9 @@ def main():
         tmp = dst.with_name(dst.stem + '.tmp.heic')
         src_width = width(src)
         args = ['-s', 'format', 'heic', '-s', 'formatOptions', QUALITY]
-        if src_width and src_width > MAX_WIDTH:
-            args += ['--resampleWidth', MAX_WIDTH]
+        limit = max_width_for(src)
+        if src_width and src_width > limit:
+            args += ['--resampleWidth', limit]
         result = sips(*args, src, '--out', tmp)
         if result.returncode != 0 or not tmp.exists():
             failures.append(f'{src}: {result.stderr.strip() or result.stdout.strip()}')

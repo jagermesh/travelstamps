@@ -268,7 +268,7 @@ extension PlaceGroup {
         case .cities: return "building.2.crop.circle"
         case .beaches: return "beach.umbrella"
         case .skiResorts: return "figure.skiing.downhill"
-        case .sacredPlaces: return "moon.stars"
+        case .sacredPlaces: return "sun.max"
         case .airports: return "airplane"
         case .entertainmentParks: return "ticket"
         case .zoosAndGardens: return "hare"

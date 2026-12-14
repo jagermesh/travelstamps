@@ -6,6 +6,7 @@ struct RootView: View {
     @Environment(CatalogLoader.self) private var loader
     @Environment(AppSettings.self) private var settings
     @Environment(VisitStore.self) private var store
+    @Environment(TipLedger.self) private var tipLedger
 
     var body: some View {
         Group {
@@ -36,6 +37,9 @@ struct RootView: View {
             settings.persistence = setup.mode
             settings.fallbackReason = setup.fallbackReason
             if case .loading = loader.state { await loader.load() }
+            #if DEBUG
+            if case .loaded(let catalog) = loader.state { DemoData.seedIfRequested(store: store, settings: settings, tips: tipLedger, catalog: catalog) }
+            #endif
         }
     }
 }
@@ -49,6 +53,18 @@ final class AppRouter {
     var pendingGroup: (group: PlaceGroup, scope: Scope, home: String)?
     /// Set by Explore's "Customize": Settings scrolls to the Interests section when it opens.
     var settingsScrollsToInterests = false
+
+    #if DEBUG
+    /// Screenshot helper (debug builds only): `-RoampassTab journey|progress|awards` opens that tab.
+    init() {
+        switch UserDefaults.standard.string(forKey: "RoampassTab") {
+        case "journey": tab = .journey
+        case "progress": tab = .progress
+        case "awards": tab = .awards
+        default: break
+        }
+    }
+    #endif
 
     func openInExplore(_ group: PlaceGroup, scope: Scope, home: String) {
         pendingGroup = (group, scope, home)
@@ -84,7 +100,7 @@ struct MainTabs: View {
         .environment(\.openSettings, { showingSettings = true })
         .environment(listingMoment)
         .environment(router)
-        .overlay(alignment: .bottom) { MilestoneBanners(moment: listingMoment, edge: .bottom) }
+        .overlay(alignment: .top) { MilestoneBanners(moment: listingMoment) }
         // A sheet inherits the environment of where it is attached, not of modifiers applied inside it: pass the router explicitly.
         .sheet(isPresented: $showingSettings) { SettingsView(catalog: catalog).environment(router) }
         .onAppear { store.cleanupDuplicates() }

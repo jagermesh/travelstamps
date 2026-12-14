@@ -5,6 +5,7 @@ struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(\.dismiss) private var dismiss
     @Environment(AppRouter.self) private var router
+    @Environment(TipLedger.self) private var tipLedger
 
     private var iCloudSignedIn: Bool { FileManager.default.ubiquityIdentityToken != nil }
 
@@ -17,6 +18,21 @@ struct SettingsView: View {
         NavigationStack {
             ScrollViewReader { proxy in
             Form {
+                Section {
+                    NavigationLink { TipJarView() } label: {
+                        // Outline in the accent colour until the first tip; a filled violet heart for good afterwards.
+                        Label {
+                            Text("Support Roampass")
+                        } icon: {
+                            Image(systemName: tipLedger.isSupporter ? "heart.fill" : "heart")
+                                .foregroundStyle(tipLedger.isSupporter ? Theme.violet : Theme.accent)
+                        }
+                    }
+                    if tipLedger.isSupporter {
+                        Text("Thank you for your support. It means a lot.")
+                            .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
+                    }
+                }.listRowBackground(Theme.surface)
                 Section("Home country") {
                     Picker("Home country", selection: Binding(
                         get: { settings.homeCountry(in: catalog) },
@@ -63,11 +79,6 @@ struct SettingsView: View {
                 }.listRowBackground(Theme.surface)
                 Section("Roampass Pro") {
                     NavigationLink("What is coming") { ProPreviewView() }
-                }.listRowBackground(Theme.surface)
-                Section {
-                    NavigationLink { TipJarView() } label: {
-                        Label("Support Roampass", systemImage: "heart")
-                    }
                 }.listRowBackground(Theme.surface)
                 Section("About") {
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")

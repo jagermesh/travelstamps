@@ -152,7 +152,7 @@ struct InterestAllTests {
 
     @Test(arguments: Interest.allCases)
     func everyInterestHasItsOwnMedalSeriesWithTheSameThresholds(_ i: Interest) throws {
-        let c = try many(i, 30)
+        let c = try many(i, 60)       // 60 tagged places: thresholds up to 50 exist below the completion medal
         let visits = (1...30).map { A.visit(String(format: "\(i.rawValue)%03d", $0), day: Double($0)) }
         // Whatever is enabled in Settings, the badge series is there.
         for enabled in [Set<Interest>(), [i], Set(Interest.allCases)] {
@@ -168,12 +168,13 @@ struct InterestAllTests {
     }
 
     @Test func emptyVisitsPointAtTheFirstMedalOfEveryInterestInOrder() throws {
-        let c = try I.catalog([I.place("n1")])
+        // One tagged place per interest: the only medal of each interest is its completion medal.
+        let c = try I.catalog([I.place("n1")] + Interest.allCases.map { I.place("p_\($0.rawValue)", ["US"], "landmark", "x", interests: [$0.rawValue]) })
         for enabled in [Set<Interest>(), Set(Self.newSix)] {
             let series = Awards.compute(visits: [], catalog: c, homeCountry: "US", interests: enabled).filter { $0.series == .interest }
             #expect(series.map(\.interest) == Interest.allCases.map { Optional($0) })
-            #expect(series.map { $0.next?.id } == Interest.allCases.map { "interest.\($0.rawValue).1" })
-            #expect(series.allSatisfy { $0.earned.isEmpty && $0.next?.progress.target == 1 })
+            #expect(series.map { $0.next?.id } == Interest.allCases.map { "interest.\($0.rawValue).all" })
+            #expect(series.allSatisfy { $0.earned.isEmpty && $0.next?.progress.target == 1 && $0.next?.isCompletion == true })
         }
     }
 

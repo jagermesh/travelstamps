@@ -93,3 +93,13 @@ Stop after B2 for now. The remaining capitals (about 200) use the generic `capit
 ## Production tracking
 
 File-level order, prompts, status and SHA-256 are tracked in `Art/art-round-4-plan.json`. Resume at the first pending entry. The round 3 aurora audit is complete; the current icon asset is a cream location pin with a navy check, and its description in art-style.md already matches.
+
+### B3 (owner additions, 2026-12-14)
+
+After B2: Zurich (wd:Q72, CH), Kharkiv (wd:Q42308, UA). The owner requested both explicitly. The cities are not yet present in the bundled catalog; create the named art under the verified IDs, catalog integration remains separate.
+
+### Completion (2026-12-14)
+
+All 105 planned PNG masters (53 generic, 50 B1/B2 cities, 2 owner additions) are complete; verified dimensions, hashes and registry entries. The generation limit was not reached. The three castle corrections are recorded in the plan. Zurich and Kharkiv still require catalog integration.
+
+Bundle check: 99 of 105 round-4 HEIC copies are current. Pending: Hanoi, Havana, Reykjavík, Tallinn, Zurich, Kharkiv. The optimizer was attempted after every batch; macOS sips failed with Error 13 in the sandbox. PNG masters remain complete.

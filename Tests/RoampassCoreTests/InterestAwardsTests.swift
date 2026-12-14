@@ -30,6 +30,7 @@ struct InterestAwardsTests {
         case .newCountry(let code): return "country:\(code)"
         case .award(let id): return "award:\(id)"
         case .checkedIn(let id): return "checkin:\(id)"
+        case .tip(let id): return "tip:\(id)"
         }
     }
 
@@ -39,8 +40,9 @@ struct InterestAwardsTests {
         let c = try catalog()
         let v = visits("lh", 10) + visits("ca", 5)
         let all = Awards.compute(visits: v, catalog: c, homeCountry: "US", interests: Set(Interest.allCases))
-        #expect(all.map(\.series) == [.places, .countries, .continents, .firsts] + Array(repeating: .interest, count: Interest.allCases.count))
-        #expect(all.map(\.interest) == [nil, nil, nil, nil] + Interest.allCases.map { Optional($0) })
+        #expect(all.map(\.series) == [.places, .checkIns, .countries, .continents, .firsts, .curiosity]
+                + Array(repeating: .interest, count: Interest.allCases.count))
+        #expect(all.map(\.interest) == Array(repeating: nil, count: 6) + Interest.allCases.map { Optional($0) })
         #expect(AwardSeries.allCases.contains(.interest))
         for enabled in [Set<Interest>(), [.caves], [.castles, .lighthouses]] {
             #expect(A.snapshot(Awards.compute(visits: v, catalog: c, homeCountry: "US", interests: enabled)) == A.snapshot(all))
@@ -54,7 +56,7 @@ struct InterestAwardsTests {
     @Test func seriesFollowInterestOrderWhateverTheEnabledSet() throws {
         let c = try catalog()
         let r = Awards.compute(visits: [], catalog: c, homeCountry: "US", interests: [.caves, .lighthouses, .castles])
-        #expect(r.map(\.interest) == [nil, nil, nil, nil] + Interest.allCases.map { Optional($0) })
+        #expect(r.map(\.interest) == Array(repeating: nil, count: 6) + Interest.allCases.map { Optional($0) })
     }
 
     @Test func enablingOrDisablingInterestsChangesNoSeries() throws {
@@ -80,9 +82,19 @@ struct InterestAwardsTests {
 
     @Test func emptyVisitsPointAtTheFirstMedalOfEveryInterest() throws {
         let r = interestSeries(Awards.compute(visits: [], catalog: try catalog(), homeCountry: "US", interests: [.castles, .caves]))
-        #expect(r.map { $0.next?.id } == Interest.allCases.map { "interest.\($0.rawValue).1" })
-        #expect(r.allSatisfy { $0.earned.isEmpty })
-        #expect(r.allSatisfy { $0.next?.progress.current == 0 && $0.next?.progress.target == 1 && $0.next?.earnedAt == nil })
+        // Interests with places of their own point at the first medal; interests without any place have no medal.
+        let withPlaces: Set<Interest> = [.lighthouses, .castles, .caves]
+        #expect(r.map(\.interest) == Interest.allCases.map { Optional($0) })
+        for s in r {
+            let i = try #require(s.interest)
+            #expect(s.earned.isEmpty)
+            if withPlaces.contains(i) {
+                #expect(s.next?.id == "interest.\(i.rawValue).1" && s.next?.progress.current == 0 && s.next?.progress.target == 1
+                        && s.next?.earnedAt == nil, "\(i)")
+            } else {
+                #expect(s.next == nil, "\(i)")
+            }
+        }
     }
 
     @Test func thresholdsAndDatesUseDistinctVisitedPlacesOfTheInterest() throws {
@@ -100,8 +112,9 @@ struct InterestAwardsTests {
     @Test func allSixThresholdsEarnedLeaveNoNext() throws {
         let r = Awards.compute(visits: visits("lh", 100), catalog: try catalog(), homeCountry: "US", interests: [.lighthouses])
         let s = try #require(interestSeries(r).first)
-        #expect(s.earned.map(\.id) == [1, 5, 10, 25, 50, 100].map { "interest.lighthouses.\($0)" })
-        #expect(s.earned.last?.earnedAt == A.date(100))
+        // The catalog has 100 lighthouses: 100 itself is the completion medal.
+        #expect(s.earned.map(\.id) == [1, 5, 10, 25, 50].map { "interest.lighthouses.\($0)" } + ["interest.lighthouses.all"])
+        #expect(s.earned.last?.earnedAt == A.date(100) && s.earned.last?.isCompletion == true)
         #expect(s.next == nil)
     }
 

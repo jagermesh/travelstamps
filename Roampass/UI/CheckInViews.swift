@@ -87,9 +87,6 @@ struct CheckInSheet: View {
         let home = settings.homeCountry(in: catalog)
         return Button { checkIn(place) } label: {
             VStack(alignment: .leading, spacing: 6) {
-                if done {
-                    CheckedInMarker()
-                }
                 PlateText(place: place, subtitle: place.locationLine(in: catalog, home: home))
             }
             .frame(maxWidth: .infinity, minHeight: 100, alignment: .bottomLeading)
@@ -101,7 +98,7 @@ struct CheckInSheet: View {
         .buttonStyle(.plain)
         .accessibilityLabel(done ? "\(place.name), checked in" : "Check in at \(place.name)")
         .overlay(alignment: .topTrailing) {
-            VisitChip(placeName: place.name, visited: visit != nil, onMark: { checkIn(place) }, onRemove: { store.unmark(placeID: place.id) })
+            VisitChip(placeName: place.name, visited: visit != nil, checkedIn: done, onMark: { checkIn(place) }, onRemove: { store.unmark(placeID: place.id) })
                 .id(place.id)
         }
     }

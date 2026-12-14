@@ -96,9 +96,14 @@ JOBS = [
 
 # Items that are in the Wikidata mountain class tree but are not mountains to visit.
 # Places removed on purpose; never rebuilt (applied to every job result before details, tags and featured).
-EXCLUDED_IDS = {"Q2652980"}  # Crimean Bridge: owner decision 2026-12-14
+EXCLUDED_IDS = {
+    "Q2652980",  # Crimean Bridge: owner decision 2026-12-14
+    "Q2011735",  # Chushka Spit: a Russian mainland (Taman) spit that falls inside the Crimea test box
+}
+COUNTRY_OVERRIDES = {"Q2370029": ["UA"], "Q4482233": ["UA"]}  # Tuzla Spit (Kerch Strait), Fedotova Spit (Zaporizhzhia Oblast)
 # Places added on purpose (normal places, no interest tag unless a threshold gives one): applied after the filters.
-OWNER_ADDED_IDS = {"Q43421"}  # Richmond, Virginia: owner decision 2026-12-14, check-in test location
+OWNER_ADDED_IDS = {"Q43421", "Q42308", "Q72"}  # Richmond VA (check-in test location); Kharkiv, Zurich: owner decision 2026-12-14
+OWNER_CITY_TAGGED = {"Q42308", "Q72"}  # Kharkiv, Zurich also carry the `cities` tag (Iconic cities) until the broad Cities layer exists
 # ... and every US state capital (P36 of the items that are instances of "U.S. state", Q35657): the owner's wish-list.
 US_STATE_CLASS = "Q35657"
 OWNER_ADDED = set()  # qids found by the "owner_added" job (filled at build time)
@@ -760,6 +765,8 @@ def build(refresh, pin_existing=True):
             p["region"] = region
             if p["id"][3:] in many and many[p["id"][3:]][0] == region:
                 p["regions"] = many[p["id"][3:]]
+        if p["id"][3:] in COUNTRY_OVERRIDES:
+            p["countryCodes"] = list(COUNTRY_OVERRIDES[p["id"][3:]])
         hits = crimea.get(p["id"][3:])
         if hits:
             # Crimea override (see CRIMEA_ENTITIES): Ukraine only, Ukrainian first-level names.
@@ -786,7 +793,7 @@ def build(refresh, pin_existing=True):
                 tags.add(interest)
         if p["id"][3:] in CAPITALS:
             tags.add("capitals")
-        if p["id"][3:] in CITIES:
+        if p["id"][3:] in CITIES or p["id"][3:] in OWNER_CITY_TAGGED:
             tags.add("cities")
         tags |= NEW_TAGS.get(p["id"][3:], set())
         if tags:

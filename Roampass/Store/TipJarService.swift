@@ -9,13 +9,15 @@ final class TipJarService {
     struct Tier: Identifiable, Equatable {
         let id: String
         let name: String
+        /// Bundled picture `PlaceArt/tips/<image>.heic`.
+        let image: String
     }
 
     static let tiers: [Tier] = [
-        Tier(id: "com.jagermesh.roampass.tip.small", name: "Trail snack"),
-        Tier(id: "com.jagermesh.roampass.tip.medium", name: "Coffee on the road"),
-        Tier(id: "com.jagermesh.roampass.tip.large", name: "Good dinner"),
-        Tier(id: "com.jagermesh.roampass.tip.xlarge", name: "A book for the journey"),
+        Tier(id: "com.jagermesh.roampass.tip.small", name: "Trail snack", image: "tip_1"),
+        Tier(id: "com.jagermesh.roampass.tip.medium", name: "Coffee on the road", image: "tip_2"),
+        Tier(id: "com.jagermesh.roampass.tip.large", name: "A treat for Neeka", image: "tip_3"),
+        Tier(id: "com.jagermesh.roampass.tip.xlarge", name: "A book for the journey", image: "tip_4"),
     ]
 
     enum LoadState: Equatable { case idle, loading, loaded, unavailable }
@@ -24,18 +26,25 @@ final class TipJarService {
     private(set) var products: [String: Product] = [:]
     private(set) var loadState = LoadState.idle
     private(set) var isPurchasing = false
+    /// Product id being bought, for the progress indicator on its card.
+    private(set) var purchasingID: String?
     /// Last purchase result to show; nil after a cancellation or before any purchase.
     private(set) var outcome: Outcome?
 
     @ObservationIgnored private nonisolated(unsafe) var updatesTask: Task<Void, Never>?
 
-    init() {
+    @ObservationIgnored private let ledger: TipLedger
+
+    init(ledger: TipLedger) {
+        self.ledger = ledger
         // Finishes consumables that complete outside a purchase call (Ask to Buy approvals, interrupted purchases).
         updatesTask = Task { [weak self] in
             for await update in Transaction.updates {
                 guard case .verified(let transaction) = update else { continue }
+                let isTip = Self.tiers.contains { $0.id == transaction.productID }
+                if isTip { self?.record(transaction) }
                 await transaction.finish()
-                if Self.tiers.contains(where: { $0.id == transaction.productID }) { self?.outcome = .thanks }
+                if isTip { self?.outcome = .thanks }
             }
         }
     }
@@ -57,12 +66,14 @@ final class TipJarService {
     func buy(_ tier: Tier) async {
         guard let product = products[tier.id], !isPurchasing else { return }
         isPurchasing = true
+        purchasingID = tier.id
         outcome = nil
-        defer { isPurchasing = false }
+        defer { isPurchasing = false; purchasingID = nil }
         do {
             switch try await product.purchase() {
             case .success(let verification):
                 if case .verified(let transaction) = verification {
+                    record(transaction)
                     await transaction.finish()
                     outcome = .thanks
                 } else {
@@ -75,6 +86,11 @@ final class TipJarService {
         } catch {
             outcome = .failed
         }
+    }
+
+    /// Records the tip once per transaction id (replays and unfinished transactions on launch are ignored).
+    private func record(_ transaction: Transaction) {
+        ledger.add(TipRecord(id: String(transaction.id), date: transaction.purchaseDate, tierID: transaction.productID))
     }
 
     func resetOutcome() { outcome = nil }

@@ -18,7 +18,7 @@ struct PlaceCard: View {
         ZStack(alignment: .topTrailing) {
             link
             if let onMark, let onRemove {
-                VisitChip(placeName: place.name, visited: visit != nil, onMark: {
+                VisitChip(placeName: place.name, visited: visit != nil, checkedIn: visit?.checkedInAt != nil, onMark: {
                     guard !swallowTaps else { return }
                     swallowTaps = true
                     onMark()
@@ -38,9 +38,6 @@ struct PlaceCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 PlaceArtwork(place: place, visit: visit, style: .card)
                     .aspectRatio(16.0 / 9.0, contentMode: .fit)
-                    .overlay(alignment: .topLeading) {
-                        if visit?.checkedInAt != nil { CheckedInMarker().padding(12) }
-                    }
                 VStack(alignment: .leading, spacing: 5) {
                     Text(place.typeLabel.uppercased())
                         .font(.caption2.weight(.bold)).tracking(0.8)
@@ -203,6 +200,8 @@ final class MarkConfirmCenter {
 struct VisitChip: View {
     let placeName: String
     let visited: Bool
+    /// A check-in capsule sits immediately left of the Visited chip (always the full capsule, on the same row).
+    var checkedIn = false
     /// Runs only after "Yes" on the blue prompt.
     let onMark: () -> Void
     /// Runs only after "Yes" on the red prompt.
@@ -218,7 +217,12 @@ struct VisitChip: View {
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
-            if confirming { prompt } else if visited { visitedBadge } else { markCapsule }
+            if confirming { prompt } else if visited {
+                HStack(spacing: 0) {
+                    if checkedIn { CheckedInChip() }
+                    visitedBadge
+                }
+            } else { markCapsule }
         }
         .padding(visited && !confirming ? EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 2)
                                         : EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 6))
@@ -355,6 +359,17 @@ private struct BlurChrome<S: InsettableShape>: ViewModifier {
             }
             .overlay(shape.strokeBorder(.white.opacity(reduceTransparency ? 0.5 : 0.25), lineWidth: 1))
             .shadow(color: .black.opacity(0.3), radius: 3, y: 1)
+    }
+}
+
+/// The "Checked in" capsule of the Visited chip family (same frosted chrome, same height and row): `location.fill` +
+/// "Checked in", always the full capsule. Decorative: the card's label says "checked in".
+struct CheckedInChip: View {
+    var body: some View {
+        Label("Checked in", systemImage: "location.fill").font(.caption2.weight(.semibold)).lineLimit(1)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 9).padding(.vertical, 6).modifier(BlurChrome(shape: Capsule(), tint: nil))
+            .accessibilityHidden(true)
     }
 }
 

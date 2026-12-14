@@ -6,6 +6,7 @@ struct ProgressTabView: View {
     let catalog: Catalog
     let openExplore: () -> Void
     @Environment(AppSettings.self) private var settings
+    @Environment(TipLedger.self) private var tipLedger
     @Environment(AppRouter.self) private var router
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -22,7 +23,7 @@ struct ProgressTabView: View {
         let home = settings.homeCountry(in: catalog)
         let visits = resolvedVisits(entities)
         let target = settings.scopeTarget(in: catalog)
-        let input = AwardsSnapshot.Input(scope: target.scope, home: home, progressHome: target.home, keys: Set(visits.values.map(\.key)))
+        let input = AwardsSnapshot.Input(scope: target.scope, home: home, progressHome: target.home, keys: Set(visits.values.map(\.key)), tips: tipLedger.tips)
         let onPaper = segment == .stamps
         NavigationStack {
             ScrollView {
