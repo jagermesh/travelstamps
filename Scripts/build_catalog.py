@@ -104,8 +104,8 @@ EXCLUDED_IDS = {
 NAME_OVERRIDES = {"Q1367167": "Golden Gate, Jerusalem"}
 COUNTRY_OVERRIDES = {"Q2370029": ["UA"], "Q4482233": ["UA"]}  # Tuzla Spit (Kerch Strait), Fedotova Spit (Zaporizhzhia Oblast)
 # Places added on purpose (normal places, no interest tag unless a threshold gives one): applied after the filters.
-OWNER_ADDED_IDS = {"Q43421", "Q42308", "Q72"}  # Richmond VA (check-in test location); Kharkiv, Zurich: owner decision 2026-12-14
-OWNER_CITY_TAGGED = {"Q42308", "Q72"}  # Kharkiv, Zurich also carry the `cities` tag (Iconic cities) until the broad Cities layer exists
+OWNER_ADDED_IDS = {"Q43421", "Q42308", "Q72", "Q23768"}  # Richmond VA (check-in test location); Kharkiv, Zurich: owner decision 2026-12-14
+OWNER_CITY_TAGGED = {"Q42308", "Q72", "Q23768"}  # Kharkiv, Zurich also carry the `cities` tag (Iconic cities) until the broad Cities layer exists
 # ... and every US state capital (P36 of the items that are instances of "U.S. state", Q35657): the owner's wish-list.
 US_STATE_CLASS = "Q35657"
 OWNER_ADDED = set()  # qids found by the "owner_added" job (filled at build time)

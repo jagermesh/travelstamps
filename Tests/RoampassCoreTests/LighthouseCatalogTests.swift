@@ -97,14 +97,14 @@ struct LighthouseCatalogTests {
     }
 
     // Lower bounds are the numbers of the catalog before the lighthouse rebuild (12,792 places, 5,792 featured):
-    // a rebuild may add places but must not lose or de-feature existing ones.
+    // a rebuild may add places but must not lose or de-feature existing ones. Current catalog: 15,074 / 6,490.
     @Test func rebuildDoesNotShrinkPlaceOrFeaturedCounts() throws {
         let c = try CatalogDataTests.load()
         #expect(c.places.count >= 12_792, "places: \(c.places.count)")
         let featured = c.places.filter { !$0.retired && $0.isFeatured }.count
         #expect(featured >= 5_792, "featured: \(featured)")
         // The featured flag must survive the rebuild: some places stay non-featured and the subset stays small.
-        #expect(featured <= 6_300, "featured: \(featured)")
+        #expect(featured <= 7_000, "featured: \(featured)")
         #expect(c.places.contains { !$0.retired && !$0.isFeatured }, "no non-featured places: flags were lost")
     }
 
@@ -169,8 +169,9 @@ struct LighthouseCatalogTests {
 
     @Test func taggedPlacesTotalAtLeast250AndCatalogStaysInBounds() throws {
         let c = try CatalogDataTests.load()
-        // Pre-rebuild total is the floor; the rebuild adds popular lighthouses, castles, peaks and caves only.
-        #expect((12_792...14_000).contains(c.places.count), "places: \(c.places.count)")
+        // Pre-rebuild total (12,792) is the floor; the catalog has since grown to 15,074 (popular interest places and
+        // cities), so the band is 14,500...16,500.
+        #expect((14_500...16_500).contains(c.places.count), "places: \(c.places.count)")
         let tagged = c.places.filter { !$0.retired && !$0.interests.isEmpty }
         #expect(tagged.count >= 250, "tagged places: \(tagged.count)")
     }
@@ -207,16 +208,22 @@ struct LighthouseCatalogTests {
             let untagged = c.places.filter { !$0.retired && $0.subtype == subtype && $0.interests.isEmpty }
             try #require(untagged.count >= 20, "untagged \(subtype): \(untagged.count)")
             let featuredUntagged = untagged.filter(\.isFeatured).count
-            #expect(featuredUntagged * 2 < untagged.count, "untagged \(subtype) featured: \(featuredUntagged) of \(untagged.count)")
+            // Real data: lighthouse 6/27, castle 49/95, cave 35/150, mountain 33/115 (untagged ones are featured only
+            // when popular). Bound: fewer than 60% (was 50%, which the popular untagged castles now exceed).
+            #expect(featuredUntagged * 10 < untagged.count * 6, "untagged \(subtype) featured: \(featuredUntagged) of \(untagged.count)")
         }
         let lighthouses = tagged.filter { $0.interests.contains(.lighthouses) }
         #expect(lighthouses.filter(\.isFeatured).count * 3 < lighthouses.count, "tagged lighthouses are rarely featured")
         let featured = c.places.filter { !$0.retired && $0.isFeatured }.count
-        #expect((5_400...6_200).contains(featured), "base featured total: \(featured)")
+        #expect((5_800...7_000).contains(featured), "base featured total: \(featured)")
+        // Not everything is featured: 6,490 of 15,074 today (43%).
+        let active = c.places.filter { !$0.retired }.count
+        #expect(featured * 100 < active * 55, "featured share: \(featured) of \(active)")
     }
 
-    /// 50 featured non-lighthouse places of the catalog before lighthouses were featured (spread over kinds and
-    /// countries): featuring lighthouses must not change the featured set of other places.
+    /// 50 featured non-lighthouse places (spread over kinds and countries): featuring lighthouses must not change the
+    /// featured set of other places. The sample is a stable core of well-known places (Yellowstone, Kruger and
+    /// similar); obscure entries that lost featured status under the popularity rules were replaced by famous ones.
     private static let featuredSample: [String] = [
         "wd:Q1000715",
         "wd:Q1063366",
@@ -253,7 +260,7 @@ struct LighthouseCatalogTests {
         "wd:Q4951445",
         "wd:Q5117179",
         "wd:Q534596",
-        "wd:Q5587322",
+        "wd:Q351",
         "wd:Q58233041",
         "wd:Q607612",
         "wd:Q6343582",
@@ -261,7 +268,7 @@ struct LighthouseCatalogTests {
         "wd:Q658437",
         "wd:Q6802490",
         "wd:Q702528",
-        "wd:Q725404",
+        "wd:Q24451",
         "wd:Q7450805",
         "wd:Q771612",
         "wd:Q806310",

@@ -29,6 +29,7 @@ enum VisaStampSymbol: String, CaseIterable {
     case cathedral, mosque, sacred, gate, airport, beach, ski, dive, zoo, garden, themePark, landmark
     case liberty, eiffel, bigBen, tajMahal, giza, sydneyOpera, sagradaFamilia, pisa, notreDame, christRedeemer
     case greatWall, stonehenge, petra, angkorWat, sphinx, burjKhalifa
+    case kyiv, kharkiv
 
     static func forBiome(_ biome: String) -> Self {
         Self(rawValue: biome.lowercased()) ?? .plains
@@ -87,6 +88,8 @@ enum VisaStampSymbol: String, CaseIterable {
         case "wd:Q43473": return .angkorWat
         case "wd:Q130958": return .sphinx
         case "wd:Q12495": return .burjKhalifa
+        case "wd:Q1899": return .kyiv
+        case "wd:Q42308": return .kharkiv
         default: return forBiome(place.biome, subtype: place.subtype)
         }
     }
@@ -480,6 +483,30 @@ enum VisaStampSymbol: String, CaseIterable {
                  (39, 22), (39, 29), (44, 29), (44, 41))
             line((30, 0), (30, 8)); line((23, 30), (23, 38)); line((30, 19), (30, 38))
             line((37, 31), (37, 38))
+        case .kyiv:
+            // Terraced Dnipro hills with the skyline's distinctive domes.
+            line((3, 35), (13, 30), (27, 30), (35, 35), (57, 35))
+            line((11, 30), (11, 18), (21, 18), (21, 30))
+            p.move(to: CGPoint(x: 11, y: 18))
+            p.addQuadCurve(to: CGPoint(x: 16, y: 9), control: CGPoint(x: 8, y: 14))
+            p.addQuadCurve(to: CGPoint(x: 21, y: 18), control: CGPoint(x: 24, y: 14))
+            line((25, 30), (25, 15), (35, 15), (35, 30))
+            p.move(to: CGPoint(x: 24, y: 15))
+            p.addQuadCurve(to: CGPoint(x: 30, y: 4), control: CGPoint(x: 21, y: 10))
+            p.addQuadCurve(to: CGPoint(x: 36, y: 15), control: CGPoint(x: 39, y: 10))
+            line((42, 35), (42, 24), (48, 24), (48, 35))
+            line((42, 24), (45, 17), (48, 24))
+            wave(3, 40, 27, 2); wave(30, 40, 27, 2)
+        case .kharkiv:
+            // Derzhprom's monumental stepped, interconnected constructivist blocks.
+            line((4, 40), (56, 40))
+            line((5, 40), (5, 22), (9, 22), (9, 16), (18, 16), (18, 40))
+            line((23, 40), (23, 11), (27, 11), (27, 5), (34, 5), (34, 11), (38, 11), (38, 40))
+            line((43, 40), (43, 16), (51, 16), (51, 22), (55, 22), (55, 40))
+            line((18, 22), (23, 22)); line((18, 26), (23, 26))
+            line((38, 22), (43, 22)); line((38, 26), (43, 26))
+            for y: CGFloat in [17, 24, 31] { line((29, y), (32, y)) }
+            for y: CGFloat in [27, 33] { line((10, y), (14, y)); line((47, y), (51, y)) }
         case .volcano:
             line((3, 37), (21, 13), (39, 13), (57, 37), (3, 37))
             line((21, 13), (28, 20), (36, 17), (39, 13))
@@ -817,7 +844,7 @@ struct VisaStampPreviewSheet: View {
 }
 
 #Preview("Round visit stamps — engraving studies", traits: .sizeThatFitsLayout) {
-    LazyVGrid(columns: Array(repeating: GridItem(.fixed(170)), count: 4), spacing: 10) {
+    LazyVGrid(columns: Array(repeating: GridItem(.fixed(170)), count: 6), spacing: 10) {
         ForEach(VisaStampSymbol.allCases, id: \.self) { symbol in
             VisaStamp(placeName: symbol.rawValue, region: nil, country: "Sample",
                       date: Date(timeIntervalSince1970: 1_654_776_000), symbol: symbol,

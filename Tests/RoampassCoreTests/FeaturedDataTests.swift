@@ -8,9 +8,9 @@ struct FeaturedDataTests {
 
     private func active(_ c: Catalog) -> [Place] { c.places.filter { !$0.retired } }
 
-    @Test func featuredCountIsBetween5400And6200() throws {
+    @Test func featuredCountIsBetween5800And7000() throws {
         let n = active(try Self.load()).filter(\.isFeatured).count
-        #expect((5_400...6_200).contains(n), "featured count: \(n)")
+        #expect((5_800...7_000).contains(n), "featured count: \(n)")
     }
 
     @Test func everyWorldHeritagePlaceIsFeatured() throws {

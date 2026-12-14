@@ -105,3 +105,33 @@ struct CatalogRegionDataTests {
         #expect(top.contains { $0.name == name }, "\(name) not in the top 400 outside capitals and cities")
     }
 }
+
+/// Cities added in the final catalog rebuild and a renamed gate.
+struct CatalogRebuildSpotTests {
+    private func place(_ id: String) throws -> Place {
+        try #require(try CatalogDataTests.load().place(id: id))
+    }
+
+    @Test func kharkivIsAFeaturedUkrainianCity() throws {
+        let p = try place("wd:Q42308")
+        #expect(p.name == "Kharkiv")
+        #expect(p.countryCodes == ["UA"])
+        #expect(p.region == "Kharkiv Oblast")
+        #expect(p.isFeatured && !p.retired)
+        #expect(p.interests == [.cities])
+    }
+
+    @Test func zurichIsAFeaturedSwissCity() throws {
+        let p = try place("wd:Q72")
+        #expect(p.name == "Zurich")
+        #expect(p.countryCodes == ["CH"])
+        #expect(p.isFeatured && !p.retired)
+        #expect(p.interests == [.cities])
+    }
+
+    @Test func goldenGateJerusalemKeepsCountryPS() throws {
+        let p = try place("wd:Q1367167")
+        #expect(p.name == "Golden Gate, Jerusalem")
+        #expect(p.countryCodes == ["PS"])
+    }
+}
