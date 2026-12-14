@@ -141,54 +141,77 @@ struct CatalogLookup: Sendable {
             }
         }
         if needle.contains(0) { return [] }
-        var flags = [Bool](repeating: false, count: sorted.count)
-        CatalogLookup.mark(&flags, buffer: bytes, starts: starts, needle: needle)
-        CatalogLookup.mark(&flags, buffer: regionBytes, starts: regionStarts, needle: needle)
-        var count = 0
-        for f in flags where f { count += 1 }
-        if count == 0 { return [] }
-        if case .all = bucket, count == sorted.count { return sorted }
+        let byName = CatalogLookup.hits(buffer: bytes, starts: starts, needle: needle)
+        let byRegion = CatalogLookup.hits(buffer: regionBytes, starts: regionStarts, needle: needle)
+        // Union of two ascending position lists.
+        var matched: [Int32]
+        if byRegion.isEmpty {
+            matched = byName
+        } else {
+            matched = []
+            matched.reserveCapacity(byName.count + byRegion.count)
+            var x = 0, y = 0
+            while x < byName.count || y < byRegion.count {
+                if y == byRegion.count || (x < byName.count && byName[x] < byRegion[y]) {
+                    matched.append(byName[x]); x += 1
+                } else if x == byName.count || byRegion[y] < byName[x] {
+                    matched.append(byRegion[y]); y += 1
+                } else {
+                    matched.append(byName[x]); x += 1; y += 1
+                }
+            }
+        }
+        if matched.isEmpty { return [] }
         var result: [Place] = []
-        result.reserveCapacity(count)
         sorted.withUnsafeBufferPointer { sp in
-            flags.withUnsafeBufferPointer { fl in
+            matched.withUnsafeBufferPointer { mp in
                 switch bucket {
-                case .all: for i in 0..<sp.count where fl[i] { result.append(sp[i]) }
-                case .positions(let ps): for p in ps where fl[Int(p)] { result.append(sp[Int(p)]) }
+                case .all:
+                    if mp.count == sp.count { result = sorted; return }
+                    result.reserveCapacity(mp.count)
+                    for m in mp { result.append(sp[Int(m)]) }
+                case .positions(let ps):
+                    // Intersect the ascending bucket positions with the ascending matches.
+                    result.reserveCapacity(min(ps.count, mp.count))
+                    var x = 0, y = 0
+                    while x < ps.count && y < mp.count {
+                        let u = ps[x], v = mp[y]
+                        if u < v { x += 1 } else if v < u { y += 1 } else { result.append(sp[Int(u)]); x += 1; y += 1 }
+                    }
                 }
             }
         }
         return result
     }
 
-    /// One memmem sweep over a whole buffer; flags every place whose range contains `needle`.
+    /// One memmem sweep over a whole buffer; ascending positions of the places whose range contains `needle`.
     /// A hit that straddles two places is ignored and the sweep resumes just after it.
-    private static func mark(_ flags: inout [Bool], buffer: [UInt8], starts: [Int32], needle: [UInt8]) {
+    private static func hits(buffer: [UInt8], starts: [Int32], needle: [UInt8]) -> [Int32] {
         let nlen = needle.count
-        let n = flags.count
+        let n = starts.count - 1
+        var out: [Int32] = []
         buffer.withUnsafeBufferPointer { buf in
             needle.withUnsafeBufferPointer { nb in
                 guard let base = buf.baseAddress, let nbase = nb.baseAddress, buf.count >= nlen else { return }
                 starts.withUnsafeBufferPointer { st in
-                    flags.withUnsafeMutableBufferPointer { fl in
-                        var off = 0
-                        var i = 0  // hits are monotonic, so the place cursor only moves forward
-                        while off + nlen <= buf.count {
-                            guard let hit = memmem(base + off, buf.count - off, nbase, nlen) else { return }
-                            let h = base.distance(to: hit.assumingMemoryBound(to: UInt8.self))
-                            while i + 1 < n && Int(st[i + 1]) <= h { i += 1 }
-                            let end = Int(st[i + 1])
-                            if h + nlen <= end {
-                                fl[i] = true
-                                off = end
-                            } else {
-                                off = h + 1
-                            }
+                    var off = 0
+                    var i = 0  // hits are monotonic, so the place cursor only moves forward
+                    while off + nlen <= buf.count {
+                        guard let hit = memmem(base + off, buf.count - off, nbase, nlen) else { return }
+                        let h = base.distance(to: hit.assumingMemoryBound(to: UInt8.self))
+                        while i + 1 < n && Int(st[i + 1]) <= h { i += 1 }
+                        let end = Int(st[i + 1])
+                        if h + nlen <= end {
+                            out.append(Int32(i))
+                            off = end
+                        } else {
+                            off = h + 1
                         }
                     }
                 }
             }
         }
+        return out
     }
 
     /// Most popular places of the bucket's scope / kind, skipping `excluding`, up to `limit`.

@@ -64,7 +64,11 @@ struct DashboardView: View {
             if !snap.visited.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
                     sectionTitle("Visited places")
-                    PagedPlaceGrid(places: snap.visited, visits: snap.visitedVisits, catalog: catalog)
+                    if scope == .global {
+                        CountryGroupedVisited(places: snap.visited, visits: snap.visitedVisits, catalog: catalog)
+                    } else {
+                        PagedPlaceGrid(places: snap.visited, visits: snap.visitedVisits, catalog: catalog)
+                    }
                 }
             } else {
                 EmptyStateView(title: "Nothing here yet",
@@ -91,9 +95,9 @@ struct DashboardView: View {
             if dynamicTypeSize < .accessibility1 {
                 HStack(spacing: 0) {
                     stat(summary.visited, "Places")
-                    Divider().frame(height: 34)
+                    Divider().frame(height: 44)
                     stat(countries, "Countries")
-                    Divider().frame(height: 34)
+                    Divider().frame(height: 44)
                     stat(thisYear, "This year")
                 }
             } else {
@@ -117,8 +121,9 @@ struct DashboardView: View {
 
     private func stat(_ value: Int, _ title: String) -> some View {
         VStack(spacing: 3) {
-            Text(value.formatted()).font(.title2.bold()).monospacedDigit().foregroundStyle(Theme.accent)
-            Text(title).font(.caption).foregroundStyle(Theme.slate)
+            Text(value.formatted()).font(.title.bold()).monospacedDigit().foregroundStyle(Theme.accent)
+            Text(title).font(.footnote).foregroundStyle(Theme.slate)
+                .lineLimit(1).minimumScaleFactor(0.85)
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity)
@@ -197,6 +202,43 @@ struct GroupListView: View {
         .searchable(text: $query, prompt: "Search this group")
         .task(id: request) {
             if let result = await PlaceQuery.run(request, catalog: catalog) { found = (request, result) }
+        }
+    }
+}
+
+/// Worldwide "Visited places": one lazy section per country, a place under its first country code (the passport rule).
+/// `places` arrive newest visit first, so first appearance orders the sections by most recent visit and keeps the
+/// within-section order (visit date descending, same tie-break as the flat list).
+private struct CountryGroupedVisited: View {
+    let places: [Place]
+    let visits: [String: Visit]
+    let catalog: Catalog
+
+    private struct Group: Identifiable { let code: String; let places: [Place]; var id: String { code } }
+
+    private var groups: [Group] {
+        var order: [String] = [], byCode: [String: [Place]] = [:]
+        for p in places {
+            let code = p.countryCodes.first ?? "ZZ"
+            if byCode[code] == nil { order.append(code) }
+            byCode[code, default: []].append(p)
+        }
+        return order.map { Group(code: $0, places: byCode[$0] ?? []) }
+    }
+
+    var body: some View {
+        LazyVStack(alignment: .leading, spacing: 18) {
+            ForEach(groups) { group in
+                VStack(alignment: .leading, spacing: 10) {
+                    let name = catalog.profile(for: group.code)?.name ?? group.code
+                    Text("\(Flag.emoji(group.code)) \(name) \u{00B7} \(group.places.count)")
+                        .font(.caption.weight(.semibold)).textCase(.uppercase).tracking(0.6)
+                        .foregroundStyle(Theme.slate)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityLabel("\(name), \(group.places.count) places")
+                    PagedPlaceGrid(places: group.places, visits: visits, catalog: catalog)
+                }
+            }
         }
     }
 }

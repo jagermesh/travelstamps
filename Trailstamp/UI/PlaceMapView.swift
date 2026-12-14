@@ -1,0 +1,519 @@
+import SwiftUI
+import MapKit
+import UIKit
+
+// MARK: handle, camera request
+
+/// Owns the `MKMapView` so SwiftUI siblings (the compass button, the list sheet) can reach it.
+@MainActor
+final class MapHandle {
+    let mapView = MKMapView()
+
+    /// Ids of the places currently on screen (singles only), at most `limit`.
+    func visiblePlaceIDs(limit: Int) -> [String] {
+        let shown = mapView.annotations(in: mapView.visibleMapRect).compactMap { ($0 as? PlaceAnnotation)?.placeID }
+        return Array(shown.sorted().prefix(limit))
+    }
+}
+
+struct CameraRequest: Equatable {
+    let id = UUID()
+    let region: MKCoordinateRegion
+    static func == (a: CameraRequest, b: CameraRequest) -> Bool { a.id == b.id }
+}
+
+// MARK: annotations
+
+final class PlaceAnnotation: NSObject, MKAnnotation {
+    let placeID: String
+    let name: String
+    let coordinate: CLLocationCoordinate2D
+    var isVisited: Bool
+
+    init(place: Place, visited: Bool) {
+        placeID = place.id
+        name = place.name
+        coordinate = CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude)
+        isVisited = visited
+    }
+}
+
+// MARK: cached marker bitmaps
+
+/// Markers are drawn once into cached bitmaps; annotation views only set `image`.
+@MainActor
+enum MarkerImages {
+    private static var cache: [String: UIImage] = [:]
+
+    static func pin(visited: Bool, selected: Bool, scheme: ColorScheme) -> UIImage {
+        image(key: "pin-\(visited)-\(selected)-\(scheme == .dark)", scheme: scheme) {
+            Group {
+                if visited {
+                    // Bright blue disc, thick white ring, dark outer ring and a check: unmistakable on dark and light maps.
+                    let d: CGFloat = selected ? 28 : 22
+                    Circle().fill(MapPalette.visitedPin)
+                        .frame(width: d, height: d)
+                        .overlay(Circle().strokeBorder(.white, lineWidth: 2))
+                        .overlay(Image(systemName: "checkmark").font(.system(size: d * 0.45, weight: .heavy)).foregroundStyle(.white))
+                        .padding(1.5)
+                        .background(Circle().fill(.black.opacity(0.35)))
+                } else if selected {
+                    Circle().fill(Theme.slate).frame(width: 14, height: 14)
+                        .overlay(Circle().strokeBorder(.white.opacity(0.9), lineWidth: 2))
+                } else {
+                    Circle().fill(Theme.slate).frame(width: 8, height: 8)  // small muted dot, no ring
+                }
+            }
+            .padding(6)
+        }
+    }
+
+    static func bubble(text: String, visited: Bool, scheme: ColorScheme) -> UIImage {
+        image(key: "bubble-\(text)-\(visited)-\(scheme == .dark)", scheme: scheme) {
+            Text(text)
+                .font(.system(size: 15, weight: .bold, design: .rounded))
+                .foregroundStyle(Theme.canvas)
+                .padding(.horizontal, 6)
+                .frame(minWidth: 38, minHeight: 38)
+                .background(Theme.slate.opacity(0.95), in: Circle())
+                .overlay(Circle().strokeBorder(visited ? MapPalette.visitedPin : .white.opacity(0.5), lineWidth: visited ? 3.5 : 1.5))
+                .overlay(alignment: .topTrailing) {
+                    if visited {
+                        Image(systemName: "checkmark.circle.fill").font(.system(size: 14))
+                            .foregroundStyle(MapPalette.visitedPin, .white)
+                            .offset(x: 4, y: -4)
+                    }
+                }
+                .shadow(color: .black.opacity(0.3), radius: 2, y: 1)
+                .padding(8)
+        }
+    }
+
+    private static func image<V: View>(key: String, scheme: ColorScheme, @ViewBuilder _ content: () -> V) -> UIImage {
+        if let hit = cache[key] { return hit }
+        let renderer = ImageRenderer(content: content().environment(\.colorScheme, scheme))
+        renderer.scale = UIScreen.main.scale
+        let result = renderer.uiImage ?? UIImage()
+        cache[key] = result
+        return result
+    }
+}
+
+/// Map-only colours: visited is blue in both appearances.
+enum MapPalette {
+    static let visited = Color(light: 0x2B6CB0, dark: 0x8CCBFF)
+    /// Visited map markers: bright blue in both appearances.
+    static let visitedPin = Color(red: 0.353, green: 0.690, blue: 1.0)  // #5AB0FF
+}
+
+// MARK: annotation views
+
+private func schemeOf(_ view: UIView) -> ColorScheme { view.traitCollection.userInterfaceStyle == .dark ? .dark : .light }
+
+/// Unvisited marker: joins clusters. MapKit requires `clusteringIdentifier` to be fixed before a view is added and never
+/// changed, so visited places use their own class and reuse identifier instead of toggling it.
+class PlaceAnnotationView: MKAnnotationView {
+    static let reuseID = "place"
+    static let clusterID = "place"
+
+    override init(annotation: MKAnnotation?, reuseIdentifier: String?) {
+        super.init(annotation: annotation, reuseIdentifier: reuseIdentifier)
+        collisionMode = .circle
+        canShowCallout = false
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+        configure()
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: PlaceAnnotationView, _) in self.refresh() }
+    }
+    required init?(coder: NSCoder) { fatalError() }
+
+    /// Set once, from `init` only.
+    func configure() {
+        clusteringIdentifier = Self.clusterID
+        displayPriority = .defaultLow
+    }
+
+    override var annotation: MKAnnotation? { didSet { refresh() } }
+    override func prepareForDisplay() { super.prepareForDisplay(); refresh() }
+    override func setSelected(_ selected: Bool, animated: Bool) { super.setSelected(selected, animated: animated); refresh() }
+
+    /// Generous touch target around the small marker image.
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        bounds.insetBy(dx: min(0, (bounds.width - 44) / 2), dy: min(0, (bounds.height - 44) / 2)).contains(point)
+    }
+
+    /// Image and labels only; never the clustering identifier.
+    @MainActor func refresh() {
+        guard let place = annotation as? PlaceAnnotation else { return }
+        image = MarkerImages.pin(visited: place.isVisited, selected: isSelected, scheme: schemeOf(self))
+        accessibilityLabel = place.name + (place.isVisited ? ", visited" : ", not visited")
+    }
+}
+
+/// Visited marker: never clustered, always shown.
+final class VisitedPinView: PlaceAnnotationView {
+    static let visitedReuseID = "visited"
+
+    override func configure() {
+        clusteringIdentifier = nil
+        displayPriority = .required
+    }
+}
+
+final class PlaceClusterView: MKAnnotationView {
+    static let weakTable = NSHashTable<PlaceClusterView>.weakObjects()
+
+    override init(annotation: MKAnnotation?, reuseIdentifier: String?) {
+        super.init(annotation: annotation, reuseIdentifier: reuseIdentifier)
+        collisionMode = .circle
+        displayPriority = .defaultHigh
+        canShowCallout = false
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+        Self.weakTable.add(self)
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: PlaceClusterView, _) in self.refresh() }
+    }
+    required init?(coder: NSCoder) { fatalError() }
+
+    override var annotation: MKAnnotation? { didSet { refresh() } }
+    override func prepareForDisplay() { super.prepareForDisplay(); refresh() }
+
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        bounds.insetBy(dx: min(0, (bounds.width - 44) / 2), dy: min(0, (bounds.height - 44) / 2)).contains(point)
+    }
+
+    @MainActor func refresh() {
+        guard let cluster = annotation as? MKClusterAnnotation else { return }
+        let members = cluster.memberAnnotations
+        let visited = members.contains { ($0 as? PlaceAnnotation)?.isVisited == true }
+        let count = members.count
+        image = MarkerImages.bubble(text: count > 999 ? "999+" : "\(count)", visited: visited, scheme: schemeOf(self))
+        accessibilityLabel = "\(count) places" + (visited ? ", some visited" : "")
+        accessibilityHint = "Zooms in"
+    }
+}
+
+// MARK: representable
+
+struct PlaceMapView: UIViewRepresentable {
+    let catalog: Catalog
+    let visitedIDs: Set<String>
+    @Binding var selectedID: String?
+    let handle: MapHandle
+    let initialRegion: MKCoordinateRegion?
+    let camera: CameraRequest?
+    let showsUser: Bool
+    let bottomInset: CGFloat
+    let reduceMotion: Bool
+    /// A cluster whose members share one spot cannot be split by zooming; the caller shows them as a list.
+    let onStackedCluster: ([String]) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> MKMapView {
+        let map = handle.mapView
+        let config = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .muted)
+        config.pointOfInterestFilter = .excludingAll
+        map.preferredConfiguration = config
+        map.showsCompass = false  // a compass button sits with the other controls
+        map.showsScale = true
+        map.isPitchEnabled = false
+        map.register(PlaceAnnotationView.self, forAnnotationViewWithReuseIdentifier: PlaceAnnotationView.reuseID)
+        map.register(VisitedPinView.self, forAnnotationViewWithReuseIdentifier: VisitedPinView.visitedReuseID)
+        map.register(PlaceClusterView.self, forAnnotationViewWithReuseIdentifier: MKMapViewDefaultClusterAnnotationViewReuseIdentifier)
+        map.delegate = context.coordinator
+        return map
+    }
+
+    func updateUIView(_ map: MKMapView, context: Context) {
+        let c = context.coordinator
+        c.parent = self
+        c.apply(map)
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, MKMapViewDelegate {
+        var parent: PlaceMapView
+        private var byID: [String: PlaceAnnotation] = [:]
+        private var visited: Set<String> = []
+        private var loaded = false
+        private var appliedInitial = false
+        private var lastCamera: UUID?
+        private var syncingSelection = false
+
+        init(_ parent: PlaceMapView) { self.parent = parent }
+
+
+        func apply(_ map: MKMapView) {
+            if let region = parent.initialRegion, !appliedInitial {
+                appliedInitial = true
+                map.setRegion(map.regionThatFits(region), animated: false)
+            }
+            if !loaded {
+                loaded = true
+                visited = parent.visitedIDs
+                load(map)
+            } else if parent.visitedIDs != visited {
+                updateVisited(map, new: parent.visitedIDs)
+            }
+            if map.showsUserLocation != parent.showsUser { map.showsUserLocation = parent.showsUser }
+            updateMargins(map)
+            if let cam = parent.camera, cam.id != lastCamera {
+                lastCamera = cam.id
+                map.setRegion(map.regionThatFits(cam.region), animated: !parent.reduceMotion)
+            }
+            syncSelection(map)
+        }
+
+        // MARK: tiers
+
+        /// Main-list ids by popularity (desc), ties by id; tier i shows the first `tierSizes[i]` of them (the last tier shows all).
+        private var ranked: [String] = []
+        private let tierSizes = [350, 1500, 3500, Int.max]
+        /// Visible latitude span boundaries between tiers A|B, B|C, C|D.
+        private let tierSpans: [Double] = [60, 20, 6]
+        private var tier = 3
+        /// Ids whose annotation is on the map right now.
+        private var present: Set<String> = []
+
+        private static func rawTier(span: Double) -> Int { span > 60 ? 0 : span > 20 ? 1 : span > 6 ? 2 : 3 }
+
+        /// Moves one boundary only after crossing it by 10%, so small span changes do not flip tiers.
+        private func steadyTier(span: Double) -> Int {
+            var t = tier
+            while t < 3, span < tierSpans[t] * 0.9 { t += 1 }
+            while t > 0, span > tierSpans[t - 1] * 1.1 { t -= 1 }
+            return t
+        }
+
+        private func ids(forTier t: Int) -> Set<String> {
+            Set(ranked.prefix(tierSizes[t])).union(visited)
+        }
+
+        private var appliedInset: CGFloat = .nan
+        private var marginUpdatePending = false
+
+        /// The card height only moves the Maps logo: apply it when it changed by more than 1 pt, on the next tick, never inside the SwiftUI update.
+        private func updateMargins(_ map: MKMapView) {
+            let target = parent.bottomInset + 8
+            guard appliedInset.isNaN || abs(target - appliedInset) > 1, !marginUpdatePending else { return }
+            marginUpdatePending = true
+            DispatchQueue.main.async { [weak self, weak map] in
+                guard let self, let map else { return }
+                self.marginUpdatePending = false
+                let inset = self.parent.bottomInset + 8
+                self.appliedInset = inset
+                map.layoutMargins = UIEdgeInsets(top: 0, left: 0, bottom: inset, right: 0)
+            }
+        }
+
+        private func load(_ map: MKMapView) {
+            var main: [Place] = []
+            for p in parent.catalog.places where !p.retired && p.isFeatured { main.append(p) }
+            main.sort { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
+            ranked = main.map(\.id)
+            for p in main { byID[p.id] = PlaceAnnotation(place: p, visited: visited.contains(p.id)) }
+            for id in visited where byID[id] == nil {
+                if let p = parent.catalog.place(id: id), !p.retired { byID[id] = PlaceAnnotation(place: p, visited: true) }
+            }
+            tier = Self.rawTier(span: map.region.span.latitudeDelta)
+            present = ids(forTier: tier).filter { byID[$0] != nil }
+            map.addAnnotations(present.compactMap { byID[$0] })
+        }
+
+        /// Everything that must be on the map right now, from current state only.
+        private func desiredIDs() -> Set<String> {
+            var wanted = Set(ranked.prefix(tierSizes[tier])).union(visited)
+            if let sel = parent.selectedID { wanted.insert(sel) }
+            return wanted
+        }
+
+        /// The only two places that touch MapKit's annotation set; both are idempotent against `present`.
+        private func addToMap(_ map: MKMapView, ids: [String]) {
+            let list = ids.filter { !present.contains($0) }.compactMap { byID[$0] }
+            guard !list.isEmpty else { return }
+            map.addAnnotations(list)
+            present.formUnion(list.map(\.placeID))
+        }
+
+        private func removeFromMap(_ map: MKMapView, ids: [String]) {
+            let list = ids.filter { present.contains($0) && $0 != parent.selectedID }.compactMap { byID[$0] }
+            guard !list.isEmpty else { return }
+            map.removeAnnotations(list)
+            present.subtract(list.map(\.placeID))
+        }
+
+        private var syncTask: Task<Void, Never>?
+        private var quietTask: Task<Void, Never>?
+        private var syncVersion = 0
+
+        /// A camera change started: nothing touches annotations until it ended and 150 ms passed quietly.
+        func cameraWillChange() {
+            quietTask?.cancel(); quietTask = nil
+            syncTask?.cancel(); syncVersion += 1
+        }
+
+        func cameraDidChange(_ map: MKMapView) {
+            quietTask?.cancel()
+            quietTask = Task { @MainActor [weak self, weak map] in
+                try? await Task.sleep(for: .milliseconds(150))
+                guard !Task.isCancelled, let self, let map else { return }
+                self.retier(map)
+            }
+        }
+
+        /// One serialized path: pick the tier, then bring `present` in line with `desiredIDs()`. A newer request replaces
+        /// the running one (version token); every step re-reads the current state on the main actor.
+        private func retier(_ map: MKMapView) {
+            tier = steadyTier(span: map.region.span.latitudeDelta)
+            syncAnnotations(map)  // also finishes additions a cancelled run left behind
+        }
+
+        private func syncAnnotations(_ map: MKMapView) {
+            syncTask?.cancel()
+            syncVersion += 1
+            let version = syncVersion
+            syncTask = Task { @MainActor [weak self, weak map] in
+                guard let self, let map, version == self.syncVersion else { return }
+                let desired = self.desiredIDs()
+                // Removals and the first batch of additions go out in the same tick.
+                self.removeFromMap(map, ids: Array(self.present.subtracting(desired)))
+                var pending = Array(desired.subtracting(self.present))
+                while !pending.isEmpty {
+                    let batch = Array(pending.prefix(500)); pending.removeFirst(batch.count)
+                    self.addToMap(map, ids: batch)
+                    if pending.isEmpty { break }
+                    await Task.yield()
+                    // A newer request or a gesture took over: it recomputes from the current state.
+                    guard !Task.isCancelled, version == self.syncVersion else { return }
+                }
+                self.verify(map)
+            }
+        }
+
+        /// `present` must equal what MapKit holds; in Release a mismatch is repaired from the map.
+        private func verify(_ map: MKMapView) {
+            let real = Set(map.annotations.compactMap { ($0 as? PlaceAnnotation)?.placeID })
+            guard real != present else { return }
+            assertionFailure("present set diverged from the map")
+            present = real
+        }
+
+        private func updateVisited(_ map: MKMapView, new: Set<String>) {
+            let changed = visited.symmetricDifference(new)
+            visited = new
+            for id in changed {
+                let on = new.contains(id)
+                if byID[id] == nil, on, let p = parent.catalog.place(id: id), !p.retired { byID[id] = PlaceAnnotation(place: p, visited: true) }
+                guard let a = byID[id] else { continue }
+                a.isVisited = on
+                if !present.contains(id) {
+                    if on { addToMap(map, ids: [id]) }
+                } else if !on && !desiredIDs().contains(id) {
+                    removeFromMap(map, ids: [id])
+                } else {
+                    // The view class depends on the visited flag: take the annotation out and put it back in the same tick
+                    // so MapKit dequeues the right class (a view's clusteringIdentifier is never changed).
+                    let wasSelected = parent.selectedID == id
+                    map.removeAnnotation(a)
+                    map.addAnnotation(a)
+                    if wasSelected { syncingSelection = true; map.selectAnnotation(a, animated: false); syncingSelection = false }
+                }
+            }
+            // Outside the SwiftUI update and any MapKit callback.
+            DispatchQueue.main.async { [weak self, weak map] in
+                guard let self, let map else { return }
+                self.refreshViews(map)
+            }
+        }
+
+        /// Only live views are touched; hidden members pick the flag up when their view is created.
+        private func refreshViews(_ map: MKMapView) {
+            for id in present { (byID[id].flatMap { map.view(for: $0) } as? PlaceAnnotationView)?.refresh() }
+            for v in PlaceClusterView.weakTable.allObjects { v.refresh() }
+        }
+
+        private func syncSelection(_ map: MKMapView) {
+            let current = (map.selectedAnnotations.first as? PlaceAnnotation)?.placeID
+            guard current != parent.selectedID else { return }
+            syncingSelection = true
+            defer { syncingSelection = false }
+            if let id = parent.selectedID, let a = byID[id] {
+                addToMap(map, ids: [id])
+                map.selectAnnotation(a, animated: true)
+            }
+            else if let a = map.selectedAnnotations.first { map.deselectAnnotation(a, animated: true) }
+        }
+
+        // MARK: delegate
+
+        func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
+            if let place = annotation as? PlaceAnnotation {
+                return mapView.dequeueReusableAnnotationView(
+                    withIdentifier: place.isVisited ? VisitedPinView.visitedReuseID : PlaceAnnotationView.reuseID, for: annotation)
+            }
+            if annotation is MKClusterAnnotation {
+                return mapView.dequeueReusableAnnotationView(withIdentifier: MKMapViewDefaultClusterAnnotationViewReuseIdentifier, for: annotation)
+            }
+            return nil
+        }
+
+        func mapView(_ mapView: MKMapView, didSelect annotation: MKAnnotation) {
+            if let cluster = annotation as? MKClusterAnnotation {
+                mapView.deselectAnnotation(cluster, animated: false)
+                zoom(mapView, into: cluster)
+            } else if let place = annotation as? PlaceAnnotation, !syncingSelection {
+                withAnimation(.snappy) { parent.selectedID = place.placeID }
+            }
+        }
+
+        func mapView(_ mapView: MKMapView, didDeselect annotation: MKAnnotation) {
+            guard annotation is PlaceAnnotation, !syncingSelection else { return }
+            // A tap on another marker deselects first and selects right after: decide on the next tick.
+            DispatchQueue.main.async { [weak self, weak mapView] in
+                guard let self, let mapView, mapView.selectedAnnotations.isEmpty, self.parent.selectedID != nil else { return }
+                withAnimation(.snappy) { self.parent.selectedID = nil }
+            }
+        }
+
+        func mapViewWillStartLoadingMap(_ mapView: MKMapView) {}
+
+        func mapView(_ mapView: MKMapView, regionWillChangeAnimated animated: Bool) { cameraWillChange() }
+        func mapView(_ mapView: MKMapView, regionDidChangeAnimated animated: Bool) { cameraDidChange(mapView) }
+
+        private func zoom(_ map: MKMapView, into cluster: MKClusterAnnotation) {
+            let members = cluster.memberAnnotations
+            var rect = MKMapRect.null
+            for m in members {
+                let p = MKMapPoint(m.coordinate)
+                rect = rect.union(MKMapRect(x: p.x, y: p.y, width: 0, height: 0))
+            }
+            let meters = MKMetersPerMapPointAtLatitude(cluster.coordinate.latitude)
+            if rect.width * meters < 150 && rect.height * meters < 150 {
+                parent.onStackedCluster(members.compactMap { ($0 as? PlaceAnnotation)?.placeID })
+                return
+            }
+            let visible = map.visibleMapRect
+            if rect.width > visible.width / 1.8 || rect.height > visible.height / 1.8 {
+                // Fitting would barely zoom: zoom in on the cluster instead so the next tap always makes progress.
+                let c = MKMapPoint(cluster.coordinate), w = visible.width / 2.4, h = visible.height / 2.4
+                rect = MKMapRect(x: c.x - w / 2, y: c.y - h / 2, width: w, height: h)
+            }
+            let pad = UIEdgeInsets(top: 90, left: 50, bottom: 90 + parent.bottomInset, right: 50)
+            map.setVisibleMapRect(rect, edgePadding: pad, animated: !parent.reduceMotion)
+        }
+    }
+}
+
+// MARK: compass
+
+struct MapCompassButton: UIViewRepresentable {
+    let handle: MapHandle
+    func makeUIView(context: Context) -> MKCompassButton {
+        let b = MKCompassButton(mapView: handle.mapView)
+        b.compassVisibility = .adaptive
+        return b
+    }
+    func updateUIView(_ uiView: MKCompassButton, context: Context) {}
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: MKCompassButton, context: Context) -> CGSize? { CGSize(width: 44, height: 44) }
+}

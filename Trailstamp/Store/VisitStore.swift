@@ -32,6 +32,11 @@ final class VisitStore {
     }
 
     /// Marks a place visited. `date` nil means "date unknown". An existing visit is kept.
+    /// Place ids with a visit right now, read from the store (for callers that do not hold the full visit list).
+    func visitedPlaceIDs() -> Set<String> {
+        Set(VisitResolver.resolve(fetch(FetchDescriptor<VisitEntity>()).map(\.visit)).map(\.placeID))
+    }
+
     func markVisited(placeID: String, date: Date? = Date()) {
         guard entities(for: placeID).isEmpty else { return }
         let now = Date()

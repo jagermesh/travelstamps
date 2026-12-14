@@ -14,6 +14,9 @@ struct PlaceDetailView: View {
     @State private var date = Date()
     @State private var loaded = false
     @State private var confirmingUnvisit = false
+    @State private var showingDatePicker = false
+    @State private var draftDate = Date()
+    @State private var moment = MarkMoment()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private enum Field { case note }
     @FocusState private var focus: Field?
@@ -27,6 +30,7 @@ struct PlaceDetailView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     PlaceArtwork(place: place, visit: visit, style: .hero)
                         .frame(height: max(240, geo.size.width * 0.75) + geo.safeAreaInsets.top)
+                        .overlay(alignment: .bottom) { markMomentOverlay }
                     VStack(alignment: .leading, spacing: 18) {
                         header
                         primaryButton
@@ -47,6 +51,7 @@ struct PlaceDetailView: View {
             }
             .ignoresSafeArea(edges: .top)
             .scrollDismissesKeyboard(.interactively)
+            .simultaneousGesture(TapGesture().onEnded { moment.dismissBanners() })
         }
         .background(Theme.canvas.ignoresSafeArea())
         .navigationTitle("")
@@ -70,9 +75,12 @@ struct PlaceDetailView: View {
             .accessibilityLabel("Back")
             .padding(12)
         }
+        // Above the back button; hit testing is off while no banner is showing.
+        .overlay(alignment: .top) { MilestoneBanners(moment: moment) }
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focus = nil } }
         }
+        .sheet(isPresented: $showingDatePicker) { datePickerSheet }
         .task { details = await detailsLoader.details(for: place.id) }
         .onAppear { syncFields() }
         .onDisappear { commitText() }
@@ -111,53 +119,75 @@ struct PlaceDetailView: View {
                 if confirmingUnvisit {
                     HStack(spacing: 0) {
                         Text("Mark as not visited?")
-                            .font(Theme.rounded(.subheadline, weight: .bold)).foregroundStyle(Theme.ink)
+                            .font(Theme.rounded(.subheadline, weight: .bold)).foregroundStyle(.white)
                             .padding(.horizontal, 14).frame(maxWidth: .infinity, alignment: .leading)
                         segmentDivider
                         Button { setConfirming(false); loaded = false; focus = nil; store.unmark(placeID: place.id) } label: {
-                            Text("Yes").font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(Theme.danger)
+                            Text("Yes").font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
                                 .frame(width: 64).frame(maxHeight: .infinity).contentShape(Rectangle())
                         }
                         segmentDivider
                         Button { setConfirming(false) } label: {
-                            Text("No").font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(Theme.ink)
+                            Text("No").font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
                                 .frame(width: 64).frame(maxHeight: .infinity).contentShape(Rectangle())
                         }
                     }
                     .transition(.opacity)
                 } else {
-                    Button { setConfirming(true) } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: "checkmark.circle.fill")
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(visit.visitedAt.map { "Visited on \($0.formatted(.dateTime.day().month(.abbreviated).year()))" } ?? "Visited")
-                                    .font(Theme.rounded(.headline, weight: .bold))
-                                Text("Mark as not visited").font(Theme.rounded(.caption)).foregroundStyle(Theme.slate)
-                            }
-                            Spacer(minLength: 0)
+                    HStack(spacing: 8) {
+                        Text(visit.visitedAt.map { "Visited on \($0.formatted(.dateTime.day().month(.abbreviated).year()))" } ?? "Visited")
+                            .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Button { setConfirming(true) } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .font(.system(size: 28))
+                                .symbolRenderingMode(.hierarchical)
+                                .foregroundStyle(.white.opacity(0.85))
+                                .frame(width: 44, height: 44).contentShape(Rectangle())
                         }
-                        .foregroundStyle(Theme.ink)
-                        .padding(.horizontal, 16).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Remove visit")
+                        .accessibilityHint("Asks to confirm before removing this visit")
                     }
-                    .accessibilityHint("Asks to confirm before removing this visit")
+                    .padding(.leading, 16).padding(.trailing, 10)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                     .transition(.opacity)
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 64)
-            .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(confirmingUnvisit ? Color(red: 0.69, green: 0.23, blue: 0.23) : Theme.actionFill,  // visited = badge blue; muted red only while confirming
+                        in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: confirmingUnvisit)
         } else {
-            Button { store.markVisited(placeID: place.id) } label: {
+            Button {
+                moment.mark(place, visitedBefore: Set(resolvedVisits(entities).keys), catalog: catalog, store: store)
+            } label: {
                 Label("Mark as visited", systemImage: "checkmark.circle")
-                    .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(Theme.paper)
+                    .font(Theme.rounded(.headline, weight: .bold)).foregroundStyle(.white)
                     .frame(maxWidth: .infinity, minHeight: 64)
-                    .background(Theme.artEvergreen, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .background(Theme.actionFill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
         }
     }
 
+    /// The pressed stamp and milestone chips over the bottom of the hero picture.
+    private var markMomentOverlay: some View {
+        ZStack(alignment: .bottomTrailing) {
+            if moment.stampedPlaceID == place.id, let visit {
+                MarkedStamp(place: place, visit: visit, catalog: catalog)
+                    .padding(.trailing, 14).padding(.bottom, 12)
+                    .transition(.opacity)
+            }
+        }
+        // Explicit full-size frame so the stamp is pinned bottom-right, independent of its own size and transforms.
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+        .animation(.easeOut(duration: 0.25), value: moment.stampedPlaceID)
+        .onChange(of: visit == nil) { _, gone in if gone { moment.unmarked() } }
+        .onDisappear { moment.cancel() }
+    }
+
     private var segmentDivider: some View {
-        Rectangle().fill(Theme.slate.opacity(0.35)).frame(width: 1).padding(.vertical, 12)
+        Rectangle().fill(Color.white.opacity(0.4)).frame(width: 1).padding(.vertical, 12)
     }
 
     private func setConfirming(_ value: Bool) {
@@ -181,11 +211,54 @@ struct PlaceDetailView: View {
                 get: { visit?.visitedAt == nil },
                 set: { unknown in store.setDate(placeID: place.id, to: unknown ? nil : date) }))
             if visit?.visitedAt != nil {
-                DatePicker("Visited on", selection: Binding(
-                    get: { date },
-                    set: { date = $0; store.setDate(placeID: place.id, to: $0) }), in: ...Date(), displayedComponents: .date)
+                Button {
+                    draftDate = date
+                    showingDatePicker = true
+                } label: {
+                    HStack(spacing: 8) {
+                        Text("Visited on")
+                        Spacer(minLength: 8)
+                        Text(date.formatted(date: .abbreviated, time: .omitted)).foregroundStyle(Theme.slate)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate)
+                            .accessibilityHidden(true)
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Visited on, \(date.formatted(date: .long, time: .omitted))")
+                .accessibilityAddTraits(.isButton)
             }
         }
+    }
+
+    /// Bottom sheet with a graphical calendar; the date is saved only on Done.
+    private var datePickerSheet: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 12) {
+                    DatePicker("Visited on", selection: $draftDate, in: ...Date(), displayedComponents: .date)
+                        .datePickerStyle(.graphical).labelsHidden()
+                    Button("Today") { draftDate = Date() }
+                        .buttonStyle(.bordered).tint(Theme.accent)
+                }
+                .padding(.horizontal, 16).padding(.bottom, 16)
+            }
+            .background(Theme.canvas)
+            .navigationTitle("Visited on").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { showingDatePicker = false } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") {
+                        date = draftDate
+                        store.setDate(placeID: place.id, to: draftDate)
+                        showingDatePicker = false
+                    }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 
     /// Notes card: a native-looking TextEditor on the card background with an overlay placeholder.

@@ -29,23 +29,35 @@ struct PassportPagesTests {
         (1...5).map { visit("u\($0)", day: startDay + Double($0)) }
     }
 
-    @Test func emptyVisitsAreLockedWithFiveRemaining() throws {
+    @Test func emptyVisitsAreLockedWithOneRemaining() throws {
         let b = PassportPages.build(visits: [], catalog: try catalog())
         #expect(!b.isUnlocked)
         #expect(b.visitedCount == 0)
-        #expect(b.remainingToUnlock == 5)
-        #expect(b.pages.isEmpty)
-    }
-
-    @Test func fourVisitedPlacesStayLockedWithNoPages() throws {
-        let b = PassportPages.build(visits: (1...4).map { visit("u\($0)", day: Double($0)) }, catalog: try catalog())
-        #expect(!b.isUnlocked)
-        #expect(b.visitedCount == 4)
         #expect(b.remainingToUnlock == 1)
         #expect(b.pages == [])
     }
 
-    @Test func fiveVisitedPlacesUnlockTheBooklet() throws {
+    @Test func singleVisitUnlocksTheBookletWithOnePage() throws {
+        let b = PassportPages.build(visits: [visit("c1", day: 3)], catalog: try catalog())
+        #expect(b.isUnlocked)
+        #expect(b.visitedCount == 1)
+        #expect(b.remainingToUnlock == 0)
+        #expect(b.pages.count == 1)
+        #expect(b.pages.first?.countryCode == "CH")
+        #expect(b.pages.first?.indexInCountry == 1)
+        #expect(b.pages.first?.countInCountry == 1)
+        #expect(b.pages.first?.placeIDs == ["c1"])
+    }
+
+    @Test func fourVisitedPlacesAreUnlocked() throws {
+        let b = PassportPages.build(visits: (1...4).map { visit("u\($0)", day: Double($0)) }, catalog: try catalog())
+        #expect(b.isUnlocked)
+        #expect(b.visitedCount == 4)
+        #expect(b.remainingToUnlock == 0)
+        #expect(b.pages.flatMap { $0.placeIDs } == ["u1", "u2", "u3", "u4"])
+    }
+
+    @Test func fiveVisitedPlacesShowOnOnePage() throws {
         let b = PassportPages.build(visits: fiveUS(), catalog: try catalog())
         #expect(b.isUnlocked)
         #expect(b.visitedCount == 5)
@@ -161,14 +173,29 @@ struct PassportPagesTests {
         #expect(b.pages.flatMap(\.placeIDs) == ["u1", "u2", "u3", "u4", "u5"])
     }
 
-    @Test func retiredAndUnknownDoNotCountTowardUnlock() throws {
+    @Test func retiredAndUnknownVisitsAloneKeepItLockedWithOneRemaining() throws {
         let cat = try catalog([p("gone", ["US"], retired: true)])
-        let visits = (1...4).map { visit("u\($0)", day: Double($0)) } + [visit("gone", day: 1), visit("wd:nope", day: 1)]
-        let b = PassportPages.build(visits: visits, catalog: cat)
+        let b = PassportPages.build(visits: [visit("gone", day: 1), visit("wd:nope", day: 1)], catalog: cat)
         #expect(!b.isUnlocked)
-        #expect(b.visitedCount == 4)
+        #expect(b.visitedCount == 0)
         #expect(b.remainingToUnlock == 1)
-        #expect(b.pages.isEmpty)
+        #expect(b.pages == [])
+    }
+
+    @Test func retiredVisitAloneKeepsItLocked() throws {
+        let cat = try catalog([p("gone", ["US"], retired: true)])
+        let b = PassportPages.build(visits: [visit("gone", day: 1)], catalog: cat)
+        #expect(!b.isUnlocked)
+        #expect(b.remainingToUnlock == 1)
+        #expect(b.pages == [])
+    }
+
+    @Test func unknownVisitAloneKeepsItLocked() throws {
+        let b = PassportPages.build(visits: [visit("wd:nope", day: 1)], catalog: try catalog())
+        #expect(!b.isUnlocked)
+        #expect(b.visitedCount == 0)
+        #expect(b.remainingToUnlock == 1)
+        #expect(b.pages == [])
     }
 
     @Test func retiredOnlyVisitDoesNotCreateCountryPage() throws {
@@ -193,15 +220,14 @@ struct PassportPagesTests {
     }
 
     @Test func duplicateVisitsOfOnePlaceCountOnceAndAppearOnce() throws {
-        let visits = (1...4).map { visit("u\($0)", day: Double($0)) } + [visit("u1", day: 1), visit("u4", day: 4)]
-        let locked = PassportPages.build(visits: visits, catalog: try catalog())
-        #expect(locked.visitedCount == 4)
-        #expect(!locked.isUnlocked)
+        let one = PassportPages.build(visits: [visit("u1", day: 1), visit("u1", day: 1)], catalog: try catalog())
+        #expect(one.visitedCount == 1)
+        #expect(one.pages.flatMap { $0.placeIDs } == ["u1"])
 
+        let visits = (1...4).map { visit("u\($0)", day: Double($0)) } + [visit("u1", day: 1), visit("u4", day: 4)]
         let b = PassportPages.build(visits: visits + [visit("u5", day: 5), visit("u5", day: 5)], catalog: try catalog())
         #expect(b.visitedCount == 5)
-        #expect(b.isUnlocked)
-        #expect(b.pages[0].placeIDs == ["u1", "u2", "u3", "u4", "u5"])
+        #expect(b.pages.first?.placeIDs == ["u1", "u2", "u3", "u4", "u5"])
     }
 
     @Test func passportShowsAllCountriesWithoutScope() throws {

@@ -103,7 +103,7 @@ add('project', f'''isa = PBXProject; attributes = {{ LastUpgradeCheck = 1600; }}
 
 PLIST_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n'
 (app / 'Resources').mkdir(parents=True, exist_ok=True)
-(app / 'Info.plist').write_text(PLIST_HEAD + '<dict>\n\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>\n\t<key>UIBackgroundModes</key>\n\t<array>\n\t\t<string>remote-notification</string>\n\t</array>\n</dict>\n</plist>\n')
+(app / 'Info.plist').write_text(PLIST_HEAD + '<dict>\n\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>\n\t<key>NSLocationWhenInUseUsageDescription</key>\n\t<string>Trailstamp shows where you are on the map. Your location stays on your device.</string>\n\t<key>UIBackgroundModes</key>\n\t<array>\n\t\t<string>remote-notification</string>\n\t</array>\n</dict>\n</plist>\n')
 (app / 'Trailstamp.entitlements').write_text(PLIST_HEAD + """<dict>
 \t<key>aps-environment</key>
 \t<string>development</string>

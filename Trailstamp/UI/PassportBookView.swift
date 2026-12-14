@@ -5,6 +5,7 @@ import SwiftData
 /// It lists every visited place, whatever its featured flag or the selected scope.
 struct PassportView: View {
     let catalog: Catalog
+    let openExplore: () -> Void
     @Environment(AppSettings.self) private var settings
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var entities: [VisitEntity]
@@ -22,7 +23,7 @@ struct PassportView: View {
                     // A full six-stamp page can be taller than the usable height on a small phone.
                     ScrollView(.vertical) {
                         bookContent(book, visits: visits)
-                            .padding(.bottom, 10)
+                            .padding(.bottom, book.pages.count > 1 ? 48 : 10)  // room for the pager capsule
                     }
                 } else {
                     LoadingRow()
@@ -31,6 +32,15 @@ struct PassportView: View {
             }
             .padding(.horizontal, ScreenTitle.horizontalPadding).padding(.top, 4).padding(.bottom, 12)
             .background(Theme.canvas)
+            .overlay(alignment: .bottomTrailing) {
+                if let book, book.isUnlocked, book.pages.count > 1 {
+                    let current = book.pages.firstIndex { $0.id == currentPage } ?? 0
+                    pageIndicator(current: current, total: book.pages.count)
+                        .padding(.horizontal, 12).padding(.vertical, 7)
+                        .background(.ultraThinMaterial, in: Capsule())
+                        .padding(.trailing, ScreenTitle.horizontalPadding).padding(.bottom, 8)
+                }
+            }
             .screenHeader("My Passport")
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
@@ -49,10 +59,11 @@ struct PassportView: View {
     @ViewBuilder
     private func bookContent(_ book: PassportBook, visits: [String: Visit]) -> some View {
         if !book.isUnlocked {
-            // Locked: one empty page with the hint; a cover would only add a tap in front of an empty page.
-            PassportLockedPage(remaining: book.remainingToUnlock)
-                .frame(maxWidth: 520).padding(.top, 4)
-                .frame(maxWidth: .infinity)
+            // No visits: no paper page, just the shared empty state.
+            EmptyStateView(title: "Nothing here yet",
+                           message: "Open Explore and mark the places you have visited. Your stamps will appear here.",
+                           systemImage: "book.closed", actionTitle: "Open Explore", action: openExplore)
+                .frame(maxWidth: .infinity).containerRelativeFrame(.vertical) { height, _ in height * 0.85 }
         } else {
             pager(book, visits: visits)
         }
@@ -83,7 +94,6 @@ struct PassportView: View {
             .scrollPosition(id: $currentPage)
             .frame(maxWidth: 520)
             .fixedSize(horizontal: false, vertical: true)
-            pageIndicator(current: current, total: pages.count)
         }
         .onAppear { if currentPage == nil { currentPage = pages.first?.id } }
     }
@@ -130,35 +140,29 @@ private struct PassportPageView: View {
         let tone: PassportPaperTone = colorScheme == .dark ? .midnightBlue : .cream
         let places = page.placeIDs.compactMap { id in catalog.place(id: id).flatMap { p in visits[id].map { (p, $0) } } }
         PassportSheet {
-            VStack(spacing: 6) {
+            VStack(spacing: 2) {
                 header(tone: tone)
                 GeometryReader { geo in
                     slots(places, size: geo.size)
                 }
             }
-            .padding(.horizontal, 12).padding(.top, 16).padding(.bottom, 12)
+            .padding(.horizontal, 12).padding(.top, 12).padding(.bottom, 8)
         }
     }
 
     private func header(tone: PassportPaperTone) -> some View {
         let name = catalog.profile(for: page.countryCode)?.name ?? page.countryCode
         let suffix = page.countInCountry > 1 ? " \(page.indexInCountry)/\(page.countInCountry)" : ""
-        let title = Text("\(Flag.emoji(page.countryCode)) \(name)\(suffix)")
-        let counter = Text("Page \(number) of \(total)")
-        // At large Dynamic Type the counter moves under the country instead of squeezing its name.
-        return ViewThatFits(in: .horizontal) {
-            HStack(alignment: .firstTextBaseline) {
-                title.lineLimit(1).accessibilityAddTraits(.isHeader)
-                Spacer(minLength: 8)
-                counter.lineLimit(1)
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                title.lineLimit(2).accessibilityAddTraits(.isHeader)
-                counter.lineLimit(1)
-            }
-        }
-        .font(.caption.weight(.medium))
-        .foregroundStyle(tone.ink.opacity(0.7))
+        // Long names wrap to two lines and shrink only as a last resort; the page counter lives in the pager overlay.
+        return Text("\(Flag.emoji(page.countryCode)) \(name)\(suffix)")
+            .font(.title2.weight(.bold))
+            .lineLimit(2).minimumScaleFactor(0.6)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)  // the sheet has a fixed 5:8 area for the 2x3 stamps
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(tone.ink.opacity(0.8))
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityLabel("\(name)\(suffix.isEmpty ? "" : ", page \(page.indexInCountry) of \(page.countInCountry)")")
     }
 
     private func stampSide(slotWidth: CGFloat, slotHeight: CGFloat) -> CGFloat {
@@ -200,36 +204,5 @@ private struct PassportPageView: View {
             }
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
-    }
-}
-
-/// Locked passport: an empty page with six ghost slots and the hint.
-private struct PassportLockedPage: View {
-    let remaining: Int
-    @Environment(\.colorScheme) private var colorScheme
-
-    var body: some View {
-        let tone: PassportPaperTone = colorScheme == .dark ? .midnightBlue : .cream
-        PassportSheet {
-            VStack(spacing: 14) {
-                GeometryReader { geo in
-                    let slotW = geo.size.width / 2, slotH = geo.size.height / 3
-                    ForEach(0..<6, id: \.self) { i in
-                        let side = min(slotW, slotH) * 0.8
-                        Circle()
-                            .strokeBorder(tone.ink.opacity(0.28), style: StrokeStyle(lineWidth: 1.5, dash: [5, 5]))
-                            .frame(width: side, height: side)
-                            .frame(width: slotW, height: slotH)
-                            .offset(x: CGFloat(i % 2) * slotW, y: CGFloat(i / 2) * slotH)
-                    }
-                }
-                Text("Your passport fills up as you visit places. Mark \(remaining) more \(remaining == 1 ? "place" : "places") to start collecting stamps.")
-                    .font(.subheadline).multilineTextAlignment(.center)
-                    .foregroundStyle(tone.ink.opacity(0.85))
-                    .padding(.horizontal, 8)
-            }
-            .padding(20)
-        }
-        .accessibilityElement(children: .combine)
     }
 }

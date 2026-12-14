@@ -4,7 +4,7 @@ Everything visual is **ours**: drawn in code (SwiftUI `Canvas` / `Shape`) or as 
 
 ## Mood
 
-A personal atlas and collection of travel postcards. Deep forest-graphite in dark appearance, cool light surfaces in light appearance, pale green accents, and calm, crisp typography. Art is the hero: original AI-generated painterly landscape postcards with brush texture, atmospheric depth, region-appropriate natural tones, and generous negative space. The native vector fallback uses flat, layered shapes without gradients or noisy outlines. Neither source dims artwork for unvisited places.
+A personal atlas and collection of travel postcards. Deep forest-graphite in dark appearance, cool light surfaces in light appearance, blue accents, and calm, crisp typography. Art is the hero: original AI-generated painterly landscape postcards with brush texture, atmospheric depth, region-appropriate natural tones, and generous negative space. The native vector fallback uses flat, layered shapes without gradients or noisy outlines. Neither source dims artwork for unvisited places.
 
 ## Palette
 
@@ -17,7 +17,8 @@ All UI and native drawing colors are tokens in `Theme.swift`; never hard-code he
 | `ink` | #14231A | #F1F5EE | primary text |
 | `slate` | #52665D | #A6B9B3 | secondary text |
 | `line` | #D8E2D7 | #30443C | dividers, tracks |
-| `accent` / `forest` | #2C6942 | #6FD0F0 / #8CCBFF | app accent, actions |
+| `accent` / `forest` | #2B6CB0 | #8CCBFF | app accent, actions (blue in both themes; same blue as visited map markers) |
+| `actionFill` | #1F4E8C | #1F4E8C | solid fills for primary buttons, selected chips, the Map card capsule and the shared Visited badge (0.96 opacity on art); white text (8.3:1). Map visited markers keep #2B6CB0 / #8CCBFF |
 | `groupNational` | #355C8C text, #3F6C9E fill (white on it) | #9DBBDC | National (muted blue) |
 | `groupNature` | #2E6764 text, #3E7B78 fill (white on it) | #8CC0BC | Nature & Protected (muted teal) |
 | `groupRegional` | #62568A text, #6E6296 fill (white on it) | #B8AED8 | Regional (muted violet) |

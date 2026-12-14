@@ -6,7 +6,7 @@ Trailstamp is a global "passport" for visited parks, protected areas and landmar
 
 **Comments in code are English.** UI copy is English.
 
-**No third-party dependencies, no analytics, no accounts.** Network is allowed only in `Scripts/` (catalog building), never in the app target.
+**No third-party dependencies, no analytics, no accounts.** Network is allowed only in `Scripts/` (catalog building), never in the app target. The one exception is Apple MapKit on the Map tab: the system loads map tiles, our code makes no network requests. Location (When In Use) is requested only when the user taps the locate-me button on the Map tab; it is used on the device only, never stored or sent anywhere (owner decisions 2026-12-13).
 
 **Tests first (hard):** a change to `Core` behavior (models, catalog, search, scoping, stats, merge rules, stamps logic) needs a Swift Testing test under `Tests/TrailstampCoreTests/` that fails without the change and passes with it. The test is written before the production change, from the task text and not from a planned fix, in a separate context (the `test-writer` subagent). The implementer never changes, deletes, skips or loosens a test; a disputed test goes back to the test writer. After the suite is green the tests are reviewed by someone who did not write them. At most **four** writer/reviewer rounds. Run the suite with `./Scripts/check.sh`.
 

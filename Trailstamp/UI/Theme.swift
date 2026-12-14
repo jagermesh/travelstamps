@@ -18,7 +18,7 @@ enum Theme {
     static let ink = Color(light: 0x14231A, dark: 0xEEF3FA)
     static let slate = Color(light: 0x52665D, dark: 0x9FAEC4)
     static let line = Color(light: 0xD8E2D7, dark: 0x263449)
-    static let accent = Color(light: 0x2C6942, dark: 0x8CCBFF)
+    static let accent = Color(light: 0x2B6CB0, dark: 0x8CCBFF)
     static let forest = Color(light: 0x2C6942, dark: 0x6FD0F0)
     static let ocean = Color(light: 0x286A7B, dark: 0x86A8FF)
     static let violet = Color(light: 0x63558B, dark: 0xC2B0FF)
@@ -75,6 +75,8 @@ enum Theme {
     static let artSky = Color(light: 0x789D9A, dark: 0x789D9A)
     static let artFog = Color(light: 0xA8C0B5, dark: 0xA8C0B5)
     static let artPine = Color(light: 0x244C46, dark: 0x244C46)
+    /// Solid blue for filled chrome (primary buttons, selected chips): white text on it is 8.3:1 in both themes.
+    static let actionFill = Color(light: 0x1F4E8C, dark: 0x1F4E8C)
     static let artEvergreen = Color(light: 0x153A34, dark: 0x153A34)
     static let artWater = Color(light: 0x407E80, dark: 0x407E80)
     static let artBlue = Color(light: 0x436D70, dark: 0x436D70)

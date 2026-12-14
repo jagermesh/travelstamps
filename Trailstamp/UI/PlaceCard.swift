@@ -6,8 +6,34 @@ struct PlaceCard: View {
     /// Precomputed country names, so the card does no catalog lookups in `body`.
     let country: String
     let visit: Visit?
+    /// Marks the place from the listing (unvisited cards only). Nil hides the button.
+    var onMark: (() -> Void)? = nil
+    /// Removes the visit (visited cards only).
+    var onRemove: (() -> Void)? = nil
+
+    /// Set the moment the button is tapped: swallows a quick second tap in the corner so it can neither navigate nor toggle.
+    @State private var swallowTaps = false
 
     var body: some View {
+        ZStack(alignment: .topTrailing) {
+            link
+            if let onMark, let onRemove {
+                VisitChip(placeName: place.name, visited: visit != nil, onMark: {
+                    guard !swallowTaps else { return }
+                    swallowTaps = true
+                    onMark()
+                    Task { try? await Task.sleep(for: .milliseconds(900)); swallowTaps = false }
+                }, onRemove: onRemove)
+                .id(place.id)  // a reshuffled list must not carry a pending prompt to another place
+            }
+            if swallowTaps {
+                Color.clear.frame(width: 120, height: 48).contentShape(Rectangle()).onTapGesture {}
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
+    private var link: some View {
         NavigationLink(value: place) {
             VStack(alignment: .leading, spacing: 0) {
                 PlaceArtwork(place: place, visit: visit, style: .card)
@@ -53,6 +79,30 @@ struct PlaceCard: View {
     }
 }
 
+/// A listing card wired to the visit store: its Mark button marks the place (date today) and fires milestone banners.
+struct ListedPlaceCard: View {
+    let place: Place
+    let visits: [String: Visit]
+    let catalog: Catalog
+    @Environment(VisitStore.self) private var store
+    @Environment(MarkMoment.self) private var moment: MarkMoment?
+    @MainActor private static var lastMark = Date.distantPast
+
+    var body: some View {
+        PlaceCard(place: place, country: place.locationLine(in: catalog), visit: visits[place.id]) {
+            // Suggestion lists swap in the next card under the finger: a quick second tap must not mark that one too.
+            let now = Date()
+            guard now.timeIntervalSince(Self.lastMark) > 0.8 else { return }
+            Self.lastMark = now
+            let before = store.visitedPlaceIDs()  // lists such as Suggested places carry no visits of their own
+            if let moment { moment.mark(place, visitedBefore: before, catalog: catalog, store: store, stamp: false) }
+            else { store.markVisited(placeID: place.id) }
+        } onRemove: {
+            store.unmark(placeID: place.id)
+        }
+    }
+}
+
 /// Every place card occupies the full available content width at every size class.
 struct PlaceList: View {
     let places: [Place]
@@ -62,7 +112,7 @@ struct PlaceList: View {
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 16) {
             ForEach(places) { place in
-                PlaceCard(place: place, country: place.locationLine(in: catalog), visit: visits[place.id])
+                ListedPlaceCard(place: place, visits: visits, catalog: catalog)
                     .frame(maxWidth: .infinity)
             }
         }
@@ -96,6 +146,7 @@ struct PlaceArtwork: View {
     let style: Style
     @Environment(\.displayScale) private var displayScale
     @State private var warmedKey = ""
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         // Every place image goes through `BundledPlaceArt`. The bitmap is decoded off the main thread first;
@@ -115,17 +166,6 @@ struct PlaceArtwork: View {
                 warmedKey = key
             }
         }
-            .overlay(alignment: .topTrailing) {
-                if visit != nil && style == .card {
-                    Label("Visited", systemImage: "checkmark")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(Theme.paper)
-                        .padding(.horizontal, 9).padding(.vertical, 6)
-                        .background(Theme.artEvergreen, in: Capsule())
-                        .padding(10)
-                        .accessibilityHidden(true)
-                }
-            }
     }
 }
 
@@ -144,7 +184,7 @@ struct FlowLayout: Layout {
         var frames: [CGRect] = [], x: CGFloat = 0, y: CGFloat = 0, rowH: CGFloat = 0, maxW: CGFloat = 0
         for v in subviews {
             let sz = v.sizeThatFits(ProposedViewSize(width: width, height: nil))
-            if x > 0 && x + sz.width > width { x = 0; y += rowH + spacing; rowH = 0 }
+            if x > 0 && x + sz.width > width + 0.5 { x = 0; y += rowH + spacing; rowH = 0 }
             frames.append(CGRect(origin: CGPoint(x: x, y: y), size: sz))
             x += sz.width + spacing; rowH = max(rowH, sz.height); maxW = max(maxW, x - spacing)
         }
@@ -161,5 +201,188 @@ extension View {
         } else {
             self.lineLimit(nil)
         }
+    }
+}
+
+
+/// Which `VisitChip` is showing its inline confirmation. Only one at a time: opening another collapses the previous.
+@MainActor @Observable
+final class MarkConfirmCenter {
+    static let shared = MarkConfirmCenter()
+    var activeID: UUID?
+}
+
+/// The top-right chip of art (listing cards and the Map card), the one place a visit is marked or removed from a card.
+/// Unvisited: a blur "Mark as visited" capsule. Visited: the solid blue `VisitedBadge`. Tapping either morphs it in place into
+/// an inline "Yes | No" prompt (dark blue to mark, muted red to remove); only "Yes" acts. "No", a 4 s timeout, scrolling away or
+/// leaving the screen collapse it with no change.
+struct VisitChip: View {
+    let placeName: String
+    let visited: Bool
+    /// Runs only after "Yes" on the blue prompt.
+    let onMark: () -> Void
+    /// Runs only after "Yes" on the red prompt.
+    let onRemove: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var id = UUID()
+    @State private var startY: CGFloat?
+
+    private let center = MarkConfirmCenter.shared
+    private let icon = Image(systemName: "mappin.and.ellipse")
+    private static let removeRed = Color(red: 0.69, green: 0.23, blue: 0.23)
+    private var confirming: Bool { center.activeID == id }
+
+    var body: some View {
+        ZStack(alignment: .topTrailing) {
+            if confirming { prompt } else if visited { visitedBadge } else { markCapsule }
+        }
+        .padding(visited && !confirming ? EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 2)
+                                        : EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 6))
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: confirming)
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: visited)
+        .onDisappear { if confirming { center.activeID = nil } }
+        .onChange(of: visited) { _, _ in if confirming { center.activeID = nil } }
+        .task(id: confirming) {
+            guard confirming else { return }
+            let text = visited ? "Remove \(placeName) from visited? Yes or No" : "Mark \(placeName) as visited? Yes or No"
+            UIAccessibility.post(notification: .announcement, argument: text)
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled, confirming { center.activeID = nil }
+        }
+    }
+
+    private var chipTransition: AnyTransition {
+        reduceMotion ? .opacity : .scale(scale: 0.9, anchor: .topTrailing).combined(with: .opacity)
+    }
+
+    private var markCapsule: some View {
+        Button { center.activeID = id } label: {
+            ViewThatFits(in: .horizontal) {
+                if !dynamicTypeSize.isAccessibilitySize {
+                    HStack(spacing: 6) {
+                        icon.font(.system(size: 13, weight: .medium))
+                        Text("Mark as visited").font(.footnote.weight(.semibold)).lineLimit(1)
+                    }
+                    .padding(.horizontal, 12).frame(height: 36)
+                    .modifier(BlurChrome(shape: Capsule(), tint: nil))
+                }
+                icon.font(.system(size: 16, weight: .medium))
+                    .frame(width: 36, height: 36)
+                    .modifier(BlurChrome(shape: Circle(), tint: nil))
+            }
+            .foregroundStyle(.white)
+            .frame(minHeight: 44)  // 44 pt hit area
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Mark \(placeName) as visited")
+        .transition(chipTransition)
+    }
+
+    private var visitedBadge: some View {
+        Button { center.activeID = id } label: {
+            VisitedBadge(padded: false)
+                .padding(.vertical, 10).padding(.horizontal, 8)  // 44 pt hit height
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(placeName), visited")
+        .accessibilityHint("Double tap to remove")
+        .transition(chipTransition)
+    }
+
+    private func choice(_ title: String, label: String, confirm: Bool) -> some View {
+        Button {
+            center.activeID = nil
+            if confirm { visited ? onRemove() : onMark() }
+        } label: {
+            Text(title).font(.footnote.weight(.bold))
+                .frame(minWidth: 44, minHeight: 36)
+                .contentShape(Rectangle().inset(by: -4))  // 44 pt hit height
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+    }
+
+    private var prompt: some View {
+        let long = visited ? "Remove visit?" : "Mark as visited?"
+        let short = visited ? "Remove?" : "Mark?"
+        let tint: Color = visited ? Self.removeRed : Theme.actionFill.opacity(0.9)
+        let yes = choice("Yes", label: visited ? "Yes, remove \(placeName) from visited" : "Yes, mark \(placeName) as visited", confirm: true)
+        let no = choice("No", label: "No", confirm: false)
+        return ViewThatFits(in: .horizontal) {
+            if !dynamicTypeSize.isAccessibilitySize {
+                HStack(spacing: 2) {
+                    Text(long).font(.footnote.weight(.semibold)).lineLimit(1).padding(.leading, 12).padding(.trailing, 4)
+                    yes; no
+                }
+                .frame(height: 36).modifier(BlurChrome(shape: Capsule(), tint: tint, solid: visited))
+                HStack(spacing: 2) {
+                    Text(short).font(.footnote.weight(.semibold)).lineLimit(1).padding(.leading, 12).padding(.trailing, 4)
+                    yes; no
+                }
+                .frame(height: 36).modifier(BlurChrome(shape: Capsule(), tint: tint, solid: visited))
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(long).font(.footnote.weight(.semibold)).padding(.horizontal, 12).padding(.top, 8)
+                HStack(spacing: 4) { yes; no }.padding(.horizontal, 6).padding(.bottom, 4)
+            }
+            .modifier(BlurChrome(shape: RoundedRectangle(cornerRadius: 18, style: .continuous), tint: tint, solid: visited))
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: 300, minHeight: 44, alignment: .trailing)
+        .accessibilityElement(children: .contain)
+        .transition(chipTransition)
+        // Scrolling the list moves the card: collapse without changing anything.
+        .background {
+            GeometryReader { geo in
+                let y = geo.frame(in: .global).minY
+                Color.clear
+                    .onAppear { startY = y }
+                    .onChange(of: y) { _, new in
+                        if let startY, abs(new - startY) > 8, confirming { center.activeID = nil }
+                    }
+            }
+        }
+    }
+}
+
+/// Frosted (or, with Reduce Transparency, solid) chrome with the thin white outline and soft shadow.
+private struct BlurChrome<S: InsettableShape>: ViewModifier {
+    let shape: S
+    /// Prompt tint: dark blue to mark, muted red to remove (red only ever means removal). Nil = plain frosted glass.
+    var tint: Color?
+    /// Solid fill (the red prompt must stay legible on any art).
+    var solid = false
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    func body(content: Content) -> some View {
+        content
+            .background {
+                if solid, let tint { shape.fill(tint) }
+                else if reduceTransparency { shape.fill(tint.map { _ in Theme.actionFill } ?? Color(white: 0.18)) }
+                else {
+                    shape.fill(.ultraThinMaterial)
+                    if let tint { shape.fill(tint) }
+                }
+            }
+            .overlay(shape.strokeBorder(.white.opacity(reduceTransparency ? 0.5 : 0.25), lineWidth: 1))
+            .shadow(color: .black.opacity(0.3), radius: 3, y: 1)
+    }
+}
+
+/// The "Visited" capsule drawn in the top-right corner of place cards and the Map card.
+struct VisitedBadge: View {
+    /// False when the badge sits inside a button that supplies its own insets.
+    var padded = true
+    var body: some View {
+        Label("Visited", systemImage: "checkmark")
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(.white)  // sits on art in both themes
+            .padding(.horizontal, 9).padding(.vertical, 6)
+            .background(Theme.actionFill.opacity(0.96), in: Capsule())  // dark blue (#1F4E8C)
+            .overlay(Capsule().strokeBorder(.white.opacity(0.35), lineWidth: 1))  // separates it from dark placeholders
+            .padding(padded ? 10 : 0)
+            .accessibilityHidden(true)
     }
 }

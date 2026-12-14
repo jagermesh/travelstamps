@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     let catalog: Catalog
     @Environment(AppSettings.self) private var settings
+    @Environment(\.dismiss) private var dismiss
 
     private var iCloudSignedIn: Bool { FileManager.default.ubiquityIdentityToken != nil }
 
@@ -43,8 +44,9 @@ struct SettingsView: View {
             .listRowBackground(Theme.surface)
             .scrollContentBackground(.hidden)
             .background(Theme.canvas)
-            .toolbar(.hidden, for: .navigationBar)
-            .screenHeader("Settings")
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
     }
 }

@@ -130,7 +130,7 @@ DEFAULT_REGIONAL_LABEL = "Regional Parks"
 
 
 def all_qids():
-    ids = {TRANSPARENT_REGION} | set(TYPE_BIOME) | set(OVERRIDES) | set(NATIONAL_EXCLUDED_CLASSES)
+    ids = CRIMEA_ENTITIES | {TRANSPARENT_REGION} | set(TYPE_BIOME) | set(OVERRIDES) | set(NATIONAL_EXCLUDED_CLASSES)
     for j in JOBS:
         ids.update(j.get("seeds", []))
         if j.get("not_country"):
@@ -340,6 +340,14 @@ TERRITORY_CODES = {"AS", "VI", "PR", "GU", "MP", "UM", "GL", "FO", "AW", "BM", "
 
 TRANSPARENT_REGION = "Q212429"  # metropolitan France
 
+# Crimea (owner decision: internationally recognised borders). A place located in any of these Wikidata entities
+# gets countryCodes ["UA"] only, and its region becomes the Ukrainian first-level name below.
+CRIMEA_AUTONOMOUS_REPUBLIC = "Q756294"  # Autonomous Republic of Crimea
+CRIMEA_RUSSIAN_CLAIM = "Q15966495"      # Republic of Crimea (unrecognised Russian division, same territory)
+CRIMEA_SEVASTOPOL = "Q7525"             # Sevastopol
+CRIMEA_PENINSULA = "Q7835"              # Crimea
+CRIMEA_ENTITIES = {CRIMEA_AUTONOMOUS_REPUBLIC, CRIMEA_RUSSIAN_CLAIM, CRIMEA_SEVASTOPOL, CRIMEA_PENINSULA}
+
 
 def regions_for(qids, ccmap, refresh):
     """First-level administrative division per item.
@@ -374,45 +382,73 @@ def regions_for(qids, ccmap, refresh):
         depth += 1
     # "metropolitan France" (verified label) sits between the country and its regions: look through it.
     country_ids.add(TRANSPARENT_REGION)
-    regions_of, territory_of = {}, {}
-    for item in qids:
-        seen, stack, found = set(), [item], set()
+
+    def first_level(item, extra_top):
+        """First-level ancestors of an item; `extra_top` ids are treated like countries (looked through)."""
+        top = country_ids | extra_top
+        seen, stack, found, terr = set(), [item], set(), set()
         while stack:
             n = stack.pop()
             if n in seen:
                 continue
             seen.add(n)
             for p in parents.get(n, ()):
-                if p in country_ids:
-                    if n != item and n != TRANSPARENT_REGION:
+                if p in top:
+                    if n != item and n != TRANSPARENT_REGION and n not in extra_top:
                         found.add(n)
-                    elif n == item and p != TRANSPARENT_REGION:
-                        territory_of.setdefault(item, set()).add(p)
+                    elif n == item and p != TRANSPARENT_REGION and p not in extra_top:
+                        terr.add(p)
                 else:
                     stack.append(p)
+        return seen, found, terr
+
+    info = {}  # region qid -> (sitelinks, label, historical)
+
+    def load_info(ids):
+        ids = sorted({i for i in ids if i not in info}, key=lambda q: int(q[1:]))
+        for k in range(0, len(ids), 300):
+            values = " ".join("wd:" + q for q in ids[k:k + 300])
+            q = f"""SELECT ?r ?rl ?rsl ?end WHERE {{ VALUES ?r {{ {values} }}
+  ?r rdfs:label ?rl . FILTER(LANG(?rl) = "en") ?r wikibase:sitelinks ?rsl
+  OPTIONAL {{ ?r wdt:P576 ?end }} OPTIONAL {{ ?r wdt:P582 ?end }} }}"""
+            for b in sparql(q, refresh)["results"]["bindings"]:
+                r = qid(b["r"]["value"])
+                hist = "end" in b or (r in info and info[r][2])
+                info[r] = (int(b["rsl"]["value"]), b["rl"]["value"].strip(), hist)
+
+    regions_of, territory_of, ancestors = {}, {}, {}
+    for item in qids:
+        seen, found, terr = first_level(item, set())
+        ancestors[item] = seen
         if found:
             regions_of[item] = found
-    wanted = sorted({r for rs in regions_of.values() for r in rs}, key=lambda q: int(q[1:]))
-    info = {}
-    for k in range(0, len(wanted), 300):
-        values = " ".join("wd:" + q for q in wanted[k:k + 300])
-        q = f"""SELECT ?r ?rl ?rsl WHERE {{ VALUES ?r {{ {values} }}
-  ?r rdfs:label ?rl . FILTER(LANG(?rl) = "en") ?r wikibase:sitelinks ?rsl }}"""
-        for b in sparql(q, refresh)["results"]["bindings"]:
-            info[qid(b["r"]["value"])] = (int(b["rsl"]["value"]), b["rl"]["value"].strip())
+        if terr:
+            territory_of[item] = terr
+    load_info({r for rs in regions_of.values() for r in rs})
+    # dissolved / historical entities (Soviet republics, ...) are never a region
+    historical = {r for r, v in info.items() if v[2]}
+    for item in qids:
+        rs = regions_of.get(item, set())
+        if rs and all(r in historical for r in rs):
+            # only historical first-level values: look one level below them (the current oblast, republic, ...)
+            _, found, _ = first_level(item, historical)
+            regions_of[item] = found
+        elif rs:
+            regions_of[item] = {r for r in rs if r not in historical}
+    load_info({r for rs in regions_of.values() for r in rs})
     out, many = {}, {}
     for item, rs in regions_of.items():
-        options = [info[r] for r in rs if r in info]
+        options = [info[r][:2] for r in rs if r in info and not info[r][2]]
+        options = [(sl, lab) for sl, lab in options if lab and len(lab) <= 60 and not re.fullmatch(r"Q\d+", lab)]
         if not options:
             continue
         label = min(options, key=lambda v: (-v[0], v[1]))[1]
-        if label and len(label) <= 60 and not re.fullmatch(r"Q\d+", label):
-            out[item] = label
-            others = sorted({v[1] for v in options
-                             if v[1] != label and v[1] and len(v[1]) <= 60 and not re.fullmatch(r"Q\d+", v[1])})
-            if others:
-                many[item] = [label] + others[:5]
-    return out, territory_of, many
+        out[item] = label
+        others = sorted({v[1] for v in options if v[1] != label})
+        if others:
+            many[item] = [label] + others[:5]
+    crimea = {i: seen & CRIMEA_ENTITIES for i, seen in ancestors.items() if seen & CRIMEA_ENTITIES}
+    return out, territory_of, many, crimea
 
 
 def dedupe_national(places):
@@ -487,7 +523,7 @@ def build(refresh):
     print(f"national near-duplicates dropped: {n_dup}", file=sys.stderr)
     names = {cc: n for cc, n in ccmap.values()}
     print(f"regions for {len(places)} places ...", file=sys.stderr)
-    regions, territory_of, many = regions_for([p["id"][3:] for p in places], ccmap, refresh)
+    regions, territory_of, many, crimea = regions_for([p["id"][3:] for p in places], ccmap, refresh)
     for p in places:
         region = regions.get(p["id"][3:])
         if region is None:
@@ -500,6 +536,17 @@ def build(refresh):
             p["region"] = region
             if p["id"][3:] in many and many[p["id"][3:]][0] == region:
                 p["regions"] = many[p["id"][3:]]
+        hits = crimea.get(p["id"][3:])
+        if hits:
+            # Crimea override (see CRIMEA_ENTITIES): Ukraine only, Ukrainian first-level names.
+            p["countryCodes"] = ["UA"]
+            p.pop("regions", None)
+            if hits & {CRIMEA_AUTONOMOUS_REPUBLIC, CRIMEA_RUSSIAN_CLAIM} or hits == {CRIMEA_PENINSULA}:
+                p["region"] = "Autonomous Republic of Crimea"
+                if CRIMEA_SEVASTOPOL in hits:
+                    p["regions"] = ["Autonomous Republic of Crimea", "Sevastopol"]
+            else:
+                p["region"] = "Sevastopol"
         if p["_sl"] > 0:
             p["pop"] = p["_sl"]
         del p["_sl"]

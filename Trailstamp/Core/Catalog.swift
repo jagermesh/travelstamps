@@ -12,6 +12,7 @@ struct Catalog: Sendable {
     let countries: [CountryProfile]
     private let index: [String: Place]
     private let lookup: CatalogLookup
+    let mapBox = MapIndexBox()
 
     private struct Payload: Decodable {
         let places: [Place]

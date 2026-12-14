@@ -43,8 +43,11 @@ struct MainTabs: View {
     let catalog: Catalog
     @Environment(VisitStore.self) private var store
     @Query private var entities: [VisitEntity]
-    private enum Tab: Hashable { case journey, explore, passport, settings }
+    private enum Tab: Hashable { case journey, explore, map, passport }
     @State private var tab: Tab = .journey
+    @State private var showingSettings = false
+    /// Shared by the listing cards: milestone banners only, no stamp.
+    @State private var listingMoment = MarkMoment()
 
     var body: some View {
         TabView(selection: $tab) {
@@ -52,12 +55,16 @@ struct MainTabs: View {
                 .tabItem { Label("Journey", systemImage: "figure.hiking") }.tag(Tab.journey)
             SearchView(catalog: catalog)
                 .tabItem { Label("Explore", systemImage: "safari") }.tag(Tab.explore)
-            PassportView(catalog: catalog)
+            MapTabView(catalog: catalog)
+                .tabItem { Label("Map", systemImage: "map") }.tag(Tab.map)
+            PassportView(catalog: catalog, openExplore: { tab = .explore })
                 // Custom passport-booklet icon (Assets.xcassets): outline, and filled with cut-outs when selected.
                 .tabItem { Label("Passport", image: tab == .passport ? "TabPassportSelected" : "TabPassport") }.tag(Tab.passport)
-            SettingsView(catalog: catalog)
-                .tabItem { Label("Settings", systemImage: "gearshape") }.tag(Tab.settings)
         }
+        .environment(\.openSettings, { showingSettings = true })
+        .environment(listingMoment)
+        .overlay(alignment: .top) { MilestoneBanners(moment: listingMoment) }
+        .sheet(isPresented: $showingSettings) { SettingsView(catalog: catalog) }
         .onAppear { store.cleanupDuplicates() }
         .onChange(of: entities.count) { _, _ in store.cleanupDuplicates() }
     }

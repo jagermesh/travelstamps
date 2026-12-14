@@ -20,7 +20,7 @@ struct PassportBook: Equatable, Sendable {
 
 enum PassportPages {
     static let stampsPerPage = 6
-    static let unlockThreshold = 5
+    static let unlockThreshold = 1
 
     /// Distinct visited non-retired catalog places; locked below the threshold (no pages).
     /// A place sits on the page group of its first country code. Countries are ordered by their earliest
@@ -40,7 +40,7 @@ enum PassportPages {
         let unlocked = count >= unlockThreshold
         guard unlocked else {
             return PassportBook(isUnlocked: false, visitedCount: count,
-                                remainingToUnlock: unlockThreshold - count, pages: [])
+                                remainingToUnlock: max(0, unlockThreshold - count), pages: [])
         }
 
         struct Stamp { let place: Place; let key: String; let date: Date? }

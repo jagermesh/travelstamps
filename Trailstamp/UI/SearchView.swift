@@ -252,8 +252,8 @@ struct SearchView: View {
         Button(action: action) {
             Text(title).font(Theme.rounded(.subheadline, weight: .bold))
                 .padding(.horizontal, 14).padding(.vertical, 7)
-                .foregroundStyle(selected ? Theme.paper : Theme.ink)
-                .background(selected ? Theme.artEvergreen : tint.opacity(0.13), in: Capsule())
+                .foregroundStyle(selected ? Color.white : Theme.ink)
+                .background(selected ? Theme.actionFill : tint.opacity(0.13), in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])

@@ -7,11 +7,15 @@ struct ScreenTitle: View {
     let title: String
 
     var body: some View {
-        Text(title)
-            .font(Theme.rounded(.largeTitle, weight: .heavy))
-            .foregroundStyle(Theme.ink)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityAddTraits(.isHeader)
+        HStack(alignment: .center, spacing: 12) {
+            Text(title)
+                .font(Theme.rounded(.largeTitle, weight: .heavy))
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            SettingsButton()
+        }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Self.horizontalPadding)
         .padding(.top, 8).padding(.bottom, 12)
@@ -53,7 +57,7 @@ struct PagedPlaceGrid: View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16, alignment: .top), count: columnCount),
                   alignment: .leading, spacing: 16) {
             ForEach(shown) { place in
-                PlaceCard(place: place, country: place.locationLine(in: catalog), visit: visits[place.id])
+                ListedPlaceCard(place: place, visits: visits, catalog: catalog)
                     .onAppear {
                         if place.id == shown.last?.id, limit < places.count { limit += Self.pageSize }
                     }
@@ -61,5 +65,49 @@ struct PagedPlaceGrid: View {
         }
         .onChange(of: places.first?.id) { _, _ in limit = Self.pageSize }
         .onChange(of: places.count) { _, _ in limit = Self.pageSize }
+    }
+}
+
+// MARK: settings entry
+
+private struct OpenSettingsKey: EnvironmentKey { static let defaultValue: () -> Void = {} }
+
+extension EnvironmentValues {
+    /// Presents the Settings sheet (owned by `MainTabs`).
+    var openSettings: () -> Void {
+        get { self[OpenSettingsKey.self] }
+        set { self[OpenSettingsKey.self] = newValue }
+    }
+}
+
+/// Round blurred 44 pt button used for the corner controls (settings, locate me).
+struct CircleIconButton: View {
+    let systemImage: String
+    let label: String
+    var onMap = false
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: systemImage)
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(Theme.ink)
+                .frame(width: 44, height: 44)
+                .background(.ultraThinMaterial, in: Circle())
+                .overlay(Circle().strokeBorder(Theme.line, lineWidth: 0.5))
+                .shadow(color: .black.opacity(onMap ? 0.2 : 0), radius: 3, y: 1)
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+    }
+}
+
+/// The gear that opens Settings; one component for every tab.
+struct SettingsButton: View {
+    var onMap = false
+    @Environment(\.openSettings) private var openSettings
+    var body: some View {
+        CircleIconButton(systemImage: "gearshape", label: "Settings", onMap: onMap) { openSettings() }
     }
 }
