@@ -1,13 +1,9 @@
 # App Store texts
 
-NOTE (REMOVE BEFORE SUBMISSION): the app name is provisional and may change to match the repository name (travelstamps).
-
-NOTE (REMOVE BEFORE SUBMISSION): the iCloud sync claim is true only once the iCloud container is registered and the CloudKit schema is deployed to Production.
-
 Name
 
 ```
-Roampass – Travel Passport
+Roampass: Travel Passport
 ```
 
 Subtitle

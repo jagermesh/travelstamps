@@ -43,6 +43,8 @@ Place IDs are stable strings: `wd:Q…` (Wikidata QID) when available, otherwise
 `Scope { home, global }`. One Core function `Catalog.places(in scope:, homeCountry:)` is the only place that filters by country. Home = places whose `countryCode == homeCountry` (places spanning countries list all codes in `countryCodes`; home matches any). Every screen takes the scope from one shared setting (the switcher at the top of Home, Explore and My Passport; changing it in one changes the others). `homeCountry` is stored in iCloud (`NSUbiquitousKeyValueStore`, last writer wins) with the device region as the first-launch default.
 
 ## User data and CloudKit
+The only CloudKit call outside SwiftData sync is `CKContainer.accountStatus()`, read in Settings to explain the iCloud message; it concerns the user's own iCloud and sends no app data. If CloudKit cannot start, `PersistenceSetup.fallbackReason` records why and Settings shows it as a caption. CloudKit is gated on `ubiquityIdentityToken` only (not the iCloud Drive ubiquity-container API, since the app declares only the CloudKit service).
+
 SwiftData with `ModelConfiguration(cloudKitDatabase: .private("iCloud.com.jagermesh.roampass"))`. Constraints this imposes, enforced for every model: no `@Attribute(.unique)`, every property optional or with a default, relationships optional. Models:
 
 - `VisitEntity`: `id: UUID`, `placeID: String`, `visitedAt: Date?` (nil = "date unknown"), `note: String`, `inscription: String` (legacy stamp text, preserved in storage; empty = none; not displayed by the round Passport stamp), `stampSeed: Int` (chosen once at creation so the stamp looks the same on every device), `createdAt`, `updatedAt`.

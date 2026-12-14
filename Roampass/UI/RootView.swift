@@ -34,6 +34,7 @@ struct RootView: View {
         } message: { Text(store.lastError ?? "") }
         .task {
             settings.persistence = setup.mode
+            settings.fallbackReason = setup.fallbackReason
             if case .loading = loader.state { await loader.load() }
         }
     }

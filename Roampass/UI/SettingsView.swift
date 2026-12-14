@@ -31,6 +31,11 @@ struct SettingsView: View {
                     case .memoryOnly:
                         PersistenceWarning(mode: .memoryOnly)
                     }
+                    if settings.persistence != .cloudKit, let reason = settings.fallbackReason {
+                        Text("Reason: \(reason)").font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
+                    }
+                    Text("iCloud account: \(settings.accountStatus ?? "checking")")
+                        .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
                 }.listRowBackground(Theme.surface)
                 Section("Roampass Pro") {
                     NavigationLink("What is coming") { ProPreviewView() }
@@ -47,6 +52,7 @@ struct SettingsView: View {
             }
             .listRowBackground(Theme.surface)
             .scrollContentBackground(.hidden)
+            .task { await settings.refreshAccountStatus() }
             .background(Theme.canvas)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
