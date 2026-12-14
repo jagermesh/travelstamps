@@ -1,7 +1,7 @@
 ---
 name: developer
 description: >-
-  Implements a change in Trailstamp against tests that already exist and fail, or a UI/artwork change with no Core behavior. Implementation step and fix rounds of the pipeline.
+  Implements a change in Roampass against tests that already exist and fail, or a UI/artwork change with no Core behavior. Implementation step and fix rounds of the pipeline.
 ---
 
 # Developer

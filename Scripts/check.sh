@@ -4,7 +4,7 @@ set -eu
 setopt nullglob
 cd "${0:A:h}/.."
 python3 Scripts/optimize_art.py
-build_root="${TMPDIR:-/tmp}/trailstamp-checks"
+build_root="${TMPDIR:-/tmp}/roampass-checks"
 mkdir -p "$build_root"
 export CLANG_MODULE_CACHE_PATH="$build_root/clang-cache"
 export SWIFTPM_MODULECACHE_OVERRIDE="$build_root/swift-cache"
@@ -19,12 +19,12 @@ if [[ "$(xcode-select -p)" == "/Library/Developer/CommandLineTools" && -z "${DEV
 else
     swift test --scratch-path "$build_root/build" "${@:#--build}"
 fi
-sources=(Trailstamp/*.swift Trailstamp/Core/*.swift Trailstamp/Store/*.swift Trailstamp/UI/*.swift)
+sources=(Roampass/*.swift Roampass/Core/*.swift Roampass/Store/*.swift Roampass/UI/*.swift)
 if (( ${#sources} > 0 )); then swiftc -frontend -parse $sources; fi
-if [[ -d Trailstamp.xcodeproj ]]; then
-    plutil -lint Trailstamp.xcodeproj/project.pbxproj Trailstamp/Resources/PrivacyInfo.xcprivacy Trailstamp/Info.plist Trailstamp/Trailstamp.entitlements
+if [[ -d Roampass.xcodeproj ]]; then
+    plutil -lint Roampass.xcodeproj/project.pbxproj Roampass/Resources/PrivacyInfo.xcprivacy Roampass/Info.plist Roampass/Roampass.entitlements
 fi
 if [[ " $* " == *" --build "* ]]; then
-    xcodebuild -project Trailstamp.xcodeproj -scheme Trailstamp -destination 'generic/platform=iOS Simulator' \
+    xcodebuild -project Roampass.xcodeproj -scheme Roampass -destination 'generic/platform=iOS Simulator' \
         -derivedDataPath "$build_root/derived" CODE_SIGNING_ALLOWED=NO build | tail -20
 fi

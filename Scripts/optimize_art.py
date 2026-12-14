@@ -2,7 +2,7 @@
 """Build the app's compressed illustration copies from the print masters.
 
 Art/places/*.png and Art/generic/**/*.png (masters, never edited here) are written as HEIC
-(max width 1600 px, quality 80) to Trailstamp/Resources/PlaceArt/, mirroring the structure.
+(max width 1600 px, quality 80) to Roampass/Resources/PlaceArt/, mirroring the structure.
 Idempotent: outputs newer than their source are skipped; orphaned outputs are removed.
 Uses only the stdlib and macOS `sips`.
 """
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'Trailstamp/Resources/PlaceArt'
+OUT = ROOT / 'Roampass/Resources/PlaceArt'
 SOURCES = [ROOT / 'Art/places', ROOT / 'Art/generic']
 MAX_WIDTH, QUALITY = 1600, 80
 

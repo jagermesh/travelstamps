@@ -1,7 +1,7 @@
 # Place details builder
 
-`Scripts/build_details.py` builds `Trailstamp/Resources/details.json` (format of Core `DetailsCatalog`:
-`{"details": {"wd:Q…": {…PlaceDetails…}}}`) for the places in `Trailstamp/Resources/catalog.json`.
+`Scripts/build_details.py` builds `Roampass/Resources/details.json` (format of Core `DetailsCatalog`:
+`{"details": {"wd:Q…": {…PlaceDetails…}}}`) for the places in `Roampass/Resources/catalog.json`.
 Python 3 standard library only.
 
 ## Rerun

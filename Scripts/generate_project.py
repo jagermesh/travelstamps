@@ -20,7 +20,7 @@ def swift_group(folder, label):
     add(label, 'isa = PBXGroup; path = ' + folder.name + '; sourceTree = "<group>"; children = (' + ','.join(children) + ',);')
     return [uid(label)], ['build-'+str(file.relative_to(ROOT)) for file in files]
 
-app = ROOT / 'Trailstamp'
+app = ROOT / 'Roampass'
 import subprocess, sys
 # App art is generated from the print masters in Art/; run first so the bundle cannot drift.
 subprocess.run([sys.executable, str(ROOT / 'Scripts/optimize_art.py')], check=True)
@@ -36,7 +36,7 @@ for file in root_files:
     root_children.append(uid(key))
     root_builds.append('build-'+key)
 
-add('entitlements', 'isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Trailstamp.entitlements; sourceTree = "<group>";')
+add('entitlements', 'isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Roampass.entitlements; sourceTree = "<group>";')
 add('infoplist', 'isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";')
 add('assets', 'isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>";')
 add('catalog', 'isa = PBXFileReference; lastKnownFileType = text.json; path = catalog.json; sourceTree = "<group>";')
@@ -46,9 +46,9 @@ add('place-art', 'isa = PBXFileReference; lastKnownFileType = folder; path = Pla
 for key in ['assets', 'privacy', 'catalog', 'details', 'place-art']:
     add('build-'+key, f'isa = PBXBuildFile; fileRef = {uid(key)};')
 add('resources-group', f'isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = ({uid("assets")},{uid("privacy")},{uid("catalog")},{uid("details")},{uid("place-art")},);')
-add('product', 'isa = PBXFileReference; explicitFileType = wrapper.application; path = Trailstamp.app; sourceTree = BUILT_PRODUCTS_DIR;')
+add('product', 'isa = PBXFileReference; explicitFileType = wrapper.application; path = Roampass.app; sourceTree = BUILT_PRODUCTS_DIR;')
 source_children = ','.join(core_children + store_children + ui_children + [uid('resources-group'), uid('entitlements'), uid('infoplist')] + root_children)
-add('source-group', f'isa = PBXGroup; path = Trailstamp; sourceTree = "<group>"; children = ({source_children},);')
+add('source-group', f'isa = PBXGroup; path = Roampass; sourceTree = "<group>"; children = ({source_children},);')
 add('products-group', f'isa = PBXGroup; name = Products; sourceTree = "<group>"; children = ({uid("product")},);')
 add('root-group', f'isa = PBXGroup; sourceTree = "<group>"; children = ({uid("source-group")},{uid("products-group")},);')
 builds = ','.join(uid(key) for key in core_builds + store_builds + ui_builds + root_builds)
@@ -67,22 +67,22 @@ for scope in ['project', 'app']:
             settings['SWIFT_ACTIVE_COMPILATION_CONDITIONS'] = 'DEBUG'
             settings['ONLY_ACTIVE_ARCH'] = 'YES'
         if scope == 'app': settings.update({
-            'PRODUCT_BUNDLE_IDENTIFIER': 'com.jagermesh.trailstamp', 'PRODUCT_NAME': '$(TARGET_NAME)',
+            'PRODUCT_BUNDLE_IDENTIFIER': 'com.jagermesh.roampass', 'PRODUCT_NAME': '$(TARGET_NAME)',
             'MARKETING_VERSION': '1.0', 'CURRENT_PROJECT_VERSION': '1', 'CODE_SIGN_STYLE': 'Automatic',
             'TARGETED_DEVICE_FAMILY': '1', 'GENERATE_INFOPLIST_FILE': 'YES',
-            'INFOPLIST_KEY_CFBundleDisplayName': 'Trailstamp',
+            'INFOPLIST_KEY_CFBundleDisplayName': 'Roampass',
                         'INFOPLIST_KEY_UILaunchScreen_Generation': 'YES',
             'INFOPLIST_KEY_UIApplicationSceneManifest_Generation': 'YES',
             'INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone': 'UIInterfaceOrientationPortrait',
             'SUPPORTS_MACCATALYST': 'NO', 'ASSETCATALOG_COMPILER_APPICON_NAME': 'AppIcon',
             'LD_RUNPATH_SEARCH_PATHS': '$(inherited) @executable_path/Frameworks',
-            'INFOPLIST_FILE': 'Trailstamp/Info.plist',
-            'CODE_SIGN_ENTITLEMENTS': 'Trailstamp/Trailstamp.entitlements',
+            'INFOPLIST_FILE': 'Roampass/Info.plist',
+            'CODE_SIGN_ENTITLEMENTS': 'Roampass/Roampass.entitlements',
         })
         body = ' '.join(f'{k} = {json.dumps(v, ensure_ascii=False)};' for k, v in settings.items())
         add(scope+config, f'isa = XCBuildConfiguration; name = {config}; buildSettings = {{ {body} }};')
     add(scope+'configs', f'isa = XCConfigurationList; buildConfigurations = ({uid(scope+"Debug")},{uid(scope+"Release")},); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;')
-add('target', f'''isa = PBXNativeTarget; name = Trailstamp; productName = Trailstamp;
+add('target', f'''isa = PBXNativeTarget; name = Roampass; productName = Roampass;
     productType = "com.apple.product-type.application"; productReference = {uid('product')};
     buildConfigurationList = {uid('appconfigs')}; buildPhases = ({uid('sources')},{uid('frameworks')},{uid('resources')},);
     buildRules = (); dependencies = (); packageProductDependencies = ();''')
@@ -90,26 +90,26 @@ add('project', f'''isa = PBXProject; attributes = {{ LastUpgradeCheck = 1600; }}
     buildConfigurationList = {uid('projectconfigs')}; developmentRegion = en; knownRegions = (en,Base,);
     mainGroup = {uid('root-group')}; productRefGroup = {uid('products-group')}; projectDirPath = ""; projectRoot = "";
     targets = ({uid('target')},);''')
-(ROOT / 'Trailstamp.xcodeproj/xcshareddata/xcschemes').mkdir(parents=True, exist_ok=True)
-(ROOT / 'Trailstamp.xcodeproj/project.pbxproj').write_text('// !$*UTF8*$!\n{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {\n'+'\n'.join(objects)+f'\n}}; rootObject = {uid("project")}; }}\n')
-(ROOT / 'Trailstamp.xcodeproj/xcshareddata/xcschemes/Trailstamp.xcscheme').write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+(ROOT / 'Roampass.xcodeproj/xcshareddata/xcschemes').mkdir(parents=True, exist_ok=True)
+(ROOT / 'Roampass.xcodeproj/project.pbxproj').write_text('// !$*UTF8*$!\n{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {\n'+'\n'.join(objects)+f'\n}}; rootObject = {uid("project")}; }}\n')
+(ROOT / 'Roampass.xcodeproj/xcshareddata/xcschemes/Roampass.xcscheme').write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <Scheme LastUpgradeVersion="1600" version="1.3">
-<BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES"><BuildActionEntries><BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{uid('target')}" BuildableName="Trailstamp.app" BlueprintName="Trailstamp" ReferencedContainer="container:Trailstamp.xcodeproj"/></BuildActionEntry></BuildActionEntries></BuildAction>
+<BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES"><BuildActionEntries><BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{uid('target')}" BuildableName="Roampass.app" BlueprintName="Roampass" ReferencedContainer="container:Roampass.xcodeproj"/></BuildActionEntry></BuildActionEntries></BuildAction>
 <TestAction buildConfiguration="Debug" shouldUseLaunchSchemeArgsEnv="YES"/>
-<LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.IDEFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" allowLocationSimulation="YES"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{uid('target')}" BuildableName="Trailstamp.app" BlueprintName="Trailstamp" ReferencedContainer="container:Trailstamp.xcodeproj"/></BuildableProductRunnable></LaunchAction>
-<ProfileAction buildConfiguration="Release" shouldUseLaunchSchemeArgsEnv="YES" useCustomWorkingDirectory="NO" debugDocumentVersioning="YES"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{uid('target')}" BuildableName="Trailstamp.app" BlueprintName="Trailstamp" ReferencedContainer="container:Trailstamp.xcodeproj"/></BuildableProductRunnable></ProfileAction>
+<LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.IDEFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" allowLocationSimulation="YES"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{uid('target')}" BuildableName="Roampass.app" BlueprintName="Roampass" ReferencedContainer="container:Roampass.xcodeproj"/></BuildableProductRunnable></LaunchAction>
+<ProfileAction buildConfiguration="Release" shouldUseLaunchSchemeArgsEnv="YES" useCustomWorkingDirectory="NO" debugDocumentVersioning="YES"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{uid('target')}" BuildableName="Roampass.app" BlueprintName="Roampass" ReferencedContainer="container:Roampass.xcodeproj"/></BuildableProductRunnable></ProfileAction>
 <AnalyzeAction buildConfiguration="Debug"/><ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>
 </Scheme>''')
 
 PLIST_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n'
 (app / 'Resources').mkdir(parents=True, exist_ok=True)
-(app / 'Info.plist').write_text(PLIST_HEAD + '<dict>\n\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>\n\t<key>NSLocationWhenInUseUsageDescription</key>\n\t<string>Trailstamp shows where you are on the map. Your location stays on your device.</string>\n\t<key>UIBackgroundModes</key>\n\t<array>\n\t\t<string>remote-notification</string>\n\t</array>\n</dict>\n</plist>\n')
-(app / 'Trailstamp.entitlements').write_text(PLIST_HEAD + """<dict>
+(app / 'Info.plist').write_text(PLIST_HEAD + '<dict>\n\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>\n\t<key>NSLocationWhenInUseUsageDescription</key>\n\t<string>Roampass shows where you are on the map. Your location stays on your device.</string>\n\t<key>UIBackgroundModes</key>\n\t<array>\n\t\t<string>remote-notification</string>\n\t</array>\n</dict>\n</plist>\n')
+(app / 'Roampass.entitlements').write_text(PLIST_HEAD + """<dict>
 \t<key>aps-environment</key>
 \t<string>development</string>
 \t<key>com.apple.developer.icloud-container-identifiers</key>
 \t<array>
-\t\t<string>iCloud.com.jagermesh.trailstamp</string>
+\t\t<string>iCloud.com.jagermesh.roampass</string>
 \t</array>
 \t<key>com.apple.developer.icloud-services</key>
 \t<array>
@@ -134,13 +134,13 @@ PLIST_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-/
 """)
 
 # The original AppIcon.png is a checked-in asset, not generated by this script.
-icon = ROOT / 'Trailstamp/Resources/Assets.xcassets/AppIcon.appiconset'
+icon = ROOT / 'Roampass/Resources/Assets.xcassets/AppIcon.appiconset'
 if not (icon / 'AppIcon.png').is_file() or not (icon / 'Contents.json').is_file():
     raise FileNotFoundError(f'Missing checked-in app icon asset: {icon}')
-assets_contents = ROOT / 'Trailstamp/Resources/Assets.xcassets/Contents.json'
+assets_contents = ROOT / 'Roampass/Resources/Assets.xcassets/Contents.json'
 if not assets_contents.exists():
     assets_contents.write_text(json.dumps({'info': {'author': 'xcode', 'version': 1}}))
-print('Generated Trailstamp.xcodeproj')
+print('Generated Roampass.xcodeproj')
 
 # Passport tab icons (template PNG imagesets); skipped when already generated.
 import runpy

@@ -2,7 +2,7 @@
 Standard library only. Pure functions: no file writes."""
 import json, math, collections, os, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(ROOT, 'Trailstamp', 'Resources')
+RES = os.path.join(ROOT, 'Roampass', 'Resources')
 CATALOG = os.path.join(RES, 'catalog.json')
 DETAILS = os.path.join(RES, 'details.json')
 TOP_FRAC, SMALL_COUNTRY, MIN_GUARANTEE, CAP, POP_RULE = 0.35, 120, 40, 1200, 5

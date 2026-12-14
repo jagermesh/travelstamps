@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mark non-featured places in Trailstamp/Resources/catalog.json with "feat": false (featured places get no key).
+"""Mark non-featured places in Roampass/Resources/catalog.json with "feat": false (featured places get no key).
 Scoring/selection logic is shared with rank_probe.py (Scripts/featured_lib.py). Idempotent, atomic, offline.
 Usage: python3 Scripts/apply_featured.py"""
 import collections, json, os, sys, tempfile

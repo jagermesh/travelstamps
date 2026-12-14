@@ -1,6 +1,6 @@
 # Catalog builder
 
-`Scripts/build_catalog.py` builds `Trailstamp/Resources/catalog.json` from Wikidata SPARQL (Python 3, standard library only).
+`Scripts/build_catalog.py` builds `Roampass/Resources/catalog.json` from Wikidata SPARQL (Python 3, standard library only).
 
     python3 Scripts/build_catalog.py            # build, reusing cached responses
     python3 Scripts/build_catalog.py --refresh  # re-download everything

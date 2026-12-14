@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Trailstamp/Resources/details.json (Core DetailsCatalog format).
+"""Build Roampass/Resources/details.json (Core DetailsCatalog format).
 
 Sources (all redistributable, see Scripts/README-details.md):
   * Wikidata (CC0 1.0)                       wbgetentities API
@@ -25,10 +25,10 @@ import urllib.request
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATALOG = os.path.join(ROOT, "Trailstamp/Resources/catalog.json")
-OUT = os.path.join(ROOT, "Trailstamp/Resources/details.json")
+CATALOG = os.path.join(ROOT, "Roampass/Resources/catalog.json")
+OUT = os.path.join(ROOT, "Roampass/Resources/details.json")
 CACHE = os.path.join(ROOT, "Scripts/.cache-details")
-UA = "Trailstamp-details-builder/1.0 (offline iOS data build)"
+UA = "Roampass-details-builder/1.0 (offline iOS data build)"
 TIMEOUT = 60
 RETRIES = 3
 MIN_INTERVAL = 1.0

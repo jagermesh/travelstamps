@@ -1,4 +1,4 @@
-# Trailstamp art style ("Modern Explorer")
+# Roampass art style ("Modern Explorer")
 
 Everything visual is **ours**: drawn in code (SwiftUI `Canvas` / `Shape`) or as our own vector/PNG assets. Never trace, recolor or imitate a specific copyrighted illustration: not National Park Passport stickers, NPS arrowhead or park logos, WPA poster originals, UNESCO emblem, or any park authority's branding. Our artwork is an interpretation, not an official representation or a photograph.
 
@@ -108,7 +108,7 @@ Production queue metadata is kept separately in `Art/generic-plan.json`, `Art/la
 Three scalable, code-drawn packages are available for passport layouts. These separate drawing components do not select visits or change stored stamp seeds. The production visit impression is the round `VisaStamp` described above.
 
 - **Paper:** `PassportPaper(tone: .cream)`, `PassportPaper(tone: .paleBlue)`, and `PassportPaper(tone: .midnightBlue)` provide interwoven guilloché, engraved border ribbons and an abstract globe watermark. The flexible background fills its supplied dimensions without introducing any page text or stamp positions. Use `PassportPaper()` for cream in light appearance and midnight blue in dark appearance. Use the selected `PassportPaperTone.ink` for custom text and stamps (particularly on midnight blue); round visit-stamp inks choose contrast appropriate to the paper appearance.
-- **Cover:** `ClosedPassportCover()` is a closed notebook in a 5:7 aspect ratio. The layered cover boards, page block, spine groove, fine leather grain, original globe-compass emblem and gold-foil “TRAILSTAMP” title are all rendered locally. The cover contains no government seal, park logo or borrowed design.
+- **Cover:** `ClosedPassportCover()` is a closed notebook in a 5:7 aspect ratio. The layered cover boards, page block, spine groove, fine leather grain, original globe-compass emblem and gold-foil “ROAMPASS” title are all rendered locally. The cover contains no government seal, park logo or borrowed design.
 - **Frames:** `VisaStampFrame(shape:ink:angle:)` gives an empty frame. Add a `text:` argument for a centered, automatically fitted inscription, or use a trailing view-builder closure for a fully custom interior. All six legacy `StampTemplate` shapes share their double-stroke geometry with the standalone `StampView`; the frame and custom content rotate together. The custom content is laid out in a central 156 × 134 safe region of a 300 × 300 design (`VisaStampFrame<EmptyView>.safeTextArea`) and scales with the whole frame. Strokes and content can use the paper tone's contrasting ink or any caller-selected color. The earlier `StampFrame(template:color:angle:)` spelling remains an alias for compatibility.
 
 ```swift
@@ -132,7 +132,7 @@ The “Passport papers”, “Closed passport cover”, and light/dark stamp-fra
 
 ## Icon and empty states
 
-The original app icon is a dark forest-green circular ink stamp on cream passport paper, with a location pin and a check mark representing the collection of visited places. It is a text-free, opaque 1024 × 1024 RGB PNG in `Trailstamp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png`, with no baked-in rounded corners. The project generator preserves this checked-in icon asset. Empty states use a single system symbol and concise, helpful copy.
+The original app icon is a dark forest-green circular ink stamp on cream passport paper, with a location pin and a check mark representing the collection of visited places. It is a text-free, opaque 1024 × 1024 RGB PNG in `Roampass/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png`, with no baked-in rounded corners. The project generator preserves this checked-in icon asset. Empty states use a single system symbol and concise, helpful copy.
 
 ## Accessibility
 
@@ -141,13 +141,13 @@ Use standard system typography with Dynamic Type for UI; artwork, including stam
 
 ## Provenance of artwork
 - **Code-drawn art** (biome kits, stamps, standalone passport papers and cover): written by us in SwiftUI / Python, fully ours.
-- **App icon:** original artwork generated with OpenAI image tools specifically for Trailstamp, with no logos, official emblems or copied designs. The bundled PNG is resized from the original square image. The same OpenAI output rights and caveats below apply.
-- **Place illustrations** (`Art/places/wd_Q<id>.png`, 75 files at the time of writing) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 214 files): original illustrations generated with OpenAI image tools for Trailstamp, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
+- **App icon:** original artwork generated with OpenAI image tools specifically for Roampass, with no logos, official emblems or copied designs. The bundled PNG is resized from the original square image. The same OpenAI output rights and caveats below apply.
+- **Place illustrations** (`Art/places/wd_Q<id>.png`, 75 files at the time of writing) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 214 files): original illustrations generated with OpenAI image tools for Roampass, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
 - **Caveats the owner accepted:** purely AI-generated images generally get no copyright protection of their own in the US, so competitors could copy them; human-made composition and collection design can be protected. Third-party rights still apply: never add logos, park-service emblems or copies of existing illustrations; never present products as official NPS souvenirs; a lawyer should check trademarks and product wording before mass-producing merchandise.
-- **Disclosure:** the About screen must say: "Trailstamp features original AI-generated travel illustrations created specifically for our collection. Trailstamp is an independent project and is not affiliated with the National Park Service." (UI task: add it to Settings > About.)
+- **Disclosure:** the About screen must say: "Roampass features original AI-generated travel illustrations created specifically for our collection. Roampass is an independent project and is not affiliated with the National Park Service." (UI task: add it to Settings > About.)
 - New named illustrations retain `wd_Q<id>.png` (or `.svg`); generic PNGs retain the biome/climate/variant naming and registry described above. Both collections follow the same visual grammar; record in the PR/commit message how each was produced.
 
 ## Pipeline
 - Masters (print quality) live in `Art/places/` and `Art/generic/`; never edit them for the app.
-- The app bundles compressed copies: `Scripts/optimize_art.py` writes HEIC (max width 1600 px, quality 80) into `Trailstamp/Resources/PlaceArt/` (same structure and base names). It runs automatically from `Scripts/generate_project.py` and `Scripts/check.sh`, and is idempotent.
-- Never edit `Trailstamp/Resources/PlaceArt/` by hand; it is regenerated and orphaned files are removed. `Art/` is not part of the app target.
+- The app bundles compressed copies: `Scripts/optimize_art.py` writes HEIC (max width 1600 px, quality 80) into `Roampass/Resources/PlaceArt/` (same structure and base names). It runs automatically from `Scripts/generate_project.py` and `Scripts/check.sh`, and is idempotent.
+- Never edit `Roampass/Resources/PlaceArt/` by hand; it is regenerated and orphaned files are removed. `Art/` is not part of the app target.

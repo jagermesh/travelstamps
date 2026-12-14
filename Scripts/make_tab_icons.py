@@ -9,7 +9,7 @@ import json, math, struct, zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSETS = ROOT / 'Trailstamp/Resources/Assets.xcassets'
+ASSETS = ROOT / 'Roampass/Resources/Assets.xcassets'
 STROKE = 1.7
 CUT = 1.5  # width of the cut-out lines in the filled variant
 

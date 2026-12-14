@@ -7,7 +7,7 @@ NOTE (REMOVE BEFORE SUBMISSION): the iCloud sync claim is true only once the iCl
 Name
 
 ```
-Trailstamp – Travel Passport
+Roampass – Travel Passport
 ```
 
 Subtitle
@@ -39,7 +39,7 @@ Description
 ```
 A passport for the places you have been.
 
-Trailstamp keeps a private record of the national parks, state and regional parks, protected areas, and landmarks you have visited. Mark a place, collect its stamp, and watch the pages of your passport fill up. There is no account and no server of our own.
+Roampass keeps a private record of the national parks, state and regional parks, protected areas, and landmarks you have visited. Mark a place, collect its stamp, and watch the pages of your passport fill up. There is no account and no server of our own.
 
 Stamp the places you have visited.
 
@@ -71,15 +71,15 @@ Visits, dates, and notes sync through your own iCloud to other iPhones with the 
 
 What leaves the phone.
 
-Trailstamp makes no network requests of its own. The Map tab uses Apple Maps, which loads map tiles from Apple. Your location is requested only when you tap the locate button, is used on the device, and is never stored or sent by Trailstamp. There is no account, no analytics, no ads, and no tracking.
+Roampass makes no network requests of its own. The Map tab uses Apple Maps, which loads map tiles from Apple. Your location is requested only when you tap the locate button, is used on the device, and is never stored or sent by Roampass. There is no account, no analytics, no ads, and no tracking.
 
 Artwork and credits.
 
-Trailstamp features original AI-generated travel illustrations created specifically for our collection. The stamps are drawn by us. Place data comes from Wikidata (CC0). Descriptions, where available, come from Wikipedia (CC BY-SA 4.0), shown with attribution and a link. Trailstamp is an independent project and is not affiliated with the National Park Service or any park authority.
+Roampass features original AI-generated travel illustrations created specifically for our collection. The stamps are drawn by us. Place data comes from Wikidata (CC0). Descriptions, where available, come from Wikipedia (CC BY-SA 4.0), shown with attribution and a link. Roampass is an independent project and is not affiliated with the National Park Service or any park authority.
 
 What's in a name?
 
-A trail is the way you walked; a stamp is what you keep from it. Trailstamp is a passport for both: the paths and places you have been, and the mark each one leaves.
+To roam is to wander freely; a pass is what lets you through the gate. Roampass is a passport for wherever you roam: the places you have been, and the stamp each one leaves.
 ```
 
 Keywords

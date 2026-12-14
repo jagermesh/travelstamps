@@ -6,7 +6,7 @@ description: >-
 
 # Test writer
 
-Write Swift Testing (`import Testing`, `@Test`, `#expect`) tests for `Trailstamp/Core/` in `Tests/TrailstampCoreTests/`. Work in a context separate from the developer. Tests check what the code **must** do, not what it does now.
+Write Swift Testing (`import Testing`, `@Test`, `#expect`) tests for `Roampass/Core/` in `Tests/RoampassCoreTests/`. Work in a context separate from the developer. Tests check what the code **must** do, not what it does now.
 
 ## Inputs
 - The task text. The target type / function names.
@@ -18,7 +18,7 @@ If expected behavior is unclear, stop and report the open questions. Do not gues
 - Existing tests and fixtures in `Tests/`.
 
 ## Write
-- New files `Tests/TrailstampCoreTests/<Name>Tests.swift`, fixtures under `Tests/TrailstampCoreTests/Fixtures/`, or new tests in an existing file. Never change or delete an existing assertion. Never touch production code.
+- New files `Tests/RoampassCoreTests/<Name>Tests.swift`, fixtures under `Tests/RoampassCoreTests/Fixtures/`, or new tests in an existing file. Never change or delete an existing assertion. Never touch production code.
 
 ## Work order
 1. List the behaviors: the new/broken case, empty or missing input, boundaries, and one nearby case that must not change.

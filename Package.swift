@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "TrailstampCore",
+    name: "RoampassCore",
     platforms: [.iOS(.v17), .macOS(.v14)],
-    products: [.library(name: "TrailstampCore", targets: ["TrailstampCore"])],
+    products: [.library(name: "RoampassCore", targets: ["RoampassCore"])],
     targets: [
-        .target(name: "TrailstampCore", path: "Trailstamp/Core"),
-        .testTarget(name: "TrailstampCoreTests", dependencies: ["TrailstampCore"], path: "Tests/TrailstampCoreTests")
+        .target(name: "RoampassCore", path: "Roampass/Core"),
+        .testTarget(name: "RoampassCoreTests", dependencies: ["RoampassCore"], path: "Tests/RoampassCoreTests")
     ]
 )

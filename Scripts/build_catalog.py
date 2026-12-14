@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Trailstamp/Resources/catalog.json from Wikidata (CC0) via SPARQL.
+"""Build Roampass/Resources/catalog.json from Wikidata (CC0) via SPARQL.
 
 Python 3 standard library only. Raw responses are cached under Scripts/.cache/
 (gitignored); delete that folder or pass --refresh to re-download.
@@ -24,9 +24,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = Path(__file__).resolve().parent / ".cache"
-OUT = ROOT / "Trailstamp" / "Resources" / "catalog.json"
+OUT = ROOT / "Roampass" / "Resources" / "catalog.json"
 ENDPOINT = "https://query.wikidata.org/sparql"
-USER_AGENT = "Trailstamp-catalog-builder/1.0 (offline iOS catalog build; Wikidata CC0 data only)"
+USER_AGENT = "Roampass-catalog-builder/1.0 (offline iOS catalog build; Wikidata CC0 data only)"
 PACE_SECONDS = 2.0
 
 # --- Class tables (every QID verified against Wikidata labels with --verify) -------------------

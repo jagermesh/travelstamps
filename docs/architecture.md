@@ -1,14 +1,14 @@
-# Trailstamp architecture
+# Roampass architecture
 
 ## Concept
 A global passport: the user marks national parks, regional (state/provincial) parks, other protected areas and landmarks as visited, and collects a stamp and a sticker for each. The catalog ships inside the app; only the user's own visits live in iCloud, so deleting the app loses nothing.
 
 ## Layout (same shape as Tomarium / Gameography)
-- `Trailstamp/Core/`: plain Swift, no SwiftUI, no SwiftData. Compiled by the app target and by `Package.swift` (target `TrailstampCore`, tests in `Tests/TrailstampCoreTests/`).
-- `Trailstamp/Store/`: SwiftData models + CloudKit container, mapping to Core value types. App target only.
-- `Trailstamp/UI/`: SwiftUI screens, `StickerArt`, `StampView`, `Theme`.
+- `Roampass/Core/`: plain Swift, no SwiftUI, no SwiftData. Compiled by the app target and by `Package.swift` (target `RoampassCore`, tests in `Tests/RoampassCoreTests/`).
+- `Roampass/Store/`: SwiftData models + CloudKit container, mapping to Core value types. App target only.
+- `Roampass/UI/`: SwiftUI screens, `StickerArt`, `StampView`, `Theme`.
 - `Art/places/`: original postcard PNGs, bundled as one folder resource by the project generator.
-- `Trailstamp/Resources/`: assets, `PrivacyInfo.xcprivacy`, `catalog.json` (bundled, read-only).
+- `Roampass/Resources/`: assets, `PrivacyInfo.xcprivacy`, `catalog.json` (bundled, read-only).
 - `Scripts/`: `generate_project.py` (Xcode project), `build_catalog.py` (catalog from open data), `check.sh` (tests; `--build` adds a simulator build).
 
 ## Places and categories
@@ -43,7 +43,7 @@ Place IDs are stable strings: `wd:Q…` (Wikidata QID) when available, otherwise
 `Scope { home, global }`. One Core function `Catalog.places(in scope:, homeCountry:)` is the only place that filters by country. Home = places whose `countryCode == homeCountry` (places spanning countries list all codes in `countryCodes`; home matches any). Every screen takes the scope from one shared setting (the switcher at the top of Home, Explore and My Passport; changing it in one changes the others). `homeCountry` is stored in iCloud (`NSUbiquitousKeyValueStore`, last writer wins) with the device region as the first-launch default.
 
 ## User data and CloudKit
-SwiftData with `ModelConfiguration(cloudKitDatabase: .private("iCloud.com.jagermesh.trailstamp"))`. Constraints this imposes, enforced for every model: no `@Attribute(.unique)`, every property optional or with a default, relationships optional. Models:
+SwiftData with `ModelConfiguration(cloudKitDatabase: .private("iCloud.com.jagermesh.roampass"))`. Constraints this imposes, enforced for every model: no `@Attribute(.unique)`, every property optional or with a default, relationships optional. Models:
 
 - `VisitEntity`: `id: UUID`, `placeID: String`, `visitedAt: Date?` (nil = "date unknown"), `note: String`, `inscription: String` (legacy stamp text, preserved in storage; empty = none; not displayed by the round Passport stamp), `stampSeed: Int` (chosen once at creation so the stamp looks the same on every device), `createdAt`, `updatedAt`.
 - Photos are a later feature (use `.externalStorage`); not in v1.
