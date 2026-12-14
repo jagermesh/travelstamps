@@ -7,6 +7,7 @@ struct RoampassApp: App {
     @State private var loader = CatalogLoader()
     @State private var detailsLoader = DetailsLoader()
     @State private var checkIn = CheckInService()
+    @State private var tipJar = TipJarService()
     @State private var settings = AppSettings()
     @State private var store: VisitStore
 
@@ -22,6 +23,7 @@ struct RoampassApp: App {
                 .environment(loader)
                 .environment(detailsLoader)
                 .environment(checkIn)
+                .environment(tipJar)
                 .environment(settings)
                 .environment(store)
                 .tint(Theme.accent)

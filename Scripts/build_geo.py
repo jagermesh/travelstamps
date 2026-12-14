@@ -199,7 +199,8 @@ def wikidata_shapes(places):
             maps.setdefault("wd:" + bc.qid(b["item"]["value"]), b["g"]["value"])
     out, skipped = {}, {"licence": 0, "osm": 0, "missing": 0, "not polygon": 0}
     for pid, url in maps.items():
-        body = http_get(url.replace("http://", "https://"))
+        title = urllib.parse.unquote_plus(url.split("/data/main/", 1)[1])
+        body = http_get("https://commons.wikimedia.org/w/index.php?title=" + urllib.parse.quote(title, safe="/:") + "&action=raw")
         d = json.loads(body) if body else None
         if not d:
             skipped["missing"] += 1

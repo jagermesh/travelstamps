@@ -1,6 +1,6 @@
 # Design brief: generic art for landmark types (round 2)
 
-For the design agent. Follow `docs/art-style.md` ("Generic painterly postcard collection") exactly: 16:9 painterly postcard, 1672 x 941 PNG, no text, no borders, no logos, no official emblems, nothing that copies a real, recognisable landmark or a copyrighted illustration. Files `Art/generic/<category>_<climate>_<NN>.png`, registered in `Art/generic/generic.json`. Climates: polar, boreal, temperate, subtropical, tropical (by absolute latitude: <23 tropical, <35 subtropical, <50 temperate, <66 boreal, else polar). A missing climate falls back to the nearest one that exists, so only the bands listed below are needed.
+For the design agent. Follow `docs/art-style.md` ("Generic painterly postcard collection") exactly: 16:9 painterly postcard, 1672 x 941 PNG, no text, no borders, no logos, no official emblems, nothing that copies a real, recognisable landmark or a copyrighted illustration. Files `Art/generic/<category>_<climate>_<NN>.png`, registered in `Art/generic/generic.json`. Climates: polar, boreal, temperate, subtropical, tropical (by absolute latitude: <23 tropical, <35 subtropical, <55 temperate, 55 to 66 inclusive boreal, else polar). A missing climate falls back to the nearest one that exists, so only the bands listed below are needed.
 
 ## Why
 

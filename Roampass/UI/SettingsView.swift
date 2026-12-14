@@ -64,6 +64,11 @@ struct SettingsView: View {
                 Section("Roampass Pro") {
                     NavigationLink("What is coming") { ProPreviewView() }
                 }.listRowBackground(Theme.surface)
+                Section {
+                    NavigationLink { TipJarView() } label: {
+                        Label("Support Roampass", systemImage: "heart")
+                    }
+                }.listRowBackground(Theme.surface)
                 Section("About") {
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
                     Text("A passport for parks, protected areas and landmarks. All stamps and stickers are drawn by us. Place data comes from open sources and is bundled in the app. Your visits stay on your device and in your own iCloud.")

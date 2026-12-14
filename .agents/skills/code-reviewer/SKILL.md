@@ -17,7 +17,7 @@ You did not write the code and do not see the developer's reasoning. Change **no
 3. **Data safety.** CloudKit-compatible models (no unique constraints, optional/defaulted properties, no required relationships); user data never copies catalog fields; nothing deletes user visits as a side effect; stable IDs only.
 4. **Scope.** Home / Global goes through the single Core function, not per-screen filtering.
 5. **Tests untouched.** No changed or deleted assertion, no new skip: the most severe finding if found.
-6. **Rules** from `AGENTS.md`: no third-party deps, no network in the app target, English comments, monetization stub only (no StoreKit purchase, no friend feed), `Core` free of SwiftUI, project generated not hand-edited.
+6. **Rules** from `AGENTS.md`: no third-party deps, no network in the app target, English comments, monetization stub only (the tip jar is the only StoreKit use; no other purchase, no Pro unlock, no friend feed), `Core` free of SwiftUI, project generated not hand-edited.
 7. **Art and UI** against `docs/art-style.md`: palette tokens, shapes, no real logos or copied illustrations; accessibility labels, Dynamic Type, dark mode.
 8. Run `./Scripts/check.sh` and record the result.
 

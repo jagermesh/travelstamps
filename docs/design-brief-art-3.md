@@ -139,3 +139,20 @@ Notes on `statepark`: owner approved (2026-12-14). The developer maps the subtyp
 ## Integration (not the design agent's job)
 
 The developer maps subtype to category in Core (tests first), as for `skyscraper`. `docs/art-style.md` and `Art/generic/generic.json` get the new rows after the files land; the catalog agent must confirm the subtype names (`beach`, `ski_resort`, `sacred_site`, `airport`, `theme_park`, `zoo`, `garden`, `dive_site`) before categories are wired. Until a file exists the app keeps showing the biome picture.
+
+## Fix request: no aurora outside the polar band
+
+Found 2026-12-14: Sloboda National Park (50.1 N, Ukraine) showed a picture with the northern lights. The boreal band is moving from 50..66 to 55..66 degrees (owner decision, in Core), but boreal pictures still reach 55-66 N (Moscow, Saint Petersburg, Scandinavia, Canada) and an aurora is rare and misleading there. Please audit every file with climate `boreal` in `Art/generic/generic.json` (forest, mountain, coast, lake, historic, monument, skyscraper and any new category) and:
+
+- remove the aurora from all boreal and warmer pictures (regenerate those images with a normal sky: dusk, mist, low sun, overcast), keeping the same file names so the registry does not change;
+- keep aurora only in `polar` pictures, and only in a few of them.
+
+Report the list of regenerated files. The masters stay in `Art/generic/`; the bundled copies are made by `Scripts/optimize_art.py`.
+
+### Art audit result (2026-12-14)
+
+All 322 generic registry images were visually audited (52 boreal, 117 temperate, 73 subtropical, 71 tropical, 9 polar). Only `forest_boreal_08.png` and `forest_boreal_09.png` contained aurora outside the polar band; both were regenerated with ordinary skies, with the same names and dimensions. Two polar-only variants were revised to feature restrained aurora: `forest_polar_02.png` and `glacier_polar_03.png`. The generic registry is unchanged by these four revisions.
+
+### Completion (2026-12-14)
+
+All 206 planned entries are complete and verified: 40 Priority A (one reused existing master), 40 Priority B, 18 Priority C, and 108 generic variants. See `Art/art-round-3-plan.json` for file-level status and SHA-256. The four aurora revisions are recorded above and in `Art/generic-plan.json`. Round 2 remains separate.

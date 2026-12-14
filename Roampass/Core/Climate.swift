@@ -4,15 +4,15 @@ import Foundation
 enum Climate: String, CaseIterable, Sendable {
     case polar, boreal, temperate, subtropical, tropical
 
-    /// Bands by absolute latitude: <23 tropical, <35 subtropical, <50 temperate, <66 boreal, else polar.
+    /// Bands by absolute latitude: <23 tropical, <35 subtropical, <55 temperate, 55...66 boreal (66 inclusive), else polar.
     /// Out-of-range values (including infinities) are polar; NaN is temperate.
     static func climate(latitude: Double) -> Climate {
         if latitude.isNaN { return .temperate }
         let a = abs(latitude)
         if a < 23 { return .tropical }
         if a < 35 { return .subtropical }
-        if a < 50 { return .temperate }
-        if a < 66 { return .boreal }
+        if a < 55 { return .temperate }
+        if a <= 66 { return .boreal }
         return .polar
     }
 

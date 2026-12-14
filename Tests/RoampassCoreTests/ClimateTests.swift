@@ -15,9 +15,9 @@ struct ClimateTests {
     @Test(arguments: [
         (0.0, Climate.tropical), (22.999, .tropical),
         (23.0, .subtropical), (34.999, .subtropical),
-        (35.0, .temperate), (49.999, .temperate),
-        (50.0, .boreal), (65.999, .boreal),
-        (66.0, .polar), (90.0, .polar),
+        (35.0, .temperate), (49.999, .temperate), (50.0, .temperate), (50.09, .temperate), (54.999, .temperate),
+        (55.0, .boreal), (65.999, .boreal), (66.0, .boreal),
+        (66.001, .polar), (90.0, .polar),
     ])
     func boundaryLatitudesNorth(latitude: Double, expected: Climate) {
         #expect(Climate.climate(latitude: latitude) == expected)
@@ -26,9 +26,9 @@ struct ClimateTests {
     @Test(arguments: [
         (-0.0, Climate.tropical), (-22.999, .tropical),
         (-23.0, .subtropical), (-34.999, .subtropical),
-        (-35.0, .temperate), (-49.999, .temperate),
-        (-50.0, .boreal), (-65.999, .boreal),
-        (-66.0, .polar), (-90.0, .polar),
+        (-35.0, .temperate), (-49.999, .temperate), (-50.0, .temperate), (-54.999, .temperate),
+        (-55.0, .boreal), (-65.999, .boreal), (-66.0, .boreal),
+        (-66.001, .polar), (-90.0, .polar),
     ])
     func southernHemisphereMirrorsNorth(latitude: Double, expected: Climate) {
         #expect(Climate.climate(latitude: latitude) == expected)
@@ -53,6 +53,8 @@ struct ClimateTests {
                   biome: .forest, latitude: lat, longitude: 0)
         }
         #expect(place(64.8).climate == .boreal)
+        #expect(place(51.5).climate == .temperate, "London latitude")
+        #expect(place(55.75).climate == .boreal, "Moscow latitude")
         #expect(place(-41.3).climate == .temperate)
         #expect(place(-0.5).climate == .tropical)
         #expect(place(78).climate == .polar)
@@ -361,5 +363,28 @@ struct GenericArtNameTests {
         let registered = Set(entries.map(\.file))
         for f in files where !registered.contains(f) { problems.append("not in registry: \(f)") }
         #expect(problems.isEmpty, "\(problems)")
+    }
+
+    @Test(arguments: [("wd:Q4315066", "Sloboda National Nature Park", Climate.temperate), ("wd:Q84", "London", .temperate),
+                      ("wd:Q64", "Berlin", .temperate), ("wd:Q1899", "Kyiv", .temperate), ("wd:Q1085", "Prague", .temperate),
+                      ("wd:Q649", "Moscow", .boreal), ("wd:Q656", "Saint Petersburg", .boreal)])
+    func knownPlacesAreInTheExpectedClimateBand(_ c: (String, String, Climate)) throws {
+        let catalog = try CatalogDataTests.load()
+        let place = try #require(catalog.place(id: c.0), "\(c.1) (\(c.0)) missing")
+        #expect(place.climate == c.2, "\(c.1) at \(place.latitude)")
+    }
+
+    @Test func aBorealPlaceOfTheNewBandFallsBackToTheNearestClimateWhenBorealArtIsMissing() {
+        func forest(_ cs: [Climate]) -> [String: [Int]] { Dictionary(uniqueKeysWithValues: cs.map { ("forest_\($0.rawValue)", [1, 2, 3]) }) }
+        // 56 N is boreal; with no boreal art the closest band (temperate, then polar) is used.
+        #expect(Climate.climate(latitude: 56) == .boreal)
+        #expect(GenericArtChoice.pick(biome: "forest", climate: .boreal, placeID: "a", available: forest([.temperate, .tropical]))?.climate == .temperate)
+        // 52 N is temperate now: a place there uses temperate art when it exists.
+        #expect(Climate.climate(latitude: 52) == .temperate)
+        #expect(GenericArtChoice.pick(biome: "forest", climate: Climate.climate(latitude: 52), placeID: "a",
+                                      available: forest([.boreal, .temperate]))?.climate == .temperate)
+        // ...and the nearest band when temperate art is missing.
+        #expect(GenericArtChoice.pick(biome: "forest", climate: Climate.climate(latitude: 52), placeID: "a",
+                                      available: forest([.boreal, .tropical]))?.climate == .boreal)
     }
 }
