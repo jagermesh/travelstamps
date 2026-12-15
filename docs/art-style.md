@@ -79,7 +79,7 @@ Aurora is reserved for a few polar variants only. All boreal and warmer generic 
 
 The offline selection order is named place-ID artwork (including known aliases), exact art-category and climate group, closest climate group in the same art category, and finally the existing native vector fallback when no usable generic group exists. Select among a group's variants deterministically by stable place ID, not random per render. Both postcards and die-cut stickers share the choice. The art-only skyscraper category is intended for selection by the catalog subtype, before the general biome category; its selector is part of the separate application integration work. The asset registry itself does not select artwork.
 
-The generic artwork registry comprises 386 distinct variants in 124 art-category/climate groups:
+The generic artwork registry comprises 387 distinct variants in 125 art-category/climate groups:
 
 | Art category | Polar | Boreal | Temperate | Subtropical | Tropical |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -120,8 +120,8 @@ The generic artwork registry comprises 386 distinct variants in 124 art-category
 | cathedral | – | 1 | 3 | – | – |
 | mosque | – | – | 1 | 2 | – |
 | gate | – | – | 2 | 1 | – |
-| museum | – | 3 | 5 | 3 | – |
-| **Total** | **9** | **64** | **143** | **92** | **78** |
+| museum | – | 3 | 5 | 3 | 1 |
+| **Total** | **9** | **64** | **143** | **92** | **79** |
 
 Coastal variants include both sandy and rocky shorelines; temperate canyon variants include a waterfall and a river valley. The 11 skyscraper variants cover boreal, temperate, subtropical and tropical settings. Neutral modern city scenes (tree-lined residential street, waterfront bridge and urban park) now occupy `city_temperate_01–03.png`; the former European-style city originals are preserved byte-for-byte as `historic_temperate_07–09.png`. The registry is the source of truth for actual asset counts.
 
