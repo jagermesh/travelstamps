@@ -61,9 +61,9 @@ struct InterestHiddenBaseTests {
 
     @Test func groupsEnablingSkipsHiddenBaseGroupsAndKeepsOrder() {
         #expect(PlaceGroup.groups(enabling: [], hiddenBase: []) == PlaceGroup.baseGroups)
-        #expect(PlaceGroup.groups(enabling: [], hiddenBase: Self.uiDefaultHidden) == [.nationalParks, .worldHeritage, .landmarks])
+        #expect(PlaceGroup.groups(enabling: [], hiddenBase: Self.uiDefaultHidden) == [.nationalParks, .landmarks])
         #expect(PlaceGroup.groups(enabling: [.caves, .castles], hiddenBase: [.nationalParks])
-                == [.stateAndRegionalParks, .natureReserves, .worldHeritage, .historicSites, .landmarks, .castles, .caves])
+                == [.stateAndRegionalParks, .natureReserves, .historicSites, .landmarks, .castles, .caves])
         #expect(PlaceGroup.groups(enabling: [.caves], hiddenBase: Self.allBase) == [.caves])
         #expect(PlaceGroup.groups(enabling: [], hiddenBase: Self.allBase).isEmpty)
         // Interest groups listed in hiddenBase are ignored.
@@ -294,7 +294,7 @@ struct InterestHiddenBaseTests {
         let all = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", interests: Set(Interest.allCases))
         #expect(s == all)
         #expect(s.total >= 5_000, "everything shown: \(s.total)")
-        #expect(s.groups.prefix(6).map(\.group) == PlaceGroup.baseGroups)
+        #expect(s.groups.prefix(5).map(\.group) == PlaceGroup.baseGroups)
         #expect(s.groups.reduce(0) { $0 + $1.total } >= s.total)
         #expect(s.kinds.reduce(0) { $0 + $1.total } == s.total)
     }

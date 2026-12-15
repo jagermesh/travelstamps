@@ -109,11 +109,13 @@ struct CatalogAliasTests {
     @Test(.timeLimit(.minutes(1)))
     func aliasCyclesTerminate() throws {
         let c = try Self.make(aliases: "{\"wd:a\":\"wd:b\",\"wd:b\":\"wd:a\",\"wd:s\":\"wd:s\"}")
-        _ = c.canonicalID("wd:a")
-        _ = c.canonicalID("wd:b")
-        _ = c.canonicalID("wd:s")
-        _ = c.place(id: "wd:a")
-        _ = c.place(id: "wd:s")
+        // A cycle member resolves to itself (no kept place is reachable) and, being absent from `places`, finds no place.
+        #expect(c.canonicalID("wd:a") == "wd:a")
+        #expect(c.canonicalID("wd:b") == "wd:b")
+        #expect(c.canonicalID("wd:s") == "wd:s")
+        #expect(c.place(id: "wd:a") == nil)
+        #expect(c.place(id: "wd:b") == nil)
+        #expect(c.place(id: "wd:s") == nil)
         let vs = [visit("wd:a"), visit("wd:b"), visit("wd:s"), visit("wd:kept")]
         _ = Progress.summary(catalog: c, visits: vs, scope: .global, homeCountry: "US")
         _ = Awards.compute(visits: vs, catalog: c, homeCountry: "US")
@@ -219,9 +221,16 @@ struct CatalogAliasTests {
         #expect(VisitMilestones.after(marking: "wd:old", visitedBefore: ["wd:kept"], catalog: c, homeCountry: "US").isEmpty)
         #expect(VisitMilestones.after(marking: "wd:old", visitedBefore: [], catalog: c, homeCountry: "US")
                 == VisitMilestones.after(marking: "wd:kept", visitedBefore: [], catalog: c, homeCountry: "US"))
-        // An aliased visit counts toward the country and the count of the kept place, once.
-        let m = VisitMilestones.after(marking: "wd:other", visitedBefore: ["wd:old", "wd:kept"], catalog: c, homeCountry: "US")
-        #expect(m.isEmpty)
+        // The alias counts once: kept + other + fr + x1 are 4 distinct places (old is the same place as kept), so marking
+        // x2 is the 5th place. Counting old twice would make it the 6th and give no milestone.
+        let c5 = try Self.make(aliases: Self.table, extra: [F.place("wd:x1", "X1", ["US"], "national"),
+                                                            F.place("wd:x2", "X2", ["US"], "national")])
+        let visited: Set<String> = ["wd:old", "wd:kept", "wd:other", "wd:fr", "wd:x1"]
+        let m = VisitMilestones.after(marking: "wd:x2", visitedBefore: visited, catalog: c5, homeCountry: "US")
+        #expect(m == [.placeCount(5)])
+        // Same set with the alias replaced by the kept id gives the same result.
+        #expect(VisitMilestones.after(marking: "wd:x2", visitedBefore: ["wd:kept", "wd:other", "wd:fr", "wd:x1"],
+                                      catalog: c5, homeCountry: "US") == m)
     }
 
     @Test func suggestionsSkipAVisitedPlaceStoredUnderADroppedID() throws {
@@ -314,6 +323,7 @@ struct CatalogAliasTests {
 
     // MARK: real catalog
 
+    /// Data-agnostic: passes (vacuously for the alias loops) while the catalog has no aliases.
     @Test func realCatalogAliasesAreConsistentAndSmokeWorks() throws {
         let c = try CatalogDataTests.load()
         let ids = Set(c.places.map(\.id))
@@ -326,7 +336,6 @@ struct CatalogAliasTests {
         }
         for p in c.places.prefix(200) { #expect(c.canonicalID(p.id) == p.id) }
         #expect(c.canonicalID("wd:not-a-place") == "wd:not-a-place")
-        // A visit on any alias counts like one on the kept place (vacuous when there are no aliases).
         for (dropped, kept) in c.aliases.sorted(by: { $0.key < $1.key }).prefix(20) {
             let a = Progress.summary(catalog: c, visits: [visit(dropped)], scope: .global, homeCountry: "US")
             let b = Progress.summary(catalog: c, visits: [visit(kept)], scope: .global, homeCountry: "US")
@@ -334,5 +343,11 @@ struct CatalogAliasTests {
             let both = Progress.summary(catalog: c, visits: [visit(dropped), visit(kept)], scope: .global, homeCountry: "US")
             #expect(both == b)
         }
+    }
+
+    /// Expected RED until the duplicate cleanup lands in the catalog (the catalog then carries a non-empty `aliases`).
+    @Test func realCatalogHasAliasesAfterDuplicateCleanup() throws {
+        let c = try CatalogDataTests.load()
+        #expect(!c.aliases.isEmpty, "the catalog has no aliases yet")
     }
 }

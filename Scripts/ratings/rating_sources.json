@@ -1,0 +1,52 @@
+{
+  "verifiedOn": "2026-12-14",
+  "rawDataBundled": false,
+  "note": "Only derived numbers (rating, crating, skey) may ever reach the app; raw responses stay in Scripts/ratings/cache and are never bundled.",
+  "sources": [
+    {
+      "name": "Wikidata",
+      "licence": "CC0 1.0 (main and property namespaces)",
+      "urls": [
+        "https://www.wikidata.org/wiki/Wikidata:Licensing",
+        "https://query.wikidata.org/sparql"
+      ],
+      "usedFor": "sitelinks per project, Wikivoyage presence, P1174, P3872, P1082, P2044, P2660, P2046, P2048, P2043, P4511, P571, P1435, P610",
+      "conditions": "none required; polite use: named User-Agent without personal data, sequential requests, backoff on 429/503, Retry-After honoured",
+      "status": "in use (stage 1)",
+      "rawDataBundled": false
+    },
+    {
+      "name": "Wikimedia Analytics pageviews (AQS API and monthly dumps)",
+      "licence": "CC0 1.0",
+      "urls": [
+        "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+        "https://dumps.wikimedia.org/other/pageviews/readme.html"
+      ],
+      "usedFor": "Recognition term PVs (spec 3.3): per language median of 12 monthly values, access user, all platforms",
+      "conditions": "Wikimedia asks for contact info in the User-Agent (owner rule: never our name or email, open question); limits: unidentified 10 req/min, compliant bot 200 req/min, at most 3 concurrent",
+      "status": "collector prepared (mode stream); NOT started: the download waits for the owner own confirmation in chat",
+      "rawDataBundled": false,
+      "accessMode": "bulk dumps (https://dumps.wikimedia.org/other/pageview_complete/monthly/, pageviews-YYYYMM-user.bz2), streamed and filtered; no API calls"
+    },
+    {
+      "name": "OurAirports",
+      "licence": "Public domain",
+      "urls": [
+        "https://ourairports.com/data/"
+      ],
+      "usedFor": "airport identification only (codes, coordinates, type); it has no passenger numbers",
+      "conditions": "none",
+      "status": "approved, not used in stage 1",
+      "rawDataBundled": false
+    },
+    {
+      "name": "catalog.json / details.json (our own bundled data)",
+      "licence": "as recorded per record in details.sources (Wikidata CC0, Wikipedia CC BY-SA 4.0 text, NPS public domain)",
+      "urls": [],
+      "usedFor": "pop, subtype, countries, area, elevation, inception year, annualVisitors, website",
+      "conditions": "read only",
+      "status": "in use",
+      "rawDataBundled": true
+    }
+  ]
+}

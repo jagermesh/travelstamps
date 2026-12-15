@@ -175,7 +175,7 @@ struct FeaturedPlacesTests {
     @Test func searchMixedResultsFilterOnlyNonFeatured() throws {
         let c = try FeatFixture.mixed()
         let all = c.places(in: .home, homeCountry: "US", kind: nil, query: "national")
-        #expect(FeatFixture.ids(all) == ["wd:2", "wd:1"], "both are word-start matches: popularity 90 before 50")
+        #expect(FeatFixture.ids(all) == ["wd:1", "wd:2"], "both are word-start matches: the featured place (pop 50) ranks before the non-featured one (pop 90)")
         let feat = c.places(in: .home, homeCountry: "US", kind: nil, query: "national", featuredOnly: true)
         #expect(FeatFixture.ids(feat) == ["wd:1"])
     }

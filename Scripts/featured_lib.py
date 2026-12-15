@@ -26,14 +26,19 @@ def load_inputs():
     return cat, det
 
 
+def is_unesco(p):
+    """World Heritage place: the `unesco` tag (owner variant C) or, for old catalogs, the world_heritage subtype."""
+    return 'unesco' in (p.get('interests') or ()) or p.get('subtype') == 'world_heritage'
+
+
 def score(p, det):
     d = det.get(p['id'], {})
     pop = p.get('pop') or 0
     s = math.log2(1 + pop)
     sub, kind = p.get('subtype'), p.get('kind')
-    s += {'world_heritage': 3, 'national_park': 2, 'national_monument': 1, 'wilderness': 1,
+    s += (3 if is_unesco(p) else 0) + {'national_park': 2, 'national_monument': 1, 'wilderness': 1,
           'national_forest': 1}.get(sub, 0)
-    if kind == 'landmark' and sub != 'world_heritage' and (sub == 'monument' or p.get('biome') == 'historic'):
+    if kind == 'landmark' and not is_unesco(p) and (sub == 'monument' or p.get('biome') == 'historic'):
         s += 0.5
     a = d.get('areaSquareKm')
     if a and a > 0 and kind != 'landmark':
@@ -57,7 +62,7 @@ def annotate(places, det):
         for i, p in enumerate(L):
             p['_rank'] = i + 1
             p['_pct'] = (i + 1) / n
-            want = (p['_pct'] <= TOP_FRAC or p.get('subtype') == 'world_heritage'
+            want = (p['_pct'] <= TOP_FRAC or is_unesco(p)
                     or (p.get('kind') == 'national' and n < SMALL_COUNTRY))
             p['_feat'] = want
         feat = [p for p in L if p['_feat']]
@@ -66,7 +71,7 @@ def annotate(places, det):
         feat = [p for p in L if p['_feat']]
         if len(feat) > CAP:
             for p in feat[CAP:]:   # L is score-sorted; World Heritage places always stay featured
-                if p.get('subtype') != 'world_heritage': p['_feat'] = False
+                if not is_unesco(p): p['_feat'] = False
     # A country listed anywhere in countryCodes (not only first) with >= MIN_GUARANTEE places keeps >= MIN_GUARANTEE featured.
     anywhere = collections.defaultdict(list)
     for p in places:

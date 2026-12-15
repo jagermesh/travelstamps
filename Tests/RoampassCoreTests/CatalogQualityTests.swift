@@ -33,9 +33,9 @@ struct CatalogQualityTests {
 
     // MARK: 2. World Heritage
 
-    @Test func worldHeritageCountIsBetween900And1300() throws {
-        let n = try Self.active().filter { $0.subtype == "world_heritage" }.count
-        #expect((900...1300).contains(n), "world_heritage count = \(n)")
+    @Test func unescoCollectionCountIsBetween1000And1150() throws {
+        let n = try Self.active().filter { $0.interests.contains(.unesco) }.count   // DATA-BOUND
+        #expect((1000...1150).contains(n), "places tagged unesco = \(n)")
     }
 
     @Test func serialSiteComponentPartsAreNotSeparatePlaces() throws {
@@ -113,7 +113,7 @@ struct CatalogQualityTests {
     // MARK: 5. Landmarks
 
     @Test func nonWorldHeritageLandmarksNumberAtLeast600() throws {
-        let n = try Self.active().filter { $0.kind == .landmark && $0.subtype != "world_heritage" }.count
+        let n = try Self.active().filter { $0.kind == .landmark && !$0.interests.contains(.unesco) }.count
         #expect(n >= 600, "non-WH landmarks = \(n)")
     }
 

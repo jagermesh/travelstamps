@@ -103,8 +103,19 @@ struct Catalog: Sendable {
     func popular(in scope: Scope, homeCountry: String, kind: PlaceKind?, limit: Int,
                  excluding: Set<String>, interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place] {
         lookup.popular(scope: scope, home: homeCountry, kind: kind, limit: limit,
-                       excluding: aliases.isEmpty ? excluding : Set(excluding.map(canonicalID)), interests: interests,
+                       excluding: aliases.isEmpty ? excluding : Set(excluding.map(canonicalID)),
+                       // The Cities layer never widens the suggestions: only the featured flag (and the award interests) decide.
+                       interests: interests.contains(.regionalCities) ? interests.subtracting([.regionalCities]) : interests,
                        hiddenBase: hiddenBase)
+    }
+
+    /// The places Suggested does not list: every shown place of the scope / kind (same rules as the category lists, Russian
+    /// places included), minus `excluding` (visited and Suggested ids, alias-aware), featured first, then popularity
+    /// descending, folded name, id. `offset` / `limit` page through the result; the order is cached per query.
+    func restOfPlaces(in scope: Scope, homeCountry: String, kind: PlaceKind? = nil, interests: Set<Interest> = [],
+                      hiddenBase: Set<PlaceGroup> = [], excluding: Set<String> = [], offset: Int, limit: Int) -> [Place] {
+        lookup.rest(scope: scope, home: homeCountry, kind: kind, interests: interests, hiddenBase: hiddenBase,
+                    excluding: aliases.isEmpty ? excluding : Set(excluding.map(canonicalID)), offset: offset, limit: limit)
     }
 
     /// Kinds that have at least one place in scope, in fixed order.

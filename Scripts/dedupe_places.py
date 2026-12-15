@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Duplicate places (owner decision 2026-12-14). Dropped places are removed from `places`; `aliases` maps each
+"""(Scope: only pairs whose ids are all listed in Scripts/dedupe_scope.json, the 15,075 places the owner approved on 2026-12-14;
+places added later, such as the Cities layer, are never merged here.)
+Duplicate places (owner decision 2026-12-14). Dropped places are removed from `places`; `aliases` maps each
 dropped id to its keeper ("wd:Qdropped": "wd:Qkept", sorted, no chains) so existing visits keep working.
 
 Rule A: same normalised name + same primary country + < 3 km (groups whose members are all well known (pop >= 15) and not
@@ -19,6 +21,12 @@ GENERIC = {"the", "of", "and", "de", "la", "le", "du", "des", "del", "di", "von"
            "historic", "historical", "state", "monument", "memorial", "world", "heritage", "old", "town", "city", "centre",
            "center", "with", "its", "in", "at", "area", "conservation", "nature", "reserve"}
 KEEP_BOTH = {"mont ventoux"}  # owner: a mountain and a regional nature park are different places
+# strict rule B applies only to these 11 inscriptions (owner-approved list): a living city retyped from world_heritage to city
+# must never make its own separate UNESCO entry (Historic centre of Verona / Quito / Cusco ...) look like a duplicate
+B_STRICT_DROPS = {"wd:Q445649", "wd:Q726803", "wd:Q2601433", "wd:Q2707802", "wd:Q3034552", "wd:Q3320442", "wd:Q15728389",
+                  "wd:Q24082981", "wd:Q15726304", "wd:Q11288310", "wd:Q135448360"}
+REVOKED = {"wd:Q3678423", "wd:Q8343766", "wd:Q28502997"}  # separate UNESCO entries of Verona, Quito, Cusco: kept (owner: cities must be cities, inscriptions stay)
+MANUAL_ALIASES = {"wd:Q2627792": "wd:Q19253"}  # owner: Lake Peipus appears twice; stored visits are never rewritten
 ALIASES = {}
 REPORT = {"groupsA": 0, "groupsB": 0, "review": [], "tags_moved": 0, "art_conflicts": [], "art_lost": [], "lines": []}
 
@@ -63,7 +71,7 @@ def groups_of(pairs):
     return [sorted(v) for v in out.values()]
 
 
-def apply(places):
+def apply(places, old_ids=None, prev_aliases=None):
     art = art_ids()
     by = {p["id"]: p for p in places}
     protected = {"wd:" + q for q in bc.OWNER_ADDED_IDS}
@@ -78,6 +86,8 @@ def apply(places):
                 for q in cell[(cx + dx, cy + dy)]:
                     if q["id"] <= p["id"]:
                         continue
+                    if old_ids and (p["id"] not in old_ids or q["id"] not in old_ids):
+                        continue  # only pairs that already existed (new Cities-layer places are never merged)
                     d = km(p, q)
                     if d > 3:
                         continue
@@ -89,10 +99,19 @@ def apply(places):
                         tw, tp_ = tokens(wh["name"]), tokens(ph["name"])
                         if tp_ and tp_ == tw and (ph.get("pop") or 0) > (wh.get("pop") or 0):
                             B.append((wh["id"], ph["id"]))
+    old_ids = (set(old_ids) | set(prev_aliases or {})) if old_ids else old_ids
     order = lambda p: (p["id"] not in art, not p.get("interests"), -(p.get("pop") or 0), int(p["id"][4:]))
     drop_to = {}
+    for d, k in (prev_aliases or {}).items():  # earlier decisions are kept (the jobs bring the dropped ids back every build)
+        if d in by and k in by and d not in REVOKED:
+            drop_to[d] = k
+    for d, k in MANUAL_ALIASES.items():
+        if d in by and k in by:
+            drop_to[d] = k
     lines = REPORT["lines"]
     for g in sorted(groups_of(A)):
+        if any(i in drop_to for i in g):
+            continue
         ps = sorted((by[i] for i in g), key=order)
         if key(ps[0]["name"]) in KEEP_BOTH or (all((x.get("pop") or 0) >= 15 for x in ps) and not any(x["subtype"] == "world_heritage" for x in ps)):
             REPORT["review"].append([x["name"] + " " + x["id"] for x in ps])
@@ -103,7 +122,7 @@ def apply(places):
             drop_to[d["id"]] = keep["id"]
         lines.append("A keep " + fmt(keep, art) + " | drop " + "; ".join(fmt(d, art) for d in ps[1:]))
     for wh, ph in sorted(set(B)):
-        if wh in drop_to or ph in drop_to or wh in protected:
+        if wh in drop_to or ph in drop_to or wh in protected or wh not in B_STRICT_DROPS:
             continue
         REPORT["groupsB"] += 1
         drop_to[wh] = ph

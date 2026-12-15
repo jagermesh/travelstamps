@@ -66,8 +66,8 @@ struct AwardsExtendedTests {
         let c = try Self.places(3)
         let r = Self.compute([], c)
         #expect(r.map(\.series) == [.places, .checkIns, .countries, .continents, .firsts, .curiosity]
-                + Array(repeating: AwardSeries.interest, count: Interest.allCases.count))
-        #expect(r.compactMap(\.interest) == Interest.allCases)
+                + Array(repeating: AwardSeries.interest, count: Interest.awardInterests.count))
+        #expect(r.compactMap(\.interest) == Interest.awardInterests, "regionalCities is a browsing layer: no award series")
         let tipped = Awards.compute(visits: [], catalog: c, homeCountry: "ZZ", tips: [TipRecord(id: "t", date: A.date(1), tierID: "x")])
         #expect(tipped.last?.series == .supporter && tipped.count == r.count + 1)
         #expect(A.snapshot(Array(tipped.dropLast())) == A.snapshot(r), "supporter series is unchanged and does not touch the others")
@@ -80,7 +80,7 @@ struct AwardsExtendedTests {
         let places = try Self.series(r, .places), check = try Self.series(r, .checkIns), curiosity = try Self.series(r, .curiosity)
         #expect(places.next?.id == "places.1" && check.next?.id == "checkins.1")
         #expect(check.next?.progress == Award.Progress(current: 0, target: 1) && check.next?.earnedAt == nil)
-        #expect(curiosity.next?.id == "curiosity.next" && curiosity.next?.progress == Award.Progress(current: 0, target: 19))
+        #expect(curiosity.next?.id == "curiosity.next" && curiosity.next?.progress == Award.Progress(current: 0, target: 21))
         let countries = try Self.series(r, .countries)
         #expect(countries.next?.id == "countries.all", "one country: only the completion medal exists")
     }
@@ -235,6 +235,7 @@ struct AwardsExtendedTests {
         #expect(all.earnedAt == A.date(9) && all.isCompletion && all.progress == Award.Progress(current: 6, target: 6))
         #expect(s.earned.filter { $0.id != "continents.all" }.count == 6 && s.earned.allSatisfy { $0.id == "continents.all" || !$0.isCompletion })
         #expect(s.next == nil, "the locked continent medal disappears once all are earned")
+        #expect(s.earned.map(\.id).contains("continents.all") && s.earned.last?.id == "continents.all")
         #expect(!s.earned.contains { $0.id == "continents.antarctica" })
     }
 
@@ -252,59 +253,65 @@ struct AwardsExtendedTests {
     /// One place per base group and one tagged place per interest.
     private func curiosityCatalog() throws -> (Catalog, [String]) {
         var specs = [I.place("g_nat", ["US"], "national", "x"), I.place("g_reg", ["US"], "regional", "x"),
-                     I.place("g_pro", ["US"], "protected", "x"), I.place("g_wh", ["US"], "landmark", "world_heritage"),
+                     I.place("g_pro", ["US"], "protected", "x"),
                      I.place("g_his", ["US"], "landmark", "castle"), I.place("g_lm", ["US"], "landmark", "tower")]
-        var ids = ["g_nat", "g_reg", "g_pro", "g_wh", "g_his", "g_lm"]
-        for i in Interest.allCases {
+        var ids = ["g_nat", "g_reg", "g_pro", "g_his", "g_lm"]
+        for i in Interest.awardInterests {
             specs.append(I.place("i_\(i.rawValue)", ["US"], "landmark", "x", feat: false, interests: [i.rawValue]))
             ids.append("i_\(i.rawValue)")
         }
         return (try I.catalog(specs), ids)
     }
 
-    @Test func curiosityNeedsAVisitInEachOfTheNineteenGroups() throws {
-        #expect(PlaceGroup.allCases.count == 19)
+    @Test func curiosityNeedsAVisitInEachOfTheTwentyOneGroups() throws {
+        // Curiosity asks for the 5 base groups + the 16 award interests (incl. museums, lakes and unesco); the browsing-only `regionalCities`
+        // group is not counted.
+        #expect(PlaceGroup.curiosityGroups.count == 21 && PlaceGroup.allCases.count == 22)
+        #expect(PlaceGroup.curiosityGroups == PlaceGroup.baseGroups + Interest.awardInterests.compactMap { PlaceGroup(rawValue: $0.rawValue) })
+        #expect(!PlaceGroup.curiosityGroups.contains(.regionalCities))
         let (c, ids) = try curiosityCatalog()
-        #expect(ids.count == 19)
-        let partial = (0..<17).map { Self.visit(ids[$0], day: Double($0 + 1)) }       // 17 places: 18 groups (landmarks twice? see below)
+        #expect(ids.count == 21)
+        let partial = (0..<18).map { Self.visit(ids[$0], day: Double($0 + 1)) }       // 5 base places + 13 interest places = 18 groups
         let s0 = try Self.series(Self.compute(partial, c), .curiosity)
         #expect(s0.earned.isEmpty)
         let next = try #require(s0.next)
-        #expect(next.id == "curiosity.next" && next.progress.target == 19 && next.earnedAt == nil)
-        // 6 base groups + 11 interest groups: the tagged places also belong to the landmarks group, which is already covered.
-        #expect(next.progress.current == 17)
+        #expect(next.id == "curiosity.next" && next.progress.target == 21 && next.earnedAt == nil)
+        // 5 base groups + 13 interest groups: the tagged places also belong to the landmarks group, which is already covered.
+        #expect(next.progress.current == 18)
     }
 
     @Test func curiosityIsEarnedByTheVisitThatCompletesTheLastMissingGroup() throws {
         let (c, ids) = try curiosityCatalog()
-        let lastIndex = ids.firstIndex(of: "i_zoosAndGardens")!
+        let lastIndex = ids.firstIndex(of: "i_unesco")!
         var v = ids.enumerated().map { Self.visit($0.element, day: Double($0.offset + 1)) }
         v[lastIndex] = Self.visit(ids[lastIndex], day: 50)                // the last group is covered on day 50
         for order in [v, v.reversed(), v.shuffled()] {
             let s = try Self.series(Self.compute(Array(order), c), .curiosity)
             let all = try #require(s.earned.first)
             #expect(s.earned.map(\.id) == ["curiosity.all"] && all.earnedAt == A.date(50))
-            #expect(all.isCompletion && all.progress == Award.Progress(current: 19, target: 19) && s.next == nil)
+            #expect(all.isCompletion && all.progress == Award.Progress(current: 21, target: 21) && s.next == nil)
         }
         let missingOne = v.filter { $0.placeID != ids[lastIndex] }
         let s = try Self.series(Self.compute(missingOne, c), .curiosity)
-        #expect(s.earned.isEmpty && s.next?.progress == Award.Progress(current: 18, target: 19))
+        #expect(s.earned.isEmpty && s.next?.progress == Award.Progress(current: 20, target: 21))
         #expect(s.next?.isCompletion == true, "the locked medal is the completion medal")
     }
 
     @Test func aPlaceCountsForEveryGroupItBelongsTo() throws {
-        // One place carrying every interest covers 13 interest groups plus its base group; the other five base groups remain.
+        // One place carrying every interest (including the browsing-only regionalCities, which does not count for Curiosity)
+        // covers 16 interest groups plus its base group; the other four base groups remain.
         let all = Interest.allCases.map(\.rawValue)
         let c = try I.catalog([I.place("multi", ["US"], "national", "x", interests: all)])
         let s = try Self.series(Self.compute([Self.visit("multi", day: 1)], c), .curiosity)
-        #expect(s.next?.progress == Award.Progress(current: 14, target: 19))
+        #expect(s.next?.progress == Award.Progress(current: 17, target: 21))
     }
 
     @Test func retiredAndUnknownPlacesDoNotCoverGroupsAndFirstsStayUnchanged() throws {
         let (c, ids) = try curiosityCatalog()
         let gone = try I.catalog([I.place("g", ["US"], "national", "x", retired: true)])
         #expect(try Self.series(Self.compute([Self.visit("g", day: 1)], gone), .curiosity).next?.progress.current == 0)
-        let v = ids.prefix(6).enumerated().map { Self.visit($0.element, day: Double($0.offset + 1)) }
+        // Five base places, plus the unesco-tagged place: the sixth first (World Heritage) comes from the tag.
+        let v = (Array(ids.prefix(5)) + ["i_unesco"]).enumerated().map { Self.visit($0.element, day: Double($0.offset + 1)) }
         let r = Self.compute(v, c)
         let firsts = try Self.series(r, .firsts)
         #expect(firsts.earned.count == 6 && firsts.next == nil)
@@ -368,7 +375,7 @@ struct AwardsExtendedTests {
     @Test func aTagWithoutPlacesGivesNoMedalAndNoCrash() throws {
         let c = try I.catalog([I.place("n1")])
         for v in [[], [Self.visit("n1", day: 1)]] {
-            for i in Interest.allCases {
+            for i in Interest.awardInterests {
                 let s = try Self.interest(Self.compute(v, c), i)
                 #expect(s.earned.isEmpty && s.next == nil, "\(i)")
             }
@@ -401,15 +408,18 @@ struct AwardsExtendedTests {
         let r = Awards.compute(visits: visits, catalog: c, homeCountry: "US",
                                tips: [TipRecord(id: "t", date: A.date(2), tierID: "x")])
         var seen = 0
+        var flagged: [String] = []
         for s in r {
             for a in s.earned + (s.next.map { [$0] } ?? []) {
                 let isCompletionID = a.id == "countries.all" || a.id == "continents.all" || a.id == "curiosity.all" || a.id == "curiosity.next"
                     || (a.id.hasPrefix("interest.") && a.id.hasSuffix(".all"))
                 #expect(a.isCompletion == isCompletionID, "\(a.id)")
-                if a.isCompletion { seen += 1 }
+                if a.isCompletion { seen += 1; flagged.append(a.id) }
             }
         }
-        #expect(seen >= 2, "curiosity.all and several interest completions are earned in this scenario")
+        let expected = ["countries.all", "curiosity.all"] + ["airports", "beaches", "capitals", "castles", "caves", "cities", "diveSites",
+            "entertainmentParks", "lakes", "lighthouses", "mountains", "museums", "sacredPlaces", "skiResorts", "unesco", "zoosAndGardens"].map { "interest.\($0).all" }
+        #expect(flagged.sorted() == expected.sorted(), "\(seen) flagged")
         #expect(r.first { $0.series == .supporter }?.earned.first?.isCompletion == false)
         #expect(Award(id: "x", series: .places, earnedAt: nil, progress: .init(current: 0, target: 1)).isCompletion == false)
     }
@@ -464,21 +474,42 @@ struct AwardsExtendedTests {
         _ = ActivityJournal.build(visits: v, catalog: c, homeCountry: "ZZ")
     }
 
-    @Test func aLargeVisitListIsFast() throws {
-        let n = 5_000
+    /// Thread CPU time in nanoseconds (unaffected by other processes competing for the cores).
+    private static func cpu() -> UInt64 { clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) }
+
+    /// Best of three CPU times of `body`, in nanoseconds.
+    private static func best(_ body: () -> Void) -> UInt64 {
+        body() // warm-up
+        return (0..<3).map { _ -> UInt64 in
+            let start = cpu()
+            body()
+            return cpu() - start
+        }.min() ?? 0
+    }
+
+    private static func big(_ n: Int) throws -> (Catalog, [Visit]) {
         let specs = (0..<n).map { i in
             I.place(String(format: "L%05d", i), [Self.code(i % 200)], "landmark", "x", feat: i % 2 == 0,
                     interests: i % 3 == 0 ? [Interest.allCases[i % Interest.allCases.count].rawValue] : nil)
         }
-        let c = try I.catalog(specs)
         let v = (0..<n).map { Self.visit(String(format: "L%05d", $0), day: Double($0 % 900), checkedIn: $0 % 4 == 0 ? Double($0) : nil) }
-        let clock = ContinuousClock()
-        var result: [AwardSeriesResult] = []
-        let elapsed = clock.measure { result = Self.compute(v, c) }
-        #expect(elapsed < .seconds(5), "5,000 visits took \(elapsed)")
+        return (try I.catalog(specs), v)
+    }
+
+    /// Scaling, not wall-clock: doubling the visits must not much more than double the CPU time (a quadratic
+    /// implementation would take 4x). The threshold of 3 leaves room for noise on a loaded machine.
+    @Test func awardsAndJournalScaleRoughlyLinearlyWithTheVisitCount() throws {
+        let (smallCatalog, smallVisits) = try Self.big(2_500)
+        let (bigCatalog, bigVisits) = try Self.big(5_000)
+        let computeSmall = Self.best { _ = Self.compute(smallVisits, smallCatalog) }
+        let computeBig = Self.best { _ = Self.compute(bigVisits, bigCatalog) }
+        #expect(Double(computeBig) < 3.0 * Double(max(computeSmall, 1)), "compute: \(computeSmall) ns -> \(computeBig) ns")
+        let journalSmall = Self.best { _ = ActivityJournal.build(visits: smallVisits, catalog: smallCatalog, homeCountry: "ZZ") }
+        let journalBig = Self.best { _ = ActivityJournal.build(visits: bigVisits, catalog: bigCatalog, homeCountry: "ZZ") }
+        #expect(Double(journalBig) < 3.0 * Double(max(journalSmall, 1)), "journal: \(journalSmall) ns -> \(journalBig) ns")
+        // Correctness on the large list.
+        let result = Self.compute(bigVisits, bigCatalog)
         #expect(try Self.series(result, .places).earned.last?.id == "places.1000")
         #expect(try Self.series(result, .checkIns).earned.last?.id == "checkins.100")
-        let journalTime = clock.measure { _ = ActivityJournal.build(visits: v, catalog: c, homeCountry: "ZZ") }
-        #expect(journalTime < .seconds(6), "journal took \(journalTime)")
     }
 }

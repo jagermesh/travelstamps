@@ -8,15 +8,20 @@ enum PlaceKind: String, Codable, CaseIterable, Sendable {
 /// Presentation group of a place: a finer split than `PlaceKind` (landmarks are divided) used for the Journey rings and
 /// Explore. Declaration order is the display order. Derived from kind and subtype only; see `Place.group`.
 enum PlaceGroup: String, CaseIterable, Codable, Sendable {
-    case nationalParks, stateAndRegionalParks, natureReserves, worldHeritage, historicSites, landmarks
+    case nationalParks, stateAndRegionalParks, natureReserves, historicSites, landmarks
     // Interest groups: only present while the matching `Interest` is enabled.
     case lighthouses, castles, mountains, diveSites, caves, capitals, cities,
-         beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens
+         beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens, museums, lakes, unesco
+    /// Regional capitals and large cities: a browsing layer only (off by default, no awards, not part of Curiosity).
+    case regionalCities
 
     /// The interest behind an interest group; nil for the six base groups.
     var interest: Interest? { Interest(rawValue: rawValue) }
 
-    static let baseGroups: [PlaceGroup] = [.nationalParks, .stateAndRegionalParks, .natureReserves, .worldHeritage,
+    /// The 21 groups Curiosity asks for: the five base groups and the groups of the 16 award interests (not `regionalCities`).
+    static let curiosityGroups: [PlaceGroup] = baseGroups + Interest.awardInterests.compactMap { PlaceGroup(rawValue: $0.rawValue) }
+
+    static let baseGroups: [PlaceGroup] = [.nationalParks, .stateAndRegionalParks, .natureReserves,
                                            .historicSites, .landmarks]
 
     /// The base groups, then the enabled interests' groups in `Interest` order.
@@ -35,13 +40,19 @@ enum PlaceGroup: String, CaseIterable, Codable, Sendable {
 /// default; a place with an interest is still listed in its base group while the interest is off, if it is featured.
 enum Interest: String, CaseIterable, Codable, Sendable {
     case lighthouses, castles, mountains, diveSites, caves, capitals, cities,
-         beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens
+         beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens, museums, lakes, unesco
+    /// UI title "Cities": regional capitals and large cities. Default off; no award series.
+    case regionalCities
+
+    /// The 16 interests with award series (every case but `regionalCities`).
+    static let awardInterests: [Interest] = allCases.filter { $0 != .regionalCities }
 }
 
 extension Place {
     /// national -> nationalParks, regional -> stateAndRegionalParks, protected -> natureReserves. Landmarks by exact
-    /// (case-sensitive) subtype: world_heritage -> worldHeritage; archaeological_site, castle, temple, mosque,
-    /// cathedral, basilica, gate -> historicSites; anything else -> landmarks.
+    /// (case-sensitive) subtype: historic_town, archaeological_site, castle, temple, mosque,
+    /// cathedral, basilica, gate -> historicSites; anything else (incl. a leftover world_heritage, cultural_landscape,
+    /// industrial_heritage) -> landmarks. UNESCO World Heritage is the `unesco` interest, not a base group.
     var group: PlaceGroup {
         baseGroup
     }
@@ -52,11 +63,15 @@ extension Place {
         return baseGroup
     }
 
+    /// False for a city, a capital or an airport (kind landmark, subtype exactly "city", "capital" or "airport"): such a place belongs to no base
+    /// group (it is not a Landmark) and is shown only through an enabled interest.
+    var hasBaseGroup: Bool { !(kind == .landmark && (subtype == "city" || subtype == "capital" || subtype == "airport")) }
+
     /// Every group the place belongs to: its base group when featured and not hidden, then the group of each enabled
     /// interest it carries (canonical order).
     func groups(enabled: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> [PlaceGroup] {
         var out: [PlaceGroup] = []
-        if isFeatured && !hiddenBase.contains(baseGroup) { out.append(baseGroup) }
+        if isFeatured && hasBaseGroup && !hiddenBase.contains(baseGroup) { out.append(baseGroup) }
         for i in interests where enabled.contains(i) { if let g = PlaceGroup(rawValue: i.rawValue) { out.append(g) } }
         return out
     }
@@ -67,14 +82,14 @@ extension Place {
 
     /// Featured, or belonging to an enabled interest.
     func isShown(enabled: Set<Interest>) -> Bool {
-        isFeatured || interests.contains(where: enabled.contains)
+        (isFeatured && hasBaseGroup) || interests.contains(where: enabled.contains)
     }
 
     /// Shown when its interest is enabled (whatever happens to its base group), else when featured and its base group is
     /// not in `hiddenBase`. Interest groups listed in `hiddenBase` have no effect.
     func isShown(enabled: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> Bool {
         if interests.contains(where: enabled.contains) { return true }
-        return isFeatured && !hiddenBase.contains(baseGroup)
+        return isFeatured && hasBaseGroup && !hiddenBase.contains(baseGroup)
     }
 
     private var baseGroup: PlaceGroup {
@@ -84,8 +99,7 @@ extension Place {
         case .protected: return .natureReserves
         case .landmark:
             switch subtype {
-            case "world_heritage": return .worldHeritage
-            case "archaeological_site", "castle", "temple", "mosque", "cathedral", "basilica", "gate": return .historicSites
+            case "historic_town", "archaeological_site", "castle", "temple", "mosque", "cathedral", "basilica", "gate": return .historicSites
             default: return .landmarks
             }
         }

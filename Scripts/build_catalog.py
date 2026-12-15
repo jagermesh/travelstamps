@@ -90,6 +90,9 @@ JOBS = [
     dict(kind="landmark", subtype="capital", special="capitals", minsl=0, limit=400),
     dict(kind="landmark", subtype="city", special="cities", minsl=0, limit=400),
     dict(kind="landmark", subtype="city", special="owner_added", minsl=0, limit=400),
+    dict(kind="landmark", subtype="museum", special="museums", minsl=0, limit=10000),
+    dict(kind="landmark", subtype="lake", special="lakes", minsl=0, limit=10000),
+    dict(kind="landmark", subtype="city", special="regional_cities", minsl=0, limit=10000),
     dict(kind="landmark", subtype="new_interests", special="new_interests", minsl=0, limit=10000),
     dict(kind="landmark", subtype="cave", seeds=["Q35509"], minsl=15, limit=300),
 ]
@@ -101,8 +104,10 @@ EXCLUDED_IDS = {
     "Q2011735",  # Chushka Spit: a Russian mainland (Taman) spit that falls inside the Crimea test box
 }
 # Display-name overrides applied after pinning (owner decision 2026-12-14); codes and regions stay as Wikidata gives them.
+PREV_ALIASES = {}
+REGION_CHANGES = {}
 RECLASSIFIED = {}  # place id -> (old, new subtype) from reclass_subtypes (for the report)
-NAME_OVERRIDES = {"Q1367167": "Golden Gate, Jerusalem"}
+NAME_OVERRIDES = {"Q1367167": "Golden Gate, Jerusalem", "Q19675": "Louvre Museum"}
 COUNTRY_OVERRIDES = {"Q2370029": ["UA"], "Q4482233": ["UA"]}  # Tuzla Spit (Kerch Strait), Fedotova Spit (Zaporizhzhia Oblast)
 # Places added on purpose (normal places, no interest tag unless a threshold gives one): applied after the filters.
 OWNER_ADDED_IDS = {"Q43421", "Q42308", "Q72", "Q23768"}  # Richmond VA (check-in test location); Kharkiv, Zurich: owner decision 2026-12-14
@@ -135,7 +140,7 @@ HIGH_POINT_CLAIM = {}  # peak qid -> country qid whose P610 it is (fallback coun
 # dissolved), at most 3 per country (most sitelinks first). Every capital is tagged `capitals`; tags are a list (`interests`).
 CAPITALS = set()
 INTEREST_ORDER = ["lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities", "beaches", "skiResorts",
-                  "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens"]  # Core Interest order
+                  "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "unesco", "regionalCities"]  # Core Interest order (+ the new Cities layer tag last)
 CAPITAL_REPORT = {}  # country qid -> [capital qids] (for the build report)
 MAX_CAPITALS = 3
 
@@ -168,6 +173,8 @@ OVERRIDES = {
     "Q491005": dict(kind="national", subtype="national_park"),
     # Basilica and Expiatory Church of the Holy Family; the label "Sagrada Família" belongs to a neighbourhood item.
     "Q48435": dict(kind="landmark", subtype="basilica", name="Sagrada Família"),
+    # Stonehenge as its own entry next to the World Heritage inscription Q587584 (owner decision 2026-12-14; no merge, no alias)
+    "Q39671": dict(kind="landmark", subtype="monument", name="Stonehenge"),
 }
 # Optional interests (catalog key `interest`): tagged from the final subtype. mountains / diveSites / caves later.
 INTEREST_BY_SUBTYPE = {"lighthouse": "lighthouses", "castle": "castles"}
@@ -187,7 +194,8 @@ SUBTYPE_BIOME = {
     "national_seashore": "coast", "marine_protected_area": "coast", "national_forest": "forest",
     "wilderness": "mountain", "wildlife_refuge": "wetland", "archaeological_site": "historic",
     "castle": "historic", "temple": "historic", "tower": "monument", "bridge": "monument",
-    "skyscraper": "city", "capital": "city", "city": "city",
+    "skyscraper": "city", "capital": "city", "city": "city", "museum": "city", "lake": "lake",
+    "historic_town": "historic", "cultural_landscape": "forest", "industrial_heritage": "monument",
     "beach": "coast", "ski_resort": "mountain", "sacred_site": "historic", "airport": "city", "theme_park": "city",
     "zoo": "plains", "garden": "forest", "dive_site": "coast", "lighthouse": "coast", "monument": "monument", "basilica": "historic",
     "cathedral": "historic", "mosque": "historic", "gate": "historic", "waterfall": "canyon",
@@ -324,6 +332,28 @@ def run_job(job, refresh):
         rows = owner_added_rows(refresh)
     elif job.get("special") == "cities":
         rows = city_rows(refresh)
+    elif job.get("special") == "museums":
+        import museum_set
+        prev = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if OUT.exists() else {}
+        rows = museum_set.collect(refresh, prev)
+        for q in museum_set.SELECTED | museum_set.EXTRA_TAG:
+            NEW_TAGS.setdefault(q, set()).add("museums")
+            NEW_SUBTYPE.setdefault(q, "museum")
+    elif job.get("special") == "lakes":
+        import lake_set
+        prev = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if OUT.exists() else {}
+        rows = lake_set.collect(refresh, prev)
+        for q in lake_set.SELECTED:
+            NEW_TAGS.setdefault(q, set()).add("lakes")
+            NEW_SUBTYPE.setdefault(q, "lake")
+    elif job.get("special") == "regional_cities":
+        import regional_cities
+        rows = []
+        for r in regional_cities.collect(refresh):
+            i = qid(r["item"]["value"])
+            if i in CAPITALS or i in CITIES or i in OWNER_ADDED:  # keep the country of the earlier job
+                r = {k: v for k, v in r.items() if k != "c"}
+            rows.append(r)
     elif job.get("special") == "capitals":
         rows = capital_rows(refresh)
     elif job.get("special") == "country_highs":
@@ -729,11 +759,13 @@ def build(refresh, pin_existing=True):
         print(f"  re-fetching details of {len(missing)} capitals", file=sys.stderr)
         info.update(details(missing, refresh))
 
-    OLD_IDS = {p["id"] for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if OUT.exists() else set()
+    _prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    OLD_IDS = {p["id"] for p in _prev.get("places", [])}
+    PREV_ALIASES.update(_prev.get("aliases", {}))
     places = []
     for q, it in found.items():
         d = info.get(q)
-        if d is None or (d["dissolved"] and q not in OVERRIDES and q not in CAPITALS):  # P1366 on a capital (Monaco) is not a dissolution
+        if d is None or (d["dissolved"] and q not in OVERRIDES and q not in CAPITALS and q not in __import__("regional_cities").TOURISM_CITIES):  # P1366 on a capital (Monaco) is not a dissolution
             continue
         name = OVERRIDES.get(q, {}).get("name") or d["name"].strip()
         if not name or len(name) > 120 or re.fullmatch(r"Q\d+", name):
@@ -804,6 +836,8 @@ def build(refresh, pin_existing=True):
             tags.add("capitals")
         if p["id"][3:] in CITIES or p["id"][3:] in OWNER_CITY_TAGGED:
             tags.add("cities")
+        if p["id"][3:] in __import__("regional_cities").REGIONAL and not tags & {"capitals", "cities"}:
+            tags.add("regionalCities")  # the switchable "Cities" layer (admin centres, million cities, tourism cities)
         tags |= NEW_TAGS.get(p["id"][3:], set())
         if tags:
             p["interests"] = [i for i in INTEREST_ORDER if i in tags]  # a place may carry several tags
@@ -819,8 +853,21 @@ def build(refresh, pin_existing=True):
             p["name"] = NAME_OVERRIDES[p["id"][3:]]
     import reclass_subtypes  # cathedral / tower stamp subtypes by instance-of (existing places only, no additions)
     RECLASSIFIED.update(reclass_subtypes.apply(places, refresh))
+    import region_choice  # deterministic region for places spanning several divisions (geoshape point-in-polygon)
+    REGION_CHANGES.update(region_choice.apply(places, refresh)[0])
+    import classification_fixes
+    classification_fixes.apply(places)
+    import unesco_layout  # UNESCO = tag `unesco` + a normal type (owner variant C); reviewed layout in Scripts/unesco_layout.csv
+    unesco_layout.apply(places)
+    import museum_set
+    museum_set.retype(places)
+    import apply_overrides  # hand edits from Scripts/admin (overrides.json); optional file
     import dedupe_places  # owner-approved duplicate removal; dropped ids go to the `aliases` map
-    dedupe_places.apply(places)
+    dedupe_places.apply(places, set(json.loads((ROOT / "Scripts/dedupe_scope.json").read_text())), PREV_ALIASES)
+    for p in places:  # every airport-subtype place carries `airports` (airports show only through that interest)
+        if p["subtype"] == "airport" and "airports" not in p.get("interests", []):
+            tags = set(p.get("interests", [])) | {"airports"}
+            p["interests"] = [i for i in INTEREST_ORDER if i in tags]
     for p in places:  # pinning can restore an older subtype: castle / lighthouse tags follow the final subtype
         if "interests" in p:
             keep = [i for i in p["interests"]

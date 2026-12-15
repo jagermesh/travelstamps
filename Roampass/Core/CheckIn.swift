@@ -51,7 +51,7 @@ struct CheckInMatcher: Sendable {
         }
         let meters: Double
         switch subtype {
-        case "castle", "monument", "tower", "skyscraper", "gate", "bridge", "temple", "mosque", "lighthouse", "cave",
+        case "castle", "monument", "tower", "skyscraper", "gate", "bridge", "temple", "mosque", "cathedral", "basilica", "lighthouse", "cave",
              "waterfall", "archaeological_site", "landmark": meters = 1000
         case "mountain": meters = 4000
         case "city", "capital": meters = 25_000

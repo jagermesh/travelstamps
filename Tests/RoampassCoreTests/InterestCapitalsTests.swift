@@ -10,7 +10,7 @@ struct InterestCapitalsTests {
     @Test func capitalsFollowsCavesAndPrecedesCities() {
         #expect(Interest.allCases[4...6] == [.caves, .capitals, .cities])
         #expect(Interest.capitals.rawValue == "capitals")
-        #expect(PlaceGroup.allCases[10...12] == [.caves, .capitals, .cities])
+        #expect(PlaceGroup.allCases[9...11] == [.caves, .capitals, .cities])
         #expect(PlaceGroup.capitals.rawValue == "capitals")
         #expect(PlaceGroup.capitals.interest == .capitals)
         #expect(PlaceGroup.groups(enabling: [.capitals, .caves]) == PlaceGroup.baseGroups + [.caves, .capitals])
@@ -26,7 +26,7 @@ struct InterestCapitalsTests {
     private func catalog() throws -> Catalog {
         try I.catalog([
             I.place("kp", ["FR"], "landmark", "capital", feat: false, interest: "capitals"),
-            I.place("wh", ["BR"], "landmark", "world_heritage", feat: true, interest: "capitals"),
+            I.place("wh", ["BR"], "landmark", "castle", feat: true, interest: "capitals"),
             I.place("pop", ["JP"], "landmark", "capital", feat: true, interest: "capitals"),
             I.place("other", ["US"], "landmark", "tower"),
         ])
@@ -39,35 +39,35 @@ struct InterestCapitalsTests {
     @Test func enabledCapitalsAddAMembershipAndKeepTheBaseGroup() throws {
         let c = try catalog()
         #expect(ids(c, .capitals, interests: [.capitals]) == ["kp", "pop", "wh"])
-        #expect(ids(c, .worldHeritage, interests: [.capitals]) == ["wh"])          // Brasilia: in BOTH lists
-        #expect(Set(ids(c, .landmarks, interests: [.capitals])) == ["pop", "other"])
+        #expect(ids(c, .historicSites, interests: [.capitals]) == ["wh"])          // Brasilia: in BOTH lists
+        #expect(Set(ids(c, .landmarks, interests: [.capitals])) == ["other"], "a capital has no base group")
         let wh = try #require(c.place(id: "wh"))
-        #expect(wh.group == .worldHeritage)
+        #expect(wh.group == .historicSites)
         #expect(wh.group(enabled: [.capitals]) == .capitals)
-        #expect(wh.groups(enabled: [.capitals], hiddenBase: []) == [.worldHeritage, .capitals])
+        #expect(wh.groups(enabled: [.capitals], hiddenBase: []) == [.historicSites, .capitals])
     }
 
     @Test func brasiliaLikeCapitalFollowsWhichGroupsAreShown() throws {
         let c = try catalog()
         // Both shown: in both lists. Only capitals (UNESCO hidden): only capitals. Only UNESCO: only UNESCO.
-        #expect(ids(c, .worldHeritage, interests: [.capitals]) == ["wh"])
+        #expect(ids(c, .historicSites, interests: [.capitals]) == ["wh"])
         #expect(ids(c, .capitals, interests: [.capitals]).contains("wh"))
-        #expect(ids(c, .worldHeritage, interests: [.capitals], hidden: [.worldHeritage]).isEmpty)
-        #expect(ids(c, .capitals, interests: [.capitals], hidden: [.worldHeritage]).contains("wh"))
-        #expect(ids(c, .worldHeritage, interests: []) == ["wh"])
+        #expect(ids(c, .historicSites, interests: [.capitals], hidden: [.historicSites]).isEmpty)
+        #expect(ids(c, .capitals, interests: [.capitals], hidden: [.historicSites]).contains("wh"))
+        #expect(ids(c, .historicSites, interests: []) == ["wh"])
         #expect(ids(c, .capitals, interests: []).isEmpty)
     }
 
     @Test func disabledCapitalsStayInTheirBaseGroupOrAreHidden() throws {
         let c = try catalog()
         #expect(ids(c, .capitals, interests: []).isEmpty)
-        #expect(ids(c, .worldHeritage, interests: []) == ["wh"])        // Brasilia-like: base group, featured
-        #expect(Set(ids(c, .landmarks, interests: [])) == ["pop", "other"])
+        #expect(ids(c, .historicSites, interests: []) == ["wh"])        // Brasilia-like: base group, featured
+        #expect(Set(ids(c, .landmarks, interests: [])) == ["other"], "a featured capital is not under Landmarks")
         #expect(!ids(c, .landmarks, interests: []).contains("kp"))      // not featured, interest off: hidden
-        let hiddenWH = ids(c, .worldHeritage, interests: [], hidden: [.worldHeritage])
+        let hiddenWH = ids(c, .historicSites, interests: [], hidden: [.historicSites])
         #expect(hiddenWH.isEmpty)
         // Enabled capitals show even if the base group is hidden.
-        #expect(ids(c, .capitals, interests: [.capitals], hidden: [.worldHeritage, .landmarks]) == ["kp", "pop", "wh"])
+        #expect(ids(c, .capitals, interests: [.capitals], hidden: [.historicSites, .landmarks]) == ["kp", "pop", "wh"])
     }
 
     @Test func progressCountsCapitalsWhetherOrNotEnabled() throws {
@@ -83,7 +83,7 @@ struct InterestCapitalsTests {
         // wh is counted in worldHeritage and in capitals, but once overall: group sums exceed the overall figures.
         #expect(on.groups.reduce(0) { $0 + $1.total } > on.total)
         #expect(on.groups.reduce(0) { $0 + $1.visited } > on.visited)
-        #expect(on.groups.first { $0.group == .worldHeritage }?.visited == 1)
+        #expect(on.groups.first { $0.group == .historicSites }?.visited == 1)
     }
 
     // MARK: Awards and journal
@@ -120,7 +120,7 @@ struct InterestCapitalsTests {
         let on = Awards.compute(visits: visits(2), catalog: c, homeCountry: "US", interests: [.capitals, .lighthouses])
         #expect(A.snapshot(off) == A.snapshot(on))
         let order = off.filter { $0.series == .interest }.compactMap(\.interest)
-        #expect(order == Interest.allCases)
+        #expect(order == Interest.awardInterests)
         #expect(try #require(order.firstIndex(of: .capitals)) > (try #require(order.firstIndex(of: .lighthouses))))
         #expect(off.interest(.capitals)?.earned.map(\.id) == ["interest.capitals.1"])
     }

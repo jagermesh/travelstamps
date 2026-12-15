@@ -76,6 +76,8 @@ struct MainTabs: View {
     let catalog: Catalog
     @Environment(VisitStore.self) private var store
     @Query private var entities: [VisitEntity]
+    @Environment(AppSettings.self) private var settings
+    @Environment(CompletionLedger.self) private var completions
     private typealias Tab = AppRouter.Tab
     @State private var router = AppRouter()
     private var tab: Tab {
@@ -104,6 +106,18 @@ struct MainTabs: View {
         // A sheet inherits the environment of where it is attached, not of modifiers applied inside it: pass the router explicitly.
         .sheet(isPresented: $showingSettings) { SettingsView(catalog: catalog).environment(router) }
         .onAppear { store.catalog = catalog; store.cleanupDuplicates() }
+        // Remembers completion medals earned by computation (app launch, marks, a grown catalog); never without visits.
+        .task(id: entities.count) {
+            guard !entities.isEmpty else { return }
+            let visits = VisitResolver.resolve(entities.map(\.visit), catalog: catalog)
+            let home = settings.homeCountry(in: catalog)
+            let remembered = completions.items
+            let catalog = catalog
+            let fresh = await Task.detached(priority: .utility) {
+                Awards.newlyCompleted(visits: visits, catalog: catalog, homeCountry: home, remembered: remembered)
+            }.value
+            completions.remember(fresh)
+        }
         .onChange(of: entities.count) { _, _ in store.cleanupDuplicates() }
     }
 }

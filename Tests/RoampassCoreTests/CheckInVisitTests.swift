@@ -142,7 +142,7 @@ struct CheckInVisitTests {
         let visited = try #require(events.first { $0.id == "visited:p1" })
         let checkin = try #require(events.first { $0.id == "checkin:p1" })
         #expect(visited.date == A.date(3), "visited keeps the visit date")
-        #expect(Calendar.current.isDate(checkin.date, inSameDayAs: A.date(10)))
+        #expect(checkin.date == A.date(10))
         // The later check-in is above the visit in a newest-first list.
         let order = events.map(label)
         #expect(try #require(order.firstIndex(of: "checkin:p1")) < (try #require(order.firstIndex(of: "visited:p1"))))
@@ -179,7 +179,7 @@ struct CheckInVisitTests {
         let visited = try #require(events.first { $0.id == "visited:p1" })
         #expect(visited.date == A.date(12), "undated handling is unchanged: created date")
         let checkin = try #require(events.first { $0.id == "checkin:p1" })
-        #expect(Calendar.current.isDate(checkin.date, inSameDayAs: A.date(40)))
+        #expect(checkin.date == A.date(40))
     }
 
     @Test func duplicateVisitsGiveOneCheckedInEventWithTheEarliestCheckIn() throws {
@@ -190,7 +190,7 @@ struct CheckInVisitTests {
             let events = ActivityJournal.build(visits: order, catalog: c, homeCountry: "US")
             let checkins = events.filter { $0.id == "checkin:p1" }
             #expect(checkins.count == 1)
-            #expect(Calendar.current.isDate(try #require(checkins.first).date, inSameDayAs: A.date(20)))
+            #expect(try #require(checkins.first).date == A.date(20))
             #expect(events.filter { $0.id == "visited:p1" }.count == 1)
         }
     }
@@ -199,6 +199,17 @@ struct CheckInVisitTests {
         var unknown = A.visit("nope", day: 1)
         unknown.checkedInAt = A.date(1)
         #expect(ActivityJournal.build(visits: [unknown], catalog: try catalog(), homeCountry: "US").isEmpty)
+        // A retired place with a check-in gives no visited, no checkin and no award event.
+        let withRetired = try InterestFixture.catalog([InterestFixture.place("p1"), InterestFixture.place("r1", retired: true)])
+        var retired = A.visit("r1", day: 2)
+        retired.checkedInAt = A.date(3)
+        var live = A.visit("p1", day: 4)
+        live.checkedInAt = A.date(5)
+        let events = ActivityJournal.build(visits: [retired, live], catalog: withRetired, homeCountry: "US")
+        #expect(!events.contains { $0.id == "checkin:r1" || $0.id == "visited:r1" })
+        #expect(events.contains { $0.id == "checkin:p1" })
+        let checkInAwards = Awards.compute(visits: [retired], catalog: withRetired, homeCountry: "US").first { $0.series == .checkIns }
+        #expect(checkInAwards?.earned.isEmpty == true)
     }
 
     @Test func checkedInEventsAreIndependentOfTheEnabledGroupsAndKeepNewestFirst() throws {

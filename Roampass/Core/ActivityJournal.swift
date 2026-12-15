@@ -40,7 +40,7 @@ enum ActivityJournal {
     /// `checkin:<place>` event dated by its earliest `checkedInAt` (known, non-retired places only).
     static func build(visits: [Visit], catalog: Catalog, homeCountry: String,
                       interests _: Set<Interest> = [], hiddenBase _: Set<PlaceGroup> = [],
-                      tips: [TipRecord] = []) -> [ActivityEvent] {
+                      tips: [TipRecord] = [], remembered: [RememberedCompletion] = []) -> [ActivityEvent] {
         let dated = Awards.datedVisits(visits, catalog: catalog, homeCountry: homeCountry)
         var events: [ActivityEvent] = []
         var seenCountries = Set<String>()
@@ -60,7 +60,7 @@ enum ActivityJournal {
                 events.append(ActivityEvent(id: "country:\(code)", date: v.date, kind: .newCountry(code: code)))
             }
         }
-        for series in Awards.compute(dated: dated, catalog: catalog, homeCountry: homeCountry, tips: tips) {
+        for series in Awards.compute(dated: dated, catalog: catalog, homeCountry: homeCountry, tips: tips, remembered: remembered) {
             for a in series.earned {
                 guard let date = a.earnedAt else { continue }
                 events.append(ActivityEvent(id: "award:\(a.id)", date: date, kind: .award(id: a.id)))

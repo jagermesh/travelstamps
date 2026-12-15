@@ -21,7 +21,6 @@ struct CheckInSheet: View {
     @Query private var entities: [VisitEntity]
     @State private var phase: Phase = .locating
     @State private var moment = MarkMoment()
-    @State private var checkedIn: Set<String> = []
 
     private enum Phase {
         case locating
@@ -70,7 +69,8 @@ struct CheckInSheet: View {
         case .matches(_, let found):
             Text("You are at").font(Theme.rounded(.subheadline, weight: .bold)).foregroundStyle(Theme.slate)
                 .accessibilityAddTraits(.isHeader)
-            ForEach(found.prefix(12), id: \.place.id) { match in matchCard(match) }
+            let visits = resolvedVisits(entities, catalog: catalog)
+            ForEach(found.prefix(12), id: \.place.id) { match in matchCard(match, visit: visits[match.place.id]) }
             Text("Tap a place to check in. Your position is used on this device only and is not stored.")
                 .font(.footnote).foregroundStyle(Theme.slate)
         case .nothing(let position, let near):
@@ -80,10 +80,9 @@ struct CheckInSheet: View {
 
     /// A card of the places the position is at: tap = check in. The top-right chip is the same Mark / Visited chip as on the
     /// other place cards; a "Checked in" marker stays on the left once the visit carries a check-in.
-    private func matchCard(_ match: CheckInMatch) -> some View {
+    private func matchCard(_ match: CheckInMatch, visit: Visit?) -> some View {
         let place = match.place
-        let visit = resolvedVisits(entities, catalog: catalog)[place.id]
-        let done = visit?.checkedInAt != nil || checkedIn.contains(place.id)
+        let done = visit?.checkedInAt != nil
         let home = settings.homeCountry(in: catalog)
         return Button { checkIn(place) } label: {
             VStack(alignment: .leading, spacing: 6) {
@@ -156,6 +155,5 @@ struct CheckInSheet: View {
 
     private func checkIn(_ place: Place) {
         ListMarking.mark(place, catalog: catalog, home: settings.homeCountry(in: catalog), store: store, moment: moment, checkedIn: true)
-        checkedIn.insert(place.id)
     }
 }

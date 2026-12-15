@@ -3,7 +3,7 @@
 Scoring/selection logic is shared with rank_probe.py (Scripts/featured_lib.py). Idempotent, atomic, offline.
 Usage: python3 Scripts/apply_featured.py"""
 import collections, json, os, sys, tempfile
-from featured_lib import CATALOG, load_inputs, annotate
+from featured_lib import CATALOG, load_inputs, annotate, TOP_FRAC, MIN_GUARANTEE
 
 MIN_PLACES = 12000
 
@@ -21,7 +21,54 @@ def main():
     for p in places:
         p.pop('feat', None)
     work = [dict(p) for p in places]          # scoring annotates copies, never the catalog records
-    annotate(work, det)
+    # Places that belong only to the switchable Cities layer (tag regionalCities and nothing else) do not take part in the
+    # ranking: they are featured only when their score reaches the lowest featured score of their country (i.e. they would
+    # be notable without the layer), so the Cities layer does not push existing places out of the featured set.
+    # New places tagged only `museums` are never featured (existing ones keep the normal rules).
+    scope = set(json.load(open(os.path.join(os.path.dirname(__file__), 'dedupe_scope.json'))))
+    import lake_set
+    museums = [w for w in work if w.get('interests') == ['museums'] and w['id'] not in scope]
+    # New places tagged only `lakes` are never featured unless very popular (sitelinks >= lake_set.FAMOUS_SL); those join the
+    # Cities-layer rule (featured only above the country's top-35% score).
+    museums += [w for w in work if w.get('interests') == ['lakes'] and w['id'] not in scope and (w.get('pop') or 0) < lake_set.FAMOUS_SL]
+    for w in museums:
+        w['_cc'] = w['countryCodes'][0] if w.get('countryCodes') else '??'
+        w['_feat'] = False
+    drop = {w['id'] for w in museums}
+    layer = [w for w in work if (w.get('interests') in (['regionalCities'], ['lakes'])) and w['id'] not in drop]
+    base = [w for w in work if w.get('interests') not in (['regionalCities'], ['lakes']) and w['id'] not in drop]
+    annotate(base, det)
+    from featured_lib import score
+    import math
+    floor, per = {}, collections.defaultdict(list)
+    for w in base:
+        per[w['_cc']].append(w['_score'])
+    for cc, L in per.items():   # score of the last place inside the top TOP_FRAC of the country (without the layer)
+        L.sort(reverse=True)
+        floor[cc] = L[max(0, math.ceil(TOP_FRAC * len(L)) - 1)]
+    for w in layer:
+        w['_cc'] = w['countryCodes'][0] if w.get('countryCodes') else '??'
+        w['_feat'] = score(w, det) >= floor.get(w['_cc'], 1e9)
+    work = base + layer + museums
+    # a country listed anywhere in countryCodes with >= MIN_GUARANTEE places keeps >= MIN_GUARANTEE featured
+    for w in layer:
+        w['_pop'] = w.get('pop') or 0
+        w['_score'] = score(w, det)
+    anywhere = collections.defaultdict(list)
+    for w in base + layer:
+        for c in set(w.get('countryCodes') or []):
+            anywhere[c].append(w)
+    for c, L in anywhere.items():
+        if len(L) >= MIN_GUARANTEE:
+            have = sum(1 for w in L if w['_feat'])
+            for w in sorted(L, key=lambda w: (-w['_score'], -w['_pop'], w['name'], w['id'])):
+                if have >= MIN_GUARANTEE:
+                    break
+                if not w['_feat']:
+                    w['_feat'] = True
+                    have += 1
+    byid = {w['id']: w for w in work}
+    work = [byid[p['id']] for p in places]
     kc, kf = collections.Counter(), collections.Counter()
     cc_tot, cc_feat = collections.Counter(), collections.Counter()
     nfeat = 0

@@ -20,10 +20,13 @@ struct InterestAllTests {
     @Test func theSixNewInterestsAreAppendedInOrderAfterCities() {
         #expect(Self.newSix.map(\.rawValue) == ["beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens"])
         #expect(Array(Interest.allCases.prefix(7)) == [.lighthouses, .castles, .mountains, .diveSites, .caves, .capitals, .cities])
-        #expect(Array(Interest.allCases.suffix(6)) == Self.newSix)
-        #expect(Interest.allCases.count == 13)
-        #expect(PlaceGroup.allCases.count == 19)
-        #expect(Array(PlaceGroup.allCases.suffix(6)) == Self.newSix.map { PlaceGroup(rawValue: $0.rawValue)! })
+        // `museums`, `lakes` and `unesco` follow the six and `regionalCities` (the browsing-only "Cities" layer) comes last.
+        #expect(Array(Interest.allCases.dropLast(4).suffix(6)) == Self.newSix)
+        #expect(Array(Interest.allCases.suffix(4)) == [.museums, .lakes, .unesco, .regionalCities])
+        #expect(Interest.allCases.count == 17 && Interest.awardInterests.count == 16)
+        #expect(PlaceGroup.allCases.count == 22 && PlaceGroup.curiosityGroups.count == 21)
+        #expect(Array(PlaceGroup.allCases.dropLast(4).suffix(6)) == Self.newSix.map { PlaceGroup(rawValue: $0.rawValue)! })
+        #expect(Array(PlaceGroup.allCases.suffix(4)) == [.museums, .lakes, .unesco, .regionalCities])
         #expect(PlaceGroup.groups(enabling: Set(Interest.allCases)) == PlaceGroup.allCases)
     }
 
@@ -115,10 +118,11 @@ struct InterestAllTests {
 
     @Test func ringsAlwaysCoverEveryGroupWhateverIsEnabled() throws {
         let c = try catalog()
-        let all = Set(Interest.allCases)
+        // The award interests; the browsing-only regionalCities ring follows its own toggle (see RegionalCitiesTests).
+        let all = Set(Interest.awardInterests)
         let ref = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", interests: all)
-        #expect(ref.total == Interest.allCases.count + 1)
-        #expect(ref.groups.map(\.group) == [.nationalParks] + PlaceGroup.allCases.filter { $0.interest != nil })
+        #expect(ref.total == Interest.awardInterests.count + 1)
+        #expect(ref.groups.map(\.group) == [.nationalParks] + PlaceGroup.curiosityGroups.filter { $0.interest != nil })
         #expect(ref.groups.reduce(0) { $0 + $1.total } == ref.total)
         for enabled in [Set<Interest>(), [.beaches], [.cities, .zoosAndGardens]] {
             for hidden in [Set<PlaceGroup>(), Set(PlaceGroup.baseGroups)] {
@@ -128,18 +132,18 @@ struct InterestAllTests {
         }
     }
 
-    @Test(arguments: Interest.allCases)
+    @Test(arguments: Interest.awardInterests)
     func aVisitToAPlaceOfADisabledInterestCountsInItsRing(_ i: Interest) throws {
         let c = try catalog()
         let g = try #require(PlaceGroup(rawValue: i.rawValue))
         let visits = [A.visit("p_\(i.rawValue)", day: 1)]
-        for enabled in [Set<Interest>(), [i], Set(Interest.allCases)] {
+        for enabled in [Set<Interest>(), [i], Set(Interest.awardInterests)] {
             let s = Progress.summary(catalog: c, visits: visits, scope: .global, homeCountry: "US", interests: enabled,
                                      hiddenBase: Set(PlaceGroup.baseGroups))
             let ring = try #require(s.groups.first { $0.group == g }, "\(enabled)")
             #expect(ring.visited == 1 && ring.total == 1)
             #expect(s.visited == 1 && s.extraVisited == 0)
-            #expect(s.total == Interest.allCases.count + 1)
+            #expect(s.total == Interest.awardInterests.count + 1)
         }
     }
 
@@ -150,7 +154,7 @@ struct InterestAllTests {
                                               interests: [i.rawValue]) })
     }
 
-    @Test(arguments: Interest.allCases)
+    @Test(arguments: Interest.awardInterests)
     func everyInterestHasItsOwnMedalSeriesWithTheSameThresholds(_ i: Interest) throws {
         let c = try many(i, 60)       // 60 tagged places: thresholds up to 50 exist below the completion medal
         let visits = (1...30).map { A.visit(String(format: "\(i.rawValue)%03d", $0), day: Double($0)) }
@@ -172,8 +176,8 @@ struct InterestAllTests {
         let c = try I.catalog([I.place("n1")] + Interest.allCases.map { I.place("p_\($0.rawValue)", ["US"], "landmark", "x", interests: [$0.rawValue]) })
         for enabled in [Set<Interest>(), Set(Self.newSix)] {
             let series = Awards.compute(visits: [], catalog: c, homeCountry: "US", interests: enabled).filter { $0.series == .interest }
-            #expect(series.map(\.interest) == Interest.allCases.map { Optional($0) })
-            #expect(series.map { $0.next?.id } == Interest.allCases.map { "interest.\($0.rawValue).all" })
+            #expect(series.map(\.interest) == Interest.awardInterests.map { Optional($0) })
+            #expect(series.map { $0.next?.id } == Interest.awardInterests.map { "interest.\($0.rawValue).all" })
             #expect(series.allSatisfy { $0.earned.isEmpty && $0.next?.progress.target == 1 && $0.next?.isCompletion == true })
         }
     }

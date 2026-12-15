@@ -16,20 +16,28 @@ final class TipLedger {
     var isSupporter: Bool { ActivityJournal.isSupporter(tips) }
 
     init() {
-        let kv = NSUbiquitousKeyValueStore.default
-        tips = Self.merge(Self.decode(UserDefaults.standard.string(forKey: Self.key)), Self.decode(kv.string(forKey: Self.key)))
-        kv.synchronize()
-        persist()
+        let remoteRaw = KeyValueMirror.string(forKey: Self.key)
+        tips = Self.merge(Self.decode(UserDefaults.standard.string(forKey: Self.key)), Self.decode(remoteRaw))
+        KeyValueMirror.synchronize()
+        // Never overwrite a non-empty iCloud copy with an empty list (this device may start before the key-value sync):
+        // write only a non-empty merge that the remote copy does not already hold.
+        if !tips.isEmpty, Self.ids(Self.decode(remoteRaw)) != Set(tips.map(\.id)) { persist() }
         observer = NotificationCenter.default.addObserver(
             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
-                let merged = Self.merge(self.tips, Self.decode(NSUbiquitousKeyValueStore.default.string(forKey: Self.key)))
-                if merged != self.tips { self.tips = merged; self.persist() }
+                let remote = Self.decode(KeyValueMirror.string(forKey: Self.key))
+                let merged = Self.merge(self.tips, remote)
+                let changed = merged != self.tips
+                if changed { self.tips = merged }
+                // Re-persist when the remote copy lacks a local id.
+                if changed || !Set(merged.map(\.id)).isSubset(of: Self.ids(remote)) { self.persist() }
             }
         }
     }
+
+    private static func ids(_ tips: [TipRecord]) -> Set<String> { Set(tips.map(\.id)) }
 
     /// Adds a tip once: a known transaction id (a replay) changes nothing.
     func add(_ record: TipRecord) {
@@ -42,7 +50,7 @@ final class TipLedger {
     private func persist() {
         guard let raw = Self.encode(tips) else { return }
         UserDefaults.standard.set(raw, forKey: Self.key)
-        NSUbiquitousKeyValueStore.default.set(raw, forKey: Self.key)
+        KeyValueMirror.set(raw, forKey: Self.key)
     }
 
     /// Union by id; the first list wins on a clash.

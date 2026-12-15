@@ -36,11 +36,30 @@ struct CatalogLookup: Sendable {
         let featuredOnly: Bool
         let interests: Set<Interest>
         let hiddenBase: Set<PlaceGroup>
+        var ordered = false        // the "rest of places" order (featured, popularity) instead of name order
     }
 
     private final class BucketCache: @unchecked Sendable {
         private let lock = NSLock()
         private var store: [BucketKey: [Int32]] = [:]
+        /// Ordered "rest" lists are large (one position per place): at most `orderedLimit` are kept, least recently used out.
+        private var ordered: [BucketKey: [Int32]] = [:]
+        private var orderedUse: [BucketKey] = []
+        private static let orderedLimit = 32
+        func peek(_ key: BucketKey) -> [Int32]? {
+            lock.lock(); defer { lock.unlock() }
+            guard let v = ordered[key] else { return nil }
+            if let i = orderedUse.firstIndex(of: key) { orderedUse.remove(at: i) }
+            orderedUse.append(key)
+            return v
+        }
+        func set(_ key: BucketKey, _ v: [Int32]) {
+            lock.lock(); defer { lock.unlock() }
+            ordered[key] = v
+            orderedUse.removeAll { $0 == key }
+            orderedUse.append(key)
+            while orderedUse.count > Self.orderedLimit { ordered[orderedUse.removeFirst()] = nil }
+        }
         func value(_ key: BucketKey, build: () -> [Int32]) -> [Int32] {
             lock.lock(); defer { lock.unlock() }
             if let v = store[key] { return v }
@@ -95,9 +114,12 @@ struct CatalogLookup: Sendable {
             regionStarts.append(Int32(regionBytes.count))
             regionBytes.append(contentsOf: row.region.utf8)
             let group = row.place.group
+            // A city or capital has no base group: it is in no base group bucket and in no featured bucket (only an enabled
+            // interest shows it); search and the plain kind lists still reach it.
+            let inBase = row.place.hasBaseGroup
             byKind[row.place.kind, default: []].append(pos)
-            byGroup[group, default: []].append(pos)
-            if row.place.isFeatured {
+            if inBase { byGroup[group, default: []].append(pos) }
+            if row.place.isFeatured && inBase {
                 featAll.append(pos)
                 featByKind[row.place.kind, default: []].append(pos)
                 featByGroup[group, default: []].append(pos)
@@ -105,8 +127,8 @@ struct CatalogLookup: Sendable {
             for code in Set(row.place.countryCodes) {
                 byCountry[code, default: []].append(pos)
                 byCountryKind[code, default: [:]][row.place.kind, default: []].append(pos)
-                byCountryGroup[code, default: [:]][group, default: []].append(pos)
-                if row.place.isFeatured {
+                if inBase { byCountryGroup[code, default: [:]][group, default: []].append(pos) }
+                if row.place.isFeatured && inBase {
                     featByCountry[code, default: []].append(pos)
                     featByCountryKind[code, default: [:]][row.place.kind, default: []].append(pos)
                     featByCountryGroup[code, default: [:]][group, default: []].append(pos)
@@ -168,6 +190,46 @@ struct CatalogLookup: Sendable {
             }
             return featuredOnly ? base.filter { sorted[Int($0)].isShown(enabled: interests, hiddenBase: hiddenBase) } : base
         }
+    }
+
+    /// The shown places of the scope / kind in the "rest" order: featured first, then popularity descending, then folded
+    /// name, then id (position order). Built once per query key and cached; paging only walks it.
+    private func orderedShown(scope: Scope, home: String, kind: PlaceKind?, interests: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> [Int32] {
+        let hiddenBase = hiddenBase.intersection(Self.baseSet)
+        let key = BucketKey(home: scope == .home ? home : nil, group: nil, kind: kind, featuredOnly: true, interests: interests,
+                            hiddenBase: hiddenBase, ordered: true)
+        // Not `cache.value(key) { ... }`: building calls `bucket`, which takes the same (non-recursive) lock.
+        if let hit = cache.peek(key) { return hit }
+        let shown: [Int32]
+        if case .positions(let p) = bucket(scope: scope, home: home, kind: kind, featuredOnly: true, interests: interests, hiddenBase: hiddenBase) {
+            shown = p
+        } else { shown = Array(sorted.indices.map { Int32($0) }) }
+        let order = shown.sorted { a, b in
+            let pa = sorted[Int(a)], pb = sorted[Int(b)]
+            // The featured flag alone decides, like search: a featured city, capital or airport ranks among the featured places.
+            if pa.isFeatured != pb.isFeatured { return pa.isFeatured }
+            if pa.popularity != pb.popularity { return pa.popularity > pb.popularity }
+            return a < b
+        }
+        cache.set(key, order)
+        return order
+    }
+
+    /// One page of the ordered shown places minus `excluding` (already canonical ids).
+    func rest(scope: Scope, home: String, kind: PlaceKind?, interests: Set<Interest>, hiddenBase: Set<PlaceGroup>,
+              excluding: Set<String>, offset: Int, limit: Int) -> [Place] {
+        guard limit > 0, offset >= 0 else { return [] }
+        let order = orderedShown(scope: scope, home: home, kind: kind, interests: interests, hiddenBase: hiddenBase)
+        var skipped = 0
+        var out: [Place] = []
+        for pos in order {
+            let p = sorted[Int(pos)]
+            if excluding.contains(p.id) { continue }
+            if skipped < offset { skipped += 1; continue }
+            out.append(p)
+            if out.count == limit { break }
+        }
+        return out
     }
 
     /// An interest group holds every place of the scope that carries the interest (any featured flag); cached per interest.
@@ -284,19 +346,20 @@ struct CatalogLookup: Sendable {
         }
         if found.isEmpty { return [] }
         // Rank only the matches: tier 1 name prefix, 2 prefix of a later word, 3 inside a word, 4 region only; then
-        // popularity descending, then position (folded name, id). Keys are built once, then one sort.
-        var keys: [(tier: UInt8, pop: Int, pos: Int32)] = []
+        // featured places first, then popularity descending, then position (folded name, id). Keys are built once, then one sort.
+        var keys: [(tier: UInt8, featured: Bool, pop: Int, pos: Int32)] = []
         keys.reserveCapacity(found.count)
         bytes.withUnsafeBufferPointer { buf in
             needle.withUnsafeBufferPointer { nb in
                 for pos in found {
                     let lo = Int(starts[Int(pos)]), hi = Int(starts[Int(pos) + 1])
-                    keys.append((CatalogLookup.tier(buf, lo, hi, nb), sorted[Int(pos)].popularity, pos))
+                    keys.append((CatalogLookup.tier(buf, lo, hi, nb), sorted[Int(pos)].isFeatured, sorted[Int(pos)].popularity, pos))
                 }
             }
         }
         keys.sort { l, r in
             if l.tier != r.tier { return l.tier < r.tier }
+            if l.featured != r.featured { return l.featured }
             if l.pop != r.pop { return l.pop > r.pop }
             return l.pos < r.pos
         }

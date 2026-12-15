@@ -50,7 +50,13 @@ struct SettingsView: View {
                             HStack(spacing: 12) {
                                 Image(systemName: group.symbol).foregroundStyle(Theme.color(for: group))
                                     .frame(width: 28).accessibilityHidden(true)
-                                Text(group.title)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(group.title)
+                                    if let note = group.footnote {
+                                        Text(note)
+                                            .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
+                                    }
+                                }
                             }
                         }
                             .accessibilityLabel(group.title)
@@ -59,6 +65,9 @@ struct SettingsView: View {
                     }
                 } header: { Text("Interests") } footer: { Text("Choose which places appear in your lists and on the map. Badges and progress always count everything you visit.") }
                 .listRowBackground(Theme.surface)
+#if REVIEW_TOOLS
+                ReviewFlagsSettingsSection()
+#endif
                 Section("iCloud") {
                     switch settings.persistence {
                     case .cloudKit:

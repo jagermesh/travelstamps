@@ -56,6 +56,7 @@ struct GenericArtChoice: Equatable, Sendable {
         "regional_park": "statepark", "national_recreation_area": "statepark", "skyscraper": "skyscraper",
         "lighthouse": "lighthouse", "castle": "castle", "bridge": "bridge", "archaeological_site": "ruins", "tower": "tower",
         "temple": "temple", "cathedral": "cathedral", "basilica": "cathedral", "mosque": "mosque", "gate": "gate",
+        "museum": "museum", "historic_town": "historic",
     ]
 
     /// The art category a subtype selects, or nil when the subtype has none (the biome is used then).

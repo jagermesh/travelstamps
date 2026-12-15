@@ -13,9 +13,10 @@ struct FeaturedDataTests {
         #expect((5_800...7_000).contains(n), "featured count: \(n)")
     }
 
-    @Test func everyWorldHeritagePlaceIsFeatured() throws {
+    @Test func everyUnescoPlaceIsFeatured() throws {
         let c = try Self.load()
-        let wh = active(c).filter { $0.subtype == "world_heritage" }
+        // DATA-BOUND: the catalog agent marks every place of the UNESCO collection featured.
+        let wh = active(c).filter { $0.interests.contains(.unesco) }
         try #require(!wh.isEmpty)
         let bad = wh.filter { !$0.isFeatured }.map(\.id)
         #expect(bad.isEmpty, "non-featured world heritage: \(bad.prefix(10)) (\(bad.count))")
@@ -60,11 +61,11 @@ struct FeaturedDataTests {
         #expect(bad.isEmpty, "countries below 40 featured: \(bad)")
     }
 
-    @Test func fewerThan25PercentOfRegionalPlacesAreFeatured() throws {
+    @Test func fewerThan18PercentOfRegionalPlacesAreFeatured() throws {
         let regional = active(try Self.load()).filter { $0.kind == .regional }
         try #require(!regional.isEmpty)
         let ratio = Double(regional.filter(\.isFeatured).count) / Double(regional.count)
-        #expect(ratio < 0.25, "regional featured ratio: \(ratio)")
+        #expect(ratio < 0.18, "regional featured ratio: \(ratio)")
     }
 
     @Test func noFeaturedPlaceIsRetired() throws {

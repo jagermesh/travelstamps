@@ -108,6 +108,9 @@ def apply(places, refresh=False):
     for p in places:
         if p["id"] in ch:
             p["region"] = ch[p["id"]]
+        r = p.get("regions")
+        if r and p.get("region") in r and r[0] != p["region"]:  # Core: the primary region is regions[0], the rest sorted
+            p["regions"] = [p["region"]] + sorted((x for x in r if x != p["region"]), key=lambda x: (x.lower(), x))
     print(f"  region choice: {n} multi-region places, {len(ch)} changed, {len(und)} undecided", file=sys.stderr)
     return ch, und
 

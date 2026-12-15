@@ -47,36 +47,41 @@ struct SuggestionsExclusionTests {
         #expect(!ids.contains("wd:shared2"))
     }
 
-    @Test(arguments: ["RU", "KZ", "US"])
-    func homeScopeNeverReturnsRussianPlaces(home: String) throws {
-        let c = try catalog()
-        let r = c.popular(in: .home, homeCountry: home, kind: nil, limit: 10, excluding: [])
-        #expect(r.allSatisfy { !$0.countryCodes.contains("RU") })
-        if home == "RU" { #expect(r.isEmpty) }
-        if home == "KZ" { #expect(R.ids(r) == ["wd:kz"]) }
+    @Test(arguments: [("RU", [String]()), ("KZ", ["wd:kz"]), ("US", ["wd:us1", "wd:us2"]), ("FR", ["wd:fr"])])
+    func homeScopeListsExactlyTheNonRussianPlacesOfTheHomeCountry(_ c: (String, [String])) throws {
+        let cat = try catalog()
+        let r = cat.popular(in: .home, homeCountry: c.0, kind: nil, limit: 10, excluding: [])
+        #expect(R.ids(r) == c.1, "home \(c.0)")
     }
 
-    @Test(arguments: [PlaceKind.national, .landmark, .regional, .protected])
-    func everyKindFilterExcludesRussianPlaces(kind: PlaceKind) throws {
-        let c = try catalog()
-        for scope in [Scope.global, .home] {
-            for home in ["RU", "KZ", "US"] {
-                let r = c.popular(in: scope, homeCountry: home, kind: kind, limit: 10, excluding: [])
-                #expect(r.allSatisfy { !$0.countryCodes.contains("RU") })
-            }
-        }
-        #expect(R.ids(c.popular(in: .global, homeCountry: "US", kind: .landmark, limit: 10, excluding: [])) == ["wd:fr"])
+    @Test(arguments: [
+        (PlaceKind.national, ["wd:kz", "wd:us1", "wd:us2"]), (.landmark, ["wd:fr"]), (.regional, []), (.protected, []),
+    ])
+    func everyKindFilterListsExactlyTheNonRussianPlacesOfThatKind(_ c: (PlaceKind, [String])) throws {
+        let cat = try catalog()
+        #expect(R.ids(cat.popular(in: .global, homeCountry: "US", kind: c.0, limit: 10, excluding: [])) == c.1)
+        // Home scope: RU home is always empty, US home keeps the US places of that kind.
+        #expect(cat.popular(in: .home, homeCountry: "RU", kind: c.0, limit: 10, excluding: []).isEmpty)
+        let us = c.1.filter { $0.hasPrefix("wd:us") }
+        #expect(R.ids(cat.popular(in: .home, homeCountry: "US", kind: c.0, limit: 10, excluding: [])) == us)
+        let kz = c.1.filter { $0 == "wd:kz" }
+        #expect(R.ids(cat.popular(in: .home, homeCountry: "KZ", kind: c.0, limit: 10, excluding: [])) == kz)
     }
 
     @Test func groupsOnOrOffDoNotBringRussianPlacesBack() throws {
         let c = try catalog()
         let all = Set(Interest.allCases)
         for interests in [Set<Interest>(), all] {
-            for hidden in [Set<PlaceGroup>(), Set([PlaceGroup.nationalParks]), Set([PlaceGroup.landmarks])] {
-                let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [], interests: interests, hiddenBase: hidden)
-                #expect(r.allSatisfy { !$0.countryCodes.contains("RU") })
-            }
+            let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [], interests: interests)
+            #expect(R.ids(r) == Self.nonRussian, "interests \(interests.count)")
         }
+        // Hiding a base group removes its places but never lets a Russian one in.
+        let noNational = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [],
+                                   interests: all, hiddenBase: [.nationalParks])
+        #expect(R.ids(noNational) == ["wd:fr"])
+        let noLandmarks = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [],
+                                    interests: all, hiddenBase: [.landmarks])
+        #expect(R.ids(noLandmarks) == ["wd:kz", "wd:us1", "wd:us2"])
     }
 
     @Test func russianInterestPlacesAreExcludedToo() throws {
@@ -85,8 +90,7 @@ struct SuggestionsExclusionTests {
             InterestFixture.place("us-lh", ["US"], "landmark", "lighthouse", interest: "lighthouses"),
         ])
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [], interests: Set(Interest.allCases))
-        #expect(!R.ids(r).contains("ru-lh"))
-        #expect(R.ids(r).contains("us-lh"))
+        #expect(R.ids(r) == ["us-lh"])
     }
 
     @Test func excludingSetStillWorksAlongsideTheRule() throws {

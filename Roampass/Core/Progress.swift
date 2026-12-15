@@ -33,9 +33,11 @@ struct ProgressSummary: Hashable, Sendable {
 enum Progress {
     /// Visited / total in scope. Only featured places count toward visited / total; visits to non-featured places go to `extraVisited`. Retired, unknown and out-of-scope places are not counted; each place once.
     static func summary(catalog: Catalog, visits: [Visit], scope: Scope, homeCountry: String,
-                        interests _: Set<Interest> = [], hiddenBase _: Set<PlaceGroup> = []) -> ProgressSummary {
+                        interests enabledInterests: Set<Interest> = [], hiddenBase _: Set<PlaceGroup> = []) -> ProgressSummary {
         // Independent of the enabled groups: every interest counts, no base group is hidden (the parameters are ignored).
-        let interests = Set(Interest.allCases), hiddenBase = Set<PlaceGroup>()
+        // The 13 award interests always count; the Cities layer (`regionalCities`) only while the caller enables it.
+        var interests = Set(Interest.awardInterests), hiddenBase = Set<PlaceGroup>()
+        if enabledInterests.contains(.regionalCities) { interests.insert(.regionalCities) }
         var visitedByKind: [PlaceKind: Int] = [:]
         var visitedByGroup: [PlaceGroup: Int] = [:]
         var extra = 0

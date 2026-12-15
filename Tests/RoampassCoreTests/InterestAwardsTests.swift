@@ -41,8 +41,8 @@ struct InterestAwardsTests {
         let v = visits("lh", 10) + visits("ca", 5)
         let all = Awards.compute(visits: v, catalog: c, homeCountry: "US", interests: Set(Interest.allCases))
         #expect(all.map(\.series) == [.places, .checkIns, .countries, .continents, .firsts, .curiosity]
-                + Array(repeating: .interest, count: Interest.allCases.count))
-        #expect(all.map(\.interest) == Array(repeating: nil, count: 6) + Interest.allCases.map { Optional($0) })
+                + Array(repeating: .interest, count: Interest.awardInterests.count))
+        #expect(all.map(\.interest) == Array(repeating: nil, count: 6) + Interest.awardInterests.map { Optional($0) })
         #expect(AwardSeries.allCases.contains(.interest))
         for enabled in [Set<Interest>(), [.caves], [.castles, .lighthouses]] {
             #expect(A.snapshot(Awards.compute(visits: v, catalog: c, homeCountry: "US", interests: enabled)) == A.snapshot(all))
@@ -56,7 +56,7 @@ struct InterestAwardsTests {
     @Test func seriesFollowInterestOrderWhateverTheEnabledSet() throws {
         let c = try catalog()
         let r = Awards.compute(visits: [], catalog: c, homeCountry: "US", interests: [.caves, .lighthouses, .castles])
-        #expect(r.map(\.interest) == Array(repeating: nil, count: 6) + Interest.allCases.map { Optional($0) })
+        #expect(r.map(\.interest) == Array(repeating: nil, count: 6) + Interest.awardInterests.map { Optional($0) })
     }
 
     @Test func enablingOrDisablingInterestsChangesNoSeries() throws {
@@ -84,7 +84,7 @@ struct InterestAwardsTests {
         let r = interestSeries(Awards.compute(visits: [], catalog: try catalog(), homeCountry: "US", interests: [.castles, .caves]))
         // Interests with places of their own point at the first medal; interests without any place have no medal.
         let withPlaces: Set<Interest> = [.lighthouses, .castles, .caves]
-        #expect(r.map(\.interest) == Interest.allCases.map { Optional($0) })
+        #expect(r.map(\.interest) == Interest.awardInterests.map { Optional($0) })
         for s in r {
             let i = try #require(s.interest)
             #expect(s.earned.isEmpty)

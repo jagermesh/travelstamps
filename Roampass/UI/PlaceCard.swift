@@ -100,6 +100,9 @@ struct ListedPlaceCard: View {
         } onRemove: {
             store.unmark(placeID: place.id)
         }
+#if REVIEW_TOOLS
+        .overlay(alignment: .topTrailing) { ReviewFlagGlyph(place: place, catalog: catalog) }
+#endif
     }
 }
 
@@ -394,10 +397,14 @@ enum ListMarking {
     @MainActor
     static func mark(_ place: Place, catalog: Catalog, home: String, store: VisitStore, moment: MarkMoment?, checkedIn: Bool = false) {
         let before = store.visitedPlaceIDs()  // lists such as Suggested places carry no visits of their own
+        let spoken = checkedIn ? "Checked in at \(place.name)" : "Marked as visited"
         if let moment {
+            // The moment speaks once: this text, then any notices.
             moment.mark(place, visitedBefore: before, catalog: catalog, home: home, store: store, stamp: false, checkedIn: checkedIn,
-                        announceCheckIn: false)
-        } else if checkedIn { store.checkIn(placeID: place.id) } else { store.markVisited(placeID: place.id) }
-        UIAccessibility.post(notification: .announcement, argument: checkedIn ? "Checked in at \(place.name)" : "Marked as visited")
+                        announceCheckIn: false, spoken: spoken)
+        } else {
+            if checkedIn { store.checkIn(placeID: place.id) } else { store.markVisited(placeID: place.id) }
+            UIAccessibility.post(notification: .announcement, argument: spoken)
+        }
     }
 }

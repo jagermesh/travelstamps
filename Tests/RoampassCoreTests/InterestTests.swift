@@ -49,7 +49,7 @@ struct InterestTests {
 
     @Test func interestCasesAndRawValuesAreStable() {
         #expect(Interest.allCases.map(\.rawValue) == ["lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities",
-                    "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens"])
+                    "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "unesco", "regionalCities"])
         #expect(Interest(rawValue: "diveSites") == .diveSites)
         #expect(Interest(rawValue: "divesites") == nil)
     }
@@ -99,18 +99,18 @@ struct InterestTests {
 
     // MARK: PlaceGroup
 
-    @Test func placeGroupHasNineteenCasesWithTheInterestsAppended() {
+    @Test func placeGroupHasTwentyCasesWithTheInterestsAppended() {
         #expect(PlaceGroup.allCases.map(\.rawValue) == ["nationalParks", "stateAndRegionalParks", "natureReserves",
-            "worldHeritage", "historicSites", "landmarks", "lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities",
-            "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens"])
+            "historicSites", "landmarks", "lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities",
+            "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "unesco", "regionalCities"])
         for i in Interest.allCases { #expect(PlaceGroup(rawValue: i.rawValue)?.interest == i) }
     }
 
     @Test func baseGroupsHaveNoInterest() {
-        #expect(PlaceGroup.baseGroups == [.nationalParks, .stateAndRegionalParks, .natureReserves, .worldHeritage,
+        #expect(PlaceGroup.baseGroups == [.nationalParks, .stateAndRegionalParks, .natureReserves,
                                           .historicSites, .landmarks])
         #expect(PlaceGroup.baseGroups.allSatisfy { $0.interest == nil })
-        #expect(PlaceGroup.allCases.prefix(6).elementsEqual(PlaceGroup.baseGroups))
+        #expect(PlaceGroup.allCases.prefix(5).elementsEqual(PlaceGroup.baseGroups))
     }
 
     @Test func groupsEnablingKeepsBaseThenInterestsInInterestOrder() {

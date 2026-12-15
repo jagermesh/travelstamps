@@ -21,6 +21,7 @@ struct AwardsView: View {
     let catalog: Catalog
     @Environment(AppSettings.self) private var settings
     @Environment(TipLedger.self) private var tipLedger
+    @Environment(CompletionLedger.self) private var completionLedger
     @Query private var entities: [VisitEntity]
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var snapshot: AwardsSnapshot?
@@ -29,12 +30,12 @@ struct AwardsView: View {
         let home = settings.homeCountry(in: catalog)
         let visits = resolvedVisits(entities, catalog: catalog)
         let target = settings.scopeTarget(in: catalog)
-        let input = AwardsSnapshot.Input(scope: target.scope, home: home, progressHome: target.home, keys: Set(visits.values.map(\.key)), tips: tipLedger.tips)
+        let input = AwardsSnapshot.Input(scope: target.scope, home: home, progressHome: target.home, keys: Set(visits.values.map(\.key)), tips: tipLedger.tips, remembered: completionLedger.items)
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     if let snapshot {
-                        medalsCard(snapshot).accessibilityHint("Includes all countries")
+                        medalsCard(snapshot)
                     } else {
                         LoadingRow()
                     }
@@ -199,6 +200,10 @@ extension Interest {
         case .airports: (single, plural) = ("airport", "airports")
         case .entertainmentParks: (single, plural) = ("entertainment park", "entertainment parks")
         case .zoosAndGardens: (single, plural) = ("zoo or garden", "zoos and gardens")
+        case .museums: (single, plural) = ("museum", "museums")
+        case .lakes: (single, plural) = ("lake", "lakes")
+        case .unesco: (single, plural) = ("UNESCO site", "UNESCO sites")
+        case .regionalCities: (single, plural) = ("city", "cities")   // no badges: kept for completeness
         }
         return (single, plural)
     }
@@ -280,15 +285,16 @@ extension Award {
             return n == 1 ? "First \(single)" : "\(n) \(plural)"
         case .supporter: return "Trail Companion"
         case .firsts:
+            // The medal id "firsts.worldHeritage" is kept: it is earned by a visit to a UNESCO-tagged place.
+            if suffix == "worldHeritage" { return "First heritage site" }
             switch PlaceGroup(rawValue: suffix) {
             case .nationalParks: return "First national park"
             case .stateAndRegionalParks: return "First state or regional park"
             case .natureReserves: return "First nature reserve"
-            case .worldHeritage: return "First heritage site"
             case .historicSites: return "First historic site"
             case .landmarks, .none: return "First landmark"
             case .lighthouses, .castles, .mountains, .diveSites, .caves, .capitals, .cities, .beaches, .skiResorts, .sacredPlaces, .airports,
-                 .entertainmentParks, .zoosAndGardens: return "First landmark"
+                 .entertainmentParks, .zoosAndGardens, .museums, .lakes, .unesco, .regionalCities: return "First landmark"
             }
         }
     }
@@ -300,7 +306,7 @@ extension Award {
         case .continents: return Theme.awardContinents
         case .curiosity: return Theme.ocean
         case .interest: return interestParts.map { Theme.color(for: $0.interest.group) } ?? Theme.accent
-        case .firsts: return PlaceGroup(rawValue: suffix).map(Theme.color(for:)) ?? Theme.accent
+        case .firsts: return (suffix == "worldHeritage" ? PlaceGroup.unesco : PlaceGroup(rawValue: suffix)).map(Theme.color(for:)) ?? Theme.accent
         case .supporter: return Theme.violet
         }
     }
@@ -315,7 +321,7 @@ extension Award {
         case .continents: return "globe.europe.africa"
         case .curiosity: return "sparkle.magnifyingglass"
         case .interest: return interestParts?.interest.group.symbol ?? "medal"
-        case .firsts: return PlaceGroup(rawValue: suffix)?.symbol ?? "mappin.and.ellipse"
+        case .firsts: return (suffix == "worldHeritage" ? PlaceGroup.unesco : PlaceGroup(rawValue: suffix))?.symbol ?? "mappin.and.ellipse"
         // The Trail Companion emblem: a filled heart in violet, drawn by the shared `MedalArt` like every badge.
         case .supporter: return "heart.fill"
         }

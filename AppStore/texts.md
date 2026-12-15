@@ -27,7 +27,7 @@ Lifestyle
 Promotional text
 
 ```
-A passport for the places you have been. Mark a place, collect its round stamp, earn badges, and see it all on a map. National parks, landmarks, castles, lighthouses and more. Your list stays on your iPhone and in iCloud.
+A passport for the places you have been. Mark a place, collect its round stamp, earn badges and see it all on a map. Your list stays on your iPhone and in iCloud.
 ```
 
 Description
@@ -43,11 +43,11 @@ Search a catalog of about 15,000 places in more than 200 countries and territori
 
 Explore and search.
 
-Search places, states, and countries, browse by category, or open the suggested places. Explore also opens a map: places you have visited stand out, and tapping one shows its card. In Settings choose the categories you care about: lighthouses, castles, mountains, dive sites, caves, capitals, cities, beaches, ski resorts, sacred places, airports, amusement parks, zoos and gardens.
+Search places, states, and countries, browse by category, or open the suggested places. Explore also opens a map: places you have visited stand out, and tapping one shows its card. In Settings choose the categories you care about: lighthouses, castles, mountains, dive sites, caves, capitals, iconic cities, beaches, ski resorts, sacred places, airports, entertainment parks, zoos and gardens.
 
 See your journey.
 
-Journey lists the places you have visited, newest first, with counters for places, countries, continents, and this year. Switch between your home country and the whole world.
+Journey lists the places you have visited, newest first, with counters for places, countries and continents. Switch between your home country and the whole world.
 
 Check in.
 
@@ -75,7 +75,7 @@ Visits, dates, notes, and settings sync through your own iCloud to other iPhones
 
 What leaves the phone.
 
-Roampass makes no network requests of its own. The map uses Apple Maps, which loads map tiles from Apple. Your location is requested only when you tap a locate or check-in button, is used on the device, and is never stored or sent by Roampass. There is no account, no analytics, no ads, and no tracking.
+Roampass makes no network requests of its own. The map uses Apple Maps, which loads map tiles from Apple, and any tip is processed by Apple. Your location is requested only when you tap a locate or check-in button, is used on the device, and is never stored or sent by Roampass. There is no account, no analytics, no ads, and no tracking.
 
 Artwork and credits.
 
@@ -90,4 +90,34 @@ Keywords
 
 ```
 parks,landmarks,map,journey,hiking,national,explore,trips,world,tracker,bucketlist,nature,wanderlust
+```
+
+Support URL
+
+```
+https://jagermesh.com/apps/roampass/#contact
+```
+
+Privacy Policy URL
+
+```
+https://jagermesh.com/privacy/
+```
+
+Contact email
+
+```
+apps@jagermesh.com
+```
+
+App Privacy (App Store Connect)
+
+```
+Data Not Collected
+```
+
+App Review notes
+
+```
+Roampass needs no account and no sign-in. Location is requested only when the user taps the locate or check-in button and is never stored or sent. The Settings screen has an optional tip jar: four consumable in-app purchases (com.jagermesh.roampass.tip.small, .medium, .large, .xlarge) that unlock no feature; any tip adds a cosmetic "Trail Companion" badge. The app makes no network requests of its own except Apple Maps tiles and the tip purchases processed by Apple.
 ```

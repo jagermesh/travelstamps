@@ -21,7 +21,7 @@ enum AwardSeries: String, CaseIterable, Sendable {
     /// Distinct places with a check-in (see `Visit.checkedInAt`), dated by the check-in times.
     case checkIns
     case countries, continents, firsts
-    /// One visit in every one of the 19 place groups (6 base groups and 13 interests).
+    /// One visit in every one of the 21 place groups (6 base groups and the 15 award interests).
     case curiosity
     /// One series per `Interest` (see `AwardSeriesResult.interest`).
     case interest
@@ -46,6 +46,19 @@ struct DatedVisit: Sendable {
     let country: String?
     /// The earliest check-in of the place over its visits, if any.
     var checkedInAt: Date? = nil
+}
+
+/// A completion medal the user has earned once, kept so it never disappears when the catalog grows (the Store persists it).
+struct RememberedCompletion: Hashable, Sendable {
+    let id: String
+    let date: Date
+
+    /// Union by id, the earliest date wins, sorted by id: idempotent, commutative and associative (iCloud sync merge).
+    static func merged(_ a: [RememberedCompletion], _ b: [RememberedCompletion]) -> [RememberedCompletion] {
+        var best: [String: Date] = [:]
+        for r in a + b { best[r.id] = min(best[r.id] ?? r.date, r.date) }
+        return best.map { RememberedCompletion(id: $0.key, date: $0.value) }.sorted { $0.id < $1.id }
+    }
 }
 
 enum Awards {
@@ -82,9 +95,23 @@ enum Awards {
     /// Medals earned by `visits`, worldwide (scope and featured flags do not matter). Series order is `AwardSeries.allCases`.
     static func compute(visits: [Visit], catalog: Catalog, homeCountry: String,
                         interests _: Set<Interest> = [], hiddenBase _: Set<PlaceGroup> = [],
-                        tips: [TipRecord] = []) -> [AwardSeriesResult] {
+                        tips: [TipRecord] = [], remembered: [RememberedCompletion] = []) -> [AwardSeriesResult] {
         compute(dated: datedVisits(visits, catalog: catalog, homeCountry: homeCountry), catalog: catalog,
-                homeCountry: homeCountry, tips: tips)
+                homeCountry: homeCountry, tips: tips, remembered: remembered)
+    }
+
+    /// The completion medals earned by computation whose id is not in `remembered`, with the computed date, sorted by id:
+    /// what the Store should remember.
+    static func newlyCompleted(visits: [Visit], catalog: Catalog, homeCountry: String,
+                               remembered: [RememberedCompletion]) -> [RememberedCompletion] {
+        let known = Set(remembered.map(\.id))
+        var out: [RememberedCompletion] = []
+        for series in compute(visits: visits, catalog: catalog, homeCountry: homeCountry) {
+            for a in series.earned where a.isCompletion && !known.contains(a.id) {
+                if let date = a.earnedAt { out.append(RememberedCompletion(id: a.id, date: date)) }
+            }
+        }
+        return out.sorted { $0.id < $1.id }
     }
 
     /// Independent of the enabled groups: `interests` and `hiddenBase` are accepted for source compatibility and ignored.
@@ -93,7 +120,7 @@ enum Awards {
     /// `catalog`: non-retired places only, any featured flag; countries are the distinct `primaryCountry(home:)` codes.
     static func compute(dated: [DatedVisit], catalog: Catalog, homeCountry: String,
                         interests _: Set<Interest> = [], hiddenBase _: Set<PlaceGroup> = [],
-                        tips: [TipRecord] = []) -> [AwardSeriesResult] {
+                        tips: [TipRecord] = [], remembered: [RememberedCompletion] = []) -> [AwardSeriesResult] {
         // Single pass over the date-sorted places.
         var placeDates: [Date] = []
         var checkInDates: [Date] = []
@@ -101,6 +128,7 @@ enum Awards {
         var countryDates: [Date] = []
         var continentFirst: [Continent: Date] = [:]
         var groupFirst: [PlaceGroup: Date] = [:]
+        var unescoFirst: Date?
         var curiosityFirst: [PlaceGroup: Date] = [:]
         var interestDates: [Interest: [Date]] = [:]
         for v in dated {
@@ -111,9 +139,13 @@ enum Awards {
                 if countryFirst[code] == nil { countryFirst[code] = v.date; countryDates.append(v.date) }
                 if let c = Continent.of(countryCode: code), continentFirst[c] == nil { continentFirst[c] = v.date }
             }
-            let g = v.place.group
-            if groupFirst[g] == nil { groupFirst[g] = v.date }
-            if curiosityFirst[g] == nil { curiosityFirst[g] = v.date }
+            // A city or capital has no base group: it covers neither firsts nor the Curiosity base group.
+            if v.place.hasBaseGroup {
+                let g = v.place.group
+                if groupFirst[g] == nil { groupFirst[g] = v.date }
+                if curiosityFirst[g] == nil { curiosityFirst[g] = v.date }
+            }
+            if unescoFirst == nil, v.place.interests.contains(.unesco) { unescoFirst = v.date }
             for i in v.place.interests {
                 if let ig = PlaceGroup(rawValue: i.rawValue), curiosityFirst[ig] == nil { curiosityFirst[ig] = v.date }
             }
@@ -123,19 +155,21 @@ enum Awards {
         let interestTotals = catalog.interestTotals()
         let countryTotal = catalog.countryTotal(home: homeCountry)
 
+        let memory = remembered.isEmpty ? [:] : RememberedCompletion.merged(remembered, []).reduce(into: [String: Date]()) { $0[$1.id] = $1.date }
         var result = [
             thresholdSeries(.places, thresholds: placeThresholds, dates: placeDates),
             thresholdSeries(.checkIns, thresholds: checkInThresholds, dates: checkInDates, idPrefix: "checkins"),
-            completionSeries(.countries, thresholds: countryThresholds, dates: countryDates, total: countryTotal,
-                             idPrefix: "countries", allID: "countries.all"),
-            continents(continentFirst),
-            firsts(groupFirst, hiddenBase: []),
-            curiosity(curiosityFirst),
+            remember(completionSeries(.countries, thresholds: countryThresholds, dates: countryDates, total: countryTotal,
+                                      idPrefix: "countries", allID: "countries.all"), "countries.all", total: countryTotal, memory),
+            remember(continents(continentFirst), "continents.all", total: medalContinents.count, memory),
+            firsts(groupFirst, unescoFirst: unescoFirst, hiddenBase: []),
+            remember(curiosity(curiosityFirst), "curiosity.all", total: PlaceGroup.curiosityGroups.count, memory),
         ]
-        for i in Interest.allCases {
+        for i in Interest.awardInterests {
             var r = completionSeries(.interest, thresholds: interestThresholds, dates: interestDates[i] ?? [],
                                      total: interestTotals[i] ?? 0, idPrefix: "interest.\(i.rawValue)",
                                      allID: "interest.\(i.rawValue).all")
+            r = remember(r, "interest.\(i.rawValue).all", total: interestTotals[i] ?? 0, memory)
             r.interest = i
             result.append(r)
         }
@@ -145,6 +179,25 @@ enum Awards {
                 Award(id: supporterID, series: .supporter, earnedAt: first, progress: .init(current: 1, target: 1))], next: nil))
         }
         return result
+    }
+
+    /// A remembered completion medal is earned with the remembered date (the earlier of it and the computed date) even when the
+    /// grown catalog no longer satisfies it, always as the last medal of its series; its locked form goes away. Nothing is added
+    /// for a series that cannot have the medal (no places or countries at all).
+    private static func remember(_ series: AwardSeriesResult, _ id: String, total: Int, _ memory: [String: Date]) -> AwardSeriesResult {
+        guard let date = memory[id], total > 0 else { return series }
+        var earned = series.earned
+        var next = series.next
+        if let i = earned.firstIndex(where: { $0.id == id }) {
+            let old = earned.remove(at: i)
+            earned.append(Award(id: id, series: old.series, earnedAt: min(date, old.earnedAt ?? date), progress: old.progress, isCompletion: true))
+        } else {
+            earned.append(Award(id: id, series: series.series, earnedAt: date, progress: .init(current: total, target: total), isCompletion: true))
+        }
+        if let n = next, n.id == id || n.id == "continents.next" || n.id == "curiosity.next" { next = nil }
+        var out = AwardSeriesResult(series: series.series, earned: earned, next: next)
+        out.interest = series.interest
+        return out
     }
 
     /// Thresholds strictly below `total`, then the completion medal "all" for `total` (dated by the visit that reached it).
@@ -174,11 +227,11 @@ enum Awards {
         return AwardSeriesResult(series: series, earned: earned, next: next)
     }
 
-    /// One visit in each of the 19 groups: "curiosity.all" dated by the last group to be covered, else the locked
+    /// One visit in each of the 21 groups: "curiosity.all" dated by the last group to be covered, else the locked
     /// "curiosity.next".
     private static func curiosity(_ first: [PlaceGroup: Date]) -> AwardSeriesResult {
-        let total = PlaceGroup.allCases.count
-        let covered = PlaceGroup.allCases.compactMap { first[$0] }
+        let total = PlaceGroup.curiosityGroups.count
+        let covered = PlaceGroup.curiosityGroups.compactMap { first[$0] }
         if covered.count == total, let last = covered.max() {
             return AwardSeriesResult(series: .curiosity, earned: [
                 Award(id: "curiosity.all", series: .curiosity, earnedAt: last, progress: .init(current: total, target: total), isCompletion: true)],
@@ -224,12 +277,18 @@ enum Awards {
         return AwardSeriesResult(series: .continents, earned: earned, next: next)
     }
 
-    private static func firsts(_ first: [PlaceGroup: Date], hiddenBase: Set<PlaceGroup>) -> AwardSeriesResult {
-        let earned = first.filter { !hiddenBase.contains($0.key) }.map { Award(id: "firsts.\($0.key.rawValue)", series: .firsts, earnedAt: $0.value,
-                                       progress: .init(current: 1, target: 1)) }
+    /// The medal ids in display order: the five base groups with "worldHeritage" (kept id) between natureReserves and
+    /// historicSites. That one is earned by a visit to a place carrying the `unesco` tag, not by a group.
+    private static let firstsOrder = ["nationalParks", "stateAndRegionalParks", "natureReserves", "worldHeritage", "historicSites", "landmarks"]
+
+    private static func firsts(_ first: [PlaceGroup: Date], unescoFirst: Date?, hiddenBase: Set<PlaceGroup>) -> AwardSeriesResult {
+        var dates: [String: Date] = [:]
+        for (g, d) in first where !hiddenBase.contains(g) { dates[g.rawValue] = d }
+        if let unescoFirst { dates["worldHeritage"] = unescoFirst }
+        let earned = dates.map { Award(id: "firsts.\($0.key)", series: .firsts, earnedAt: $0.value, progress: .init(current: 1, target: 1)) }
             .sorted(by: ordered)
-        let missing = PlaceGroup.baseGroups.first { !hiddenBase.contains($0) && first[$0] == nil }
-        let next = missing.map { Award(id: "firsts.\($0.rawValue)", series: .firsts, earnedAt: nil, progress: .init(current: 0, target: 1)) }
+        let missing = firstsOrder.first { dates[$0] == nil && !(PlaceGroup(rawValue: $0).map(hiddenBase.contains) ?? false) }
+        let next = missing.map { Award(id: "firsts.\($0)", series: .firsts, earnedAt: nil, progress: .init(current: 0, target: 1)) }
         return AwardSeriesResult(series: .firsts, earned: earned, next: next)
     }
 

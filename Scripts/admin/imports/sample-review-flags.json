@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-14T20:00:00Z",
+  "app": "com.jagermesh.roampass",
+  "flags": [
+    {
+      "id": "wd:Q243",
+      "name": "Eiffel Tower",
+      "reasons": [
+        "art"
+      ],
+      "note": "Looks too generic",
+      "flaggedAt": "2026-12-14T19:10:00Z",
+      "snapshot": {
+        "kind": "landmark",
+        "subtype": "tower",
+        "region": "Île-de-France",
+        "countryCodes": [
+          "FR"
+        ],
+        "interests": [],
+        "group": "landmarks",
+        "hasOwnArt": true
+      }
+    },
+    {
+      "id": "wd:Q35525",
+      "name": "White House",
+      "reasons": [
+        "category",
+        "name"
+      ],
+      "note": "White House is not a castle",
+      "flaggedAt": "2026-12-14T19:11:00Z",
+      "snapshot": {
+        "kind": "landmark",
+        "subtype": "castle",
+        "region": "District of Columbia",
+        "countryCodes": [
+          "US"
+        ],
+        "interests": [
+          "castles"
+        ],
+        "group": "historicSites",
+        "hasOwnArt": true
+      }
+    },
+    {
+      "id": "wd:Q1359282",
+      "name": "Hull River National Park",
+      "reasons": [
+        "duplicate",
+        "remove"
+      ],
+      "note": "Same park as another entry",
+      "flaggedAt": "2026-12-14T19:12:00Z",
+      "snapshot": {
+        "kind": "national",
+        "subtype": "national_park",
+        "region": "Queensland",
+        "countryCodes": [
+          "AU"
+        ],
+        "interests": [],
+        "group": "nationalParks",
+        "hasOwnArt": false
+      }
+    }
+  ]
+}

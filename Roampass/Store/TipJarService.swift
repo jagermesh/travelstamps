@@ -21,7 +21,7 @@ final class TipJarService {
     ]
 
     enum LoadState: Equatable { case idle, loading, loaded, unavailable }
-    enum Outcome: Equatable { case thanks, pending, failed }
+    enum Outcome: Equatable { case thanks, pending, failed, unverified }
 
     private(set) var products: [String: Product] = [:]
     private(set) var loadState = LoadState.idle
@@ -40,11 +40,19 @@ final class TipJarService {
         // Finishes consumables that complete outside a purchase call (Ask to Buy approvals, interrupted purchases).
         updatesTask = Task { [weak self] in
             for await update in Transaction.updates {
-                guard case .verified(let transaction) = update else { continue }
-                let isTip = Self.tiers.contains { $0.id == transaction.productID }
-                if isTip { self?.record(transaction) }
-                await transaction.finish()
-                if isTip { self?.outcome = .thanks }
+                switch update {
+                case .verified(let transaction):
+                    let isTip = Self.tiers.contains { $0.id == transaction.productID }
+                    if isTip { self?.record(transaction) }
+                    await transaction.finish()
+                    if isTip { self?.outcome = .thanks }
+                case .unverified(let transaction, _):
+                    // A tip unlocks nothing, so there is nothing to withhold: it is not recorded (no badge, no ledger entry),
+                    // but it is finished so it does not come back on every launch.
+                    let isTip = Self.tiers.contains { $0.id == transaction.productID }
+                    await transaction.finish()
+                    if isTip { self?.outcome = .unverified }
+                }
             }
         }
     }
@@ -72,12 +80,16 @@ final class TipJarService {
         do {
             switch try await product.purchase() {
             case .success(let verification):
-                if case .verified(let transaction) = verification {
+                switch verification {
+                case .verified(let transaction):
                     record(transaction)
                     await transaction.finish()
                     outcome = .thanks
-                } else {
-                    outcome = .failed
+                case .unverified(let transaction, _):
+                    // Not recorded (no badge), but finished: the tip unlocks nothing, and an unfinished transaction would
+                    // come back on every launch.
+                    await transaction.finish()
+                    outcome = .unverified
                 }
             case .pending: outcome = .pending
             case .userCancelled: outcome = nil

@@ -50,6 +50,9 @@ struct PlaceDetailView: View {
                                                 searchCountry: place.countryNames(in: catalog, home: home))
                         }
                         if visit != nil { noteCard }
+#if REVIEW_TOOLS
+                        ReviewFlagButton(place: place, catalog: catalog)
+#endif
                         reportErrorSection
                         PlaceDetailsSection(piece: .sources, place: place, details: details, accent: tint)
                     }

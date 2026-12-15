@@ -8,6 +8,7 @@ struct RoampassApp: App {
     @State private var detailsLoader = DetailsLoader()
     @State private var checkIn = CheckInService()
     @State private var tipLedger: TipLedger
+    @State private var completions: CompletionLedger
     @State private var tipJar: TipJarService
     @State private var settings = AppSettings()
     @State private var store: VisitStore
@@ -18,6 +19,9 @@ struct RoampassApp: App {
         _store = State(initialValue: VisitStore(context: setup.container.mainContext))
         let ledger = TipLedger()
         _tipLedger = State(initialValue: ledger)
+        let completions = CompletionLedger()
+        _completions = State(initialValue: completions)
+        MarkMoment.completions = completions
         _tipJar = State(initialValue: TipJarService(ledger: ledger))
     }
 
@@ -29,6 +33,7 @@ struct RoampassApp: App {
                 .environment(checkIn)
                 .environment(tipJar)
                 .environment(tipLedger)
+                .environment(completions)
                 .environment(settings)
                 .environment(store)
                 .tint(Theme.accent)

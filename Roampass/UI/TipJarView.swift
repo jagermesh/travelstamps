@@ -84,7 +84,10 @@ struct TipJarView: View {
                 if tips.outcome == .pending {
                     Text("Your tip is waiting for approval. Thank you!").font(.footnote).foregroundStyle(Theme.slate)
                 } else if tips.outcome == .failed {
-                    Text("The tip could not be completed. You were not charged.").font(.footnote).foregroundStyle(Theme.slate)
+                    Text("The tip could not be completed.").font(.footnote).foregroundStyle(Theme.slate)
+                } else if tips.outcome == .unverified {
+                    Text("The purchase could not be verified. If you were charged, contact Apple support.")
+                        .font(.footnote).foregroundStyle(Theme.slate)
                 }
             }
         }
@@ -135,10 +138,19 @@ private struct TipCard: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
+    /// The four tip pictures, decoded once.
+    private static var images: [String: UIImage] = [:]
+    private static func image(named name: String) -> UIImage? {
+        if let cached = images[name] { return cached }
+        guard let url = Bundle.main.url(forResource: name, withExtension: "heic", subdirectory: "PlaceArt/tips"),
+              let image = UIImage(contentsOfFile: url.path) else { return nil }
+        images[name] = image
+        return image
+    }
+
     private var picture: some View {
         Group {
-            if let url = Bundle.main.url(forResource: tier.image, withExtension: "heic", subdirectory: "PlaceArt/tips"),
-               let image = UIImage(contentsOfFile: url.path) {
+            if let image = Self.image(named: tier.image) {
                 Image(uiImage: image).resizable().scaledToFill()
             } else {
                 Theme.line

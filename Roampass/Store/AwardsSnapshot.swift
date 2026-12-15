@@ -12,6 +12,8 @@ struct AwardsSnapshot: Sendable {
         var interests: Set<Interest> = []
         var hiddenBase: Set<PlaceGroup> = []
         var tips: [TipRecord] = []
+        /// Completion medals remembered by the `CompletionLedger`.
+        var remembered: [RememberedCompletion] = []
     }
     struct Month: Identifiable, Sendable {
         let id: String      // "2026-11"
@@ -27,9 +29,9 @@ struct AwardsSnapshot: Sendable {
 
     static func compute(_ input: Input, visits: [Visit], catalog: Catalog) -> AwardsSnapshot {
         let awards = Awards.compute(visits: visits, catalog: catalog, homeCountry: input.home, interests: input.interests,
-                                     hiddenBase: input.hiddenBase, tips: input.tips)
+                                     hiddenBase: input.hiddenBase, tips: input.tips, remembered: input.remembered)
         let events = ActivityJournal.build(visits: visits, catalog: catalog, homeCountry: input.home, interests: input.interests,
-                                         hiddenBase: input.hiddenBase, tips: input.tips)
+                                         hiddenBase: input.hiddenBase, tips: input.tips, remembered: input.remembered)
         let summary = Progress.summary(catalog: catalog, visits: visits, scope: input.scope, homeCountry: input.progressHome, interests: input.interests,
                                        hiddenBase: input.hiddenBase)
         let calendar = Calendar.current

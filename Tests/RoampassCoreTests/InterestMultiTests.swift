@@ -70,7 +70,7 @@ struct InterestMultiTests {
     @Test func citiesIsTheSeventhInterestAndThirteenthGroup() {
         #expect(Interest.allCases.count >= 7 && Interest.allCases[6] == .cities)
         #expect(Interest.cities.rawValue == "cities")
-        #expect(PlaceGroup.allCases.count >= 13 && PlaceGroup.allCases[12] == .cities)
+        #expect(PlaceGroup.allCases.count >= 12 && PlaceGroup.allCases[11] == .cities)
         #expect(PlaceGroup.cities.rawValue == "cities")
         #expect(PlaceGroup.cities.interest == .cities)
         #expect(PlaceGroup.groups(enabling: Set(Interest.allCases)) == PlaceGroup.allCases)
@@ -85,7 +85,7 @@ struct InterestMultiTests {
             I.place("lon", ["GB"], "landmark", "x", feat: true, interests: ["capitals", "cities"]),
             I.place("par", ["FR"], "landmark", "x", feat: true, interests: ["capitals"]),
             I.place("nyc", ["US"], "landmark", "x", feat: false, interests: ["cities"]),
-            I.place("bras", ["BR"], "landmark", "world_heritage", feat: true, interests: ["capitals"]),
+            I.place("bras", ["BR"], "landmark", "monument", feat: true, interests: ["capitals"]),
             I.place("hid", ["US"], "landmark", "x", feat: false, interests: ["capitals", "cities"]),
             I.place("castle", ["US"], "landmark", "castle", feat: true, interests: ["castles"]),
             I.place("other", ["US"], "landmark", "tower"),
@@ -148,11 +148,11 @@ struct InterestMultiTests {
 
     @Test func brasiliaLikeCapitalFollowsWhichGroupsAreShown() throws {
         let c = try catalog()
-        #expect(ids(c, .worldHeritage, [.capitals]) == ["bras"])
+        #expect(ids(c, .landmarks, [.capitals]).contains("bras"))
         #expect(ids(c, .capitals, [.capitals]).contains("bras"))                    // both rings and both lists
-        #expect(ids(c, .worldHeritage, [.capitals], hidden: [.worldHeritage]).isEmpty) // only capitals
-        #expect(ids(c, .capitals, [.capitals], hidden: [.worldHeritage]).contains("bras"))
-        #expect(ids(c, .worldHeritage, []) == ["bras"])                              // only UNESCO
+        #expect(ids(c, .landmarks, [.capitals], hidden: [.landmarks]).isEmpty) // only capitals
+        #expect(ids(c, .capitals, [.capitals], hidden: [.landmarks]).contains("bras"))
+        #expect(ids(c, .landmarks, []).contains("bras"))                              // only the base group
         #expect(!ids(c, .capitals, []).contains("bras"))
     }
 
@@ -179,7 +179,8 @@ struct InterestMultiTests {
         #expect(g(.capitals)?.visited == 1 && g(.capitals)?.total == 4)    // lon, par, bras, hid
         #expect(g(.cities)?.visited == 1 && g(.cities)?.total == 3)        // lon, nyc, hid
         #expect(s.visited == 1)
-        // Overall: shown places = n1, lon, par, bras, hid, nyc, castle? (castle interest off) other.
+        // Overall: 8 distinct places count once each, however many groups they sit in.
+        #expect(s.total == 8)
         let uniqueShown = c.places.filter { $0.isShown(enabled: Set(Interest.allCases), hiddenBase: []) }.count
         #expect(s.total == uniqueShown)
         #expect(s.groups.reduce(0) { $0 + $1.total } > s.total)
@@ -190,7 +191,7 @@ struct InterestMultiTests {
     @Test func groupSumsCoverOverallTotalsAndEqualWhenNothingOverlaps() throws {
         let c = try catalog()
         for interests in [Set<Interest>(), [.capitals], [.cities], [.capitals, .cities], [.castles], Set(Interest.allCases)] {
-            for hidden in [Set<PlaceGroup>(), [.landmarks], [.worldHeritage, .landmarks], Set(PlaceGroup.baseGroups)] {
+            for hidden in [Set<PlaceGroup>(), [.landmarks], [.historicSites, .landmarks], Set(PlaceGroup.baseGroups)] {
                 for visits in [[], ["lon"], ["lon", "par", "bras", "hid", "nyc", "other", "n1", "castle"]] {
                     let s = summary(c, visits, interests, hidden: hidden)
                     let gt = s.groups.reduce(0) { $0 + $1.total }, gv = s.groups.reduce(0) { $0 + $1.visited }

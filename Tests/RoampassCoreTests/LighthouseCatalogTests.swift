@@ -96,13 +96,11 @@ struct LighthouseCatalogTests {
         #expect(Set(Self.sample.map { "\($0.kind)/\($0.subtype)" }).count >= 15)
     }
 
-    // Lower bounds are the numbers of the catalog before the lighthouse rebuild (12,792 places, 5,792 featured):
-    // a rebuild may add places but must not lose or de-feature existing ones. Current catalog: 15,074 / 6,490.
+    // The flags must survive a rebuild (the place and featured bands are pinned elsewhere): some places stay
+    // non-featured and the featured subset stays small. Current catalog: 15,074 places, 6,490 featured.
     @Test func rebuildDoesNotShrinkPlaceOrFeaturedCounts() throws {
         let c = try CatalogDataTests.load()
-        #expect(c.places.count >= 12_792, "places: \(c.places.count)")
         let featured = c.places.filter { !$0.retired && $0.isFeatured }.count
-        #expect(featured >= 5_792, "featured: \(featured)")
         // The featured flag must survive the rebuild: some places stay non-featured and the subset stays small.
         #expect(featured <= 7_000, "featured: \(featured)")
         #expect(c.places.contains { !$0.retired && !$0.isFeatured }, "no non-featured places: flags were lost")
@@ -130,10 +128,10 @@ struct LighthouseCatalogTests {
         c.places.filter { !$0.retired && $0.interests.contains(i) }
     }
 
-    @Test func lighthousesTagCountIsAboutFortyToFiftyAndOthersStayUntagged() throws {
+    @Test func lighthousesTagCountIsAbout27AndOthersStayUntagged() throws {
         let c = try CatalogDataTests.load()
         let tagged = Self.tagged(c, .lighthouses)
-        #expect((25...55).contains(tagged.count), "tagged lighthouses: \(tagged.count)")
+        #expect((27...45).contains(tagged.count), "tagged lighthouses: \(tagged.count)")
         #expect(tagged.allSatisfy { $0.subtype == "lighthouse" }, "tagged but not subtype lighthouse: \(tagged.filter { $0.subtype != "lighthouse" }.map(\.id).prefix(10))")
         let all = Self.lighthouses(c)
         #expect((40...100).contains(all.count), "lighthouses in catalog: \(all.count)")

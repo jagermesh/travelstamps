@@ -22,7 +22,7 @@ struct CatalogRegionDataTests {
         let ps = Self.active(c).filter { $0.countryCodes.contains("US") && ($0.kind == .national || $0.kind == .regional) }
         #expect(ps.count > 100)
         let f = Self.fraction(ps)
-        #expect(f >= 0.90, "US national/regional with region: \(f)")
+        #expect(f >= 0.98, "US national/regional with region: \(f)")
     }
 
     @Test func allUSNationalParksHaveARegion() throws {
@@ -51,7 +51,7 @@ struct CatalogRegionDataTests {
         let ps = Self.active(c).filter { $0.countryCodes.contains("CA") }
         #expect(!ps.isEmpty)
         let f = Self.fraction(ps)
-        #expect(f >= 0.85, "CA with region: \(f)")
+        #expect(f >= 0.97, "CA with region: \(f)")
     }
 
     @Test func banffIsInAlberta() throws {
@@ -63,7 +63,7 @@ struct CatalogRegionDataTests {
     @Test func mostPlacesOverallHaveARegion() throws {
         let c = try Self.load()
         let f = Self.fraction(Self.active(c))
-        #expect(f >= 0.80, "overall with region: \(f)")
+        #expect(f >= 0.90, "overall with region: \(f)")
     }
 
     @Test func regionsAreCleanStrings() throws {
@@ -91,18 +91,19 @@ struct CatalogRegionDataTests {
         let ps = Self.active(c)
         let withPop = ps.filter { $0.popularity > 0 }.count
         let f = Double(withPop) / Double(max(ps.count, 1))
-        #expect(f >= 0.90, "with popularity: \(f)")
+        #expect(f >= 0.95, "with popularity: \(f)")
     }
 
     @Test(arguments: ["Eiffel Tower", "Taj Mahal", "Yellowstone National Park", "Grand Canyon National Park"])
-    func famousPlacesAreInTheGlobalTop400OutsideCapitalsAndCities(name: String) throws {
-        // Over 300 capitals and cities carry the highest popularity scores and crowd the global ranking, so the
-        // rank is taken among the other places (capitals and cities are removed from the list first).
+    func famousPlacesAreInTheGlobalTop400OfTheSuggestionsList(name: String) throws {
+        // The product's "global top" is the list the user sees: featured places by popularity (`popular()` with the default
+        // groups). Cities and capitals are not part of it (they have no base group), so no filter is needed any more.
         let c = try Self.load()
         let ranked = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 1_500, excluding: [])
         #expect(ranked.count == 1_500)
-        let top = ranked.filter { !$0.interests.contains(.capitals) && !$0.interests.contains(.cities) }.prefix(400)
-        #expect(top.contains { $0.name == name }, "\(name) not in the top 400 outside capitals and cities")
+        #expect(ranked.allSatisfy { $0.isFeatured }, "the suggestions list holds featured places only")
+        let top = ranked.prefix(400)
+        #expect(top.contains { $0.name == name }, "\(name) not in the top 400 of the suggestions list")
     }
 }
 

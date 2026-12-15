@@ -81,7 +81,7 @@ struct SupporterAwardTests {
         for home in ["US", "FR", "ZZ", ""] {
             for interests in [Set<Interest>(), [.castles], Set(Interest.allCases)] {
                 for hidden in [Set<PlaceGroup>(), Set(PlaceGroup.baseGroups)] {
-                    #expect(A.snapshot(try compute(v, tips: tips, home: home, interests: interests, hidden: hidden)) == A.snapshot(try compute(v, tips: tips, home: home)),
+                    #expect(A.snapshot(try compute(v, tips: tips, home: home, interests: interests, hidden: hidden)) == reference,
                             "\(home) \(interests) \(hidden)")
                     #expect(supporter(try compute(v, tips: tips, home: home, interests: interests, hidden: hidden))?.earned.map(\.id) == [Self.id])
                 }

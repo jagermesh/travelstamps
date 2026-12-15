@@ -155,6 +155,9 @@ struct CompactPlaceRow: View {
                         lastMark = now
                         ListMarking.mark(place, catalog: catalog, home: settings.homeCountry(in: catalog), store: store, moment: moment)
                      }, onRemove: { store.unmark(placeID: place.id) })
+#if REVIEW_TOOLS
+            .overlay(alignment: .topTrailing) { ReviewFlagGlyph(place: place, catalog: catalog) }
+#endif
             .confirmationDialog("Remove visit?", isPresented: $confirmingRemove, titleVisibility: .visible) {
                 Button("Remove \(place.name) from visited", role: .destructive) { store.unmark(placeID: place.id) }
                 Button("Cancel", role: .cancel) {}

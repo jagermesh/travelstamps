@@ -52,6 +52,8 @@ struct CheckInMatchTests {
         ("castle", 1000), ("monument", 1000), ("tower", 1000), ("skyscraper", 1000), ("gate", 1000), ("bridge", 1000),
         ("temple", 1000), ("mosque", 1000), ("lighthouse", 1000), ("cave", 1000), ("waterfall", 1000),
         ("archaeological_site", 1000), ("landmark", 1000),
+        // Cathedrals and basilicas were "temple" (1,000 m) before they got their own subtypes: same radius.
+        ("cathedral", 1000), ("basilica", 1000),
         ("mountain", 4000), ("city", 25000), ("capital", 25000), ("world_heritage", 2000),
         ("state_park", 5000), ("regional_park", 5000), ("nature_park", 5000), ("provincial_park", 5000),
         ("national_park", 10000), ("national_forest", 10000), ("wilderness", 10000), ("wildlife_refuge", 10000),
@@ -59,6 +61,13 @@ struct CheckInMatchTests {
         ("national_recreation_area", 10000), ("national_preserve", 10000),
         ("something_new", 2000), ("", 2000),
     ]
+
+    @Test(arguments: ["cathedral", "basilica", "tower", "skyscraper"])
+    func cathedralBasilicaTowerAndSkyscraperShareTheTempleRadius(_ subtype: String) {
+        let temple = CheckInMatcher.radius(subtype: "temple", areaKm2: nil)
+        let r = CheckInMatcher.radius(subtype: subtype, areaKm2: nil)
+        #expect(temple.meters == 1000 && r.meters == temple.meters && r.basis == .typeRadius, "\(subtype)")
+    }
 
     @Test(arguments: typeRadii)
     func typeRadiusTable(_ c: (String, Double)) {

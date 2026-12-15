@@ -154,7 +154,6 @@ enum Theme {
         case .nationalParks: return groupNational
         case .stateAndRegionalParks: return groupRegional
         case .natureReserves: return groupNature
-        case .worldHeritage: return groupWorldHeritage
         case .historicSites: return groupHistoric
         case .landmarks: return groupLandmark
         case .lighthouses: return groupLighthouses
@@ -170,6 +169,10 @@ enum Theme {
         case .airports: return groupAirports
         case .entertainmentParks: return groupEntertainment
         case .zoosAndGardens: return groupZoos
+        case .museums: return groupHistoric   // existing mauve token, no new colour
+        case .unesco: return groupWorldHeritage   // the former World Heritage indigo
+        case .lakes: return groupLighthouses   // existing deep blue token, distinct from the Cities ocean teal
+        case .regionalCities: return ocean   // existing teal-blue token: no new colour
         }
     }
 
@@ -207,7 +210,6 @@ enum Theme {
 extension Place {
     /// The one type label shown everywhere ("National Park", "State Park", ...); falls back to the group name.
     var typeLabel: String {
-        if group == .worldHeritage { return PlaceGroup.worldHeritage.title }
         let subtype = self.subtype.replacingOccurrences(of: "_", with: " ").capitalized
         return subtype.isEmpty ? kind.chipTitle : subtype
     }
@@ -229,7 +231,6 @@ extension PlaceGroup {
         case .nationalParks: return "National parks"
         case .stateAndRegionalParks: return "State and regional"
         case .natureReserves: return "Nature reserves"
-        case .worldHeritage: return "Heritage sites"
         case .historicSites: return "Historic sites"
         case .landmarks: return "Landmarks"
         case .lighthouses: return "Lighthouses"
@@ -245,6 +246,20 @@ extension PlaceGroup {
         case .airports: return "Airports"
         case .entertainmentParks: return "Entertainment parks"
         case .zoosAndGardens: return "Zoos and gardens"
+        case .museums: return "Museums"
+        case .lakes: return "Lakes"
+        case .unesco: return "UNESCO World Heritage"
+        case .regionalCities: return "Cities"
+        }
+    }
+    /// A short plain note shown under the group's row in Settings (only the optional layers have one).
+    var footnote: String? {
+        switch self {
+        case .regionalCities: return "Regional capitals and large cities. Off by default."
+        case .museums: return "Art, history and science museums. Off by default."
+        case .lakes: return "Lakes and reservoirs. Off by default."
+        case .unesco: return "Sites on the UNESCO World Heritage List. Off by default."
+        default: return nil
         }
     }
     /// Long title for list headers.
@@ -256,7 +271,6 @@ extension PlaceGroup {
         case .nationalParks: return "tree"
         case .stateAndRegionalParks: return "tent"
         case .natureReserves: return "pawprint"
-        case .worldHeritage: return "globe.europe.africa"
         case .historicSites: return "building.columns"
         case .landmarks: return "mappin.and.ellipse"
         case .lighthouses: return "light.beacon.max"
@@ -272,6 +286,10 @@ extension PlaceGroup {
         case .airports: return "airplane"
         case .entertainmentParks: return "ticket"
         case .zoosAndGardens: return "hare"
+        case .museums: return "photo.artframe"
+        case .lakes: return "drop.fill"
+        case .unesco: return "globe.europe.africa"   // the former World Heritage symbol
+        case .regionalCities: return "building.fill"
         }
     }
 }
@@ -292,6 +310,10 @@ extension Interest {
         case .airports: return "Airports"
         case .entertainmentParks: return "Entertainment parks"
         case .zoosAndGardens: return "Zoos and gardens"
+        case .museums: return "Museums"
+        case .lakes: return "Lakes"
+        case .unesco: return "UNESCO World Heritage"
+        case .regionalCities: return "Cities"
         }
     }
     var group: PlaceGroup { PlaceGroup(rawValue: rawValue) ?? .landmarks }

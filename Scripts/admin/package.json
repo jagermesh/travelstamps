@@ -1,0 +1,14 @@
+{
+  "name": "roampass-catalog-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local catalog admin tool for Roampass (dev tool, not part of the app target)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

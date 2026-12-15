@@ -17,7 +17,7 @@ enum GroupFixture {
     }
 
     /// US: n1 national, n2 national (not featured), r1 regional "castle", p1 protected, wh1 world heritage,
-    /// h1 castle, h2 gate (not featured), l1 tower, gone lighthouse (retired). CH/FR: mb world heritage.
+    /// h1 castle, h2 gate (not featured), l1 tower, gone lighthouse (retired). CH/FR: mb with a leftover world_heritage subtype (a Landmark).
     /// CH: c1 mosque.
     static func mixed() throws -> Catalog {
         try TestFixtures.catalog(places: [
@@ -46,37 +46,39 @@ enum GroupFixture {
 struct PlaceGroupMappingTests {
     @Test func casesAndRawValuesAreStable() {
         #expect(PlaceGroup.allCases.map(\.rawValue)
-                == ["nationalParks", "stateAndRegionalParks", "natureReserves", "worldHeritage", "historicSites", "landmarks",
+                == ["nationalParks", "stateAndRegionalParks", "natureReserves", "historicSites", "landmarks",
                     "lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities",
-                    "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens"])
+                    "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "unesco", "regionalCities"])
         #expect(PlaceGroup.baseGroups.map(\.rawValue)
-                == ["nationalParks", "stateAndRegionalParks", "natureReserves", "worldHeritage", "historicSites", "landmarks"])
-        #expect(PlaceGroup(rawValue: "worldHeritage") == .worldHeritage)
+                == ["nationalParks", "stateAndRegionalParks", "natureReserves", "historicSites", "landmarks"])
+        // World Heritage is no base group any more: UNESCO is a collection (the unesco interest group).
+        #expect(PlaceGroup(rawValue: "worldHeritage") == nil && PlaceGroup(rawValue: "unesco") == .unesco)
         #expect(PlaceGroup(rawValue: "WorldHeritage") == nil)
         let data = try? JSONEncoder().encode(PlaceGroup.historicSites)
         #expect(data.flatMap { String(data: $0, encoding: .utf8) } == "\"historicSites\"")
     }
 
     @Test func caseOrderIsFixed() {
-        #expect(PlaceGroup.allCases == [.nationalParks, .stateAndRegionalParks, .natureReserves, .worldHeritage,
+        #expect(PlaceGroup.allCases == [.nationalParks, .stateAndRegionalParks, .natureReserves,
                                         .historicSites, .landmarks, .lighthouses, .castles, .mountains, .diveSites, .caves, .capitals, .cities,
-                                        .beaches, .skiResorts, .sacredPlaces, .airports, .entertainmentParks, .zoosAndGardens])
-        #expect(PlaceGroup.allCases.prefix(6).elementsEqual(PlaceGroup.baseGroups))
+                                        .beaches, .skiResorts, .sacredPlaces, .airports, .entertainmentParks, .zoosAndGardens, .museums, .lakes, .unesco, .regionalCities])
+        #expect(PlaceGroup.allCases.prefix(5).elementsEqual(PlaceGroup.baseGroups))
     }
 
-    @Test(arguments: ["archaeological_site", "castle", "temple", "mosque", "cathedral", "basilica", "gate"])
+    @Test(arguments: ["archaeological_site", "castle", "temple", "mosque", "cathedral", "basilica", "gate", "historic_town"])
     func historicLandmarkSubtypesMapToHistoricSites(_ subtype: String) throws {
         #expect(try GroupFixture.single("landmark", subtype).group == .historicSites)
     }
 
     @Test(arguments: ["monument", "bridge", "landmark", "tower", "skyscraper", "lighthouse", "waterfall",
-                      "tourist_attraction", "", "something_new", "Castle", "castle ", "world-heritage"])
+                      "tourist_attraction", "", "something_new", "Castle", "castle ", "world-heritage", "world_heritage",
+                      "cultural_landscape", "industrial_heritage", "Historic_town"])
     func otherLandmarkSubtypesMapToLandmarks(_ subtype: String) throws {
         #expect(try GroupFixture.single("landmark", subtype).group == .landmarks, "subtype '\(subtype)'")
     }
 
-    @Test func worldHeritageLandmarkMapsToWorldHeritage() throws {
-        #expect(try GroupFixture.single("landmark", "world_heritage").group == .worldHeritage)
+    @Test func aLeftoverWorldHeritageSubtypeFallsIntoLandmarks() throws {
+        #expect(try GroupFixture.single("landmark", "world_heritage").group == .landmarks)
     }
 
     @Test(arguments: ["national_park", "", "castle", "world_heritage", "lighthouse", "unknown"])
@@ -103,24 +105,23 @@ struct PlaceGroupQueryTests {
         #expect(Set(G.ids(c.places(in: .home, homeCountry: "US", group: .nationalParks, query: ""))) == ["n1", "n2"])
         #expect(G.ids(c.places(in: .home, homeCountry: "US", group: .stateAndRegionalParks, query: "")) == ["r1"])
         #expect(G.ids(c.places(in: .home, homeCountry: "US", group: .natureReserves, query: "")) == ["p1"])
-        #expect(G.ids(c.places(in: .home, homeCountry: "US", group: .worldHeritage, query: "")) == ["wh1"])
+        #expect(Set(G.ids(c.places(in: .home, homeCountry: "US", group: .landmarks, query: ""))) == ["wh1", "l1"], "a leftover world_heritage subtype is a Landmark")
         #expect(Set(G.ids(c.places(in: .home, homeCountry: "US", group: .historicSites, query: ""))) == ["h1", "h2"])
-        #expect(G.ids(c.places(in: .home, homeCountry: "US", group: .landmarks, query: "")) == ["l1"])
         // Multi-country place follows scope for each of its countries.
-        #expect(Set(G.ids(c.places(in: .home, homeCountry: "CH", group: .worldHeritage, query: ""))) == ["mb"])
-        #expect(Set(G.ids(c.places(in: .home, homeCountry: "FR", group: .worldHeritage, query: ""))) == ["mb"])
-        #expect(c.places(in: .home, homeCountry: "AQ", group: .worldHeritage, query: "").isEmpty)
+        #expect(Set(G.ids(c.places(in: .home, homeCountry: "CH", group: .landmarks, query: ""))) == ["mb"])
+        #expect(Set(G.ids(c.places(in: .home, homeCountry: "FR", group: .landmarks, query: ""))) == ["mb"])
+        #expect(c.places(in: .home, homeCountry: "AQ", group: .landmarks, query: "").isEmpty)
     }
 
     @Test func worldwideScopeIncludesAllCountries() throws {
         let c = try G.mixed()
-        #expect(Set(G.ids(c.places(in: .global, homeCountry: "AQ", group: .worldHeritage, query: ""))) == ["wh1", "mb"])
+        #expect(Set(G.ids(c.places(in: .global, homeCountry: "AQ", group: .landmarks, query: ""))) == ["wh1", "mb", "l1"])
         #expect(Set(G.ids(c.places(in: .global, homeCountry: "AQ", group: .historicSites, query: ""))) == ["h1", "h2", "c1"])
     }
 
     @Test func retiredPlacesAreNeverReturned() throws {
         let c = try G.mixed()
-        #expect(c.places(in: .global, homeCountry: "US", group: .landmarks, query: "").map(\.id) == ["l1"])
+        #expect(Set(c.places(in: .global, homeCountry: "US", group: .landmarks, query: "").map(\.id)) == ["wh1", "mb", "l1"])
         #expect(c.places(in: .global, homeCountry: "US", group: .landmarks, query: "gone").isEmpty)
     }
 
@@ -191,7 +192,7 @@ struct PlaceGroupProgressTests {
         let c = try G.mixed()
         let s = summary(c, [], .home)
         #expect(s.groups.map(\.group) == PlaceGroup.baseGroups)
-        #expect(s.groups.map(\.total) == [1, 1, 1, 1, 1, 1])
+        #expect(s.groups.map(\.total) == [1, 1, 1, 1, 2], "landmarks: wh1 (a leftover world_heritage subtype) and l1")
         #expect(s.groups.allSatisfy { $0.visited == 0 })
         #expect(s.total == 6)
     }
@@ -199,10 +200,10 @@ struct PlaceGroupProgressTests {
     @Test func groupsWithNoFeaturedPlacesInScopeAreOmitted() throws {
         let c = try G.mixed()
         let ch = summary(c, [], .home, "CH")
-        #expect(ch.groups.map(\.group) == [.worldHeritage, .historicSites])
+        #expect(ch.groups.map(\.group) == [.historicSites, .landmarks])
         #expect(summary(c, [], .home, "AQ").groups.isEmpty)
         let global = summary(c, [], .global)
-        #expect(global.groups.map(\.total) == [1, 1, 1, 2, 2, 1])
+        #expect(global.groups.map(\.total) == [1, 1, 1, 2, 3])
     }
 
     @Test func visitsCountOncePerFeaturedPlaceAndNonFeaturedGoToExtra() throws {
@@ -210,7 +211,7 @@ struct PlaceGroupProgressTests {
         let s = summary(c, ["n1", "n1", "n2", "h2", "gone", "wd:unknown", "mb"], .home)
         #expect(entry(s, .nationalParks)?.visited == 1)
         #expect(entry(s, .historicSites)?.visited == 0)
-        #expect(entry(s, .worldHeritage)?.visited == 0)      // mb is not in US scope
+        #expect(entry(s, .landmarks)?.visited == 0)      // mb is not in US scope
         #expect(s.extraVisited == 2)                          // n2 and h2
         #expect(s.visited == 1)
     }
@@ -219,12 +220,12 @@ struct PlaceGroupProgressTests {
         let c = try G.mixed()
         for home in ["CH", "FR"] {
             let s = summary(c, ["mb", "mb"], .home, "\(home)")
-            #expect(entry(s, .worldHeritage)?.visited == 1, "\(home)")
-            #expect(entry(s, .worldHeritage)?.total == 1, "\(home)")
+            #expect(entry(s, .landmarks)?.visited == 1, "\(home)")
+            #expect(entry(s, .landmarks)?.total == 1, "\(home)")
         }
         let global = summary(c, ["mb"], .global)
-        #expect(entry(global, .worldHeritage)?.visited == 1)
-        #expect(entry(global, .worldHeritage)?.total == 2)
+        #expect(entry(global, .landmarks)?.visited == 1)
+        #expect(entry(global, .landmarks)?.total == 3)
     }
 
     @Test func kindsAreUnchangedNextToGroups() throws {

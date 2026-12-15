@@ -3,7 +3,10 @@ import Foundation
 import SwiftData
 
 /// Debug-only sample data for reproducible screenshots on a fresh simulator. Runs only when the app is launched with
-/// `-RoampassDemo YES` AND the visit store is empty (real data is never touched). Not compiled into Release.
+/// `-RoampassDemo YES` AND the visit store is empty (existing visits are never touched). In a demo run the iCloud key-value
+/// mirror is off (`KeyValueMirror`): the demo settings and the demo tip stay on the device and never reach a real account.
+/// The demo visits go into the normal visit store, which CloudKit syncs when the device has an iCloud account: use a
+/// simulator or device without one. Not compiled into Release.
 enum DemoData {
     static var isRequested: Bool { UserDefaults.standard.bool(forKey: "RoampassDemo") }
 

@@ -35,7 +35,7 @@ final class AppSettings {
     private static let recentKey = "recentCountries"
 
     private(set) var storedHome: String?
-    /// Groups the user wants in lists, rings and awards (any of the 19; first launch: national parks, landmarks and iconic cities only).
+    /// Groups the user wants in lists, rings and awards (any of the 22 groups; first launch: national parks, landmarks and iconic cities only).
     /// Kept like the home country in iCloud key-value storage with a local fallback, as a comma-separated
     /// string (an empty string means all off): not part of the SwiftData / CloudKit schema.
     private(set) var enabledGroups: Set<PlaceGroup> = AppSettings.defaultGroups
@@ -57,25 +57,25 @@ final class AppSettings {
     @ObservationIgnored private var observer: NSObjectProtocol?
 
     init() {
-        let kv = NSUbiquitousKeyValueStore.default
-        storedHome = kv.string(forKey: Self.homeKey) ?? UserDefaults.standard.string(forKey: Self.homeKey)
-        if let raw = kv.string(forKey: Self.groupsKey) ?? UserDefaults.standard.string(forKey: Self.groupsKey) { enabledGroups = Self.parse(raw) }
+        storedHome = KeyValueMirror.string(forKey: Self.homeKey) ?? UserDefaults.standard.string(forKey: Self.homeKey)
+        if let raw = KeyValueMirror.string(forKey: Self.groupsKey) ?? UserDefaults.standard.string(forKey: Self.groupsKey) { enabledGroups = Self.parse(raw) }
         let defaults = UserDefaults.standard
         scopeChoice = ScopeChoice(stored: defaults.string(forKey: Self.scopeChoiceKey) ?? defaults.string(forKey: "scope"))
         recentCountries = (defaults.string(forKey: Self.recentKey) ?? "").split(separator: ",").map(String.init)
-        kv.synchronize()
+        KeyValueMirror.synchronize()
         observer = NotificationCenter.default.addObserver(
             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
-                if let value = NSUbiquitousKeyValueStore.default.string(forKey: Self.homeKey) { self?.storedHome = value }
-                if let value = NSUbiquitousKeyValueStore.default.string(forKey: Self.groupsKey) { self?.enabledGroups = Self.parse(value) }
+                if let value = KeyValueMirror.string(forKey: Self.homeKey) { self?.storedHome = value }
+                if let value = KeyValueMirror.string(forKey: Self.groupsKey) { self?.enabledGroups = Self.parse(value) }
             }
         }
     }
 
     private static func parse(_ raw: String) -> Set<PlaceGroup> {
-        Set(raw.split(separator: ",").compactMap { PlaceGroup(rawValue: String($0)) })
+        // The retired "worldHeritage" base group became the `unesco` interest: an old stored value keeps it switched on.
+        Set(raw.split(separator: ",").compactMap { PlaceGroup(rawValue: $0 == "worldHeritage" ? "unesco" : String($0)) })
     }
 
     /// Switches one group on or off. Visits are never touched; only what the lists and awards show changes.
@@ -83,7 +83,7 @@ final class AppSettings {
         if enabled { enabledGroups.insert(group) } else { enabledGroups.remove(group) }
         let raw = PlaceGroup.allCases.filter { enabledGroups.contains($0) }.map(\.rawValue).joined(separator: ",")
         UserDefaults.standard.set(raw, forKey: Self.groupsKey)
-        NSUbiquitousKeyValueStore.default.set(raw, forKey: Self.groupsKey)
+        KeyValueMirror.set(raw, forKey: Self.groupsKey)
     }
 
     /// Picks a scope. A country becomes the newest recent (deduplicated, at most 3; Home is never a recent).
@@ -127,7 +127,7 @@ final class AppSettings {
         if scopeChoice == .country(code) { scopeChoice = .home; UserDefaults.standard.set("home", forKey: Self.scopeChoiceKey) }
         storedHome = code
         UserDefaults.standard.set(code, forKey: Self.homeKey)
-        NSUbiquitousKeyValueStore.default.set(code, forKey: Self.homeKey)
+        KeyValueMirror.set(code, forKey: Self.homeKey)
     }
 
     /// Asks CloudKit about the user's own iCloud account. Only used for the Settings message; off the launch path.

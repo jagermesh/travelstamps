@@ -268,9 +268,14 @@ struct SearchView: View {
                                    systemImage: "checkmark.seal")
                 } else { PagedPlaceGrid(places: places, visits: visits, catalog: catalog, compact: listCompact) }
             } else if summary.suggestions.isEmpty {
-                Text("No suggestions here yet").font(.subheadline).foregroundStyle(Theme.slate)
+                Text("No suggestions here yet. Try Worldwide, or search for a place.").font(.subheadline).foregroundStyle(Theme.slate)
             } else {
                 suggestedList(Self.visibleSuggestions(summary.suggestions, visited: Set(visits.keys)), visits: visits)
+            }
+            if group == nil {
+                MorePlacesSection(catalog: catalog, scope: t.scope, home: t.home, interests: summary.id.interests,
+                                  hiddenBase: summary.id.hiddenBase, pool: summary.suggestions, refresh: refreshToken,
+                                  visits: visits, compact: listCompact)
             }
         }
     }
@@ -353,3 +358,82 @@ struct SearchView: View {
     }
 }
 
+
+
+/// "More places": everything the Suggested list does not show, for the current scope, loaded in pages of 40 as the user
+/// scrolls. The excluded set (Suggested ids and visited places) is fixed when the list starts, so marking a place from the
+/// list does not move the rows under the finger; the place leaves the list the next time it is rebuilt (scope, interests,
+/// refresh token or Suggested pool change, or the screen coming back).
+private struct MorePlacesSection: View {
+    let catalog: Catalog
+    let scope: Scope
+    let home: String
+    let interests: Set<Interest>
+    let hiddenBase: Set<PlaceGroup>
+    let pool: [Place]
+    let refresh: Int
+    let visits: [String: Visit]
+    let compact: Bool
+
+    private struct Key: Hashable {
+        let scope: Scope; let home: String; let interests: Set<Interest>; let hiddenBase: Set<PlaceGroup>
+        let refresh: Int; let pool: [String]
+    }
+    @State private var places: [Place] = []
+    @State private var excluded: Set<String> = []
+    @State private var done = false
+    @State private var loading = false
+    /// Rows taken from Core so far (the paging offset), independent of any de-duplication of the shown list.
+    @State private var consumed = 0
+    @State private var started: Key?
+    private static let pageSize = 40
+
+    private var key: Key {
+        Key(scope: scope, home: home, interests: interests, hiddenBase: hiddenBase, refresh: refresh, pool: pool.map(\.id))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if !places.isEmpty {
+                Text("More places").font(.title3.bold()).foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader).padding(.top, 8)
+                LazyVStack(alignment: .leading, spacing: compact ? 12 : 16) {
+                    ForEach(places) { place in
+                        Group {
+                            if compact { CompactPlaceRow(place: place, visit: visits[place.id], catalog: catalog) }
+                            else { ListedPlaceCard(place: place, visits: visits, catalog: catalog).frame(maxWidth: .infinity) }
+                        }
+                        .onAppear { if place.id == places.last?.id { Task { await loadNext() } } }
+                    }
+                }
+                if loading { ProgressView().frame(maxWidth: .infinity).accessibilityLabel("Loading") }
+            }
+        }
+        .task(id: key) { await restart() }
+    }
+
+    private func restart() async {
+        let k = key
+        // The whole Suggested pool, not only the visible rows: marking a suggestion pulls the next pool place into Suggested.
+        places = []; done = false; loading = false; consumed = 0
+        excluded = Set(pool.map(\.id)).union(visits.keys)
+        started = k
+        await loadNext()
+    }
+
+    private func loadNext() async {
+        guard !loading, !done, let k = started else { return }
+        loading = true
+        let (catalog, excluded, offset) = (catalog, excluded, consumed)
+        let page = await Task.detached(priority: .userInitiated) {
+            catalog.restOfPlaces(in: k.scope, homeCountry: k.home, kind: nil, interests: k.interests, hiddenBase: k.hiddenBase,
+                                 excluding: excluded, offset: offset, limit: Self.pageSize)
+        }.value
+        guard started == k, !Task.isCancelled else { loading = false; return }
+        consumed += page.count
+        let have = Set(places.map(\.id))
+        places += page.filter { !have.contains($0.id) }
+        if page.count < Self.pageSize { done = true }
+        loading = false
+    }
+}

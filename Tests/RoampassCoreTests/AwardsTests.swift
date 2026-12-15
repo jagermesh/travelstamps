@@ -4,16 +4,16 @@ import Foundation
 
 /// Shared builders for the awards and journal tests.
 enum AwardFixture {
-    struct Spec { let id: String; let codes: [String]; let kind: String; let subtype: String; var retired = false
-        init(_ id: String, _ codes: [String] = ["US"], _ kind: String = "national", _ subtype: String = "x", retired: Bool = false) {
-            self.id = id; self.codes = codes; self.kind = kind; self.subtype = subtype; self.retired = retired
+    struct Spec { let id: String; let codes: [String]; let kind: String; let subtype: String; var retired = false; var interests: [String] = []
+        init(_ id: String, _ codes: [String] = ["US"], _ kind: String = "national", _ subtype: String = "x", retired: Bool = false, interests: [String] = []) {
+            self.id = id; self.codes = codes; self.kind = kind; self.subtype = subtype; self.retired = retired; self.interests = interests
         }
     }
 
     static func catalog(_ specs: [Spec]) throws -> Catalog {
         let places = specs.map { s in
             let c = s.codes.map { "\"\($0)\"" }.joined(separator: ",")
-            let r = s.retired ? ",\"retired\":true" : ""
+            let r = (s.retired ? ",\"retired\":true" : "") + (s.interests.isEmpty ? "" : ",\"interests\":[\(s.interests.map { "\"\($0)\"" }.joined(separator: ","))]")
             return "{\"id\":\"\(s.id)\",\"name\":\"Name \(s.id)\",\"countryCodes\":[\(c)],\"kind\":\"\(s.kind)\","
                 + "\"subtype\":\"\(s.subtype)\",\"biome\":\"forest\",\"latitude\":10,\"longitude\":20\(r)}"
         }
@@ -55,10 +55,11 @@ struct AwardsTests {
 
     @Test func emptyVisitsEarnNothingAndPointAtTheFirstMedals() throws {
         let r = try compute([], [A.Spec("a")])
-        // Six base series, then one series per interest (always, whatever is enabled in Settings).
+        // Six base series, then one series per AWARD interest (always, whatever is enabled in Settings). The browsing-only
+        // `regionalCities` interest has no series.
         #expect(r.map(\.series) == [.places, .checkIns, .countries, .continents, .firsts, .curiosity]
-                + Array(repeating: AwardSeries.interest, count: Interest.allCases.count))
-        #expect(r.compactMap(\.interest) == Interest.allCases)
+                + Array(repeating: AwardSeries.interest, count: Interest.awardInterests.count))
+        #expect(r.compactMap(\.interest) == Interest.awardInterests)
         #expect(AwardSeries.allCases == [.places, .checkIns, .countries, .continents, .firsts, .curiosity, .interest, .supporter])
         #expect(r.allSatisfy { $0.earned.isEmpty })
         let next = r.map(\.next)
@@ -68,7 +69,7 @@ struct AwardsTests {
         #expect(next.dropFirst(6).allSatisfy { $0 == nil })
         #expect(next.allSatisfy { $0?.earnedAt == nil })
         #expect(next.prefix(6).map { $0?.progress.current } == Array(repeating: 0, count: 6))
-        #expect(next.prefix(6).map { $0?.progress.target } == [1, 1, 1, 6, 1, 19])
+        #expect(next.prefix(6).map { $0?.progress.target } == [1, 1, 1, 6, 1, 21])
     }
 
     // MARK: Places
@@ -273,15 +274,16 @@ struct AwardsTests {
 
     private var groupSpecs: [A.Spec] {
         [A.Spec("n1", ["US"], "national"), A.Spec("n2", ["US"], "national"), A.Spec("r1", ["US"], "regional"),
-         A.Spec("p1", ["US"], "protected"), A.Spec("w1", ["US"], "landmark", "world_heritage"),
+         A.Spec("p1", ["US"], "protected"), A.Spec("w1", ["US"], "landmark", "castle", interests: ["unesco"]),
          A.Spec("h1", ["US"], "landmark", "castle"), A.Spec("l1", ["US"], "landmark", "tower")]
     }
 
     @Test func firstsAreEarnedByTheFirstVisitToEachGroupAndNextIsTheFirstMissingInGroupOrder() throws {
         let visits = [A.visit("n2", day: 5), A.visit("n1", day: 2), A.visit("w1", day: 3), A.visit("l1", day: 4)]
         let f = try A.series(try compute(visits, groupSpecs), .firsts)
-        #expect(f.earned.map(\.id) == ["firsts.nationalParks", "firsts.worldHeritage", "firsts.landmarks"])
-        #expect(f.earned.map(\.earnedAt) == [A.date(2), A.date(3), A.date(4)])
+        // w1 is a unesco-tagged castle: it earns the Historic sites first AND the World Heritage first (ties ordered by id).
+        #expect(f.earned.map(\.id) == ["firsts.nationalParks", "firsts.historicSites", "firsts.worldHeritage", "firsts.landmarks"])
+        #expect(f.earned.map(\.earnedAt) == [A.date(2), A.date(3), A.date(3), A.date(4)])
         #expect(f.next?.id == "firsts.stateAndRegionalParks")
         #expect(f.next?.progress.current == 0 && f.next?.progress.target == 1)
         #expect(f.next?.earnedAt == nil)
@@ -290,7 +292,8 @@ struct AwardsTests {
     @Test func allSixFirstsLeaveNoNext() throws {
         let ids = ["n1", "r1", "p1", "w1", "h1", "l1"]
         let f = try A.series(try compute(ids.enumerated().map { A.visit($0.element, day: Double($0.offset + 1)) }, groupSpecs), .firsts)
-        #expect(f.earned.map(\.id) == PlaceGroup.baseGroups.map { "firsts.\($0.rawValue)" })
+        #expect(f.earned.map(\.id) == ["firsts.nationalParks", "firsts.stateAndRegionalParks", "firsts.natureReserves", "firsts.historicSites",
+                                      "firsts.worldHeritage", "firsts.landmarks"])
         #expect(f.next == nil)
     }
 

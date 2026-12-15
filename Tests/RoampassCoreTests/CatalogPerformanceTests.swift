@@ -35,7 +35,9 @@ struct CatalogPerformanceTests {
             return inside ? 3 : 4
         }
         let rows: [(Place, String, Int)] = catalog.places.compactMap { p in
-            if p.retired || (featuredOnly && !p.isFeatured) { return nil }
+            // A landmark of subtype city / capital has no base group: it is listed only through an enabled interest.
+            let noBase = p.kind == .landmark && NoBaseGroupSubtypeTests.noBaseSubtypes.contains(p.subtype)
+            if p.retired || (featuredOnly && (!p.isFeatured || noBase)) { return nil }
             if scope == .home && !p.countryCodes.contains(home) { return nil }
             if let kind, p.kind != kind { return nil }
             let key = fold(p.name)
@@ -46,9 +48,10 @@ struct CatalogPerformanceTests {
             }
             return (p, key, tier(key, p))
         }
-        // Empty query: folded name, then id. Otherwise tier, popularity descending, folded name, id.
+        // Empty query: folded name, then id. Otherwise tier, featured before non-featured, popularity descending, folded name, id.
         return rows.sorted { a, b in
             if a.2 != b.2 { return a.2 < b.2 }
+            if a.2 != 0, a.0.isFeatured != b.0.isFeatured { return a.0.isFeatured }
             if a.2 != 0, a.0.popularity != b.0.popularity { return a.0.popularity > b.0.popularity }
             return a.1 != b.1 ? a.1 < b.1 : a.0.id < b.0.id
         }.map(\.0)
@@ -56,9 +59,12 @@ struct CatalogPerformanceTests {
 
     /// Reference for `popular`: popularity desc, then folded name, then id.
     static func referencePopular(_ catalog: Catalog, scope: Scope, home: String, kind: PlaceKind?,
-                                 limit: Int, excluding: Set<String>) -> [Place] {
+                                 limit: Int, excluding: Set<String>, interests: Set<Interest> = [],
+                                 hiddenBase: Set<PlaceGroup> = []) -> [Place] {
         let rows: [(Place, String)] = catalog.places.compactMap { p in
-            if p.retired || !p.isFeatured || excluding.contains(p.id) { return nil }
+            // Documented rule: the Cities layer never widens suggestions (only the featured flag decides for it).
+            let shownBy = interests.subtracting([.regionalCities])
+            if p.retired || !p.isShown(enabled: shownBy, hiddenBase: hiddenBase) || excluding.contains(p.id) { return nil }
             // Suggestions never contain a place with RU among its country codes (owner decision).
             if p.countryCodes.contains("RU") { return nil }
             if scope == .home && !p.countryCodes.contains(home) { return nil }
@@ -79,8 +85,10 @@ struct CatalogPerformanceTests {
 
     static func referenceSummary(_ catalog: Catalog, visits: [Visit], scope: Scope, home: String) -> ProgressSummary {
         let all = referencePlaces(catalog, scope: scope, home: home, kind: nil, query: "")
-        // Rings always cover every group: a place counts when it is featured or carries any interest.
-        let everything = Set(Interest.allCases)
+        // Rings always cover the base groups and the award interests: a place counts when it is featured (and has a base group)
+        // or carries an award interest. The Cities layer (`regionalCities`) counts only when the caller enables it, which
+        // none of these comparisons does.
+        let everything = Set(Interest.awardInterests)
         let inScope = all.filter { $0.isShown(enabled: everything, hiddenBase: []) }
         let visited = Set(visits.map(\.placeID))
         var kinds: [KindProgress] = []
@@ -250,6 +258,48 @@ struct CatalogPerformanceTests {
         }
     }
 
+    struct GroupCase: Sendable, CustomStringConvertible {
+        let name: String
+        let interests: Set<Interest>
+        let hiddenBase: Set<PlaceGroup>
+        var description: String { name }
+    }
+    static let groupCases = [
+        GroupCase(name: "all interests", interests: Set(Interest.allCases), hiddenBase: []),
+        GroupCase(name: "one interest", interests: [.castles], hiddenBase: []),
+        GroupCase(name: "landmarks hidden", interests: [], hiddenBase: [.landmarks]),
+        GroupCase(name: "national and historic hidden + all interests", interests: Set(Interest.allCases),
+                  hiddenBase: [.nationalParks, .historicSites]),
+    ]
+
+    @Test(arguments: groupCases, [Scope.global, .home])
+    func popularMatchesReferenceWithInterestsAndHiddenGroups(_ g: GroupCase, _ scope: Scope) throws {
+        let catalog = try Self.shared()
+        for kind in [nil, PlaceKind.landmark, .national] {
+            let got = catalog.popular(in: scope, homeCountry: "US", kind: kind, limit: 300, excluding: [],
+                                      interests: g.interests, hiddenBase: g.hiddenBase).map(\.id)
+            let want = Self.referencePopular(catalog, scope: scope, home: "US", kind: kind, limit: 300, excluding: [],
+                                             interests: g.interests, hiddenBase: g.hiddenBase).map(\.id)
+            // A hidden base group can legitimately empty its own kind; the unfiltered list never is.
+            if kind == nil { #expect(!want.isEmpty, "\(g) \(scope)") }
+            #expect(got == want, "\(g) \(scope) \(kind?.rawValue ?? "all")")
+        }
+    }
+
+    @Test func theReferenceItselfContainsNoRussianPlace() throws {
+        let catalog = try Self.shared()
+        for (scope, home) in [(Scope.global, "US"), (.home, "US"), (.home, "RU")] {
+            let r = Self.referencePopular(catalog, scope: scope, home: home, kind: nil, limit: 2_000, excluding: [],
+                                          interests: Set(Interest.allCases))
+            #expect(r.allSatisfy { !$0.countryCodes.contains("RU") }, "\(scope) \(home)")
+        }
+        // Moscow is a popular place the reference must skip, and the rule is not vacuous: the catalog does have RU places.
+        #expect(catalog.places.contains { $0.countryCodes.contains("RU") })
+        let global = Self.referencePopular(catalog, scope: .global, home: "US", kind: nil, limit: 2_000, excluding: [],
+                                           interests: Set(Interest.allCases))
+        #expect(!global.contains { $0.id == "wd:Q649" })
+    }
+
     @Test func referencePopularIsNotVacuous() throws {
         let catalog = try Self.shared()
         let r = Self.referencePopular(catalog, scope: .global, home: "US", kind: nil, limit: 300, excluding: [])
@@ -308,7 +358,7 @@ struct CatalogPerformanceTests {
         #expect(global == Self.referenceSummary(catalog, visits: visits, scope: .global, home: "US"))
         // Non-vacuous: visits happened in several kinds. Rings cover every group, so a visit is "extra" only when
         // the place is neither featured nor tagged with an interest (untagged obscure places exist in the catalog).
-        let everything = Set(Interest.allCases)
+        let everything = Set(Interest.awardInterests)
         let visited = Set(visits.map(\.placeID))
         let expectedExtra = catalog.places.filter { visited.contains($0.id) && !$0.isShown(enabled: everything, hiddenBase: []) }.count
         #expect(global.visited > 0)

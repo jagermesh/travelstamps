@@ -152,7 +152,7 @@ struct SkyscraperArtTests {
         #expect(GenericArtChoice.pick(for: try place("wd:Q17", subtype: "x", biome: "forest"), available: [:]) == nil)
     }
 
-    @Test func unknownBiomeNonSkyscraperGivesNil() throws {
+    @Test func aTowerWithOnlySkyscraperArtAvailableGivesNil() throws {
         let p = try place("wd:Q18", subtype: "tower", biome: "city")
         #expect(GenericArtChoice.pick(for: p, available: sky(Climate.allCases)) == nil)
     }
@@ -196,6 +196,7 @@ struct SkyscraperArtTests {
         ("mosque", "mosque"), ("gate", "gate"),
         // National recreation areas get park scenery whatever their biome.
         ("national_recreation_area", "statepark"),
+        ("museum", "museum"),
     ]
 
     /// Subtypes without an art-only category (they keep the biome art).
@@ -340,6 +341,7 @@ struct SkyscraperArtTests {
         let available = try registry()
         for (subtype, category) in Self.subtypeCategories {
             let places = catalog.places.filter { !$0.retired && $0.subtype == subtype }
+            #expect(!places.isEmpty, "no real place of subtype \(subtype): the check would be vacuous")
             let bad = places.filter { GenericArtChoice.pick(for: $0, available: available)?.biome != category }.map(\.id)
             #expect(bad.isEmpty, "\(subtype) -> \(category): \(bad.prefix(5)) (\(bad.count) of \(places.count))")
         }
@@ -383,7 +385,7 @@ struct SkyscraperArtTests {
         // Reference counts of the current catalog (non-retired): a drop means places lost their subtype.
         #expect((counts["lighthouse"] ?? 0) >= 40 && (counts["castle"] ?? 0) >= 150 && (counts["bridge"] ?? 0) >= 100)
         #expect((counts["archaeological_site"] ?? 0) >= 120 && (counts["tower"] ?? 0) >= 30 && (counts["temple"] ?? 0) >= 30)
-        #expect((counts["cathedral"] ?? 0) >= 1 && (counts["basilica"] ?? 0) >= 1 && (counts["mosque"] ?? 0) >= 10 && (counts["gate"] ?? 0) >= 10)
+        #expect((counts["cathedral"] ?? 0) >= 6 && (counts["basilica"] ?? 0) >= 1 && (counts["mosque"] ?? 0) >= 10 && (counts["gate"] ?? 0) >= 10)
     }
 
     @Test func olderMappingsStillBehaveWithTheNewCategoriesPresent() throws {
