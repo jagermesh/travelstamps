@@ -25,7 +25,7 @@ struct PlaceDetailView: View {
     private enum Field { case note }
     @FocusState private var focus: Field?
 
-    private var visit: Visit? { resolvedVisits(entities)[place.id] }
+    private var visit: Visit? { resolvedVisits(entities, catalog: catalog)[place.id] }
     private var tint: Color { Theme.color(for: place.kind) }
 
     var body: some View {
@@ -177,7 +177,7 @@ struct PlaceDetailView: View {
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: confirmingUnvisit)
         } else {
             Button {
-                moment.mark(place, visitedBefore: Set(resolvedVisits(entities).keys), catalog: catalog, home: home, store: store)
+                moment.mark(place, visitedBefore: Set(resolvedVisits(entities, catalog: catalog).keys), catalog: catalog, home: home, store: store)
             } label: {
                 Label("Mark as visited", systemImage: "checkmark.circle").placeAction(.primary)
             }
@@ -259,7 +259,7 @@ struct PlaceDetailView: View {
                              opensSettings: failure == .denied))
         case .found(let position, let matches):
             if matches.contains(where: { $0.place.id == place.id }) {
-                moment.mark(place, visitedBefore: Set(resolvedVisits(entities).keys), catalog: catalog, home: home, store: store,
+                moment.mark(place, visitedBefore: Set(resolvedVisits(entities, catalog: catalog).keys), catalog: catalog, home: home, store: store,
                             checkedIn: true, announceCheckIn: false)
                 show(CheckInNote(icon: "location.fill", title: "Checked in at \(place.name)", detail: nil))
             } else {

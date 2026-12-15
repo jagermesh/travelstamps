@@ -43,7 +43,7 @@ struct SearchView: View {
 
     var body: some View {
         let home = settings.homeCountry(in: catalog)
-        let visits = resolvedVisits(entities)
+        let visits = resolvedVisits(entities, catalog: catalog)
         let t = target(home: home)
         let summaryID = SummaryID(scope: t.scope, home: t.home, keys: Set(visits.values.map(\.key)), interests: settings.interests,
                               hiddenBase: settings.hiddenBase)

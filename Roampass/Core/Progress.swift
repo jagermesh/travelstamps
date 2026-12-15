@@ -40,7 +40,7 @@ enum Progress {
         var visitedByGroup: [PlaceGroup: Int] = [:]
         var extra = 0
         var seen = Set<String>()
-        for v in visits where seen.insert(v.placeID).inserted {
+        for v in visits where seen.insert(catalog.canonicalID(v.placeID)).inserted {
             if let kind = catalog.activeKind(ofID: v.placeID, in: scope, homeCountry: homeCountry) {
                 if let place = catalog.place(id: v.placeID), place.isShown(enabled: interests, hiddenBase: hiddenBase) {
                     visitedByKind[kind, default: 0] += 1

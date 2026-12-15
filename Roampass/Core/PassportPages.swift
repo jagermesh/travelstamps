@@ -30,13 +30,14 @@ enum PassportPages {
         var dateByPlace: [String: Date?] = [:]
         for v in visits {
             guard let p = catalog.place(id: v.placeID), !p.retired else { continue }
-            if let existing = dateByPlace[v.placeID] {
+            let key = p.id
+            if let existing = dateByPlace[key] {
                 if let d = v.visitedAt {
-                    if let e = existing { if d < e { dateByPlace[v.placeID] = .some(d) } }
-                    else { dateByPlace[v.placeID] = .some(d) }
+                    if let e = existing { if d < e { dateByPlace[key] = .some(d) } }
+                    else { dateByPlace[key] = .some(d) }
                 }
             } else {
-                dateByPlace[v.placeID] = .some(v.visitedAt)
+                dateByPlace[key] = .some(v.visitedAt)
             }
         }
         let count = dateByPlace.count

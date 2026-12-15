@@ -20,7 +20,7 @@ struct DashboardView: View {
 
     var body: some View {
         let home = settings.homeCountry(in: catalog)
-        let visits = resolvedVisits(entities)
+        let visits = resolvedVisits(entities, catalog: catalog)
         let target = settings.scopeTarget(in: catalog)
         let scope = target.scope
         let input = DashboardSnapshot.Input(scope: scope, home: target.home, keys: Set(visits.values.map(\.key)),

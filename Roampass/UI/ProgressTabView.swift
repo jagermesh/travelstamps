@@ -21,7 +21,7 @@ struct ProgressTabView: View {
 
     var body: some View {
         let home = settings.homeCountry(in: catalog)
-        let visits = resolvedVisits(entities)
+        let visits = resolvedVisits(entities, catalog: catalog)
         let target = settings.scopeTarget(in: catalog)
         let input = AwardsSnapshot.Input(scope: target.scope, home: home, progressHome: target.home, keys: Set(visits.values.map(\.key)), tips: tipLedger.tips)
         let onPaper = segment == .stamps

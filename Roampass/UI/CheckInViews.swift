@@ -82,7 +82,7 @@ struct CheckInSheet: View {
     /// other place cards; a "Checked in" marker stays on the left once the visit carries a check-in.
     private func matchCard(_ match: CheckInMatch) -> some View {
         let place = match.place
-        let visit = resolvedVisits(entities)[place.id]
+        let visit = resolvedVisits(entities, catalog: catalog)[place.id]
         let done = visit?.checkedInAt != nil || checkedIn.contains(place.id)
         let home = settings.homeCountry(in: catalog)
         return Button { checkIn(place) } label: {

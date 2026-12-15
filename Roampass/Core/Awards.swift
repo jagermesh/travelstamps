@@ -63,10 +63,11 @@ enum Awards {
         var earliest: [String: Date] = [:]
         var checkIn: [String: Date] = [:]
         for v in visits {
-            if let c = v.checkedInAt, c < (checkIn[v.placeID] ?? .distantFuture) { checkIn[v.placeID] = c }
+            let key = catalog.canonicalID(v.placeID)
+            if let c = v.checkedInAt, c < (checkIn[key] ?? .distantFuture) { checkIn[key] = c }
             let d = v.visitedAt ?? v.createdAt
-            if let e = earliest[v.placeID], e <= d { continue }
-            earliest[v.placeID] = d
+            if let e = earliest[key], e <= d { continue }
+            earliest[key] = d
         }
         var result: [DatedVisit] = []
         result.reserveCapacity(earliest.count)

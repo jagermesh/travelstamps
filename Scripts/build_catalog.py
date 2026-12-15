@@ -101,6 +101,7 @@ EXCLUDED_IDS = {
     "Q2011735",  # Chushka Spit: a Russian mainland (Taman) spit that falls inside the Crimea test box
 }
 # Display-name overrides applied after pinning (owner decision 2026-12-14); codes and regions stay as Wikidata gives them.
+RECLASSIFIED = {}  # place id -> (old, new subtype) from reclass_subtypes (for the report)
 NAME_OVERRIDES = {"Q1367167": "Golden Gate, Jerusalem"}
 COUNTRY_OVERRIDES = {"Q2370029": ["UA"], "Q4482233": ["UA"]}  # Tuzla Spit (Kerch Strait), Fedotova Spit (Zaporizhzhia Oblast)
 # Places added on purpose (normal places, no interest tag unless a threshold gives one): applied after the filters.
@@ -816,6 +817,10 @@ def build(refresh, pin_existing=True):
     for p in places:
         if p["id"][3:] in NAME_OVERRIDES:
             p["name"] = NAME_OVERRIDES[p["id"][3:]]
+    import reclass_subtypes  # cathedral / tower stamp subtypes by instance-of (existing places only, no additions)
+    RECLASSIFIED.update(reclass_subtypes.apply(places, refresh))
+    import dedupe_places  # owner-approved duplicate removal; dropped ids go to the `aliases` map
+    dedupe_places.apply(places)
     for p in places:  # pinning can restore an older subtype: castle / lighthouse tags follow the final subtype
         if "interests" in p:
             keep = [i for i in p["interests"]
@@ -877,6 +882,7 @@ def main():
     counts["places"] = len(places)
     counts["countries"] = len(countries)
     text = json.dumps({"generatedAt": datetime.date.today().isoformat(), "counts": counts,
+                       "aliases": dict(sorted(__import__("dedupe_places").ALIASES.items(), key=lambda kv: int(kv[0][4:]))),
                        "places": places, "countries": countries}, ensure_ascii=False,
                       separators=(",", ":"))
     OUT.write_text(text + "\n", encoding="utf-8")

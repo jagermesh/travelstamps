@@ -39,7 +39,7 @@ struct MapTabView: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        let visits = resolvedVisits(entities)
+        let visits = resolvedVisits(entities, catalog: catalog)
         let visitedIDs = Set(visits.keys)
         NavigationStack(path: $path) {
             mapView(visits: visits, visitedIDs: visitedIDs)
@@ -141,7 +141,7 @@ struct MapTabView: View {
         let justMarked = moment.stampedPlaceID == place.id && visit != nil
         return PlaceMapCard(place: place, visit: visit, catalog: catalog, home: settings.homeCountry(in: catalog),
                             stamped: justMarked, onMark: {
-            moment.mark(place, visitedBefore: Set(resolvedVisits(entities).keys), catalog: catalog, home: settings.homeCountry(in: catalog), store: store)
+            moment.mark(place, visitedBefore: Set(resolvedVisits(entities, catalog: catalog).keys), catalog: catalog, home: settings.homeCountry(in: catalog), store: store)
         }, onRemove: {
             store.unmark(placeID: place.id)
             moment.unmarked()

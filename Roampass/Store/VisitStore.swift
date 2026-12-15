@@ -9,6 +9,8 @@ import SwiftData
 final class VisitStore {
     @ObservationIgnored let context: ModelContext
     var lastError: String?
+    /// Set once the catalog is loaded: marks write the kept id of a place and every read or edit covers the place's aliases too.
+    @ObservationIgnored var catalog: Catalog?
 
     init(context: ModelContext) { self.context = context }
 
@@ -26,26 +28,41 @@ final class VisitStore {
         }
     }
 
+    private func canonical(_ placeID: String) -> String { catalog?.canonicalID(placeID) ?? placeID }
+
+    /// The kept id and every alias of it: the ids a visit of the place may be stored under.
+    private func storedIDs(for placeID: String) -> [String] {
+        let key = canonical(placeID)
+        guard let catalog, !catalog.aliases.isEmpty else { return [key] }
+        return [key] + catalog.aliases.keys.filter { catalog.canonicalID($0) == key && $0 != key }.sorted()
+    }
+
     private func entities(for placeID: String) -> [VisitEntity] {
-        fetch(FetchDescriptor<VisitEntity>(predicate: #Predicate { $0.placeID == placeID },
+        let ids = storedIDs(for: placeID)
+        return fetch(FetchDescriptor<VisitEntity>(predicate: #Predicate { ids.contains($0.placeID) },
                                            sortBy: [SortDescriptor(\.createdAt), SortDescriptor(\.id)]))
     }
 
     /// Marks a place visited. `date` nil means "date unknown". An existing visit is kept.
     /// Place ids with a visit right now, read from the store (for callers that do not hold the full visit list).
     func visitedPlaceIDs() -> Set<String> {
-        Set(VisitResolver.resolve(fetch(FetchDescriptor<VisitEntity>()).map(\.visit)).map(\.placeID))
+        Set(resolved().map(\.placeID))
     }
 
     /// Place ids whose visit has a check-in time right now.
     func checkedInPlaceIDs() -> Set<String> {
-        Set(VisitResolver.resolve(fetch(FetchDescriptor<VisitEntity>()).map(\.visit)).filter { $0.checkedInAt != nil }.map(\.placeID))
+        Set(resolved().filter { $0.checkedInAt != nil }.map(\.placeID))
+    }
+
+    private func resolved() -> [Visit] {
+        let visits = fetch(FetchDescriptor<VisitEntity>()).map(\.visit)
+        return catalog.map { VisitResolver.resolve(visits, catalog: $0) } ?? VisitResolver.resolve(visits)
     }
 
     func markVisited(placeID: String, date: Date? = Date()) {
         guard entities(for: placeID).isEmpty else { return }
         let now = Date()
-        let visit = Visit(id: UUID(), placeID: placeID, visitedAt: date, note: "", inscription: "",
+        let visit = Visit(id: UUID(), placeID: canonical(placeID), visitedAt: date, note: "", inscription: "",
                           stampSeed: Int.random(in: 0..<1_000_000), createdAt: now, updatedAt: now)
         context.insert(VisitEntity(visit: visit))
         save()
@@ -55,7 +72,7 @@ final class VisitStore {
     /// An existing check-in time is kept (the earliest wins), and an existing visit date is never changed.
     func checkIn(placeID: String, now: Date = Date()) {
         if entities(for: placeID).isEmpty {
-            let visit = Visit(id: UUID(), placeID: placeID, visitedAt: now, note: "", inscription: "",
+            let visit = Visit(id: UUID(), placeID: canonical(placeID), visitedAt: now, note: "", inscription: "",
                               stampSeed: Int.random(in: 0..<1_000_000), createdAt: now, updatedAt: now, checkedInAt: now)
             context.insert(VisitEntity(visit: visit))
             save()
@@ -64,18 +81,21 @@ final class VisitStore {
         }
     }
 
-    /// Deletes every visit of the place.
+    /// Deletes every visit of the place, stored under its kept id or any alias (the only deletion an alias ever causes).
     func unmark(placeID: String) {
         for e in entities(for: placeID) { context.delete(e) }
         save()
     }
 
-    /// Edits the primary visit. Duplicates are merged first so a later merge cannot revert the edit.
+    /// Edits the place's visit. Same-id duplicates are merged first so a later merge cannot revert the edit; when rows are
+    /// stored under both the kept id and an alias (never merged or deleted), the change applies to every row, so the read-time
+    /// merge shows it.
     private func edit(placeID: String, _ change: (VisitEntity) -> Void) {
         cleanupDuplicates()
-        guard let primary = entities(for: placeID).first else { return }
-        change(primary)
-        primary.updatedAt = Date()
+        let rows = entities(for: placeID)
+        guard !rows.isEmpty else { return }
+        let now = Date()
+        for row in rows { change(row); row.updatedAt = now }
         save()
     }
 

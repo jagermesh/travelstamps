@@ -45,7 +45,12 @@ enum ActivityJournal {
         var events: [ActivityEvent] = []
         var seenCountries = Set<String>()
         var checkedInAt: [String: Date] = [:]
-        for v in visits { if let d = v.checkedInAt { checkedInAt[v.placeID] = min(checkedInAt[v.placeID] ?? d, d) } }
+        for v in visits {
+            if let d = v.checkedInAt {
+                let key = catalog.canonicalID(v.placeID)
+                checkedInAt[key] = min(checkedInAt[key] ?? d, d)
+            }
+        }
         for v in dated {
             events.append(ActivityEvent(id: "visited:\(v.place.id)", date: v.date, kind: .visited(placeID: v.place.id)))
             if let d = checkedInAt[v.place.id] {

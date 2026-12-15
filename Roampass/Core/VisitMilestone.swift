@@ -15,10 +15,14 @@ enum VisitMilestones {
     /// Unknown and retired places (marked or in `visitedBefore`) are ignored; marking a visited place gives none.
     static func after(marking placeID: String, visitedBefore: Set<String>, catalog: Catalog,
                        homeCountry: String) -> [VisitMilestone] {
-        guard let marked = catalog.place(id: placeID), !marked.retired, !visitedBefore.contains(placeID) else { return [] }
+        guard let marked = catalog.place(id: placeID), !marked.retired,
+              !visitedBefore.contains(placeID), !visitedBefore.contains(marked.id) else { return [] }
+        // An alias in `visitedBefore` counts as the kept place, once.
+        let before = catalog.aliases.isEmpty ? visitedBefore : Set(visitedBefore.map(catalog.canonicalID))
+        guard !before.contains(marked.id) else { return [] }
         var covered = Set<String>()
         var count = 0
-        for id in visitedBefore {
+        for id in before {
             guard let p = catalog.place(id: id), !p.retired else { continue }
             count += 1
             if let primary = p.primaryCountry(home: homeCountry) { covered.insert(primary) }

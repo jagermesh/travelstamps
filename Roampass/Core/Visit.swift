@@ -21,6 +21,27 @@ enum VisitResolver {
         groups(visits).map { merge($0) }
     }
 
+    /// One visit per canonical place id (`catalog.canonicalID`), ordered by that id, merged with the same rules as `resolve(_:)`;
+    /// the merged visit's `placeID` is the kept id. A pure read: the stored visits are never changed or deleted.
+    static func resolve(_ visits: [Visit], catalog: Catalog) -> [Visit] {
+        if catalog.aliases.isEmpty { return resolve(visits) }
+        return Dictionary(grouping: visits, by: { catalog.canonicalID($0.placeID) })
+            .sorted { $0.key < $1.key }
+            .map { key, group in
+                var merged = merge(group.sorted { a, b in
+                    a.createdAt != b.createdAt ? a.createdAt < b.createdAt : a.id.uuidString < b.id.uuidString
+                })
+                merged.placeID = key
+                return merged
+            }
+    }
+
+    /// The ids of every visit stored under the place's kept id or any alias of it (what un-marking removes).
+    static func visitIDs(for placeID: String, in visits: [Visit], catalog: Catalog) -> Set<UUID> {
+        let key = catalog.canonicalID(placeID)
+        return Set(visits.filter { catalog.canonicalID($0.placeID) == key }.map(\.id))
+    }
+
     /// IDs of non-primary duplicates, which the store may delete.
     static func duplicateIDs(in visits: [Visit]) -> [UUID] {
         groups(visits).flatMap { $0.dropFirst().map(\.id) }

@@ -103,12 +103,13 @@ struct MainTabs: View {
         .overlay(alignment: .top) { MilestoneBanners(moment: listingMoment) }
         // A sheet inherits the environment of where it is attached, not of modifiers applied inside it: pass the router explicitly.
         .sheet(isPresented: $showingSettings) { SettingsView(catalog: catalog).environment(router) }
-        .onAppear { store.cleanupDuplicates() }
+        .onAppear { store.catalog = catalog; store.cleanupDuplicates() }
         .onChange(of: entities.count) { _, _ in store.cleanupDuplicates() }
     }
 }
 
 /// Resolved visits for a view's `@Query` results.
-func resolvedVisits(_ entities: [VisitEntity]) -> [String: Visit] {
-    Dictionary(uniqueKeysWithValues: VisitResolver.resolve(entities.map(\.visit)).map { ($0.placeID, $0) })
+/// Keyed by the kept place id: a visit stored under a dropped duplicate (a catalog alias) counts for the kept place.
+func resolvedVisits(_ entities: [VisitEntity], catalog: Catalog) -> [String: Visit] {
+    Dictionary(uniqueKeysWithValues: VisitResolver.resolve(entities.map(\.visit), catalog: catalog).map { ($0.placeID, $0) })
 }

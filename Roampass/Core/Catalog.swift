@@ -10,6 +10,8 @@ enum CatalogError: Error, Equatable {
 struct Catalog: Sendable {
     let places: [Place]
     let countries: [CountryProfile]
+    /// Duplicate places dropped from `places`: `{ dropped id: kept id }`. Empty when the catalog has no `aliases` key.
+    let aliases: [String: String]
     private let index: [String: Place]
     private let lookup: CatalogLookup
     /// Award totals derived from the whole catalog, computed once per catalog (shared by copies of the struct).
@@ -18,11 +20,13 @@ struct Catalog: Sendable {
     private struct Payload: Decodable {
         let places: [Place]
         let countries: [CountryProfile]
+        let aliases: [String: String]?
     }
 
-    private init(places: [Place], countries: [CountryProfile]) {
+    private init(places: [Place], countries: [CountryProfile], aliases: [String: String] = [:]) {
         self.places = places
         self.countries = countries
+        self.aliases = aliases
         self.index = Dictionary(uniqueKeysWithValues: places.map { ($0.id, $0) })
         self.lookup = CatalogLookup(places: places)
     }
@@ -39,7 +43,7 @@ struct Catalog: Sendable {
         for c in payload.countries where !isValid(c.countryCode) {
             throw CatalogError.invalidCountryCode(c.countryCode)
         }
-        return Catalog(places: payload.places, countries: payload.countries)
+        return Catalog(places: payload.places, countries: payload.countries, aliases: payload.aliases ?? [:])
     }
 
     private static func isValid(_ code: String) -> Bool {
@@ -53,7 +57,19 @@ struct Catalog: Sendable {
     func countryTotal(home: String) -> Int { totals.countryTotal(places, home: home) }
 
     /// Lookup by ID; includes retired places so old visits still resolve.
-    func place(id: String) -> Place? { index[id] }
+    func place(id: String) -> Place? { index[id] ?? (aliases.isEmpty ? nil : index[canonicalID(id)]) }
+
+    /// The kept id for an alias (a dropped duplicate), else the id itself, also for unknown ids. Follows alias chains and
+    /// stops at a cycle (the id is returned unchanged then), so it always terminates.
+    func canonicalID(_ id: String) -> String {
+        guard !aliases.isEmpty, var current = aliases[id] else { return id }
+        var seen: Set<String> = [id]
+        while let next = aliases[current], next != current {
+            guard seen.insert(current).inserted else { return id }
+            current = next
+        }
+        return current
+    }
 
     func profile(for countryCode: String) -> CountryProfile? {
         countries.first { $0.countryCode == countryCode }
@@ -86,7 +102,8 @@ struct Catalog: Sendable {
     /// Non-retired places featured only, by popularity descending, then folded name, then id; scope / kind as `places`.
     func popular(in scope: Scope, homeCountry: String, kind: PlaceKind?, limit: Int,
                  excluding: Set<String>, interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place] {
-        lookup.popular(scope: scope, home: homeCountry, kind: kind, limit: limit, excluding: excluding, interests: interests,
+        lookup.popular(scope: scope, home: homeCountry, kind: kind, limit: limit,
+                       excluding: aliases.isEmpty ? excluding : Set(excluding.map(canonicalID)), interests: interests,
                        hiddenBase: hiddenBase)
     }
 
@@ -108,7 +125,7 @@ struct Catalog: Sendable {
 
     /// Kind of a non-retired place that is in scope, else nil.
     func activeKind(ofID id: String, in scope: Scope, homeCountry: String) -> PlaceKind? {
-        guard let p = index[id], !p.retired else { return nil }
+        guard let p = place(id: id), !p.retired else { return nil }
         // Deliberately duplicated for speed; must stay identical to the `places(in:)` scope semantics.
         if scope == .home && !p.countryCodes.contains(homeCountry) { return nil }
         return p.kind
