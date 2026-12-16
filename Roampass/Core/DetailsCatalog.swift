@@ -1,13 +1,103 @@
 import Foundation
+import SQLite3
 
 /// A details record that breaks a data rule; the whole catalog is rejected.
 public enum DetailsError: Error, Equatable {
     case invalid(id: String, reason: String)
+    /// The database `meta` row `schema` is missing (`found` nil) or is not "1".
+    case unsupportedSchema(found: String?)
+    /// The database file is missing, not a database, or has no `meta` or `details` table.
+    case unreadable
+}
+
+/// A read-only, immutable connection to the bundled `details.sqlite` (schema 1: `meta(key, value)` and `details(id, json)`).
+/// The connection is opened with SQLITE_OPEN_FULLMUTEX and every lookup uses its own prepared statement, so concurrent
+/// lookups from several threads are safe.
+final class SQLiteDetailsStore: @unchecked Sendable {
+    private let db: OpaquePointer
+    private let countLock = NSLock()
+    private var cachedCount: Int?
+    private static let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
+
+    init(url: URL) throws {
+        // Immutable read-only open through a `file:` URI: no journal, WAL or lock files are ever created.
+        var allowed = CharacterSet.urlPathAllowed
+        allowed.remove(charactersIn: "?#%")
+        guard let encoded = url.path.addingPercentEncoding(withAllowedCharacters: allowed) else { throw DetailsError.unreadable }
+        var handle: OpaquePointer?
+        let flags = SQLITE_OPEN_READONLY | SQLITE_OPEN_URI | SQLITE_OPEN_FULLMUTEX
+        guard sqlite3_open_v2("file:\(encoded)?mode=ro&immutable=1", &handle, flags, nil) == SQLITE_OK, let handle else {
+            sqlite3_close(handle)
+            throw DetailsError.unreadable
+        }
+        db = handle
+        do {
+            guard let stmt = prepare("SELECT value FROM meta WHERE key = 'schema'") else { throw DetailsError.unreadable }
+            defer { sqlite3_finalize(stmt) }
+            let found: String?
+            switch sqlite3_step(stmt) {
+            case SQLITE_ROW: found = sqlite3_column_text(stmt, 0).map { String(cString: $0) }
+            case SQLITE_DONE: found = nil
+            default: throw DetailsError.unreadable
+            }
+            guard found == "1" else { throw DetailsError.unsupportedSchema(found: found) }
+            guard let probe = prepare("SELECT json FROM details WHERE id = ?1") else { throw DetailsError.unreadable }
+            sqlite3_finalize(probe)
+        } catch {
+            sqlite3_close(handle)
+            throw error
+        }
+    }
+
+    deinit { sqlite3_close(db) }
+
+    private func prepare(_ sql: String) -> OpaquePointer? {
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { sqlite3_finalize(stmt); return nil }
+        return stmt
+    }
+
+    private static func decode(_ stmt: OpaquePointer?, column: Int32) -> PlaceDetails? {
+        guard let text = sqlite3_column_text(stmt, column) else { return nil }
+        let bytes = Int(sqlite3_column_bytes(stmt, column))
+        let data = Data(bytes: text, count: bytes)
+        return try? JSONDecoder().decode(PlaceDetails.self, from: data)
+    }
+
+    func details(for id: String) -> PlaceDetails? {
+        guard let stmt = prepare("SELECT json FROM details WHERE id = ?1") else { return nil }
+        defer { sqlite3_finalize(stmt) }
+        guard sqlite3_bind_text(stmt, 1, id, -1, Self.transient) == SQLITE_OK, sqlite3_step(stmt) == SQLITE_ROW else { return nil }
+        return Self.decode(stmt, column: 0)
+    }
+
+    func forEachRecord(_ body: (String, PlaceDetails?) -> Void) {
+        guard let stmt = prepare("SELECT id, json FROM details") else { return }
+        defer { sqlite3_finalize(stmt) }
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            guard let idText = sqlite3_column_text(stmt, 0) else { continue }
+            body(String(cString: idText), Self.decode(stmt, column: 1))
+        }
+    }
+
+    /// The number of rows, counted on first use (not when opening) and kept.
+    var count: Int {
+        countLock.lock(); defer { countLock.unlock() }
+        if let cachedCount { return cachedCount }
+        var n = 0
+        if let stmt = prepare("SELECT count(*) FROM details") {
+            if sqlite3_step(stmt) == SQLITE_ROW { n = Int(sqlite3_column_int64(stmt, 0)) }
+            sqlite3_finalize(stmt)
+        }
+        cachedCount = n
+        return n
+    }
 }
 
 /// Bundled, read-only details keyed by place ID.
 public struct DetailsCatalog: Sendable {
     private let records: [String: PlaceDetails]
+    private let store: SQLiteDetailsStore?
 
     private struct Root: Decodable {
         let details: [String: PlaceDetails]
@@ -15,10 +105,28 @@ public struct DetailsCatalog: Sendable {
 
     public init(records: [String: PlaceDetails] = [:]) {
         self.records = records
+        self.store = nil
     }
 
+    /// Opens the bundled SQLite file read-only and immutable. Checks `meta.schema == "1"`; no row is read or validated.
+    public init(sqliteURL: URL) throws {
+        self.records = [:]
+        self.store = try SQLiteDetailsStore(url: sqliteURL)
+    }
+
+    /// The number of records (database rows, or in-memory records).
+    public var count: Int { store?.count ?? records.count }
+
+    /// Nil for a missing id or a malformed json row; never throws. Rule violations are not checked here (see `violation(in:)`).
     public func details(for placeID: String) -> PlaceDetails? {
-        records[placeID]
+        if let store { return store.details(for: placeID) }
+        return records[placeID]
+    }
+
+    /// Every record once; nil details for a malformed database row.
+    public func forEachRecord(_ body: (String, PlaceDetails?) -> Void) {
+        if let store { store.forEachRecord(body); return }
+        for (id, d) in records { body(id, d) }
     }
 
     /// Decodes and validates. Malformed JSON throws `DecodingError`; a rule violation throws `DetailsError`.
@@ -44,7 +152,7 @@ public struct DetailsCatalog: Sendable {
         return parts.count == 2 && !parts[0].isEmpty && !parts[1].isEmpty
     }
 
-    private static func violation(in d: PlaceDetails) -> String? {
+    static func violation(in d: PlaceDetails) -> String? {
         if let w = d.website, !isWebURL(w) { return "website" }
         if let w = d.wikipediaURL, !isWebURL(w) { return "wikipediaURL" }
         if let e = d.email, !isEmail(e) { return "email" }

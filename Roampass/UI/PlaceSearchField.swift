@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Vertical rhythm of the search field, the scope row and the content below them; Explore and Journey both use it.
-enum ScopeLayout { static let spacing: CGFloat = 14 }
+enum ScopeLayout { static let spacing = ScreenMetrics.sectionSpacing }
 
 /// In-content search field (the navigation bar is hidden on root tabs, so `.searchable` is not available).
 /// Shared by Explore and Journey.
@@ -25,7 +25,7 @@ struct PlaceSearchField: View {
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 2).frame(minHeight: 44)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.controlRadius, style: .continuous))
         // Leaving the screen (a card opened a place page) drops the focus, so the keyboard neither stays nor returns on Back.
         .onDisappear { focused = false }
     }

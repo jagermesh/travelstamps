@@ -20,6 +20,31 @@ enum PassportInk: Int, CaseIterable {
     }
 }
 
+/// Muted ink family used only for the central icon of a round visit stamp; the rings and
+/// lettering keep the country ink so the impression stays one coherent stamp.
+enum VisaStampAccent: CaseIterable {
+    case moss, olive, slate, teal, indigo, plum, umber
+}
+
+extension VisaStampSymbol {
+    /// The single place that maps a stamp symbol (every category and subtype the icon code
+    /// handles, plus the named engravings) to its icon accent. Exhaustive: add new symbols here.
+    var accent: VisaStampAccent {
+        switch self {
+        case .forest, .garden, .zoo: .moss
+        case .desert, .plains, .canyon, .beach: .olive
+        case .mountain, .glacier, .volcano, .cave, .ski: .slate
+        case .coast, .lake, .river, .waterfall, .island, .wetland, .dive, .lighthouse: .teal
+        case .city, .capital, .skyscraper, .tower, .bridge, .airport, .gate, .themePark,
+             .liberty, .eiffel, .bigBen, .sydneyOpera, .burjKhalifa, .kyiv, .kharkiv: .indigo
+        case .temple, .cathedral, .mosque, .sacred,
+             .tajMahal, .sagradaFamilia, .notreDame, .christRedeemer, .angkorWat: .plum
+        case .historic, .monument, .castle, .ruins, .landmark,
+             .giza, .pisa, .greatWall, .stonehenge, .petra, .sphinx: .umber
+        }
+    }
+}
+
 /// Original line drawings. The string mapper also accepts landscape categories that
 /// the current catalog represents with a broader Biome and a more specific subtype.
 enum VisaStampSymbol: String, CaseIterable {
@@ -571,8 +596,9 @@ struct VisaStamp: View {
             canvas.rotate(by: rotation)
             canvas.translateBy(x: -center.x, y: -center.y)
             let color = ink.color(dark: colorScheme == .dark)
+            let accent = Theme.visaAccent(symbol.accent, dark: colorScheme == .dark)
             canvas.drawLayer { layer in
-                drawInk(layer, color: color)
+                drawInk(layer, color: color, accent: accent)
                 if inkTexture { wear(&layer) }
             }
         }
@@ -581,7 +607,7 @@ struct VisaStamp: View {
         .accessibilityLabel("\(placeName), \(location), visited, \(dateText ?? "date unknown")")
     }
 
-    private func drawInk(_ ctx: GraphicsContext, color: Color) {
+    private func drawInk(_ ctx: GraphicsContext, color: Color, accent: Color) {
         for (r, width): (CGFloat, CGFloat) in [(77.8, 1.55), (72.6, 0.85)] {
             ctx.stroke(Path(ellipseIn: circle(radius: r)), with: .color(color), lineWidth: width)
         }
@@ -618,9 +644,9 @@ struct VisaStamp: View {
                 .font(.system(size: 14.2, weight: .heavy, design: .monospaced))
                 .tracking(0.65).foregroundColor(color)
             ctx.draw(date, at: CGPoint(x: 80, y: showsSymbolWithDate ? 73 : 80))
-            if showsSymbolWithDate { drawSymbol(in: ctx, color: color, width: 38, y: 102) }
+            if showsSymbolWithDate { drawSymbol(in: ctx, color: accent, width: 38, y: 102) }
         } else {
-            drawSymbol(in: ctx, color: color, width: 66, y: 80)
+            drawSymbol(in: ctx, color: accent, width: 66, y: 80)
         }
     }
 

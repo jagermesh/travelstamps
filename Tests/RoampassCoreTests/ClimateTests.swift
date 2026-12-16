@@ -141,7 +141,7 @@ struct GenericArtChoiceTests {
     }
 
     @Test(arguments: [
-        ("canyon", "canyon"), ("river", "canyon"), ("waterfall", "canyon"),
+        ("canyon", "canyon"), ("river", "canyon"), ("waterfall", "waterfall"),
         ("wetland", "wetland"), ("lake", "lake"),
         ("plains", "plains"), ("grassland", "plains"), ("savanna", "plains"),
         ("coast", "coast"), ("island", "coast"), ("beach", "coast"),

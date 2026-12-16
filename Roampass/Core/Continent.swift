@@ -13,6 +13,9 @@ enum Continent: String, CaseIterable, Codable, Sendable {
         return table[code.uppercased()]
     }
 
+    /// The codes of the table for this continent: upper-case, ascending, no duplicates.
+    var countryCodes: [String] { Self.table.filter { $0.value == self }.keys.sorted() }
+
     private static let table: [String: Continent] = {
         let groups: [(Continent, String)] = [
             (.africa, "DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU YT MA MZ NA NE NG RE RW SH ST SN SC SL SO ZA SS SD TZ TG TN UG EH ZM ZW"),

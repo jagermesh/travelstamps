@@ -52,7 +52,7 @@ struct TipJarView: View {
                 .background(Theme.canvas)
         }
         // The first tip earns the Trail Companion badge: the medal card shows here, where the user is.
-        .overlay(alignment: .top) { MilestoneBanners(moment: moment) }
+        .milestoneBanners(moment)
         .onChange(of: ledger.tips.count) { old, new in
             if old == 0, new >= 1 {
                 moment.announce(award: Award(id: Awards.supporterID, series: .supporter, earnedAt: Date(), progress: .init(current: 1, target: 1)))
@@ -173,7 +173,7 @@ private struct TipCard: View {
     }
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius, style: .continuous)
         Group {
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 0) {

@@ -4,10 +4,13 @@ import SwiftUI
 /// and "Choose another country…". The choice is shared by every tab and the map.
 struct ScopeSwitcher: View {
     let catalog: Catalog
+    /// A 44 pt round button (the flag, or a globe for Worldwide) for the right of a search field; the default is the full-width row.
+    var compact = false
     @Environment(AppSettings.self) private var settings
     @State private var showPicker = false
     @State private var countries: [CountryProfile] = []
 
+    private func scopeCode(_ choice: ScopeChoice) -> String { if case .country(let c) = choice { c } else { "" } }
     private func name(_ code: String) -> String { catalog.profile(for: code)?.name ?? code }
     private func label(_ code: String) -> String { "\(Flag.emoji(code)) \(name(code))" }
 
@@ -38,13 +41,23 @@ struct ScopeSwitcher: View {
             Divider()
             Button { showPicker = true } label: { Label("Choose another country…", systemImage: "magnifyingglass") }
         } label: {
+            if compact {
+                Group {
+                    if choice == .worldwide { Image(systemName: "globe").font(.title3).foregroundStyle(Theme.accent) }
+                    else { Text(Flag.emoji(choice == .home ? home : (catalog.profile(for: scopeCode(choice)) != nil ? scopeCode(choice) : home))).font(.title2) }
+                }
+                .frame(width: 44, height: 44)
+                .background(Theme.surface, in: Circle())
+                .contentShape(Circle())
+            } else {
             HStack {
                 Text(title).font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(Theme.ink).lineLimit(1)
                 Spacer(minLength: 6)
                 Image(systemName: "chevron.up.chevron.down").font(.caption).foregroundStyle(Theme.slate)
             }
             .padding(.horizontal, 12).frame(minHeight: 44)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.controlRadius, style: .continuous))
+            }
         }
         .accessibilityLabel("Scope: \(title)")
         .accessibilityHint("Choose which country to show")

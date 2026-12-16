@@ -3,7 +3,7 @@ import Foundation
 @testable import RoampassCore
 
 // Assumed Core API (Roampass/Core/Awards.swift):
-//   AwardSeries.allCases == [.places, .checkIns, .countries, .continents, .firsts, .curiosity, .interest, .supporter]
+//   AwardSeries.allCases == [.places, .checkIns, .countries, .continents, .firsts, .curiosity, .interest, .collection, .supporter]
 //   (raw values "checkIns" and "curiosity"). Awards.compute returns the series in that order: the series that always exist
 //   (places, checkIns, countries, continents, firsts, curiosity, one .interest series per Interest) and, only with a tip, .supporter.
 //   Award gets `var isCompletion: Bool = false` (last memberwise parameter, defaulted).
@@ -57,7 +57,7 @@ struct AwardsExtendedTests {
     // MARK: Series list and order
 
     @Test func seriesOrderAndRawValuesArePinned() {
-        #expect(AwardSeries.allCases == [.places, .checkIns, .countries, .continents, .firsts, .curiosity, .interest, .supporter])
+        #expect(AwardSeries.allCases == [.places, .checkIns, .countries, .continents, .firsts, .curiosity, .interest, .collection, .supporter])
         #expect(AwardSeries.checkIns.rawValue == "checkIns" && AwardSeries.curiosity.rawValue == "curiosity")
         #expect(AwardSeries.allCases.last == .supporter)
     }
@@ -80,7 +80,7 @@ struct AwardsExtendedTests {
         let places = try Self.series(r, .places), check = try Self.series(r, .checkIns), curiosity = try Self.series(r, .curiosity)
         #expect(places.next?.id == "places.1" && check.next?.id == "checkins.1")
         #expect(check.next?.progress == Award.Progress(current: 0, target: 1) && check.next?.earnedAt == nil)
-        #expect(curiosity.next?.id == "curiosity.next" && curiosity.next?.progress == Award.Progress(current: 0, target: 21))
+        #expect(curiosity.next?.id == "curiosity.next" && curiosity.next?.progress == Award.Progress(current: 0, target: 23))
         let countries = try Self.series(r, .countries)
         #expect(countries.next?.id == "countries.all", "one country: only the completion medal exists")
     }
@@ -264,18 +264,18 @@ struct AwardsExtendedTests {
     }
 
     @Test func curiosityNeedsAVisitInEachOfTheTwentyOneGroups() throws {
-        // Curiosity asks for the 5 base groups + the 16 award interests (incl. museums, lakes and unesco); the browsing-only `regionalCities`
+        // Curiosity asks for the 5 base groups + the 17 award interests (incl. museums, lakes and unesco); the browsing-only `regionalCities`
         // group is not counted.
-        #expect(PlaceGroup.curiosityGroups.count == 21 && PlaceGroup.allCases.count == 22)
+        #expect(PlaceGroup.curiosityGroups.count == 23 && PlaceGroup.allCases.count == 24)
         #expect(PlaceGroup.curiosityGroups == PlaceGroup.baseGroups + Interest.awardInterests.compactMap { PlaceGroup(rawValue: $0.rawValue) })
         #expect(!PlaceGroup.curiosityGroups.contains(.regionalCities))
         let (c, ids) = try curiosityCatalog()
-        #expect(ids.count == 21)
+        #expect(ids.count == 23)
         let partial = (0..<18).map { Self.visit(ids[$0], day: Double($0 + 1)) }       // 5 base places + 13 interest places = 18 groups
         let s0 = try Self.series(Self.compute(partial, c), .curiosity)
         #expect(s0.earned.isEmpty)
         let next = try #require(s0.next)
-        #expect(next.id == "curiosity.next" && next.progress.target == 21 && next.earnedAt == nil)
+        #expect(next.id == "curiosity.next" && next.progress.target == 23 && next.earnedAt == nil)
         // 5 base groups + 13 interest groups: the tagged places also belong to the landmarks group, which is already covered.
         #expect(next.progress.current == 18)
     }
@@ -289,21 +289,21 @@ struct AwardsExtendedTests {
             let s = try Self.series(Self.compute(Array(order), c), .curiosity)
             let all = try #require(s.earned.first)
             #expect(s.earned.map(\.id) == ["curiosity.all"] && all.earnedAt == A.date(50))
-            #expect(all.isCompletion && all.progress == Award.Progress(current: 21, target: 21) && s.next == nil)
+            #expect(all.isCompletion && all.progress == Award.Progress(current: 23, target: 23) && s.next == nil)
         }
         let missingOne = v.filter { $0.placeID != ids[lastIndex] }
         let s = try Self.series(Self.compute(missingOne, c), .curiosity)
-        #expect(s.earned.isEmpty && s.next?.progress == Award.Progress(current: 20, target: 21))
+        #expect(s.earned.isEmpty && s.next?.progress == Award.Progress(current: 22, target: 23))
         #expect(s.next?.isCompletion == true, "the locked medal is the completion medal")
     }
 
     @Test func aPlaceCountsForEveryGroupItBelongsTo() throws {
         // One place carrying every interest (including the browsing-only regionalCities, which does not count for Curiosity)
-        // covers 16 interest groups plus its base group; the other four base groups remain.
+        // covers 18 interest groups plus its base group; the other four base groups remain.
         let all = Interest.allCases.map(\.rawValue)
         let c = try I.catalog([I.place("multi", ["US"], "national", "x", interests: all)])
         let s = try Self.series(Self.compute([Self.visit("multi", day: 1)], c), .curiosity)
-        #expect(s.next?.progress == Award.Progress(current: 17, target: 21))
+        #expect(s.next?.progress == Award.Progress(current: 19, target: 23))
     }
 
     @Test func retiredAndUnknownPlacesDoNotCoverGroupsAndFirstsStayUnchanged() throws {
@@ -418,7 +418,7 @@ struct AwardsExtendedTests {
             }
         }
         let expected = ["countries.all", "curiosity.all"] + ["airports", "beaches", "capitals", "castles", "caves", "cities", "diveSites",
-            "entertainmentParks", "lakes", "lighthouses", "mountains", "museums", "sacredPlaces", "skiResorts", "unesco", "zoosAndGardens"].map { "interest.\($0).all" }
+            "entertainmentParks", "lakes", "lighthouses", "mountains", "museums", "sacredPlaces", "skiResorts", "unesco", "waterfalls", "zoosAndGardens", "filmLocations"].map { "interest.\($0).all" }
         #expect(flagged.sorted() == expected.sorted(), "\(seen) flagged")
         #expect(r.first { $0.series == .supporter }?.earned.first?.isCompletion == false)
         #expect(Award(id: "x", series: .places, earnedAt: nil, progress: .init(current: 0, target: 1)).isCompletion == false)

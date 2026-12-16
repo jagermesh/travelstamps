@@ -9,11 +9,11 @@ import Foundation
 //   Interest.regionalCities                       last case of Interest.allCases (raw value "regionalCities")
 //   PlaceGroup.regionalCities                     last case of PlaceGroup.allCases (raw value "regionalCities")
 //   Interest.awardInterests: [Interest]           allCases without regionalCities (the 15 interests with award series)
-//   PlaceGroup.curiosityGroups: [PlaceGroup]      the 5 base groups + the award interests' groups (21)
+//   PlaceGroup.curiosityGroups: [PlaceGroup]      the 5 base groups + the award interests' groups (22)
 // Behaviour pinned:
 //   * listing/rings follow the enabled set exactly like other interests; popular() does NOT widen suggestions for it
 //     (the featured flag decides);
-//   * Progress.summary: unlike the 16 award interests (always counted), the regionalCities ring/total is included only when
+//   * Progress.summary: unlike the 17 award interests (always counted), the regionalCities ring/total is included only when
 //     `.regionalCities` is in the `interests` argument (assumption, see the report);
 //   * Awards, Journal, Curiosity, interest series and completion totals are exactly as if the tag did not exist.
 // Not covered here (Store target, not in the Core test target): AppSettings default set ([.nationalParks, .landmarks, .cities],
@@ -50,10 +50,10 @@ struct RegionalCitiesTests {
     @Test func theNewInterestIsLastAndTheAwardAndCuriosityListsStayAtThirteenAndNineteen() {
         #expect(Interest.allCases.last == .regionalCities && Interest.regionalCities.rawValue == "regionalCities")
         #expect(PlaceGroup.allCases.last == .regionalCities && PlaceGroup(rawValue: "regionalCities")?.interest == .regionalCities)
-        #expect(Interest.allCases.count == 17 && PlaceGroup.allCases.count == 22)
-        #expect(Interest.awardInterests == Array(Interest.allCases.dropLast()) && Interest.awardInterests.count == 16)
+        #expect(Interest.allCases.count == 19 && PlaceGroup.allCases.count == 24)
+        #expect(Interest.awardInterests == Array(Interest.allCases.dropLast()) && Interest.awardInterests.count == 18)
         #expect(PlaceGroup.curiosityGroups == PlaceGroup.baseGroups + Interest.awardInterests.compactMap { PlaceGroup(rawValue: $0.rawValue) })
-        #expect(PlaceGroup.curiosityGroups.count == 21 && !PlaceGroup.curiosityGroups.contains(.regionalCities))
+        #expect(PlaceGroup.curiosityGroups.count == 23 && !PlaceGroup.curiosityGroups.contains(.regionalCities))
         #expect(PlaceGroup.groups(enabling: Set(Interest.allCases)) == PlaceGroup.allCases)
         #expect(PlaceGroup.groups(enabling: [.regionalCities]) == PlaceGroup.baseGroups + [.regionalCities])
         #expect(PlaceGroup.groups(enabling: [.cities, .regionalCities]) == PlaceGroup.baseGroups + [.cities, .regionalCities])
@@ -213,7 +213,7 @@ struct RegionalCitiesTests {
         let v = [A.visit("rc1", day: 1), A.visit("rc2", day: 2), A.visit("rcfr", day: 3)]
         let r = Awards.compute(visits: v, catalog: c, homeCountry: "US")
         #expect(r.map(\.series) == [.places, .checkIns, .countries, .continents, .firsts, .curiosity]
-                + Array(repeating: AwardSeries.interest, count: 16))
+                + Array(repeating: AwardSeries.interest, count: 18))
         #expect(!r.contains { $0.interest == .regionalCities })
         let allIDs = r.flatMap { $0.earned + ($0.next.map { [$0] } ?? []) }.map(\.id)
         #expect(!allIDs.contains { $0.contains("regionalCities") })
@@ -241,12 +241,12 @@ struct RegionalCitiesTests {
         // A visit to a place that only carries regionalCities covers just its base group.
         let s = try A.series(Awards.compute(visits: [A.visit("rc1", day: 1)], catalog: c, homeCountry: "US"), .curiosity)
         #expect(s.earned.isEmpty && s.next?.id == "curiosity.next")
-        #expect(s.next?.progress == Award.Progress(current: 1, target: 21))
-        // One place with every interest (incl. regionalCities): 16 interest groups + its base group = 17 of 21.
+        #expect(s.next?.progress == Award.Progress(current: 1, target: 23))
+        // One place with every interest (incl. regionalCities): 18 interest groups + its base group = 19 of 23.
         let multi = try I.catalog([I.place("multi", ["US"], "national", "x", interests: Interest.allCases.map(\.rawValue))])
         let m = try A.series(Awards.compute(visits: [A.visit("multi", day: 1)], catalog: multi, homeCountry: "US"), .curiosity)
-        #expect(m.next?.progress == Award.Progress(current: 17, target: 21))
-        // Covering the 21 groups completes Curiosity without any regionalCities visit.
+        #expect(m.next?.progress == Award.Progress(current: 19, target: 23))
+        // Covering the 22 groups completes Curiosity without any regionalCities visit.
         var specs = [I.place("g_nat", ["US"], "national", "x"), I.place("g_reg", ["US"], "regional", "x"),
                      I.place("g_pro", ["US"], "protected", "x"),
                      I.place("g_his", ["US"], "landmark", "castle"), I.place("g_lm", ["US"], "landmark", "tower")]
@@ -257,7 +257,7 @@ struct RegionalCitiesTests {
         let full = try I.catalog(specs)
         let done = try A.series(Awards.compute(visits: ids.enumerated().map { A.visit($0.element, day: Double($0.offset + 1)) },
                                                catalog: full, homeCountry: "US"), .curiosity)
-        #expect(done.earned.map(\.id) == ["curiosity.all"] && done.earned.first?.progress == Award.Progress(current: 21, target: 21))
+        #expect(done.earned.map(\.id) == ["curiosity.all"] && done.earned.first?.progress == Award.Progress(current: 23, target: 23))
     }
 
     // MARK: Real catalog (lenient until the data carries the tag)
@@ -273,11 +273,11 @@ struct RegionalCitiesTests {
             #expect(on == off)
         } else {
             let ring = try #require(on.groups.first { $0.group == .regionalCities })
-            #expect(ring.total == tagged.count)
+            #expect(ring.total == tagged.filter { !$0.isCountryOnly }.count, "Global: hidden country-only places are not counted")
             #expect(on.total >= off.total)
         }
         let awards = Awards.compute(visits: [], catalog: c, homeCountry: "US")
-        #expect(awards.filter { $0.series == .interest }.count == 16)
+        #expect(awards.filter { $0.series == .interest }.count == 18)
         let a = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 300, excluding: [], interests: Set(Interest.awardInterests)))
         let b = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 300, excluding: [], interests: Set(Interest.allCases)))
         #expect(a == b, "the Cities switch must not change the suggestions")
@@ -288,7 +288,7 @@ struct RegionalCitiesTests {
     @Test func realCatalogHasRegionalCities() throws {
         let c = try CatalogDataTests.load()
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.regionalCities) }
-        #expect((3_500...4_500).contains(tagged.count), "places tagged regionalCities: \(tagged.count)")
+        #expect((3_550...3_900).contains(tagged.count), "places tagged regionalCities: \(tagged.count)")
         // The UNESCO-related places carry the tag whatever their subtype is. Cusco and Petra by id, the others by name.
         func find(_ name: String) throws -> Place {
             let hits = c.places.filter { !$0.retired && $0.name == name && ($0.countryCodes.contains("IT") || $0.countryCodes.contains("IN")

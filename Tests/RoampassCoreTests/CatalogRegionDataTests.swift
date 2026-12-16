@@ -119,7 +119,19 @@ struct CatalogRebuildSpotTests {
         #expect(p.countryCodes == ["UA"])
         #expect(p.region == "Kharkiv Oblast")
         #expect(p.isFeatured && !p.retired)
-        #expect(p.interests == [.cities])
+        #expect(p.kind == .landmark && p.subtype == "city")
+        // Owner decision: no longer an Iconic city, only a regional one.
+        #expect(p.interests == [.regionalCities])
+    }
+
+    /// Owner flagged both as the wrong category: they are plain landmarks, not castles.
+    @Test(arguments: [("wd:Q35525", "White House", "US"), ("wd:Q42182", "Buckingham Palace", "GB")])
+    func whiteHouseAndBuckinghamPalaceAreLandmarksNotCastles(_ row: (String, String, String)) throws {
+        let p = try place(row.0)
+        #expect(p.name == row.1 && p.countryCodes == [row.2])
+        #expect(p.kind == .landmark && p.subtype == "landmark", "\(row.1): \(p.subtype)")
+        #expect(!p.interests.contains(.castles), "\(row.1) carries the castles tag")
+        #expect(p.isFeatured && p.group == .landmarks)
     }
 
     @Test func zurichIsAFeaturedSwissCity() throws {

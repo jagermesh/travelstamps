@@ -46,10 +46,12 @@ struct DashboardSnapshot: Sendable {
     var groupsPresent: [PlaceGroup]
     /// Newest month first, then "Date unknown". Months come from `visitedAt` only, never from the creation date.
     var months: [JourneyMonth]
+    /// The four most recently earned medals (series and collection medals, worldwide), newest first; behind the summary card's third page.
+    var latestAwards: [Award] = []
 
     static func compute(_ input: Input, visits visitList: [Visit], catalog: Catalog, calendar: Calendar = .current) -> DashboardSnapshot {
         let visits = Dictionary(visitList.map { ($0.placeID, $0) }, uniquingKeysWith: { a, _ in a })
-        let collected = catalog.places(in: input.scope, homeCountry: input.home, kind: nil, query: "")
+        let collected = catalog.places(in: input.scope, homeCountry: input.home, kind: nil, query: "", includingCountryOnly: true)
             .filter { visits[$0.id] != nil }
         let continents = Set(collected.compactMap { p in
             p.primaryCountry(home: input.home).flatMap { Continent.of(countryCode: $0) }
@@ -93,7 +95,15 @@ struct DashboardSnapshot: Sendable {
             continents: continents,
             summary: summary,
             groupsPresent: PlaceGroup.allCases.filter(present.contains),
-            months: months)
+            months: months,
+            latestAwards: latestAwards(visits: visitList, catalog: catalog, home: input.home))
+    }
+
+    private static func latestAwards(visits: [Visit], catalog: Catalog, home: String) -> [Award] {
+        var earned = Awards.compute(visits: visits, catalog: catalog, homeCountry: home).flatMap(\.earned)
+        earned += Awards.collections(visits: visits, catalog: catalog, homeCountry: home).flatMap(\.earned)
+        return Array(earned.filter { $0.earnedAt != nil }
+            .sorted { ($0.earnedAt ?? .distantPast, $1.id) > ($1.earnedAt ?? .distantPast, $0.id) }.prefix(4))
     }
 }
 

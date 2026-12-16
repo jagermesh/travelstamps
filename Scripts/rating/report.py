@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds docs/rating-prototype-report.md (Russian) from ratings.json, breakdown.json, signals.json and the snapshot.
 
-    python3 Scripts/rating/report.py --catalog <catalog.json> --details <details.json> [--out docs/rating-prototype-report.md]
+    python3 Scripts/rating/report.py --catalog <catalog.json> --details <details.sqlite> [--out docs/rating-prototype-report.md]
 Static commentary (known weaknesses, proposals) is read from Scripts/rating/report_notes.md when it exists.
 """
 import argparse
@@ -37,7 +37,7 @@ def main():
     cat = lib.load_json(args.catalog)
     places = sorted(cat["places"], key=lambda p: p["id"])
     byid = {p["id"]: p for p in places}
-    details = lib.load_json(args.details)["details"]
+    details = lib.load_details(args.details)
     R = lib.load_json(os.path.join(lib.RATINGS, "ratings.json"))
     B = lib.load_json(os.path.join(lib.RATINGS, "breakdown.json"))
     S = lib.load_json(lib.SIGNALS_PATH)
@@ -57,12 +57,12 @@ def main():
 
     # ---------------------------------------------------------------- header
     w("# Прототип рейтинга (этап 1): отчёт для ревью владельца\n")
-    w("Статус: **офлайн-прототип, ничего не применено**. `catalog.json`, `details.json`, `geo.json`, приложение и существующие скрипты не изменены. "
+    w("Статус: **офлайн-прототип, ничего не применено**. `catalog.json`, `details.sqlite`, `geo.json`, приложение и существующие скрипты не изменены. "
       "Спецификация: `docs/catalog-algorithms-final.md` (разделы 3-5, 7, ревизия 2). Все числа ниже посчитаны скриптами `Scripts/rating/` по снимку входов.\n")
     w("## Снимок входов\n")
     w(md([
         ["catalog.json sha256", "`%s`" % meta["catalogSha256"]],
-        ["details.json sha256", "`%s`" % meta["detailsSha256"]],
+        ["details.sqlite sha256", "`%s`" % meta["detailsSha256"]],
         ["мест в снимке", N],
         ["дата входных сигналов (Wikidata)", meta["inputsSnapshotDate"]],
         ["версия конфига / референса", "%s / %s (заморожен на том же снимке)" % (meta["configVersion"], meta["referenceVersion"])],
@@ -333,6 +333,34 @@ def main():
     except Exception as e:  # report must still be produced
         w("Симуляция не выполнена: %s\n" % e)
 
+    pvp = os.path.join(lib.RATINGS, "pv", "ratings.json")
+    if os.path.exists(pvp):
+        P = lib.load_json(pvp)
+        pr = P["places"]
+        w("## 9a. До и после просмотров Википедии\n")
+        w("Просмотры: %s, медиана 12 месячных значений на язык (CC0, bulk dumps). `rating` до: только sitelinks; после: R = 10·(0,6·PVs + 0,4·Q(sitelinks)), `crating` с местными языками. Выход: `Scripts/ratings/pv/`.\n" % (
+            P["meta"].get("pageviewsMonths")))
+        prow, bp, ap_ = [], 0, 0
+        for i, pr_ in enumerate(pairs, 1):
+            a, b = rat[pr_["hi"]]["rating"] > rat[pr_["lo"]]["rating"], pr[pr_["hi"]]["rating"] > pr[pr_["lo"]]["rating"]
+            bp += a
+            ap_ += b
+            prow.append([i, nm(pr_["hi"]), nm(pr_["lo"]), "%s / %s" % (fmt(rat[pr_["hi"]]["rating"]), fmt(rat[pr_["lo"]]["rating"])),
+                         "%s / %s" % (fmt(pr[pr_["hi"]]["rating"]), fmt(pr[pr_["lo"]]["rating"])), "PASS" if a else "FAIL", "PASS" if b else "FAIL"])
+        w(md(prow, ["№", "Выше", "Ниже", "rating до", "rating после", "до", "после"]))
+        w("\n**Контрольные пары: до %d из 40, после %d из 40.**\n" % (bp, ap_))
+        ex = [("wd:Q627508", "Hoverla"), ("wd:Q8703", "Gatwick"), ("wd:Q8691", "Heathrow"), ("wd:Q131633", "Hallstatt"), ("wd:Q648902", "Lake Bled")]
+        w(md([[n, fmt(rat[i]["rating"]), fmt(pr[i]["rating"]), fmt(rat[i]["crating"]), fmt(pr[i]["crating"]), "%.2f" % rat[i]["confidence"], "%.2f" % pr[i]["confidence"]] for i, n in ex],
+             ["Место", "rating до", "rating после", "crating до", "crating после", "conf до", "conf после"]))
+        top = lambda d: sorted(places, key=lambda p: (-d[p["id"]]["rating"], -(p.get("pop") or 0), p["id"]))[:15]
+        w("\nГлобальный топ-15 после просмотров: %s.\n" % "; ".join("%s %s" % (nm(p["id"]), fmt(pr[p["id"]]["rating"])) for p in top(pr)))
+        for label, f in (("города и столицы", lambda p: p["subtype"] in ("city", "capital")), ("достопримечательности (Landmarks)", lambda p: bd[p["id"]]["family"] == "attraction"),
+                         ("аэропорты", lambda p: p["subtype"] == "airport")):
+            ids = [p["id"] for p in places if f(p)]
+            w("- %s: средний rating до %.2f, после %.2f; доля >= 8: до %.1f%%, после %.1f%%." % (
+                label, statistics.mean(rat[i]["rating"] for i in ids), statistics.mean(pr[i]["rating"] for i in ids),
+                100.0 * sum(rat[i]["rating"] >= 8 for i in ids) / len(ids), 100.0 * sum(pr[i]["rating"] >= 8 for i in ids) / len(ids)))
+        w("")
     notes = os.path.join(lib.HERE, "report_notes.md")
     if os.path.exists(notes):
         w(open(notes, encoding="utf-8").read())

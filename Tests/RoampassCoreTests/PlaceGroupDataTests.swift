@@ -9,7 +9,8 @@ struct PlaceGroupDataTests {
     // The lower bound of 50 is far below those numbers: it only guards against an empty or collapsed group.
     @Test func everyPlaceHasExactlyOneGroupAndGroupsPartitionTheFeaturedSet() throws {
         let c = try CatalogDataTests.load()
-        let live = c.places.filter { !$0.retired }
+        // Country-only places (Russian, Saudi holy sites) are not listed in Global, so they are outside these Global comparisons.
+        let live = c.places.filter { !$0.retired && !$0.isCountryOnly }
         let all = Set(Interest.allCases)
         // No interests: the five base groups partition the base-featured set.
         var perGroup: [PlaceGroup: Int] = [:]

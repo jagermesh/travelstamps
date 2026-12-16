@@ -60,7 +60,7 @@ struct AwardsTests {
         #expect(r.map(\.series) == [.places, .checkIns, .countries, .continents, .firsts, .curiosity]
                 + Array(repeating: AwardSeries.interest, count: Interest.awardInterests.count))
         #expect(r.compactMap(\.interest) == Interest.awardInterests)
-        #expect(AwardSeries.allCases == [.places, .checkIns, .countries, .continents, .firsts, .curiosity, .interest, .supporter])
+        #expect(AwardSeries.allCases == [.places, .checkIns, .countries, .continents, .firsts, .curiosity, .interest, .collection, .supporter])
         #expect(r.allSatisfy { $0.earned.isEmpty })
         let next = r.map(\.next)
         // The catalog has one country, so only the completion medal exists for countries; no interest has a place, so
@@ -69,7 +69,7 @@ struct AwardsTests {
         #expect(next.dropFirst(6).allSatisfy { $0 == nil })
         #expect(next.allSatisfy { $0?.earnedAt == nil })
         #expect(next.prefix(6).map { $0?.progress.current } == Array(repeating: 0, count: 6))
-        #expect(next.prefix(6).map { $0?.progress.target } == [1, 1, 1, 6, 1, 21])
+        #expect(next.prefix(6).map { $0?.progress.target } == [1, 1, 1, 6, 1, 23])
     }
 
     // MARK: Places

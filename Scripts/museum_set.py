@@ -126,7 +126,13 @@ def retype(places):
         if p["id"][3:] in SELECTED and p["kind"] == "landmark" and p["subtype"] in ("landmark", "monument", "tourist_attraction"):
             p["subtype"] = "museum"
             n += 1
-    print(f"  museum subtype set on {n} existing places", file=sys.stderr)
+    t = 0
+    for p in places:  # every museum-subtype place (also those typed by the UNESCO layout) carries the `museums` tag
+        if p["subtype"] == "museum" and "museums" not in p.get("interests", []):
+            tags = set(p.get("interests", [])) | {"museums"}
+            p["interests"] = [i for i in bc.INTEREST_ORDER if i in tags]
+            t += 1
+    print(f"  museum subtype set on {n} existing places, tag added to {t}", file=sys.stderr)
     return n
 
 

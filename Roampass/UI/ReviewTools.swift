@@ -93,7 +93,7 @@ struct ReviewFlagsSettingsSection: View {
     private let flags = ReviewFlags.shared
 
     var body: some View {
-        Section("Review flags") {
+        SectionCard(title: "Review flags") {
             LabeledContent("Flagged places", value: "\(flags.count)")
             if flags.saveFailed {
                 Text("Could not save the flags file.").font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)

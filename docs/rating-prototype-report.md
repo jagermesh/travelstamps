@@ -1,50 +1,52 @@
 # Прототип рейтинга (этап 1): отчёт для ревью владельца
 
+Не используется приложением. Отбор мест идёт по ai_featured (docs/architecture.md, Featured places); отчёт и Scripts/rating/ только исторические.
+
 Статус: **офлайн-прототип, ничего не применено**. `catalog.json`, `details.json`, `geo.json`, приложение и существующие скрипты не изменены. Спецификация: `docs/catalog-algorithms-final.md` (разделы 3-5, 7, ревизия 2). Все числа ниже посчитаны скриптами `Scripts/rating/` по снимку входов.
 
 ## Снимок входов
 
 | Параметр | Значение |
 | --- | --- |
-| catalog.json sha256 | `4d4ebcc7b838576d27880135048123867f35cfca32f08e687b76391543dda0a4` |
-| details.json sha256 | `de90f785dba69228c46b5c7b55ecf6bda484454aaf1351f1b368b45f1213b765` |
-| мест в снимке | 19938 |
-| дата входных сигналов (Wikidata) | 2026-12-14 |
-| версия конфига / референса | stage1-wikidata-v1 / v1 (заморожен на том же снимке) |
+| catalog.json sha256 | `cc80b163f5eee287918a61a9a61f28f1e33e8d46a0a0acf3b3ceccc3397ea7d6` |
+| details.json sha256 | `e25fef5d30d9b26b4c82e157b7d91c7df5d813ac79cb289cf56b73c4651a9e0a` |
+| мест в снимке | 19933 |
+| дата входных сигналов (Wikidata) | 2026-12-15 |
+| версия конфига / референса | stage1-wikidata-v2-tuned / v1 (заморожен на том же снимке) |
 | источники | только Wikidata (CC0, SPARQL) плюс поля catalog/details; просмотры Википедии не используются |
 | сигналы собраны полностью | да |
 | overrides.json применён | нет (файла нет) |
 
 ## 1. Покрытие данных
 
-Покрытие по сигналам (из 19938 мест):
+Покрытие по сигналам (из 19933 мест):
 
 | Сигнал | Мест | Доля |
 | --- | --- | --- |
 | Seven Summits / восьмитысячники | 23 | 0.1% |
-| sitelinks получены | 19938 | 100.0% |
-| высота (details) | 2687 | 13.5% |
+| sitelinks получены | 19933 | 100.0% |
+| высота (details) | 6112 | 30.7% |
 | высота над уровнем моря P2044 | 235 | 1.2% |
-| высота объекта P2048 | 311 | 1.6% |
+| высота объекта P2048 | 320 | 1.6% |
 | высшая точка страны P610 | 82 | 0.4% |
 | глубина P4511 | 450 | 2.3% |
-| год основания (details) | 9265 | 46.5% |
+| год основания (details) | 11160 | 56.0% |
 | год основания P571 (Wikidata) | 148 | 0.7% |
-| длина P2043 | 100 | 0.5% |
+| длина P2043 | 101 | 0.5% |
 | заметность P2660 | 186 | 0.9% |
 | население P1082 | 3606 | 18.1% |
-| официальный сайт (details) | 8244 | 41.3% |
-| охранный статус P1435 | 3890 | 19.5% |
+| официальный сайт (details) | 11062 | 55.5% |
+| охранный статус P1435 | 3885 | 19.5% |
 | пассажиры P3872 | 248 | 1.2% |
-| площадь (details) | 7341 | 36.8% |
-| площадь P2046 (Wikidata) | 551 | 2.8% |
-| посетители (details.annualVisitors) | 466 | 2.3% |
+| площадь (details) | 10324 | 51.8% |
+| площадь P2046 (Wikidata) | 27 | 0.1% |
+| посетители (details.annualVisitors) | 765 | 3.8% |
 | посетители P1174 (Wikidata) | 765 | 3.8% |
-| статья в Wikivoyage (en) | 4557 | 22.9% |
-| статья в Wikivoyage (любой язык) | 5953 | 29.9% |
-| статья в Википедии (>=1) | 19461 | 97.6% |
+| статья в Wikivoyage (en) | 4556 | 22.9% |
+| статья в Wikivoyage (любой язык) | 5952 | 29.9% |
+| статья в Википедии (>=1) | 19457 | 97.6% |
 
-Сверка: число статей Википедии из Wikidata совпадает с `pop` каталога у 4949 из 19938 мест (расхождения: каталог собран раньше, слияния и удаления sitelinks, исключена abstract.wikipedia).
+Сверка: число статей Википедии из Wikidata совпадает с `pop` каталога у 4945 из 19933 мест (расхождения: каталог собран раньше, слияния и удаления sitelinks, исключена abstract.wikipedia).
 
 **Аэропорты: пассажиры P3872 есть у 243 из 243 (100.0%).** Порог покрытия для `skey` по спецификации 70%: выполнен.
 
@@ -53,512 +55,515 @@
 
 | Тип (family) | Мест | Средняя достоверность | Запасное значение | Покрытие сигналов |
 | --- | --- | --- | --- | --- |
-| regional_park | 5987 | 0.70 | 0 | age 64%, area 39%, sl 96%, visitors 0%, wv 96% |
-| city | 3772 | 0.78 | 11 | population 90%, sl 100%, wv 100% |
-| national_park | 3291 | 0.74 | 0 | area 81%, sl 98%, visitors 3%, wv 98% |
-| protected_other | 1395 | 0.70 | 0 | area 58%, sl 100%, visitors 8%, wv 100% |
-| world_heritage | 1085 | 0.67 | 0 | age 17%, sl 90%, visitors 4%, wv 90% |
-| museum | 724 | 0.66 | 0 | age 1%, sl 100%, visitors 41%, wv 100% |
-| attraction | 584 | 0.69 | 0 | age 67%, height 46%, sl 100%, visitors 4%, wv 100% |
-| lake | 538 | 0.86 | 0 | area 97%, depth 84%, sl 100%, wv 100% |
-| historic | 493 | 0.70 | 0 | age 55%, sl 100%, visitors 10%, wv 100% |
-| other:beach | 288 | 0.70 | 0 | length 24%, sl 100%, visitors 0%, wv 100% |
-| other:ski_resort | 244 | 0.75 | 0 | sl 100%, visitors 0%, wv 100% |
-| airport | 243 | 0.77 | 0 | passengers 100%, sl 100% |
-| mountain | 237 | 0.85 | 0 | elevation 99%, prominence 78%, sl 100%, wv 100% |
-| capital | 203 | 0.81 | 0 | population 99%, sl 100%, wv 100% |
-| other:cave | 167 | 0.69 | 0 | length 18%, sl 100%, visitors 2%, wv 100% |
-| other:theme_park | 154 | 0.73 | 0 | age 64%, area 23%, sl 100%, visitors 40%, wv 100% |
-| other:sacred_site | 146 | 0.74 | 0 | age 55%, sl 100%, visitors 3%, wv 100% |
-| other:zoo | 141 | 0.76 | 0 | age 94%, area 43%, sl 100%, visitors 26%, wv 100% |
-| other:dive_site | 100 | 0.74 | 0 | sl 100%, visitors 0%, wv 100% |
-| other:garden | 92 | 0.75 | 0 | age 87%, area 52%, sl 100%, visitors 7%, wv 100% |
-| other:lighthouse | 54 | 0.78 | 0 | age 93%, height 81%, sl 100%, visitors 2%, wv 100% |
+| regional_park | 5988 | 0.66 | 0 | age 64%, area 39%, sl 96%, visitors 0%, wv 5% |
+| city | 3772 | 0.83 | 11 | population 90%, sl 100%, wv 79% |
+| national_park | 3307 | 0.73 | 0 | area 81%, sl 98%, visitors 3%, wv 36% |
+| protected_other | 1498 | 0.63 | 0 | area 60%, sl 99%, visitors 8%, wv 15% |
+| historic | 942 | 0.66 | 0 | age 36%, sl 96%, visitors 8%, wv 26% |
+| museum | 728 | 0.70 | 0 | age 98%, sl 100%, visitors 41%, wv 3% |
+| attraction | 633 | 0.62 | 2 | age 65%, height 43%, sl 100%, visitors 5%, wv 8% |
+| lake | 538 | 0.82 | 0 | area 97%, depth 84%, sl 100%, wv 28% |
+| other:beach | 288 | 0.60 | 0 | length 24%, sl 100%, visitors 0%, wv 23% |
+| other:ski_resort | 244 | 0.68 | 0 | sl 100%, visitors 0%, wv 49% |
+| airport | 243 | 0.88 | 0 | passengers 100%, sl 100% |
+| mountain | 238 | 0.83 | 0 | elevation 99%, prominence 78%, sl 100%, wv 33% |
+| capital | 203 | 0.90 | 0 | population 99%, sl 100%, wv 100% |
+| other:historic_town | 177 | 0.52 | 28 | sl 84%, visitors 2%, wv 13% |
+| other:cave | 169 | 0.58 | 0 | length 18%, sl 100%, visitors 2%, wv 8% |
+| other:theme_park | 154 | 0.67 | 0 | age 64%, area 23%, sl 100%, visitors 40%, wv 23% |
+| world_heritage | 154 | 0.63 | 0 | age 26%, sl 88%, visitors 1%, wv 14% |
+| other:sacred_site | 146 | 0.67 | 0 | age 55%, sl 100%, visitors 3%, wv 12% |
+| other:zoo | 141 | 0.69 | 0 | age 94%, area 43%, sl 100%, visitors 26%, wv 7% |
+| other:dive_site | 100 | 0.59 | 0 | sl 100%, visitors 0%, wv 3% |
+| other:garden | 92 | 0.67 | 0 | age 87%, area 52%, sl 100%, visitors 7%, wv 4% |
+| other:cultural_landscape | 77 | 0.60 | 4 | sl 95%, visitors 1%, wv 26% |
+| other:lighthouse | 57 | 0.71 | 0 | age 91%, height 82%, sl 100%, visitors 4%, wv 2% |
+| other:industrial_heritage | 44 | 0.60 | 2 | sl 95%, visitors 0%, wv 23% |
 
 ## 2. Старый порядок (`pop`) и новый (`rating`)
 
 Старый порядок: `pop` по убыванию, затем имя и id. Новый: `rating` по убыванию, затем `pop`, затем id (спецификация 3.4). Списки стран (GB, UA, US) упорядочены по `crating` для этой страны (Home scope). Airports: `skey` (пассажиры), затем `rating`. В списки входят все места (featured и нет). Колонка «Было» это место в этом же списке по `pop`.
 
-### Global (все места) (мест в списке: 19938)
+### Global (все места) (мест в списке: 19933)
 
 | Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Moscow | RU | capital | 339 | 9.2 | 7.1 | 0.83 | 5 |
-| 2 | Ho Chi Minh City | VN | city | 258 | 9.2 | 8.9 | 0.83 | 44 |
-| 3 | Jakarta | ID | capital | 252 | 9.2 | 7.1 | 0.83 | 47 |
-| 4 | Bogotá | CO | capital | 285 | 9.1 | 7.1 | 0.83 | 23 |
-| 5 | Saint Petersburg | RU | city | 273 | 9.1 | 9.4 | 0.83 | 33 |
-| 6 | Mount Everest | CN,NP | mountain | 238 | 9.1 | 10.0 | 0.88 | 63 |
-| 7 | Dubai | AE | city | 219 | 9.1 | 8.2 | 0.83 | 90 |
-| 8 | Kuala Lumpur | MY | capital | 214 | 9.1 | 7.4 | 0.83 | 99 |
-| 9 | Melbourne | AU | city | 211 | 9.1 | 8.6 | 0.83 | 103 |
-| 10 | Hanoi | VN | capital | 203 | 9.1 | 7.1 | 0.83 | 117 |
-| 11 | Addis Ababa | ET | capital | 200 | 9.1 | 7.0 | 0.83 | 122 |
-| 12 | Lake Baikal | RU | lake | 187 | 9.1 | 9.2 | 0.88 | 162 |
-| 13 | İzmir | TR | city | 165 | 9.1 | 9.4 | 0.83 | 235 |
-| 14 | Chennai | IN | city | 163 | 9.1 | 9.3 | 0.83 | 249 |
-| 15 | Lake Tanganyika | BI,CD | lake | 151 | 9.1 | 7.4 | 0.88 | 318 |
-| 16 | Hyderabad | IN | city | 149 | 9.1 | 9.3 | 0.83 | 335 |
-| 17 | London | GB | capital | 357 | 9.0 | 7.0 | 0.81 | 2 |
-| 18 | Rome | IT | capital | 344 | 9.0 | 7.0 | 0.83 | 4 |
-| 19 | Berlin | DE | capital | 334 | 9.0 | 7.0 | 0.83 | 6 |
-| 20 | Singapore | SG | capital | 333 | 9.0 | 7.0 | 0.81 | 7 |
-| 21 | Madrid | ES | capital | 307 | 9.0 | 7.0 | 0.83 | 11 |
-| 22 | Tokyo | JP | capital | 305 | 9.0 | 7.0 | 0.81 | 12 |
-| 23 | Hong Kong | CN | city | 304 | 9.0 | 9.4 | 0.80 | 13 |
-| 24 | Rio de Janeiro | BR | city | 303 | 9.0 | 9.0 | 0.80 | 14 |
-| 25 | Istanbul | TR | city | 290 | 9.0 | 9.3 | 0.80 | 19 |
-| 26 | Sydney | AU | city | 267 | 9.0 | 8.1 | 0.80 | 36 |
-| 27 | Cairo | EG | city | 262 | 9.0 | 9.1 | 0.80 | 38 |
-| 28 | São Paulo | BR | city | 256 | 9.0 | 9.0 | 0.80 | 45 |
-| 29 | Ankara | TR | capital | 245 | 9.0 | 7.0 | 0.81 | 52 |
-| 30 | Damascus | SY | city | 243 | 9.0 | 8.7 | 0.83 | 54 |
+| 1 | Lake Baikal | RU | lake | 187 | 9.7 | 9.5 | 0.95 | 162 |
+| 2 | Lake Tanganyika | BI,CD | lake | 151 | 9.7 | 7.7 | 0.95 | 318 |
+| 3 | Mount Everest | CN,NP | mountain | 238 | 9.5 | 10.0 | 0.95 | 63 |
+| 4 | Titicaca | BO,PE | lake | 133 | 9.5 | 8.3 | 0.95 | 450 |
+| 5 | Issyk-Kul | KG | lake | 88 | 9.5 | 7.9 | 0.95 | 1063 |
+| 6 | Mount Kilimanjaro | TZ | mountain | 188 | 9.3 | 8.0 | 0.95 | 158 |
+| 7 | Aconcagua | AR | mountain | 113 | 9.3 | 9.8 | 0.95 | 615 |
+| 8 | Lake Ontario | CA,US | lake | 109 | 9.3 | 9.2 | 0.95 | 664 |
+| 9 | Kanchenjunga | IN,NP | mountain | 104 | 9.3 | 9.3 | 0.95 | 734 |
+| 10 | London Heathrow Airport | GB | airport | 98 | 9.3 | 8.4 | 0.93 | 845 |
+| 11 | Dubai International Airport | AE | airport | 78 | 9.3 | 7.8 | 0.93 | 1344 |
+| 12 | Hartsfield–Jackson Atlanta International Airport | US | airport | 71 | 9.3 | 9.4 | 0.93 | 1588 |
+| 13 | Mont Blanc | FR,IT | mountain | 128 | 9.2 | 9.8 | 0.95 | 489 |
+| 14 | Byblos | LB | archaeological_site | 85 | 9.2 | 8.0 | 0.82 | 1149 |
+| 15 | Assur | IQ | archaeological_site | 81 | 9.2 | 8.6 | 0.82 | 1257 |
+| 16 | Tokyo International Airport | JP | airport | 73 | 9.2 | 8.6 | 0.93 | 1538 |
+| 17 | Yellowstone National Park | US | national_park | 117 | 9.1 | 10.0 | 0.93 | 590 |
+| 18 | Yosemite National Park | US | national_park | 87 | 9.1 | 10.0 | 0.97 | 1112 |
+| 19 | Lake Toba | ID | lake | 78 | 9.1 | 7.7 | 0.95 | 1356 |
+| 20 | O'Hare International Airport | US | airport | 67 | 9.1 | 9.1 | 0.93 | 1778 |
+| 21 | Shanghai Pudong International Airport | CN | airport | 66 | 9.1 | 9.3 | 0.93 | 1831 |
+| 22 | Istanbul Airport | TR | airport | 63 | 9.1 | 8.1 | 0.93 | 1951 |
+| 23 | Dallas/Fort Worth International Airport | US | airport | 55 | 9.1 | 9.1 | 0.93 | 2419 |
+| 24 | Amsterdam Schiphol Airport | NL | airport | 94 | 9.0 | 7.0 | 0.93 | 918 |
+| 25 | Banff National Park | CA | national_park | 71 | 9.0 | 10.0 | 0.93 | 1576 |
+| 26 | Los Angeles International Airport | US | airport | 68 | 9.0 | 8.9 | 0.93 | 1724 |
+| 27 | Indira Gandhi International Airport | IN | airport | 66 | 9.0 | 8.0 | 0.93 | 1805 |
+| 28 | Khövsgöl Lake | MN | lake | 63 | 9.0 | 8.2 | 0.95 | 1954 |
+| 29 | Olympic National Park | US | national_park | 57 | 9.0 | 10.0 | 0.97 | 2326 |
+| 30 | Denver International Airport | US | airport | 53 | 9.0 | 8.9 | 0.93 | 2583 |
 
-Общих мест в старом и новом топ-30: 11 из 30. Вышли из старого топ-30 (было): Paris (1); Vatican City (3); New York City (8); Monaco (9); Beijing (10); Jerusalem (15); Washington, D.C. (16); Vienna (17); Helsinki (18); Athens (20); Warsaw (21); Amsterdam (22); Edirne (24); Chicago (25); Los Angeles (26).
+Общих мест в старом и новом топ-30: 0 из 30. Вышли из старого топ-30 (было): Paris (1); London (2); Vatican City (3); Rome (4); Moscow (5); Berlin (6); Singapore (7); New York City (8); Monaco (9); Beijing (10); Madrid (11); Tokyo (12); Hong Kong (13); Rio de Janeiro (14); Jerusalem (15).
 
-### GB (Home, по crating) (мест в списке: 308)
+### GB (Home, по crating) (мест в списке: 307)
 
 | Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Cairngorms National Park | GB | national_park | 32 | 7.4 | 9.0 | 0.75 | 131 |
-| 2 | Loch Lomond and The Trossachs National Park | GB | national_park | 28 | 7.2 | 8.7 | 0.75 | 150 |
-| 3 | Birmingham | GB | city | 164 | 8.5 | 8.6 | 0.77 | 5 |
-| 4 | Giant's Causeway | GB | world_heritage | 75 | 8.1 | 8.6 | 0.67 | 26 |
-| 5 | Stonehenge | GB | monument | 136 | 7.6 | 8.5 | 0.73 | 9 |
-| 6 | Bannau Brycheiniog National Park | GB | national_park | 26 | 7.1 | 8.4 | 0.75 | 162 |
-| 7 | Cardiff | GB | city | 164 | 8.4 | 8.3 | 0.80 | 6 |
-| 8 | Jurassic Coast | GB | world_heritage | 44 | 7.8 | 8.3 | 0.67 | 77 |
-| 9 | New Lanark | GB | world_heritage | 42 | 7.8 | 8.3 | 0.67 | 82 |
-| 10 | Belfast | GB | city | 164 | 8.4 | 8.2 | 0.80 | 4 |
-| 11 | Ben Nevis | GB | mountain | 78 | 7.1 | 8.2 | 0.88 | 21 |
-| 12 | London Heathrow Airport | GB | airport | 98 | 8.6 | 8.1 | 0.81 | 13 |
-| 13 | Saltaire | GB | world_heritage | 37 | 7.7 | 8.1 | 0.67 | 100 |
-| 14 | Pembrokeshire Coast National Park | GB | national_park | 25 | 7.0 | 8.0 | 0.75 | 170 |
-| 15 | Northumberland National Park | GB | national_park | 25 | 7.0 | 8.0 | 0.75 | 168 |
-| 16 | Edinburgh | GB | city | 192 | 8.3 | 7.9 | 0.77 | 3 |
-| 17 | Loch Ness | GB | lake | 80 | 7.5 | 7.9 | 0.88 | 20 |
-| 18 | Grytviken | AR,GB | city | 59 | 8.2 | 7.7 | 0.70 | 39 |
-| 19 | Eryri National Park | GB | national_park | 18 | 6.9 | 7.6 | 0.75 | 211 |
-| 20 | Lake District | GB | world_heritage | 60 | 7.3 | 7.5 | 0.75 | 36 |
-| 21 | Loch Lomond | GB | lake | 55 | 7.3 | 7.5 | 0.88 | 45 |
-| 22 | Old and New Towns of Edinburgh | GB | world_heritage | 0 | 7.3 | 7.5 | 0.51 | 307 |
-| 23 | Canterbury Cathedral, St Augustine's Abbey, and St Martin's Church | GB | world_heritage | 0 | 7.3 | 7.5 | 0.51 | 304 |
-| 24 | Studley Royal Park including the Ruins of Fountains Abbey | GB | world_heritage | 0 | 7.3 | 7.5 | 0.51 | 308 |
-| 25 | Maritime Greenwich | GB | world_heritage | 0 | 7.3 | 7.5 | 0.51 | 306 |
-| 26 | British Museum | GB | museum | 110 | 5.5 | 7.4 | 0.70 | 12 |
-| 27 | Antonine Wall | GB | archaeological_site | 52 | 5.7 | 7.4 | 0.67 | 53 |
-| 28 | York | GB | city | 129 | 8.0 | 7.3 | 0.77 | 10 |
-| 29 | New Forest | GB | national_park | 33 | 6.8 | 7.2 | 0.67 | 124 |
-| 30 | The Broads | GB | national_park | 25 | 6.8 | 7.2 | 0.75 | 173 |
+| 1 | Cairngorms National Park | GB | national_park | 32 | 8.2 | 9.4 | 0.82 | 130 |
+| 2 | Loch Lomond and The Trossachs National Park | GB | national_park | 28 | 8.0 | 9.1 | 0.82 | 149 |
+| 3 | Stonehenge | GB | monument | 136 | 8.4 | 8.9 | 0.80 | 9 |
+| 4 | British Museum | GB | museum | 110 | 8.4 | 8.9 | 0.76 | 12 |
+| 5 | Antonine Wall | GB | archaeological_site | 52 | 8.3 | 8.8 | 0.60 | 52 |
+| 6 | Bannau Brycheiniog National Park | GB | national_park | 26 | 7.9 | 8.8 | 0.82 | 161 |
+| 7 | Tower of London | GB | castle | 88 | 8.2 | 8.6 | 0.77 | 17 |
+| 8 | Northumberland National Park | GB | national_park | 25 | 7.8 | 8.6 | 0.82 | 167 |
+| 9 | Canterbury Cathedral, St Augustine's Abbey, and St Martin's Church | GB | temple | 0 | 8.2 | 8.6 | 0.49 | 303 |
+| 10 | Studley Royal Park including the Ruins of Fountains Abbey | GB | temple | 0 | 8.2 | 8.6 | 0.49 | 307 |
+| 11 | London Heathrow Airport | GB | airport | 98 | 9.3 | 8.4 | 0.93 | 13 |
+| 12 | Ben Nevis | GB | mountain | 78 | 7.3 | 8.3 | 0.95 | 21 |
+| 13 | National Portrait Gallery | GB | museum | 48 | 7.5 | 8.3 | 0.73 | 63 |
+| 14 | Ashmolean Museum | GB | museum | 46 | 7.5 | 8.3 | 0.66 | 67 |
+| 15 | Castles and Town Walls of King Edward in Gwynedd | GB | castle | 41 | 8.1 | 8.3 | 0.60 | 84 |
+| 16 | Loch Ness | GB | lake | 80 | 7.9 | 8.1 | 0.95 | 20 |
+| 17 | Giant's Causeway | GB | nature_reserve | 75 | 7.4 | 8.1 | 0.66 | 26 |
+| 18 | The Shard | GB | skyscraper | 61 | 7.0 | 8.1 | 0.60 | 33 |
+| 19 | Heart of Neolithic Orkney | GB | archaeological_site | 33 | 8.0 | 8.1 | 0.60 | 118 |
+| 20 | Birmingham | GB | city | 164 | 7.2 | 8.0 | 0.87 | 5 |
+| 21 | National Gallery | GB | museum | 71 | 7.4 | 8.0 | 0.76 | 30 |
+| 22 | Victoria and Albert Museum | GB | museum | 61 | 7.4 | 8.0 | 0.76 | 34 |
+| 23 | Natural History Museum | GB | museum | 56 | 7.4 | 8.0 | 0.76 | 42 |
+| 24 | New Forest | GB | national_park | 33 | 7.7 | 8.0 | 0.71 | 123 |
+| 25 | Pembrokeshire Coast National Park | GB | national_park | 25 | 7.7 | 8.0 | 0.82 | 169 |
+| 26 | Eryri National Park | GB | national_park | 18 | 7.7 | 8.0 | 0.82 | 210 |
+| 27 | Big Ben | GB | tower | 88 | 6.9 | 7.9 | 0.71 | 16 |
+| 28 | Silbury Hill | GB | monument | 28 | 6.9 | 7.9 | 0.60 | 153 |
+| 29 | New Lanark | GB | industrial_heritage | 42 | 8.0 | 7.8 | 0.77 | 81 |
+| 30 | Stonehenge, Avebury and Associated Sites | GB | archaeological_site | 17 | 7.6 | 7.8 | 0.60 | 217 |
 
-Общих мест в старом и новом топ-30: 11 из 30. Вышли из старого топ-30 (было): London (1); Gibraltar (2); Oxford (7); Cambridge (8); Bath (11); Buckingham Palace (14); Westminster Abbey (15); Big Ben (16); Tower of London (17); Tower Bridge (18); Windsor Castle (19); London Bridge (22); London Eye (23); Adamstown (24); Cockburn Town (25).
+Общих мест в старом и новом топ-30: 10 из 30. Вышли из старого топ-30 (было): London (1); Gibraltar (2); Edinburgh (3); Belfast (4); Cardiff (6); Oxford (7); Cambridge (8); York (10); Bath (11); Buckingham Palace (14); Westminster Abbey (15); Tower Bridge (18); Windsor Castle (19); London Bridge (22); London Eye (23).
 
 ### UA (Home, по crating) (мест в списке: 169)
 
 | Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Kharkiv | UA | city | 172 | 8.7 | 9.0 | 0.80 | 4 |
-| 2 | Odesa | UA | city | 177 | 8.6 | 8.7 | 0.80 | 3 |
-| 3 | Dnipro | UA | city | 146 | 8.6 | 8.7 | 0.80 | 6 |
-| 4 | Lviv | UA | city | 178 | 8.6 | 8.6 | 0.80 | 2 |
-| 5 | Donetsk | UA | city | 149 | 8.6 | 8.6 | 0.80 | 5 |
-| 6 | Uzhanskyi National Nature Park | UA | national_park | 26 | 5.5 | 8.5 | 0.75 | 78 |
-| 7 | Zaporizhzhia | UA | city | 125 | 8.5 | 8.3 | 0.80 | 9 |
-| 8 | Simferopol | UA | city | 125 | 8.5 | 8.2 | 0.83 | 8 |
-| 9 | Mykolaiv | UA | city | 100 | 8.4 | 8.0 | 0.80 | 18 |
-| 10 | Synevyr National Nature Park | UA | national_park | 19 | 5.0 | 8.0 | 0.75 | 98 |
-| 11 | Chernobyl | UA | archaeological_site | 106 | 7.6 | 7.9 | 0.59 | 12 |
-| 12 | National Nature Park Skole Beskids | UA | national_park | 15 | 4.9 | 7.9 | 0.75 | 117 |
-| 13 | Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe | AL,AT | world_heritage | 57 | 8.0 | 7.8 | 0.67 | 41 |
-| 14 | Hutsulshchyna National Nature Park | UA | national_park | 12 | 4.8 | 7.8 | 0.75 | 131 |
-| 15 | Luhansk | RU,UA | city | 125 | 8.3 | 7.7 | 0.77 | 7 |
-| 16 | Kherson | UA | city | 120 | 8.3 | 7.7 | 0.80 | 10 |
-| 17 | Vinnytsia | UA | city | 103 | 8.3 | 7.7 | 0.80 | 16 |
-| 18 | Yavoriv National Nature Park | UA | national_park | 18 | 4.6 | 7.6 | 0.75 | 104 |
-| 19 | Cheremosh National Nature Park | UA | national_park | 14 | 4.6 | 7.6 | 0.75 | 120 |
-| 20 | National Nature Park Charming Harbor | UA | national_park | 14 | 4.6 | 7.6 | 0.75 | 123 |
-| 21 | Wooden Tserkvas of the Carpathian Region in Poland and Ukraine | PL,UA | world_heritage | 46 | 7.9 | 7.4 | 0.67 | 45 |
-| 22 | Zhytomyr | UA | city | 105 | 8.2 | 7.1 | 0.80 | 15 |
-| 23 | Poltava | UA | city | 105 | 8.2 | 7.1 | 0.80 | 14 |
-| 24 | Chernivtsi | UA | city | 105 | 8.2 | 7.1 | 0.80 | 13 |
-| 25 | Ivano-Frankivsk | UA | city | 98 | 8.2 | 7.1 | 0.80 | 21 |
-| 26 | Cherkasy | UA | city | 98 | 8.2 | 7.1 | 0.80 | 20 |
-| 27 | Rivne | UA | city | 96 | 8.2 | 7.1 | 0.80 | 24 |
-| 28 | Khmelnytskyi | UA | city | 94 | 8.2 | 7.1 | 0.80 | 26 |
-| 29 | Chersonesus | UA | archaeological_site | 65 | 6.4 | 7.0 | 0.75 | 37 |
-| 30 | Arabat Spit | UA | beach | 41 | 6.5 | 7.0 | 0.78 | 50 |
+| 1 | Podilski Tovtry National Park | UA | national_park | 26 | 6.8 | 9.2 | 0.71 | 77 |
+| 2 | Carpathian National Nature Park | UA | national_park | 28 | 6.4 | 8.9 | 0.71 | 72 |
+| 3 | Azov-Syvash National Nature Park | UA | national_park | 24 | 6.3 | 8.7 | 0.71 | 79 |
+| 4 | Shatsk National Natural Park | UA | national_park | 20 | 6.3 | 8.7 | 0.60 | 95 |
+| 5 | Wooden Tserkvas of the Carpathian Region in Poland and Ukraine | PL,UA | cathedral | 46 | 8.7 | 8.6 | 0.71 | 45 |
+| 6 | Uzhanskyi National Nature Park | UA | national_park | 26 | 6.1 | 8.4 | 0.82 | 78 |
+| 7 | Oleshky Sands National Nature Park | UA | national_park | 11 | 6.1 | 8.4 | 0.60 | 150 |
+| 8 | Kharkiv | UA | city | 172 | 7.4 | 8.3 | 0.90 | 4 |
+| 9 | Chernobyl | UA | archaeological_site | 106 | 8.5 | 8.2 | 0.60 | 12 |
+| 10 | Azov National Nature Park | UA | national_park | 12 | 6.0 | 8.2 | 0.71 | 129 |
+| 11 | Upper Pobuzhia National Nature Park | UA | national_park | 10 | 6.0 | 8.2 | 0.60 | 159 |
+| 12 | National Nature Park Holy Mountains | UA | national_park | 18 | 5.9 | 8.1 | 0.71 | 102 |
+| 13 | Odesa | UA | city | 177 | 7.2 | 8.0 | 0.90 | 3 |
+| 14 | Dnipro | UA | city | 146 | 7.2 | 8.0 | 0.90 | 6 |
+| 15 | Lviv | UA | city | 178 | 7.2 | 7.9 | 0.90 | 2 |
+| 16 | Donetsk | UA | city | 149 | 7.2 | 7.9 | 0.90 | 5 |
+| 17 | Danube Delta | RO,UA | nature_reserve | 68 | 7.9 | 7.9 | 0.80 | 35 |
+| 18 | National Nature Park Prypiat-Stokhid | UA | national_park | 14 | 5.8 | 7.9 | 0.71 | 124 |
+| 19 | Kyiv: Saint-Sophia Cathedral and Related Monastic Buildings, Kyiv-Pechersk Lavra | UA | temple | 0 | 8.2 | 7.9 | 0.49 | 169 |
+| 20 | Tuzly Lagoons National Nature Park | UA | national_park | 16 | 5.7 | 7.7 | 0.71 | 110 |
+| 21 | Zaporizhzhia | UA | city | 125 | 7.1 | 7.6 | 0.90 | 9 |
+| 22 | Lower Dnieper National Nature Park | UA | national_park | 6 | 5.7 | 7.6 | 0.60 | 162 |
+| 23 | Kuialnyk National Nature Park | UA | national_park | 5 | 5.7 | 7.6 | 0.60 | 165 |
+| 24 | Kreminna Woods National Nature Park | UA | national_park | 5 | 5.7 | 7.6 | 0.60 | 164 |
+| 25 | Simferopol | UA | city | 125 | 6.9 | 7.3 | 0.93 | 8 |
+| 26 | Mykolaiv | UA | city | 100 | 6.9 | 7.3 | 0.90 | 18 |
+| 27 | Hoverla | UA | mountain | 59 | 6.6 | 7.3 | 0.84 | 40 |
+| 28 | Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe | AL,AT | nature_reserve | 57 | 7.4 | 7.3 | 0.80 | 41 |
+| 29 | Arabat Spit | UA | beach | 41 | 7.0 | 7.3 | 0.81 | 50 |
+| 30 | Odesa Fine Arts Museum | UA | museum | 24 | 5.8 | 7.2 | 0.66 | 84 |
 
-Общих мест в старом и новом топ-30: 19 из 30. Вышли из старого топ-30 (было): Kyiv (1); Chernihiv (11); Uzhhorod (17); Ternopil (19); Lutsk (22); Kropyvnytskyi (23); Sumy (25); Feodosiia (27); Pripyat (28); Bakhchysarai (29); Yevpatoriya (30).
+Общих мест в старом и новом топ-30: 9 из 30. Вышли из старого топ-30 (было): Kyiv (1); Luhansk (7); Kherson (10); Chernihiv (11); Chernivtsi (13); Poltava (14); Zhytomyr (15); Vinnytsia (16); Uzhhorod (17); Ternopil (19); Cherkasy (20); Ivano-Frankivsk (21); Lutsk (22); Kropyvnytskyi (23); Rivne (24).
 
 ### US (Home, по crating) (мест в списке: 4714)
 
 | Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Yellowstone National Park | US | national_park | 117 | 8.6 | 10.0 | 0.88 | 71 |
-| 2 | Yosemite National Park | US | national_park | 87 | 8.7 | 10.0 | 0.92 | 88 |
-| 3 | Olympic National Park | US | national_park | 57 | 8.6 | 10.0 | 0.92 | 123 |
-| 4 | Great Smoky Mountains National Park | US | national_park | 51 | 8.5 | 9.8 | 0.92 | 143 |
-| 5 | Grand Canyon National Park | US | national_park | 63 | 8.4 | 9.7 | 0.88 | 110 |
-| 6 | Glacier National Park | US | national_park | 58 | 8.4 | 9.7 | 0.90 | 119 |
-| 7 | Death Valley National Park | US | national_park | 56 | 8.1 | 9.4 | 0.90 | 125 |
-| 8 | Joshua Tree National Park | US | national_park | 44 | 8.1 | 9.4 | 0.90 | 173 |
-| 9 | Denali | US | mountain | 100 | 7.4 | 9.3 | 0.88 | 79 |
-| 10 | New York City | US | city | 326 | 8.8 | 9.2 | 0.77 | 1 |
-| 11 | Los Angeles | US | city | 280 | 8.8 | 9.2 | 0.77 | 4 |
-| 12 | Grand Teton National Park | US | national_park | 54 | 8.0 | 9.2 | 0.88 | 132 |
-| 13 | Hartsfield–Jackson Atlanta International Airport | US | airport | 71 | 8.7 | 9.1 | 0.81 | 101 |
-| 14 | Chicago | US | city | 280 | 8.7 | 9.0 | 0.77 | 3 |
-| 15 | Houston | US | city | 192 | 8.7 | 9.0 | 0.77 | 12 |
-| 16 | Everglades National Park | US | national_park | 72 | 7.9 | 9.0 | 0.88 | 99 |
-| 17 | Zion National Park | US | national_park | 58 | 7.9 | 9.0 | 0.88 | 122 |
-| 18 | Rocky Mountain National Park | US | national_park | 44 | 7.9 | 9.0 | 0.88 | 175 |
-| 19 | Lake Ontario | CA,US | lake | 109 | 8.8 | 8.9 | 0.88 | 75 |
-| 20 | O'Hare International Airport | US | airport | 67 | 8.5 | 8.8 | 0.81 | 107 |
-| 21 | Dallas/Fort Worth International Airport | US | airport | 55 | 8.5 | 8.8 | 0.81 | 126 |
-| 22 | Shenandoah National Park | US | national_park | 35 | 7.6 | 8.7 | 0.88 | 250 |
-| 23 | Philadelphia | US | city | 206 | 8.6 | 8.6 | 0.77 | 8 |
-| 24 | Phoenix | US | city | 181 | 8.6 | 8.6 | 0.77 | 14 |
-| 25 | Dallas | US | city | 177 | 8.6 | 8.6 | 0.77 | 16 |
-| 26 | San Diego | US | city | 164 | 8.6 | 8.6 | 0.77 | 20 |
-| 27 | San Antonio | US | city | 151 | 8.6 | 8.6 | 0.77 | 26 |
-| 28 | Manhattan | US | city | 139 | 8.6 | 8.6 | 0.77 | 35 |
-| 29 | Raleigh | US | city | 137 | 8.6 | 8.6 | 0.83 | 39 |
-| 30 | Queens | US | city | 107 | 8.6 | 8.6 | 0.77 | 77 |
+| 1 | Yellowstone National Park | US | national_park | 117 | 9.1 | 10.0 | 0.93 | 71 |
+| 2 | Denali | US | mountain | 100 | 8.9 | 10.0 | 0.86 | 79 |
+| 3 | Yosemite National Park | US | national_park | 87 | 9.1 | 10.0 | 0.97 | 88 |
+| 4 | Grand Canyon National Park | US | national_park | 63 | 8.9 | 10.0 | 0.93 | 110 |
+| 5 | Olympic National Park | US | national_park | 57 | 9.0 | 10.0 | 0.97 | 123 |
+| 6 | Great Smoky Mountains National Park | US | national_park | 51 | 8.9 | 10.0 | 0.97 | 143 |
+| 7 | Glacier National Park | US | national_park | 58 | 8.8 | 9.9 | 0.95 | 119 |
+| 8 | Death Valley National Park | US | national_park | 56 | 8.6 | 9.7 | 0.95 | 125 |
+| 9 | Grand Teton National Park | US | national_park | 54 | 8.5 | 9.5 | 0.93 | 132 |
+| 10 | Joshua Tree National Park | US | national_park | 44 | 8.5 | 9.5 | 0.95 | 173 |
+| 11 | Hartsfield–Jackson Atlanta International Airport | US | airport | 71 | 9.3 | 9.4 | 0.93 | 101 |
+| 12 | Everglades National Park | US | national_park | 72 | 8.4 | 9.3 | 0.93 | 99 |
+| 13 | Zion National Park | US | national_park | 58 | 8.4 | 9.3 | 0.93 | 122 |
+| 14 | Lake Ontario | CA,US | lake | 109 | 9.3 | 9.2 | 0.95 | 75 |
+| 15 | Rocky Mountain National Park | US | national_park | 44 | 8.3 | 9.2 | 0.93 | 175 |
+| 16 | Waterton-Glacier International Peace Park | CA,US | national_park | 39 | 8.3 | 9.2 | 0.82 | 215 |
+| 17 | O'Hare International Airport | US | airport | 67 | 9.1 | 9.1 | 0.93 | 107 |
+| 18 | Dallas/Fort Worth International Airport | US | airport | 55 | 9.1 | 9.1 | 0.93 | 126 |
+| 19 | Los Angeles International Airport | US | airport | 68 | 9.0 | 8.9 | 0.93 | 105 |
+| 20 | Denver International Airport | US | airport | 53 | 9.0 | 8.9 | 0.93 | 136 |
+| 21 | Shenandoah National Park | US | national_park | 35 | 8.0 | 8.9 | 0.93 | 250 |
+| 22 | Aspen | US | ski_resort | 81 | 8.8 | 8.8 | 0.81 | 92 |
+| 23 | Smithsonian Institution | US | museum | 70 | 7.9 | 8.7 | 0.73 | 102 |
+| 24 | Lake Tahoe | US | lake | 61 | 8.7 | 8.7 | 0.95 | 114 |
+| 25 | Walt Disney World Resort | US | theme_park | 57 | 8.3 | 8.7 | 0.84 | 124 |
+| 26 | Hawaiʻi Volcanoes National Park | US | national_park | 55 | 7.9 | 8.7 | 0.93 | 128 |
+| 27 | Badlands National Park | US | national_park | 42 | 7.9 | 8.7 | 0.93 | 188 |
+| 28 | Mount Rainier National Park | US | national_park | 40 | 7.9 | 8.7 | 0.89 | 206 |
+| 29 | New York City | US | city | 326 | 7.6 | 8.6 | 0.87 | 1 |
+| 30 | San Francisco International Airport | US | airport | 59 | 8.7 | 8.6 | 0.93 | 118 |
 
-Общих мест в старом и новом топ-30: 9 из 30. Вышли из старого топ-30 (было): Washington, D.C. (2); San Francisco (5); Boston (6); Atlanta (7); Miami (9); Las Vegas (10); Honolulu (11); Denver (13); Sacramento (15); New Orleans (17); Austin (18); Indianapolis (19); Columbus (21); Salt Lake City (22); Statue of Liberty (23).
+Общих мест в старом и новом топ-30: 1 из 30. Вышли из старого топ-30 (было): Washington, D.C. (2); Chicago (3); Los Angeles (4); San Francisco (5); Boston (6); Atlanta (7); Philadelphia (8); Miami (9); Las Vegas (10); Honolulu (11); Houston (12); Denver (13); Phoenix (14); Sacramento (15); Dallas (16).
 
-### Landmarks (monument, tower, bridge, skyscraper, waterfall, landmark, tourist_attraction) (мест в списке: 584)
-
-| Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Stonehenge | GB | monument | 136 | 7.6 | 8.5 | 0.73 | 3 |
-| 2 | Veliky Ustyug | RU | landmark | 61 | 7.2 | 8.4 | 0.67 | 57 |
-| 3 | Eiffel Tower | FR | tower | 193 | 7.1 | 8.1 | 0.79 | 1 |
-| 4 | Way of Saint James | ES | monument | 78 | 6.8 | 7.6 | 0.59 | 28 |
-| 5 | Arlington National Cemetery | US | monument | 64 | 6.8 | 8.1 | 0.67 | 48 |
-| 6 | Jog Falls | IN | waterfall | 42 | 6.7 | 7.6 | 0.67 | 158 |
-| 7 | Stećak | BA,HR | monument | 49 | 6.6 | 6.4 | 0.59 | 92 |
-| 8 | Victoria Falls | ZM,ZW | waterfall | 111 | 6.5 | 6.1 | 0.67 | 8 |
-| 9 | Bubastis | EG | monument | 44 | 6.5 | 7.4 | 0.59 | 133 |
-| 10 | Gateway Arch | US | landmark | 40 | 6.5 | 7.8 | 0.75 | 184 |
-| 11 | Iguazu Falls | AR,BR | waterfall | 99 | 6.4 | 6.0 | 0.67 | 10 |
-| 12 | Angel Falls | VE | waterfall | 93 | 6.4 | 5.7 | 0.67 | 14 |
-| 13 | Niagara Falls | CA,US | waterfall | 135 | 6.2 | 6.4 | 0.67 | 4 |
-| 14 | Empire State Building | US | skyscraper | 125 | 6.2 | 7.5 | 0.75 | 5 |
-| 15 | Helsinki Central Railway Station | FI | landmark | 36 | 6.2 | 6.2 | 0.67 | 245 |
-| 16 | Prora | DE | monument | 33 | 6.2 | 7.5 | 0.59 | 307 |
-| 17 | Masuleh | IR | landmark | 33 | 6.2 | 7.5 | 0.59 | 301 |
-| 18 | Golden Gate Bridge | US | bridge | 111 | 5.9 | 7.2 | 0.75 | 7 |
-| 19 | CN Tower | CA | tower | 80 | 5.8 | 5.7 | 0.81 | 24 |
-| 20 | Arc de Triomphe | FR | monument | 86 | 5.7 | 7.3 | 0.81 | 17 |
-| 21 | Lincoln Memorial | US | monument | 53 | 5.5 | 6.9 | 0.79 | 70 |
-| 22 | Leaning Tower of Pisa | IT | tower | 119 | 5.4 | 7.3 | 0.81 | 6 |
-| 23 | Walhalla memorial | DE | monument | 39 | 5.4 | 6.9 | 0.67 | 209 |
-| 24 | Qutb Minar | IN | tower | 73 | 5.3 | 6.7 | 0.75 | 33 |
-| 25 | Øresund Bridge | DK,SE | bridge | 72 | 5.3 | 6.2 | 0.75 | 35 |
-| 26 | Washington Monument | US | monument | 70 | 5.3 | 6.7 | 0.88 | 41 |
-| 27 | Behistun inscription | IR | monument | 70 | 5.2 | 6.8 | 0.67 | 40 |
-| 28 | Yasnaya Polyana | RU | monument | 46 | 5.2 | 7.4 | 0.67 | 114 |
-| 29 | Hollywood Walk of Fame | US | monument | 76 | 5.1 | 6.5 | 0.70 | 30 |
-| 30 | Yad Vashem | IL | monument | 63 | 5.0 | 6.3 | 0.67 | 49 |
-
-Общих мест в старом и новом топ-30: 13 из 30. Вышли из старого топ-30 (было): Burj Khalifa (2); Al-Masjid Al-Haram (9); Willis Tower (11); Christ the Redeemer (12); Colossus of Rhodes (13); Petronas Towers (15); Big Ben (16); Prophet's Mosque (18); Tower Bridge (19); Taipei 101 (20); Brooklyn Bridge (21); Mode Gakuen Cocoon Tower (22); David (23); London Bridge (25); London Eye (26).
-
-### Historic sites (archaeological_site, castle, temple, mosque, cathedral, basilica, gate) (мест в списке: 493)
+### Landmarks (monument, tower, bridge, skyscraper, waterfall, landmark, tourist_attraction) (мест в списке: 633)
 
 | Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Petra | JO | archaeological_site | 117 | 8.1 | 7.2 | 0.79 | 13 |
-| 2 | Tyre | LB | archaeological_site | 104 | 8.1 | 6.5 | 0.67 | 20 |
-| 3 | Mohenjo-daro | PK | archaeological_site | 99 | 8.1 | 7.7 | 0.67 | 27 |
-| 4 | Anuradhapura | LK | archaeological_site | 81 | 8.1 | 6.5 | 0.67 | 56 |
-| 5 | Great Zimbabwe | ZW | archaeological_site | 75 | 8.1 | 6.5 | 0.67 | 77 |
-| 6 | Rhodes | GR | archaeological_site | 117 | 8.0 | 8.5 | 0.67 | 14 |
-| 7 | Bagan | MM | archaeological_site | 81 | 8.0 | 6.9 | 0.67 | 57 |
-| 8 | Merv | TM | archaeological_site | 72 | 8.0 | 6.8 | 0.67 | 86 |
-| 9 | Köneürgenç | TM | archaeological_site | 63 | 8.0 | 6.8 | 0.67 | 113 |
-| 10 | Hegra | SA | archaeological_site | 59 | 8.0 | 6.9 | 0.67 | 139 |
-| 11 | Taranto | IT | archaeological_site | 126 | 7.9 | 8.6 | 0.67 | 8 |
-| 12 | Pompeii | IT | archaeological_site | 122 | 7.9 | 8.6 | 0.67 | 10 |
-| 13 | Syracuse | IT | archaeological_site | 120 | 7.9 | 8.6 | 0.67 | 11 |
-| 14 | Nisa | TM | archaeological_site | 50 | 7.9 | 5.8 | 0.67 | 238 |
-| 15 | M'zab | DZ | archaeological_site | 47 | 7.9 | 6.8 | 0.67 | 283 |
-| 16 | Gela | IT | archaeological_site | 102 | 7.8 | 8.4 | 0.67 | 23 |
-| 17 | Ephesus | TR | archaeological_site | 99 | 7.8 | 8.3 | 0.75 | 25 |
-| 18 | Abu Simbel | EG | archaeological_site | 94 | 7.8 | 8.4 | 0.75 | 30 |
-| 19 | Amarna | EG | archaeological_site | 58 | 7.8 | 8.3 | 0.67 | 145 |
-| 20 | Trier | DE | archaeological_site | 130 | 7.7 | 8.3 | 0.67 | 6 |
-| 21 | Calais | FR | archaeological_site | 119 | 7.7 | 8.4 | 0.59 | 12 |
-| 22 | Tikal | GT | archaeological_site | 75 | 7.7 | 6.3 | 0.67 | 78 |
-| 23 | Dahshur | EG | archaeological_site | 49 | 7.7 | 8.0 | 0.75 | 246 |
-| 24 | Lothal | IN | archaeological_site | 49 | 7.7 | 7.9 | 0.75 | 250 |
-| 25 | Chernobyl | UA | archaeological_site | 106 | 7.6 | 7.9 | 0.59 | 18 |
-| 26 | Delphi | GR | archaeological_site | 88 | 7.6 | 7.9 | 0.59 | 41 |
-| 27 | Samos | GR | archaeological_site | 82 | 7.6 | 7.9 | 0.59 | 54 |
-| 28 | Chios | GR | archaeological_site | 81 | 7.6 | 7.9 | 0.59 | 58 |
-| 29 | Ujjain | IN | archaeological_site | 81 | 7.6 | 7.6 | 0.59 | 60 |
-| 30 | Krak des Chevaliers | SY | castle | 78 | 7.6 | 7.6 | 0.75 | 65 |
+| 1 | Stonehenge | GB | monument | 136 | 8.4 | 8.9 | 0.80 | 4 |
+| 2 | Veliky Ustyug | RU | landmark | 61 | 8.0 | 8.8 | 0.71 | 60 |
+| 3 | Eiffel Tower | FR | tower | 193 | 7.8 | 8.5 | 0.89 | 1 |
+| 4 | Way of Saint James | ES | monument | 78 | 7.7 | 8.2 | 0.60 | 30 |
+| 5 | Behistun inscription | IR | monument | 70 | 7.6 | 8.2 | 0.60 | 43 |
+| 6 | Statue of Liberty | US | monument | 159 | 7.5 | 8.4 | 0.86 | 2 |
+| 7 | Arlington National Cemetery | US | monument | 64 | 7.5 | 8.4 | 0.71 | 51 |
+| 8 | Jog Falls | IN | waterfall | 42 | 7.5 | 8.2 | 0.71 | 172 |
+| 9 | Stećak | BA,HR | monument | 49 | 7.4 | 7.0 | 0.60 | 97 |
+| 10 | Victoria Falls | ZM,ZW | waterfall | 111 | 7.3 | 6.5 | 0.71 | 9 |
+| 11 | Bubastis | EG | monument | 44 | 7.3 | 7.8 | 0.60 | 145 |
+| 12 | Belfries of Belgium and France | BE,FR | tower | 43 | 7.3 | 7.3 | 0.60 | 156 |
+| 13 | Tugela Falls | ZA | waterfall | 42 | 7.3 | 6.5 | 0.60 | 182 |
+| 14 | Angel Falls | VE | waterfall | 93 | 7.2 | 6.1 | 0.71 | 16 |
+| 15 | Ponte Vecchio | IT | bridge | 51 | 7.2 | 8.2 | 0.60 | 88 |
+| 16 | Milad Tower | IR | tower | 51 | 7.2 | 7.9 | 0.60 | 86 |
+| 17 | Maiden's Tower | TR | landmark | 45 | 7.2 | 7.9 | 0.60 | 129 |
+| 18 | The Architectural Work of Le Corbusier | AR,BE | monument | 43 | 7.2 | 6.9 | 0.60 | 167 |
+| 19 | Gateway Arch | US | landmark | 40 | 7.2 | 8.0 | 0.82 | 199 |
+| 20 | Yosemite Falls | US | waterfall | 40 | 7.2 | 8.1 | 0.60 | 213 |
+| 21 | Fujian Tulou sites | CN | monument | 39 | 7.2 | 8.2 | 0.60 | 219 |
+| 22 | Iguazu Falls | AR,BR | waterfall | 99 | 7.1 | 6.3 | 0.71 | 11 |
+| 23 | Chrysler Building | US | skyscraper | 77 | 7.1 | 7.8 | 0.71 | 31 |
+| 24 | Ryugyong Hotel | KP | skyscraper | 58 | 7.1 | 7.2 | 0.60 | 65 |
+| 25 | Meenakshi Temple | IN | tower | 46 | 7.1 | 7.6 | 0.60 | 120 |
+| 26 | Mausoleum of Augustus | IT | monument | 40 | 7.1 | 8.0 | 0.60 | 204 |
+| 27 | Arc de Triomphe | FR | monument | 86 | 7.0 | 7.7 | 0.80 | 19 |
+| 28 | Umayyad Mosque | SY | landmark | 78 | 7.0 | 6.6 | 0.49 | 29 |
+| 29 | The Shard | GB | skyscraper | 61 | 7.0 | 8.1 | 0.60 | 59 |
+| 30 | Bridge of Sighs | IT | bridge | 51 | 7.0 | 7.8 | 0.60 | 81 |
 
-Общих мест в старом и новом топ-30: 13 из 30. Вышли из старого топ-30 (было): Colosseum (1); White House (2); Angkor Wat (3); Parthenon (4); St. Peter's Basilica (5); Great Pyramid of Giza (7); Notre-Dame de Paris (9); Sagrada Família (15); Palace of Versailles (16); Forbidden City (17); Borobudur (19); Al-Aqsa Mosque (21); Eilat (22); Château de Montsoreau (24); Kremlin (26).
+Общих мест в старом и новом топ-30: 9 из 30. Вышли из старого топ-30 (было): Burj Khalifa (3); Niagara Falls (5); Empire State Building (6); Leaning Tower of Pisa (7); Golden Gate Bridge (8); Al-Masjid Al-Haram (10); Sydney Opera House (12); Willis Tower (13); Christ the Redeemer (14); Colossus of Rhodes (15); Petronas Towers (17); Big Ben (18); Prophet's Mosque (20); Tower Bridge (21); Taipei 101 (22).
 
-### World Heritage (world_heritage) (мест в списке: 1085)
-
-| Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Acre | IL | world_heritage | 103 | 8.5 | 8.1 | 0.75 | 6 |
-| 2 | Byblos | LB | world_heritage | 85 | 8.5 | 7.8 | 0.75 | 20 |
-| 3 | Assur | IQ | world_heritage | 81 | 8.5 | 7.7 | 0.75 | 22 |
-| 4 | Palenque | MX | world_heritage | 67 | 8.3 | 8.7 | 0.75 | 56 |
-| 5 | Taj Mahal | IN | world_heritage | 188 | 8.2 | 8.7 | 0.79 | 1 |
-| 6 | Great Barrier Reef | AU | world_heritage | 158 | 8.2 | 8.4 | 0.67 | 3 |
-| 7 | San Cristóbal de La Laguna | ES | world_heritage | 87 | 8.2 | 8.8 | 0.75 | 17 |
-| 8 | Chavin de Huantar | PE | world_heritage | 44 | 8.2 | 8.9 | 0.75 | 202 |
-| 9 | Derbent | RU | world_heritage | 101 | 8.1 | 8.5 | 0.67 | 7 |
-| 10 | Heard Island and McDonald Islands | AU | world_heritage | 97 | 8.1 | 8.1 | 0.67 | 10 |
-| 11 | Samarra | IQ | world_heritage | 94 | 8.1 | 7.1 | 0.67 | 11 |
-| 12 | Axum | ET | world_heritage | 89 | 8.1 | 8.1 | 0.67 | 13 |
-| 13 | Baalbek | LB | world_heritage | 88 | 8.1 | 7.0 | 0.67 | 14 |
-| 14 | Hạ Long Bay | VN | world_heritage | 87 | 8.1 | 7.4 | 0.67 | 16 |
-| 15 | Ellora Caves | IN | world_heritage | 77 | 8.1 | 8.6 | 0.75 | 24 |
-| 16 | Giant's Causeway | GB | world_heritage | 75 | 8.1 | 8.6 | 0.67 | 28 |
-| 17 | Taxila | PK | world_heritage | 75 | 8.1 | 7.5 | 0.67 | 29 |
-| 18 | Acropolis of Athens | GR | world_heritage | 97 | 8.0 | 8.3 | 0.83 | 9 |
-| 19 | Fatehpur Sikri | IN | world_heritage | 86 | 8.0 | 8.2 | 0.75 | 19 |
-| 20 | Pantanal | BO,BR | world_heritage | 72 | 8.0 | 7.3 | 0.67 | 35 |
-| 21 | Masada | IL | world_heritage | 72 | 8.0 | 7.5 | 0.67 | 34 |
-| 22 | Hampi | IN | world_heritage | 71 | 8.0 | 8.2 | 0.67 | 37 |
-| 23 | Djerba | TN | world_heritage | 70 | 8.0 | 7.8 | 0.67 | 38 |
-| 24 | Shibam | YE | world_heritage | 70 | 8.0 | 7.1 | 0.67 | 42 |
-| 25 | Grand Canal | CN | world_heritage | 70 | 8.0 | 8.8 | 0.67 | 39 |
-| 26 | Tiwanaku | BO | world_heritage | 70 | 8.0 | 7.3 | 0.67 | 43 |
-| 27 | Bam | IR | world_heritage | 68 | 8.0 | 8.4 | 0.67 | 45 |
-| 28 | Aït Benhaddou | MA | world_heritage | 68 | 8.0 | 7.9 | 0.67 | 44 |
-| 29 | Chogha Zanbil | IR | world_heritage | 68 | 8.0 | 8.4 | 0.67 | 46 |
-| 30 | Kathmandu Valley | NP | world_heritage | 68 | 8.0 | 6.5 | 0.67 | 48 |
-
-Общих мест в старом и новом топ-30: 17 из 30. Вышли из старого топ-30 (было): Statue of Liberty (2); Galapagos Islands (4); Kyoto Prefecture (5); Sydney Opera House (8); Olympia (12); Tower of London (15); Cologne Cathedral (18); Ajanta Caves (21); Agra Fort (23); Red Fort (25); Aeolian Islands (26); Cyrene (27); Prambanan (30).
-
-### National parks (мест в списке: 3291)
+### Historic sites (archaeological_site, castle, temple, mosque, cathedral, basilica, gate) (мест в списке: 942)
 
 | Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Yosemite National Park | US | national_park | 87 | 8.7 | 10.0 | 0.92 | 4 |
-| 2 | Yellowstone National Park | US | national_park | 117 | 8.6 | 10.0 | 0.88 | 2 |
-| 3 | Olympic National Park | US | national_park | 57 | 8.6 | 10.0 | 0.92 | 36 |
-| 4 | Great Smoky Mountains National Park | US | national_park | 51 | 8.5 | 9.8 | 0.92 | 58 |
-| 5 | Grand Canyon National Park | US | national_park | 63 | 8.4 | 9.7 | 0.88 | 15 |
-| 6 | Glacier National Park | US | national_park | 58 | 8.4 | 9.7 | 0.90 | 28 |
-| 7 | Banff National Park | CA | national_park | 71 | 8.2 | 9.8 | 0.83 | 9 |
-| 8 | Death Valley National Park | US | national_park | 56 | 8.1 | 9.4 | 0.90 | 37 |
-| 9 | Joshua Tree National Park | US | national_park | 44 | 8.1 | 9.4 | 0.90 | 94 |
-| 10 | Grand Teton National Park | US | national_park | 54 | 8.0 | 9.2 | 0.88 | 46 |
-| 11 | Everglades National Park | US | national_park | 72 | 7.9 | 9.0 | 0.88 | 8 |
-| 12 | Zion National Park | US | national_park | 58 | 7.9 | 9.0 | 0.88 | 31 |
-| 13 | Rocky Mountain National Park | US | national_park | 44 | 7.9 | 9.0 | 0.88 | 96 |
-| 14 | Virunga National Park | CD | national_park | 79 | 7.8 | 8.5 | 0.75 | 5 |
-| 15 | Kruger National Park | ZA | national_park | 67 | 7.8 | 9.3 | 0.75 | 12 |
-| 16 | Northeast Greenland National Park | GL | national_park | 62 | 7.8 | 7.4 | 0.75 | 17 |
-| 17 | Salonga National Park | CD | national_park | 59 | 7.8 | 8.5 | 0.75 | 27 |
-| 18 | Garamba National Park | CD | national_park | 60 | 7.7 | 7.7 | 0.75 | 24 |
-| 19 | Comoé National Park | CI | national_park | 60 | 7.7 | 8.7 | 0.75 | 23 |
-| 20 | Niokolo-Koba National Park | SN | national_park | 60 | 7.7 | 8.5 | 0.75 | 25 |
-| 21 | Canaima National Park | VE | national_park | 57 | 7.7 | 9.6 | 0.75 | 32 |
-| 22 | Kahuzi-Biéga National Park | CD | national_park | 57 | 7.7 | 7.7 | 0.75 | 34 |
-| 23 | Manovo-Gounda St. Floris National Park | CF | national_park | 56 | 7.7 | 8.4 | 0.75 | 38 |
-| 24 | W National Park | BF,BJ | national_park | 55 | 7.7 | 8.5 | 0.75 | 44 |
-| 25 | Wood Buffalo National Park | CA | national_park | 53 | 7.7 | 9.4 | 0.75 | 50 |
-| 26 | Jaú National Park | BR | national_park | 52 | 7.7 | 9.7 | 0.75 | 53 |
-| 27 | Jasper National Park | CA | national_park | 52 | 7.7 | 9.4 | 0.79 | 52 |
-| 28 | Banc d'Arguin National Park | MR | national_park | 51 | 7.7 | 7.7 | 0.75 | 56 |
-| 29 | Etosha National Park | NA | national_park | 49 | 7.7 | 8.5 | 0.75 | 66 |
-| 30 | Vatnajökull National Park | IS | national_park | 48 | 7.7 | 8.0 | 0.75 | 78 |
+| 1 | Byblos | LB | archaeological_site | 85 | 9.2 | 8.0 | 0.82 | 58 |
+| 2 | Assur | IQ | archaeological_site | 81 | 9.2 | 8.6 | 0.82 | 67 |
+| 3 | Mohenjo-daro | PK | archaeological_site | 99 | 8.9 | 8.5 | 0.71 | 28 |
+| 4 | Samarra | IQ | archaeological_site | 94 | 8.9 | 8.1 | 0.71 | 33 |
+| 5 | Baalbek | LB | archaeological_site | 88 | 8.9 | 7.2 | 0.71 | 45 |
+| 6 | Great Zimbabwe | ZW | archaeological_site | 75 | 8.9 | 7.3 | 0.71 | 92 |
+| 7 | Palenque | MX | archaeological_site | 67 | 8.9 | 8.9 | 0.82 | 127 |
+| 8 | Rhodes | GR | archaeological_site | 117 | 8.8 | 9.0 | 0.71 | 15 |
+| 9 | Petra | JO | archaeological_site | 117 | 8.8 | 8.2 | 0.89 | 14 |
+| 10 | Tyre | LB | archaeological_site | 104 | 8.8 | 6.6 | 0.71 | 21 |
+| 11 | Bagan | MM | archaeological_site | 81 | 8.8 | 7.3 | 0.71 | 68 |
+| 12 | Anuradhapura | LK | archaeological_site | 81 | 8.8 | 7.5 | 0.71 | 66 |
+| 13 | Ellora Caves | IN | temple | 77 | 8.8 | 8.9 | 0.82 | 80 |
+| 14 | Taxila | PK | archaeological_site | 75 | 8.8 | 8.2 | 0.71 | 93 |
+| 15 | Masada | IL | archaeological_site | 72 | 8.8 | 8.7 | 0.71 | 105 |
+| 16 | Merv | TM | archaeological_site | 72 | 8.8 | 7.2 | 0.71 | 106 |
+| 17 | Hampi | IN | archaeological_site | 71 | 8.8 | 8.9 | 0.71 | 110 |
+| 18 | Tiwanaku | BO | archaeological_site | 70 | 8.8 | 7.5 | 0.71 | 114 |
+| 19 | Chogha Zanbil | IR | archaeological_site | 68 | 8.8 | 8.6 | 0.71 | 121 |
+| 20 | Kathmandu Valley | NP | temple | 68 | 8.8 | 6.9 | 0.71 | 122 |
+| 21 | Pasargadae | IR | archaeological_site | 67 | 8.8 | 8.6 | 0.71 | 128 |
+| 22 | Sigiriya | LK | castle | 66 | 8.8 | 7.5 | 0.71 | 136 |
+| 23 | Bosra | SY | archaeological_site | 63 | 8.8 | 8.6 | 0.71 | 146 |
+| 24 | Köneürgenç | TM | archaeological_site | 63 | 8.8 | 7.2 | 0.71 | 148 |
+| 25 | Sarnath | IN | archaeological_site | 62 | 8.8 | 8.9 | 0.71 | 156 |
+| 26 | Timgad | DZ | archaeological_site | 60 | 8.8 | 7.6 | 0.71 | 177 |
+| 27 | Hegra | SA | archaeological_site | 59 | 8.8 | 7.9 | 0.71 | 181 |
+| 28 | Bhimbetka rock shelters | IN | archaeological_site | 59 | 8.8 | 8.9 | 0.71 | 178 |
+| 29 | Copán | HN | archaeological_site | 57 | 8.8 | 6.9 | 0.71 | 206 |
+| 30 | Djemila | DZ | archaeological_site | 56 | 8.8 | 7.6 | 0.71 | 219 |
 
-Общих мест в старом и новом топ-30: 13 из 30. Вышли из старого топ-30 (было): Phong Nha–Kẻ Bàng National Park (1); Mount Olympus (3); Serengeti National Park (6); Kaziranga National Park (7); Plitvice Lakes National Park (10); Komodo National Park (11); Kakadu National Park (13); Lorentz National Park (14); Bryce Canyon National Park (16); Thingvellir National Park (18); Los Glaciares National Park (19); Mesa Verde National Park (20); Teide National Park (21); Chitwan National Park (22); Sagarmatha National Park (26).
+Общих мест в старом и новом топ-30: 4 из 30. Вышли из старого топ-30 (было): Taj Mahal (1); Colosseum (2); White House (3); Angkor Wat (4); Parthenon (5); St. Peter's Basilica (6); Trier (7); Great Pyramid of Giza (8); Taranto (9); Notre-Dame de Paris (10); Pompeii (11); Syracuse (12); Calais (13); Sagrada Família (16); Palace of Versailles (17).
+
+### World Heritage (world_heritage) (мест в списке: 154)
+
+| Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Derbent | RU | world_heritage | 101 | 8.9 | 8.0 | 0.71 | 3 |
+| 2 | Axum | ET | world_heritage | 89 | 8.9 | 6.9 | 0.71 | 4 |
+| 3 | Santa Cruz de Mompós | CO | world_heritage | 46 | 8.9 | 7.0 | 0.82 | 14 |
+| 4 | Djerba | TN | world_heritage | 70 | 8.8 | 6.9 | 0.71 | 5 |
+| 5 | Bam | IR | world_heritage | 68 | 8.8 | 8.0 | 0.71 | 6 |
+| 6 | Curonian Spit | LT,RU | world_heritage | 67 | 8.8 | 6.9 | 0.71 | 7 |
+| 7 | Lake Neusiedl | AT,HU | world_heritage | 63 | 8.8 | 6.9 | 0.71 | 8 |
+| 8 | Nesebar | BG | world_heritage | 62 | 8.8 | 6.9 | 0.71 | 9 |
+| 9 | Solovetsky Islands | RU | world_heritage | 58 | 8.7 | 6.9 | 0.71 | 11 |
+| 10 | Dengfeng | CN | world_heritage | 48 | 8.7 | 8.7 | 0.71 | 13 |
+| 11 | Mount Kumgang | KP | world_heritage | 41 | 8.6 | 6.8 | 0.71 | 19 |
+| 12 | Australian Convict Sites | AU | world_heritage | 39 | 8.6 | 7.4 | 0.71 | 21 |
+| 13 | Le Morne Brabant | MU | world_heritage | 36 | 8.5 | 6.8 | 0.71 | 22 |
+| 14 | Longobards in Italy: Places of Power | IT | world_heritage | 35 | 8.5 | 7.4 | 0.71 | 23 |
+| 15 | Galapagos Islands | EC | world_heritage | 134 | 8.4 | 6.7 | 0.80 | 1 |
+| 16 | Kyoto Prefecture | JP | world_heritage | 107 | 8.3 | 6.7 | 0.82 | 2 |
+| 17 | Liberty Island | US | world_heritage | 58 | 8.3 | 6.7 | 0.60 | 10 |
+| 18 | Kew Gardens | GB | world_heritage | 52 | 8.3 | 7.3 | 0.60 | 12 |
+| 19 | Schokland | NL | world_heritage | 44 | 8.2 | 6.6 | 0.60 | 16 |
+| 20 | Budj Bim | AU | world_heritage | 20 | 8.2 | 6.6 | 0.71 | 30 |
+| 21 | Zendan-e Soleyman Lake | IR | world_heritage | 1 | 8.2 | 6.6 | 0.49 | 141 |
+| 22 | Walls of Ávila, Puerta del Puente | ES | world_heritage | 1 | 8.2 | 7.1 | 0.49 | 140 |
+| 23 | Walls of Ávila, Puerta de La Santa | ES | world_heritage | 1 | 8.2 | 7.1 | 0.49 | 137 |
+| 24 | Walls of Ávila, Puerta del Mariscal | ES | world_heritage | 1 | 8.2 | 7.1 | 0.49 | 139 |
+| 25 | Walls of Ávila, Puerta de la Mala Ventura | ES | world_heritage | 1 | 8.2 | 7.1 | 0.49 | 138 |
+| 26 | Cité des Électriciens | FR | world_heritage | 1 | 8.2 | 7.8 | 0.49 | 136 |
+| 27 | Agramonte Park (Camaguey) | CU | world_heritage | 0 | 8.2 | 7.0 | 0.49 | 142 |
+| 28 | Hjemmeluft, Bergbukten 4B | NO | world_heritage | 0 | 8.2 | 6.9 | 0.49 | 146 |
+| 29 | Hjemmeluft, Ole Pedersen 11A | NO | world_heritage | 0 | 8.2 | 6.9 | 0.49 | 147 |
+| 30 | Hjemmeluft, Bergbukten 2 | NO | world_heritage | 0 | 8.2 | 6.9 | 0.49 | 145 |
+
+Общих мест в старом и новом топ-30: 20 из 30. Вышли из старого топ-30 (было): Ayutthaya Historical Park (15); Skogskyrkogården (17); Santiniketan (18); Vegaøyan (20); Asante Traditional Buildings (24); Decorated Farmhouses of Hälsingland (25); Ruins of St. Paul's (26); Møns Klint (27); Matobo Hills (28); Sebastia (29).
+
+### National parks (мест в списке: 3307)
+
+| Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Yellowstone National Park | US | national_park | 117 | 9.1 | 10.0 | 0.93 | 2 |
+| 2 | Yosemite National Park | US | national_park | 87 | 9.1 | 10.0 | 0.97 | 4 |
+| 3 | Banff National Park | CA | national_park | 71 | 9.0 | 10.0 | 0.93 | 9 |
+| 4 | Olympic National Park | US | national_park | 57 | 9.0 | 10.0 | 0.97 | 36 |
+| 5 | Grand Canyon National Park | US | national_park | 63 | 8.9 | 10.0 | 0.93 | 15 |
+| 6 | Great Smoky Mountains National Park | US | national_park | 51 | 8.9 | 10.0 | 0.97 | 59 |
+| 7 | Glacier National Park | US | national_park | 58 | 8.8 | 9.9 | 0.95 | 28 |
+| 8 | Northeast Greenland National Park | GL | national_park | 62 | 8.7 | 7.8 | 0.82 | 17 |
+| 9 | Virunga National Park | CD | national_park | 79 | 8.6 | 9.0 | 0.82 | 5 |
+| 10 | Kruger National Park | ZA | national_park | 67 | 8.6 | 9.8 | 0.82 | 12 |
+| 11 | Comoé National Park | CI | national_park | 60 | 8.6 | 9.1 | 0.82 | 23 |
+| 12 | Niokolo-Koba National Park | SN | national_park | 60 | 8.6 | 8.9 | 0.82 | 25 |
+| 13 | Salonga National Park | CD | national_park | 59 | 8.6 | 9.0 | 0.82 | 27 |
+| 14 | Canaima National Park | VE | national_park | 57 | 8.6 | 10.0 | 0.82 | 32 |
+| 15 | Death Valley National Park | US | national_park | 56 | 8.6 | 9.7 | 0.95 | 37 |
+| 16 | Manovo-Gounda St. Floris National Park | CF | national_park | 56 | 8.6 | 8.8 | 0.82 | 38 |
+| 17 | Wood Buffalo National Park | CA | national_park | 53 | 8.6 | 10.0 | 0.82 | 51 |
+| 18 | Jaú National Park | BR | national_park | 52 | 8.6 | 10.0 | 0.82 | 54 |
+| 19 | Komodo National Park | ID | national_park | 67 | 8.5 | 10.0 | 0.82 | 11 |
+| 20 | Garamba National Park | CD | national_park | 60 | 8.5 | 8.2 | 0.82 | 24 |
+| 21 | Kahuzi-Biéga National Park | CD | national_park | 57 | 8.5 | 8.1 | 0.82 | 34 |
+| 22 | W National Park | BF,BJ | national_park | 55 | 8.5 | 9.0 | 0.82 | 44 |
+| 23 | Grand Teton National Park | US | national_park | 54 | 8.5 | 9.5 | 0.93 | 46 |
+| 24 | Jasper National Park | CA | national_park | 52 | 8.5 | 9.8 | 0.89 | 53 |
+| 25 | Banc d'Arguin National Park | MR | national_park | 51 | 8.5 | 8.1 | 0.82 | 57 |
+| 26 | Etosha National Park | NA | national_park | 49 | 8.5 | 8.9 | 0.82 | 67 |
+| 27 | Vatnajökull National Park | IS | national_park | 48 | 8.5 | 8.4 | 0.82 | 79 |
+| 28 | Manu National Park | PE | national_park | 48 | 8.5 | 9.5 | 0.82 | 74 |
+| 29 | Nahanni National Park Reserve | CA | national_park | 48 | 8.5 | 9.8 | 0.82 | 75 |
+| 30 | Three Parallel Rivers | CN | national_park | 44 | 8.5 | 9.7 | 0.82 | 100 |
+
+Общих мест в старом и новом топ-30: 13 из 30. Вышли из старого топ-30 (было): Phong Nha–Kẻ Bàng National Park (1); Mount Olympus (3); Serengeti National Park (6); Kaziranga National Park (7); Everglades National Park (8); Plitvice Lakes National Park (10); Kakadu National Park (13); Lorentz National Park (14); Bryce Canyon National Park (16); Thingvellir National Park (18); Los Glaciares National Park (19); Mesa Verde National Park (20); Teide National Park (21); Chitwan National Park (22); Sagarmatha National Park (26).
 
 ### Airports (skey, затем rating) (мест в списке: 243)
 
 | Новое | Место | Страна | Subtype | pop | skey, тыс. | rating | crating | conf | Было |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hartsfield–Jackson Atlanta International Airport | US | airport | 71 | 108068 | 8.7 | 9.1 | 0.81 | 17 |
-| 2 | Dubai International Airport | AE | airport | 78 | 92332 | 8.7 | 7.5 | 0.81 | 11 |
-| 3 | Tokyo International Airport | JP | airport | 73 | 85901 | 8.6 | 8.2 | 0.81 | 16 |
-| 4 | Dallas/Fort Worth International Airport | US | airport | 55 | 85660 | 8.5 | 8.8 | 0.81 | 58 |
-| 5 | Shanghai Pudong International Airport | CN | airport | 66 | 84995 | 8.5 | 8.9 | 0.81 | 31 |
-| 6 | Istanbul Airport | TR | airport | 63 | 84457 | 8.5 | 7.7 | 0.81 | 35 |
-| 7 | London Heathrow Airport | GB | airport | 98 | 83885 | 8.6 | 8.1 | 0.81 | 4 |
-| 8 | Denver International Airport | US | airport | 53 | 82428 | 8.4 | 8.6 | 0.81 | 66 |
-| 9 | O'Hare International Airport | US | airport | 67 | 80072 | 8.5 | 8.8 | 0.81 | 27 |
-| 10 | Indira Gandhi International Airport | IN | airport | 66 | 77821 | 8.4 | 7.7 | 0.81 | 29 |
-| 11 | Guangzhou Baiyun International Airport | CN | airport | 56 | 76370 | 8.3 | 8.7 | 0.81 | 52 |
-| 12 | Los Angeles International Airport | US | airport | 68 | 73710 | 8.4 | 8.6 | 0.81 | 23 |
-| 13 | Paris-Charles de Gaulle Airport | FR | airport | 92 | 67421 | 8.2 | 7.6 | 0.76 | 6 |
-| 14 | Amsterdam Schiphol Airport | NL | airport | 94 | 66828 | 8.4 | 6.7 | 0.81 | 5 |
-| 15 | Shenzhen Bao'an International Airport | CN | airport | 43 | 66485 | 8.1 | 8.5 | 0.81 | 125 |
-| 16 | Madrid-Barajas Airport | ES | airport | 74 | 66197 | 8.3 | 8.0 | 0.81 | 15 |
-| 17 | Suvarnabhumi Airport | TH | airport | 67 | 62902 | 8.3 | 7.3 | 0.81 | 28 |
-| 18 | John F. Kennedy International Airport | US | airport | 81 | 62440 | 8.0 | 8.2 | 0.76 | 10 |
-| 19 | Frankfurt Airport | DE | airport | 89 | 61565 | 8.3 | 7.9 | 0.81 | 7 |
-| 20 | Harry Reid International Airport | US | airport | 46 | 54989 | 8.0 | 8.1 | 0.81 | 97 |
-| 21 | Chengdu Tianfu International Airport | CN | airport | 25 | 54906 | 7.6 | 7.9 | 0.81 | 231 |
-| 22 | San Francisco International Airport | US | airport | 59 | 54533 | 8.1 | 8.3 | 0.81 | 45 |
-| 23 | Charlotte Douglas International Airport | US | airport | 43 | 53574 | 7.9 | 7.9 | 0.81 | 117 |
-| 24 | Beijing Capital International Airport | CN | airport | 76 | 52879 | 8.1 | 8.5 | 0.81 | 13 |
-| 25 | Seattle–Tacoma International Airport | US | airport | 48 | 52715 | 7.9 | 7.9 | 0.81 | 89 |
-| 26 | Phoenix Sky Harbor International Airport | US | airport | 48 | 51619 | 7.9 | 7.9 | 0.81 | 88 |
-| 27 | Roma Fiumicino Airport | IT | airport | 66 | 51307 | 8.0 | 7.9 | 0.81 | 30 |
-| 28 | Miami International Airport | US | airport | 49 | 50684 | 7.6 | 7.4 | 0.76 | 83 |
-| 29 | Orlando International Airport | US | airport | 43 | 50178 | 7.5 | 7.2 | 0.76 | 121 |
-| 30 | Shanghai Hongqiao International Airport | CN | airport | 47 | 50151 | 7.8 | 8.2 | 0.81 | 95 |
+| 1 | Hartsfield–Jackson Atlanta International Airport | US | airport | 71 | 108068 | 9.3 | 9.4 | 0.93 | 17 |
+| 2 | Dubai International Airport | AE | airport | 78 | 92332 | 9.3 | 7.8 | 0.93 | 11 |
+| 3 | Tokyo International Airport | JP | airport | 73 | 85901 | 9.2 | 8.6 | 0.93 | 16 |
+| 4 | Dallas/Fort Worth International Airport | US | airport | 55 | 85660 | 9.1 | 9.1 | 0.93 | 58 |
+| 5 | Shanghai Pudong International Airport | CN | airport | 66 | 84995 | 9.1 | 9.3 | 0.93 | 31 |
+| 6 | Istanbul Airport | TR | airport | 63 | 84457 | 9.1 | 8.1 | 0.93 | 35 |
+| 7 | London Heathrow Airport | GB | airport | 98 | 83885 | 9.3 | 8.4 | 0.93 | 4 |
+| 8 | Denver International Airport | US | airport | 53 | 82428 | 9.0 | 8.9 | 0.93 | 66 |
+| 9 | O'Hare International Airport | US | airport | 67 | 80072 | 9.1 | 9.1 | 0.93 | 27 |
+| 10 | Indira Gandhi International Airport | IN | airport | 66 | 77821 | 9.0 | 8.0 | 0.93 | 29 |
+| 11 | Guangzhou Baiyun International Airport | CN | airport | 56 | 76370 | 8.9 | 9.0 | 0.93 | 52 |
+| 12 | Los Angeles International Airport | US | airport | 68 | 73710 | 9.0 | 8.9 | 0.93 | 23 |
+| 13 | Paris-Charles de Gaulle Airport | FR | airport | 92 | 67421 | 8.8 | 7.9 | 0.88 | 6 |
+| 14 | Amsterdam Schiphol Airport | NL | airport | 94 | 66828 | 9.0 | 7.0 | 0.93 | 5 |
+| 15 | Shenzhen Bao'an International Airport | CN | airport | 43 | 66485 | 8.7 | 8.8 | 0.93 | 125 |
+| 16 | Madrid-Barajas Airport | ES | airport | 74 | 66197 | 8.9 | 8.3 | 0.93 | 15 |
+| 17 | Suvarnabhumi Airport | TH | airport | 67 | 62902 | 8.9 | 7.6 | 0.93 | 28 |
+| 18 | John F. Kennedy International Airport | US | airport | 81 | 62440 | 8.6 | 8.4 | 0.88 | 10 |
+| 19 | Frankfurt Airport | DE | airport | 89 | 61565 | 8.9 | 8.2 | 0.93 | 7 |
+| 20 | Harry Reid International Airport | US | airport | 46 | 54989 | 8.6 | 8.4 | 0.93 | 97 |
+| 21 | Chengdu Tianfu International Airport | CN | airport | 25 | 54906 | 8.1 | 8.2 | 0.93 | 231 |
+| 22 | San Francisco International Airport | US | airport | 59 | 54533 | 8.7 | 8.6 | 0.93 | 45 |
+| 23 | Charlotte Douglas International Airport | US | airport | 43 | 53574 | 8.4 | 8.1 | 0.93 | 117 |
+| 24 | Beijing Capital International Airport | CN | airport | 76 | 52879 | 8.7 | 8.8 | 0.93 | 13 |
+| 25 | Seattle–Tacoma International Airport | US | airport | 48 | 52715 | 8.5 | 8.2 | 0.93 | 89 |
+| 26 | Phoenix Sky Harbor International Airport | US | airport | 48 | 51619 | 8.4 | 8.1 | 0.93 | 88 |
+| 27 | Roma Fiumicino Airport | IT | airport | 66 | 51307 | 8.6 | 8.1 | 0.93 | 30 |
+| 28 | Miami International Airport | US | airport | 49 | 50684 | 8.2 | 7.8 | 0.88 | 83 |
+| 29 | Orlando International Airport | US | airport | 43 | 50178 | 8.0 | 7.4 | 0.88 | 121 |
+| 30 | Shanghai Hongqiao International Airport | CN | airport | 47 | 50151 | 8.3 | 8.4 | 0.93 | 95 |
 
 Общих мест в старом и новом топ-30: 15 из 30. Вышли из старого топ-30 (было): Tan Son Nhat International Airport (1); Da Nang International Airport (2); Cam Ranh International Airport (3); Ben Gurion Airport (8); Domodedovo International Airport (9); Sheremetyevo International Airport (12); Singapore Changi Airport (14); Kansai International Airport (18); London Gatwick Airport (19); Wien-Schwechat Airport (20); Brussels Airport (21); Hong Kong International Airport (22); Kuala Lumpur International Airport (24); Munich Airport (25); Narita International Airport (26).
 
-### Mountains (мест в списке: 237)
+### Mountains (мест в списке: 238)
 
 | Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Mount Everest | CN,NP | mountain | 238 | 9.1 | 10.0 | 0.88 | 1 |
-| 2 | Mount Kilimanjaro | TZ | mountain | 188 | 8.9 | 7.8 | 0.88 | 2 |
-| 3 | Aconcagua | AR | mountain | 113 | 8.9 | 9.6 | 0.88 | 7 |
-| 4 | Kanchenjunga | IN,NP | mountain | 104 | 8.9 | 9.1 | 0.88 | 13 |
-| 5 | Mont Blanc | FR,IT | mountain | 128 | 8.8 | 9.7 | 0.88 | 5 |
-| 6 | K2 | PK | mountain | 111 | 8.2 | 9.5 | 0.88 | 10 |
-| 7 | Chimborazo | EC | mountain | 84 | 8.2 | 8.9 | 0.88 | 27 |
-| 8 | Mount Ararat | TR | mountain | 112 | 8.1 | 8.4 | 0.88 | 9 |
-| 9 | Nanga Parbat | PK | mountain | 91 | 8.1 | 7.6 | 0.88 | 18 |
-| 10 | Mount Kenya | KE | mountain | 89 | 8.1 | 8.4 | 0.88 | 22 |
-| 11 | Mount Whitney | US | mountain | 62 | 8.0 | 8.3 | 0.88 | 70 |
-| 12 | Teide | ES | mountain | 105 | 7.9 | 9.0 | 0.88 | 12 |
-| 13 | Cotopaxi | EC | mountain | 65 | 7.9 | 6.7 | 0.88 | 59 |
-| 14 | Mount Cameroon | CM | mountain | 60 | 7.9 | 7.9 | 0.88 | 72 |
-| 15 | Semeru | ID | mountain | 58 | 7.8 | 7.7 | 0.88 | 83 |
-| 16 | Jbel Toubkal | MA | mountain | 53 | 7.8 | 7.9 | 0.88 | 103 |
-| 17 | Yushan Main Peak | TW | mountain | 52 | 7.8 | 7.9 | 0.88 | 112 |
-| 18 | Mount Aso | JP | mountain | 50 | 7.8 | 7.5 | 0.68 | 119 |
-| 19 | Rinjani | ID | mountain | 47 | 7.8 | 7.6 | 0.88 | 151 |
-| 20 | Mount Fuji | JP | mountain | 147 | 7.6 | 8.5 | 0.80 | 3 |
-| 21 | Mount Agung | ID | mountain | 58 | 7.6 | 7.0 | 0.88 | 81 |
-| 22 | Mount Apo | PH | mountain | 57 | 7.6 | 8.6 | 0.88 | 85 |
-| 23 | Nevado del Huila | CO | mountain | 40 | 7.6 | 7.1 | 0.88 | 227 |
-| 24 | Mount Kailash | CN | mountain | 92 | 7.5 | 7.9 | 0.88 | 17 |
-| 25 | Mount Paektu | CN,KP | mountain | 77 | 7.5 | 7.9 | 0.88 | 37 |
-| 26 | Mount Elbrus | RU | mountain | 113 | 7.4 | 9.3 | 0.88 | 8 |
-| 27 | Denali | US | mountain | 100 | 7.4 | 9.3 | 0.88 | 14 |
-| 28 | Mount Roraima | BR,GY | mountain | 60 | 7.4 | 7.0 | 0.88 | 73 |
-| 29 | Dhaulagiri | NP | mountain | 90 | 7.3 | 7.2 | 0.88 | 19 |
-| 30 | Puncak Jaya | ID | mountain | 77 | 7.3 | 7.8 | 0.88 | 38 |
+| 1 | Mount Everest | CN,NP | mountain | 238 | 9.5 | 10.0 | 0.95 | 1 |
+| 2 | Mount Kilimanjaro | TZ | mountain | 188 | 9.3 | 8.0 | 0.95 | 2 |
+| 3 | Aconcagua | AR | mountain | 113 | 9.3 | 9.8 | 0.95 | 7 |
+| 4 | Kanchenjunga | IN,NP | mountain | 104 | 9.3 | 9.3 | 0.95 | 13 |
+| 5 | Mont Blanc | FR,IT | mountain | 128 | 9.2 | 9.8 | 0.95 | 5 |
+| 6 | Denali | US | mountain | 100 | 8.9 | 10.0 | 0.86 | 14 |
+| 7 | Mount Elbrus | RU | mountain | 113 | 8.8 | 10.0 | 0.86 | 8 |
+| 8 | Dhaulagiri | NP | mountain | 90 | 8.7 | 7.9 | 0.84 | 19 |
+| 9 | Puncak Jaya | ID | mountain | 77 | 8.7 | 9.8 | 0.86 | 38 |
+| 10 | Vinson Massif | AQ | mountain | 76 | 8.7 | 8.3 | 0.86 | 39 |
+| 11 | Manaslu | NP | mountain | 82 | 8.6 | 7.5 | 0.84 | 29 |
+| 12 | K2 | PK | mountain | 111 | 8.5 | 9.5 | 0.95 | 10 |
+| 13 | Nanga Parbat | PK | mountain | 91 | 8.5 | 8.0 | 0.95 | 18 |
+| 14 | Makalu | CN,NP | mountain | 89 | 8.5 | 8.4 | 0.84 | 21 |
+| 15 | Chimborazo | EC | mountain | 84 | 8.5 | 9.1 | 0.95 | 27 |
+| 16 | Shishapangma | CN | mountain | 78 | 8.5 | 8.4 | 0.84 | 35 |
+| 17 | Mount Ararat | TR | mountain | 112 | 8.4 | 8.6 | 0.95 | 9 |
+| 18 | Mount Kenya | KE | mountain | 89 | 8.4 | 8.6 | 0.95 | 22 |
+| 19 | Cho Oyu | CN,NP | mountain | 84 | 8.4 | 8.1 | 0.84 | 28 |
+| 20 | Terich Mir | PK | mountain | 59 | 8.4 | 7.4 | 0.81 | 78 |
+| 21 | Gasherbrum | CN,PK | mountain | 71 | 8.3 | 7.8 | 0.84 | 47 |
+| 22 | Mount Whitney | US | mountain | 62 | 8.3 | 8.2 | 0.95 | 70 |
+| 23 | Teide | ES | mountain | 105 | 8.2 | 9.1 | 0.95 | 12 |
+| 24 | Broad Peak | CN,PK | mountain | 77 | 8.2 | 7.6 | 0.84 | 36 |
+| 25 | Cotopaxi | EC | mountain | 65 | 8.2 | 6.9 | 0.95 | 59 |
+| 26 | Mount Cameroon | CM | mountain | 60 | 8.2 | 8.1 | 0.95 | 72 |
+| 27 | Mauna Kea | US | mountain | 87 | 8.1 | 7.9 | 0.81 | 24 |
+| 28 | Gasherbrum II | CN,PK | mountain | 70 | 8.1 | 7.2 | 0.84 | 50 |
+| 29 | Nanda Devi | IN | mountain | 60 | 8.1 | 6.6 | 0.81 | 74 |
+| 30 | Semeru | ID | mountain | 58 | 8.1 | 7.5 | 0.95 | 83 |
 
-Общих мест в старом и новом топ-30: 16 из 30. Вышли из старого топ-30 (было): Mount Vesuvius (4); Mount Etna (6); Mount Bazardüzü (11); Uluru (15); Matterhorn (16); Mount Sinai (20); Makalu (21); Lhotse (23); Mauna Kea (24); Mount Athos (25); Mount Kosciuszko (26); Cho Oyu (28); Manaslu (29); Mount St. Helens (30).
+Общих мест в старом и новом топ-30: 18 из 30. Вышли из старого топ-30 (было): Mount Fuji (3); Mount Vesuvius (4); Mount Etna (6); Mount Bazardüzü (11); Uluru (15); Matterhorn (16); Mount Kailash (17); Mount Sinai (20); Lhotse (23); Mount Athos (25); Mount Kosciuszko (26); Mount St. Helens (30).
 
-### Museums (мест в списке: 724)
+### Museums (мест в списке: 728)
 
 | Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Louvre Museum | FR | museum | 171 | 6.5 | 8.0 | 0.70 | 1 |
-| 2 | Metropolitan Museum of Art | US | museum | 92 | 6.4 | 7.9 | 0.70 | 4 |
-| 3 | Tretyakov Gallery | RU | museum | 60 | 6.4 | 7.4 | 0.81 | 25 |
-| 4 | National Museum of China | CN | museum | 47 | 6.0 | 7.2 | 0.67 | 44 |
-| 5 | Pushkin Museum of Fine Arts | RU | museum | 48 | 5.9 | 6.9 | 0.81 | 39 |
-| 6 | British Museum | GB | museum | 110 | 5.5 | 7.4 | 0.70 | 3 |
-| 7 | Rijksmuseum | NL | museum | 70 | 5.4 | 7.2 | 0.73 | 9 |
-| 8 | Hermitage Museum | RU | museum | 87 | 5.3 | 6.3 | 0.70 | 6 |
-| 9 | American Museum of Natural History | US | museum | 60 | 5.3 | 7.2 | 0.70 | 23 |
-| 10 | Deutsches Museum | DE | museum | 55 | 5.3 | 7.3 | 0.73 | 29 |
-| 11 | Musée d'Orsay | FR | museum | 122 | 5.2 | 7.2 | 0.70 | 2 |
-| 12 | Smithsonian Institution | US | museum | 70 | 5.2 | 7.1 | 0.67 | 10 |
-| 13 | Vatican Museums | VA | museum | 65 | 5.2 | 5.1 | 0.70 | 14 |
-| 14 | Museo del Prado | ES | museum | 81 | 5.1 | 7.1 | 0.70 | 7 |
-| 15 | Natural History Museum | GB | museum | 56 | 5.1 | 7.1 | 0.70 | 28 |
-| 16 | Russian Museum | RU | museum | 49 | 5.1 | 6.0 | 0.70 | 36 |
-| 17 | Museum of Modern Art | US | museum | 67 | 5.0 | 6.9 | 0.70 | 12 |
-| 18 | Egyptian Museum | EG | museum | 64 | 5.0 | 6.4 | 0.63 | 16 |
-| 19 | Tate Modern | GB | museum | 61 | 5.0 | 6.9 | 0.70 | 20 |
-| 20 | Science Museum | GB | museum | 48 | 5.0 | 6.9 | 0.67 | 40 |
-| 21 | National Museum of Natural History | US | museum | 47 | 5.0 | 6.9 | 0.67 | 45 |
-| 22 | National Museum of Anthropology | MX | museum | 41 | 5.0 | 5.6 | 0.70 | 60 |
-| 23 | Hong Kong Museum of Art | CN | museum | 25 | 5.0 | 6.4 | 0.70 | 247 |
-| 24 | Victoria and Albert Museum | GB | museum | 61 | 4.9 | 6.7 | 0.70 | 22 |
-| 25 | National Portrait Gallery | GB | museum | 48 | 4.9 | 6.7 | 0.67 | 38 |
-| 26 | Grand Egyptian Museum | EG | museum | 47 | 4.9 | 5.9 | 0.63 | 43 |
-| 27 | National Gallery Singapore | SG | museum | 19 | 4.9 | 6.0 | 0.70 | 463 |
-| 28 | Israel Museum | IL,PS | museum | 90 | 4.8 | 6.6 | 0.67 | 5 |
-| 29 | National Gallery | GB | museum | 71 | 4.8 | 6.5 | 0.70 | 8 |
-| 30 | Solomon R. Guggenheim Museum | US | museum | 60 | 4.8 | 6.5 | 0.67 | 24 |
+| 1 | Louvre Museum | FR | museum | 171 | 8.4 | 8.9 | 0.91 | 1 |
+| 2 | British Museum | GB | museum | 110 | 8.4 | 8.9 | 0.76 | 3 |
+| 3 | Rijksmuseum | NL | museum | 70 | 8.4 | 8.7 | 0.80 | 9 |
+| 4 | Hermitage Museum | RU | museum | 87 | 8.2 | 8.3 | 0.76 | 6 |
+| 5 | Vatican Museums | VA | museum | 65 | 8.2 | 6.6 | 0.76 | 14 |
+| 6 | Smithsonian Institution | US | museum | 70 | 7.9 | 8.7 | 0.73 | 10 |
+| 7 | Museo del Prado | ES | museum | 81 | 7.8 | 8.4 | 0.76 | 7 |
+| 8 | American Museum of Natural History | US | museum | 60 | 7.8 | 8.5 | 0.76 | 23 |
+| 9 | Metropolitan Museum of Art | US | museum | 92 | 7.7 | 8.4 | 0.91 | 4 |
+| 10 | Tretyakov Gallery | RU | museum | 60 | 7.7 | 7.8 | 0.76 | 25 |
+| 11 | National Museum in Prague | CZ | museum | 41 | 7.6 | 7.4 | 0.76 | 60 |
+| 12 | Galleria dell'Accademia | IT | museum | 30 | 7.6 | 8.4 | 0.76 | 154 |
+| 13 | National Portrait Gallery | GB | museum | 48 | 7.5 | 8.3 | 0.73 | 39 |
+| 14 | Ashmolean Museum | GB | museum | 46 | 7.5 | 8.3 | 0.66 | 48 |
+| 15 | National Gallery | GB | museum | 71 | 7.4 | 8.0 | 0.76 | 8 |
+| 16 | Victoria and Albert Museum | GB | museum | 61 | 7.4 | 8.0 | 0.76 | 22 |
+| 17 | Natural History Museum | GB | museum | 56 | 7.4 | 8.0 | 0.76 | 29 |
+| 18 | Deutsches Museum | DE | museum | 55 | 7.4 | 8.4 | 0.80 | 30 |
+| 19 | National Museum of Denmark | DK | museum | 34 | 7.4 | 7.6 | 0.73 | 119 |
+| 20 | Russian Museum | RU | museum | 49 | 7.3 | 7.2 | 0.76 | 37 |
+| 21 | Nationalmuseum | SE | museum | 39 | 7.3 | 8.1 | 0.66 | 74 |
+| 22 | Museo Egizio | IT | museum | 38 | 7.3 | 8.1 | 0.76 | 80 |
+| 23 | Kunstkamera | RU | museum | 36 | 7.3 | 7.2 | 0.66 | 98 |
+| 24 | Tate Modern | GB | museum | 61 | 7.2 | 7.7 | 0.76 | 20 |
+| 25 | Neues Museum | DE | museum | 47 | 7.1 | 8.1 | 0.73 | 47 |
+| 26 | Egyptian Museum of Berlin | DE | museum | 42 | 7.1 | 8.1 | 0.66 | 56 |
+| 27 | Naples National Archaeological Museum | IT | museum | 39 | 7.1 | 7.9 | 0.80 | 72 |
+| 28 | Hungarian National Museum | HU | museum | 34 | 7.1 | 7.5 | 0.66 | 118 |
+| 29 | Royal Museums of Fine Arts of Belgium | BE | museum | 32 | 7.1 | 7.6 | 0.66 | 138 |
+| 30 | Kunstmuseum Basel | CH | museum | 27 | 7.1 | 7.5 | 0.66 | 210 |
 
-Общих мест в старом и новом топ-30: 20 из 30. Вышли из старого топ-30 (было): Guggenheim Museum Bilbao (11); São Paulo Museum of Art (13); Bible Lands Museum (15); Rock and Roll Hall of Fame (17); Château de Montsoreau-Museum of Contemporary Art (18); Pergamon Museum (19); Van Gogh Museum (21); Derby Museum and Art Gallery (26); Museum of Philistine Culture (27); National Palace Museum (30).
+Общих мест в старом и новом топ-30: 15 из 30. Вышли из старого топ-30 (было): Musée d'Orsay (2); Israel Museum (5); Guggenheim Museum Bilbao (11); Museum of Modern Art (12); São Paulo Museum of Art (13); Bible Lands Museum (15); Egyptian Museum (16); Rock and Roll Hall of Fame (17); Château de Montsoreau-Museum of Contemporary Art (18); Pergamon Museum (19); Van Gogh Museum (21); Solomon R. Guggenheim Museum (24); Derby Museum and Art Gallery (26); Museum Island (27); Museum of Philistine Culture (28).
 
 ### Lakes (мест в списке: 538)
 
 | Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Lake Baikal | RU | lake | 187 | 9.1 | 9.2 | 0.88 | 2 |
-| 2 | Lake Tanganyika | BI,CD | lake | 151 | 9.1 | 7.4 | 0.88 | 5 |
-| 3 | Titicaca | BO,PE | lake | 133 | 9.0 | 8.0 | 0.88 | 6 |
-| 4 | Issyk-Kul | KG | lake | 88 | 8.9 | 7.6 | 0.88 | 23 |
-| 5 | Lake Ontario | CA,US | lake | 109 | 8.8 | 9.0 | 0.88 | 8 |
-| 6 | Lake Toba | ID | lake | 78 | 8.6 | 7.4 | 0.88 | 33 |
-| 7 | Dead Sea | IL,JO | lake | 163 | 8.5 | 7.1 | 0.88 | 4 |
-| 8 | Khövsgöl Lake | MN | lake | 63 | 8.5 | 8.0 | 0.88 | 54 |
-| 9 | Lake Victoria | KE,TZ | lake | 164 | 8.4 | 8.1 | 0.88 | 3 |
-| 10 | Lake Geneva | CH,FR | lake | 101 | 8.3 | 8.6 | 0.88 | 14 |
-| 11 | Lake Turkana | ET,KE | lake | 85 | 8.3 | 8.1 | 0.88 | 26 |
-| 12 | Lake Tahoe | US | lake | 61 | 8.3 | 8.5 | 0.88 | 60 |
-| 13 | Lake Constance | AT,CH | lake | 100 | 8.2 | 8.3 | 0.88 | 15 |
-| 14 | Lake Garda | IT | lake | 88 | 8.2 | 8.4 | 0.88 | 24 |
-| 15 | Saimaa | FI | lake | 77 | 8.1 | 8.1 | 0.88 | 35 |
-| 16 | Pangong Tso | CN,IN | lake | 47 | 8.1 | 8.6 | 0.88 | 99 |
-| 17 | Caspian Sea | AZ,IR | lake | 207 | 8.0 | 7.3 | 0.88 | 1 |
-| 18 | Lake Maggiore | CH,IT | lake | 81 | 8.0 | 8.1 | 0.88 | 29 |
-| 19 | Lake Malawi | MW,MZ | lake | 107 | 7.9 | 7.1 | 0.88 | 10 |
-| 20 | Lake Como | IT | lake | 87 | 7.9 | 7.9 | 0.88 | 25 |
-| 21 | Lake Superior | CA,US | lake | 113 | 7.8 | 8.3 | 0.88 | 7 |
-| 22 | Lake Biwa | JP | lake | 67 | 7.8 | 8.2 | 0.88 | 46 |
-| 23 | Karakul | TJ | lake | 42 | 7.8 | 7.2 | 0.88 | 125 |
-| 24 | Lake Ladoga | RU | lake | 99 | 7.6 | 8.2 | 0.88 | 17 |
-| 25 | Golden Horn | TR | lake | 63 | 7.6 | 8.0 | 0.68 | 53 |
-| 26 | Lake of the Woods | CA,US | lake | 40 | 7.6 | 8.1 | 0.88 | 147 |
-| 27 | Loch Ness | GB | lake | 80 | 7.5 | 7.9 | 0.88 | 30 |
-| 28 | Qinghai Lake | CN | lake | 72 | 7.5 | 8.2 | 0.88 | 42 |
-| 29 | Lake Atitlán | GT | lake | 41 | 7.5 | 7.1 | 0.88 | 133 |
-| 30 | Kainji Lake | NG | lake | 24 | 7.4 | 6.6 | 0.88 | 432 |
+| 1 | Lake Baikal | RU | lake | 187 | 9.7 | 9.5 | 0.95 | 2 |
+| 2 | Lake Tanganyika | BI,CD | lake | 151 | 9.7 | 7.7 | 0.95 | 5 |
+| 3 | Titicaca | BO,PE | lake | 133 | 9.5 | 8.3 | 0.95 | 6 |
+| 4 | Issyk-Kul | KG | lake | 88 | 9.5 | 7.9 | 0.95 | 23 |
+| 5 | Lake Ontario | CA,US | lake | 109 | 9.3 | 9.2 | 0.95 | 8 |
+| 6 | Lake Toba | ID | lake | 78 | 9.1 | 7.7 | 0.95 | 33 |
+| 7 | Khövsgöl Lake | MN | lake | 63 | 9.0 | 8.2 | 0.95 | 54 |
+| 8 | Lake Victoria | KE,TZ | lake | 164 | 8.9 | 8.3 | 0.95 | 3 |
+| 9 | Dead Sea | IL,JO | lake | 163 | 8.9 | 7.3 | 0.95 | 4 |
+| 10 | Lake Geneva | CH,FR | lake | 101 | 8.8 | 8.8 | 0.95 | 14 |
+| 11 | Lake Turkana | ET,KE | lake | 85 | 8.8 | 8.3 | 0.95 | 26 |
+| 12 | Lake Constance | AT,CH | lake | 100 | 8.7 | 8.6 | 0.95 | 15 |
+| 13 | Lake Garda | IT | lake | 88 | 8.7 | 8.7 | 0.95 | 24 |
+| 14 | Great Slave Lake | CA | lake | 75 | 8.7 | 8.8 | 0.81 | 37 |
+| 15 | Lake Tahoe | US | lake | 61 | 8.7 | 8.7 | 0.95 | 60 |
+| 16 | Lake Michigan | US | lake | 107 | 8.6 | 8.5 | 0.81 | 11 |
+| 17 | Saimaa | FI | lake | 77 | 8.6 | 8.3 | 0.95 | 35 |
+| 18 | Great Bear Lake | CA | lake | 74 | 8.6 | 8.6 | 0.81 | 40 |
+| 19 | Pangong Tso | CN,IN | lake | 47 | 8.6 | 8.8 | 0.95 | 99 |
+| 20 | Lake Huron | CA,US | lake | 100 | 8.5 | 8.4 | 0.81 | 16 |
+| 21 | Lake Kivu | CD,RW | lake | 82 | 8.5 | 7.8 | 0.81 | 28 |
+| 22 | Caspian Sea | AZ,IR | lake | 207 | 8.4 | 7.5 | 0.95 | 1 |
+| 23 | Lake Maggiore | CH,IT | lake | 81 | 8.4 | 8.3 | 0.95 | 29 |
+| 24 | Lake Superior | CA,US | lake | 113 | 8.3 | 8.0 | 0.95 | 7 |
+| 25 | Lake Malawi | MW,MZ | lake | 107 | 8.3 | 7.3 | 0.95 | 10 |
+| 26 | Lake Como | IT | lake | 87 | 8.3 | 8.1 | 0.95 | 25 |
+| 27 | Lake Athabasca | CA | lake | 59 | 8.3 | 8.0 | 0.81 | 62 |
+| 28 | Lake Biwa | JP | lake | 67 | 8.2 | 8.4 | 0.95 | 46 |
+| 29 | Karakul | TJ | lake | 42 | 8.2 | 7.4 | 0.95 | 125 |
+| 30 | Lake Van | TR | lake | 90 | 8.1 | 8.3 | 0.81 | 20 |
 
-Общих мест в старом и новом топ-30: 18 из 30. Вышли из старого топ-30 (было): Laacher See (9); Lake Michigan (11); Lake Chad (12); Lake Erie (13); Lake Huron (16); Lake Balaton (18); Sea of Galilee (19); Lake Van (20); Lake Albert (21); Lake Balkhash (22); Lake Onega (27); Lake Kivu (28).
+Общих мест в старом и новом топ-30: 20 из 30. Вышли из старого топ-30 (было): Laacher See (9); Lake Chad (12); Lake Erie (13); Lake Ladoga (17); Lake Balaton (18); Sea of Galilee (19); Lake Albert (21); Lake Balkhash (22); Lake Onega (27); Loch Ness (30).
 
 ### Cities layer (тег regionalCities) (мест в списке: 3716)
 
 | Новое | Место | Страна | Subtype | pop | rating | crating | conf | Было |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | İzmir | TR | city | 165 | 9.1 | 9.4 | 0.83 | 47 |
-| 2 | Casablanca | MA | city | 153 | 9.0 | 8.6 | 0.83 | 85 |
-| 3 | Da Nang | VN | city | 142 | 9.0 | 8.6 | 0.83 | 132 |
-| 4 | Incheon | KR | city | 121 | 9.0 | 8.8 | 0.83 | 258 |
-| 5 | Kanpur | IN | city | 109 | 9.0 | 9.2 | 0.83 | 350 |
-| 6 | Kumasi | GH | city | 95 | 9.0 | 8.7 | 0.83 | 550 |
-| 7 | Montreal | CA | city | 195 | 8.9 | 8.8 | 0.83 | 6 |
-| 8 | Johannesburg | ZA | city | 188 | 8.9 | 8.4 | 0.80 | 15 |
-| 9 | Jeddah | SA | city | 164 | 8.9 | 8.6 | 0.80 | 52 |
-| 10 | Novosibirsk | RU | city | 159 | 8.9 | 9.2 | 0.83 | 71 |
-| 11 | Almaty | KZ | city | 154 | 8.9 | 8.8 | 0.83 | 83 |
-| 12 | Manaus | BR | city | 129 | 8.9 | 8.7 | 0.83 | 203 |
-| 13 | Fortaleza | BR | city | 125 | 8.9 | 8.7 | 0.83 | 223 |
-| 14 | Giza | EG | city | 115 | 8.9 | 8.8 | 0.80 | 299 |
-| 15 | Prayagraj | IN | city | 114 | 8.9 | 8.9 | 0.80 | 311 |
-| 16 | Quezon City | PH | city | 99 | 8.9 | 9.3 | 0.83 | 483 |
-| 17 | Santa Cruz de la Sierra | BO | city | 91 | 8.9 | 8.2 | 0.83 | 619 |
-| 18 | Cần Thơ | VN | city | 83 | 8.9 | 8.4 | 0.83 | 771 |
-| 19 | Ibadan | NG | city | 79 | 8.9 | 9.0 | 0.83 | 852 |
-| 20 | New Taipei City | TW | city | 77 | 8.9 | 8.8 | 0.83 | 895 |
-| 21 | Osaka | JP | city | 198 | 8.8 | 9.1 | 0.80 | 4 |
-| 22 | Cologne | DE | city | 190 | 8.8 | 8.4 | 0.83 | 14 |
-| 23 | Perth | AU | city | 178 | 8.8 | 7.6 | 0.80 | 28 |
-| 24 | Brisbane | AU | city | 168 | 8.8 | 7.6 | 0.80 | 44 |
-| 25 | Kazan | RU | city | 164 | 8.8 | 8.9 | 0.83 | 53 |
-| 26 | Nagoya | JP | city | 162 | 8.8 | 9.0 | 0.80 | 60 |
-| 27 | Volgograd | RU | city | 159 | 8.8 | 8.9 | 0.83 | 73 |
-| 28 | Aleppo | SY | city | 151 | 8.8 | 8.3 | 0.80 | 88 |
-| 29 | Nizhny Novgorod | RU | city | 146 | 8.8 | 8.9 | 0.83 | 116 |
-| 30 | Rostov-on-Don | RU | city | 143 | 8.8 | 8.9 | 0.83 | 131 |
+| 1 | Chamonix-Mont-Blanc | FR | ski_resort | 104 | 8.9 | 9.2 | 0.81 | 406 |
+| 2 | Petra | JO | archaeological_site | 117 | 8.8 | 8.2 | 0.89 | 289 |
+| 3 | Anuradhapura | LK | archaeological_site | 81 | 8.8 | 7.5 | 0.71 | 808 |
+| 4 | Banff | CA | ski_resort | 53 | 8.6 | 8.7 | 0.81 | 1569 |
+| 5 | Queenstown | NZ | ski_resort | 50 | 8.5 | 7.1 | 0.81 | 1713 |
+| 6 | Whistler | CA | ski_resort | 49 | 8.5 | 8.4 | 0.81 | 1764 |
+| 7 | Kranjska Gora | SI | ski_resort | 35 | 8.2 | 7.0 | 0.81 | 2511 |
+| 8 | Mecca | SA | sacred_site | 234 | 8.0 | 6.8 | 0.62 | 2 |
+| 9 | İzmir | TR | city | 165 | 7.8 | 8.7 | 0.93 | 47 |
+| 10 | Johannesburg | ZA | city | 188 | 7.7 | 7.8 | 0.90 | 15 |
+| 11 | Jeddah | SA | city | 164 | 7.7 | 8.0 | 0.90 | 52 |
+| 12 | Casablanca | MA | city | 153 | 7.7 | 7.9 | 0.93 | 85 |
+| 13 | Kanpur | IN | city | 109 | 7.7 | 8.4 | 0.93 | 350 |
+| 14 | Kumasi | GH | city | 95 | 7.7 | 8.0 | 0.93 | 550 |
+| 15 | Osaka | JP | city | 198 | 7.6 | 8.5 | 0.90 | 4 |
+| 16 | Montreal | CA | city | 195 | 7.6 | 8.0 | 0.93 | 6 |
+| 17 | Almaty | KZ | city | 154 | 7.6 | 8.2 | 0.93 | 83 |
+| 18 | Da Nang | VN | city | 142 | 7.6 | 7.8 | 0.93 | 132 |
+| 19 | Manaus | BR | city | 129 | 7.6 | 8.0 | 0.93 | 203 |
+| 20 | Fortaleza | BR | city | 125 | 7.6 | 8.0 | 0.93 | 223 |
+| 21 | Incheon | KR | city | 121 | 7.6 | 8.1 | 0.93 | 258 |
+| 22 | Shenyang | CN | city | 118 | 7.6 | 8.5 | 0.87 | 280 |
+| 23 | Giza | EG | city | 115 | 7.6 | 8.1 | 0.90 | 299 |
+| 24 | Prayagraj | IN | city | 114 | 7.6 | 8.2 | 0.90 | 311 |
+| 25 | Kunming | CN | city | 110 | 7.6 | 8.5 | 0.87 | 336 |
+| 26 | Qingdao | CN | city | 109 | 7.6 | 8.5 | 0.87 | 352 |
+| 27 | Changsha | CN | city | 106 | 7.6 | 8.5 | 0.87 | 377 |
+| 28 | Changchun | CN | city | 106 | 7.6 | 8.5 | 0.87 | 376 |
+| 29 | Jinan | CN | city | 105 | 7.6 | 8.5 | 0.87 | 393 |
+| 30 | Fuzhou | CN | city | 104 | 7.6 | 8.5 | 0.87 | 408 |
 
-Общих мест в старом и новом топ-30: 5 из 30. Вышли из старого топ-30 (было): Edirne (1); Mecca (2); Gibraltar (3); Lyon (5); Strasbourg (7); Veliko Tarnovo (8); Honolulu (9); Edinburgh (10); Houston (11); Marseille (12); Tel Aviv (13); Denver (16); Bordeaux (17); Kraków (18); Dresden (19).
+Общих мест в старом и новом топ-30: 4 из 30. Вышли из старого топ-30 (было): Edirne (1); Gibraltar (3); Lyon (5); Strasbourg (7); Veliko Tarnovo (8); Honolulu (9); Edinburgh (10); Houston (11); Marseille (12); Tel Aviv (13); Cologne (14); Denver (16); Bordeaux (17); Kraków (18); Dresden (19).
 
 ## 3. Контрольные пары (40)
 
@@ -566,76 +571,74 @@
 
 | № | Должно быть выше | Должно быть ниже | rating | conf | Порядок по pop верен | Итог |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Yosemite National Park (national_park) | Yoshkar-Ola (city) | 8.7 / 8.3 | 0.92 / 0.83 | нет | PASS |
-| 2 | Yosemite National Park (national_park) | Wood Buffalo National Park (national_park) | 8.7 / 7.7 | 0.92 / 0.75 | да | PASS |
-| 3 | Banff National Park (national_park) | Wood Buffalo National Park (national_park) | 8.2 / 7.7 | 0.83 / 0.75 | да | PASS |
-| 4 | Yellowstone National Park (national_park) | Edirne (city) | 8.6 / 8.0 | 0.88 / 0.77 | нет | PASS |
-| 5 | London Gatwick Airport (airport) | Nagoya Airfield (airport) | 7.4 / 2.3 | 0.76 / 0.71 | да | PASS |
-| 6 | London Gatwick Airport (airport) | Da Nang International Airport (airport) | 7.4 / 5.5 | 0.76 / 0.71 | нет | PASS |
-| 7 | London Heathrow Airport (airport) | London Gatwick Airport (airport) | 8.6 / 7.4 | 0.81 / 0.76 | да | PASS |
-| 8 | Hartsfield–Jackson Atlanta International Airport (airport) | Tan Son Nhat International Airport (airport) | 8.7 / 7.5 | 0.81 / 0.76 | нет | PASS |
-| 9 | O'Hare International Airport (airport) | Cam Ranh International Airport (airport) | 8.5 / 3.7 | 0.81 / 0.71 | нет | PASS |
-| 10 | Dubai International Airport (airport) | Da Nang International Airport (airport) | 8.7 / 5.5 | 0.81 / 0.71 | нет | PASS |
-| 11 | Osaka (city) | Edirne (city) | 8.8 / 8.0 | 0.80 / 0.77 | нет | PASS |
-| 12 | Atlanta (city) | Yoshkar-Ola (city) | 8.4 / 8.3 | 0.77 / 0.83 | да | PASS |
-| 13 | Edinburgh (city) | Gibraltar (city) | 8.3 / 7.4 | 0.77 / 0.77 | нет | PASS |
-| 14 | Chicago (city) | Kherson (city) | 8.7 / 8.3 | 0.77 / 0.80 | да | PASS |
-| 15 | Hoverla (mountain) | Henichesk (city) | 5.5 / 6.9 | 0.88 / 0.77 | нет | **FAIL** |
-| 16 | Hoverla (mountain) | Halych (city) | 5.5 / 5.0 | 0.88 / 0.80 | да | PASS |
-| 17 | Kyiv Pechersk Lavra (sacred_site) | Henichesk (city) | 6.3 / 6.9 | 0.80 / 0.77 | да | **FAIL** |
-| 18 | Matterhorn (mountain) | Mount Bazardüzü (mountain) | 7.1 / 6.2 | 0.88 / 0.88 | нет | PASS |
-| 19 | Mont Blanc (mountain) | Mount Bazardüzü (mountain) | 8.8 / 6.2 | 0.88 / 0.88 | да | PASS |
-| 20 | Mount Everest (mountain) | K2 (mountain) | 9.1 / 8.2 | 0.88 / 0.88 | да | PASS |
-| 21 | Mount Fuji (mountain) | Mount Merapi (mountain) | 7.6 / 6.8 | 0.80 / 0.88 | да | PASS |
-| 22 | Mount Kilimanjaro (mountain) | Mount Bazardüzü (mountain) | 8.9 / 6.2 | 0.88 / 0.88 | да | PASS |
-| 23 | Stonehenge (monument) | Cahokia (state_park) | 7.6 / 6.9 | 0.73 / 0.77 | да | PASS |
-| 24 | Statue of Liberty (world_heritage) | Mode Gakuen Cocoon Tower (skyscraper) | 6.6 / 4.1 | 0.92 / 0.75 | да | PASS |
-| 25 | Lake Bled (archaeological_site) | Laacher See (lake) | 5.8 / 4.0 | 0.67 / 0.88 | нет | PASS |
-| 26 | Hallstatt (city) | Halych (city) | 6.7 / 5.0 | 0.83 / 0.80 | да | PASS |
-| 27 | Lake Geneva (lake) | Laacher See (lake) | 8.3 / 4.0 | 0.88 / 0.88 | нет | PASS |
-| 28 | Lake Baikal (lake) | Lake Ladoga (lake) | 9.1 / 7.6 | 0.88 / 0.88 | да | PASS |
-| 29 | Loch Ness (lake) | Laacher See (lake) | 7.5 / 4.0 | 0.88 / 0.88 | нет | PASS |
-| 30 | Eiffel Tower (tower) | Mode Gakuen Cocoon Tower (skyscraper) | 7.1 / 4.1 | 0.79 / 0.75 | да | PASS |
-| 31 | Golden Gate Bridge (bridge) | Mirante do Vale (skyscraper) | 5.9 / 4.3 | 0.75 / 0.75 | да | PASS |
-| 32 | Washington Monument (monument) | Mirante do Vale (skyscraper) | 5.3 / 4.3 | 0.88 / 0.75 | нет | PASS |
-| 33 | Colosseum (archaeological_site) | Fujian Tulou sites (world_heritage) | 5.9 / 7.8 | 0.73 / 0.67 | да | **FAIL** |
-| 34 | Taj Mahal (world_heritage) | Fujian Tulou sites (world_heritage) | 8.2 / 7.8 | 0.79 / 0.67 | да | PASS |
-| 35 | The Great Wall (world_heritage) | Fujian Tulou sites (world_heritage) | 7.3 / 7.8 | 0.51 / 0.67 | нет | **FAIL** |
-| 36 | Louvre Museum (museum) | Derby Museum and Art Gallery (museum) | 6.5 / 3.1 | 0.70 / 0.63 | да | PASS |
-| 37 | Museo del Prado (museum) | Bible Lands Museum (museum) | 5.1 / 3.1 | 0.70 / 0.63 | да | PASS |
-| 38 | British Museum (museum) | Derby Museum and Art Gallery (museum) | 5.5 / 3.1 | 0.70 / 0.63 | да | PASS |
-| 39 | Zion National Park (national_park) | Cahokia (state_park) | 7.9 / 6.9 | 0.88 / 0.77 | да | PASS |
-| 40 | Pompeii (archaeological_site) | Chersonesus (archaeological_site) | 7.9 / 6.4 | 0.67 / 0.75 | да | PASS |
+| 1 | Yosemite National Park (national_park) | Yoshkar-Ola (city) | 9.1 / 6.7 | 0.97 / 0.93 | нет | PASS |
+| 2 | Yosemite National Park (national_park) | Wood Buffalo National Park (national_park) | 9.1 / 8.6 | 0.97 / 0.82 | да | PASS |
+| 3 | Banff National Park (national_park) | Wood Buffalo National Park (national_park) | 9.0 / 8.6 | 0.93 / 0.82 | да | PASS |
+| 4 | Yellowstone National Park (national_park) | Edirne (city) | 9.1 / 6.4 | 0.93 / 0.87 | нет | PASS |
+| 5 | London Gatwick Airport (airport) | Nagoya Airfield (airport) | 8.0 / 2.1 | 0.88 / 0.82 | да | PASS |
+| 6 | London Gatwick Airport (airport) | Da Nang International Airport (airport) | 8.0 / 5.7 | 0.88 / 0.82 | нет | PASS |
+| 7 | London Heathrow Airport (airport) | London Gatwick Airport (airport) | 9.3 / 8.0 | 0.93 / 0.88 | да | PASS |
+| 8 | Hartsfield–Jackson Atlanta International Airport (airport) | Tan Son Nhat International Airport (airport) | 9.3 / 8.0 | 0.93 / 0.88 | нет | PASS |
+| 9 | O'Hare International Airport (airport) | Cam Ranh International Airport (airport) | 9.1 / 3.7 | 0.93 / 0.82 | нет | PASS |
+| 10 | Dubai International Airport (airport) | Da Nang International Airport (airport) | 9.3 / 5.7 | 0.93 / 0.82 | нет | PASS |
+| 11 | Osaka (city) | Edirne (city) | 7.6 / 6.4 | 0.90 / 0.87 | нет | PASS |
+| 12 | Atlanta (city) | Yoshkar-Ola (city) | 6.9 / 6.7 | 0.87 / 0.93 | да | PASS |
+| 13 | Edinburgh (city) | Gibraltar (city) | 6.9 / 5.4 | 0.87 / 0.87 | нет | PASS |
+| 14 | Chicago (city) | Kherson (city) | 7.4 / 6.7 | 0.87 / 0.90 | да | PASS |
+| 15 | Hoverla (mountain) | Henichesk (city) | 6.6 / 4.9 | 0.84 / 0.87 | нет | PASS |
+| 16 | Hoverla (mountain) | Halych (city) | 6.6 / 3.8 | 0.84 / 0.90 | да | PASS |
+| 17 | Kyiv Pechersk Lavra (sacred_site) | Henichesk (city) | 6.8 / 4.9 | 0.84 / 0.87 | да | PASS |
+| 18 | Matterhorn (mountain) | Mount Bazardüzü (mountain) | 7.3 / 7.4 | 0.95 / 0.84 | нет | **FAIL** |
+| 19 | Mont Blanc (mountain) | Mount Bazardüzü (mountain) | 9.2 / 7.4 | 0.95 / 0.84 | да | PASS |
+| 20 | Mount Everest (mountain) | K2 (mountain) | 9.5 / 8.5 | 0.95 / 0.95 | да | PASS |
+| 21 | Mount Fuji (mountain) | Mount Merapi (mountain) | 8.0 / 7.0 | 0.84 / 0.95 | да | PASS |
+| 22 | Mount Kilimanjaro (mountain) | Mount Bazardüzü (mountain) | 9.3 / 7.4 | 0.95 / 0.84 | да | PASS |
+| 23 | Stonehenge (monument) | Cahokia (state_park) | 8.4 / 7.0 | 0.80 / 0.84 | да | PASS |
+| 24 | Statue of Liberty (monument) | Mode Gakuen Cocoon Tower (skyscraper) | 7.5 / 6.1 | 0.86 / 0.71 | да | PASS |
+| 25 | Lake Bled (archaeological_site) | Laacher See (lake) | 6.4 / 5.4 | 0.71 / 0.81 | нет | PASS |
+| 26 | Hallstatt (city) | Halych (city) | 4.4 / 3.8 | 0.93 / 0.90 | да | PASS |
+| 27 | Lake Geneva (lake) | Laacher See (lake) | 8.8 / 5.4 | 0.95 / 0.81 | нет | PASS |
+| 28 | Lake Baikal (lake) | Lake Ladoga (lake) | 9.7 / 8.0 | 0.95 / 0.95 | да | PASS |
+| 29 | Loch Ness (lake) | Laacher See (lake) | 7.9 / 5.4 | 0.95 / 0.81 | нет | PASS |
+| 30 | Eiffel Tower (tower) | Mode Gakuen Cocoon Tower (skyscraper) | 7.8 / 6.1 | 0.89 / 0.71 | да | PASS |
+| 31 | Golden Gate Bridge (bridge) | Mirante do Vale (skyscraper) | 6.6 / 6.5 | 0.82 / 0.71 | да | PASS |
+| 32 | Washington Monument (monument) | Mirante do Vale (skyscraper) | 5.9 / 6.5 | 0.81 / 0.71 | нет | **FAIL** |
+| 33 | Colosseum (archaeological_site) | Fujian Tulou sites (monument) | 7.5 / 7.2 | 0.68 / 0.60 | да | PASS |
+| 34 | Taj Mahal (archaeological_site) | Fujian Tulou sites (monument) | 8.3 / 7.2 | 0.89 / 0.60 | да | PASS |
+| 35 | The Great Wall (castle) | Fujian Tulou sites (monument) | 8.2 / 7.2 | 0.49 / 0.60 | нет | PASS |
+| 36 | Louvre Museum (museum) | Derby Museum and Art Gallery (museum) | 8.4 / 6.8 | 0.91 / 0.66 | да | PASS |
+| 37 | Museo del Prado (museum) | Bible Lands Museum (museum) | 7.8 / 4.4 | 0.76 / 0.66 | да | PASS |
+| 38 | British Museum (museum) | Derby Museum and Art Gallery (museum) | 8.4 / 6.8 | 0.76 / 0.66 | да | PASS |
+| 39 | Zion National Park (national_park) | Cahokia (state_park) | 8.4 / 7.0 | 0.93 / 0.84 | да | PASS |
+| 40 | Pompeii (archaeological_site) | Chersonesus (archaeological_site) | 8.6 / 6.9 | 0.71 / 0.82 | да | PASS |
 
-**Итог: 36 из 40 пар пройдено (90%); по старому порядку `pop` верно 25 из 40.**
+**Итог: 38 из 40 пар пройдено (95%); по старому порядку `pop` верно 25 из 40.**
 
 ### Причины провалов
 
-- **Пара 15** (Hoverla > Henichesk (UA, pop 59 vs 60)): Hoverla (R,T,S,U: R=8.93, S=4.66, T=0.00, U=7.00; raw 5.58; conf 0.88) против Henichesk (R=8.81, S=2.33, T=10.00, U=?; raw 7.49; conf 0.77). Причины: компонент T ниже (0.0 против 10.0).
-- **Пара 17** (Kyiv Pechersk Lavra > Henichesk): Kyiv Pechersk Lavra (R,T,S,U: R=9.12, S=7.67, T=5.00, U=?; raw 7.26; conf 0.80) против Henichesk (R=8.81, S=2.33, T=10.00, U=?; raw 7.49; conf 0.77). Причины: компонент T ниже (5.0 против 10.0).
-- **Пара 33** (Colosseum > Fujian Tulou): Colosseum (R,T,S,U: R=9.84, S=6.00, T=4.24, U=?; raw 6.43; conf 0.73) против Fujian Tulou sites (R=7.82, S=10.00, T=10.00, U=?; raw 9.42; conf 0.67). Причины: компонент T ниже (4.2 против 10.0); компонент S ниже (6.0 против 10.0).
-- **Пара 35** (Great Wall (no sitelinks in catalog) > Fujian Tulou (data gap test)): The Great Wall (R,T,S,U: R=?, S=10.00, T=?, U=?; raw 10.00; conf 0.51) против Fujian Tulou sites (R=7.82, S=10.00, T=10.00, U=?; raw 9.42; conf 0.67). Причины: у «известного» ниже достоверность (0.51 против 0.67), сжатие тянет его вниз; у «известного» нет компонента T (нет данных), у второго есть.
+- **Пара 18** (Matterhorn > Mount Bazarduzu (pop inverts: 93 vs 107)): Matterhorn (R,T,S,U: R=9.47, S=4.24, T=10.00, U=?; raw 7.42; conf 0.95) против Mount Bazardüzü (R=9.69, S=7.07, T=?, U=7.00; raw 7.74; conf 0.84). Причины: известность R не выше (sitelinks: pop 93 против 107); компонент S ниже (4.2 против 7.1); у «известного» нет компонента U (нет данных), у второго есть.
+- **Пара 32** (Washington Monument > Mirante do Vale (pop inverts: 70 vs 71)): Washington Monument (R,T,S,U: R=9.18, S=6.85, T=2.41, U=?; raw 6.15; conf 0.81) против Mirante do Vale (R=9.24, S=5.20, T=?, U=?; raw 7.22; conf 0.71). Причины: известность R не выше (sitelinks: pop 70 против 71).
 
 ## 4. Подробная разбивка (примеры)
 
 ### Hoverla (`wd:Q627508`)
 
-subtype `mountain`, family `mountain`, профиль весов `mountains`, страны UA, pop 59. **rating 5.5, crating 6.7, confidence 0.88** (cov 1.0, indep 0.5, fresh 1.0, match 1.0), источник `computed`.
+subtype `mountain`, family `mountain`, профиль весов `mountains`, страны UA, pop 59. **rating 6.6, crating 7.3, confidence 0.84** (cov 0.8, indep 0.5, fresh 1.0, match 1.0), источник `computed`.
 
 | Компонент | Значение 0..10 | Вес после перераспределения |
 | --- | --- | --- |
-| R | 8.93 | 0.22 |
-| T | 0.00 | 0.17 |
-| S | 4.66 | 0.28 |
-| U | 7.00 | 0.33 |
+| R | 8.93 | 0.2651 |
+| T | нет данных |  |
+| S | 4.66 | 0.3373 |
+| U | 7.00 | 0.3976 |
 
-raw 5.58; после сжатия по confidence (prior класса 4.8446) 5.49; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'UA', 'flags': ['highPoint+1.5'], 'n': 1, 'p': 0.5, 'ps': 0.5}]. Нет данных по: ничего. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 0.
+raw 6.72; после сжатия по confidence (prior класса 5.8569) 6.58; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'UA', 'flags': ['highPoint+1.5'], 'n': 1, 'p': 0.5, 'ps': 0.5}]. Нет данных по: wv. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 0.
 
-Входные значения: `{'elevation': {'src': 'details', 'v': 2061.0, 'year': None}, 'prominence': {'src': 'wikidata P2660', 'v': 721.0, 'year': None}, 'sl': 57, 'wv': 0.0}`
+Входные значения: `{'elevation': {'src': 'details', 'v': 2061.0, 'year': None}, 'prominence': {'src': 'wikidata P2660', 'v': 721.0, 'year': None}, 'sl': 57}`
 
 ### Gatwick (`wd:Q8703`)
 
-subtype `airport`, family `airport`, профиль весов `airports`, страны GB, pop 71. **rating 7.4, crating 7.1, confidence 0.76** (cov 1.0, indep 0.25, fresh 0.75, match 1.0), источник `computed`, skey 40899 тыс. пассажиров.
+subtype `airport`, family `airport`, профиль весов `airports`, страны GB, pop 71. **rating 8.0, crating 7.3, confidence 0.88** (cov 1.0, indep 0.25, fresh 0.75, match 1.0), источник `computed`, skey 40899 тыс. пассажиров.
 
 | Компонент | Значение 0..10 | Вес после перераспределения |
 | --- | --- | --- |
@@ -644,13 +647,13 @@ subtype `airport`, family `airport`, профиль весов `airports`, ст�
 | S | 8.29 | 0.7073 |
 | U | нет данных |  |
 
-raw 8.52; после сжатия по confidence (prior класса 3.9954) 7.45; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'GB', 'flags': [], 'n': 7, 'p': 0.7857, 'ps': 0.6667}]. Нет данных по: ничего. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 7.
+raw 8.52; после сжатия по confidence (prior класса 3.9954) 7.96; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'GB', 'flags': [], 'n': 7, 'p': 0.7857, 'ps': 0.6667}]. Нет данных по: ничего. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 7.
 
 Входные значения: `{'passengers': {'src': 'wikidata P3872', 'v': 40899000.0, 'year': 2023}, 'sl': 63}`
 
 ### Heathrow (`wd:Q8691`)
 
-subtype `airport`, family `airport`, профиль весов `airports`, страны GB, pop 98. **rating 8.6, crating 8.1, confidence 0.81** (cov 1.0, indep 0.25, fresh 1.0, match 1.0), источник `computed`, skey 83885 тыс. пассажиров.
+subtype `airport`, family `airport`, профиль весов `airports`, страны GB, pop 98. **rating 9.3, crating 8.4, confidence 0.93** (cov 1.0, indep 0.25, fresh 1.0, match 1.0), источник `computed`, skey 83885 тыс. пассажиров.
 
 | Компонент | Значение 0..10 | Вес после перераспределения |
 | --- | --- | --- |
@@ -659,43 +662,43 @@ subtype `airport`, family `airport`, профиль весов `airports`, ст�
 | S | 9.73 | 0.7073 |
 | U | нет данных |  |
 
-raw 9.68; после сжатия по confidence (prior класса 3.9954) 8.61; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'GB', 'flags': [], 'n': 7, 'p': 0.9286, 'ps': 0.75}]. Нет данных по: ничего. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 8.
+raw 9.68; после сжатия по confidence (prior класса 3.9954) 9.25; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'GB', 'flags': [], 'n': 7, 'p': 0.9286, 'ps': 0.75}]. Нет данных по: ничего. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 8.
 
 Входные значения: `{'passengers': {'src': 'wikidata P3872', 'v': 83884572.0, 'year': 2024}, 'sl': 89}`
 
 ### Stonehenge (`wd:Q39671`)
 
-subtype `monument`, family `attraction`, профиль весов `other`, страны GB, pop 136. **rating 7.6, crating 8.5, confidence 0.73** (cov 0.8, indep 0.333, fresh 0.875, match 1.0), источник `computed`.
+subtype `monument`, family `attraction`, профиль весов `other`, страны GB, pop 136. **rating 8.4, crating 8.9, confidence 0.80** (cov 0.8, indep 0.333, fresh 0.875, match 1.0), источник `computed`.
 
 | Компонент | Значение 0..10 | Вес после перераспределения |
 | --- | --- | --- |
 | R | 9.75 | 0.3333 |
-| T | 8.77 | 0.3333 |
+| T | 8.27 | 0.3333 |
 | S | 9.88 | 0.3333 |
 | U | нет данных |  |
 
-raw 9.47; после сжатия по confidence (prior класса 2.7529) 7.64; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'GB', 'flags': [], 'n': 40, 'p': 0.9875, 'ps': 0.9333}]. Нет данных по: height. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 11.
+raw 9.30; после сжатия по confidence (prior класса 4.6498) 8.36; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'GB', 'flags': [], 'n': 43, 'p': 0.9884, 'ps': 0.9375}]. Нет данных по: height. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 11.
 
 Входные значения: `{'age': {'src': 'wikidata P571', 'v': 3874.0, 'year': None}, 'sl': 118, 'visitors': {'src': 'wikidata P1174', 'v': 1327423.0, 'year': 2023}, 'wv': 1.0}`
 
 ### Statue of Liberty (`wd:Q9202`)
 
-subtype `world_heritage`, family `world_heritage`, профиль весов `historic`, страны US, pop 159. **rating 6.6, crating 6.5, confidence 0.92** (cov 1.0, indep 0.667, fresh 1.0, match 1.0), источник `computed`.
+subtype `monument`, family `attraction`, профиль весов `other`, страны US, pop 159. **rating 7.5, crating 8.4, confidence 0.86** (cov 0.8, indep 0.667, fresh 1.0, match 1.0), источник `computed`.
 
 | Компонент | Значение 0..10 | Вес после перераспределения |
 | --- | --- | --- |
-| R | 9.88 | 0.2651 |
-| T | 4.11 | 0.3373 |
-| S | 7.02 | 0.3976 |
+| R | 9.88 | 0.3333 |
+| T | 8.95 | 0.3333 |
+| S | 5.01 | 0.3333 |
 | U | нет данных |  |
 
-raw 6.80; после сжатия по confidence (prior класса 4.4581) 6.60; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'US', 'flags': [], 'n': 14, 'p': 0.6786, 'ps': 0.6316}]. Нет данных по: ничего. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 0.
+raw 7.95; после сжатия по confidence (prior класса 4.6498) 7.48; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'US', 'flags': [], 'n': 44, 'p': 0.9773, 'ps': 0.9286}]. Нет данных по: wv. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 0.
 
-Входные значения: `{'age': {'src': 'details', 'v': 140.0, 'year': None}, 'sl': 150, 'visitors': {'src': 'wikidata P1174', 'v': 3722029.0, 'year': 2024}, 'wv': 0.0}`
+Входные значения: `{'age': {'src': 'details', 'v': 140.0, 'year': None}, 'height': {'src': 'wikidata P2048', 'v': 47.0, 'year': None}, 'sl': 150, 'visitors': {'src': 'wikidata P1174', 'v': 3722029.0, 'year': 2024}}`
 
 ### Matterhorn (`wd:Q1374`)
 
-subtype `mountain`, family `mountain`, профиль весов `mountains`, страны CH,IT, pop 93. **rating 7.1, crating 7.6, confidence 0.88** (cov 1.0, indep 0.5, fresh 1.0, match 1.0), источник `computed`.
+subtype `mountain`, family `mountain`, профиль весов `mountains`, страны CH,IT, pop 93. **rating 7.3, crating 7.6, confidence 0.95** (cov 1.0, indep 0.5, fresh 1.0, match 1.0), источник `computed`.
 
 | Компонент | Значение 0..10 | Вес после перераспределения |
 | --- | --- | --- |
@@ -704,13 +707,13 @@ subtype `mountain`, family `mountain`, профиль весов `mountains`, с
 | S | 4.24 | 0.4179 |
 | U | нет данных |  |
 
-raw 7.42; после сжатия по confidence (prior класса 4.8446) 7.10; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'CH', 'flags': [], 'n': 11, 'p': 0.9545, 'ps': 0.8125}, {'country': 'IT', 'flags': [], 'n': 7, 'p': 0.6429, 'ps': 0.5833}]. Нет данных по: ничего. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 5.
+raw 7.42; после сжатия по confidence (prior класса 5.8569) 7.34; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'CH', 'flags': [], 'n': 11, 'p': 0.9091, 'ps': 0.7812}, {'country': 'IT', 'flags': [], 'n': 7, 'p': 0.6429, 'ps': 0.5833}]. Нет данных по: ничего. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 5.
 
 Входные значения: `{'elevation': {'src': 'details', 'v': 4477.5, 'year': None}, 'prominence': {'src': 'wikidata P2660', 'v': 1043.0, 'year': None}, 'sl': 84, 'wv': 1.0}`
 
 ### Lake Bled (`wd:Q648902`)
 
-subtype `archaeological_site`, family `historic`, профиль весов `historic`, страны SI, pop 55. **rating 5.8, crating 6.2, confidence 0.67** (cov 0.6, indep 0.333, fresh 1.0, match 1.0), источник `computed`.
+subtype `archaeological_site`, family `historic`, профиль весов `historic`, страны SI, pop 55. **rating 6.4, crating 4.7, confidence 0.71** (cov 0.6, indep 0.333, fresh 1.0, match 1.0), источник `computed`.
 
 | Компонент | Значение 0..10 | Вес после перераспределения |
 | --- | --- | --- |
@@ -719,43 +722,43 @@ subtype `archaeological_site`, family `historic`, профиль весов `his
 | S | 6.00 | 0.3976 |
 | U | нет данных |  |
 
-raw 6.40; после сжатия по confidence (prior класса 4.4581) 5.76; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'SI', 'flags': [], 'n': 4, 'p': 0.875, 'ps': 0.6667}]. Нет данных по: visitors, age. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 1.
+raw 6.40; после сжатия по confidence (prior класса 6.4697) 6.42; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'SI', 'flags': [], 'n': 5, 'p': 0.1, 'ps': 0.3}]. Нет данных по: visitors, age. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 1.
 
 Входные значения: `{'sl': 53, 'wv': 0.5}`
 
 ### Hallstatt (`wd:Q131633`)
 
-subtype `city`, family `city`, профиль весов `cities`, страны AT, pop 84. **rating 6.7, crating 4.8, confidence 0.83** (cov 1.0, indep 0.333, fresh 1.0, match 1.0), источник `computed`.
+subtype `city`, family `city`, профиль весов `cities`, страны AT, pop 84. **rating 4.4, crating 3.6, confidence 0.93** (cov 1.0, indep 0.333, fresh 1.0, match 1.0), источник `computed`.
 
 | Компонент | Значение 0..10 | Вес после перераспределения |
 | --- | --- | --- |
-| R | 9.32 | 0.2841 |
-| T | 10.00 | 0.4318 |
-| S | 0.33 | 0.2841 |
+| R | 9.32 | 0.3409 |
+| T | 10.00 | 0.2045 |
+| S | 0.33 | 0.4545 |
 | U | нет данных |  |
 
-raw 7.06; после сжатия по confidence (prior класса 5.1769) 6.75; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'AT', 'flags': [], 'n': 9, 'p': 0.1667, 'ps': 0.2857}]. Нет данных по: ничего. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 8.
+raw 5.37; после сжатия по confidence (prior класса 5.3696) 4.41; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'AT', 'flags': [], 'n': 9, 'p': 0.1667, 'ps': 0.2857}]. Нет данных по: ничего. Язык: распределение статей Википедии по 10 языкам набора Λ: 10 из 10, Wikivoyage языков: 8.
 
 Входные значения: `{'population': {'src': 'wikidata P1082', 'v': 741.0, 'year': 2026}, 'sl': 74, 'wv': 1.0}`
 
 ### Hallstatt-Dachstein Salzkammergut (объект ЮНЕСКО) (`wd:Q1033019`)
 
-subtype `world_heritage`, family `world_heritage`, профиль весов `historic`, страны AT, pop 6. **rating 6.0, crating 6.0, confidence 0.67** (cov 0.6, indep 0.333, fresh 1.0, match 1.0), источник `computed`.
+subtype `cultural_landscape`, family `other:cultural_landscape`, профиль весов `other`, страны AT, pop 6. **rating 4.2, crating 4.6, confidence 0.58** (cov 0.333, indep 0.5, fresh 1.0, match 1.0), источник `computed`.
 
 | Компонент | Значение 0..10 | Вес после перераспределения |
 | --- | --- | --- |
-| R | 3.95 | 0.2651 |
-| T | 0.00 | 0.3373 |
-| S | 10.00 | 0.3976 |
+| R | 3.95 | 1.0 |
+| T | нет данных |  |
+| S | нет данных |  |
 | U | нет данных |  |
 
-raw 5.02; после сжатия по confidence (prior класса 4.4581) 4.84; потолки/полы/правила: [{'from': 4.8, 'step': 'floor', 'to': 6.0}]. Региональная часть crating: [{'country': 'AT', 'flags': [], 'n': 10, 'p': 0.15, 'ps': 0.2667}]. Нет данных по: visitors, age. Язык: распределение статей Википедии по 10 языкам набора Λ: 3 из 10, Wikivoyage языков: 0.
+raw 3.95; после сжатия по confidence (prior класса 4.6498) 4.24; потолки/полы/правила: не сработали. Региональная часть crating: [{'country': 'AT', 'flags': [], 'n': 3, 'p': 0.5, 'ps': 0.5}]. Нет данных по: visitors, wv. Язык: распределение статей Википедии по 10 языкам набора Λ: 3 из 10, Wikivoyage языков: 0.
 
-Входные значения: `{'sl': 6, 'wv': 0.0}`
+Входные значения: `{'sl': 6}`
 
 ## 5. Низкая достоверность
 
-Распределение confidence среди мест с вычисленным рейтингом (19927): {'>=0.7': 14056, '0.5-0.7': 5867, '0.3-0.5': 4}; запасное значение (confidence 0): 11 мест. Среднее 0.73, медиана 0.75.
+Распределение confidence среди мест с вычисленным рейтингом (19886): {'>=0.7': 10752, '0.5-0.7': 8832, '0.3-0.5': 302}; запасное значение (confidence 0): 47 мест. Среднее 0.71, медиана 0.71.
 
 Список ручной проверки (raw >= 7 и conf < 0.4, вкладка Flagged): **0 мест**.
 
@@ -764,317 +767,413 @@ raw 5.02; после сжатия по confidence (prior класса 4.4581) 4.
 
 | Место | Subtype | Страна | pop | rating | conf | Чего нет |
 | --- | --- | --- | --- | --- | --- | --- |
-| Bluefields | city | NI | 0 | 4.6 | 0.37 | sl, wv |
-| Bordj Badji Mokhtar | city | DZ | 0 | 4.1 | 0.37 | sl, wv |
-| Timimoun | city | DZ | 0 | 4.2 | 0.37 | sl, wv |
-| Thanon Khat | city | TH | 0 | 3.8 | 0.37 | sl, wv |
-| Great Falls Discovery Center | state_park | US | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Oak Point State Park | state_park | US | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Jesse Owens State Park | state_park | US | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Puʻu ʻUalakaʻa State Wayside | state_park | US | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Harrington Beach State Park | state_park | AU | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Larabee State Park | state_park | US | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Domaine national de Meudon | state_park | FR | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Blomidon Lookoff Provincial Park | provincial_park | CA | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Irish Cove Provincial Park | provincial_park | CA | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Mickey Hill Provincial Park | provincial_park | CA | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Port Shoreham Beach Provincial Park | provincial_park | CA | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Tor Bay Provincial Park | provincial_park | CA | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Fundy Provincial Park | provincial_park | CA | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Herring Cove Provincial Park | provincial_park | CA | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Mersey River Provincial Park | provincial_park | CA | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| State Capitol State Park | state_park | US | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Parque Florestal Estadual de Nonoai | state_park | BR | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Allatoona Pass Battlefield | state_park | US | 1 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Law Island State Park | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Living Desert State Park | state_park | AU | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Angel's Rest Trailhead | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Shepperd's Dell State Natural Area | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| North Bass Island State Park | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Mitchell Point Trailhead | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Seven Streams Staging Area | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Pete French Round Barn State Heritage Site | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Albany State Marine Reserve | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| World Shooting and Recreational Complex | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Tijuana Estuary NP Point of Interest | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Benbow State Recreation Area | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Butte City Project Park Property | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| San Timoteo Canyon Park Property | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Verdugo Mountains Park Property | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| El Presidio de Santa Barbara State Historic Park | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Caspar Headlands State Natural Reserve | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
-| Rancho San Andrés Castro Adobe Park Property | state_park | US | 0 | 3.5 | 0.50 | sl, visitors, wv, area, age |
+| Bluefields | city | NI | 0 | 3.9 | 0.37 | sl, wv |
+| Bordj Badji Mokhtar | city | DZ | 0 | 3.4 | 0.37 | sl, wv |
+| Timimoun | city | DZ | 0 | 3.5 | 0.37 | sl, wv |
+| Thanon Khat | city | TH | 0 | 3.2 | 0.37 | sl, wv |
+| Great Falls Discovery Center | state_park | US | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Oak Point State Park | state_park | US | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Jesse Owens State Park | state_park | US | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Puʻu ʻUalakaʻa State Wayside | state_park | US | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Harrington Beach State Park | state_park | AU | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Larabee State Park | state_park | US | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Domaine national de Meudon | state_park | FR | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Blomidon Lookoff Provincial Park | provincial_park | CA | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Irish Cove Provincial Park | provincial_park | CA | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Mickey Hill Provincial Park | provincial_park | CA | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Port Shoreham Beach Provincial Park | provincial_park | CA | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Tor Bay Provincial Park | provincial_park | CA | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Fundy Provincial Park | provincial_park | CA | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Herring Cove Provincial Park | provincial_park | CA | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Mersey River Provincial Park | provincial_park | CA | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| State Capitol State Park | state_park | US | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Parque Florestal Estadual de Nonoai | state_park | BR | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Allatoona Pass Battlefield | state_park | US | 1 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Law Island State Park | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Living Desert State Park | state_park | AU | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Angel's Rest Trailhead | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Shepperd's Dell State Natural Area | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| North Bass Island State Park | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Mitchell Point Trailhead | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Seven Streams Staging Area | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Pete French Round Barn State Heritage Site | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Albany State Marine Reserve | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| World Shooting and Recreational Complex | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Tijuana Estuary NP Point of Interest | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Benbow State Recreation Area | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Butte City Project Park Property | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| San Timoteo Canyon Park Property | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Verdugo Mountains Park Property | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| El Presidio de Santa Barbara State Historic Park | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Caspar Headlands State Natural Reserve | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
+| Rancho San Andrés Castro Adobe Park Property | state_park | US | 0 | 3.9 | 0.47 | sl, visitors, wv, area, age |
 
 Мест с conf < 0.4 по типам: {'city': 4}.
 
-Места с запасным значением (все компоненты неизвестны): 11. Первые 15: Juigalpa (pop 0, rating 0.0); León (pop 0, rating 0.0); Granada (City) (pop 0, rating 0.0); Bugarula (pop 0, rating 0.0); Chinandega (city) (pop 0, rating 0.0); Estelí (pop 0, rating 0.0); Jinotepe (City) (pop 0, rating 0.0); Bobito (pop 0, rating 0.0); Kamende (pop 0, rating 0.0); Kibula (pop 0, rating 0.0); Gospić (pop 0, rating 0.0).
+Места с запасным значением (все компоненты неизвестны): 47. Первые 15: Town of Bamberg (pop 1, rating 1.6); Asmara: A Modernist African City (pop 1, rating 1.6); Juigalpa (pop 0, rating 0.0); León (pop 0, rating 0.0); Sukur Kingdom (pop 0, rating 0.2); Dhal ni Pol (pop 0, rating 0.6); Granada (City) (pop 0, rating 0.0); Bugarula (pop 0, rating 0.0); Chinandega (city) (pop 0, rating 0.0); Estelí (pop 0, rating 0.0); Jinotepe (City) (pop 0, rating 0.0); Bobito (pop 0, rating 0.0); Kamende (pop 0, rating 0.0); Kibula (pop 0, rating 0.0); Gospić (pop 0, rating 0.0).
 
 ## 6. Распределение rating по типам
 
 Корзины по 1.0 (последняя 9.0-10.0); столбец ≈ доля мест типа (каждый символ `#` около 2%).
 
 ```
-ВСЕ: n=19938 mean=4.26 median=4.00 max=9.2; >=8.0: 1459 (7.3%)
-  0-1 |                                                    89
-  1-2 | #####                                              1963
-  2-3 | ###############                                    5812
-  3-4 | #####                                              2084
-  4-5 | #########                                          3555
-  5-6 | ###                                                1039
-  6-7 | ######                                             2212
-  7-8 | ####                                               1725
-  8-9 | ####                                               1418
-  9-10 |                                                    41
-regional_park: n=5987 mean=2.40 median=2.30 max=6.9; >=8.0: 0 (0.0%)
+ВСЕ: n=19933 mean=4.94 median=4.80 max=9.7; >=8.0: 701 (3.5%)
+  0-1 |                                                    40
+  1-2 |                                                    118
+  2-3 | ####                                               1462
+  3-4 | #############                                      5162
+  4-5 | #########                                          3751
+  5-6 | #########                                          3577
+  6-7 | ########                                           3171
+  7-8 | #####                                              1951
+  8-9 | ##                                                 671
+  9-10 |                                                    30
+regional_park: n=5988 mean=3.55 median=3.50 max=7.0; >=8.0: 0 (0.0%)
   0-1 |                                                    0
-  1-2 | ###########                                        1328
-  2-3 | #################################                  3967
-  3-4 | ####                                               450
-  4-5 | #                                                  115
-  5-6 | #                                                  104
-  6-7 |                                                    23
-  7-8 |                                                    0
-  8-9 |                                                    0
-  9-10 |                                                    0
-city: n=3772 mean=6.43 median=7.20 max=9.2; >=8.0: 1122 (29.7%)
-  0-1 |                                                    11
-  1-2 |                                                    21
-  2-3 | #####                                              372
-  3-4 | #####                                              363
-  4-5 | ##                                                 168
-  5-6 | ###                                                259
-  6-7 | #######                                            491
-  7-8 | #############                                      965
-  8-9 | ###############                                    1102
-  9-10 |                                                    20
-national_park: n=3291 mean=5.18 median=4.50 max=8.7; >=8.0: 10 (0.3%)
-  0-1 |                                                    0
-  1-2 |                                                    0
-  2-3 |                                                    0
-  3-4 |                                                    0
-  4-5 | #################################                  2204
-  5-6 | ###                                                179
-  6-7 | #########                                          583
-  7-8 | #####                                              315
-  8-9 |                                                    10
-  9-10 |                                                    0
-protected_other: n=1395 mean=2.46 median=2.00 max=7.6; >=8.0: 0 (0.0%)
-  0-1 | ###                                                78
-  1-2 | ######################                             604
-  2-3 | ##########                                         291
-  3-4 | ########                                           228
-  4-5 | ###                                                73
-  5-6 | ##                                                 69
-  6-7 | ##                                                 42
+  1-2 |                                                    6
+  2-3 | ######                                             756
+  3-4 | #################################                  3928
+  4-5 | #########                                          1068
+  5-6 | #                                                  153
+  6-7 | #                                                  67
   7-8 |                                                    10
   8-9 |                                                    0
   9-10 |                                                    0
-world_heritage: n=1085 mean=6.45 median=6.00 max=8.5; >=8.0: 55 (5.1%)
+city: n=3772 mean=5.38 median=5.50 max=7.9; >=8.0: 0 (0.0%)
+  0-1 |                                                    11
+  1-2 |                                                    3
+  2-3 | ##                                                 142
+  3-4 | #######                                            525
+  4-5 | ##########                                         759
+  5-6 | ###########                                        824
+  6-7 | #############                                      946
+  7-8 | #######                                            562
+  8-9 |                                                    0
+  9-10 |                                                    0
+national_park: n=3307 mean=6.02 median=5.80 max=9.1; >=8.0: 185 (5.6%)
   0-1 |                                                    0
   1-2 |                                                    0
   2-3 |                                                    0
   3-4 |                                                    0
-  4-5 |                                                    0
-  5-6 |                                                    0
-  6-7 | #####################################              807
-  7-8 | ##########                                         223
-  8-9 | ###                                                55
+  4-5 | ##########                                         685
+  5-6 | #################                                  1151
+  6-7 | ##########                                         648
+  7-8 | ##########                                         638
+  8-9 | ###                                                181
+  9-10 |                                                    4
+protected_other: n=1498 mean=3.75 median=3.40 max=8.5; >=8.0: 8 (0.5%)
+  0-1 |                                                    0
+  1-2 | ###                                                102
+  2-3 | ################                                   479
+  3-4 | ############                                       363
+  4-5 | #######                                            212
+  5-6 | ######                                             194
+  6-7 | ###                                                95
+  7-8 | ##                                                 45
+  8-9 |                                                    8
   9-10 |                                                    0
-museum: n=724 mean=2.97 median=2.60 max=6.5; >=8.0: 0 (0.0%)
+historic: n=942 mean=7.23 median=7.30 max=9.2; >=8.0: 277 (29.4%)
   0-1 |                                                    0
   1-2 |                                                    0
-  2-3 | #################################                  472
-  3-4 | ########                                           120
-  4-5 | ########                                           109
-  5-6 | #                                                  19
-  6-7 |                                                    4
-  7-8 |                                                    0
-  8-9 |                                                    0
-  9-10 |                                                    0
-attraction: n=584 mean=3.86 median=3.80 max=7.6; >=8.0: 0 (0.0%)
+  2-3 |                                                    0
+  3-4 |                                                    0
+  4-5 | #                                                  16
+  5-6 | ####                                               71
+  6-7 | ################                                   305
+  7-8 | ##############                                     273
+  8-9 | ###############                                    275
+  9-10 |                                                    2
+museum: n=728 mean=4.99 median=4.90 max=8.4; >=8.0: 5 (0.7%)
   0-1 |                                                    0
   1-2 |                                                    0
-  2-3 | ###                                                31
-  3-4 | ############################                       332
-  4-5 | ################                                   189
-  5-6 | #                                                  15
-  6-7 | #                                                  14
-  7-8 |                                                    3
-  8-9 |                                                    0
+  2-3 | #                                                  16
+  3-4 | ##########                                         150
+  4-5 | ##############                                     200
+  5-6 | #############                                      194
+  6-7 | #########                                          124
+  7-8 | ###                                                39
+  8-9 |                                                    5
   9-10 |                                                    0
-lake: n=538 mean=4.65 median=4.50 max=9.1; >=8.0: 18 (3.3%)
+attraction: n=633 mean=5.77 median=5.80 max=8.4; >=8.0: 2 (0.3%)
+  0-1 |                                                    2
+  1-2 |                                                    0
+  2-3 |                                                    5
+  3-4 |                                                    2
+  4-5 | ######                                             78
+  5-6 | #######################                            290
+  6-7 | #################                                  220
+  7-8 | ###                                                34
+  8-9 |                                                    2
+  9-10 |                                                    0
+lake: n=538 mean=5.74 median=5.60 max=9.7; >=8.0: 34 (6.3%)
   0-1 |                                                    0
   1-2 |                                                    0
-  2-3 | #####                                              54
-  3-4 | #############                                      135
-  4-5 | ##############                                     154
-  5-6 | ##########                                         109
-  6-7 | ####                                               44
-  7-8 | ##                                                 24
-  8-9 | #                                                  15
-  9-10 |                                                    3
-historic: n=493 mean=5.08 median=4.60 max=8.1; >=8.0: 10 (2.0%)
+  2-3 |                                                    1
+  3-4 | #####                                              52
+  4-5 | ###########                                        116
+  5-6 | #############                                      138
+  6-7 | ############                                       130
+  7-8 | ######                                             67
+  8-9 | ###                                                27
+  9-10 | #                                                  7
+other:beach: n=288 mean=4.92 median=4.50 max=8.0; >=8.0: 2 (0.7%)
   0-1 |                                                    0
   1-2 |                                                    0
   2-3 |                                                    2
-  3-4 | ######                                             62
-  4-5 | #########################                          243
-  5-6 | #########                                          88
-  6-7 | ###                                                34
-  7-8 | #####                                              54
-  8-9 | #                                                  10
+  3-4 | ###                                                17
+  4-5 | ##############################                     173
+  5-6 | #######                                            42
+  6-7 | ########                                           46
+  7-8 | #                                                  6
+  8-9 |                                                    2
   9-10 |                                                    0
-other:beach: n=288 mean=3.25 median=2.50 max=7.4; >=8.0: 0 (0.0%)
-  0-1 |                                                    0
-  1-2 | #                                                  8
-  2-3 | ###############################                    181
-  3-4 | #####                                              29
-  4-5 | ###                                                17
-  5-6 | #####                                              28
-  6-7 | ####                                               21
-  7-8 | #                                                  4
-  8-9 |                                                    0
-  9-10 |                                                    0
-other:ski_resort: n=244 mean=4.59 median=3.80 max=8.2; >=8.0: 25 (10.2%)
-  0-1 |                                                    0
-  1-2 |                                                    0
-  2-3 | ####################                               98
-  3-4 | ######                                             27
-  4-5 | ####                                               21
-  5-6 | ###                                                15
-  6-7 | ######                                             29
-  7-8 | ######                                             29
-  8-9 | #####                                              25
-  9-10 |                                                    0
-airport: n=243 mean=5.47 median=5.50 max=8.7; >=8.0: 23 (9.5%)
-  0-1 |                                                    0
-  1-2 |                                                    0
-  2-3 | ####                                               19
-  3-4 | ########                                           37
-  4-5 | #########                                          46
-  5-6 | #########                                          43
-  6-7 | ########                                           40
-  7-8 | #######                                            35
-  8-9 | #####                                              23
-  9-10 |                                                    0
-mountain: n=237 mean=5.76 median=5.70 max=9.1; >=8.0: 11 (4.6%)
+other:ski_resort: n=244 mean=6.04 median=5.70 max=8.9; >=8.0: 47 (19.3%)
   0-1 |                                                    0
   1-2 |                                                    0
   2-3 |                                                    0
-  3-4 | #####                                              26
-  4-5 | ########                                           38
-  5-6 | ###############                                    71
-  6-7 | ###########                                        50
-  7-8 | #########                                          41
-  8-9 | ##                                                 10
-  9-10 |                                                    1
-capital: n=203 mean=8.41 median=8.50 max=9.2; >=8.0: 185 (91.1%)
+  3-4 |                                                    0
+  4-5 | ####################                               98
+  5-6 | #####                                              25
+  6-7 | ###########                                        53
+  7-8 | ####                                               21
+  8-9 | ##########                                         47
+  9-10 |                                                    0
+airport: n=243 mean=5.68 median=5.80 max=9.3; >=8.0: 40 (16.5%)
+  0-1 |                                                    0
+  1-2 |                                                    0
+  2-3 | ####                                               20
+  3-4 | #######                                            36
+  4-5 | #########                                          43
+  5-6 | #######                                            35
+  6-7 | ########                                           37
+  7-8 | #######                                            32
+  8-9 | ######                                             28
+  9-10 | ##                                                 12
+mountain: n=238 mean=6.74 median=6.80 max=9.5; >=8.0: 39 (16.4%)
+  0-1 |                                                    0
+  1-2 |                                                    0
+  2-3 |                                                    0
+  3-4 |                                                    0
+  4-5 | ####                                               21
+  5-6 | #########                                          43
+  6-7 | ##############                                     67
+  7-8 | ##############                                     68
+  8-9 | #######                                            34
+  9-10 | #                                                  5
+capital: n=203 mean=6.64 median=6.60 max=7.5; >=8.0: 0 (0.0%)
   0-1 |                                                    0
   1-2 |                                                    0
   2-3 |                                                    0
   3-4 |                                                    0
   4-5 |                                                    0
   5-6 |                                                    0
-  6-7 | #                                                  5
-  7-8 | ###                                                13
-  8-9 | #########################################          168
-  9-10 | ####                                               17
-other:cave: n=167 mean=3.23 median=2.90 max=6.6; >=8.0: 0 (0.0%)
+  6-7 | #################################                  135
+  7-8 | #################                                  68
+  8-9 |                                                    0
+  9-10 |                                                    0
+other:historic_town: n=177 mean=4.19 median=4.20 max=8.6; >=8.0: 11 (6.2%)
+  0-1 | ######                                             21
+  1-2 | ##                                                 7
+  2-3 | ########                                           28
+  3-4 | ######                                             21
+  4-5 | #########                                          32
+  5-6 | ##########                                         35
+  6-7 | ####                                               14
+  7-8 | ##                                                 8
+  8-9 | ###                                                11
+  9-10 |                                                    0
+other:cave: n=169 mean=5.41 median=5.20 max=7.2; >=8.0: 0 (0.0%)
   0-1 |                                                    0
   1-2 |                                                    0
-  2-3 | ###########################                        90
-  3-4 | ################                                   55
-  4-5 | ####                                               15
-  5-6 |                                                    1
-  6-7 | ##                                                 6
+  2-3 |                                                    0
+  3-4 | #                                                  3
+  4-5 | ###                                                10
+  5-6 | ######################################             127
+  6-7 | #######                                            23
+  7-8 | ##                                                 6
+  8-9 |                                                    0
+  9-10 |                                                    0
+other:theme_park: n=154 mean=5.11 median=4.90 max=8.3; >=8.0: 1 (0.6%)
+  0-1 |                                                    0
+  1-2 |                                                    0
+  2-3 |                                                    1
+  3-4 | #######                                            22
+  4-5 | ###################                                60
+  5-6 | #############                                      40
+  6-7 | #######                                            21
+  7-8 | ###                                                9
+  8-9 |                                                    1
+  9-10 |                                                    0
+world_heritage: n=154 mean=7.09 median=6.90 max=8.9; >=8.0: 42 (27.3%)
+  0-1 |                                                    0
+  1-2 |                                                    0
+  2-3 |                                                    0
+  3-4 |                                                    0
+  4-5 |                                                    0
+  5-6 |                                                    0
+  6-7 | #########################                          78
+  7-8 | ###########                                        34
+  8-9 | ##############                                     42
+  9-10 |                                                    0
+other:sacred_site: n=146 mean=6.12 median=6.10 max=8.4; >=8.0: 2 (1.4%)
+  0-1 |                                                    0
+  1-2 |                                                    0
+  2-3 |                                                    0
+  3-4 |                                                    0
+  4-5 | ####                                               13
+  5-6 | ###########                                        31
+  6-7 | #############################                      84
+  7-8 | #####                                              16
+  8-9 | #                                                  2
+  9-10 |                                                    0
+other:zoo: n=141 mean=5.10 median=5.00 max=7.2; >=8.0: 0 (0.0%)
+  0-1 |                                                    0
+  1-2 |                                                    0
+  2-3 |                                                    0
+  3-4 | ######                                             17
+  4-5 | ################                                   45
+  5-6 | ####################                               56
+  6-7 | #######                                            20
+  7-8 | #                                                  3
+  8-9 |                                                    0
+  9-10 |                                                    0
+other:dive_site: n=100 mean=5.11 median=4.90 max=7.5; >=8.0: 0 (0.0%)
+  0-1 |                                                    0
+  1-2 |                                                    0
+  2-3 |                                                    0
+  3-4 |                                                    0
+  4-5 | ##########################                         53
+  5-6 | ####################                               41
+  6-7 | ##                                                 5
+  7-8 |                                                    1
+  8-9 |                                                    0
+  9-10 |                                                    0
+other:garden: n=92 mean=5.06 median=5.10 max=6.9; >=8.0: 0 (0.0%)
+  0-1 |                                                    0
+  1-2 |                                                    0
+  2-3 | #                                                  1
+  3-4 | ####                                               7
+  4-5 | ##################                                 34
+  5-6 | #####################                              38
+  6-7 | #######                                            12
   7-8 |                                                    0
   8-9 |                                                    0
   9-10 |                                                    0
-other:theme_park: n=154 mean=3.72 median=3.45 max=7.7; >=8.0: 0 (0.0%)
-  0-1 |                                                    0
-  1-2 | #                                                  2
-  2-3 | ####################                               63
-  3-4 | ############                                       36
-  4-5 | ########                                           25
-  5-6 | ####                                               12
-  6-7 | ###                                                9
-  7-8 | ##                                                 7
-  8-9 |                                                    0
+other:cultural_landscape: n=77 mean=5.27 median=5.60 max=8.2; >=8.0: 4 (5.2%)
+  0-1 | ###                                                4
+  1-2 |                                                    0
+  2-3 | ###                                                5
+  3-4 | ###                                                5
+  4-5 | ##########                                         15
+  5-6 | ##########                                         16
+  6-7 | #############                                      20
+  7-8 | #####                                              8
+  8-9 | ###                                                4
   9-10 |                                                    0
-other:sacred_site: n=146 mean=4.27 median=4.10 max=7.8; >=8.0: 0 (0.0%)
+other:lighthouse: n=57 mean=4.91 median=5.00 max=6.8; >=8.0: 0 (0.0%)
   0-1 |                                                    0
   1-2 |                                                    0
-  2-3 | ###                                                8
-  3-4 | ############                                       34
-  4-5 | ###########################                        80
-  5-6 | #####                                              14
-  6-7 | ###                                                8
-  7-8 | #                                                  2
-  8-9 |                                                    0
-  9-10 |                                                    0
-other:zoo: n=141 mean=3.61 median=3.60 max=6.1; >=8.0: 0 (0.0%)
-  0-1 |                                                    0
-  1-2 |                                                    0
-  2-3 | ############                                       35
-  3-4 | ######################                             61
-  4-5 | ############                                       34
-  5-6 | ####                                               10
-  6-7 |                                                    1
+  2-3 |                                                    0
+  3-4 | ##########                                         11
+  4-5 | ###############                                    17
+  5-6 | #####################                              24
+  6-7 | ####                                               5
   7-8 |                                                    0
   8-9 |                                                    0
   9-10 |                                                    0
-other:dive_site: n=100 mean=2.80 median=2.60 max=6.9; >=8.0: 0 (0.0%)
-  0-1 |                                                    0
+other:industrial_heritage: n=44 mean=5.29 median=5.90 max=8.4; >=8.0: 2 (4.5%)
+  0-1 | ##                                                 2
   1-2 |                                                    0
-  2-3 | ########################################           80
-  3-4 | ########                                           17
-  4-5 |                                                    1
-  5-6 |                                                    1
-  6-7 |                                                    1
-  7-8 |                                                    0
-  8-9 |                                                    0
-  9-10 |                                                    0
-other:garden: n=92 mean=3.39 median=3.40 max=5.7; >=8.0: 0 (0.0%)
-  0-1 |                                                    0
-  1-2 |                                                    0
-  2-3 | ################                                   30
-  3-4 | ########################                           44
-  4-5 | #########                                          17
-  5-6 | #                                                  1
-  6-7 |                                                    0
-  7-8 |                                                    0
-  8-9 |                                                    0
-  9-10 |                                                    0
-other:lighthouse: n=54 mean=3.24 median=3.35 max=5.0; >=8.0: 0 (0.0%)
-  0-1 |                                                    0
-  1-2 |                                                    0
-  2-3 | ##################                                 19
-  3-4 | ##########################                         28
-  4-5 | ######                                             6
-  5-6 | #                                                  1
-  6-7 |                                                    0
-  7-8 |                                                    0
-  8-9 |                                                    0
+  2-3 | #######                                            6
+  3-4 | ###                                                3
+  4-5 | ###                                                3
+  5-6 | ##########                                         9
+  6-7 | ##################                                 16
+  7-8 | ###                                                3
+  8-9 | ##                                                 2
   9-10 |                                                    0
 ```
 
 ## 7. Что изменилось бы в featured, если бы вместо score использовался rating (только счёт, ничего не применено)
 
-Для оценки взят тот же селектор, что у `apply_featured.py` (`featured_lib.annotate`: верхние 35% по стране, ЮНЕСКО, малые страны, минимум 40), score заменён на `rating`. Воспроизведение текущего featured прежним score совпало на 18336 из 19938 мест (расхождения: каталог пересобирается, `feat` в снимке мог быть посчитан раньше).
+Для оценки взят тот же селектор, что у `apply_featured.py` (`featured_lib.annotate`: верхние 35% по стране, ЮНЕСКО, малые страны, минимум 40), score заменён на `rating`. Воспроизведение текущего featured прежним score совпало на 18412 из 19933 мест (расхождения: каталог пересобирается, `feat` в снимке мог быть посчитан раньше).
 
 | Показатель | Мест |
 | --- | --- |
-| featured сейчас (в снимке) | 7788 |
-| featured при rating вместо score | 8328 |
-| остались | 5821 |
-| добавились | 2507 |
-| выпали | 1967 |
+| featured сейчас (в снимке) | 8407 |
+| featured при rating вместо score | 8146 |
+| остались | 6369 |
+| добавились | 1777 |
+| выпали | 2038 |
 
-Добавились: по subtype [('city', 1372), ('state_park', 354), ('lake', 151), ('provincial_park', 113), ('museum', 84), ('national_park', 70), ('nature_park', 61), ('capital', 43)]; по странам [('US', 409), ('CA', 195), ('CN', 164), ('TH', 71), ('AU', 70), ('IN', 69), ('SI', 47), ('ID', 46)].
+Добавились: по subtype [('city', 337), ('state_park', 334), ('museum', 211), ('lake', 161), ('national_park', 150), ('provincial_park', 79), ('nature_park', 64), ('ski_resort', 60)]; по странам [('US', 395), ('CA', 158), ('AU', 120), ('CN', 83), ('SI', 47), ('TH', 44), ('FR', 41), ('GB', 34)].
 
-Выпали: по subtype [('national_park', 574), ('nature_park', 211), ('wilderness', 128), ('state_park', 124), ('castle', 90), ('monument', 73), ('national_monument', 67), ('sacred_site', 65)]; по странам [('US', 476), ('CA', 198), ('AU', 73), ('RU', 59), ('UA', 54), ('LT', 53), ('FR', 51), ('IT', 51)].
+Выпали: по subtype [('national_park', 539), ('city', 492), ('nature_park', 181), ('wilderness', 137), ('state_park', 113), ('national_monument', 76), ('national_forest', 56), ('wildlife_refuge', 55)]; по странам [('US', 461), ('CA', 158), ('AU', 119), ('RU', 69), ('LT', 56), ('TR', 54), ('UA', 53), ('PH', 48)].
 
-По kind (kind, было, стало: мест): {'landmark,False,False': 3568, 'landmark,False,True': 1867, 'landmark,True,False': 659, 'landmark,True,True': 3171, 'national,False,False': 755, 'national,False,True': 70, 'national,True,False': 574, 'national,True,True': 1892, 'protected,False,False': 718, 'protected,False,True': 26, 'protected,True,False': 359, 'protected,True,True': 292, 'regional,False,False': 4602, 'regional,False,True': 544, 'regional,True,False': 375, 'regional,True,True': 466}.
+По kind (kind, было, стало: мест): {'landmark,False,False': 3709, 'landmark,False,True': 1107, 'landmark,True,False': 794, 'landmark,True,True': 3530, 'national,False,False': 677, 'national,False,True': 150, 'national,True,False': 539, 'national,True,True': 1941, 'protected,False,False': 700, 'protected,False,True': 37, 'protected,True,False': 376, 'protected,True,True': 385, 'regional,False,False': 4663, 'regional,False,True': 483, 'regional,True,False': 329, 'regional,True,True': 513}.
+
+## 9a. До и после просмотров Википедии
+
+Просмотры: ['202512', '202601', '202602', '202603', '202604', '202605', '202606', '202607', '202608', '202609', '202610', '202611'], медиана 12 месячных значений на язык (CC0, bulk dumps). `rating` до: только sitelinks; после: R = 10·(0,6·PVs + 0,4·Q(sitelinks)), `crating` с местными языками. Выход: `Scripts/ratings/pv/`.
+
+| № | Выше | Ниже | rating до | rating после | до | после |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Yosemite National Park | Yoshkar-Ola | 9.1 / 6.7 | 9.3 / 6.7 | PASS | PASS |
+| 2 | Yosemite National Park | Wood Buffalo National Park | 9.1 / 8.6 | 9.3 / 8.6 | PASS | PASS |
+| 3 | Banff National Park | Wood Buffalo National Park | 9.0 / 8.6 | 9.1 / 8.6 | PASS | PASS |
+| 4 | Yellowstone National Park | Edirne | 9.1 / 6.4 | 9.3 / 6.4 | PASS | PASS |
+| 5 | London Gatwick Airport | Nagoya Airfield | 8.0 / 2.1 | 8.2 / 2.4 | PASS | PASS |
+| 6 | London Gatwick Airport | Da Nang International Airport | 8.0 / 5.7 | 8.2 / 5.7 | PASS | PASS |
+| 7 | London Heathrow Airport | London Gatwick Airport | 9.3 / 8.0 | 9.4 / 8.2 | PASS | PASS |
+| 8 | Hartsfield–Jackson Atlanta International Airport | Tan Son Nhat International Airport | 9.3 / 8.0 | 9.5 / 8.1 | PASS | PASS |
+| 9 | O'Hare International Airport | Cam Ranh International Airport | 9.1 / 3.7 | 9.3 / 3.5 | PASS | PASS |
+| 10 | Dubai International Airport | Da Nang International Airport | 9.3 / 5.7 | 9.5 / 5.7 | PASS | PASS |
+| 11 | Osaka | Edirne | 7.6 / 6.4 | 7.7 / 6.4 | PASS | PASS |
+| 12 | Atlanta | Yoshkar-Ola | 6.9 / 6.7 | 7.0 / 6.7 | PASS | PASS |
+| 13 | Edinburgh | Gibraltar | 6.9 / 5.4 | 7.0 / 5.5 | PASS | PASS |
+| 14 | Chicago | Kherson | 7.4 / 6.7 | 7.6 / 6.8 | PASS | PASS |
+| 15 | Hoverla | Henichesk | 6.6 / 4.9 | 6.6 / 4.9 | PASS | PASS |
+| 16 | Hoverla | Halych | 6.6 / 3.8 | 6.6 / 3.8 | PASS | PASS |
+| 17 | Kyiv Pechersk Lavra | Henichesk | 6.8 / 4.9 | 7.1 / 4.9 | PASS | PASS |
+| 18 | Matterhorn | Mount Bazardüzü | 7.3 / 7.4 | 7.5 / 7.2 | FAIL | PASS |
+| 19 | Mont Blanc | Mount Bazardüzü | 9.2 / 7.4 | 9.4 / 7.2 | PASS | PASS |
+| 20 | Mount Everest | K2 | 9.5 / 8.5 | 9.7 / 8.7 | PASS | PASS |
+| 21 | Mount Fuji | Mount Merapi | 8.0 / 7.0 | 8.1 / 6.9 | PASS | PASS |
+| 22 | Mount Kilimanjaro | Mount Bazardüzü | 9.3 / 7.4 | 9.5 / 7.2 | PASS | PASS |
+| 23 | Stonehenge | Cahokia | 8.4 / 7.0 | 8.7 / 7.0 | PASS | PASS |
+| 24 | Statue of Liberty | Mode Gakuen Cocoon Tower | 7.5 / 6.1 | 7.7 / 6.0 | PASS | PASS |
+| 25 | Lake Bled | Laacher See | 6.4 / 5.4 | 6.5 / 5.1 | PASS | PASS |
+| 26 | Hallstatt | Halych | 4.4 / 3.8 | 4.5 / 3.8 | PASS | PASS |
+| 27 | Lake Geneva | Laacher See | 8.8 / 5.4 | 9.0 / 5.1 | PASS | PASS |
+| 28 | Lake Baikal | Lake Ladoga | 9.7 / 8.0 | 9.9 / 8.1 | PASS | PASS |
+| 29 | Loch Ness | Laacher See | 7.9 / 5.4 | 8.2 / 5.1 | PASS | PASS |
+| 30 | Eiffel Tower | Mode Gakuen Cocoon Tower | 7.8 / 6.1 | 8.0 / 6.0 | PASS | PASS |
+| 31 | Golden Gate Bridge | Mirante do Vale | 6.6 / 6.5 | 6.7 / 6.1 | PASS | PASS |
+| 32 | Washington Monument | Mirante do Vale | 5.9 / 6.5 | 6.0 / 6.1 | FAIL | FAIL |
+| 33 | Colosseum | Fujian Tulou sites | 7.5 / 7.2 | 7.7 / 7.9 | PASS | FAIL |
+| 34 | Taj Mahal | Fujian Tulou sites | 8.3 / 7.2 | 8.4 / 7.9 | PASS | PASS |
+| 35 | The Great Wall | Fujian Tulou sites | 8.2 / 7.2 | 8.3 / 7.9 | PASS | PASS |
+| 36 | Louvre Museum | Derby Museum and Art Gallery | 8.4 / 6.8 | 8.6 / 6.3 | PASS | PASS |
+| 37 | Museo del Prado | Bible Lands Museum | 7.8 / 4.4 | 8.2 / 3.5 | PASS | PASS |
+| 38 | British Museum | Derby Museum and Art Gallery | 8.4 / 6.8 | 8.8 / 6.3 | PASS | PASS |
+| 39 | Zion National Park | Cahokia | 8.4 / 7.0 | 8.6 / 7.0 | PASS | PASS |
+| 40 | Pompeii | Chersonesus | 8.6 / 6.9 | 8.9 / 7.0 | PASS | PASS |
+
+**Контрольные пары: до 38 из 40, после 38 из 40.**
+
+| Место | rating до | rating после | crating до | crating после | conf до | conf после |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hoverla | 6.6 | 6.6 | 7.3 | 7.4 | 0.84 | 0.91 |
+| Gatwick | 8.0 | 8.2 | 7.3 | 7.5 | 0.88 | 0.92 |
+| Heathrow | 9.3 | 9.4 | 8.4 | 8.5 | 0.93 | 0.95 |
+| Hallstatt | 4.4 | 4.5 | 3.6 | 3.7 | 0.93 | 0.97 |
+| Lake Bled | 6.4 | 6.5 | 4.7 | 4.8 | 0.71 | 0.78 |
+
+Глобальный топ-15 после просмотров: Lake Baikal 9.9; Lake Tanganyika 9.9; Mount Everest 9.7; Titicaca 9.7; Issyk-Kul 9.7; Mount Kilimanjaro 9.5; Aconcagua 9.5; Lake Ontario 9.5; Kanchenjunga 9.5; Dubai International Airport 9.5; Tokyo International Airport 9.5; Hartsfield–Jackson Atlanta International Airport 9.5; Mont Blanc 9.4; London Heathrow Airport 9.4; Byblos 9.4.
+
+- города и столицы: средний rating до 5.44, после 5.23; доля >= 8: до 0.0%, после 0.1%.
+- достопримечательности (Landmarks): средний rating до 5.77, после 6.04; доля >= 8: до 0.3%, после 0.6%.
+- аэропорты: средний rating до 5.68, после 5.86; доля >= 8: до 16.5%, после 21.0%.
 
 ## 8. Известные слабости и предложения по настройке (для владельца)
 
@@ -1102,4 +1201,220 @@ other:lighthouse: n=54 mean=3.24 median=3.35 max=5.0; >=8.0: 0 (0.0%)
 - Статус ЮНЕСКО: брать из P1435 (Q9259) по всем subtype, не только по `world_heritage`, и тогда Colosseum получит тот же статус.
 - Добавить Pageviews (после подтверждения владельца): ожидаем, что R перестанет насыщаться, у городов и столиц разброс станет шире.
 - Исправить классификацию (дубли Stonehenge, Great Wall, Statue of Liberty, Lake Bled) до калибровки, иначе веса подгоняются под ошибки данных.
+
+## 9. Настройка после первого прогона (конфиг `stage1-wikidata-v2-tuned`; прогон v1 был по весам спецификации без правок)
+
+Сделано три правки (все в `Scripts/rating/`, спецификация допускает калибровку стартовых весов и констант):
+
+1. **Сопоставимость типов:** веса города/столицы R,T,S,U с 25/38/25/12 на 30/18/40/12, статус столицы 1,0 → 0,8 (пол 6,0 сохранён), множитель класса городов 0,82 (`CLASS_SCALE`). Эффект: города ушли из верха глобального списка, но его заняли озёра, горы и аэропорты (Baikal, Tanganyika, Everest, Heathrow 9,3).
+2. **Шум Wikivoyage:** отсутствие статьи теперь «нет данных», а не 0; en-статья 1,0, иная 0,5. Эффект: Hoverla и подобные места больше не получают T = 0. Побочный эффект: средний rating вырос (4,26 → 5,28), потому что бывший ноль перестал тянуть вниз; для мест с одним известным компонентом raw равен ему (озёра: raw = R, 9,7 у Baikal и Tanganyika).
+3. **Различимость confidence:** веса 0,55·cov + 0,10·indep + 0,20·fresh + 0,15·match (было 0,40/0,25/0,20/0,15). Эффект: мест с conf < 0,5 стало 325 (было 4), >= 0,7 стало 10 494 (было 14 056).
+
+**Эффект на 40 контрольных пар:** до настройки 36 из 40 (90%), после 36 из 40 (90%), но состав провалов другой: теперь не проходят пары 18 (Matterhorn против Bazardüzü, 7,3 против 7,4), 32 (Washington Monument против Mirante do Vale), 33 (Colosseum против Fujian Tulou) и 35 (Great Wall: нет данных). Пары 17 и 33-35 до настройки: 17, 33, 35 и ещё одна. То есть общая доля не улучшилась: настройка сдвигает ошибки, а не убирает их. Вывод: без просмотров (R перестаёт насыщаться) и без исправления классификации (пункт 6 слабостей) дальнейшая подгонка весов малоэффективна.
+
+**Что осталось недоделанным (честно):** просмотры Википедии по-прежнему не скачаны и не встроены в R и crating, раздел «до/после просмотров» не добавлен. Заголовки статей по языкам, таблица страна → язык и интеграция в расчёт не написаны. Причина: скачивание файлов требует подтверждения самого владельца в чате, а сообщение, пришедшее через координатора, для этого не считается. Все остальные части сделаны, сборщик (`collect_pageviews.py`, режим `stream`) подготовлен.
+
+## 10. Прогон 2026-12-15 с просмотрами (свежий снимок каталога 19 933 мест)
+
+Снимок: catalog sha256 `cc80b163f5eee287918a61a9a61f28f1e33e8d46a0a0acf3b3ceccc3397ea7d6`, details sha256 `e25fef5d30d9b26b4c82e157b7d91c7df5d813ac79cb289cf56b73c4651a9e0a`. Сигналы Wikidata дособраны (260 запросов, 4 раза 429). Просмотры скачаны владельцем (12 месяцев 202512-202611); набор заголовков, по которому фильтровались дампы, сохранён как `titles_pageviews_run.json`, поэтому 830 мест, появившихся позже (в основном state_park, provincial_park, national_park, city), просмотров не имеют и считаются по sitelinks.
+
+- **Покрытие просмотров:** заголовки у 19 103 из 19 933 мест, хотя бы одна строка просмотров у 19 094. Проблема сопоставления: у 82 из 17 738 мест с англоязычной статьёй просмотров ноль за все месяцы (0,5%), вероятно кавычки и апострофы в заголовках дампа (Akbar's Tomb, Chain O'Lakes State Park, St. Mary's Basilica) и переименованные статьи; исправить можно только повторным проходом по дампам с кодированной формой апострофа (%27), это 12 файлов заново.
+- **Эффект просмотров мал:** контрольные пары 38 из 40 до и после (общее число выросло с 36 из-за свежего каталога), Matterhorn против Bazardüzü теперь проходит (7,5 против 7,2), Colosseum против Fujian Tulou теперь проваливается (7,7 против 7,9), Washington Monument против Mirante do Vale остаётся провалом. Средние: города и столицы 5,44 → 5,23, достопримечательности 5,77 → 6,04, аэропорты 5,68 → 5,86.
+- **Города и столицы больше не выше Everest** (лучший город Saint Petersburg 8,0 против 9,7 у Everest), но Eiffel Tower стоит всего на 710-м месте (8,0): у достопримечательностей S почти пуст (высота у 1,6% мест), T даёт Wikivoyage, а озёра, горы и аэропорты насыщаются на 9,5-9,9. Глобальный топ-15: Baikal, Tanganyika, Everest, Titicaca, Issyk-Kul, Kilimanjaro, Aconcagua, Lake Ontario, Kanchenjunga, Dubai Intl, Tokyo Intl, Atlanta Intl, Mont Blanc, Heathrow, Byblos.
+- **Что настраивать дальше:** (1) калибровка между типами по парам «разные типы» (озёра и аэропорты завышены, достопримечательности занижены); (2) для мест с единственным известным компонентом (озёра: только R) ограничить raw или вводить prior сильнее; (3) подтянуть S достопримечательностей (возраст и охранный статус вместо отсутствующей высоты); (4) исправить классификацию и дубли каталога (Byblos, Assur как world_heritage выше Eiffel); (5) повторить проход по дампам для заголовков с апострофами.
+
+## 11. Эксперимент 2: три рейтинга
+
+Эксперимент 2 по решению владельца: три значения на место (`globalRating`, `categoryRating`, `countryRating`) и confidence; веса и константы единого рейтинга из разделов 1-10 больше не подгонялись. Код: `Scripts/rating/compute_v2.py`, выход `Scripts/ratings/v2/`, снимок 2026-12-15 (catalog sha256 `cc80b163f5eee287918a61a9a61f28f1e33e8d46a0a0acf3b3ceccc3397ea7d6`), просмотры за 202512-202611. Приложение рейтинг не использует.
+
+### 11.1. Из чего на самом деле состоит globalRating
+
+| Компонент | Вес | Что внутри | Мест с данными | Spearman с globalRating |
+| --- | --- | --- | --- | --- |
+| F | 45% | известность в мире: просмотры Википедии (среднее трёх лучших языков, 60%) и число языковых версий (40%), выпуклое растяжение верха (степень 6) | 19465 (98%) | 0.76 |
+| T | 25% | интерес туристов: посетители P1174 (где есть) и Wikivoyage (английская статья и число языков; только английская цифра 0/1 плюс процентиль числа языков) | 6336 (32%) | 0.84 |
+| S | 20% | значимость и статус с малым весом: ЮНЕСКО 0,8, охрана 0,35-0,6, столица 0,6, возраст не выше 0,7 | 15960 (80%) | 0.65 |
+| C | 10% | специфика типа: флаги (Seven Summits, высшая точка страны) и процентиль величины внутри типа (высота, площадь, население) | 11141 (56%) | 0.44 |
+
+F: сильная оценка (есть просмотры) у 18824 мест, слабая (только sitelinks, вес доказательности 0,5) у 641. **Реальные данные есть у F (почти везде) и у части T и S; C почти полностью состоит из процентиля величины и редких флагов, T на 88% мест это только Wikivoyage, посетителей мало (Wikidata P1174 и details: около 5%).** Поэтому globalRating по факту это известность (F, 45%) плюс слабый сигнал «есть путеводитель» (T), статус и возраст (S), а категорийные величины в нём не доминируют. Недостающий компонент заменяется осторожным prior (25-й процентиль компонента в семействе типов: F 0.00, T 3.97, S 3.48, C 2.57 глобально), вес не переносится, нулей и потолков нет; confidence это сумма весов известных компонентов (слабые считаются вдвое).
+
+Версии: первый прогон (v2a, F без растяжения) дал 20 из 40 на черновых парах: процентильная известность плоская (8% мест получали F выше 9), любое известное место набирало 9,8; добавлено растяжение F^6 и степень 2 у числа языков Wikivoyage (v2b, текущее): 27 из 40. Подгонка шла только по парам `tune`.
+
+### 11.2. Межтиповая проверка
+
+Топ-30 по globalRating:
+
+| # | Место | Subtype | Страна | global | category | country | conf |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | New York City | city | US | 9.2 | 10.0 | 9.4 | 1.00 |
+| 2 | Istanbul | city | TR | 9.2 | 10.0 | 9.5 | 1.00 |
+| 3 | Shanghai | city | CN | 9.2 | 10.0 | 9.5 | 1.00 |
+| 4 | Lake Baikal | lake | RU | 9.2 | 10.0 | 9.3 | 1.00 |
+| 5 | Moscow | capital | RU | 9.1 | 9.9 | 7.1 | 1.00 |
+| 6 | Hong Kong | city | CN | 9.1 | 10.0 | 9.5 | 1.00 |
+| 7 | Rio de Janeiro | city | BR | 9.1 | 10.0 | 9.1 | 1.00 |
+| 8 | Los Angeles | city | US | 9.1 | 10.0 | 9.3 | 1.00 |
+| 9 | Saint Petersburg | city | RU | 9.1 | 10.0 | 9.4 | 1.00 |
+| 10 | Mexico City | capital | MX | 9.1 | 9.8 | 7.1 | 1.00 |
+| 11 | Seoul | capital | KR | 9.1 | 9.8 | 7.1 | 1.00 |
+| 12 | São Paulo | city | BR | 9.1 | 10.0 | 9.1 | 1.00 |
+| 13 | Munich | city | DE | 9.1 | 9.9 | 9.0 | 1.00 |
+| 14 | Milan | city | IT | 9.1 | 9.9 | 9.2 | 1.00 |
+| 15 | London | capital | GB | 9.0 | 9.7 | 7.0 | 1.00 |
+| 16 | Rome | capital | IT | 9.0 | 8.9 | 7.0 | 1.00 |
+| 17 | Berlin | capital | DE | 9.0 | 9.2 | 7.0 | 1.00 |
+| 18 | Singapore | capital | SG | 9.0 | 9.6 | 7.0 | 1.00 |
+| 19 | Beijing | capital | CN | 9.0 | 9.9 | 7.0 | 1.00 |
+| 20 | Athens | city | GR | 9.0 | 9.8 | 8.8 | 1.00 |
+| 21 | Sydney | city | AU | 9.0 | 10.0 | 8.5 | 1.00 |
+| 22 | Jakarta | capital | ID | 9.0 | 9.6 | 7.0 | 1.00 |
+| 23 | Mumbai | city | IN | 9.0 | 10.0 | 9.4 | 1.00 |
+| 24 | Dubai | city | AE | 9.0 | 10.0 | 8.2 | 1.00 |
+| 25 | Paris | capital | FR | 8.9 | 8.5 | 7.0 | 1.00 |
+| 26 | Madrid | capital | ES | 8.9 | 9.3 | 7.0 | 1.00 |
+| 27 | Tokyo | capital | JP | 8.9 | 10.0 | 7.0 | 1.00 |
+| 28 | Vienna | capital | AT | 8.9 | 8.4 | 7.0 | 1.00 |
+| 29 | Bogotá | capital | CO | 8.9 | 9.4 | 7.0 | 1.00 |
+| 30 | Chicago | city | US | 8.9 | 10.0 | 9.1 | 1.00 |
+
+Где оказались ключевые места:
+
+| Место | Ранг в мире (из 19933) | global | category | country | conf | F,T,S,C | prior вместо |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Eiffel Tower | 466 | 7.6 | 10.0 | 8.4 | 1.00 | {'C': 8.405, 'F': 9.678, 'S': 4.887, 'T': 5.614} | {} |
+| Colosseum | 442 | 7.7 | 10.0 | 8.6 | 0.90 | {'C': None, 'F': 9.497, 'S': 4.0, 'T': 9.416} | {'C': 2.568} |
+| Statue of Liberty | 214 | 8.3 | 9.7 | 8.9 | 1.00 | {'C': 3.463, 'F': 9.587, 'S': 6.887, 'T': 9.027} | {} |
+| Hallstatt | 846 | 6.8 | 6.7 | 5.8 | 0.80 | {'C': 0.331, 'F': 7.767, 'S': None, 'T': 8.832} | {'S': 5.357} |
+| Lake Bled | 3535 | 3.6 | 8.1 | 5.3 | 0.90 | {'C': None, 'F': 5.496, 'S': 4.0, 'T': 0.16} | {'C': 2.568} |
+| Heathrow | 1343 | 5.8 | 9.7 | 6.9 | 0.55 | {'C': 9.728, 'F': 7.805, 'S': None, 'T': None} | {'S': 1.852, 'T': 3.969} |
+| Lake Baikal | 4 | 9.2 | 10.0 | 9.3 | 1.00 | {'C': 9.912, 'F': 9.587, 'S': 8.0, 'T': 9.145} | {} |
+| Hoverla | 3385 | 3.7 | 3.9 | 6.4 | 0.55 | {'C': 4.837, 'F': 4.824, 'S': None, 'T': None} | {'S': 4.0, 'T': 1.001} |
+
+### 11.3. Оценочные пары
+
+| kind | split | Пройдено |
+| --- | --- | --- |
+| cross | tune | 27 из 40 (68%) |
+
+Holdout-пар пока нет (владелец и художник пишут настоящие пары; формат в `Scripts/rating/README-pairs.md`). Сейчас в файле 40 **черновых** пар агента (`source=agent-draft`, все cross, все tune): это не эталон, а заготовка для правки. Код оценки не содержит подгонки и не отдаёт holdout-пары. Не проходят: Machu Picchu vs Tan Son Nhat (1.8 против 6.6); Yellowstone vs Kharkiv (8.6 против 8.7); Niagara Falls vs Gibraltar (7.2 против 8.4); Petra vs Kaliningrad (7.8 против 8.7); Angkor Wat vs Krasnodar (5.4 против 8.4); Sagrada Familia vs Saratov (7.1 против 8.0); Golden Gate Bridge vs Sacramento (5.8 против 8.2); Neuschwanstein vs Kherson (5.2 против 7.8); Edinburgh Castle vs Yoshkar-Ola (4.0 против 6.7); Tower Bridge vs Zhytomyr (5.0 против 7.2); Disneyland vs Edirne (5.7 против 7.7); Christ the Redeemer vs Kaliningrad (5.2 против 8.7); Great Pyramid vs Lake Ontario (5.8 против 6.0).
+
+Старые 40 пар (только справочно): 36 из 40 по globalRating.
+
+### 11.4. Список ручной проверки: высокий рейтинг при низкой достоверности
+
+Порог: globalRating >= 6,0 и confidence < 0,8 (у confidence максимум 1,0 при всех четырёх компонентах). Мест: **18**. Первые 40:
+
+| Место | Subtype | Страна | global | conf | Компоненты по prior |
+| --- | --- | --- | --- | --- | --- |
+| Mecca | sacred_site | SA | 7.8 | 0.70 | C,S |
+| Chernobyl | archaeological_site | UA | 7.5 | 0.70 | C,S |
+| Calais | archaeological_site | FR | 7.0 | 0.70 | C,S |
+| Delphi | archaeological_site | GR | 6.9 | 0.70 | C,S |
+| Ithaca | archaeological_site | GR | 6.8 | 0.70 | C,S |
+| Zakynthos | archaeological_site | GR | 6.7 | 0.70 | C,S |
+| Kamakura | archaeological_site | JP | 6.7 | 0.70 | C,S |
+| Tan Son Nhat International Airport | airport | VN | 6.6 | 0.75 | T |
+| Samos | archaeological_site | GR | 6.4 | 0.70 | C,S |
+| Tokyo International Airport | airport | JP | 6.4 | 0.75 | T |
+| Chios | archaeological_site | GR | 6.3 | 0.70 | C,S |
+| Milos | archaeological_site | GR | 6.3 | 0.70 | C,S |
+| John F. Kennedy International Airport | airport | US | 6.2 | 0.75 | T |
+| Paris-Charles de Gaulle Airport | airport | FR | 6.1 | 0.75 | T |
+| Madrid-Barajas Airport | airport | ES | 6.0 | 0.75 | T |
+| Beijing Capital International Airport | airport | CN | 6.0 | 0.75 | T |
+| Mount Elbrus | mountain | RU | 6.0 | 0.55 | S,T |
+| Los Angeles International Airport | airport | US | 6.0 | 0.75 | T |
+
+### 11.5. Независимый список must-see (валидация)
+
+`Scripts/rating/mustsee_candidates.json`: 444 кандидатов из Wikidata (объекты ЮНЕСКО с 45+ языковыми версиями и по пять самых «языковых» туристических достопримечательностей каждой страны), построен без обращения к арт-списку и файлам Art/. Из них в каталоге есть 370, нет в каталоге 74. Среди имеющихся **ниже топ-15% мира по globalRating: 95**, **ниже топ-15% своей страны (страны с 7+ местами): 196**.
+
+Ниже топ-15% мира (первые 40 по числу языков):
+
+| Кандидат | Страна | Источник | Языков | global | Позиция в мире | conf |
+| --- | --- | --- | --- | --- | --- | --- |
+| Umayyad Mosque | SY | top-tourist-attraction-of-country | 78 | 3.8 | 16% | 0.65 |
+| Selimiye Mosque | TR | unesco-world-heritage | 68 | 3.5 | 19% | 0.65 |
+| Luzhniki Stadium | RU | top-tourist-attraction-of-country | 67 | 3.9 | 16% | 0.65 |
+| Thien Duong Cave | VN | top-tourist-attraction-of-country | 67 | 2.4 | 44% | 0.45 |
+| Lorentz National Park | ID | unesco-world-heritage | 65 | 3.2 | 22% | 1.00 |
+| Russian State Library | RU | top-tourist-attraction-of-country | 61 | 3.0 | 26% | 0.65 |
+| Omo River | ET | unesco-world-heritage | 61 | 3.4 | 20% | 0.65 |
+| Golestan Palace | IR | unesco-world-heritage | 60 | 3.9 | 16% | 0.65 |
+| Lake District | GB | unesco-world-heritage | 60 | 2.3 | 48% | 1.00 |
+| Sagarmatha National Park | NP | unesco-world-heritage | 60 | 3.0 | 26% | 1.00 |
+| Kinabalu Park | MY | unesco-world-heritage | 59 | 4.0 | 15% | 1.00 |
+| Keoladeo National Park | IN | unesco-world-heritage | 57 | 3.2 | 22% | 1.00 |
+| Kasubi Tombs | UG | unesco-world-heritage | 57 | 2.7 | 35% | 0.65 |
+| Elephanta Caves | IN | unesco-world-heritage | 57 | 3.3 | 21% | 0.65 |
+| Manovo-Gounda St. Floris National Park | CF | unesco-world-heritage | 56 | 3.8 | 16% | 1.00 |
+| Kronborg | DK | unesco-world-heritage | 55 | 4.0 | 15% | 0.65 |
+| Tadrart Acacus | LY | unesco-world-heritage | 55 | 2.9 | 28% | 0.65 |
+| Tomb of Askia | ML | unesco-world-heritage | 55 | 2.7 | 35% | 0.65 |
+| Jameh Mosque of Isfahan | IR | unesco-world-heritage | 54 | 3.0 | 26% | 0.65 |
+| Garajonay National Park | ES | unesco-world-heritage | 54 | 4.0 | 15% | 1.00 |
+| Anjar | LB | unesco-world-heritage | 54 | 2.8 | 31% | 0.65 |
+| Gelati Monastery | GE | unesco-world-heritage | 54 | 3.0 | 26% | 0.90 |
+| Citadel of the Hồ Dynasty | VN | unesco-world-heritage | 53 | 2.7 | 35% | 0.65 |
+| Tsodilo | BW | unesco-world-heritage | 53 | 4.0 | 15% | 0.90 |
+| Calakmul | MX | unesco-world-heritage | 53 | 3.8 | 16% | 0.90 |
+| Chan Chan | PE | unesco-world-heritage | 53 | 3.6 | 18% | 0.90 |
+| Pirin National Park | BG | unesco-world-heritage | 53 | 3.8 | 16% | 1.00 |
+| Mehmed Paša Sokolović Bridge | BA | unesco-world-heritage | 52 | 3.1 | 24% | 0.65 |
+| Shahr-e Sukhteh | IR | unesco-world-heritage | 51 | 3.0 | 26% | 0.65 |
+| Takht-e Soleyman | IR | unesco-world-heritage | 51 | 2.8 | 31% | 0.65 |
+| Bourges Cathedral | FR | unesco-world-heritage | 51 | 3.6 | 18% | 0.65 |
+| Gobustan State Historical and Cultural Reserve | AZ | unesco-world-heritage | 51 | 2.5 | 41% | 0.90 |
+| Manas National Park | IN | unesco-world-heritage | 51 | 3.7 | 17% | 1.00 |
+| Qal’at al Bahrain | BH | unesco-world-heritage | 51 | 2.8 | 31% | 0.65 |
+| Mosque City of Bagerhat | BD | unesco-world-heritage | 51 | 2.4 | 44% | 0.65 |
+| Boyana Church | BG | unesco-world-heritage | 50 | 3.3 | 21% | 0.65 |
+| Tournai Cathedral | BE | unesco-world-heritage | 50 | 3.1 | 24% | 0.65 |
+| Vlkolínec | SK | unesco-world-heritage | 50 | 3.9 | 16% | 0.65 |
+| Mausoleum of Khoja Ahmed Yasawi | KZ | unesco-world-heritage | 50 | 3.3 | 21% | 0.65 |
+| Virgin Komi Forests | RU | unesco-world-heritage | 50 | 3.2 | 22% | 0.75 |
+
+Ниже топ-15% своей страны (первые 30):
+
+| Кандидат | Страна | Языков | global | Место в стране |
+| --- | --- | --- | --- | --- |
+| St. Peter's Basilica | VA | 133 | 7.9 | 2 из 7 |
+| Al-Masjid Al-Haram | SA | 109 | 5.0 | 9 из 40 |
+| Al-Aqsa Mosque | PS | 103 | 5.7 | 8 из 31 |
+| Kremlin | RU | 99 | 5.3 | 90 из 413 |
+| Samarra | IQ | 94 | 6.2 | 7 из 45 |
+| Dome of the Rock | PS | 87 | 5.6 | 9 из 31 |
+| Potala Palace | CN | 87 | 4.5 | 205 из 579 |
+| Prophet's Mosque | SA | 86 | 4.4 | 13 из 40 |
+| Byblos | LB | 85 | 6.6 | 4 из 23 |
+| Ajanta Caves | IN | 83 | 4.4 | 78 из 333 |
+| Assur | IQ | 81 | 5.7 | 12 из 45 |
+| Mount Damavand | IR | 80 | 4.4 | 30 из 134 |
+| St. Basil's Cathedral | RU | 79 | 4.9 | 93 из 413 |
+| Umayyad Mosque | SY | 78 | 3.8 | 19 из 35 |
+| Kaziranga National Park | IN | 77 | 4.7 | 70 из 333 |
+| Red Fort | IN | 76 | 4.4 | 79 из 333 |
+| Taxila | PK | 75 | 5.1 | 12 из 76 |
+| Cyrene | LY | 75 | 4.7 | 6 из 32 |
+| Prambanan | ID | 74 | 4.4 | 36 из 163 |
+| Nalanda mahavihara | IN | 73 | 4.9 | 64 из 333 |
+| Temple of Heaven | CN | 72 | 5.1 | 120 из 579 |
+| Pantanal | BO | 72 | 7.2 | 6 из 37 |
+| Knossos | GR | 72 | 5.5 | 26 из 167 |
+| Qinghai Lake | CN | 72 | 5.3 | 107 из 579 |
+| Hiroshima Peace Memorial | JP | 72 | 5.8 | 52 из 296 |
+| Itsukushima Shrine | JP | 71 | 5.0 | 59 из 296 |
+| Hampi | IN | 71 | 5.1 | 55 из 333 |
+| Tokyo Skytree | JP | 71 | 4.6 | 67 из 296 |
+| Tassili n'Ajjer | DZ | 70 | 4.5 | 21 из 81 |
+| Mahabodhi Temple | IN | 70 | 4.1 | 89 из 333 |
+
+Нет в каталоге (первые 30 по числу языков): Aachen (DE); Auschwitz (PL); Freiburg im Breisgau (DE); Troy (TR); Chichen Itza (MX); Palmyra (SY); Three Gorges Dam (CN); Baden-Baden (DE); Persepolis (IR); Świnoujście (PL); Heligoland (DE); Marquesas Islands (FR); Western Ghats (IN); Shahrisabz (UZ); Hadrian's Wall (GB); Teotihuacan (MX); Delos (GR); Susa (IR); Göbekli Tepe (TR); Porto Venere (IT); Robben Island (ZA); Çatalhöyük (TR); Q235004 (PH); Meteora (GR); Dessau (DE); Leptis Magna (LY); Bardejov (SK); Kołobrzeg (PL); Q250984 (AT); Baden (AT).
+
+### 11.6. Выводы и ограничения
+
+- globalRating это в основном известность; T опирается на Wikivoyage, который покрывает города и направления, а не памятники, поэтому города и регионы получают лишний T (Krasnodar, Kherson выше Angkor Wat и Christ the Redeemer). Это ограничение сигнала, а не веса.
+- Места без статьи Wikivoyage получают prior по T, а не ноль; для памятников prior ниже, чем у городов с длинным путеводителем.
+- Растяжение F (степень 6) подобрано по распределению и по `tune`-парам; перед использованием нужны настоящие пары владельца и художника с holdout.
+- Конфликт данных: часть мест каталога дублируется или классифицирована иначе (Byblos, Assur как world_heritage), это влияет на S и C.
 

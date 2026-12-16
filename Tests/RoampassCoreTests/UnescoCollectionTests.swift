@@ -3,10 +3,10 @@ import Foundation
 @testable import RoampassCore
 
 // Owner decision (variant C of docs/unesco-layout-probe.md): UNESCO World Heritage is a COLLECTION on top of the place type.
-// - `Interest.unesco` (raw "unesco", catalog `interests` tag) sits after lakes and BEFORE regionalCities (still last).
+// - `Interest.unesco` (raw "unesco", catalog `interests` tag) sits after waterfalls and BEFORE regionalCities (still last).
 // - `PlaceGroup.worldHeritage` is REMOVED: base groups are 5 (nationalParks, stateAndRegionalParks, natureReserves, historicSites,
 //   landmarks); `PlaceGroup.unesco` is the interest group.
-// - Counts: Interest.allCases 17, awardInterests 16, PlaceGroup.allCases 22, curiosityGroups 21 (5 base + 16).
+// - Counts: Interest.allCases 18, awardInterests 17, PlaceGroup.allCases 23, curiosityGroups 22 (5 base + 17).
 // - Subtype table: "world_heritage" (leftover) falls into Landmarks; "historic_town" is a Historic site; "cultural_landscape" and
 //   "industrial_heritage" are Landmarks.
 // - A unesco-tagged place has its normal base group by subtype AND the unesco group when the interest is enabled.
@@ -23,11 +23,11 @@ struct UnescoCollectionTests {
     @Test func unescoSitsAfterLakesAndBeforeRegionalCities() {
         #expect(Interest.unesco.rawValue == "unesco" && PlaceGroup.unesco.rawValue == "unesco" && PlaceGroup.unesco.interest == .unesco)
         let all = Interest.allCases
-        #expect(all.count == 17 && all[all.count - 3] == .lakes && all[all.count - 2] == .unesco && all.last == .regionalCities)
+        #expect(all.count == 19 && all[all.count - 5] == .lakes && all[all.count - 4] == .waterfalls && all[all.count - 3] == .unesco && all[all.count - 2] == .filmLocations && all.last == .regionalCities)
         let groups = PlaceGroup.allCases
-        #expect(groups.count == 22 && groups[groups.count - 3] == .lakes && groups[groups.count - 2] == .unesco && groups.last == .regionalCities)
-        #expect(Interest.awardInterests.count == 16 && Interest.awardInterests.last == .unesco)
-        #expect(PlaceGroup.curiosityGroups.count == 21 && PlaceGroup.curiosityGroups.last == .unesco)
+        #expect(groups.count == 24 && groups[groups.count - 5] == .lakes && groups[groups.count - 4] == .waterfalls && groups[groups.count - 3] == .unesco && groups[groups.count - 2] == .filmLocations && groups.last == .regionalCities)
+        #expect(Interest.awardInterests.count == 18 && Interest.awardInterests.suffix(2) == [.unesco, .filmLocations])
+        #expect(PlaceGroup.curiosityGroups.count == 23 && PlaceGroup.curiosityGroups.suffix(2) == [.unesco, .filmLocations])
     }
 
     @Test func worldHeritageIsNoBaseGroupAnyMore() {
@@ -133,7 +133,7 @@ struct UnescoCollectionTests {
         #expect(big.earned.map(\.id) == ["interest.unesco.1", "interest.unesco.5", "interest.unesco.10", "interest.unesco.25",
                                          "interest.unesco.50", "interest.unesco.100", "interest.unesco.200"])
         let order = Awards.compute(visits: [], catalog: c, homeCountry: "US").filter { $0.series == .interest }.compactMap(\.interest)
-        #expect(order == Interest.awardInterests && order.last == .unesco)
+        #expect(order == Interest.awardInterests && order.suffix(2) == [.unesco, .filmLocations])
     }
 
     @Test func aRememberedUnescoCompletionSurvivesCatalogGrowthAndShowsInTheJournal() throws {
@@ -175,11 +175,11 @@ struct UnescoCollectionTests {
     @Test func aUnescoVisitCountsForItsBaseGroupAndTheUnescoGroupInCuriosity() throws {
         let c = try catalog()
         let town = try A.series(Awards.compute(visits: [A.visit("town", day: 1)], catalog: c, homeCountry: "US"), .curiosity)
-        #expect(town.next?.progress == Award.Progress(current: 2, target: 21), "historic sites + unesco")
+        #expect(town.next?.progress == Award.Progress(current: 2, target: 23), "historic sites + unesco")
         let hid = try A.series(Awards.compute(visits: [A.visit("hid", day: 1)], catalog: c, homeCountry: "US"), .curiosity)
-        #expect(hid.next?.progress == Award.Progress(current: 2, target: 21), "landmarks + unesco; the unesco group counts whatever is enabled")
+        #expect(hid.next?.progress == Award.Progress(current: 2, target: 23), "landmarks + unesco; the unesco group counts whatever is enabled")
         let left = try A.series(Awards.compute(visits: [A.visit("left", day: 1)], catalog: c, homeCountry: "US"), .curiosity)
-        #expect(left.next?.progress == Award.Progress(current: 1, target: 21), "landmarks only")
+        #expect(left.next?.progress == Award.Progress(current: 1, target: 23), "landmarks only")
     }
 
     @Test func aUnescoVisitCountsForPlacesCountriesContinentsAndCheckIns() throws {
@@ -212,15 +212,14 @@ struct UnescoCollectionTests {
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.unesco) }
         #expect(tagged.allSatisfy { $0.hasBaseGroup || $0.interests.contains { [.cities, .capitals, .regionalCities].contains($0) } },
                 "a tagged place without a base group is still visible through another interest")
-        #expect(Awards.compute(visits: [], catalog: c, homeCountry: "US").filter { $0.series == .interest }.count == 16)
+        #expect(Awards.compute(visits: [], catalog: c, homeCountry: "US").filter { $0.series == .interest }.count == 18)
     }
 
     /// Expected RED until the catalog rebuild lands the collection.
     @Test func realCatalogHasUnescoCollection() throws {
         let c = try CatalogDataTests.load()
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.unesco) }
-        #expect((1_000...1_150).contains(tagged.count), "places tagged unesco: \(tagged.count)")
-        let notFeatured = tagged.filter { !$0.isFeatured }
-        #expect(notFeatured.isEmpty, "\(notFeatured.count) unesco places are not featured, e.g. \(notFeatured.prefix(5).map(\.id))")
+        #expect((1_050...1_150).contains(tagged.count), "places tagged unesco: \(tagged.count)")   // measured 1,100
+        // Under the AI flag the UNESCO places are not forced featured (964 of 1,100 are); see FeaturedDataTests.
     }
 }

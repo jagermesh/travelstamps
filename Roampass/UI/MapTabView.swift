@@ -61,7 +61,7 @@ struct MapTabView: View {
         .onChange(of: path.count) { _, count in detailShown = count > 0 }
         .onAppear { start(visitedIDs) }
         .task(id: FitKey(scope: settings.scopeTarget(in: catalog).scope, home: settings.scopeTarget(in: catalog).home, interests: settings.interests, hiddenBase: settings.hiddenBase)) { await fitScope() }
-        .overlay(alignment: .top) { MilestoneBanners(moment: moment) }
+        .milestoneBanners(moment)
         .onChange(of: selectedID) { _, _ in moment.endStamp() }
         .onDisappear { moment.cancel() }
         .simultaneousGesture(TapGesture().onEnded { moment.dismissBanners() })
@@ -123,17 +123,22 @@ struct MapTabView: View {
             .sheet(isPresented: $showingList, onDismiss: { stackedIDs = nil }) { listSheet(visits: visits, visitedIDs: visitedIDs) }
     }
 
+    /// A legend swatch: the real map marker bitmap (same cache as the map), scaled to fit the capsule.
+    private func legendMarker(_ image: UIImage) -> some View {
+        Image(uiImage: image).resizable().scaledToFit().frame(width: 24, height: 24)
+    }
+
     /// Decorative legend; VoiceOver users get the same information from each marker's label.
     private var legend: some View {
         HStack(spacing: 12) {
-            HStack(spacing: 5) { Circle().fill(Theme.mapVisited).frame(width: 12, height: 12).overlay(Circle().strokeBorder(.white, lineWidth: 1.5)); Text("Visited") }
-            HStack(spacing: 5) { Circle().fill(Theme.slate).frame(width: 8, height: 8); Text("Not visited") }
+            HStack(spacing: 3) { legendMarker(MarkerImages.pin(visited: true, selected: false, scheme: scheme)); Text("Visited") }
+            HStack(spacing: 3) { legendMarker(MarkerImages.category(group: .mountains, selected: false, scheme: scheme)); Text("Not visited yet") }
         }
         .font(.caption.weight(.medium)).dynamicTypeSize(...DynamicTypeSize.xLarge).foregroundStyle(Theme.ink)
         .padding(.horizontal, 12).padding(.vertical, 7)
         .background(.regularMaterial, in: Capsule())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Legend: visited places are blue, others are grey")
+        .accessibilityLabel("Legend: visited places have a blue check marker, others show a category icon")
         .accessibilityHidden(true)
     }
 

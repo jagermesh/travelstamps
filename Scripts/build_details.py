@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Roampass/Resources/details.json (Core DetailsCatalog format).
+"""Build Roampass/Resources/details.sqlite (via details_store.py; the single source of truth for place details, no details.json).
 
 Sources (all redistributable, see Scripts/README-details.md):
   * Wikidata (CC0 1.0)                       wbgetentities API
@@ -10,6 +10,7 @@ Python 3 stdlib only. Resumable: every HTTP response is cached under
 Scripts/.cache-details/ (gzip), so a rerun only fetches what is missing.
 
 Usage:  python3 Scripts/build_details.py [--selftest] [--no-network]
+        --no-network: only use the caches in Scripts/.cache-details/; places the caches cannot rebuild keep their existing record.
 """
 import gzip
 import hashlib
@@ -24,16 +25,18 @@ import urllib.parse
 import urllib.request
 from collections import Counter
 
+import details_store
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG = os.path.join(ROOT, "Roampass/Resources/catalog.json")
-OUT = os.path.join(ROOT, "Roampass/Resources/details.json")
 CACHE = os.path.join(ROOT, "Scripts/.cache-details")
 UA = "Roampass-details-builder/1.0 (offline iOS data build)"
 TIMEOUT = 60
 RETRIES = 3
 MIN_INTERVAL = 1.0
-MAX_BYTES = 15 * 1024 * 1024
-SUMMARY_MAX = 900
+NO_NETWORK = "--no-network" in sys.argv
+SUMMARY_MAX = None   # no cap: the cached extract (exintro, up to 4 sentences, longest about 1,360 characters) is used as is;
+                     # make_summary only drops a trailing fragment that does not end a sentence (CC BY-SA: never edit beyond that)
 SUMMARY_MIN = 60
 
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
@@ -61,6 +64,8 @@ def fetch_json(url, headers=None, cache=True, cache_key=None):
                 return json.load(f)
         except Exception:
             os.remove(path)
+    if NO_NETWORK:
+        return None
     h = {"User-Agent": UA, "Accept": "application/json", "Accept-Encoding": "gzip"}
     h.update(headers or {})
     for attempt in range(1, RETRIES + 1):
@@ -382,7 +387,8 @@ def _ends_sentence(s):
     return bool(s) and s[-1] in ".!?"
 
 
-def make_summary(extract):
+def make_summary(extract, limit=None):
+    limit = limit or SUMMARY_MAX or float("inf")
     if not isinstance(extract, str):
         return None
     t = clean_text(extract)
@@ -397,7 +403,7 @@ def make_summary(extract):
     chosen, total = [], 0
     for s in sents:
         add = len(s) + (1 if chosen else 0)
-        if total + add > SUMMARY_MAX:
+        if total + add > limit:
             break
         chosen.append(s)
         total += add
@@ -742,27 +748,25 @@ def main_build():
             records[i] = rec
         return records
 
-    def write(extracts, final=False):
+    def write(extracts, final=True):
         records = assemble(extracts)
-        data = json.dumps({"details": records}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-        size = len(data.encode("utf-8"))
-        if size >= MAX_BYTES:
-            sys.exit("output too large: %d bytes" % size)
-        tmp = OUT + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            f.write(data + "\n")
-        os.replace(tmp, OUT)
-        print("  wrote details.json: %d records, %.2f MB%s" % (len(records), size / 1048576, "" if final else " (partial)"),
-              flush=True)
-        return records, size
+        # a place the fresh build cannot produce (no cached entity, details added later by fill_details.py) keeps its existing record
+        old = details_store.load()
+        live = {p["id"] for p in places}
+        merged = {i: r for i, r in old.items() if i in live}
+        merged.update(records)
+        _, changed = details_store.save(merged)
+        size = os.path.getsize(details_store.PATH)
+        print("  details.sqlite: %d records (%d fresh), %.2f MB, %s" % (len(merged), len(records), size / 1048576,
+                                                                       "written" if changed else "unchanged"), flush=True)
+        return merged, size
 
-    write({})  # Wikidata-only snapshot right away
     pop = {p["id"]: p.get("pop", 0) for p in places}
     by_title = {}
     for i, t in titles.items():
         by_title[t] = max(by_title.get(t, 0), pop.get(i, 0))
     priority = sorted(by_title, key=lambda t: (-by_title[t], t))
-    extracts = run_extracts(sorted(by_title), priority=priority, on_progress=write)
+    extracts = run_extracts(sorted(by_title), priority=priority)
     records, size = write(extracts, final=True)
     report(places, records, size)
 
@@ -855,9 +859,10 @@ def selftest():
     assert "/" not in s and "[" not in s and "( )" not in s and "\n" not in s, s
     assert s.startswith("The Eiffel Tower is a wrought-iron") and s.endswith("Fifth sentence here."), s
     long = "Alpha is a place with a long description. " + ("Beta sentence goes on and on and on for ages. " * 30)
-    s = make_summary(long)
+    s = make_summary(long, 900)   # an explicit limit still cuts at a sentence boundary
     assert s and len(s) <= 900 and s.endswith("."), len(s or "")
-    assert make_summary("X" * 1000 + ".") is None  # first sentence too long
+    assert len(make_summary(long)) > 900
+    assert make_summary("X" * 1000 + ".", 900) is None  # first sentence too long
     assert make_summary("Short.") is None
     assert make_summary("Paris may refer to: the capital of France, a city in Texas, and many other things.") is None
     s = make_summary("Mount St. Helens is an active stratovolcano in Washington. It erupted in 1980 and killed 57 people.")

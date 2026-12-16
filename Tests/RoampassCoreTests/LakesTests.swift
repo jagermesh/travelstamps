@@ -18,11 +18,11 @@ struct LakesTests {
         #expect(Interest.lakes.rawValue == "lakes" && PlaceGroup.lakes.rawValue == "lakes")
         #expect(PlaceGroup.lakes.interest == .lakes)
         let all = Interest.allCases
-        #expect(all.count == 17 && all[all.count - 5] == .zoosAndGardens && all[all.count - 4] == .museums && all[all.count - 3] == .lakes && all[all.count - 2] == .unesco && all.last == .regionalCities)
+        #expect(all.count == 19 && all[all.count - 7] == .zoosAndGardens && all[all.count - 6] == .museums && all[all.count - 5] == .lakes && all[all.count - 4] == .waterfalls && all[all.count - 3] == .unesco && all[all.count - 2] == .filmLocations && all.last == .regionalCities)
         let groups = PlaceGroup.allCases
-        #expect(groups.count == 22 && groups[groups.count - 5] == .zoosAndGardens && groups[groups.count - 4] == .museums && groups[groups.count - 3] == .lakes && groups[groups.count - 2] == .unesco && groups.last == .regionalCities)
-        #expect(Interest.awardInterests.count == 16 && Interest.awardInterests.contains(.lakes))
-        #expect(PlaceGroup.curiosityGroups.count == 21 && PlaceGroup.curiosityGroups.contains(.lakes))
+        #expect(groups.count == 24 && groups[groups.count - 7] == .zoosAndGardens && groups[groups.count - 6] == .museums && groups[groups.count - 5] == .lakes && groups[groups.count - 4] == .waterfalls && groups[groups.count - 3] == .unesco && groups[groups.count - 2] == .filmLocations && groups.last == .regionalCities)
+        #expect(Interest.awardInterests.count == 18 && Interest.awardInterests.contains(.lakes))
+        #expect(PlaceGroup.curiosityGroups.count == 23 && PlaceGroup.curiosityGroups.contains(.lakes))
         #expect(PlaceGroup.groups(enabling: [.lakes, .regionalCities]) == PlaceGroup.baseGroups + [.lakes, .regionalCities])
     }
 
@@ -132,10 +132,10 @@ struct LakesTests {
         let c = try I.catalog(specs)
         let withoutLake = ids.filter { $0 != "i_lakes" }.enumerated().map { A.visit($0.element, day: Double($0.offset + 1)) }
         let s = try A.series(Awards.compute(visits: withoutLake, catalog: c, homeCountry: "US"), .curiosity)
-        #expect(s.earned.isEmpty && s.next?.progress == Award.Progress(current: 20, target: 21))
+        #expect(s.earned.isEmpty && s.next?.progress == Award.Progress(current: 22, target: 23))
         let all = try A.series(Awards.compute(visits: withoutLake + [A.visit("i_lakes", day: 40)], catalog: c, homeCountry: "US"), .curiosity)
         #expect(all.earned.map(\.id) == ["curiosity.all"] && all.earned.first?.earnedAt == A.date(40))
-        #expect(all.earned.first?.progress == Award.Progress(current: 21, target: 21))
+        #expect(all.earned.first?.progress == Award.Progress(current: 23, target: 23))
     }
 
     @Test func theLakesRingFollowsTheGenericInterestRules() throws {
@@ -153,14 +153,14 @@ struct LakesTests {
         let lakeSubtype = c.places.filter { !$0.retired && $0.subtype == "lake" }
         #expect(lakeSubtype.allSatisfy { $0.kind == .landmark && $0.interests.contains(.lakes) }, "every lake-subtype place carries the tag")
         let r = Awards.compute(visits: [], catalog: c, homeCountry: "US")
-        #expect(r.filter { $0.series == .interest }.count == 16)
+        #expect(r.filter { $0.series == .interest }.count == 18)
     }
 
     /// Expected RED until the catalog rebuild adds lakes.
     @Test func realCatalogHasLakes() throws {
         let c = try CatalogDataTests.load()
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.lakes) }
-        #expect((300...1_000).contains(tagged.count), "places tagged lakes: \(tagged.count)")
+        #expect((480...610).contains(tagged.count), "places tagged lakes: \(tagged.count)")
         let bySubtype = c.places.filter { !$0.retired && $0.subtype == "lake" }
         #expect(!bySubtype.isEmpty && bySubtype.allSatisfy { $0.interests.contains(.lakes) }, "lake-subtype places: \(bySubtype.count)")
     }

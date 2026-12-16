@@ -1,0 +1,5975 @@
+{
+ "comment": "Frozen film-location selection (own derived data from Wikidata CC0 P915 + hand-curated list, built by build_film_locations.py). One place, many films: up to 6 titles by popularity.",
+ "places": [
+  {
+   "qid": "Q2946",
+   "name": "Palace of Versailles",
+   "source": "wikidata",
+   "classes": [
+    "art museum",
+    "château",
+    "palace"
+   ],
+   "films": [
+    {
+     "title": "Midnight in Paris",
+     "qid": "Q206124",
+     "imdb": "tt1605783"
+    },
+    {
+     "title": "Emily in Paris",
+     "qid": "Q64584978",
+     "imdb": "tt8962124"
+    },
+    {
+     "title": "Marie Antoinette",
+     "qid": "Q829695",
+     "imdb": "tt0422720"
+    }
+   ]
+  },
+  {
+   "qid": "Q2981",
+   "name": "Notre-Dame de Paris",
+   "source": "wikidata",
+   "classes": [
+    "Catholic cathedral",
+    "minor basilica"
+   ],
+   "films": [
+    {
+     "title": "Is Paris Burning?",
+     "qid": "Q909561",
+     "imdb": "tt0060814"
+    }
+   ]
+  },
+  {
+   "qid": "Q3107",
+   "name": "Sylt",
+   "source": "wikidata",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "The Ghost Writer",
+     "qid": "Q157879",
+     "imdb": "tt1139328"
+    }
+   ]
+  },
+  {
+   "qid": "Q4055",
+   "name": "Château de Blois",
+   "source": "wikidata",
+   "classes": [
+    "château"
+   ],
+   "films": [
+    {
+     "title": "The Messenger: The Story of Joan of Arc",
+     "qid": "Q1140257",
+     "imdb": "tt0151137"
+    }
+   ]
+  },
+  {
+   "qid": "Q4152",
+   "name": "Neuschwanstein Castle",
+   "source": "both",
+   "classes": [
+    "castle",
+    "château",
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "Spaceballs",
+     "qid": "Q498442",
+     "imdb": "tt0094012"
+    },
+    {
+     "title": "Chitty Chitty Bang Bang",
+     "qid": "Q1637791",
+     "imdb": "tt0062803"
+    }
+   ]
+  },
+  {
+   "qid": "Q5788",
+   "name": "Petra",
+   "source": "curated",
+   "classes": [
+    "ancient city",
+    "archaeological site",
+    "city"
+   ],
+   "films": [
+    {
+     "title": "Indiana Jones and the Last Crusade",
+     "qid": "Q185658",
+     "imdb": "tt0097576"
+    },
+    {
+     "title": "Queen of the Desert",
+     "qid": "Q15407746",
+     "imdb": "tt1837636"
+    }
+   ]
+  },
+  {
+   "qid": "Q5933",
+   "name": "Westminster Abbey",
+   "source": "wikidata",
+   "classes": [
+    "Anglican church building",
+    "Anglican or Episcopal cathedral",
+    "Royal Peculiar"
+   ],
+   "films": [
+    {
+     "title": "Spectre",
+     "qid": "Q18602670",
+     "imdb": "tt2379713"
+    }
+   ]
+  },
+  {
+   "qid": "Q9141",
+   "name": "Taj Mahal",
+   "source": "wikidata",
+   "classes": [
+    "mausoleum",
+    "tomb"
+   ],
+   "films": [
+    {
+     "title": "Armageddon",
+     "qid": "Q208344",
+     "imdb": "tt0120591"
+    }
+   ]
+  },
+  {
+   "qid": "Q10285",
+   "name": "Colosseum",
+   "source": "wikidata",
+   "classes": [
+    "Italian national museum",
+    "Museum of the Italian Ministry of Culture",
+    "Roman amphitheatre"
+   ],
+   "films": [
+    {
+     "title": "Spectre",
+     "qid": "Q18602670",
+     "imdb": "tt2379713"
+    },
+    {
+     "title": "Way of the Dragon",
+     "qid": "Q462409",
+     "imdb": "tt0068935"
+    }
+   ]
+  },
+  {
+   "qid": "Q11277",
+   "name": "Rockefeller Center",
+   "source": "wikidata",
+   "classes": [
+    "building complex",
+    "mixed-use development",
+    "shopping center"
+   ],
+   "films": [
+    {
+     "title": "John Wick: Chapter 2",
+     "qid": "Q21451640",
+     "imdb": "tt4425200"
+    }
+   ]
+  },
+  {
+   "qid": "Q12256",
+   "name": "Petřín Lookout Tower",
+   "source": "wikidata",
+   "classes": [
+    "observation tower"
+   ],
+   "films": [
+    {
+     "title": "Kolya",
+     "qid": "Q1141186",
+     "imdb": "tt0116790"
+    }
+   ]
+  },
+  {
+   "qid": "Q12495",
+   "name": "Burj Khalifa",
+   "source": "wikidata",
+   "classes": [
+    "architectural landmark",
+    "skyscraper"
+   ],
+   "films": [
+    {
+     "title": "Independence Day: Resurgence",
+     "qid": "Q19614711",
+     "imdb": "tt1628841"
+    }
+   ]
+  },
+  {
+   "qid": "Q13689",
+   "name": "The Battery",
+   "source": "wikidata",
+   "classes": [
+    "urban park"
+   ],
+   "films": [
+    {
+     "title": "Superman Returns",
+     "qid": "Q328695",
+     "imdb": "tt0348150"
+    },
+    {
+     "title": "The Adjustment Bureau",
+     "qid": "Q492089",
+     "imdb": "tt1385826"
+    }
+   ]
+  },
+  {
+   "qid": "Q15523",
+   "name": "Lake Como",
+   "source": "wikidata",
+   "classes": [
+    "glacial lake"
+   ],
+   "films": [
+    {
+     "title": "Star Wars: Episode II – Attack of the Clones",
+     "qid": "Q181069",
+     "imdb": "tt0121765"
+    },
+    {
+     "title": "Casino Royale",
+     "qid": "Q151904",
+     "imdb": "tt0381061"
+    },
+    {
+     "title": "Quantum of Solace",
+     "qid": "Q181540",
+     "imdb": "tt0830515"
+    },
+    {
+     "title": "Once Upon a Time in America",
+     "qid": "Q206388",
+     "imdb": "tt0087843"
+    },
+    {
+     "title": "Ocean's Eleven",
+     "qid": "Q205447",
+     "imdb": "tt0240772"
+    },
+    {
+     "title": "Ocean's Twelve",
+     "qid": "Q504053",
+     "imdb": "tt0349903"
+    }
+   ]
+  },
+  {
+   "qid": "Q19675",
+   "name": "Louvre",
+   "source": "wikidata",
+   "classes": [
+    "archaeological museum",
+    "art museum"
+   ],
+   "films": [
+    {
+     "title": "The Da Vinci Code",
+     "qid": "Q160560",
+     "imdb": "tt0382625"
+    }
+   ]
+  },
+  {
+   "qid": "Q19813",
+   "name": "Hatfield House",
+   "source": "wikidata",
+   "classes": [
+    "English country house",
+    "country house",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "V for Vendetta",
+     "qid": "Q5890",
+     "imdb": "tt0434409"
+    },
+    {
+     "title": "The King's Speech",
+     "qid": "Q160060",
+     "imdb": "tt1504320"
+    },
+    {
+     "title": "Batman",
+     "qid": "Q116852",
+     "imdb": "tt0096895"
+    },
+    {
+     "title": "Sleepy Hollow",
+     "qid": "Q208592",
+     "imdb": "tt0162661"
+    },
+    {
+     "title": "The Favourite",
+     "qid": "Q22001133",
+     "imdb": "tt5083738"
+    },
+    {
+     "title": "Get Him to the Greek",
+     "qid": "Q940139",
+     "imdb": "tt1226229"
+    }
+   ]
+  },
+  {
+   "qid": "Q19841",
+   "name": "Knebworth House",
+   "source": "wikidata",
+   "classes": [
+    "English country house",
+    "country house",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "The King's Speech",
+     "qid": "Q160060",
+     "imdb": "tt1504320"
+    },
+    {
+     "title": "Batman",
+     "qid": "Q116852",
+     "imdb": "tt0096895"
+    },
+    {
+     "title": "Paddington 2",
+     "qid": "Q27590871",
+     "imdb": "tt4468740"
+    }
+   ]
+  },
+  {
+   "qid": "Q20883",
+   "name": "Mount Saint-Michel",
+   "source": "wikidata",
+   "classes": [
+    "tidal island"
+   ],
+   "films": [
+    {
+     "title": "Armageddon",
+     "qid": "Q208344",
+     "imdb": "tt0120591"
+    }
+   ]
+  },
+  {
+   "qid": "Q25233",
+   "name": "Gotthard Pass",
+   "source": "wikidata",
+   "classes": [
+    "mountain pass"
+   ],
+   "films": [
+    {
+     "title": "Goldfinger",
+     "qid": "Q106440",
+     "imdb": "tt0058150"
+    }
+   ]
+  },
+  {
+   "qid": "Q29247",
+   "name": "Getty Center",
+   "source": "wikidata",
+   "classes": [
+    "architectural ensemble",
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "Star Trek Into Darkness",
+     "qid": "Q171711",
+     "imdb": "tt1408101"
+    }
+   ]
+  },
+  {
+   "qid": "Q29894",
+   "name": "Orava Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "Nosferatu",
+     "qid": "Q151895",
+     "imdb": "tt0013442"
+    }
+   ]
+  },
+  {
+   "qid": "Q36833",
+   "name": "Hungarian State Opera House",
+   "source": "wikidata",
+   "classes": [
+    "opera house"
+   ],
+   "films": [
+    {
+     "title": "Red Sparrow",
+     "qid": "Q28173075",
+     "imdb": "tt2873282"
+    }
+   ]
+  },
+  {
+   "qid": "Q40729",
+   "name": "Wadi Rum",
+   "source": "both",
+   "classes": [
+    "protected area",
+    "wadi"
+   ],
+   "films": [
+    {
+     "title": "Lawrence of Arabia",
+     "qid": "Q228186",
+     "imdb": "tt0056172"
+    },
+    {
+     "title": "The Martian",
+     "qid": "Q18547944",
+     "imdb": "tt3659388"
+    },
+    {
+     "title": "Dune",
+     "qid": "Q60834962",
+     "imdb": "tt1160419"
+    },
+    {
+     "title": "Aladdin",
+     "qid": "Q27188178",
+     "imdb": "tt6139732"
+    },
+    {
+     "title": "Rogue One",
+     "qid": "Q19590955",
+     "imdb": "tt3748528"
+    },
+    {
+     "title": "Star Wars: Episode IX – The Rise of Skywalker",
+     "qid": "Q20977110",
+     "imdb": "tt2527338"
+    }
+   ]
+  },
+  {
+   "qid": "Q41225",
+   "name": "Big Ben",
+   "source": "wikidata",
+   "classes": [
+    "architectural element",
+    "belfry",
+    "bell"
+   ],
+   "films": [
+    {
+     "title": "Spectre",
+     "qid": "Q18602670",
+     "imdb": "tt2379713"
+    }
+   ]
+  },
+  {
+   "qid": "Q41858",
+   "name": "Banff National Park",
+   "source": "wikidata",
+   "classes": [
+    "national park",
+    "national park of Canada"
+   ],
+   "films": [
+    {
+     "title": "Dr. Strangelove",
+     "qid": "Q105702",
+     "imdb": "tt0057012"
+    }
+   ]
+  },
+  {
+   "qid": "Q42646",
+   "name": "Windsor Castle",
+   "source": "wikidata",
+   "classes": [
+    "English country house",
+    "Residence of the British Royal Family",
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "Those Magnificent Men in their Flying Machines",
+     "qid": "Q500304",
+     "imdb": "tt0059797"
+    }
+   ]
+  },
+  {
+   "qid": "Q44057",
+   "name": "Millennium Bridge",
+   "source": "both",
+   "classes": [
+    "footbridge",
+    "suspension bridge"
+   ],
+   "films": [
+    {
+     "title": "Guardians of the Galaxy",
+     "qid": "Q5887360",
+     "imdb": "tt2015381"
+    },
+    {
+     "title": "Harry Potter",
+     "qid": "Q216930",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q49642",
+   "name": "Rosslyn Chapel, Roslin",
+   "source": "wikidata",
+   "classes": [
+    "Anglican church building"
+   ],
+   "films": [
+    {
+     "title": "The Da Vinci Code",
+     "qid": "Q160560",
+     "imdb": "tt0382625"
+    }
+   ]
+  },
+  {
+   "qid": "Q52517",
+   "name": "Bridge of Sighs",
+   "source": "wikidata",
+   "classes": [
+    "footbridge"
+   ],
+   "films": [
+    {
+     "title": "From Russia with Love",
+     "qid": "Q106571",
+     "imdb": "tt0057076"
+    }
+   ]
+  },
+  {
+   "qid": "Q57357",
+   "name": "Hadrian's Wall",
+   "source": "wikidata",
+   "classes": [
+    "Roman archaeological site",
+    "Roman limes",
+    "cordon"
+   ],
+   "films": [
+    {
+     "title": "Robin Hood: Prince of Thieves",
+     "qid": "Q486822",
+     "imdb": "tt0102798"
+    }
+   ]
+  },
+  {
+   "qid": "Q76122",
+   "name": "Salar de Uyuni",
+   "source": "both",
+   "classes": [
+    "salt pan",
+    "solonchak"
+   ],
+   "films": [
+    {
+     "title": "Star Wars",
+     "qid": "Q462",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q79182",
+   "name": "Eilean Donan",
+   "source": "curated",
+   "classes": [
+    "tidal island"
+   ],
+   "films": [
+    {
+     "title": "The World Is Not Enough",
+     "qid": "Q212145",
+     "imdb": "tt0143145"
+    },
+    {
+     "title": "Highlander",
+     "qid": "Q156539",
+     "imdb": "tt0091203"
+    }
+   ]
+  },
+  {
+   "qid": "Q80541",
+   "name": "Sultan Ahmed Mosque",
+   "source": "wikidata",
+   "classes": [
+    "historic building",
+    "mosque"
+   ],
+   "films": [
+    {
+     "title": "From Russia with Love",
+     "qid": "Q106571",
+     "imdb": "tt0057076"
+    }
+   ]
+  },
+  {
+   "qid": "Q81523",
+   "name": "Galata Bridge",
+   "source": "wikidata",
+   "classes": [
+    "bascule bridge",
+    "road bridge"
+   ],
+   "films": [
+    {
+     "title": "From Russia with Love",
+     "qid": "Q106571",
+     "imdb": "tt0057076"
+    }
+   ]
+  },
+  {
+   "qid": "Q82133",
+   "name": "Bodleian Library",
+   "source": "curated",
+   "classes": [
+    "academic library"
+   ],
+   "films": [
+    {
+     "title": "Harry Potter",
+     "qid": "Q216930",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q83060",
+   "name": "Mount Ngauruhoe",
+   "source": "curated",
+   "classes": [
+    "mountain"
+   ],
+   "films": [
+    {
+     "title": "The Lord of the Rings",
+     "qid": "Q190214",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q83063",
+   "name": "Petronas Towers",
+   "source": "wikidata",
+   "classes": [
+    "skyscraper",
+    "twin towers"
+   ],
+   "films": [
+    {
+     "title": "Entrapment",
+     "qid": "Q578873",
+     "imdb": "tt0137494"
+    }
+   ]
+  },
+  {
+   "qid": "Q83125",
+   "name": "Tower Bridge",
+   "source": "wikidata",
+   "classes": [
+    "bascule bridge",
+    "gothic revival bridge",
+    "road bridge"
+   ],
+   "films": [
+    {
+     "title": "Mission: Impossible",
+     "qid": "Q1741232",
+     "imdb": "tt0117060"
+    },
+    {
+     "title": "Paddington 2",
+     "qid": "Q27590871",
+     "imdb": "tt4468740"
+    },
+    {
+     "title": "Independence Day: Resurgence",
+     "qid": "Q19614711",
+     "imdb": "tt1628841"
+    }
+   ]
+  },
+  {
+   "qid": "Q83497",
+   "name": "Mount Rushmore",
+   "source": "curated",
+   "classes": [
+    "mountain"
+   ],
+   "films": [
+    {
+     "title": "North by Northwest",
+     "qid": "Q223139",
+     "imdb": "tt0053125"
+    }
+   ]
+  },
+  {
+   "qid": "Q92671",
+   "name": "Glen Coe",
+   "source": "curated",
+   "classes": [
+    "glen"
+   ],
+   "films": [
+    {
+     "title": "Skyfall",
+     "qid": "Q4941",
+     "imdb": "tt1074638"
+    },
+    {
+     "title": "Harry Potter",
+     "qid": "Q216930",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q99236",
+   "name": "Millau Viaduct",
+   "source": "wikidata",
+   "classes": [
+    "cable-stayed bridge",
+    "road bridge",
+    "steel bridge"
+   ],
+   "films": [
+    {
+     "title": "Mr. Bean's Holiday",
+     "qid": "Q330332",
+     "imdb": "tt0453451"
+    }
+   ]
+  },
+  {
+   "qid": "Q107370",
+   "name": "Thingvellir",
+   "source": "curated",
+   "classes": [
+    "escarpment",
+    "graben",
+    "national park"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q109576",
+   "name": "Aegadian Islands",
+   "source": "wikidata",
+   "classes": [
+    "island group"
+   ],
+   "films": [
+    {
+     "title": "The Odyssey",
+     "qid": "Q131547207",
+     "imdb": "tt33764258"
+    }
+   ]
+  },
+  {
+   "qid": "Q118618",
+   "name": "Herrenchiemsee",
+   "source": "wikidata",
+   "classes": [
+    "château",
+    "museum",
+    "palace"
+   ],
+   "films": [
+    {
+     "title": "The Three Musketeers",
+     "qid": "Q309248",
+     "imdb": "tt1509767"
+    }
+   ]
+  },
+  {
+   "qid": "Q123738",
+   "name": "Hyde Park",
+   "source": "wikidata",
+   "classes": [
+    "park"
+   ],
+   "films": [
+    {
+     "title": "Around the World in 80 Days",
+     "qid": "Q696057",
+     "imdb": "tt0048960"
+    }
+   ]
+  },
+  {
+   "qid": "Q125006",
+   "name": "Brooklyn Bridge",
+   "source": "wikidata",
+   "classes": [
+    "cable-stayed bridge",
+    "multi-level bridge",
+    "railway bridge"
+   ],
+   "films": [
+    {
+     "title": "I Am Legend",
+     "qid": "Q212689",
+     "imdb": "tt0480249"
+    },
+    {
+     "title": "Enchanted",
+     "qid": "Q490464",
+     "imdb": "tt0461770"
+    }
+   ]
+  },
+  {
+   "qid": "Q125050",
+   "name": "Manhattan Bridge",
+   "source": "wikidata",
+   "classes": [
+    "double-decker bridge",
+    "railway bridge",
+    "road bridge"
+   ],
+   "films": [
+    {
+     "title": "Crocodile Dundee",
+     "qid": "Q615254",
+     "imdb": "tt0090555"
+    }
+   ]
+  },
+  {
+   "qid": "Q127469",
+   "name": "Lake Wakatipu",
+   "source": "curated",
+   "classes": [
+    "finger lake",
+    "lake"
+   ],
+   "films": [
+    {
+     "title": "The Lord of the Rings",
+     "qid": "Q190214",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q129470",
+   "name": "Dead Horse Point State Park",
+   "source": "wikidata",
+   "classes": [
+    "Utah state park"
+   ],
+   "films": [
+    {
+     "title": "Mission: Impossible 2",
+     "qid": "Q505790",
+     "imdb": "tt0120755"
+    }
+   ]
+  },
+  {
+   "qid": "Q131354",
+   "name": "Alcatraz Island",
+   "source": "curated",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "Escape from Alcatraz",
+     "qid": "Q496316",
+     "imdb": "tt0079116"
+    },
+    {
+     "title": "The Rock",
+     "qid": "Q216720",
+     "imdb": "tt0117500"
+    }
+   ]
+  },
+  {
+   "qid": "Q131454",
+   "name": "Library of Congress",
+   "source": "wikidata",
+   "classes": [
+    "United Nations Depository Library",
+    "legislative branch agency",
+    "national library"
+   ],
+   "films": [
+    {
+     "title": "National Treasure",
+     "qid": "Q309366",
+     "imdb": "tt0368891"
+    }
+   ]
+  },
+  {
+   "qid": "Q139066",
+   "name": "Zabriskie Point",
+   "source": "curated",
+   "classes": [
+    "landform"
+   ],
+   "films": [
+    {
+     "title": "Zabriskie Point",
+     "qid": "Q139078",
+     "imdb": "tt0066601"
+    }
+   ]
+  },
+  {
+   "qid": "Q148554",
+   "name": "National Museum of Natural History",
+   "source": "wikidata",
+   "classes": [
+    "natural history museum"
+   ],
+   "films": [
+    {
+     "title": "Wonder Woman 1984",
+     "qid": "Q33408623",
+     "imdb": "tt7126948"
+    }
+   ]
+  },
+  {
+   "qid": "Q149942",
+   "name": "Primrose Hill",
+   "source": "wikidata",
+   "classes": [
+    "hill",
+    "park"
+   ],
+   "films": [
+    {
+     "title": "Paddington 2",
+     "qid": "Q27590871",
+     "imdb": "tt4468740"
+    }
+   ]
+  },
+  {
+   "qid": "Q151330",
+   "name": "Sanssouci",
+   "source": "wikidata",
+   "classes": [
+    "palace"
+   ],
+   "films": [
+    {
+     "title": "Æon Flux",
+     "qid": "Q2919862",
+     "imdb": "tt0402022"
+    }
+   ]
+  },
+  {
+   "qid": "Q154996",
+   "name": "Schloss Charlottenburg",
+   "source": "wikidata",
+   "classes": [
+    "château",
+    "museum",
+    "summer residence"
+   ],
+   "films": [
+    {
+     "title": "Around the World in 80 Days",
+     "qid": "Q156519",
+     "imdb": "tt0327437"
+    }
+   ]
+  },
+  {
+   "qid": "Q156316",
+   "name": "Würzburg Residence",
+   "source": "wikidata",
+   "classes": [
+    "Schloss",
+    "museum",
+    "palace"
+   ],
+   "films": [
+    {
+     "title": "The Three Musketeers",
+     "qid": "Q309248",
+     "imdb": "tt1509767"
+    }
+   ]
+  },
+  {
+   "qid": "Q156457",
+   "name": "Hohenzollern Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "château",
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "A Cure for Wellness",
+     "qid": "Q20649157",
+     "imdb": "tt4731136"
+    }
+   ]
+  },
+  {
+   "qid": "Q160409",
+   "name": "Central Park",
+   "source": "wikidata",
+   "classes": [
+    "urban park"
+   ],
+   "films": [
+    {
+     "title": "I Am Legend",
+     "qid": "Q212689",
+     "imdb": "tt0480249"
+    },
+    {
+     "title": "Superman Returns",
+     "qid": "Q328695",
+     "imdb": "tt0348150"
+    },
+    {
+     "title": "Enchanted",
+     "qid": "Q490464",
+     "imdb": "tt0461770"
+    },
+    {
+     "title": "Crocodile Dundee",
+     "qid": "Q615254",
+     "imdb": "tt0090555"
+    },
+    {
+     "title": "Limitless",
+     "qid": "Q753517",
+     "imdb": "tt1219289"
+    }
+   ]
+  },
+  {
+   "qid": "Q169101",
+   "name": "10 Downing Street",
+   "source": "wikidata",
+   "classes": [
+    "seat of government",
+    "terrace house"
+   ],
+   "films": [
+    {
+     "title": "Casino Royale",
+     "qid": "Q591272",
+     "imdb": "tt0061452"
+    }
+   ]
+  },
+  {
+   "qid": "Q170495",
+   "name": "Topkapı Palace",
+   "source": "wikidata",
+   "classes": [
+    "building or structure under construction",
+    "museum",
+    "palace"
+   ],
+   "films": [
+    {
+     "title": "From Russia with Love",
+     "qid": "Q106571",
+     "imdb": "tt0057076"
+    },
+    {
+     "title": "Topkapi",
+     "qid": "Q1516287",
+     "imdb": "tt0058672"
+    }
+   ]
+  },
+  {
+   "qid": "Q172822",
+   "name": "Hoover Dam",
+   "source": "both",
+   "classes": [
+    "arch-gravity dam",
+    "embankment dam",
+    "hydroelectric power station"
+   ],
+   "films": [
+    {
+     "title": "Domino",
+     "qid": "Q32910",
+     "imdb": "tt0421054"
+    },
+    {
+     "title": "Transformers",
+     "qid": "Q2073466",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q173292",
+   "name": "Capri",
+   "source": "wikidata",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "The Hand of God",
+     "qid": "Q104856751",
+     "imdb": "tt12680684"
+    }
+   ]
+  },
+  {
+   "qid": "Q173882",
+   "name": "St Paul's Cathedral",
+   "source": "wikidata",
+   "classes": [
+    "Anglican or Episcopal cathedral",
+    "cathedral library"
+   ],
+   "films": [
+    {
+     "title": "Paddington 2",
+     "qid": "Q27590871",
+     "imdb": "tt4468740"
+    }
+   ]
+  },
+  {
+   "qid": "Q179199",
+   "name": "Guggenheim Museum Bilbao",
+   "source": "wikidata",
+   "classes": [
+    "museum",
+    "museum building"
+   ],
+   "films": [
+    {
+     "title": "Jupiter Ascending",
+     "qid": "Q12125299",
+     "imdb": "tt1617661"
+    }
+   ]
+  },
+  {
+   "qid": "Q180376",
+   "name": "Hollywood Sign",
+   "source": "wikidata",
+   "classes": [
+    "architectural landmark",
+    "cultural icon",
+    "sign"
+   ],
+   "films": [
+    {
+     "title": "The Kissing Booth",
+     "qid": "Q53318860",
+     "imdb": "tt3799232"
+    }
+   ]
+  },
+  {
+   "qid": "Q180788",
+   "name": "National Gallery",
+   "source": "wikidata",
+   "classes": [
+    "national museum"
+   ],
+   "films": [
+    {
+     "title": "Skyfall",
+     "qid": "Q4941",
+     "imdb": "tt1074638"
+    }
+   ]
+  },
+  {
+   "qid": "Q181172",
+   "name": "Tikal",
+   "source": "curated",
+   "classes": [
+    "ancient city",
+    "archaeological site"
+   ],
+   "films": [
+    {
+     "title": "Star Wars",
+     "qid": "Q462",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q187840",
+   "name": "Palais Garnier",
+   "source": "both",
+   "classes": [
+    "opera house"
+   ],
+   "films": [
+    {
+     "title": "Emily in Paris",
+     "qid": "Q64584978",
+     "imdb": "tt8962124"
+    },
+    {
+     "title": "The Phantom of the Opera",
+     "qid": "Q927919",
+     "imdb": "tt0016220"
+    }
+   ]
+  },
+  {
+   "qid": "Q188754",
+   "name": "Himeji Castle",
+   "source": "curated",
+   "classes": [
+    "Japanese castle",
+    "château",
+    "hirayamajiro"
+   ],
+   "films": [
+    {
+     "title": "You Only Live Twice",
+     "qid": "Q107761",
+     "imdb": "tt0062512"
+    }
+   ]
+  },
+  {
+   "qid": "Q189657",
+   "name": "Kakadu National Park",
+   "source": "wikidata",
+   "classes": [
+    "Ramsar site",
+    "Ramsar site in Australia",
+    "national park of Australia"
+   ],
+   "films": [
+    {
+     "title": "Crocodile Dundee",
+     "qid": "Q615254",
+     "imdb": "tt0090555"
+    }
+   ]
+  },
+  {
+   "qid": "Q190128",
+   "name": "Hạ Long Bay",
+   "source": "curated",
+   "classes": [
+    "bay"
+   ],
+   "films": [
+    {
+     "title": "Tomorrow Never Dies",
+     "qid": "Q207916",
+     "imdb": "tt0120347"
+    }
+   ]
+  },
+  {
+   "qid": "Q190210",
+   "name": "Mykonos",
+   "source": "wikidata",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "The Bourne Identity",
+     "qid": "Q105624",
+     "imdb": "tt0258463"
+    }
+   ]
+  },
+  {
+   "qid": "Q192017",
+   "name": "Monument Valley",
+   "source": "both",
+   "classes": [
+    "structural basin",
+    "valley"
+   ],
+   "films": [
+    {
+     "title": "Forrest Gump",
+     "qid": "Q134773",
+     "imdb": "tt0109830"
+    },
+    {
+     "title": "2001: A Space Odyssey",
+     "qid": "Q103474",
+     "imdb": "tt0062622"
+    },
+    {
+     "title": "Back to the Future Part III",
+     "qid": "Q230552",
+     "imdb": "tt0099088"
+    },
+    {
+     "title": "Stagecoach",
+     "qid": "Q50714",
+     "imdb": "tt0031971"
+    },
+    {
+     "title": "The Eiger Sanction",
+     "qid": "Q602522",
+     "imdb": "tt0072926"
+    }
+   ]
+  },
+  {
+   "qid": "Q192493",
+   "name": "Robben Island",
+   "source": "wikidata",
+   "classes": [
+    "island",
+    "prison island"
+   ],
+   "films": [
+    {
+     "title": "Invictus",
+     "qid": "Q689842",
+     "imdb": "tt1057500"
+    }
+   ]
+  },
+  {
+   "qid": "Q200693",
+   "name": "Kroměříž Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "château",
+    "palace"
+   ],
+   "films": [
+    {
+     "title": "Amadeus",
+     "qid": "Q190956",
+     "imdb": "tt0086879"
+    }
+   ]
+  },
+  {
+   "qid": "Q201428",
+   "name": "Palace of Fontainebleau",
+   "source": "wikidata",
+   "classes": [
+    "château",
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "The Man in the Iron Mask",
+     "qid": "Q1123463",
+     "imdb": "tt0120744"
+    }
+   ]
+  },
+  {
+   "qid": "Q201469",
+   "name": "Solomon R. Guggenheim Museum",
+   "source": "wikidata",
+   "classes": [
+    "art museum",
+    "museum building"
+   ],
+   "films": [
+    {
+     "title": "Men in Black",
+     "qid": "Q51416",
+     "imdb": "tt0119654"
+    },
+    {
+     "title": "Mr. Popper's Penguins",
+     "qid": "Q682549",
+     "imdb": "tt1396218"
+    }
+   ]
+  },
+  {
+   "qid": "Q202845",
+   "name": "Tongariro National Park",
+   "source": "curated",
+   "classes": [
+    "national park"
+   ],
+   "films": [
+    {
+     "title": "The Lord of the Rings",
+     "qid": "Q190214",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q204871",
+   "name": "Charles Bridge",
+   "source": "both",
+   "classes": [
+    "arch bridge",
+    "footbridge",
+    "stone bridge"
+   ],
+   "films": [
+    {
+     "title": "Amadeus",
+     "qid": "Q190956",
+     "imdb": "tt0086879"
+    },
+    {
+     "title": "Mission: Impossible",
+     "qid": "Q1741232",
+     "imdb": "tt0117060"
+    },
+    {
+     "title": "Wanted",
+     "qid": "Q4444",
+     "imdb": "tt0493464"
+    }
+   ]
+  },
+  {
+   "qid": "Q205325",
+   "name": "Zion National Park",
+   "source": "wikidata",
+   "classes": [
+    "National Park of the United States"
+   ],
+   "films": [
+    {
+     "title": "The Eiger Sanction",
+     "qid": "Q602522",
+     "imdb": "tt0072926"
+    }
+   ]
+  },
+  {
+   "qid": "Q205666",
+   "name": "Hampton Court Palace",
+   "source": "both",
+   "classes": [
+    "historic house museum",
+    "independent museum",
+    "palace"
+   ],
+   "films": [
+    {
+     "title": "Pirates of the Caribbean",
+     "qid": "Q194318",
+     "imdb": null
+    },
+    {
+     "title": "The Theory of Everything",
+     "qid": "Q15079318",
+     "imdb": "tt2980516"
+    },
+    {
+     "title": "Sherlock Holmes: A Game of Shadows",
+     "qid": "Q243643",
+     "imdb": "tt1515091"
+    },
+    {
+     "title": "Cinderella",
+     "qid": "Q15046091",
+     "imdb": "tt1661199"
+    }
+   ]
+  },
+  {
+   "qid": "Q207193",
+   "name": "Skellig Michael",
+   "source": "both",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "Star Wars",
+     "qid": "Q462",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q207323",
+   "name": "Vulcano",
+   "source": "wikidata",
+   "classes": [
+    "complex volcano",
+    "mountain",
+    "stratovolcano"
+   ],
+   "films": [
+    {
+     "title": "The Odyssey",
+     "qid": "Q131547207",
+     "imdb": "tt33764258"
+    }
+   ]
+  },
+  {
+   "qid": "Q208181",
+   "name": "Blenheim Palace",
+   "source": "wikidata",
+   "classes": [
+    "English country house",
+    "garden",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "Spectre",
+     "qid": "Q18602670",
+     "imdb": "tt2379713"
+    },
+    {
+     "title": "Barry Lyndon",
+     "qid": "Q471716",
+     "imdb": "tt0072684"
+    },
+    {
+     "title": "Mission: Impossible – Rogue Nation",
+     "qid": "Q17548046",
+     "imdb": "tt2381249"
+    }
+   ]
+  },
+  {
+   "qid": "Q208495",
+   "name": "Sognefjord",
+   "source": "wikidata",
+   "classes": [
+    "fjord"
+   ],
+   "films": [
+    {
+     "title": "Ex Machina",
+     "qid": "Q16635326",
+     "imdb": "tt0470752"
+    }
+   ]
+  },
+  {
+   "qid": "Q210280",
+   "name": "Dettifoss",
+   "source": "both",
+   "classes": [
+    "waterfall"
+   ],
+   "films": [
+    {
+     "title": "Prometheus",
+     "qid": "Q192686",
+     "imdb": "tt1446714"
+    }
+   ]
+  },
+  {
+   "qid": "Q212027",
+   "name": "Skopelos",
+   "source": "curated",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "Mamma Mia!",
+     "qid": "Q188850",
+     "imdb": "tt0795421"
+    }
+   ]
+  },
+  {
+   "qid": "Q212051",
+   "name": "Mývatn",
+   "source": "curated",
+   "classes": [
+    "lake"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q212862",
+   "name": "East River",
+   "source": "wikidata",
+   "classes": [
+    "estuary",
+    "strait"
+   ],
+   "films": [
+    {
+     "title": "I Am Legend",
+     "qid": "Q212689",
+     "imdb": "tt0480249"
+    }
+   ]
+  },
+  {
+   "qid": "Q213322",
+   "name": "Victoria and Albert Museum",
+   "source": "wikidata",
+   "classes": [
+    "art museum",
+    "design museum",
+    "national museum"
+   ],
+   "films": [
+    {
+     "title": "Tinker Tailor Soldier Spy",
+     "qid": "Q681962",
+     "imdb": "tt1340800"
+    }
+   ]
+  },
+  {
+   "qid": "Q216914",
+   "name": "St James's Park",
+   "source": "wikidata",
+   "classes": [
+    "park"
+   ],
+   "films": [
+    {
+     "title": "The Day of the Jackal",
+     "qid": "Q901140",
+     "imdb": "tt0069947"
+    }
+   ]
+  },
+  {
+   "qid": "Q217142",
+   "name": "Snowdon",
+   "source": "wikidata",
+   "classes": [
+    "mountain",
+    "summit"
+   ],
+   "films": [
+    {
+     "title": "The World Is Not Enough",
+     "qid": "Q212145",
+     "imdb": "tt0143145"
+    }
+   ]
+  },
+  {
+   "qid": "Q217925",
+   "name": "Champ de Mars",
+   "source": "wikidata",
+   "classes": [
+    "urban park"
+   ],
+   "films": [
+    {
+     "title": "Is Paris Burning?",
+     "qid": "Q909561",
+     "imdb": "tt0060814"
+    }
+   ]
+  },
+  {
+   "qid": "Q222410",
+   "name": "Piscina Mirabilis",
+   "source": "wikidata",
+   "classes": [
+    "ancient Roman cistern",
+    "historical civil building museum"
+   ],
+   "films": [
+    {
+     "title": "The Hand of God",
+     "qid": "Q104856751",
+     "imdb": "tt12680684"
+    }
+   ]
+  },
+  {
+   "qid": "Q222695",
+   "name": "Grand Teton National Park",
+   "source": "wikidata",
+   "classes": [
+    "National Park of the United States",
+    "national park"
+   ],
+   "films": [
+    {
+     "title": "Rocky IV",
+     "qid": "Q387638",
+     "imdb": "tt0089927"
+    }
+   ]
+  },
+  {
+   "qid": "Q229269",
+   "name": "Rub' al Khali",
+   "source": "both",
+   "classes": [
+    "desert"
+   ],
+   "films": [
+    {
+     "title": "Dune",
+     "qid": "Q60834962",
+     "imdb": "tt1160419"
+    },
+    {
+     "title": "Mission: Impossible – Dead Reckoning Part One",
+     "qid": "Q61876370",
+     "imdb": "tt9603212"
+    }
+   ]
+  },
+  {
+   "qid": "Q239477",
+   "name": "Cliffs of Moher",
+   "source": "curated",
+   "classes": [
+    "cliff"
+   ],
+   "films": [
+    {
+     "title": "Harry Potter",
+     "qid": "Q216930",
+     "imdb": null
+    },
+    {
+     "title": "The Princess Bride",
+     "qid": "Q506418",
+     "imdb": "tt0093779"
+    }
+   ]
+  },
+  {
+   "qid": "Q262500",
+   "name": "Gloucester Cathedral",
+   "source": "both",
+   "classes": [
+    "Anglican or Episcopal cathedral"
+   ],
+   "films": [
+    {
+     "title": "Harry Potter",
+     "qid": "Q216930",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q277389",
+   "name": "Lokrum",
+   "source": "curated",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q285468",
+   "name": "Hashima Island",
+   "source": "both",
+   "classes": [
+    "island",
+    "mine",
+    "uninhabited island"
+   ],
+   "films": [
+    {
+     "title": "Skyfall",
+     "qid": "Q4941",
+     "imdb": "tt1074638"
+    }
+   ]
+  },
+  {
+   "qid": "Q290355",
+   "name": "pont de Bir-Hakeim",
+   "source": "both",
+   "classes": [
+    "metro bridge"
+   ],
+   "films": [
+    {
+     "title": "Inception",
+     "qid": "Q25188",
+     "imdb": "tt1375666"
+    }
+   ]
+  },
+  {
+   "qid": "Q303076",
+   "name": "Malin Head",
+   "source": "curated",
+   "classes": [
+    "cape"
+   ],
+   "films": [
+    {
+     "title": "Star Wars",
+     "qid": "Q462",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q306201",
+   "name": "Devils Tower",
+   "source": "curated",
+   "classes": [
+    "laccolith",
+    "mountain"
+   ],
+   "films": [
+    {
+     "title": "Close Encounters of the Third Kind",
+     "qid": "Q320588",
+     "imdb": "tt0075860"
+    }
+   ]
+  },
+  {
+   "qid": "Q309436",
+   "name": "Aït Benhaddou",
+   "source": "curated",
+   "classes": [
+    "heritage",
+    "ksar"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    },
+    {
+     "title": "Gladiator",
+     "qid": "Q128518",
+     "imdb": "tt0172495"
+    },
+    {
+     "title": "Lawrence of Arabia",
+     "qid": "Q228186",
+     "imdb": "tt0056172"
+    },
+    {
+     "title": "The Odyssey",
+     "qid": "Q131547207",
+     "imdb": "tt33764258"
+    }
+   ]
+  },
+  {
+   "qid": "Q322287",
+   "name": "Diocletian's Palace",
+   "source": "curated",
+   "classes": [
+    "Ancient Roman imperial palace",
+    "Roman villa"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q327983",
+   "name": "Royal Palace of Caserta",
+   "source": "both",
+   "classes": [
+    "Istituto museale ad autonomia speciale",
+    "Italian national museum",
+    "Museum of the Italian Ministry of Culture"
+   ],
+   "films": [
+    {
+     "title": "Star Wars",
+     "qid": "Q462",
+     "imdb": null
+    },
+    {
+     "title": "Mission: Impossible III",
+     "qid": "Q288173",
+     "imdb": "tt0317919"
+    }
+   ]
+  },
+  {
+   "qid": "Q328352",
+   "name": "Marienberg Fortress",
+   "source": "wikidata",
+   "classes": [
+    "fortress"
+   ],
+   "films": [
+    {
+     "title": "The Three Musketeers",
+     "qid": "Q309248",
+     "imdb": "tt1509767"
+    }
+   ]
+  },
+  {
+   "qid": "Q329948",
+   "name": "Palais-Royal",
+   "source": "wikidata",
+   "classes": [
+    "royal palace"
+   ],
+   "films": [
+    {
+     "title": "Mission: Impossible – Fallout",
+     "qid": "Q29261993",
+     "imdb": "tt4912910"
+    }
+   ]
+  },
+  {
+   "qid": "Q334263",
+   "name": "Fontfroide Abbey",
+   "source": "wikidata",
+   "classes": [
+    "Cistercian monastery"
+   ],
+   "films": [
+    {
+     "title": "The Last Duel",
+     "qid": "Q85000980",
+     "imdb": "tt4244994"
+    }
+   ]
+  },
+  {
+   "qid": "Q335277",
+   "name": "Pont Neuf",
+   "source": "wikidata",
+   "classes": [
+    "arch bridge",
+    "stone bridge"
+   ],
+   "films": [
+    {
+     "title": "Mission: Impossible – Fallout",
+     "qid": "Q29261993",
+     "imdb": "tt4912910"
+    }
+   ]
+  },
+  {
+   "qid": "Q366074",
+   "name": "Švihov Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "water castle"
+   ],
+   "films": [
+    {
+     "title": "Three Nuts for Cinderella",
+     "qid": "Q140447",
+     "imdb": "tt0070832"
+    }
+   ]
+  },
+  {
+   "qid": "Q368275",
+   "name": "Spetses",
+   "source": "wikidata",
+   "classes": [
+    "car-free place",
+    "island"
+   ],
+   "films": [
+    {
+     "title": "Glass Onion: A Knives Out Mystery",
+     "qid": "Q84712797",
+     "imdb": "tt11564570"
+    }
+   ]
+  },
+  {
+   "qid": "Q369318",
+   "name": "Inis Mór",
+   "source": "wikidata",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "The Banshees of Inisherin",
+     "qid": "Q108314506",
+     "imdb": "tt11813216"
+    }
+   ]
+  },
+  {
+   "qid": "Q390028",
+   "name": "Independence Hall",
+   "source": "wikidata",
+   "classes": [
+    "archaeological site",
+    "heritage site",
+    "legislative building"
+   ],
+   "films": [
+    {
+     "title": "National Treasure",
+     "qid": "Q309366",
+     "imdb": "tt0368891"
+    }
+   ]
+  },
+  {
+   "qid": "Q390169",
+   "name": "Lincoln Cathedral",
+   "source": "wikidata",
+   "classes": [
+    "Anglican or Episcopal cathedral"
+   ],
+   "films": [
+    {
+     "title": "The Da Vinci Code",
+     "qid": "Q160560",
+     "imdb": "tt0382625"
+    }
+   ]
+  },
+  {
+   "qid": "Q390418",
+   "name": "Pont Alexandre III",
+   "source": "wikidata",
+   "classes": [
+    "deck arch bridge"
+   ],
+   "films": [
+    {
+     "title": "Emily in Paris",
+     "qid": "Q64584978",
+     "imdb": "tt8962124"
+    },
+    {
+     "title": "Is Paris Burning?",
+     "qid": "Q909561",
+     "imdb": "tt0060814"
+    }
+   ]
+  },
+  {
+   "qid": "Q390508",
+   "name": "Berlin-Hohenschönhausen Memorial",
+   "source": "wikidata",
+   "classes": [
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "Bridge of Spies",
+     "qid": "Q18067135",
+     "imdb": "tt3682448"
+    }
+   ]
+  },
+  {
+   "qid": "Q420810",
+   "name": "Acrocorinth",
+   "source": "wikidata",
+   "classes": [
+    "acropolis",
+    "archaeological site",
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "The Odyssey",
+     "qid": "Q131547207",
+     "imdb": "tt33764258"
+    }
+   ]
+  },
+  {
+   "qid": "Q449256",
+   "name": "Sanssouci Park",
+   "source": "wikidata",
+   "classes": [
+    "castle park"
+   ],
+   "films": [
+    {
+     "title": "Around the World in 80 Days",
+     "qid": "Q156519",
+     "imdb": "tt0327437"
+    }
+   ]
+  },
+  {
+   "qid": "Q456960",
+   "name": "Westminster Bridge",
+   "source": "wikidata",
+   "classes": [
+    "arch bridge",
+    "road bridge",
+    "tram bridge"
+   ],
+   "films": [
+    {
+     "title": "Spectre",
+     "qid": "Q18602670",
+     "imdb": "tt2379713"
+    },
+    {
+     "title": "28 Days Later",
+     "qid": "Q221075",
+     "imdb": "tt0289043"
+    }
+   ]
+  },
+  {
+   "qid": "Q463937",
+   "name": "Saint Thomas",
+   "source": "wikidata",
+   "classes": [
+    "human settlement",
+    "island"
+   ],
+   "films": [
+    {
+     "title": "The Twilight Saga: Breaking Dawn – Part 1",
+     "qid": "Q60506",
+     "imdb": "tt1324999"
+    }
+   ]
+  },
+  {
+   "qid": "Q469014",
+   "name": "Glen Canyon",
+   "source": "wikidata",
+   "classes": [
+    "canyon"
+   ],
+   "films": [
+    {
+     "title": "Superman III",
+     "qid": "Q528095",
+     "imdb": "tt0086393"
+    }
+   ]
+  },
+  {
+   "qid": "Q471793",
+   "name": "Rarotonga",
+   "source": "wikidata",
+   "classes": [
+    "island",
+    "volcanic island"
+   ],
+   "films": [
+    {
+     "title": "Merry Christmas, Mr. Lawrence",
+     "qid": "Q696855",
+     "imdb": "tt0085933"
+    }
+   ]
+  },
+  {
+   "qid": "Q476529",
+   "name": "Winchester Cathedral",
+   "source": "wikidata",
+   "classes": [
+    "Anglican or Episcopal cathedral"
+   ],
+   "films": [
+    {
+     "title": "The Da Vinci Code",
+     "qid": "Q160560",
+     "imdb": "tt0382625"
+    },
+    {
+     "title": "Les Misérables",
+     "qid": "Q28234",
+     "imdb": "tt1707386"
+    }
+   ]
+  },
+  {
+   "qid": "Q486587",
+   "name": "Findlater Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle ruin"
+   ],
+   "films": [
+    {
+     "title": "The Odyssey",
+     "qid": "Q131547207",
+     "imdb": "tt33764258"
+    }
+   ]
+  },
+  {
+   "qid": "Q498261",
+   "name": "Alcázar of Seville",
+   "source": "curated",
+   "classes": [
+    "alcázar",
+    "grave",
+    "hydraulic structure"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q500397",
+   "name": "Bwindi Impenetrable National Park",
+   "source": "wikidata",
+   "classes": [
+    "national park of Uganda"
+   ],
+   "films": [
+    {
+     "title": "Black Panther",
+     "qid": "Q23780734",
+     "imdb": "tt1825683"
+    }
+   ]
+  },
+  {
+   "qid": "Q501003",
+   "name": "Waterloo Bridge",
+   "source": "wikidata",
+   "classes": [
+    "Zone 3 A road",
+    "box girder bridge",
+    "girder bridge"
+   ],
+   "films": [
+    {
+     "title": "Trainspotting",
+     "qid": "Q109135",
+     "imdb": "tt0117951"
+    }
+   ]
+  },
+  {
+   "qid": "Q502098",
+   "name": "Baths of Caracalla",
+   "source": "wikidata",
+   "classes": [
+    "Italian national museum",
+    "Museum of the Italian Ministry of Culture",
+    "ancient Roman structure"
+   ],
+   "films": [
+    {
+     "title": "John Wick: Chapter 2",
+     "qid": "Q21451640",
+     "imdb": "tt4425200"
+    }
+   ]
+  },
+  {
+   "qid": "Q510772",
+   "name": "Troll Wall",
+   "source": "wikidata",
+   "classes": [
+    "cliff"
+   ],
+   "films": [
+    {
+     "title": "Mission: Impossible – Dead Reckoning Part One",
+     "qid": "Q61876370",
+     "imdb": "tt9603212"
+    }
+   ]
+  },
+  {
+   "qid": "Q511933",
+   "name": "Jökulsárlón",
+   "source": "curated",
+   "classes": [
+    "glacial lake",
+    "proglacial lake"
+   ],
+   "films": [
+    {
+     "title": "Die Another Day",
+     "qid": "Q30931",
+     "imdb": "tt0246460"
+    },
+    {
+     "title": "A View to a Kill",
+     "qid": "Q332368",
+     "imdb": "tt0090264"
+    }
+   ]
+  },
+  {
+   "qid": "Q513655",
+   "name": "Pont de la Tournelle",
+   "source": "wikidata",
+   "classes": [
+    "arch bridge",
+    "reinforced concrete bridge"
+   ],
+   "films": [
+    {
+     "title": "Is Paris Burning?",
+     "qid": "Q909561",
+     "imdb": "tt0060814"
+    }
+   ]
+  },
+  {
+   "qid": "Q515085",
+   "name": "Skiathos",
+   "source": "both",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "Mamma Mia!",
+     "qid": "Q188850",
+     "imdb": "tt0795421"
+    }
+   ]
+  },
+  {
+   "qid": "Q519614",
+   "name": "Wells Cathedral",
+   "source": "wikidata",
+   "classes": [
+    "Anglican or Episcopal cathedral",
+    "Church of England parish church"
+   ],
+   "films": [
+    {
+     "title": "The Huntsman: Winter's War",
+     "qid": "Q18485021",
+     "imdb": "tt2381991"
+    }
+   ]
+  },
+  {
+   "qid": "Q521155",
+   "name": "Estates Theatre",
+   "source": "wikidata",
+   "classes": [
+    "opera house",
+    "theatre building"
+   ],
+   "films": [
+    {
+     "title": "Amadeus",
+     "qid": "Q190956",
+     "imdb": "tt0086879"
+    }
+   ]
+  },
+  {
+   "qid": "Q521527",
+   "name": "Bardenas Reales",
+   "source": "both",
+   "classes": [
+    "natural park"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    },
+    {
+     "title": "The World Is Not Enough",
+     "qid": "Q212145",
+     "imdb": "tt0143145"
+    }
+   ]
+  },
+  {
+   "qid": "Q530129",
+   "name": "Royal Palace of Aranjuez",
+   "source": "wikidata",
+   "classes": [
+    "museum",
+    "royal palace"
+   ],
+   "films": [
+    {
+     "title": "The Three Musketeers",
+     "qid": "Q303235",
+     "imdb": "tt0072281"
+    }
+   ]
+  },
+  {
+   "qid": "Q549376",
+   "name": "Lysefjord",
+   "source": "wikidata",
+   "classes": [
+    "fjord"
+   ],
+   "films": [
+    {
+     "title": "Mission: Impossible – Fallout",
+     "qid": "Q29261993",
+     "imdb": "tt4912910"
+    }
+   ]
+  },
+  {
+   "qid": "Q564868",
+   "name": "Linlithgow Palace",
+   "source": "curated",
+   "classes": [
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "Outlander",
+     "qid": "Q15072906",
+     "imdb": "tt3006802"
+    }
+   ]
+  },
+  {
+   "qid": "Q569877",
+   "name": "Wallenstein Palace",
+   "source": "wikidata",
+   "classes": [
+    "palace",
+    "parliament building"
+   ],
+   "films": [
+    {
+     "title": "Amadeus",
+     "qid": "Q190956",
+     "imdb": "tt0086879"
+    }
+   ]
+  },
+  {
+   "qid": "Q571421",
+   "name": "Kunsthaus Tacheles",
+   "source": "wikidata",
+   "classes": [
+    "art museum",
+    "arts center"
+   ],
+   "films": [
+    {
+     "title": "The Fifth Estate",
+     "qid": "Q3575602",
+     "imdb": "tt1837703"
+    }
+   ]
+  },
+  {
+   "qid": "Q575901",
+   "name": "Griffith Observatory",
+   "source": "curated",
+   "classes": [
+    "astronomical observatory",
+    "organization",
+    "planetarium"
+   ],
+   "films": [
+    {
+     "title": "La La Land",
+     "qid": "Q20856802",
+     "imdb": "tt3783958"
+    },
+    {
+     "title": "Rebel Without a Cause",
+     "qid": "Q426346",
+     "imdb": "tt0048545"
+    }
+   ]
+  },
+  {
+   "qid": "Q579004",
+   "name": "Ely Cathedral",
+   "source": "wikidata",
+   "classes": [
+    "Anglican or Episcopal cathedral"
+   ],
+   "films": [
+    {
+     "title": "The King's Speech",
+     "qid": "Q160060",
+     "imdb": "tt1504320"
+    },
+    {
+     "title": "The Crown",
+     "qid": "Q20707362",
+     "imdb": "tt4786824"
+    },
+    {
+     "title": "Jupiter Ascending",
+     "qid": "Q12125299",
+     "imdb": "tt1617661"
+    },
+    {
+     "title": "The Other Boleyn Girl",
+     "qid": "Q470073",
+     "imdb": "tt0467200"
+    },
+    {
+     "title": "Maestro",
+     "qid": "Q111907282",
+     "imdb": "tt5535276"
+    }
+   ]
+  },
+  {
+   "qid": "Q579893",
+   "name": "Trsteno Arboretum",
+   "source": "curated",
+   "classes": [
+    "arboretum",
+    "protected area"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q581154",
+   "name": "La Digue",
+   "source": "wikidata",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "Emmanuelle",
+     "qid": "Q1313289",
+     "imdb": "tt0071464"
+    }
+   ]
+  },
+  {
+   "qid": "Q583251",
+   "name": "Saint-Étienne-du-Mont",
+   "source": "wikidata",
+   "classes": [
+    "church building"
+   ],
+   "films": [
+    {
+     "title": "Midnight in Paris",
+     "qid": "Q206124",
+     "imdb": "tt1605783"
+    }
+   ]
+  },
+  {
+   "qid": "Q585521",
+   "name": "Biltmore Estate",
+   "source": "curated",
+   "classes": [
+    "NRHP district",
+    "estate",
+    "residential building"
+   ],
+   "films": [
+    {
+     "title": "Hannibal",
+     "qid": "Q722682",
+     "imdb": "tt0212985"
+    },
+    {
+     "title": "The Last of the Mohicans",
+     "qid": "Q144483",
+     "imdb": "tt0104691"
+    }
+   ]
+  },
+  {
+   "qid": "Q587888",
+   "name": "Ghost Ranch",
+   "source": "wikidata",
+   "classes": [
+    "ranch"
+   ],
+   "films": [
+    {
+     "title": "The Magnificent Seven",
+     "qid": "Q19983487",
+     "imdb": "tt2404435"
+    },
+    {
+     "title": "Wyatt Earp",
+     "qid": "Q1355172",
+     "imdb": "tt0111756"
+    }
+   ]
+  },
+  {
+   "qid": "Q592846",
+   "name": "Ta Prohm",
+   "source": "curated",
+   "classes": [
+    "archaeological site"
+   ],
+   "films": [
+    {
+     "title": "Lara Croft: Tomb Raider",
+     "qid": "Q464014",
+     "imdb": "tt0146316"
+    }
+   ]
+  },
+  {
+   "qid": "Q595439",
+   "name": "Santa Monica Pier",
+   "source": "wikidata",
+   "classes": [
+    "amusement park",
+    "pier"
+   ],
+   "films": [
+    {
+     "title": "Iron Man",
+     "qid": "Q192724",
+     "imdb": "tt0371746"
+    }
+   ]
+  },
+  {
+   "qid": "Q609700",
+   "name": "Stone Mountain",
+   "source": "wikidata",
+   "classes": [
+    "mountain"
+   ],
+   "films": [
+    {
+     "title": "Ozark",
+     "qid": "Q25205293",
+     "imdb": "tt5071412"
+    }
+   ]
+  },
+  {
+   "qid": "Q624409",
+   "name": "Mapo Bridge",
+   "source": "wikidata",
+   "classes": [
+    "road bridge"
+   ],
+   "films": [
+    {
+     "title": "Avengers: Age of Ultron",
+     "qid": "Q14171368",
+     "imdb": "tt2395427"
+    }
+   ]
+  },
+  {
+   "qid": "Q626232",
+   "name": "Castillo de Almodóvar del Río",
+   "source": "curated",
+   "classes": [
+    "Roman villa",
+    "aljibe",
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q628375",
+   "name": "Château de Puivert",
+   "source": "wikidata",
+   "classes": [
+    "castle ruin"
+   ],
+   "films": [
+    {
+     "title": "The Ninth Gate",
+     "qid": "Q19405",
+     "imdb": "tt0142688"
+    }
+   ]
+  },
+  {
+   "qid": "Q629436",
+   "name": "Morne Trois Pitons National Park",
+   "source": "both",
+   "classes": [
+    "national park"
+   ],
+   "films": [
+    {
+     "title": "Pirates of the Caribbean",
+     "qid": "Q194318",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q631581",
+   "name": "Achill Island",
+   "source": "wikidata",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "The Banshees of Inisherin",
+     "qid": "Q108314506",
+     "imdb": "tt11813216"
+    }
+   ]
+  },
+  {
+   "qid": "Q649329",
+   "name": "Ennerdale Water",
+   "source": "wikidata",
+   "classes": [
+    "reservoir"
+   ],
+   "films": [
+    {
+     "title": "28 Days Later",
+     "qid": "Q221075",
+     "imdb": "tt0289043"
+    }
+   ]
+  },
+  {
+   "qid": "Q655633",
+   "name": "Pernštejn Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "Wanted",
+     "qid": "Q4444",
+     "imdb": "tt0493464"
+    },
+    {
+     "title": "Nosferatu",
+     "qid": "Q116361132",
+     "imdb": "tt5040012"
+    }
+   ]
+  },
+  {
+   "qid": "Q658893",
+   "name": "Italica",
+   "source": "curated",
+   "classes": [
+    "archaeological site"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q663673",
+   "name": "Château de Vincennes",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "château"
+   ],
+   "films": [
+    {
+     "title": "Dangerous Liaisons",
+     "qid": "Q830553",
+     "imdb": "tt0094947"
+    }
+   ]
+  },
+  {
+   "qid": "Q666628",
+   "name": "Furka Pass",
+   "source": "wikidata",
+   "classes": [
+    "mountain pass",
+    "rail mountain pass"
+   ],
+   "films": [
+    {
+     "title": "Goldfinger",
+     "qid": "Q106440",
+     "imdb": "tt0058150"
+    }
+   ]
+  },
+  {
+   "qid": "Q671263",
+   "name": "Inch Abbey",
+   "source": "curated",
+   "classes": [
+    "abbey"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q673223",
+   "name": "Elbphilharmonie",
+   "source": "wikidata",
+   "classes": [
+    "concert hall",
+    "former warehouse",
+    "hotel"
+   ],
+   "films": [
+    {
+     "title": "Charlie's Angels",
+     "qid": "Q55815650",
+     "imdb": "tt5033998"
+    }
+   ]
+  },
+  {
+   "qid": "Q674801",
+   "name": "Schilthorn",
+   "source": "curated",
+   "classes": [
+    "mountain"
+   ],
+   "films": [
+    {
+     "title": "On Her Majesty's Secret Service",
+     "qid": "Q107894",
+     "imdb": "tt0064757"
+    }
+   ]
+  },
+  {
+   "qid": "Q677383",
+   "name": "New Palace",
+   "source": "wikidata",
+   "classes": [
+    "palace"
+   ],
+   "films": [
+    {
+     "title": "Barry Lyndon",
+     "qid": "Q471716",
+     "imdb": "tt0072684"
+    }
+   ]
+  },
+  {
+   "qid": "Q680166",
+   "name": "Schleißheim palace complex",
+   "source": "wikidata",
+   "classes": [
+    "architectural ensemble",
+    "château",
+    "royal palace"
+   ],
+   "films": [
+    {
+     "title": "Paths of Glory",
+     "qid": "Q747936",
+     "imdb": "tt0050825"
+    },
+    {
+     "title": "The Three Musketeers",
+     "qid": "Q309248",
+     "imdb": "tt1509767"
+    }
+   ]
+  },
+  {
+   "qid": "Q688546",
+   "name": "Mirabell Palace",
+   "source": "curated",
+   "classes": [
+    "château"
+   ],
+   "films": [
+    {
+     "title": "The Sound of Music",
+     "qid": "Q60072",
+     "imdb": "tt0059742"
+    }
+   ]
+  },
+  {
+   "qid": "Q691283",
+   "name": "St John's College",
+   "source": "wikidata",
+   "classes": [
+    "charitable organization",
+    "college of the University of Cambridge",
+    "university building"
+   ],
+   "films": [
+    {
+     "title": "The Theory of Everything",
+     "qid": "Q15079318",
+     "imdb": "tt2980516"
+    }
+   ]
+  },
+  {
+   "qid": "Q693876",
+   "name": "Nonnberg Abbey",
+   "source": "curated",
+   "classes": [
+    "abbey",
+    "religious community"
+   ],
+   "films": [
+    {
+     "title": "The Sound of Music",
+     "qid": "Q60072",
+     "imdb": "tt0059742"
+    }
+   ]
+  },
+  {
+   "qid": "Q694708",
+   "name": "Glienicke Bridge",
+   "source": "wikidata",
+   "classes": [
+    "road bridge",
+    "self-anchored suspension bridge",
+    "steel bridge"
+   ],
+   "films": [
+    {
+     "title": "Bridge of Spies",
+     "qid": "Q18067135",
+     "imdb": "tt3682448"
+    }
+   ]
+  },
+  {
+   "qid": "Q694747",
+   "name": "Vienna Volksoper",
+   "source": "wikidata",
+   "classes": [
+    "opera house"
+   ],
+   "films": [
+    {
+     "title": "The Living Daylights",
+     "qid": "Q272064",
+     "imdb": "tt0093428"
+    }
+   ]
+  },
+  {
+   "qid": "Q697766",
+   "name": "Eberbach Abbey",
+   "source": "wikidata",
+   "classes": [
+    "Cistercian monastery",
+    "abbey",
+    "building complex"
+   ],
+   "films": [
+    {
+     "title": "The Name of the Rose",
+     "qid": "Q155018",
+     "imdb": "tt0091605"
+    }
+   ]
+  },
+  {
+   "qid": "Q698095",
+   "name": "Hotel Adlon",
+   "source": "wikidata",
+   "classes": [
+    "palace hotel"
+   ],
+   "films": [
+    {
+     "title": "Unknown",
+     "qid": "Q158759",
+     "imdb": "tt1401152"
+    }
+   ]
+  },
+  {
+   "qid": "Q699474",
+   "name": "Liechtenstein Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "The Three Musketeers",
+     "qid": "Q508931",
+     "imdb": "tt0108333"
+    }
+   ]
+  },
+  {
+   "qid": "Q704831",
+   "name": "Ludwigsburg Palace",
+   "source": "wikidata",
+   "classes": [
+    "palace",
+    "royal palace"
+   ],
+   "films": [
+    {
+     "title": "Barry Lyndon",
+     "qid": "Q471716",
+     "imdb": "tt0072684"
+    }
+   ]
+  },
+  {
+   "qid": "Q705551",
+   "name": "Art Gallery of New South Wales",
+   "source": "wikidata",
+   "classes": [
+    "art museum"
+   ],
+   "films": [
+    {
+     "title": "Superman Returns",
+     "qid": "Q328695",
+     "imdb": "tt0348150"
+    }
+   ]
+  },
+  {
+   "qid": "Q706761",
+   "name": "Bangka Lungshan Temple",
+   "source": "wikidata",
+   "classes": [
+    "Buddhist temple",
+    "Miao",
+    "Taoist temple"
+   ],
+   "films": [
+    {
+     "title": "Lucy",
+     "qid": "Q15624215",
+     "imdb": "tt2872732"
+    }
+   ]
+  },
+  {
+   "qid": "Q717765",
+   "name": "Phang Nga Bay",
+   "source": "curated",
+   "classes": [
+    "bay",
+    "sound"
+   ],
+   "films": [
+    {
+     "title": "The Man with the Golden Gun",
+     "qid": "Q309289",
+     "imdb": "tt0071807"
+    }
+   ]
+  },
+  {
+   "qid": "Q725274",
+   "name": "Ashford Castle, County Mayo",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "hotel"
+   ],
+   "films": [
+    {
+     "title": "The Quiet Man",
+     "qid": "Q470560",
+     "imdb": "tt0045061"
+    },
+    {
+     "title": "Reign",
+     "qid": "Q13099470",
+     "imdb": "tt2710394"
+    }
+   ]
+  },
+  {
+   "qid": "Q731126",
+   "name": "J. Paul Getty Museum",
+   "source": "wikidata",
+   "classes": [
+    "art museum"
+   ],
+   "films": [
+    {
+     "title": "Star Trek Into Darkness",
+     "qid": "Q171711",
+     "imdb": "tt1408101"
+    }
+   ]
+  },
+  {
+   "qid": "Q738109",
+   "name": "Książ Castle and park complex",
+   "source": "wikidata",
+   "classes": [
+    "architectural heritage monument",
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "The Zone of Interest",
+     "qid": "Q115993222",
+     "imdb": "tt7160372"
+    }
+   ]
+  },
+  {
+   "qid": "Q739341",
+   "name": "Regent's Park",
+   "source": "wikidata",
+   "classes": [
+    "park"
+   ],
+   "films": [
+    {
+     "title": "Spy Game",
+     "qid": "Q1049139",
+     "imdb": "tt0266987"
+    }
+   ]
+  },
+  {
+   "qid": "Q739976",
+   "name": "Vaux-le-Vicomte",
+   "source": "wikidata",
+   "classes": [
+    "château"
+   ],
+   "films": [
+    {
+     "title": "The Man in the Iron Mask",
+     "qid": "Q1123463",
+     "imdb": "tt0120744"
+    }
+   ]
+  },
+  {
+   "qid": "Q742767",
+   "name": "Dublin Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "Barry Lyndon",
+     "qid": "Q471716",
+     "imdb": "tt0072684"
+    }
+   ]
+  },
+  {
+   "qid": "Q743147",
+   "name": "Hotel Negresco",
+   "source": "wikidata",
+   "classes": [
+    "hotel",
+    "palace hotel"
+   ],
+   "films": [
+    {
+     "title": "The Day of the Jackal",
+     "qid": "Q901140",
+     "imdb": "tt0069947"
+    }
+   ]
+  },
+  {
+   "qid": "Q745296",
+   "name": "Flushing Meadows–Corona Park",
+   "source": "wikidata",
+   "classes": [
+    "urban park"
+   ],
+   "films": [
+    {
+     "title": "Iron Man 2",
+     "qid": "Q205028",
+     "imdb": "tt1228705"
+    }
+   ]
+  },
+  {
+   "qid": "Q745460",
+   "name": "Cathedral of Our Lady of Strasbourg",
+   "source": "wikidata",
+   "classes": [
+    "Catholic cathedral"
+   ],
+   "films": [
+    {
+     "title": "Sherlock Holmes: A Game of Shadows",
+     "qid": "Q243643",
+     "imdb": "tt1515091"
+    }
+   ]
+  },
+  {
+   "qid": "Q745967",
+   "name": "Christ Church, Oxford",
+   "source": "curated",
+   "classes": [
+    "charitable organization",
+    "college of the University of Oxford"
+   ],
+   "films": [
+    {
+     "title": "Harry Potter",
+     "qid": "Q216930",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q746207",
+   "name": "Durham Cathedral",
+   "source": "both",
+   "classes": [
+    "Anglican or Episcopal cathedral",
+    "organization"
+   ],
+   "films": [
+    {
+     "title": "Harry Potter",
+     "qid": "Q216930",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q746223",
+   "name": "Preikestolen",
+   "source": "curated",
+   "classes": [
+    "cliff",
+    "promontory"
+   ],
+   "films": [
+    {
+     "title": "Mission: Impossible – Fallout",
+     "qid": "Q29261993",
+     "imdb": "tt4912910"
+    }
+   ]
+  },
+  {
+   "qid": "Q754785",
+   "name": "White Cliffs of Dover",
+   "source": "wikidata",
+   "classes": [
+    "cliff"
+   ],
+   "films": [
+    {
+     "title": "Those Magnificent Men in their Flying Machines",
+     "qid": "Q500304",
+     "imdb": "tt0059797"
+    }
+   ]
+  },
+  {
+   "qid": "Q770459",
+   "name": "Basilica of Notre-Dame du Port",
+   "source": "wikidata",
+   "classes": [
+    "church building",
+    "minor basilica"
+   ],
+   "films": [
+    {
+     "title": "My Night at Maud's",
+     "qid": "Q542527",
+     "imdb": "tt0064612"
+    }
+   ]
+  },
+  {
+   "qid": "Q779211",
+   "name": "New Slains Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "ruins"
+   ],
+   "films": [
+    {
+     "title": "The Crown",
+     "qid": "Q20707362",
+     "imdb": "tt4786824"
+    }
+   ]
+  },
+  {
+   "qid": "Q810177",
+   "name": "Basiluzzo",
+   "source": "wikidata",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "The Odyssey",
+     "qid": "Q131547207",
+     "imdb": "tt33764258"
+    }
+   ]
+  },
+  {
+   "qid": "Q816295",
+   "name": "Belvoir Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "historic house museum",
+    "mausoleum"
+   ],
+   "films": [
+    {
+     "title": "The Da Vinci Code",
+     "qid": "Q160560",
+     "imdb": "tt0382625"
+    }
+   ]
+  },
+  {
+   "qid": "Q818517",
+   "name": "Tuileries Garden",
+   "source": "wikidata",
+   "classes": [
+    "event venue",
+    "garden",
+    "urban park"
+   ],
+   "films": [
+    {
+     "title": "The Happening",
+     "qid": "Q681092",
+     "imdb": "tt0949731"
+    }
+   ]
+  },
+  {
+   "qid": "Q828404",
+   "name": "Yoho National Park",
+   "source": "wikidata",
+   "classes": [
+    "national park",
+    "national park of Canada"
+   ],
+   "films": [
+    {
+     "title": "The Edge",
+     "qid": "Q759333",
+     "imdb": "tt0119051"
+    }
+   ]
+  },
+  {
+   "qid": "Q838928",
+   "name": "Rwenzori Mountains National Park",
+   "source": "wikidata",
+   "classes": [
+    "national park of Uganda",
+    "park"
+   ],
+   "films": [
+    {
+     "title": "Black Panther",
+     "qid": "Q23780734",
+     "imdb": "tt1825683"
+    }
+   ]
+  },
+  {
+   "qid": "Q840886",
+   "name": "Museum of Fine Arts, Budapest",
+   "source": "wikidata",
+   "classes": [
+    "art museum",
+    "national museum"
+   ],
+   "films": [
+    {
+     "title": "Now You See Me: Now You Don't",
+     "qid": "Q65146722",
+     "imdb": "tt4712810"
+    }
+   ]
+  },
+  {
+   "qid": "Q845846",
+   "name": "The STRAT Hotel, Casino & SkyPod",
+   "source": "wikidata",
+   "classes": [
+    "casino",
+    "hotel",
+    "observation tower"
+   ],
+   "films": [
+    {
+     "title": "Domino",
+     "qid": "Q32910",
+     "imdb": "tt0421054"
+    }
+   ]
+  },
+  {
+   "qid": "Q849143",
+   "name": "Chott el Djerid",
+   "source": "curated",
+   "classes": [
+    "chott",
+    "protected area"
+   ],
+   "films": [
+    {
+     "title": "Star Wars",
+     "qid": "Q462",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q866896",
+   "name": "Trinity Church",
+   "source": "wikidata",
+   "classes": [
+    "church building",
+    "organization"
+   ],
+   "films": [
+    {
+     "title": "National Treasure",
+     "qid": "Q309366",
+     "imdb": "tt0368891"
+    }
+   ]
+  },
+  {
+   "qid": "Q869540",
+   "name": "Kleine Scheidegg",
+   "source": "wikidata",
+   "classes": [
+    "Ortschaft",
+    "rail mountain pass"
+   ],
+   "films": [
+    {
+     "title": "The Eiger Sanction",
+     "qid": "Q602522",
+     "imdb": "tt0072926"
+    }
+   ]
+  },
+  {
+   "qid": "Q877719",
+   "name": "Fiordland National Park",
+   "source": "both",
+   "classes": [
+    "national park"
+   ],
+   "films": [
+    {
+     "title": "The Lord of the Rings",
+     "qid": "Q190214",
+     "imdb": null
+    },
+    {
+     "title": "The Chronicles of Narnia",
+     "qid": "Q1211909",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q879819",
+   "name": "Moritzburg",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "collection",
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "Three Nuts for Cinderella",
+     "qid": "Q140447",
+     "imdb": "tt0070832"
+    }
+   ]
+  },
+  {
+   "qid": "Q890802",
+   "name": "Voidokilia beach",
+   "source": "wikidata",
+   "classes": [
+    "sand beach"
+   ],
+   "films": [
+    {
+     "title": "The Odyssey",
+     "qid": "Q131547207",
+     "imdb": "tt33764258"
+    }
+   ]
+  },
+  {
+   "qid": "Q898629",
+   "name": "place des Vosges",
+   "source": "wikidata",
+   "classes": [
+    "garden square",
+    "square"
+   ],
+   "films": [
+    {
+     "title": "Emily in Paris",
+     "qid": "Q64584978",
+     "imdb": "tt8962124"
+    },
+    {
+     "title": "Is Paris Burning?",
+     "qid": "Q909561",
+     "imdb": "tt0060814"
+    }
+   ]
+  },
+  {
+   "qid": "Q902778",
+   "name": "Waterton Lakes National Park",
+   "source": "wikidata",
+   "classes": [
+    "national park",
+    "national park of Canada"
+   ],
+   "films": [
+    {
+     "title": "The Last of Us",
+     "qid": "Q87131973",
+     "imdb": "tt3581920"
+    }
+   ]
+  },
+  {
+   "qid": "Q909592",
+   "name": "Washington Square Park",
+   "source": "wikidata",
+   "classes": [
+    "urban park"
+   ],
+   "films": [
+    {
+     "title": "I Am Legend",
+     "qid": "Q212689",
+     "imdb": "tt0480249"
+    }
+   ]
+  },
+  {
+   "qid": "Q912192",
+   "name": "Hôtel Matignon",
+   "source": "wikidata",
+   "classes": [
+    "palace",
+    "private mansion"
+   ],
+   "films": [
+    {
+     "title": "Is Paris Burning?",
+     "qid": "Q909561",
+     "imdb": "tt0060814"
+    }
+   ]
+  },
+  {
+   "qid": "Q920014",
+   "name": "Valley of Fire State Park",
+   "source": "wikidata",
+   "classes": [
+    "Nevada state park"
+   ],
+   "films": [
+    {
+     "title": "Domino",
+     "qid": "Q32910",
+     "imdb": "tt0421054"
+    }
+   ]
+  },
+  {
+   "qid": "Q931733",
+   "name": "Walls of Dubrovnik",
+   "source": "curated",
+   "classes": [
+    "defensive wall"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q939811",
+   "name": "Tabernas Desert",
+   "source": "curated",
+   "classes": [
+    "desert"
+   ],
+   "films": [
+    {
+     "title": "The Good, the Bad and the Ugly",
+     "qid": "Q41483",
+     "imdb": "tt0060196"
+    },
+    {
+     "title": "Indiana Jones and the Last Crusade",
+     "qid": "Q185658",
+     "imdb": "tt0097576"
+    }
+   ]
+  },
+  {
+   "qid": "Q940332",
+   "name": "Trollstigen",
+   "source": "wikidata",
+   "classes": [
+    "death road",
+    "mountain pass"
+   ],
+   "films": [
+    {
+     "title": "Black Widow",
+     "qid": "Q23894626",
+     "imdb": "tt3480822"
+    }
+   ]
+  },
+  {
+   "qid": "Q944225",
+   "name": "Waddesdon Manor",
+   "source": "wikidata",
+   "classes": [
+    "English country house",
+    "historic house museum",
+    "history museum"
+   ],
+   "films": [
+    {
+     "title": "The Crown",
+     "qid": "Q20707362",
+     "imdb": "tt4786824"
+    }
+   ]
+  },
+  {
+   "qid": "Q946702",
+   "name": "Dunrobin Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "Barry Lyndon",
+     "qid": "Q471716",
+     "imdb": "tt0072684"
+    }
+   ]
+  },
+  {
+   "qid": "Q950970",
+   "name": "Dover Castle",
+   "source": "wikidata",
+   "classes": [
+    "archaeological site",
+    "bunker",
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "Avengers: Age of Ultron",
+     "qid": "Q14171368",
+     "imdb": "tt2395427"
+    },
+    {
+     "title": "Those Magnificent Men in their Flying Machines",
+     "qid": "Q500304",
+     "imdb": "tt0059797"
+    }
+   ]
+  },
+  {
+   "qid": "Q952270",
+   "name": "Intrepid Sea, Air & Space Museum",
+   "source": "wikidata",
+   "classes": [
+    "aviation museum",
+    "cultural institution",
+    "maritime museum"
+   ],
+   "films": [
+    {
+     "title": "I Am Legend",
+     "qid": "Q212689",
+     "imdb": "tt0480249"
+    }
+   ]
+  },
+  {
+   "qid": "Q956018",
+   "name": "Plaza de España",
+   "source": "curated",
+   "classes": [
+    "square"
+   ],
+   "films": [
+    {
+     "title": "Star Wars",
+     "qid": "Q462",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q961148",
+   "name": "Leadenhall Market",
+   "source": "curated",
+   "classes": [
+    "market",
+    "market hall"
+   ],
+   "films": [
+    {
+     "title": "Harry Potter",
+     "qid": "Q216930",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q989883",
+   "name": "Büyükada",
+   "source": "wikidata",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "Yol",
+     "qid": "Q683020",
+     "imdb": "tt0084934"
+    }
+   ]
+  },
+  {
+   "qid": "Q1000285",
+   "name": "Dimmuborgir",
+   "source": "curated",
+   "classes": [
+    "lava field",
+    "Álagablettur"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q1009481",
+   "name": "Bungle Bungle Range",
+   "source": "curated",
+   "classes": [
+    "geological formation"
+   ],
+   "films": [
+    {
+     "title": "Mad Max",
+     "qid": "Q3275141",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q1012808",
+   "name": "Křivoklát Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "Wanted",
+     "qid": "Q4444",
+     "imdb": "tt0493464"
+    }
+   ]
+  },
+  {
+   "qid": "Q1015079",
+   "name": "Burghley House",
+   "source": "wikidata",
+   "classes": [
+    "country house",
+    "historic house museum",
+    "prodigy house"
+   ],
+   "films": [
+    {
+     "title": "The Da Vinci Code",
+     "qid": "Q160560",
+     "imdb": "tt0382625"
+    },
+    {
+     "title": "Pride & Prejudice",
+     "qid": "Q270385",
+     "imdb": "tt0414387"
+    },
+    {
+     "title": "Elizabeth: The Golden Age",
+     "qid": "Q727846",
+     "imdb": "tt0414055"
+    }
+   ]
+  },
+  {
+   "qid": "Q1025953",
+   "name": "Cairngorms National Park",
+   "source": "wikidata",
+   "classes": [
+    "national park"
+   ],
+   "films": [
+    {
+     "title": "No Time to Die",
+     "qid": "Q21534241",
+     "imdb": "tt2382320"
+    }
+   ]
+  },
+  {
+   "qid": "Q1043983",
+   "name": "Carnegie Museum of Natural History",
+   "source": "wikidata",
+   "classes": [
+    "natural history museum"
+   ],
+   "films": [
+    {
+     "title": "The Silence of the Lambs",
+     "qid": "Q133654",
+     "imdb": "tt0102926"
+    }
+   ]
+  },
+  {
+   "qid": "Q1046446",
+   "name": "Casa Loma",
+   "source": "wikidata",
+   "classes": [
+    "historic house museum",
+    "villa"
+   ],
+   "films": [
+    {
+     "title": "X-Men",
+     "qid": "Q106182",
+     "imdb": "tt0120903"
+    },
+    {
+     "title": "X2",
+     "qid": "Q219776",
+     "imdb": "tt0290334"
+    },
+    {
+     "title": "Scott Pilgrim vs. the World",
+     "qid": "Q753899",
+     "imdb": "tt0446029"
+    }
+   ]
+  },
+  {
+   "qid": "Q1049514",
+   "name": "Castle Howard",
+   "source": "both",
+   "classes": [
+    "château",
+    "garden",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "Barry Lyndon",
+     "qid": "Q471716",
+     "imdb": "tt0072684"
+    },
+    {
+     "title": "Garfield: A Tail of Two Kitties",
+     "qid": "Q587921",
+     "imdb": "tt0455499"
+    },
+    {
+     "title": "Brideshead Revisited",
+     "qid": "Q661141",
+     "imdb": "tt0412536"
+    }
+   ]
+  },
+  {
+   "qid": "Q1049842",
+   "name": "Kilmainham Gaol",
+   "source": "wikidata",
+   "classes": [
+    "defunct prison",
+    "prison museum"
+   ],
+   "films": [
+    {
+     "title": "In the Name of the Father",
+     "qid": "Q304074",
+     "imdb": "tt0107207"
+    },
+    {
+     "title": "The Wind That Shakes the Barley",
+     "qid": "Q827106",
+     "imdb": "tt0460989"
+    },
+    {
+     "title": "The Italian Job",
+     "qid": "Q1051032",
+     "imdb": "tt0064505"
+    },
+    {
+     "title": "Michael Collins",
+     "qid": "Q430535",
+     "imdb": "tt0117039"
+    }
+   ]
+  },
+  {
+   "qid": "Q1051217",
+   "name": "Crystal Cathedral",
+   "source": "wikidata",
+   "classes": [
+    "Catholic cathedral",
+    "cathedral"
+   ],
+   "films": [
+    {
+     "title": "Star Trek Into Darkness",
+     "qid": "Q171711",
+     "imdb": "tt1408101"
+    }
+   ]
+  },
+  {
+   "qid": "Q1066676",
+   "name": "Plaza Hotel",
+   "source": "wikidata",
+   "classes": [
+    "hotel",
+    "skyscraper",
+    "tower block"
+   ],
+   "films": [
+    {
+     "title": "Crocodile Dundee",
+     "qid": "Q615254",
+     "imdb": "tt0090555"
+    }
+   ]
+  },
+  {
+   "qid": "Q1068289",
+   "name": "Chatsworth House",
+   "source": "curated",
+   "classes": [
+    "English country house",
+    "country house",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "Pride & Prejudice",
+     "qid": "Q270385",
+     "imdb": "tt0414387"
+    }
+   ]
+  },
+  {
+   "qid": "Q1071445",
+   "name": "Cheyenne Mountain",
+   "source": "wikidata",
+   "classes": [
+    "mountain"
+   ],
+   "films": [
+    {
+     "title": "Interstellar",
+     "qid": "Q13417189",
+     "imdb": "tt0816692"
+    }
+   ]
+  },
+  {
+   "qid": "Q1081023",
+   "name": "Bonneville Salt Flats",
+   "source": "wikidata",
+   "classes": [
+    "plain",
+    "salt pan"
+   ],
+   "films": [
+    {
+     "title": "Independence Day",
+     "qid": "Q105387",
+     "imdb": "tt0116629"
+    },
+    {
+     "title": "Star Wars: Episode VIII – The Last Jedi",
+     "qid": "Q18486021",
+     "imdb": "tt2527336"
+    }
+   ]
+  },
+  {
+   "qid": "Q1093592",
+   "name": "Carpenters' Hall",
+   "source": "wikidata",
+   "classes": [
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "National Treasure",
+     "qid": "Q309366",
+     "imdb": "tt0368891"
+    }
+   ]
+  },
+  {
+   "qid": "Q1130666",
+   "name": "Lambeth Bridge",
+   "source": "wikidata",
+   "classes": [
+    "arch bridge",
+    "road bridge"
+   ],
+   "films": [
+    {
+     "title": "Spectre",
+     "qid": "Q18602670",
+     "imdb": "tt2379713"
+    },
+    {
+     "title": "Get Him to the Greek",
+     "qid": "Q940139",
+     "imdb": "tt1226229"
+    }
+   ]
+  },
+  {
+   "qid": "Q1130718",
+   "name": "Skógafoss",
+   "source": "curated",
+   "classes": [
+    "waterfall"
+   ],
+   "films": [
+    {
+     "title": "Thor: The Dark World",
+     "qid": "Q1201853",
+     "imdb": "tt1981115"
+    }
+   ]
+  },
+  {
+   "qid": "Q1132683",
+   "name": "Hever Castle",
+   "source": "wikidata",
+   "classes": [
+    "English country house",
+    "castle",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "Star Wars: Episode I – The Phantom Menace",
+     "qid": "Q165713",
+     "imdb": "tt0120915"
+    }
+   ]
+  },
+  {
+   "qid": "Q1143701",
+   "name": "Cumberland Lodge",
+   "source": "wikidata",
+   "classes": [
+    "English country house"
+   ],
+   "films": [
+    {
+     "title": "The King's Speech",
+     "qid": "Q160060",
+     "imdb": "tt1504320"
+    }
+   ]
+  },
+  {
+   "qid": "Q1148460",
+   "name": "Lacock Abbey",
+   "source": "both",
+   "classes": [
+    "abbey",
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "Harry Potter",
+     "qid": "Q216930",
+     "imdb": null
+    },
+    {
+     "title": "Fantastic Beasts: The Crimes of Grindelwald",
+     "qid": "Q18199331",
+     "imdb": "tt4123430"
+    }
+   ]
+  },
+  {
+   "qid": "Q1155735",
+   "name": "Glenfinnan Viaduct",
+   "source": "curated",
+   "classes": [
+    "arch bridge",
+    "railway viaduct",
+    "stone bridge"
+   ],
+   "films": [
+    {
+     "title": "Harry Potter",
+     "qid": "Q216930",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q1194829",
+   "name": "Old Bailey",
+   "source": "wikidata",
+   "classes": [
+    "courthouse",
+    "tribunal"
+   ],
+   "films": [
+    {
+     "title": "A Fish Called Wanda",
+     "qid": "Q466186",
+     "imdb": "tt0095159"
+    }
+   ]
+  },
+  {
+   "qid": "Q1241943",
+   "name": "Narragansett Bay",
+   "source": "wikidata",
+   "classes": [
+    "bay"
+   ],
+   "films": [
+    {
+     "title": "Moonrise Kingdom",
+     "qid": "Q217112",
+     "imdb": "tt1748122"
+    }
+   ]
+  },
+  {
+   "qid": "Q1252715",
+   "name": "Doune Castle",
+   "source": "both",
+   "classes": [
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    },
+    {
+     "title": "Monty Python and the Holy Grail",
+     "qid": "Q25043",
+     "imdb": "tt0071853"
+    },
+    {
+     "title": "Outlander",
+     "qid": "Q15072906",
+     "imdb": "tt3006802"
+    },
+    {
+     "title": "Ivanhoe",
+     "qid": "Q735410",
+     "imdb": "tt0044760"
+    }
+   ]
+  },
+  {
+   "qid": "Q1266226",
+   "name": "Dunn's River Falls",
+   "source": "wikidata",
+   "classes": [
+    "coastal waterfall"
+   ],
+   "films": [
+    {
+     "title": "Dr. No",
+     "qid": "Q102754",
+     "imdb": "tt0055928"
+    }
+   ]
+  },
+  {
+   "qid": "Q1267296",
+   "name": "Durdle Door",
+   "source": "wikidata",
+   "classes": [
+    "natural arch"
+   ],
+   "films": [
+    {
+     "title": "Project Hail Mary",
+     "qid": "Q107105860",
+     "imdb": "tt12042730"
+    }
+   ]
+  },
+  {
+   "qid": "Q1287859",
+   "name": "Mussenden Temple",
+   "source": "curated",
+   "classes": [
+    "library building",
+    "temple"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q1319209",
+   "name": "Hanging Rock",
+   "source": "curated",
+   "classes": [
+    "Mamelon",
+    "nature reserve"
+   ],
+   "films": [
+    {
+     "title": "Picnic at Hanging Rock",
+     "qid": "Q1421747",
+     "imdb": "tt0073540"
+    }
+   ]
+  },
+  {
+   "qid": "Q1320427",
+   "name": "Alnwick Castle",
+   "source": "both",
+   "classes": [
+    "castle",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "Harry Potter",
+     "qid": "Q216930",
+     "imdb": null
+    },
+    {
+     "title": "Downton Abbey",
+     "qid": "Q83071",
+     "imdb": "tt1606375"
+    }
+   ]
+  },
+  {
+   "qid": "Q1323635",
+   "name": "Petit-Pont-Cardinal-Lustiger",
+   "source": "wikidata",
+   "classes": [
+    "arch bridge",
+    "stone bridge"
+   ],
+   "films": [
+    {
+     "title": "Is Paris Burning?",
+     "qid": "Q909561",
+     "imdb": "tt0060814"
+    }
+   ]
+  },
+  {
+   "qid": "Q1327827",
+   "name": "pont au Change",
+   "source": "wikidata",
+   "classes": [
+    "road bridge"
+   ],
+   "films": [
+    {
+     "title": "Is Paris Burning?",
+     "qid": "Q909561",
+     "imdb": "tt0060814"
+    }
+   ]
+  },
+  {
+   "qid": "Q1329141",
+   "name": "Pont des Arts",
+   "source": "wikidata",
+   "classes": [
+    "footbridge"
+   ],
+   "films": [
+    {
+     "title": "Emily in Paris",
+     "qid": "Q64584978",
+     "imdb": "tt8962124"
+    }
+   ]
+  },
+  {
+   "qid": "Q1332478",
+   "name": "Wye Valley",
+   "source": "wikidata",
+   "classes": [
+    "National Landscape",
+    "site of special scientific interest",
+    "valley"
+   ],
+   "films": [
+    {
+     "title": "Sex Education",
+     "qid": "Q55632932",
+     "imdb": "tt7767422"
+    }
+   ]
+  },
+  {
+   "qid": "Q1333442",
+   "name": "Garabit Viaduct",
+   "source": "wikidata",
+   "classes": [
+    "railway bridge",
+    "viaduct"
+   ],
+   "films": [
+    {
+     "title": "The Cassandra Crossing",
+     "qid": "Q706586",
+     "imdb": "tt0074292"
+    }
+   ]
+  },
+  {
+   "qid": "Q1340614",
+   "name": "Griffith Park",
+   "source": "wikidata",
+   "classes": [
+    "park"
+   ],
+   "films": [
+    {
+     "title": "Twin Peaks",
+     "qid": "Q2085",
+     "imdb": "tt0098936"
+    },
+    {
+     "title": "North by Northwest",
+     "qid": "Q223139",
+     "imdb": "tt0053125"
+    }
+   ]
+  },
+  {
+   "qid": "Q1347588",
+   "name": "Lake Pukaki",
+   "source": "wikidata",
+   "classes": [
+    "lake"
+   ],
+   "films": [
+    {
+     "title": "Mulan",
+     "qid": "Q24284283",
+     "imdb": "tt4566758"
+    }
+   ]
+  },
+  {
+   "qid": "Q1414059",
+   "name": "parc Monceau",
+   "source": "wikidata",
+   "classes": [
+    "English garden",
+    "urban park"
+   ],
+   "films": [
+    {
+     "title": "Paris, je t'aime",
+     "qid": "Q310617",
+     "imdb": "tt0401711"
+    }
+   ]
+  },
+  {
+   "qid": "Q1429120",
+   "name": "Wilton House",
+   "source": "wikidata",
+   "classes": [
+    "English country house",
+    "art collection",
+    "country house"
+   ],
+   "films": [
+    {
+     "title": "Barry Lyndon",
+     "qid": "Q471716",
+     "imdb": "tt0072684"
+    }
+   ]
+  },
+  {
+   "qid": "Q1431801",
+   "name": "Fort Ricasoli",
+   "source": "curated",
+   "classes": [
+    "former hospital",
+    "fort",
+    "hospital"
+   ],
+   "films": [
+    {
+     "title": "Gladiator",
+     "qid": "Q128518",
+     "imdb": "tt0172495"
+    }
+   ]
+  },
+  {
+   "qid": "Q1435790",
+   "name": "Fontainebleau Miami Beach",
+   "source": "wikidata",
+   "classes": [
+    "convention center",
+    "hotel",
+    "landmark"
+   ],
+   "films": [
+    {
+     "title": "Goldfinger",
+     "qid": "Q106440",
+     "imdb": "tt0058150"
+    }
+   ]
+  },
+  {
+   "qid": "Q1461848",
+   "name": "Château de Ferrières",
+   "source": "wikidata",
+   "classes": [
+    "château"
+   ],
+   "films": [
+    {
+     "title": "The Ninth Gate",
+     "qid": "Q19405",
+     "imdb": "tt0142688"
+    }
+   ]
+  },
+  {
+   "qid": "Q1493708",
+   "name": "Villers Abbey",
+   "source": "wikidata",
+   "classes": [
+    "abbey"
+   ],
+   "films": [
+    {
+     "title": "Sense8",
+     "qid": "Q17080059",
+     "imdb": "tt2431438"
+    }
+   ]
+  },
+  {
+   "qid": "Q1508450",
+   "name": "Highclere Castle",
+   "source": "both",
+   "classes": [
+    "English country house",
+    "garden",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "Downton Abbey",
+     "qid": "Q83071",
+     "imdb": "tt1606375"
+    }
+   ]
+  },
+  {
+   "qid": "Q1534537",
+   "name": "Schnals Valley",
+   "source": "wikidata",
+   "classes": [
+    "valley"
+   ],
+   "films": [
+    {
+     "title": "Everest",
+     "qid": "Q15631013",
+     "imdb": "tt2719848"
+    }
+   ]
+  },
+  {
+   "qid": "Q1547402",
+   "name": "Kirkjufell",
+   "source": "curated",
+   "classes": [
+    "mountain"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q1552366",
+   "name": "Château du Haut-Koenigsbourg",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "château"
+   ],
+   "films": [
+    {
+     "title": "La Grande Illusion",
+     "qid": "Q470336",
+     "imdb": "tt0028950"
+    }
+   ]
+  },
+  {
+   "qid": "Q1574090",
+   "name": "Timberline Lodge",
+   "source": "curated",
+   "classes": [
+    "lodge"
+   ],
+   "films": [
+    {
+     "title": "The Shining",
+     "qid": "Q186341",
+     "imdb": "tt0081505"
+    }
+   ]
+  },
+  {
+   "qid": "Q1589963",
+   "name": "Abbey-Church of Saint-Ouen, Rouen",
+   "source": "wikidata",
+   "classes": [
+    "abbey church"
+   ],
+   "films": [
+    {
+     "title": "The Messenger: The Story of Joan of Arc",
+     "qid": "Q1140257",
+     "imdb": "tt0151137"
+    }
+   ]
+  },
+  {
+   "qid": "Q1621375",
+   "name": "Hjörleifshöfði",
+   "source": "wikidata",
+   "classes": [
+    "mountain"
+   ],
+   "films": [
+    {
+     "title": "The Odyssey",
+     "qid": "Q131547207",
+     "imdb": "tt33764258"
+    }
+   ]
+  },
+  {
+   "qid": "Q1632912",
+   "name": "Palais Galliera",
+   "source": "wikidata",
+   "classes": [
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "Inception",
+     "qid": "Q25188",
+     "imdb": "tt1375666"
+    }
+   ]
+  },
+  {
+   "qid": "Q1641836",
+   "name": "Los Angeles County Museum of Art",
+   "source": "wikidata",
+   "classes": [
+    "art museum",
+    "museum",
+    "nonprofit organization"
+   ],
+   "films": [
+    {
+     "title": "The Heirs",
+     "qid": "Q13409848",
+     "imdb": "tt3243098"
+    }
+   ]
+  },
+  {
+   "qid": "Q1643105",
+   "name": "Hôtel de Beauvais",
+   "source": "wikidata",
+   "classes": [
+    "private mansion"
+   ],
+   "films": [
+    {
+     "title": "The Unbearable Lightness of Being",
+     "qid": "Q1122571",
+     "imdb": "tt0096332"
+    }
+   ]
+  },
+  {
+   "qid": "Q1643144",
+   "name": "Hôtel de Sully",
+   "source": "wikidata",
+   "classes": [
+    "private mansion"
+   ],
+   "films": [
+    {
+     "title": "Dangerous Liaisons",
+     "qid": "Q830553",
+     "imdb": "tt0094947"
+    }
+   ]
+  },
+  {
+   "qid": "Q1753590",
+   "name": "Old Royal Naval College",
+   "source": "wikidata",
+   "classes": [
+    "archaeological site",
+    "heritage site",
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "Skyfall",
+     "qid": "Q4941",
+     "imdb": "tt1074638"
+    },
+    {
+     "title": "The King's Speech",
+     "qid": "Q160060",
+     "imdb": "tt1504320"
+    },
+    {
+     "title": "Pirates of the Caribbean: On Stranger Tides",
+     "qid": "Q183555",
+     "imdb": "tt1298650"
+    },
+    {
+     "title": "The Crown",
+     "qid": "Q20707362",
+     "imdb": "tt4786824"
+    },
+    {
+     "title": "Les Misérables",
+     "qid": "Q28234",
+     "imdb": "tt1707386"
+    }
+   ]
+  },
+  {
+   "qid": "Q1754640",
+   "name": "Seven Sisters",
+   "source": "wikidata",
+   "classes": [
+    "cliffed coast",
+    "heptad"
+   ],
+   "films": [
+    {
+     "title": "Robin Hood: Prince of Thieves",
+     "qid": "Q486822",
+     "imdb": "tt0102798"
+    }
+   ]
+  },
+  {
+   "qid": "Q1755820",
+   "name": "Sychrov Castle",
+   "source": "wikidata",
+   "classes": [
+    "château"
+   ],
+   "films": [
+    {
+     "title": "All Quiet on the Western Front",
+     "qid": "Q108837349",
+     "imdb": "tt1016150"
+    }
+   ]
+  },
+  {
+   "qid": "Q1759446",
+   "name": "Villa Balbianello",
+   "source": "both",
+   "classes": [
+    "architectural ensemble",
+    "historic house museum",
+    "trophy property"
+   ],
+   "films": [
+    {
+     "title": "Star Wars",
+     "qid": "Q462",
+     "imdb": null
+    },
+    {
+     "title": "Casino Royale",
+     "qid": "Q151904",
+     "imdb": "tt0381061"
+    }
+   ]
+  },
+  {
+   "qid": "Q1783719",
+   "name": "Playboy Mansion",
+   "source": "wikidata",
+   "classes": [
+    "mansion"
+   ],
+   "films": [
+    {
+     "title": "Beverly Hills Cop II",
+     "qid": "Q525860",
+     "imdb": "tt0092644"
+    },
+    {
+     "title": "The House Bunny",
+     "qid": "Q466959",
+     "imdb": "tt0852713"
+    }
+   ]
+  },
+  {
+   "qid": "Q1858111",
+   "name": "Monuriki",
+   "source": "wikidata",
+   "classes": [
+    "island",
+    "volcanic island"
+   ],
+   "films": [
+    {
+     "title": "Cast Away",
+     "qid": "Q213411",
+     "imdb": "tt0162222"
+    }
+   ]
+  },
+  {
+   "qid": "Q1898465",
+   "name": "Marineland",
+   "source": "wikidata",
+   "classes": [
+    "dolphinarium",
+    "leisure park",
+    "zoo"
+   ],
+   "films": [
+    {
+     "title": "Rust and Bone",
+     "qid": "Q73803",
+     "imdb": "tt2053425"
+    }
+   ]
+  },
+  {
+   "qid": "Q1954765",
+   "name": "St Fagans National History Museum",
+   "source": "wikidata",
+   "classes": [
+    "folk museum",
+    "national museum",
+    "open-air museum"
+   ],
+   "films": [
+    {
+     "title": "Sex Education",
+     "qid": "Q55632932",
+     "imdb": "tt7767422"
+    }
+   ]
+  },
+  {
+   "qid": "Q1981760",
+   "name": "West Wycombe Park House",
+   "source": "wikidata",
+   "classes": [
+    "English country house",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "Pride and Prejudice and Zombies",
+     "qid": "Q18154994",
+     "imdb": "tt1374989"
+    }
+   ]
+  },
+  {
+   "qid": "Q2068997",
+   "name": "Alexander Hamilton U.S. Custom House",
+   "source": "wikidata",
+   "classes": [
+    "custom house"
+   ],
+   "films": [
+    {
+     "title": "Ghostbusters II",
+     "qid": "Q492214",
+     "imdb": "tt0097428"
+    }
+   ]
+  },
+  {
+   "qid": "Q2081335",
+   "name": "Petworth House",
+   "source": "wikidata",
+   "classes": [
+    "art museum",
+    "historic house museum",
+    "mansion"
+   ],
+   "films": [
+    {
+     "title": "Barry Lyndon",
+     "qid": "Q471716",
+     "imdb": "tt0072684"
+    }
+   ]
+  },
+  {
+   "qid": "Q2083316",
+   "name": "Bréhat",
+   "source": "wikidata",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "A Very Long Engagement",
+     "qid": "Q936425",
+     "imdb": "tt0344510"
+    }
+   ]
+  },
+  {
+   "qid": "Q2106892",
+   "name": "Powderham Castle",
+   "source": "wikidata",
+   "classes": [
+    "English country house",
+    "castle",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "The Remains of the Day",
+     "qid": "Q1625242",
+     "imdb": "tt0107943"
+    }
+   ]
+  },
+  {
+   "qid": "Q2121329",
+   "name": "Syon House",
+   "source": "wikidata",
+   "classes": [
+    "garden",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "Pride and Prejudice and Zombies",
+     "qid": "Q18154994",
+     "imdb": "tt1374989"
+    }
+   ]
+  },
+  {
+   "qid": "Q2142443",
+   "name": "Svínafellsjökull",
+   "source": "curated",
+   "classes": [
+    "glacier"
+   ],
+   "films": [
+    {
+     "title": "Interstellar",
+     "qid": "Q13417189",
+     "imdb": "tt0816692"
+    }
+   ]
+  },
+  {
+   "qid": "Q2164413",
+   "name": "Veltrusy Mansion",
+   "source": "wikidata",
+   "classes": [
+    "château"
+   ],
+   "films": [
+    {
+     "title": "Amadeus",
+     "qid": "Q190956",
+     "imdb": "tt0086879"
+    }
+   ]
+  },
+  {
+   "qid": "Q2166915",
+   "name": "Vall de Núria",
+   "source": "wikidata",
+   "classes": [
+    "car-free place",
+    "valley"
+   ],
+   "films": [
+    {
+     "title": "The Invisible Guest",
+     "qid": "Q28114432",
+     "imdb": "tt4857264"
+    }
+   ]
+  },
+  {
+   "qid": "Q2190649",
+   "name": "Gayer-Anderson Museum",
+   "source": "wikidata",
+   "classes": [
+    "art museum"
+   ],
+   "films": [
+    {
+     "title": "The Spy Who Loved Me",
+     "qid": "Q320423",
+     "imdb": "tt0076752"
+    }
+   ]
+  },
+  {
+   "qid": "Q2241121",
+   "name": "Château de Fénelon",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "château",
+    "museum"
+   ],
+   "films": [
+    {
+     "title": "The Last Duel",
+     "qid": "Q85000980",
+     "imdb": "tt4244994"
+    }
+   ]
+  },
+  {
+   "qid": "Q2243801",
+   "name": "Tjolöholm Castle",
+   "source": "wikidata",
+   "classes": [
+    "architectural ensemble",
+    "château"
+   ],
+   "films": [
+    {
+     "title": "Melancholia",
+     "qid": "Q165699",
+     "imdb": "tt1527186"
+    }
+   ]
+  },
+  {
+   "qid": "Q2255867",
+   "name": "Fort Bard",
+   "source": "wikidata",
+   "classes": [
+    "castle",
+    "historical park museum",
+    "military museum building"
+   ],
+   "films": [
+    {
+     "title": "Avengers: Age of Ultron",
+     "qid": "Q14171368",
+     "imdb": "tt2395427"
+    }
+   ]
+  },
+  {
+   "qid": "Q2296362",
+   "name": "Musée Gustave Moreau",
+   "source": "wikidata",
+   "classes": [
+    "art museum",
+    "national museum"
+   ],
+   "films": [
+    {
+     "title": "12 Monkeys",
+     "qid": "Q175038",
+     "imdb": "tt0114746"
+    }
+   ]
+  },
+  {
+   "qid": "Q2350404",
+   "name": "Sassi di Matera",
+   "source": "curated",
+   "classes": [
+    "archaeological site",
+    "neighborhood",
+    "old town"
+   ],
+   "films": [
+    {
+     "title": "Ben-Hur",
+     "qid": "Q180098",
+     "imdb": "tt0052618"
+    },
+    {
+     "title": "No Time to Die",
+     "qid": "Q21534241",
+     "imdb": "tt2382320"
+    }
+   ]
+  },
+  {
+   "qid": "Q2351129",
+   "name": "Ashdown Forest",
+   "source": "wikidata",
+   "classes": [
+    "royal forest"
+   ],
+   "films": [
+    {
+     "title": "Band of Brothers",
+     "qid": "Q208048",
+     "imdb": "tt0185906"
+    }
+   ]
+  },
+  {
+   "qid": "Q2373648",
+   "name": "Santuario della Madonna del Divino Amore",
+   "source": "wikidata",
+   "classes": [
+    "Catholic parish church",
+    "Catholic pilgrimage church"
+   ],
+   "films": [
+    {
+     "title": "Nights of Cabiria",
+     "qid": "Q18405",
+     "imdb": "tt0050783"
+    }
+   ]
+  },
+  {
+   "qid": "Q2385621",
+   "name": "Quiraing",
+   "source": "wikidata",
+   "classes": [
+    "mountain"
+   ],
+   "films": [
+    {
+     "title": "King Arthur: Legend of the Sword",
+     "qid": "Q19569225",
+     "imdb": "tt1972591"
+    }
+   ]
+  },
+  {
+   "qid": "Q2443707",
+   "name": "Kedleston Hall",
+   "source": "wikidata",
+   "classes": [
+    "English country house",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "The Legend of Tarzan",
+     "qid": "Q17361809",
+     "imdb": "tt0918940"
+    }
+   ]
+  },
+  {
+   "qid": "Q2485027",
+   "name": "Ford Island",
+   "source": "wikidata",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "Pearl Harbor",
+     "qid": "Q194413",
+     "imdb": "tt0213149"
+    }
+   ]
+  },
+  {
+   "qid": "Q2600886",
+   "name": "Oxford Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "A Fish Called Wanda",
+     "qid": "Q466186",
+     "imdb": "tt0095159"
+    },
+    {
+     "title": "Spy Game",
+     "qid": "Q1049139",
+     "imdb": "tt0266987"
+    }
+   ]
+  },
+  {
+   "qid": "Q2628510",
+   "name": "Badminton House",
+   "source": "wikidata",
+   "classes": [
+    "English country house"
+   ],
+   "films": [
+    {
+     "title": "Pearl Harbor",
+     "qid": "Q194413",
+     "imdb": "tt0213149"
+    },
+    {
+     "title": "The Remains of the Day",
+     "qid": "Q1625242",
+     "imdb": "tt0107943"
+    }
+   ]
+  },
+  {
+   "qid": "Q2670896",
+   "name": "Ksar Ouled Soltane",
+   "source": "curated",
+   "classes": [
+    "ksar"
+   ],
+   "films": [
+    {
+     "title": "Star Wars",
+     "qid": "Q462",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q2712312",
+   "name": "Klis Fortress",
+   "source": "curated",
+   "classes": [
+    "fortress"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q2739100",
+   "name": "Papal Palace of Castel Gandolfo",
+   "source": "wikidata",
+   "classes": [
+    "palace",
+    "palace of the Popes"
+   ],
+   "films": [
+    {
+     "title": "Nights of Cabiria",
+     "qid": "Q18405",
+     "imdb": "tt0050783"
+    }
+   ]
+  },
+  {
+   "qid": "Q2740733",
+   "name": "Cunda Island",
+   "source": "wikidata",
+   "classes": [
+    "island"
+   ],
+   "films": [
+    {
+     "title": "Yol",
+     "qid": "Q683020",
+     "imdb": "tt0084934"
+    }
+   ]
+  },
+  {
+   "qid": "Q2802728",
+   "name": "Contra Dam",
+   "source": "wikidata",
+   "classes": [
+    "arch dam"
+   ],
+   "films": [
+    {
+     "title": "GoldenEye",
+     "qid": "Q19089",
+     "imdb": "tt0113189"
+    }
+   ]
+  },
+  {
+   "qid": "Q3038022",
+   "name": "Ksar Hadada",
+   "source": "curated",
+   "classes": [
+    "village"
+   ],
+   "films": [
+    {
+     "title": "Star Wars",
+     "qid": "Q462",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q3054354",
+   "name": "Engyō-ji Temple",
+   "source": "wikidata",
+   "classes": [
+    "Buddhist temple"
+   ],
+   "films": [
+    {
+     "title": "The Last Samurai",
+     "qid": "Q207130",
+     "imdb": "tt0325710"
+    }
+   ]
+  },
+  {
+   "qid": "Q3125051",
+   "name": "Meteora",
+   "source": "curated",
+   "classes": [
+    "monastic community",
+    "rock formation"
+   ],
+   "films": [
+    {
+     "title": "For Your Eyes Only",
+     "qid": "Q332330",
+     "imdb": "tt0082398"
+    }
+   ]
+  },
+  {
+   "qid": "Q3295796",
+   "name": "Lake Lanier",
+   "source": "wikidata",
+   "classes": [
+    "reservoir"
+   ],
+   "films": [
+    {
+     "title": "Ozark",
+     "qid": "Q25205293",
+     "imdb": "tt5071412"
+    }
+   ]
+  },
+  {
+   "qid": "Q3333173",
+   "name": "National Monument in Vitkov",
+   "source": "wikidata",
+   "classes": [
+    "mausoleum",
+    "museum building"
+   ],
+   "films": [
+    {
+     "title": "Casino Royale",
+     "qid": "Q151904",
+     "imdb": "tt0381061"
+    },
+    {
+     "title": "Hellboy",
+     "qid": "Q461540",
+     "imdb": "tt0167190"
+    },
+    {
+     "title": "The Gray Man",
+     "qid": "Q104891260",
+     "imdb": "tt1649418"
+    }
+   ]
+  },
+  {
+   "qid": "Q3396134",
+   "name": "Lovrijenac",
+   "source": "curated",
+   "classes": [
+    "fortress"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q3434230",
+   "name": "Hjørundfjorden",
+   "source": "wikidata",
+   "classes": [
+    "fjord"
+   ],
+   "films": [
+    {
+     "title": "Fjord",
+     "qid": "Q137652478",
+     "imdb": "tt35410859"
+    }
+   ]
+  },
+  {
+   "qid": "Q3498134",
+   "name": "Romsdalen",
+   "source": "wikidata",
+   "classes": [
+    "valley"
+   ],
+   "films": [
+    {
+     "title": "Sonic the Hedgehog 3",
+     "qid": "Q115859490",
+     "imdb": "tt18259086"
+    }
+   ]
+  },
+  {
+   "qid": "Q3569306",
+   "name": "Windsor Great Park",
+   "source": "wikidata",
+   "classes": [
+    "park",
+    "royal forest"
+   ],
+   "films": [
+    {
+     "title": "The Legend of Tarzan",
+     "qid": "Q17361809",
+     "imdb": "tt0918940"
+    },
+    {
+     "title": "King Arthur: Legend of the Sword",
+     "qid": "Q19569225",
+     "imdb": "tt1972591"
+    },
+    {
+     "title": "The Huntsman: Winter's War",
+     "qid": "Q18485021",
+     "imdb": "tt2381991"
+    },
+    {
+     "title": "Harry Potter",
+     "qid": "Q117662601",
+     "imdb": "tt13918446"
+    }
+   ]
+  },
+  {
+   "qid": "Q3663083",
+   "name": "Castle Ward",
+   "source": "curated",
+   "classes": [
+    "country house",
+    "historic house museum"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q4081677",
+   "name": "Aq Qaya",
+   "source": "wikidata",
+   "classes": [
+    "mountain"
+   ],
+   "films": [
+    {
+     "title": "The 9th Company",
+     "qid": "Q1130512",
+     "imdb": "tt0417397"
+    }
+   ]
+  },
+  {
+   "qid": "Q4398506",
+   "name": "Rostov kremlin",
+   "source": "wikidata",
+   "classes": [
+    "architectural ensemble",
+    "architectural landmark",
+    "kremlin"
+   ],
+   "films": [
+    {
+     "title": "Ivan Vasilievich: Back to the Future",
+     "qid": "Q777739",
+     "imdb": "tt0070233"
+    }
+   ]
+  },
+  {
+   "qid": "Q4918900",
+   "name": "Mentmore Towers",
+   "source": "wikidata",
+   "classes": [
+    "English country house"
+   ],
+   "films": [
+    {
+     "title": "Batman Begins",
+     "qid": "Q166262",
+     "imdb": "tt0372784"
+    }
+   ]
+  },
+  {
+   "qid": "Q5033525",
+   "name": "Cantacuzino Castle",
+   "source": "wikidata",
+   "classes": [
+    "château"
+   ],
+   "films": [
+    {
+     "title": "Wednesday",
+     "qid": "Q105553568",
+     "imdb": "tt13443470"
+    }
+   ]
+  },
+  {
+   "qid": "Q5209517",
+   "name": "Daintree Rainforest",
+   "source": "wikidata",
+   "classes": [
+    "forest"
+   ],
+   "films": [
+    {
+     "title": "The Thin Red Line",
+     "qid": "Q221491",
+     "imdb": "tt0120863"
+    }
+   ]
+  },
+  {
+   "qid": "Q6348657",
+   "name": "Kaitoke Regional Park",
+   "source": "curated",
+   "classes": [
+    "regional park"
+   ],
+   "films": [
+    {
+     "title": "The Lord of the Rings",
+     "qid": "Q190214",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q6441069",
+   "name": "Kualoa Ranch",
+   "source": "curated",
+   "classes": [
+    "ranch"
+   ],
+   "films": [
+    {
+     "title": "Jurassic Park",
+     "qid": "Q167726",
+     "imdb": "tt0107290"
+    },
+    {
+     "title": "Lost",
+     "qid": "Q23567",
+     "imdb": "tt0411008"
+    },
+    {
+     "title": "Jurassic World: Fallen Kingdom",
+     "qid": "Q21877685",
+     "imdb": "tt4881806"
+    }
+   ]
+  },
+  {
+   "qid": "Q7071561",
+   "name": "Nā Pali Coast",
+   "source": "curated",
+   "classes": [
+    "Hawaii state park",
+    "park"
+   ],
+   "films": [
+    {
+     "title": "Jurassic Park",
+     "qid": "Q167726",
+     "imdb": "tt0107290"
+    }
+   ]
+  },
+  {
+   "qid": "Q7262177",
+   "name": "Putangirua Pinnacles",
+   "source": "curated",
+   "classes": [
+    "rock formation"
+   ],
+   "films": [
+    {
+     "title": "The Lord of the Rings",
+     "qid": "Q190214",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q7814422",
+   "name": "Tollymore Forest Park",
+   "source": "curated",
+   "classes": [
+    "forest",
+    "park"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q7969192",
+   "name": "Old Wardour Castle",
+   "source": "wikidata",
+   "classes": [
+    "archaeological site",
+    "castle",
+    "local authority museum"
+   ],
+   "films": [
+    {
+     "title": "Robin Hood: Prince of Thieves",
+     "qid": "Q486822",
+     "imdb": "tt0102798"
+    }
+   ]
+  },
+  {
+   "qid": "Q8030602",
+   "name": "Wolvesey Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "Les Misérables",
+     "qid": "Q28234",
+     "imdb": "tt1707386"
+    }
+   ]
+  },
+  {
+   "qid": "Q13024284",
+   "name": "Maya Bay",
+   "source": "curated",
+   "classes": [
+    "bay"
+   ],
+   "films": [
+    {
+     "title": "The Beach",
+     "qid": "Q470692",
+     "imdb": "tt0163978"
+    }
+   ]
+  },
+  {
+   "qid": "Q14523328",
+   "name": "Schloss Leopoldskron",
+   "source": "curated",
+   "classes": [
+    "chapel",
+    "château"
+   ],
+   "films": [
+    {
+     "title": "The Sound of Music",
+     "qid": "Q60072",
+     "imdb": "tt0059742"
+    }
+   ]
+  },
+  {
+   "qid": "Q14942956",
+   "name": "Tijuca Forest",
+   "source": "wikidata",
+   "classes": [
+    "forest"
+   ],
+   "films": [
+    {
+     "title": "The Incredible Hulk",
+     "qid": "Q466611",
+     "imdb": "tt0800080"
+    }
+   ]
+  },
+  {
+   "qid": "Q18924400",
+   "name": "Hobbiton Movie Set",
+   "source": "curated",
+   "classes": [
+    "filming location"
+   ],
+   "films": [
+    {
+     "title": "The Lord of the Rings",
+     "qid": "Q190214",
+     "imdb": null
+    },
+    {
+     "title": "The Hobbit",
+     "qid": "Q1187415",
+     "imdb": "tt2563662"
+    }
+   ]
+  },
+  {
+   "qid": "Q20816698",
+   "name": "Eilean Donan Castle",
+   "source": "wikidata",
+   "classes": [
+    "castle"
+   ],
+   "films": [
+    {
+     "title": "The World Is Not Enough",
+     "qid": "Q212145",
+     "imdb": "tt0143145"
+    }
+   ]
+  },
+  {
+   "qid": "Q24024872",
+   "name": "Alcazaba y Murallas del Cerro de San Cristóbal",
+   "source": "wikidata",
+   "classes": [
+    "alcazaba",
+    "filming location",
+    "fortification"
+   ],
+   "films": [
+    {
+     "title": "Conan the Barbarian",
+     "qid": "Q309003",
+     "imdb": "tt0082198"
+    },
+    {
+     "title": "Wonder Woman 1984",
+     "qid": "Q33408623",
+     "imdb": "tt7126948"
+    }
+   ]
+  },
+  {
+   "qid": "Q28842723",
+   "name": "Dark Hedges",
+   "source": "curated",
+   "classes": [
+    "tree avenue"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q31683747",
+   "name": "Mount Sunday",
+   "source": "curated",
+   "classes": [
+    "filming location",
+    "hill",
+    "roche moutonnée"
+   ],
+   "films": [
+    {
+     "title": "The Lord of the Rings",
+     "qid": "Q190214",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q32155309",
+   "name": "Cathedral Cove",
+   "source": "curated",
+   "classes": [
+    "bay"
+   ],
+   "films": [
+    {
+     "title": "The Chronicles of Narnia",
+     "qid": "Q1211909",
+     "imdb": null
+    }
+   ]
+  },
+  {
+   "qid": "Q32659772",
+   "name": "Neue Nationalgalerie",
+   "source": "wikidata",
+   "classes": [
+    "art museum"
+   ],
+   "films": [
+    {
+     "title": "Unknown",
+     "qid": "Q158759",
+     "imdb": "tt1401152"
+    }
+   ]
+  },
+  {
+   "qid": "Q97625652",
+   "name": "Roman Bridge of Córdoba",
+   "source": "curated",
+   "classes": [
+    "Roman bridge",
+    "arch bridge",
+    "archaeological site"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  },
+  {
+   "qid": "Q115641739",
+   "name": "Reynisfjara",
+   "source": "curated",
+   "classes": [
+    "black sand beach",
+    "coast"
+   ],
+   "films": [
+    {
+     "title": "Game of Thrones",
+     "qid": "Q23572",
+     "imdb": "tt0944947"
+    }
+   ]
+  }
+ ]
+}

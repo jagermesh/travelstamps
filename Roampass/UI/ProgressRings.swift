@@ -57,7 +57,7 @@ struct RingCell: View {
                 Circle().trim(from: 0, to: fraction)
                     .stroke(tint, style: StrokeStyle(lineWidth: 5, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                Image(systemName: progress.group.symbol)
+                SymbolIcon(progress.group.symbol)
                     .font(.system(size: size * 0.32, weight: .semibold)).foregroundStyle(tint)
             }
             .frame(width: size, height: size)

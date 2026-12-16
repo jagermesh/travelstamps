@@ -15,10 +15,10 @@ RATINGS = os.path.join(SCRIPTS, "ratings")
 CACHE = os.path.join(RATINGS, "cache")
 RES = os.path.join(ROOT, "Roampass", "Resources")
 DEFAULT_CATALOG = os.path.join(RES, "catalog.json")
-DEFAULT_DETAILS = os.path.join(RES, "details.json")
+DEFAULT_DETAILS = os.path.join(RES, "details.sqlite")
 SIGNALS_PATH = os.path.join(RATINGS, "signals.json")
 REFERENCE_PATH = os.path.join(RATINGS, "reference_v1.json")
-CONFIG_VERSION = "stage1-wikidata-v1"
+CONFIG_VERSION = "stage1-wikidata-v2-tuned"
 
 # Families: finer than weight profiles; percentiles and the country cohorts use them.
 FAMILY = {}
@@ -47,7 +47,7 @@ PROFILE_OF_FAMILY = {
 }
 WEIGHTS = {
     "mountains": (22, 17, 28, 33), "airports": (24, 6, 58, 12), "historic": (22, 28, 33, 17),
-    "national_parks": (17, 33, 22, 28), "protected": (22, 28, 28, 22), "cities": (25, 38, 25, 12),
+    "national_parks": (17, 33, 22, 28), "protected": (22, 28, 28, 22), "cities": (30, 18, 40, 12),
     "museums": (22, 33, 34, 11), "lakes": (22, 22, 39, 17), "other": (28, 28, 28, 16),
 }
 
@@ -67,6 +67,14 @@ def sha256_file(path):
 def load_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_details(path):
+    """id -> details record, from details.sqlite (the single source of truth)."""
+    if SCRIPTS not in sys.path:
+        sys.path.insert(0, SCRIPTS)
+    import details_store
+    return details_store.load(path)
 
 
 def write_json_atomic(path, obj, indent=None):

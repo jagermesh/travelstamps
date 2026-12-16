@@ -20,12 +20,15 @@ enum CheckInResult {
     case failed(CheckInFailure)
 }
 
-/// Check-in data and position. The boundaries (`geo.json`, optional) and the per-place areas (`areaKm2` in `details.json`,
+/// Check-in data and position. The boundaries (`geo.json`, optional) and the per-place areas (`areaSquareKm` from the shared
+/// details database,
 /// optional) load once, off the main thread, on first use. A missing file means no boundaries or areas, never a crash.
 /// The position is one fix per tap, used on this device only and never stored or sent.
 @MainActor @Observable
 final class CheckInService {
     private(set) var isLocating = false
+    /// The shared details store the areas come from; set once by the app.
+    @ObservationIgnored var detailsLoader: DetailsLoader?
     @ObservationIgnored private var matcher: CheckInMatcher?
     @ObservationIgnored private var matcherTask: Task<CheckInMatcher, Never>?
     @ObservationIgnored private lazy var locator = OneShotLocator()
@@ -34,28 +37,20 @@ final class CheckInService {
         if let matcher { return matcher }
         let task: Task<CheckInMatcher, Never>
         if let matcherTask { task = matcherTask } else {
+            let ids = catalog.places.filter { !$0.retired }.map(\.id)
+            let detailsLoader = detailsLoader
             task = Task.detached(priority: .userInitiated) {
+                let details = await detailsLoader?.catalog()
+                let areas = details.map { CheckInAreas.table(from: $0, placeIDs: ids) } ?? [:]
                 let boundaries = Bundle.main.url(forResource: "geo", withExtension: "json")
                     .flatMap { try? Data(contentsOf: $0) }.map(GeoBoundaries.parse) ?? GeoBoundaries()
-                return CheckInMatcher(catalog: catalog, boundaries: boundaries, areasKm2: Self.loadAreas())
+                return CheckInMatcher(catalog: catalog, boundaries: boundaries, areasKm2: areas)
             }
             matcherTask = task
         }
         let built = await task.value
         matcher = built
         return built
-    }
-
-    /// `areaKm2` of the records of `details.json` that have one; the rest of each record is ignored.
-    private nonisolated static func loadAreas() -> [String: Double] {
-        struct Root: Decodable {
-            struct Record: Decodable { let areaKm2: Double? }
-            let details: [String: Record]
-        }
-        guard let url = Bundle.main.url(forResource: "details", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let root = try? JSONDecoder().decode(Root.self, from: data) else { return [:] }
-        return root.details.compactMapValues(\.areaKm2)
     }
 
     /// One fix, then the places that position is at.

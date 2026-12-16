@@ -77,11 +77,14 @@ struct Catalog: Sendable {
 
     /// The single scope / kind / text filter (name or region). Retired places are excluded. Empty query: folded name, then id. Non-empty: tier (name prefix, later-word prefix, inside a word, region only), then popularity descending, folded name, id.
     func places(in scope: Scope, homeCountry: String, kind: PlaceKind?, query: String,
-                featuredOnly: Bool = false, interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place] {
+                featuredOnly: Bool = false, interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = [],
+                includingCountryOnly: Bool = false) -> [Place] {
         let needle = Array(Catalog.fold(query.trimmingCharacters(in: .whitespacesAndNewlines)).utf8)
-        let bucket = lookup.bucket(scope: scope, home: homeCountry, kind: kind, featuredOnly: featuredOnly, interests: interests,
-                                   hiddenBase: hiddenBase)
-        return lookup.select(bucket, needle: needle)
+        let bucket = includingCountryOnly && scope == .global
+            ? lookup.bucketIncludingCountryOnly(kind: kind, featuredOnly: featuredOnly, interests: interests, hiddenBase: hiddenBase)
+            : lookup.bucket(scope: scope, home: homeCountry, kind: kind, featuredOnly: featuredOnly, interests: interests,
+                            hiddenBase: hiddenBase)
+        return lookup.select(bucket, needle: needle, interests: interests, hiddenBase: hiddenBase)
     }
 
     /// Same filter as the kind variant, for a `PlaceGroup`: shared scope buckets and text search, so results are the
@@ -90,7 +93,8 @@ struct Catalog: Sendable {
                 featuredOnly: Bool = false, interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place] {
         let needle = Array(Catalog.fold(query.trimmingCharacters(in: .whitespacesAndNewlines)).utf8)
         return lookup.select(lookup.bucket(scope: scope, home: homeCountry, group: group, featuredOnly: featuredOnly,
-                                           interests: interests, hiddenBase: hiddenBase), needle: needle)
+                                           interests: interests, hiddenBase: hiddenBase),
+                             needle: needle, interests: interests, hiddenBase: hiddenBase)
     }
 
     /// Number of non-retired featured places of `group` in scope.

@@ -49,7 +49,7 @@ struct InterestTests {
 
     @Test func interestCasesAndRawValuesAreStable() {
         #expect(Interest.allCases.map(\.rawValue) == ["lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities",
-                    "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "unesco", "regionalCities"])
+                    "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "waterfalls", "unesco", "filmLocations", "regionalCities"])
         #expect(Interest(rawValue: "diveSites") == .diveSites)
         #expect(Interest(rawValue: "divesites") == nil)
     }
@@ -102,7 +102,7 @@ struct InterestTests {
     @Test func placeGroupHasTwentyCasesWithTheInterestsAppended() {
         #expect(PlaceGroup.allCases.map(\.rawValue) == ["nationalParks", "stateAndRegionalParks", "natureReserves",
             "historicSites", "landmarks", "lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities",
-            "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "unesco", "regionalCities"])
+            "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "waterfalls", "unesco", "filmLocations", "regionalCities"])
         for i in Interest.allCases { #expect(PlaceGroup(rawValue: i.rawValue)?.interest == i) }
     }
 

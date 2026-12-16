@@ -34,7 +34,7 @@ struct GenericArtChoice: Equatable, Sendable {
     private static let categories: [String: String] = [
         "forest": "forest", "mountain": "mountain", "desert": "desert", "glacier": "glacier",
         "volcano": "volcano", "city": "city", "cave": "cave", "historic": "historic", "monument": "monument", "lake": "lake", "wetland": "wetland",
-        "canyon": "canyon", "river": "canyon", "waterfall": "canyon",
+        "canyon": "canyon", "river": "canyon", "waterfall": "waterfall",
         "plains": "plains", "grassland": "plains", "savanna": "plains",
         "coast": "coast", "island": "coast", "beach": "coast",
     ]
@@ -56,7 +56,8 @@ struct GenericArtChoice: Equatable, Sendable {
         "regional_park": "statepark", "national_recreation_area": "statepark", "skyscraper": "skyscraper",
         "lighthouse": "lighthouse", "castle": "castle", "bridge": "bridge", "archaeological_site": "ruins", "tower": "tower",
         "temple": "temple", "cathedral": "cathedral", "basilica": "cathedral", "mosque": "mosque", "gate": "gate",
-        "museum": "museum", "historic_town": "historic",
+        "museum": "museum", "historic_town": "historictown", "waterfall": "waterfall",
+        "cultural_landscape": "culturallandscape", "industrial_heritage": "industrial",
     ]
 
     /// The art category a subtype selects, or nil when the subtype has none (the biome is used then).

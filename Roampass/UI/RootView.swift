@@ -47,20 +47,30 @@ struct RootView: View {
 /// Shared navigation state of the tab bar: the selected tab and a group that Explore should open next.
 @MainActor @Observable
 final class AppRouter {
-    enum Tab: Hashable { case journey, explore, progress, awards }
+    enum Tab: Hashable { case journey, explore, awards, settings }
     var tab: Tab = .explore
     /// Set by a Journey ring; Explore consumes it (resets to its root, then pushes the group's list).
     var pendingGroup: (group: PlaceGroup, scope: Scope, home: String)?
     /// Set by Explore's "Customize": Settings scrolls to the Interests section when it opens.
     var settingsScrollsToInterests = false
+    /// Set by a tap on a "Badge earned" notice; Awards expands the matching collection or scrolls to the badge, then clears it.
+    var focusedAward: Award?
+    /// Bumped to close presented sheets (Settings, Check in) before switching tabs.
+    var dismissPresentationsTick = 0
+
+    /// Opens the Awards tab on `award` (closing any sheet first).
+    func showAward(_ award: Award) {
+        dismissPresentationsTick += 1
+        focusedAward = award
+        tab = .awards
+    }
 
     #if DEBUG
     /// Screenshot helper (debug builds only): `-RoampassTab journey|progress|awards` opens that tab.
     init() {
         switch UserDefaults.standard.string(forKey: "RoampassTab") {
         case "journey": tab = .journey
-        case "progress": tab = .progress
-        case "awards": tab = .awards
+        case "progress", "awards": tab = .awards
         default: break
         }
     }
@@ -84,7 +94,6 @@ struct MainTabs: View {
         get { router.tab }
         nonmutating set { router.tab = newValue }
     }
-    @State private var showingSettings = false
     /// Shared by the listing cards: milestone banners only, no stamp.
     @State private var listingMoment = MarkMoment()
 
@@ -95,17 +104,21 @@ struct MainTabs: View {
             DashboardView(catalog: catalog, openExplore: { tab = .explore })
                 .tabItem { Label("Journey", systemImage: "figure.hiking") }.tag(Tab.journey)
             ProgressTabView(catalog: catalog, openExplore: { tab = .explore })
-                .tabItem { Label("Progress", systemImage: "chart.bar") }.tag(Tab.progress)
-            AwardsView(catalog: catalog)
-                .tabItem { Label("Awards", systemImage: "rosette") }.tag(Tab.awards)
+                .tabItem { Label("Progress", systemImage: "rosette") }.tag(Tab.awards)
+            SettingsView(catalog: catalog)
+                .tabItem { Label("Settings", systemImage: "slider.horizontal.3") }.tag(Tab.settings)
         }
-        .environment(\.openSettings, { showingSettings = true })
+        .environment(\.openSettings, { [router] in router.tab = .settings })
         .environment(listingMoment)
         .environment(router)
-        .overlay(alignment: .top) { MilestoneBanners(moment: listingMoment) }
-        // A sheet inherits the environment of where it is attached, not of modifiers applied inside it: pass the router explicitly.
-        .sheet(isPresented: $showingSettings) { SettingsView(catalog: catalog).environment(router) }
+        .milestoneBanners(listingMoment)
         .onAppear { store.catalog = catalog; store.cleanupDuplicates() }
+        // Seasonal place art follows the visit date of a visited place (today for the others).
+        .task(id: entities.map { "\($0.placeID)|\($0.visitedAt?.timeIntervalSince1970 ?? 0)" }) {
+            var dates: [String: Date] = [:]
+            for e in entities { if let d = e.visitedAt, dates[e.placeID].map({ d < $0 }) ?? true { dates[e.placeID] = d } }
+            BundledPlaceArt.setVisitDates(dates)
+        }
         // Remembers completion medals earned by computation (app launch, marks, a grown catalog); never without visits.
         .task(id: entities.count) {
             guard !entities.isEmpty else { return }

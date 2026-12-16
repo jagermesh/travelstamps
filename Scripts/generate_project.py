@@ -40,12 +40,14 @@ add('entitlements', 'isa = PBXFileReference; lastKnownFileType = text.plist.enti
 add('infoplist', 'isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";')
 add('assets', 'isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>";')
 add('catalog', 'isa = PBXFileReference; lastKnownFileType = text.json; path = catalog.json; sourceTree = "<group>";')
-add('details', 'isa = PBXFileReference; lastKnownFileType = text.json; path = details.json; sourceTree = "<group>";')
+add('outlines', 'isa = PBXFileReference; lastKnownFileType = text.json; path = outlines.json; sourceTree = "<group>";')
+add('details-sqlite', 'isa = PBXFileReference; lastKnownFileType = file; path = details.sqlite; sourceTree = "<group>";')
 add('privacy', 'isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>";')
 add('place-art', 'isa = PBXFileReference; lastKnownFileType = folder; path = PlaceArt; sourceTree = "<group>";')
+# details.sqlite is the details store the app reads. details.json is no longer used by anything (the single source of truth is details.sqlite).
 # geo.json (place boundaries for check-in) is optional: it joins the bundle only when the file exists.
 has_geo = (app / 'Resources/geo.json').is_file()
-resource_keys = ['assets', 'privacy', 'catalog', 'details'] + (['geo'] if has_geo else []) + ['place-art']
+resource_keys = ['assets', 'privacy', 'catalog', 'details-sqlite', 'outlines'] + (['geo'] if has_geo else []) + ['place-art']
 if has_geo:
     add('geo', 'isa = PBXFileReference; lastKnownFileType = text.json; path = geo.json; sourceTree = "<group>";')
 for key in resource_keys:

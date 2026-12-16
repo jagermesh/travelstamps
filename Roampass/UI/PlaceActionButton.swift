@@ -5,7 +5,7 @@ import SwiftUI
 enum PlaceActionVariant {
     /// "Mark as visited" and the Visited bar: `actionFill`, white text.
     case primary
-    /// Check in here, Official website, Search on Google, Report error, Suggest this place: `surface` fill, accent text.
+    /// Check in here, Official website, Google search, Report error, Suggest this place: `surface` fill, accent text.
     case secondary
     /// Removal confirmation only: `dangerFill`, white text.
     case destructive

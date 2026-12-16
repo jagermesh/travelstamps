@@ -60,11 +60,11 @@ enum ActivityJournal {
                 events.append(ActivityEvent(id: "country:\(code)", date: v.date, kind: .newCountry(code: code)))
             }
         }
-        for series in Awards.compute(dated: dated, catalog: catalog, homeCountry: homeCountry, tips: tips, remembered: remembered) {
-            for a in series.earned {
-                guard let date = a.earnedAt else { continue }
-                events.append(ActivityEvent(id: "award:\(a.id)", date: date, kind: .award(id: a.id)))
-            }
+        let earned = Awards.compute(dated: dated, catalog: catalog, homeCountry: homeCountry, tips: tips, remembered: remembered)
+            .flatMap(\.earned) + Awards.collections(dated: dated, remembered: remembered).flatMap(\.earned)
+        for a in earned {
+            guard let date = a.earnedAt else { continue }
+            events.append(ActivityEvent(id: "award:\(a.id)", date: date, kind: .award(id: a.id)))
         }
         // Tips: one event per distinct transaction id (the first given wins), independent of scope and Settings.
         var seenTips = Set<String>()

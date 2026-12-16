@@ -16,44 +16,30 @@ struct TabEmptyState: View {
     }
 }
 
-/// Awards tab: the badges, computed from the visits.
-struct AwardsView: View {
+/// The Awards segment of the Awards & Progress tab: the badge grid and the Archived card. Computed from the visits by the caller's
+/// `AwardsSnapshot`.
+struct AwardsContent: View {
+    let snapshot: AwardsSnapshot
     let catalog: Catalog
-    @Environment(AppSettings.self) private var settings
-    @Environment(TipLedger.self) private var tipLedger
-    @Environment(CompletionLedger.self) private var completionLedger
-    @Query private var entities: [VisitEntity]
+    let proxy: ScrollViewProxy
+    @Environment(AppRouter.self) private var router
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var snapshot: AwardsSnapshot?
 
     var body: some View {
-        let home = settings.homeCountry(in: catalog)
-        let visits = resolvedVisits(entities, catalog: catalog)
-        let target = settings.scopeTarget(in: catalog)
-        let input = AwardsSnapshot.Input(scope: target.scope, home: home, progressHome: target.home, keys: Set(visits.values.map(\.key)), tips: tipLedger.tips, remembered: completionLedger.items)
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    if let snapshot {
-                        medalsCard(snapshot)
-                    } else {
-                        LoadingRow()
-                    }
-                }
-                .opacity(snapshot.map { $0.input == input } ?? true ? 1 : 0.6)
-                .padding(.horizontal, ScreenTitle.horizontalPadding).padding(.top, ScreenTitle.contentTop).padding(.bottom, 24)
-            }
-            .background(Theme.canvas)
-            .screenHeader("Awards")
-            .toolbar(.hidden, for: .navigationBar)
+        VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
+            medalsCard(snapshot)
         }
-        .task(id: input) {
-            let catalog = catalog
-            let list = Array(visits.values)
-            let result = await Task.detached(priority: .userInitiated) {
-                AwardsSnapshot.compute(input, visits: list, catalog: catalog)
-            }.value
-            if !Task.isCancelled { snapshot = result }
+        .onChange(of: router.focusedAward?.id, initial: true) { _, _ in focusAward() }
+    }
+
+    /// A tap on a "Badge earned" notice for a main badge: scroll to it. (Collection and interest badges live in the Progress
+    /// segment, `ProgressCollectionsContent` handles them.) Waits for the first snapshot; the detail sheet is not opened.
+    private func focusAward() {
+        guard let award = router.focusedAward, award.series != .collection, award.series != .interest else { return }
+        router.focusedAward = nil
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(350))
+            withAnimation { proxy.scrollTo(award.id, anchor: .top) }
         }
     }
 
@@ -64,24 +50,138 @@ struct AwardsView: View {
     /// One flat grid: earned medals first (series order, date order within a series), the dashed next medals last.
     /// Only series with at least one earned badge appear.
     private func medalsCard(_ snap: AwardsSnapshot) -> some View {
-        let shown = snap.awards.filter { !$0.earned.isEmpty }
-        let medals = shown.flatMap(\.earned) + shown.compactMap(\.next)
+        // Interest medals live in the Progress segment's collapsible sections, never in the grid or the archive.
+        let shown = snap.awards.filter { !$0.earned.isEmpty && $0.series != .interest }
+        let medals = shown.flatMap(\.current) + shown.compactMap(\.next)
+        let archived = Awards.archived(in: shown)
         return Group {
             if medals.isEmpty {
-                TabEmptyState(title: "No badges yet",
-                              text: "Mark a place as visited to earn your first badge.\n\nCollect badges for national parks, heritage sites, castles, lighthouses, mountains, caves, beaches, airports and more.",
-                              symbol: "rosette")
+                // No visits yet: nothing to list here.
+                TabEmptyState(title: "No awards yet", text: "Mark places as visited and your badges appear here.", symbol: "rosette")
             } else {
                 VStack(alignment: .leading, spacing: 14) {
                     LazyVGrid(columns: columns, spacing: 16) {
-                        ForEach(medals) { MedalCell(award: $0) }
+                        ForEach(medals) { MedalCell(award: $0).id($0.id) }
                     }
                 }
                 .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18))
+                .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
+                if !archived.isEmpty {
+                    // Medals superseded by a higher one of the same series, newest first. Nothing is removed: the Activity
+                    // list still shows every medal.
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("Archived").font(.title3.bold()).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
+                        LazyVGrid(columns: columns, spacing: 16) {
+                            ForEach(archived) { MedalCell(award: $0) }
+                        }
+                    }
+                    .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
+                }
             }
         }
     }
+}
+
+/// The collections (countries, US states, Canada, Australia) and the interest sections: the lower part of the Progress segment.
+struct ProgressCollectionsContent: View {
+    let snapshot: AwardsSnapshot
+    let catalog: Catalog
+    let proxy: ScrollViewProxy
+    @Environment(AppRouter.self) private var router
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// The collection outlines, decoded once off the main thread when the content first appears.
+    @State private var geometry: OutlineGeometry?
+    /// The user's own open/close choices of the collection sections in this session only (not saved): a section with no choice is
+    /// open by default only when it holds an earned badge (see `isOpen`).
+    @State private var choicesCollections: [String: Bool] = [:]
+    /// Same for the interest sections (`Interest` raw values).
+    @State private var choicesInterests: [String: Bool] = [:]
+
+    /// Sections a "Badge earned" notice opened in this session only: a notice must never be saved as the user's own choice.
+    @State private var noticeOpened: Set<String> = []
+
+    /// The user's choice if there is one, else open only when the section holds an earned badge.
+    private static func isOpen(_ id: String, choices: [String: Bool], hasEarned: Bool) -> Bool { choices[id] ?? hasEarned }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
+            collectionsCard(snapshot)
+            interestsCard(snapshot)
+        }
+        .onChange(of: router.focusedAward?.id, initial: true) { _, _ in focusAward() }
+        .task {
+            if geometry == nil { geometry = await Task.detached(priority: .utility) { OutlineGeometry.shared }.value }
+        }
+    }
+
+    /// A tap on a "Badge earned" notice for a collection or interest badge: expand its section and scroll to it.
+    private func focusAward() {
+        guard let award = router.focusedAward, award.series == .collection || award.series == .interest else { return }
+        router.focusedAward = nil
+        let target: String
+        if award.series == .interest, let (i, _) = award.interestParts {
+            noticeOpened.insert("interest.\(i.rawValue)")
+            target = "interest.\(i.rawValue)"
+        } else if let (c, _) = award.collectionParts {
+            noticeOpened.insert("collection.\(c.rawValue)")
+            target = "collection.\(c.rawValue)"
+        } else {
+            target = award.id
+        }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(350))
+            withAnimation { proxy.scrollTo(target, anchor: .top) }
+        }
+    }
+
+    /// The 16 award interests as collapsible sections: most visited first, then by title. Like the ladders, they ignore the
+    /// groups switched on in Settings; an interest without places in the catalog has no series and is not listed.
+    private func interestsCard(_ snap: AwardsSnapshot) -> some View {
+        let totals = catalog.interestTotals()
+        let choices = choicesInterests
+        let rows: [(series: AwardSeriesResult, interest: Interest, visited: Int, total: Int)] = snap.awards.compactMap { r in
+            guard r.series == .interest, let i = r.interest, let total = totals[i], total > 0 else { return nil }
+            let done = r.earned.contains { $0.isCompletion }
+            return (r, i, done ? total : (r.next?.progress.current ?? 0), total)
+        }.sorted { a, b in
+            a.visited != b.visited ? a.visited > b.visited : a.interest.group.title.localizedStandardCompare(b.interest.group.title) == .orderedAscending
+        }
+        return VStack(spacing: 0) {
+            ForEach(Array(rows.enumerated()), id: \.element.interest) { index, row in
+                if index > 0 { Divider().padding(.horizontal, 16) }
+                InterestSection(series: row.series, interest: row.interest, visited: row.visited, total: row.total, columns: columns,
+                                isExpanded: noticeOpened.contains("interest.\(row.interest.rawValue)") || Self.isOpen(row.interest.rawValue, choices: choices, hasEarned: !row.series.earned.isEmpty)) { open in
+                    noticeOpened.remove("interest.\(row.interest.rawValue)")
+                    choicesInterests[row.interest.rawValue] = open
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
+    }
+
+    private func collectionsCard(_ snap: AwardsSnapshot, afterEmpty: Bool = false) -> some View {
+        let choices = choicesCollections
+        return VStack(spacing: 0) {
+            ForEach(Array(snap.collections.enumerated()), id: \.element.collection) { index, col in
+                if index > 0 { Divider().padding(.horizontal, 16) }
+                CollectionSection(collection: col, geometry: geometry, columns: columns,
+                                  isExpanded: noticeOpened.contains("collection.\(col.collection.rawValue)") || Self.isOpen(col.collection.rawValue, choices: choices,
+                                                          hasEarned: col.completion.earnedAt != nil || col.items.contains { $0.earnedAt != nil })) { open in
+                    noticeOpened.remove("collection.\(col.collection.rawValue)")
+                    choicesCollections[col.collection.rawValue] = open
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
+    }
+
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: dynamicTypeSize >= .accessibility1 ? 2 : 3)
+    }
+
 }
 
 // MARK: Medals
@@ -92,37 +192,39 @@ func dateText(_ date: Date) -> String {
 }
 
 /// The badge drawing shared by the grid, the detail sheet and the notices. Earned: the series colour in a ring whose rim shows the
-/// level within the series (levels 1-2 a thin single ring, 3-4 a double ring, 5 and up a thicker double ring); an earned
-/// completion medal wears a gold double rim instead. Locked: a dashed ring.
+/// level within the series (levels 1-2 a thin single ring, 3-4 a double ring, 5 and up a thicker double ring). Locked: a dashed
+/// ring. A completion medal is drawn by `CompletionSeal` instead.
 struct MedalArt: View {
     let award: Award
     let size: CGFloat
 
     var body: some View {
+        if award.isCompletion {
+            CompletionSeal(earned: award.earnedAt != nil, size: size)
+        } else {
+            ring
+        }
+    }
+
+    private var ring: some View {
         let tint = award.tint
         let earned = award.earnedAt != nil
-        ZStack {
+        return ZStack {
             if earned {
                 Circle().fill(tint.opacity(0.16))
-                if award.isCompletion {
-                    let outer = max(3, size / 12), inner = max(1.5, size / 34)
-                    Circle().strokeBorder(Theme.passportFoil, lineWidth: outer)
-                    Circle().inset(by: outer + max(1.5, size / 40)).strokeBorder(Theme.passportFoilShade, lineWidth: inner)
+                let level = award.level
+                if level >= 3 {
+                    let outer = level >= 5 ? max(3.5, size / 11) : max(3, size / 14)
+                    let inner = max(1.5, size / 34)
+                    Circle().strokeBorder(tint, lineWidth: outer)
+                    Circle().inset(by: outer + max(1.5, size / 40)).strokeBorder(tint.opacity(0.7), lineWidth: inner)
                 } else {
-                    let level = award.level
-                    if level >= 3 {
-                        let outer = level >= 5 ? max(3.5, size / 11) : max(3, size / 14)
-                        let inner = max(1.5, size / 34)
-                        Circle().strokeBorder(tint, lineWidth: outer)
-                        Circle().inset(by: outer + max(1.5, size / 40)).strokeBorder(tint.opacity(0.7), lineWidth: inner)
-                    } else {
-                        Circle().strokeBorder(tint, lineWidth: max(2.5, size / 16))
-                    }
+                    Circle().strokeBorder(tint, lineWidth: max(2.5, size / 16))
                 }
             } else {
                 Circle().strokeBorder(Theme.line, style: StrokeStyle(lineWidth: max(3, size / 18), dash: [4, 4]))
             }
-            Image(systemName: award.symbol)
+            SymbolIcon(award.symbol)
                 .font(.system(size: size * 0.38, weight: .semibold))
                 .foregroundStyle(earned ? tint : Theme.slate.opacity(0.7))
         }
@@ -130,7 +232,7 @@ struct MedalArt: View {
     }
 }
 
-private struct MedalCell: View {
+struct MedalCell: View {
     let award: Award
     @State private var showingDetail = false
     @ScaledMetric(relativeTo: .body) private var scaledSize: CGFloat = 56
@@ -158,21 +260,33 @@ private struct MedalCell: View {
     }
 }
 
-/// The one badge detail for every badge: large art, title, status line and what the badge means.
-private struct AwardDetailSheet: View {
+/// The one badge detail for every ladder badge: large art, title, status line and what the badge means.
+struct AwardDetailSheet: View {
     let award: Award
-    @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 120
 
     var body: some View {
         let status = award.earnedAt.map { "Earned \($0.formatted(date: .long, time: .omitted))" }
             ?? "\(award.progress.current) of \(award.progress.target)"
+        BadgeDetailContent(title: award.title, status: status, meaning: award.meaning) { MedalArt(award: award, size: $0) }
+    }
+}
+
+/// The layout shared by every badge detail sheet; `art` draws the medal at the given size (up to 180 pt).
+struct BadgeDetailContent<Art: View>: View {
+    let title: String
+    let status: String
+    let meaning: String
+    @ViewBuilder let art: (CGFloat) -> Art
+    @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 120
+
+    var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                MedalArt(award: award, size: min(size, 180)).accessibilityHidden(true).padding(.top, 8)
-                Text(award.title).font(Theme.rounded(.title2, weight: .bold)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
+                art(min(size, 180)).accessibilityHidden(true).padding(.top, 8)
+                Text(title).font(Theme.rounded(.title2, weight: .bold)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                 Text(status).font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(Theme.slate).monospacedDigit()
-                Text(award.meaning).font(Theme.rounded(.body)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
+                Text(meaning).font(Theme.rounded(.body)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity).padding(ScreenTitle.horizontalPadding).padding(.top, 8)
@@ -202,7 +316,9 @@ extension Interest {
         case .zoosAndGardens: (single, plural) = ("zoo or garden", "zoos and gardens")
         case .museums: (single, plural) = ("museum", "museums")
         case .lakes: (single, plural) = ("lake", "lakes")
+        case .waterfalls: (single, plural) = ("waterfall", "waterfalls")
         case .unesco: (single, plural) = ("UNESCO site", "UNESCO sites")
+        case .filmLocations: (single, plural) = ("film location", "film locations")
         case .regionalCities: (single, plural) = ("city", "cities")   // no badges: kept for completeness
         }
         return (single, plural)
@@ -220,14 +336,23 @@ extension Award {
             switch suffix {
             case "all": return "Visit all six continents."
             case "next": return "Visit a place on a continent you have not been to yet."
-            default: return "Visit a place in \(title)."
+            default: return "Visit a place in \(continentName ?? "a new continent")."
             }
         case .curiosity: return "Visit at least one place in every category."
         case .interest:
             guard let (i, n) = interestParts else { return "Keep visiting places to earn this badge." }
             guard let n else { return "Visit every \(i.nouns.single) in the catalog." }
             return n == 1 ? "Visit your first \(i.nouns.single)." : "Visit \(n) \(i.nouns.plural)."
-        case .firsts: return "Visit your \(title.lowercased())."
+        case .firsts: return suffix == "worldHeritage" ? "Visit your first UNESCO World Heritage site." : "Visit your \(title.lowercased())."
+        case .collection:
+            guard let (c, key) = collectionParts else { return "Keep visiting places to earn this badge." }
+            if key != "all" { return "Visit a place in \(title)." }
+            switch c {
+            case .us: return "Visit every US state."
+            case .canada: return "Visit every Canadian province and territory."
+            case .australia: return "Visit every Australian state and territory."
+            default: return "Visit every country in \(c.title)."
+            }
         case .supporter: return "A thank-you for supporting Roampass. It unlocks nothing; it just says thanks."
         }
     }
@@ -246,7 +371,7 @@ extension Award {
         case .checkIns: thresholds = Awards.checkInThresholds
         case .countries: thresholds = Awards.countryThresholds
         case .interest: thresholds = Awards.interestThresholds
-        case .continents, .firsts, .curiosity, .supporter: return 1
+        case .continents, .firsts, .curiosity, .collection, .supporter: return 1
         }
         let n = series == .interest ? interestParts?.count : Int(suffix)
         return n.flatMap { thresholds.firstIndex(of: $0) }.map { $0 + 1 } ?? 1
@@ -254,11 +379,31 @@ extension Award {
 
     private var suffix: String { String(id.drop(while: { $0 != "." }).dropFirst()) }
     /// For "interest.<name>.<n>" and "interest.<name>.all": the interest and the threshold (nil for "all").
-    private var interestParts: (interest: Interest, count: Int?)? {
+    var interestParts: (interest: Interest, count: Int?)? {
         let parts = id.split(separator: ".")
         guard series == .interest, parts.count == 3, let i = Interest(rawValue: String(parts[1])) else { return nil }
         if parts[2] == "all" { return (i, nil) }
         return Int(parts[2]).map { (i, $0) }
+    }
+
+    /// For "collection.<collection>.<key>": the collection and the item key ("all" for the completion).
+    var collectionParts: (collection: CollectionID, key: String)? {
+        let parts = id.split(separator: ".")
+        guard series == .collection, parts.count == 3, let c = CollectionID(rawValue: String(parts[1])) else { return nil }
+        return (c, String(parts[2]))
+    }
+
+    /// "Europe" for "continents.europe"; nil for the other continent medals.
+    private var continentName: String? {
+        switch suffix {
+        case "africa": return "Africa"
+        case "asia": return "Asia"
+        case "europe": return "Europe"
+        case "northAmerica": return "North America"
+        case "oceania": return "Oceania"
+        case "southAmerica": return "South America"
+        default: return nil
+        }
     }
 
     var title: String {
@@ -268,25 +413,23 @@ extension Award {
         case .countries: return suffix == "all" ? "All countries" : "\(suffix) countries"
         case .continents:
             switch suffix {
-            case "africa": return "Africa"
-            case "asia": return "Asia"
-            case "europe": return "Europe"
-            case "northAmerica": return "North America"
-            case "oceania": return "Oceania"
-            case "southAmerica": return "South America"
             case "all": return "All continents"
-            default: return "Next continent"
+            case "next": return "Next continent"
+            default: return continentName.map { "First visit to \($0)" } ?? "Next continent"
             }
-        case .curiosity: return "Curiosity"
+        case .curiosity: return "Every category"
         case .interest:
             guard let (i, n) = interestParts else { return "Badge" }
             let (single, plural) = i.nouns
             guard let n else { return "All \(plural)" }
             return n == 1 ? "First \(single)" : "\(n) \(plural)"
+        case .collection:
+            guard let (c, key) = collectionParts else { return "Badge" }
+            return key == "all" ? c.completionTitle : (Awards.collectionItemName(c, key: key) ?? key.uppercased())
         case .supporter: return "Trail Companion"
         case .firsts:
             // The medal id "firsts.worldHeritage" is kept: it is earned by a visit to a UNESCO-tagged place.
-            if suffix == "worldHeritage" { return "First heritage site" }
+            if suffix == "worldHeritage" { return "First UNESCO site" }
             switch PlaceGroup(rawValue: suffix) {
             case .nationalParks: return "First national park"
             case .stateAndRegionalParks: return "First state or regional park"
@@ -294,7 +437,7 @@ extension Award {
             case .historicSites: return "First historic site"
             case .landmarks, .none: return "First landmark"
             case .lighthouses, .castles, .mountains, .diveSites, .caves, .capitals, .cities, .beaches, .skiResorts, .sacredPlaces, .airports,
-                 .entertainmentParks, .zoosAndGardens, .museums, .lakes, .unesco, .regionalCities: return "First landmark"
+                 .entertainmentParks, .zoosAndGardens, .museums, .lakes, .waterfalls, .unesco, .filmLocations, .regionalCities: return "First landmark"
             }
         }
     }
@@ -307,6 +450,7 @@ extension Award {
         case .curiosity: return Theme.ocean
         case .interest: return interestParts.map { Theme.color(for: $0.interest.group) } ?? Theme.accent
         case .firsts: return (suffix == "worldHeritage" ? PlaceGroup.unesco : PlaceGroup(rawValue: suffix)).map(Theme.color(for:)) ?? Theme.accent
+        case .collection: return collectionParts?.collection.tint ?? Theme.accent
         case .supporter: return Theme.violet
         }
     }
@@ -322,6 +466,7 @@ extension Award {
         case .curiosity: return "sparkle.magnifyingglass"
         case .interest: return interestParts?.interest.group.symbol ?? "medal"
         case .firsts: return (suffix == "worldHeritage" ? PlaceGroup.unesco : PlaceGroup(rawValue: suffix))?.symbol ?? "mappin.and.ellipse"
+        case .collection: return collectionParts?.collection.regionCountry != nil ? "map.fill" : "globe.europe.africa"
         // The Trail Companion emblem: a filled heart in violet, drawn by the shared `MedalArt` like every badge.
         case .supporter: return "heart.fill"
         }
@@ -365,7 +510,7 @@ struct JournalRow: View {
 
     private func row(icon: String, tint: Color, text: String) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(tint)
+            SymbolIcon(icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(tint)
                 .frame(width: 32, height: 32).background(tint.opacity(0.14), in: Circle())
             Text(text).font(.subheadline).foregroundStyle(Theme.ink).frame(maxWidth: .infinity, alignment: .leading)
             Text(dateText(event.date)).font(.caption).foregroundStyle(Theme.slate)

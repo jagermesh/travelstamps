@@ -22,11 +22,13 @@ Multi-country places (`countryCodes` has 2+ entries) with regions also get `regi
 
 ## Featured flag (`apply_featured.py`)
 
+NOTE: `apply_featured.py` writes the OLD flag `feat`. The app uses `ai_featured` (written by `apply_opinions.py`); the old rules (UNESCO always, a minimum of 40 per country) no longer decide what the app shows.
+
     python3 Scripts/apply_featured.py
 
 Rewrites `catalog.json` in place: every non-featured place gets `"feat": false` (appended as the last key), featured places carry no key, and `counts.featuredCount` is set. Scoring and selection are shared with `Scripts/rank_probe.py` through `Scripts/featured_lib.py` (see `docs/ranking-probe.md`); inputs are `catalog.json` plus `details.json` (read once, retried if the crawler is mid-rewrite). Offline, idempotent (existing `feat` keys are dropped and recomputed), atomic (temp file + rename), serialization identical to `build_catalog.py` output (compact, UTF-8, trailing newline), and it refuses to run on a catalog with fewer than 12,000 places. Re-run it after `build_catalog.py` or after `details.json` changes; the featured set shifts slightly as details grow.
 
-Interest tags: places of an optional interest carry `"interests"`, an array of raw values in Interest order (`lighthouses`, `castles`, `mountains`, `diveSites`, `caves`, `capitals`, `cities`, `beaches`, `skiResorts`, `sacredPlaces`, `airports`, `entertainmentParks`, `zoosAndGardens`: 13, `INTEREST_ORDER` in `build_catalog.py`); the key is omitted when a place has none. A place may have several (e.g. `["capitals","cities"]`). The legacy single `"interest"` string is no longer written (the Core still reads it). `build_catalog.py` sets the tags from the subtype and job candidates (`lighthouse` -> `lighthouses`, `castle` -> `castles`; the castle subtype also covers palaces and forts) and the `capitals` tag from the capitals job (`capital_rows`): the P36 capital (current, not deprecated rank) of every sovereign state (P31 Q3624078, not dissolved), at most 3 per state (most sitelinks first). Existing capitals keep their id, kind and subtype (pinning) and only gain the tag; new capitals get kind landmark, subtype `capital`, biome `city`. The `feat` flag of an interest place is computed by the normal rules (no special case), so only the popular ones are base-featured; the rest are shown only when the user turns the interest on.
+Interest tags: places of an optional interest carry `"interests"`, an array of raw values in Interest order (`lighthouses`, `castles`, `mountains`, `diveSites`, `caves`, `capitals`, `cities`, `beaches`, `skiResorts`, `sacredPlaces`, `airports`, `entertainmentParks`, `zoosAndGardens`, `museums`, `lakes`, `waterfalls`, `unesco`, `regionalCities`: 18, `INTEREST_ORDER` in `build_catalog.py`, the Core `Interest` order); the key is omitted when a place has none. A place may have several (e.g. `["capitals","cities"]`). The legacy single `"interest"` string is no longer written (the Core still reads it). `build_catalog.py` sets the tags from the subtype and job candidates (`lighthouse` -> `lighthouses`, `castle` -> `castles`; the castle subtype also covers palaces and forts) and the `capitals` tag from the capitals job (`capital_rows`): the P36 capital (current, not deprecated rank) of every sovereign state (P31 Q3624078, not dissolved), at most 3 per state (most sitelinks first). Existing capitals keep their id, kind and subtype (pinning) and only gain the tag; new capitals get kind landmark, subtype `capital`, biome `city`. The `feat` flag of an interest place is computed by the normal rules (no special case), so only the popular ones are base-featured; the rest are shown only when the user turns the interest on.
 
 Interests: the catalog holds all the popular places of an interest (lighthouses: sitelinks >= 11 (~55); castles >= 30; mountains and volcanoes >= 40; caves >= 15), but the `interest` tag goes only to the super-popular tops, by a global sitelink threshold with no per-country caps (`TAG_MIN_SITELINKS` in `build_catalog.py`): lighthouses >= 13 (~30), castles >= 38 (~110), mountains and volcanoes >= 55 plus the 14 eight-thousanders and the Seven Summits (~105), caves >= 30 (~40). Everything else stays an ordinary place with the normal featured rules. `build_catalog.py` keeps existing places' name, kind, subtype, biome, region and regions (pinning), so rebuilds only add places. Mountain elevation (`elevationMeters`, preferred-rank value else the median) comes from Wikidata through `build_details.py`.
 
@@ -60,3 +62,94 @@ Interests: the catalog holds all the popular places of an interest (lighthouses:
   cities with population >= 1,000,000, the hand-curated `TOURISM_CITIES`, and `WH_CITY_TAGGED` (world_heritage entries that
   are cities: tagged, not duplicated). Places that already carry `capitals` or `cities` keep exactly those tags. New places:
   subtype `city`, biome `city`; featured only when they reach the country's top-35% score (`apply_featured.py`).
+
+## Overrides, museums, lakes, UNESCO, airports, classification
+
+- `Scripts/overrides.json` (written by `Scripts/admin`, version 1: `places`, `aliases`, `ignoredDuplicateGroups`) is read by `apply_overrides.py`
+  from `build_catalog.build()` after `dedupe_places` and the airport tagging. `retired` keeps a tombstone in `places`; aliases are merged
+  into the catalog `aliases` map (chains resolved); `feat` overrides and retired places are handled in `apply_featured.py`.
+  A missing file or empty maps change nothing. Always run `apply_featured.py` after a build.
+- `museum_set.py` (tag `museums`, subtype `museum`), `lake_set.py` (tag `lakes`, subtype `lake`, `LAKE_EXCLUDE` for non-lakes),
+  `regional_cities.py` (tag `regionalCities`), `unesco_layout.py` + `unesco_layout.csv` (tag `unesco` on every World Heritage place and a
+  normal kind/subtype from the reviewed layout; low-confidence and flagged rows stay `world_heritage`), `classification_fixes.py`
+  (modern/living cities typed as city or capital, ancient sites kept archaeological_site) and the airport rule (every `airport` subtype
+  place is tagged `airports`) all run in the builder; none are hand-edited in `catalog.json`.
+- Summaries are no longer capped (owner decision 2026-12-15): the cached MediaWiki extract (exintro, up to 4 sentences, longest 1,359 characters) is used as is; `make_summary` only drops a trailing fragment that does not end a sentence (none occur).
+
+Art-bearing places with a named art PNG (`Art/places/wd_Q<n>.png`) that the rules would not feature are listed in `Scripts/overrides.json` with `feat: true`
+(36 places, owner decision 2026-12-15). `apply_featured.py` applies `feat` overrides after the rules and the guarantee passes, so they always win.
+
+## Waterfalls (tag `waterfalls`, subtype `waterfall`)
+
+- `waterfall_set.py`: decided ONLY by Wikidata P31 = waterfall (Q34038) or a subclass, never by the name ("Falls" in a name proves nothing).
+  Notable = sitelinks >= 10, or height >= 50 m with sitelinks >= 4; best first, at most 40 per primary country, 600 overall; existing catalog
+  waterfall items are always kept. New waterfall-only places are not featured unless popular (sitelinks >= 60, then the Cities-layer rule).
+- Guard (hard rule): a place whose subtype is city, capital or airport, or that carries cities / capitals / regionalCities, is never retyped to
+  waterfall nor tagged `waterfalls`, whatever Wikidata says. Parks, reserves and other protected areas that are also waterfall items keep their
+  own type and get no waterfall tag (listed in `Scripts/admin/imports/falls-audit.csv`).
+- Only generic landmarks (landmark, monument, tourist_attraction, canyon, cave without a caves tag) are retyped to waterfall.
+- `INTEREST_ORDER`: ... museums, lakes, waterfalls, unesco, regionalCities. The admin tag list, `apply_overrides.py` and the builder accept `waterfalls`.
+- `apply_featured.py` also writes `Scripts/ratings/featured-scores.json` (an OLD-flag artifact: it describes the old `feat` algorithm; deterministic build artifact for the admin grid): per place id the score,
+  pop, country rank and percentile, group, `decided_by` (rule / unesco always / guarantee pass 1 / guarantee pass 2 / override / not featured) and the override flag.
+
+## AI opinion ratings (`apply_opinions.py`)
+
+`apply_featured.py` ends by running `Scripts/apply_opinions.py` (also runnable alone), which writes `"ai": {"claude": [f, rg, rgc, rc, rcc], "gpt": [...]}` on every
+place found in `Scripts/opinions/claude-sonnet.json` / `gpt-6.2.json` (f as 0/1, ratings as in the source; conf and n are not copied). A missing file is skipped, a place
+without an opinion omits that model key (or `ai`). Deterministic and idempotent; only the `ai` key is touched. Order of a full refresh: `build_catalog.py`, `apply_featured.py`
+(which runs `apply_opinions.py`). The app decodes the opinions as data only (nothing reads them at run time); the flag derived from them, `ai_featured`, is what the app uses.
+
+`apply_opinions.py` also writes four keys on EVERY place from the preset `balanced-7500` (`Scripts/opinions/ai_featured.config.json`), recomputed each run
+through `Scripts/opinions/ai_featured.py` (never from the preview file; a missing model file is dropped from the model list): `ai_featured` (always present;
+`Scripts/overrides.json` `feat` true/false wins, UNESCO is not forced), `ai_rating` and `ai_confidence` (2 decimals) and `ai_review` (true only when needs review). `feat` stays the old-algorithm value.
+Last run: ai_featured 7,508 (7,336 while the Russia exclusion existed; Russian places are now scored like any other and are hidden from the Global list by the app's scope rule), ai_review 4,019, 36 overrides; deterministic and idempotent (same catalog hash after repeated runs of `apply_featured.py`).
+
+`Scripts/ai_featured_exclusions.json` (explicit rules; currently NO rules, the Russia rule was removed 2026-12-15; a rule `countryCodesContain` would match when `countryCodes` contain the code, also multi-country places, any kind or subtype) can set `ai_featured` to false after the score and before manual overrides (an `overrides.json` `feat: true` still wins); the old `feat`, `ai_rating`, `ai_confidence`, `ai_review` and `ai` are not affected. Rule format: version 1, `rules[]` with `countryCodes`, optional `subtypes` / `interests` (no list = every place of that country), `ai_featured: false`, `note`. Rule fields: `countryCodes` (exact match) or `countryCodesContain` (all listed codes present).
+
+Occupied Ukrainian territories belong to Ukraine (owner decision): every place whose region is Donetsk, Luhansk, Zaporizhzhia or Kherson Oblast, the Autonomous Republic of
+Crimea or Sevastopol gets `countryCodes` exactly ["UA"] (`OCCUPIED_UA_REGIONS` in `build_catalog.py`; `OCCUPIED_UA_IDS` lists region-less places such as Berdiansk Spit). It generalises the Crimea rule.
+
+## Outlines for award medals (`build_outlines.py` -> `Roampass/Resources/outlines.json`)
+
+`python3 Scripts/build_outlines.py` (about 10 s; `--check` runs only the Ukraine point-in-polygon test). Source: Natural Earth 1:10m `ne_10m_admin_0_countries` and `ne_10m_admin_1_states_provinces` (public domain), downloaded from naciscdn.org into `Scripts/.cache-outlines/` (git-ignored, never bundled). Pure standard library (`Scripts/outlines_shp.py` reads the shapefiles). Not wired into the app.
+
+```
+{"version":1,"quant":1000,"source":"...",
+ "countries":    {"FR": SHAPE, ...},                    // 193 UN member states, ISO alpha-2 (list in the script)
+ "continents":   {"africa":SHAPE,"asia":..,"europe":..,"northAmerica":..,"oceania":..,"southAmerica":..},
+ "subdivisions": {"US":{"Alaska":SHAPE,...},"CA":{...},"AU":{...}}}   // keys = catalog `region` names
+SHAPE   = {"ar": width/height, "p":[POLYGON,...], "tiny"?: true, "c"?: [lon,lat]}
+POLYGON = [RING, hole RING, ...]      RING = [x0,y0,x1,y1,...] ints 0..1000, implicitly closed
+```
+
+Coordinates are normalized to the shape's own bounding box (x left to right, y from north=0 to south=1000); draw with width/height = `ar`. Projection: per shape equirectangular with cos(mid-latitude) correction; Albers equal-area conic for the US country and the contiguous states, a separate Albers for Alaska (Hawaii is equirectangular). Antimeridian shapes (Russia, Fiji, ...) are unwrapped. Only the main land cluster is kept (overseas territories and far islands are dropped), rings under 0.04% of the cluster area are dropped (the largest ring always stays), Douglas-Peucker caps a ring at 200 (country), 170 (region) or 320 (continent) points. `tiny: true` (land area under 2500 km2) shapes also carry `c` = centre `[lon, lat]` so the UI can draw a marker. Continents are the union of member shapes per `Roampass/Core/Continent.swift`, without Russia in Europe and Asia; Antarctica has none. US states exclude District of Columbia; CA `Quebec` is the catalog spelling; AU has the 6 states plus NT and ACT.
+Disputes: Natural Earth defaults, except Crimea and Sevastopol (filed under Russia by Natural Earth) are moved into Ukraine, matching the catalog; Donetsk, Luhansk, Zaporizhzhia and Kherson are already Ukraine. Kosovo, Taiwan, Palestine, Vatican and Western Sahara are not UN members and have no country outline (they remain in the continent outlines).
+
+## details.sqlite (the single details store; there is no details.json step any more)
+
+`Roampass/Resources/details.sqlite` is read by the app and by every script (`Scripts/details_store.py` is the only reader/writer: `load()` returns id to record, `save(records)` writes it). `build_details.py`, `details_for_new.py` and `fill_details.py` read and write it directly; `featured_lib.py`, `Scripts/rating/*` and the admin tool read it (admin via `node:sqlite`, read-only). Summaries have no character cap: the cached MediaWiki extract (exintro, up to 4 sentences, longest 1,359 characters) is used as is, and `make_summary` only drops a trailing fragment that does not end a sentence (none occur).
+```
+CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID;     -- schema="1", count, built (ISO date)
+CREATE TABLE details(id TEXT PRIMARY KEY, json TEXT NOT NULL) WITHOUT ROWID;    -- json = one PlaceDetails object
+```
+page_size 8192 (4096 would double the file because records over 1 KB spill into mostly empty overflow pages), journal_mode=DELETE, VACUUM, rows in sorted id order. `save()` leaves the file byte for byte untouched when the records did not change (so `built` only moves on a real change) and the rebuild is deterministic. `python3 Scripts/build_details.py [--no-network]` rebuilds from the caches in `Scripts/.cache-details/`; a place the fresh build cannot produce (for example records added by `fill_details.py`) keeps its existing record, and ids no longer in the catalog are dropped. The old `Roampass/Resources/details.json` is not read by anything and may be deleted once the owner agrees.
+
+## `countryOnly` (optional place key)
+
+Optional boolean `countryOnly: true` (absent = false) on places that stay featured on merit (`ai_featured` is untouched) but must be shown only when their own country is selected, never in the Global list: the restricted-access holy sites of Mecca and Medina. The ids live in `Scripts/country_only.json` (`ids`: `[id, name]` pairs); `apply_opinions.py` (run by `apply_featured.py`) sets the key on exactly those places and removes it from every other place on each run, so the file is the only place to edit. Russia is not handled here (a code rule in the app). Current ids (proposal, 8): wd:Q5806 Mecca, wd:Q428858 Al-Masjid Al-Haram, wd:Q216894 Mount Arafat, wd:Q850602 Hira, wd:Q35484 Medina, wd:Q486080 Prophet's Mosque, wd:Q276569 Quba Mosque, wd:Q2334553 Masjid al-Qiblatain. Kaaba, Mina, Muzdalifah, Uhud and Al-Baqi are not in the catalog.
+
+## Film locations (tag `filmLocations`, catalog key `films`, details `filmTitles`)
+
+Owner rule 2026-12-15: ONE catalog place per location, never one entry per film. A place can be the filming location of several films; it is visited by place id (so for every film and for its other interests), and each film title is searchable separately.
+- Selection (frozen, own derived data): `Scripts/film/film_locations.json`, built by `python3 Scripts/film/build_film_locations.py` (network, Wikidata CC0 only) from P915 "filming location" of films/series with at least 30 sitelinks plus the hand-curated, Wikidata-verified `Scripts/film/curated_seed.py` (every QID is looked up by label, coordinates, country and class are checked; failures are dropped and listed). Concrete points only: no country, state, region or whole city, no studios, no islands over 150 km2, no mountain ranges, rivers, peninsulas, villages. Owner exclusions: Sycamore Gap Tree, Hotel Sidi Driss, Popeye Village. Each entry carries up to 6 titles by film popularity (a series-level title replaces its film-level titles, exact duplicates removed) with the film's Wikidata QID and IMDb id (P345, validated `^tt\d{7,9}$`, null when Wikidata has none).
+- Builder (`Scripts/film_set.py`, job `filmLocations` in `build_catalog.py`): existing places keep kind, subtype and interests and gain the tag `filmLocations` (last in the interest order); new places go through the normal pipeline (kind landmark, subtype from the Wikidata class: castle/fortress -> castle, archaeological site, bridge, tower, skyscraper, cathedral, mosque, temple, everything else landmark; palaces, country houses and chateaux stay landmarks), with countries, region, biome, coordinates and `pop` as usual; no art (generic category art). A place that is a city, capital, airport or carries cities/capitals is never tagged. Film places may be ruins, so the "dissolved" filter does not apply to them. A place whose Wikidata label exists only as the language-neutral `mul` label (Hoover Dam, and Machala which had lost its English label) is resolved by `build_catalog.details_mul` (label service, en then mul): the builder asks again for every existing catalog place or selected film location that `details()` (English label only) did not return, so a label migration on Wikidata can never make a place disappear (place ids are stable; a retired tombstone would hide the place, which is not wanted here).
+- Catalog key `films`: plain title strings (max 6, popularity order, no duplicates), only on tagged places, for search and display. Details: `filmTitles` `[{title, qid, imdb}]` (max 6, imdb null = no IMDb link) plus a Wikidata CC0 source on the record, written by `python3 Scripts/apply_film_details.py` through `details_store.py` (IMDb is only linked out as https://www.imdb.com/title/<id>/, nothing from IMDb is stored). Order of work: `build_catalog.py`, `details_for_new.py`, `apply_film_details.py`, `apply_featured.py`.
+- Featured: the new places have no AI opinions, so `ai_featured` is false (explicit) and `ai` is absent; a place that carries an enabled interest is shown through that interest regardless of the featured flag (`Place.isShown`), so they list when Film locations is on. Existing film places keep their own featured state.
+
+## Owner landmarks (`ownerLandmarks` job) and the forced-include mechanism
+
+- **File and purpose.** `Scripts/owner_landmarks.json` (`places: [{qid, name}]`) lists landmarks the owner wants that no Wikidata class rule selects (famous squares, plazas, streets: Times Square, Trafalgar Square, Red Square, ...). `Scripts/owner_landmarks.py` is the builder module and `build_catalog.py` runs it as the job `ownerLandmarks`. It queries the listed QIDs (coordinates required), adds NEW places as kind `landmark`, subtype `landmark`, with NO interest tag; existing places are untouched (name/kind/subtype stay pinned). Items with only a `mul` label are handled by the `details_mul` fallback, and they are exempt from the "dissolved" filter.
+- **How to add an id.** Append `{"qid": "Q…", "name": "…"}` to `owner_landmarks.json` (verify label, coordinates and class on Wikidata first: not a station, not a homonym), then run `python3 Scripts/build_catalog.py && python3 Scripts/details_for_new.py && python3 Scripts/apply_film_details.py && python3 Scripts/apply_featured.py`. The id is `wd:Q…`, stable. Details records come from `details_for_new.py`.
+- **Russia.** Russian places are in the catalog like any other (the app hides them from Global browse by a scope rule), so Red Square is listed too.
+- **Opinions.** A new place has no opinion until the model files are regenerated for it (Scripts/opinions) and `apply_opinions.py` runs again; until then it carries the placeholder `ai_rating` 0.0, `ai_confidence` 0.0, `ai_review` true and `ai_featured` false.
+- **Forced includes: `Scripts/overrides.json` `feat: true` is the single mechanism** (also used for named-art places). An override wins over the score for `ai_featured`; it never edits `ai_rating` / `ai_confidence`. Times Square (`wd:Q11259`), Central Park (`wd:Q160409`) and Rockefeller Center (`wd:Q11277`) carry it as an owner decision (2026-12-15). Times Square is featured only through the override while it sits on the placeholder scores; Central Park and Rockefeller Center are also featured by score, so for them the override is a safety net: the score takes precedence if a place comes out featured anyway, and removing an override never un-features a place whose score features it.

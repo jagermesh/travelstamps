@@ -21,12 +21,12 @@ struct InterestAllTests {
         #expect(Self.newSix.map(\.rawValue) == ["beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens"])
         #expect(Array(Interest.allCases.prefix(7)) == [.lighthouses, .castles, .mountains, .diveSites, .caves, .capitals, .cities])
         // `museums`, `lakes` and `unesco` follow the six and `regionalCities` (the browsing-only "Cities" layer) comes last.
-        #expect(Array(Interest.allCases.dropLast(4).suffix(6)) == Self.newSix)
-        #expect(Array(Interest.allCases.suffix(4)) == [.museums, .lakes, .unesco, .regionalCities])
-        #expect(Interest.allCases.count == 17 && Interest.awardInterests.count == 16)
-        #expect(PlaceGroup.allCases.count == 22 && PlaceGroup.curiosityGroups.count == 21)
-        #expect(Array(PlaceGroup.allCases.dropLast(4).suffix(6)) == Self.newSix.map { PlaceGroup(rawValue: $0.rawValue)! })
-        #expect(Array(PlaceGroup.allCases.suffix(4)) == [.museums, .lakes, .unesco, .regionalCities])
+        #expect(Array(Interest.allCases.dropLast(6).suffix(6)) == Self.newSix)
+        #expect(Array(Interest.allCases.suffix(6)) == [.museums, .lakes, .waterfalls, .unesco, .filmLocations, .regionalCities])
+        #expect(Interest.allCases.count == 19 && Interest.awardInterests.count == 18)
+        #expect(PlaceGroup.allCases.count == 24 && PlaceGroup.curiosityGroups.count == 23)
+        #expect(Array(PlaceGroup.allCases.dropLast(6).suffix(6)) == Self.newSix.map { PlaceGroup(rawValue: $0.rawValue)! })
+        #expect(Array(PlaceGroup.allCases.suffix(6)) == [.museums, .lakes, .waterfalls, .unesco, .filmLocations, .regionalCities])
         #expect(PlaceGroup.groups(enabling: Set(Interest.allCases)) == PlaceGroup.allCases)
     }
 

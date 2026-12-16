@@ -35,15 +35,15 @@ Description
 ```
 A passport for the places you have been.
 
-Roampass keeps a private record of the national parks, state and regional parks, nature reserves, heritage sites, landmarks and more that you have visited. Mark a place, collect its round stamp, and watch your journey fill up. There is no account and no server of our own.
+Roampass keeps a private record of the national parks, state and regional parks, nature reserves, historic sites, UNESCO World Heritage sites, landmarks and more that you have visited. Mark a place, collect its round stamp, and watch your journey fill up. There is no account and no server of our own.
 
 Stamp the places you have visited.
 
-Search a catalog of about 15,000 places in more than 200 countries and territories, and mark the ones you have seen. Every place you mark gets a round passport-style stamp. Roampass notices your first stamp, each new country, and the badges you earn along the way.
+Search a catalog of about 20,000 places in more than 200 countries and territories, and mark the ones you have seen. Every place you mark gets a round passport-style stamp. Roampass notices your first stamp, each new country, and the badges you earn along the way.
 
 Explore and search.
 
-Search places, states, and countries, browse by category, or open the suggested places. Explore also opens a map: places you have visited stand out, and tapping one shows its card. In Settings choose the categories you care about: lighthouses, castles, mountains, dive sites, caves, capitals, iconic cities, beaches, ski resorts, sacred places, airports, entertainment parks, zoos and gardens.
+Search places, states, and countries, browse by category, or open the suggested places. Explore also opens a map: places you have visited stand out, and tapping one shows its card. In Settings, under Interests, choose what you care about: national parks, state and regional parks, nature reserves, historic sites and landmarks, plus lighthouses, castles, mountains, dive sites, caves, capitals, iconic cities, beaches, ski resorts, sacred places, airports, entertainment parks, zoos and gardens, museums, lakes, waterfalls, UNESCO World Heritage and Cities.
 
 See your journey.
 
@@ -79,7 +79,7 @@ Roampass makes no network requests of its own. The map uses Apple Maps, which lo
 
 Artwork and credits.
 
-Roampass features original AI-generated travel illustrations created specifically for our collection. The stamps are drawn by us. Place data comes from Wikidata (CC0). Descriptions, where available, come from Wikipedia (CC BY-SA 4.0), shown with attribution and a link. Roampass is an independent project and is not affiliated with the National Park Service or any park authority.
+Roampass features original AI-generated travel illustrations created specifically for our collection. The stamps are drawn by us. Place data comes from Wikidata (CC0), and country and region outlines from Natural Earth (public domain). Descriptions, where available, come from Wikipedia (CC BY-SA 4.0), shown with attribution and a link. Roampass is an independent project and is not affiliated with the National Park Service or any park authority.
 
 What's in a name?
 

@@ -8,7 +8,7 @@ h1{font-size:18px;margin:0 0 8px}h2{font-size:16px}h3{font-size:14px;margin:16px
 .warn{background:var(--warn);color:var(--warnfg);padding:6px 10px;border-radius:6px;margin-bottom:8px}
 nav button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 14px;color:var(--mut);cursor:pointer;font:inherit}
 nav button.active{color:var(--fg);border-color:var(--acc)}
-main{padding:16px 20px 60px;max-width:1300px}
+main{padding:16px 20px 60px}
 input,select,textarea,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
 button{cursor:pointer}button.primary{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
 button.danger{color:var(--bad)}button:disabled{opacity:.5;cursor:default}
@@ -36,3 +36,31 @@ input[type=text],textarea,select{width:100%}
 .thumb{width:150px;min-height:60px;border-radius:6px;border:1px solid var(--line);object-fit:cover;font-size:11px;padding:4px}
 .flag .bar{margin-bottom:6px}
 .bar select,.bar input[type=text]{width:auto;max-width:100%}.grid input[type=text],.grid select,.grid textarea{width:100%}
+td.artcol{color:var(--ok);font-weight:700}td.boolcol{text-align:center}
+.nowrap{white-space:nowrap}td.note{max-width:260px}
+th.artcol,td.artcol{width:2.5em;min-width:2.5em;text-align:center}
+td.featcol{text-align:center;white-space:nowrap}td.featcol.edited{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.undo{padding:0 5px;margin-left:4px;border-radius:4px}
+td.num,th.num{text-align:right;white-space:nowrap}th.num{white-space:normal;min-width:90px;vertical-align:bottom}
+.tablewrap{overflow-x:auto}
+.colpick{margin-bottom:10px}.colpick summary{cursor:pointer;color:var(--mut)}.colpanel{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 16px;margin-top:8px}.colpanel label{display:block}
+th.namecol,td.namecol{position:sticky;left:0;background:var(--card);z-index:1;min-width:160px}
+th.namecol{background:var(--bg)}
+.colitem{display:flex;gap:8px;align-items:center;padding:3px 6px;border:1px solid var(--line);border-radius:6px;margin:3px 0;background:var(--card);cursor:grab}
+.colitem .cl{flex:1}.colitem .grip{color:var(--mut)}.colitem button{padding:0 7px}
+.cgroup{margin:6px 0}.cgroup summary{cursor:pointer}
+
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,95vw);background:var(--bg);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.25);padding:14px;overflow:auto;z-index:20;transform:translateX(105%);transition:transform .2s}
+.drawer.open{transform:none}.drawerhead{justify-content:space-between}
+.kebab{border:0;background:none;padding:0 4px;color:var(--mut);cursor:pointer;font-weight:700}
+.ctxmenu{position:fixed;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.3);padding:4px;display:flex;flex-direction:column;min-width:160px}
+.ctxmenu button{border:0;text-align:left;background:none}.ctxmenu button:hover:not(:disabled){background:color-mix(in srgb,var(--acc) 15%,transparent)}
+.note{color:var(--mut);font-size:12px;margin-bottom:8px}
+
+.dupcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin:8px 0}
+.placecard .grid{grid-template-columns:130px 1fr;font-size:13px}.placecard .k{color:var(--mut)}
+.dupsum{padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+.dupsum.differs{border-color:var(--bad)}
+button.primary.blue{background:#2f6fb5;border-color:#2f6fb5;color:#fff}
+pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;overflow:auto}
+.keepbar{margin-top:10px}button.wide{min-width:150px;padding:7px 14px}.placecard.kept{border-color:#2f6fb5}

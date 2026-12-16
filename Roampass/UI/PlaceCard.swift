@@ -6,6 +6,8 @@ struct PlaceCard: View {
     /// Precomputed country names, so the card does no catalog lookups in `body`.
     let country: String
     let visit: Visit?
+    /// The primary country (code and name) for the visit stamp drawn over the illustration; nil draws no stamp.
+    var stampCountry: (code: String, name: String)? = nil
     /// Marks the place from the listing (unvisited cards only). Nil hides the button.
     var onMark: (() -> Void)? = nil
     /// Removes the visit (visited cards only).
@@ -38,31 +40,36 @@ struct PlaceCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 PlaceArtwork(place: place, visit: visit, style: .card)
                     .aspectRatio(16.0 / 9.0, contentMode: .fit)
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(place.typeLabel.uppercased())
-                        .font(.caption2.weight(.bold)).tracking(0.8)
-                        .foregroundStyle(place.typeColor)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(place.name)
-                        .font(.title2.bold())
-                        .foregroundStyle(Theme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(country)
-                        .font(.caption).foregroundStyle(Theme.slate)
-                        .lineLimit(1).truncationMode(.tail)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let visit {
-                        Text(visit.visitedAt.map { $0.formatted(.dateTime.month(.abbreviated).year()) } ?? "Date unknown")
-                            .font(.caption2).foregroundStyle(Theme.slate)
+                HStack(alignment: .bottom, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(place.typeLabel.uppercased())
+                            .font(.caption2.weight(.bold)).tracking(0.8)
+                            .foregroundStyle(place.typeColor)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(place.name)
+                            .font(.title2.bold())
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(country)
+                            .font(.caption).foregroundStyle(Theme.slate)
+                            .lineLimit(1).truncationMode(.tail)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if !place.films.isEmpty { filmTitles }
+                        if let visit {
+                            Text(visit.visitedAt.map { $0.formatted(.dateTime.month(.abbreviated).year()) } ?? "Date unknown")
+                                .font(.caption2).foregroundStyle(Theme.slate)
+                        }
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    visitStamp
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20))
-            .clipShape(RoundedRectangle(cornerRadius: 20))
-            .overlay { RoundedRectangle(cornerRadius: 20).strokeBorder(Theme.line, lineWidth: 0.7) }
-            .contentShape(RoundedRectangle(cornerRadius: 20))
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
+            .clipShape(RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
+            .overlay { RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius).strokeBorder(Theme.line, lineWidth: 0.7) }
+            .contentShape(RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
@@ -70,9 +77,40 @@ struct PlaceCard: View {
         .accessibilityAddTraits(.isButton)
     }
 
+    /// The film titles shot here, quiet secondary text, up to three lines, then "+N more". Large cards only; absent without films.
+    private var filmTitles: some View {
+        let shown = Array(place.films.prefix(3))
+        let more = place.films.count - shown.count
+        return VStack(alignment: .leading, spacing: 1) {
+            ForEach(Array(shown.enumerated()), id: \.offset) { _, title in
+                Text(title).font(.caption).foregroundStyle(Theme.slate).lineLimit(1).truncationMode(.tail)
+            }
+            if more > 0 { Text("+\(more) more").font(.caption).foregroundStyle(Theme.slate) }
+        }
+        .accessibilityHidden(true)
+    }
+
+    /// The visit stamp (the one of the Stamps tab) at the bottom right of the caption area under the picture. Long names wrap
+    /// before it (it is a sibling of the text, never over it). It takes no taps and is hidden from VoiceOver (the card
+    /// announces the visit).
+    @ViewBuilder private var visitStamp: some View {
+        if let visit, let stampCountry {
+            VisaStamp(placeName: place.name, region: place.countryCodes.count == 1 ? place.allRegions.first : nil,
+                      country: stampCountry.name, date: visit.visitedAt, symbol: .forPlace(place),
+                      ink: .forCountry(stampCountry.code),
+                      rotation: VisaStamp.rotation(for: place.id, seed: visit.stampSeed), size: Self.stampSize)
+                .shadow(color: .black.opacity(0.12), radius: 2, x: 0, y: 1)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private static let stampSize: CGFloat = 84
+
     private var accessibilityText: String {
         let location = country
-        guard let visit else { return "\(place.name), \(location), not visited yet" }
+        let films = place.films.isEmpty ? "" : ", films: " + place.films.prefix(3).joined(separator: ", ")
+        guard let visit else { return "\(place.name), \(location)\(films), not visited yet" }
         let checked = visit.checkedInAt != nil ? ", checked in" : ""
         if let d = visit.visitedAt { return "\(place.name), \(location), visited \(d.formatted(.dateTime.month(.wide).year()))\(checked)" }
         return "\(place.name), \(location), visited, date unknown\(checked)"
@@ -89,8 +127,15 @@ struct ListedPlaceCard: View {
     @Environment(MarkMoment.self) private var moment: MarkMoment?
     @State private var lastMark = Date.distantPast
 
+    /// The primary country for the visit stamp (code and name), only for a visited place.
+    private var stampCountry: (code: String, name: String)? {
+        guard visits[place.id] != nil, let code = place.primaryCountry(home: settings.homeCountry(in: catalog)) else { return nil }
+        return (code, catalog.profile(for: code)?.name ?? code)
+    }
+
     var body: some View {
-        PlaceCard(place: place, country: place.locationLine(in: catalog, home: settings.homeCountry(in: catalog)), visit: visits[place.id]) {
+        PlaceCard(place: place, country: place.locationLine(in: catalog, home: settings.homeCountry(in: catalog)), visit: visits[place.id],
+                  stampCountry: stampCountry) {
             // Guards a double delivery of the same confirmation; the chip is keyed by place, so a list that swaps in
             // another card cannot carry this prompt over to it.
             let now = Date()
@@ -140,6 +185,8 @@ struct PlaceArtwork: View {
     let place: Place
     let visit: Visit?
     let style: Style
+    /// A specific picture (a page of the seasonal gallery); nil = the one chosen for the place.
+    var pictureURL: URL?
     @Environment(\.displayScale) private var displayScale
     @State private var warmedKey = ""
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -148,17 +195,29 @@ struct PlaceArtwork: View {
         // Every place image goes through `BundledPlaceArt`. The bitmap is decoded off the main thread first;
         // until it is cached a plain placeholder shows, so `body` only ever does cache hits.
         GeometryReader { geo in
-            let key = "\(place.id)|\(BundledPlaceArt.maxPixels(area: geo.size, displayScale: displayScale))"
+            let key = "\(place.id)|\((pictureURL ?? BundledPlaceArt.url(for: place))?.lastPathComponent ?? "")|\(BundledPlaceArt.maxPixels(area: geo.size, displayScale: displayScale))"
             Group {
-                if warmedKey == key || BundledPlaceArt.isReady(place, area: geo.size, displayScale: displayScale) {
-                    StickerScene(place: place)
+                if warmedKey == key || (pictureURL.map { BundledPlaceArt.isReady(url: $0, area: geo.size, displayScale: displayScale) }
+                                        ?? BundledPlaceArt.isReady(place, area: geo.size, displayScale: displayScale)) {
+                    if let pictureURL {
+                        Canvas { ctx, size in
+                            var clipped = ctx
+                            clipped.clip(to: Path(CGRect(origin: .zero, size: size)))
+                            _ = BundledPlaceArt.draw(url: pictureURL, context: clipped, area: CGRect(origin: .zero, size: size),
+                                                     displayScale: displayScale)
+                        }
+                        .accessibilityHidden(true)
+                    } else {
+                        StickerScene(place: place)
+                    }
                 } else {
                     Theme.line
                 }
             }
             .task(id: key) {
                 guard warmedKey != key else { return }
-                await BundledPlaceArt.warm(place, area: geo.size, displayScale: displayScale)
+                if let pictureURL { await BundledPlaceArt.warm(url: pictureURL, area: geo.size, displayScale: displayScale) }
+                else { await BundledPlaceArt.warm(place, area: geo.size, displayScale: displayScale) }
                 warmedKey = key
             }
         }
@@ -321,7 +380,7 @@ struct VisitChip: View {
                 Text(long).font(.footnote.weight(.semibold)).padding(.horizontal, 12).padding(.top, 8)
                 HStack(spacing: 4) { yes; no }.padding(.horizontal, 6).padding(.bottom, 4)
             }
-            .modifier(BlurChrome(shape: RoundedRectangle(cornerRadius: 18, style: .continuous), tint: tint, solid: visited))
+            .modifier(BlurChrome(shape: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius, style: .continuous), tint: tint, solid: visited))
         }
         .foregroundStyle(.white)
         .frame(maxWidth: 300, minHeight: 44, alignment: .trailing)

@@ -40,9 +40,21 @@ catalog (sha256 is checked).
 - `crating` uses R_c = R (no country-language pageviews yet); only the regional-percentile and flags part of 3.6 is applied.
 - Wikivoyage presence is read from the Wikidata sitelinks only (1.0 en page, 0.5 other language, 0 none).
 
-## Pageviews (prepared, not run)
+## Pageviews (bulk dumps, CC0; collector ready, download NOT run by this agent)
 
-`collect_pageviews.py` (mode `stream`: one monthly dump `pageviews-YYYYMM-user.bz2` at a time, filtered to our titles, only the filtered
-rows stored in `Scripts/ratings/cache/pageviews/`; modes `aqs` and `dump` also exist). It refuses to start without `--approved-by-owner`
-and an explicit `--user-agent`. Licence: CC0 1.0 (see `Scripts/ratings/rating_sources.json`). Compute integration (PVs formula of spec 3.3) is not
-wired yet.
+    python3 Scripts/rating/collect_titles.py --catalog $S/catalog.json         # done: titles.json, country_langs.json (Wikidata)
+    python3 Scripts/rating/collect_pageviews.py --dry-run --user-agent RoampassRatingProbe/1.0          # HEAD checks only
+    nice python3 Scripts/rating/collect_pageviews.py --user-agent RoampassRatingProbe/1.0 --confirm-download > Scripts/ratings/pageviews.log 2>&1 &
+    python3 Scripts/rating/compute_ratings.py --catalog $S/catalog.json --details $S/details.json --pageviews on --freeze
+    python3 Scripts/rating/selfcheck.py --catalog $S/catalog.json --details $S/details.json --pageviews on
+    python3 Scripts/rating/report.py --catalog $S/catalog.json --details $S/details.json
+
+One monthly file at a time is streamed through memory (about 4-6 GB each, 53.7 GB for the 12 months 202512-202611) and only the filtered rows
+are kept in `Scripts/ratings/cache/pageviews/month-YYYYMM.json` (a few MB each); finished months are skipped on rerun. `--pageviews on`
+writes to `Scripts/ratings/pv/` with its own frozen reference (`reference_pv_v1.json`); without the flag the Wikidata-only outputs
+are unchanged and reproducible. Integration: R = 10*(0.6*PVs + 0.4*Q(sitelinks)), PVs = mean of the three best per-language percentiles
+(en, de, fr, es, it, ja, zh, pt, ru, uk); crating uses R_c = 0.5 R + 0.5 * 10 * best local-language percentile. Caveat: views arriving
+through a redirect title are not attributed to the article. The pv path was tested only with synthetic data in the scratchpad.
+
+Note: `titles_pageviews_run.json` is the title set that was actually used to filter the dumps (copy of titles.json at that time); compute with
+`--pageviews on` reads it, so places added to the catalog later have no pageview signal (R falls back to sitelinks only) instead of a false zero.

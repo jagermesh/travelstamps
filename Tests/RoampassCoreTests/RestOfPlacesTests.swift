@@ -50,8 +50,8 @@ struct RestOfPlacesTests {
 
     @Test func allShownPlacesAppearFeaturedFirstThenPopularityThenNameThenId() throws {
         let c = try catalog()
-        // Default (no interests): the featured, non-city places; Russian ones included; retired and untagged city out.
-        #expect(rest(c) == ["ru", "f2", "f3", "u2", "f1", "np", "u1"], "pop 95, 90 (Beta, Gamma), 70, 50, 20, 5")
+        // Default (no interests): the featured, non-city places; the Russian one is hidden in Global; retired and untagged city out.
+        #expect(rest(c) == ["f2", "f3", "u2", "f1", "np", "u1"], "pop 90 (Beta, Gamma), 70, 50, 20, 5")
     }
 
     @Test func nonFeaturedPlacesOfEnabledInterestsFollowTheFeaturedOnesInTheirOwnOrder() throws {
@@ -60,7 +60,7 @@ struct RestOfPlacesTests {
         // The featured FLAG alone decides (like search): a featured city / capital (no base group) ranks with the featured
         // places by popularity, ahead of every non-featured one: city 100, ru 95, f2 / f3 90, u2 70, cap 60, f1 50, np 20, u1 5;
         // then the non-featured n1 99 and n2 10.
-        #expect(r == ["city", "ru", "f2", "f3", "u2", "cap", "f1", "np", "u1", "n1", "n2"])
+        #expect(r == ["city", "f2", "f3", "u2", "cap", "f1", "np", "u1", "n1", "n2"])
     }
 
     @Test func theCityAndCapitalRuleHoldsShownOnlyThroughAnEnabledInterest() throws {
@@ -82,7 +82,7 @@ struct RestOfPlacesTests {
         let noLandmarks = rest(c, hidden: [.landmarks])
         #expect(noLandmarks == ["np"])
         #expect(rest(c, kind: .national) == ["np"])
-        #expect(Set(rest(c, kind: .landmark)) == ["ru", "f2", "f3", "u2", "f1", "u1"])
+        #expect(Set(rest(c, kind: .landmark)) == ["f2", "f3", "u2", "f1", "u1"])
         #expect(rest(c, interests: [.castles], hidden: Set(PlaceGroup.baseGroups)) == ["n1"], "an enabled interest shows even with every base group hidden")
     }
 
@@ -95,10 +95,12 @@ struct RestOfPlacesTests {
         #expect(Set(rest(c, .home, home: "GB", interests: [.capitals])) == ["u1", "u2", "cap"])
     }
 
-    @Test func russianPlacesAreNotExcludedHere() throws {
+    @Test func russianPlacesAreHiddenInGlobalButListedWhenRussiaIsTheScope() throws {
         let c = try catalog()
-        #expect(rest(c).contains("ru"))
-        #expect(!c.popular(in: .global, homeCountry: "US", kind: nil, limit: 100, excluding: []).map(\.id).contains("ru"), "only Suggested drops RU")
+        #expect(!rest(c).contains("ru"))
+        #expect(rest(c, .home, home: "RU") == ["ru"])
+        #expect(!c.popular(in: .global, homeCountry: "US", kind: nil, limit: 100, excluding: []).map(\.id).contains("ru"))
+        #expect(c.popular(in: .home, homeCountry: "RU", kind: nil, limit: 100, excluding: []).map(\.id) == ["ru"])
     }
 
     // MARK: Paging
@@ -225,8 +227,8 @@ struct RestOfPlacesTests {
         let ids = Set(suggested.map(\.id))
         let all = c.restOfPlaces(in: .home, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: [], offset: 0, limit: 100_000)
         let rest = c.restOfPlaces(in: .home, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 0, limit: 100_000)
-        // Measured 31 shown places (all in Suggested, because Suggested holds up to 40): bound with a margin.
-        #expect((25...45).contains(all.count), "shown places for GB with the app defaults: \(all.count)")
+        // AI flag catalog: 168 shown places for GB with the app defaults (measured; 146 before the film places and the owner's landmarks), bound with a margin.
+        #expect((155...185).contains(all.count), "shown places for GB with the app defaults: \(all.count)")
         #expect(suggested.count <= 40 && Set(rest.map(\.id)).isDisjoint(with: ids) && Set(rest.map(\.id)).count == rest.count)
         #expect(suggested.count + rest.count >= all.count - 1, "Suggested + rest cover the shown places (RU rule aside)")
         #expect(all.allSatisfy { $0.countryCodes.contains("GB") && !$0.retired })
@@ -239,7 +241,7 @@ struct RestOfPlacesTests {
         #expect(suggested.count == 40)
         let ids = Set(suggested.map(\.id))
         let rest = c.restOfPlaces(in: .global, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 0, limit: 100_000)
-        #expect((3_200...3_700).contains(rest.count), "worldwide rest with the app defaults: \(rest.count)")   // measured 3,413
+        #expect((4_050...4_400).contains(rest.count), "worldwide rest with the app defaults: \(rest.count)")   // measured 4,216 with the AI flag
         #expect(Set(rest.map(\.id)).count == rest.count && Set(rest.map(\.id)).isDisjoint(with: ids))
         let page1 = c.restOfPlaces(in: .global, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 0, limit: 100)
         let page2 = c.restOfPlaces(in: .global, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 100, limit: 100)
@@ -250,12 +252,41 @@ struct RestOfPlacesTests {
         if let i = rest.firstIndex(where: { !$0.isFeatured }) { #expect(!rest[i...].contains { $0.isFeatured }) }
     }
 
-    @Test func realCatalogGlobalRestIncludesRussianPlacesButSuggestedDoNot() throws {
+    // Owner decision: places listing RU are featured on merit again but hidden in every Global browse surface (RussiaScopeTests).
+    @Test func realCatalogRussianPlacesAreNotSuggestedAndNotInTheRestWithoutInterests() throws {
         let c = try CatalogDataTests.load()
         let suggested = c.popular(in: .global, homeCountry: "GB", kind: nil, limit: 40, excluding: [])
         #expect(suggested.allSatisfy { !$0.countryCodes.contains("RU") })
         let r = c.restOfPlaces(in: .global, homeCountry: "GB", kind: nil, interests: [], hiddenBase: [], excluding: Set(suggested.map(\.id)), offset: 0, limit: 100_000)
-        #expect(r.contains { $0.countryCodes.contains("RU") })
+        #expect(!r.contains { $0.countryCodes.contains("RU") }, "RU places in the rest: \(r.filter { $0.countryCodes.contains("RU") }.prefix(3).map(\.name))")
         #expect(Set(r.map(\.id)).count == r.count)
+    }
+
+    @Test(arguments: [("wd:Q649", "Moscow", "Moscow"), ("wd:Q132783", "Hermitage Museum", "Hermitage")])
+    func russianPlacesAreReachableBySearchWhenRussiaIsTheScopeOnly(_ row: (String, String, String)) throws {
+        let c = try CatalogDataTests.load()
+        let hits = c.places(in: .home, homeCountry: "RU", kind: nil, query: row.2)
+        #expect(hits.contains { $0.id == row.0 }, "\(row.1) not found by searching \(row.2) with Russia as the scope")
+        #expect(!c.places(in: .global, homeCountry: "GB", kind: nil, query: row.2).contains { $0.id == row.0 }, "\(row.1) must not show in Global")
+    }
+
+    @Test func russianPlacesAppearInTheListOfTheirEnabledInterestWhenRussiaIsTheScope() throws {
+        let c = try CatalogDataTests.load()
+        // Moscow carries capitals and cities; the Hermitage carries museums.
+        for (id, name, interest) in [("wd:Q649", "Moscow", Interest.capitals), ("wd:Q649", "Moscow", .cities), ("wd:Q132783", "Hermitage Museum", .museums)] {
+            let rest = c.restOfPlaces(in: .home, homeCountry: "RU", kind: nil, interests: [interest], hiddenBase: Set(PlaceGroup.baseGroups), excluding: [], offset: 0, limit: 100_000)
+            #expect(rest.contains { $0.id == id }, "\(name) missing from the Russian rest list with \(interest) enabled")
+            let global = c.restOfPlaces(in: .global, homeCountry: "GB", kind: nil, interests: [interest], hiddenBase: Set(PlaceGroup.baseGroups), excluding: [], offset: 0, limit: 100_000)
+            #expect(!global.contains { $0.id == id }, "\(name) must not be in the Global rest list")
+        }
+    }
+
+    @Test func aVisitToARussianPlaceStillCountsInStatsAndTheJourney() throws {
+        let c = try CatalogDataTests.load()
+        let v = [AwardFixture.visit("wd:Q649", day: 1)]
+        let s = Progress.summary(catalog: c, visits: v, scope: .global, homeCountry: "GB")
+        // Measured: the visit lands in `visited` (not extra), so only the sum is pinned.
+        #expect(s.visited + s.extraVisited == 1, "visited \(s.visited), extra \(s.extraVisited)")
+        #expect(ActivityJournal.build(visits: v, catalog: c, homeCountry: "GB").contains { $0.id == "visited:wd:Q649" })
     }
 }

@@ -274,10 +274,17 @@ struct SearchRankingTests {
         #expect(Self.fold(try #require(search(c, q).first).name).hasPrefix(Self.fold(q)))
     }
 
-    @Test func yosFindsYosemiteFirst() throws {
+    /// Final catalog: the featured city Yoshkar-Ola (pop 94) legitimately outranks Yosemite National Park (pop 87) under the
+    /// rule "tier, featured first, popularity": both are tier 1 and featured. So the test pins the RULE: whatever comes before
+    /// Yosemite is a featured name-prefix hit at least as popular, and Yosemite is still within the first three results.
+    @Test func yosFindsYosemiteAmongTheFirstHitsAndOnlyMorePopularFeaturedPlacesRankAhead() throws {
         let r = search(try CatalogDataTests.load(), "Yos")
-        #expect(r.first?.name.hasPrefix("Yosemite") == true, "first: \(r.first?.name ?? "none")")
-        #expect(r.contains { $0.id == "wd:Q180402" })
+        let i = try #require(r.firstIndex { $0.id == "wd:Q180402" }, "Yosemite National Park is missing")
+        #expect(i <= 2, "Yosemite is hit \(i + 1): \(r.prefix(5).map(\.name))")
+        for p in r[..<i] {
+            #expect(p.isFeatured && p.popularity >= r[i].popularity && p.name.lowercased().hasPrefix("yos"), "\(p.name) ranks ahead of Yosemite")
+        }
+        #expect(r.first { $0.name.hasPrefix("Yosemite") }?.id == "wd:Q180402", "the national park is the first Yosemite hit")
     }
 
     @Test func realRankingHoldsUnderScopeKindAndGroup() throws {

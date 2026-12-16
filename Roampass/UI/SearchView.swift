@@ -58,8 +58,10 @@ struct SearchView: View {
             Group {
             ScrollView {
                 VStack(alignment: .leading, spacing: ScopeLayout.spacing) {
-                    searchField
-                    ScopeSwitcher(catalog: catalog)
+                    HStack(spacing: 10) {
+                        searchField
+                        ScopeSwitcher(catalog: catalog, compact: true)
+                    }
                     if text.isEmpty && settings.enabledGroups.isEmpty { noCategories } else if text.isEmpty { categories(t: t, id: summaryID, visits: visits) .transition(.opacity) }
                     if !text.isEmpty, selectedGroups.isEmpty, let found, found.request.text == text, !found.places.isEmpty {
                         queryChips(found.places).transition(.opacity)
@@ -81,7 +83,7 @@ struct SearchView: View {
                         LoadingRow()
                     }
                 }
-                .padding(.horizontal, ScreenTitle.horizontalPadding).padding(.top, ScreenTitle.contentTop).padding(.bottom, 24)
+                .screenContentPadding()
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Theme.canvas)
@@ -173,7 +175,6 @@ struct SearchView: View {
                         Spacer()
                         checkInButton
                         mapToggle
-                        SettingsButton()
                     }
                     .padding(.horizontal, ScreenTitle.horizontalPadding)
                     // The same chips and selection as the list, over the map under the header buttons.

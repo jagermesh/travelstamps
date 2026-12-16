@@ -48,7 +48,7 @@ struct PlaceGroupMappingTests {
         #expect(PlaceGroup.allCases.map(\.rawValue)
                 == ["nationalParks", "stateAndRegionalParks", "natureReserves", "historicSites", "landmarks",
                     "lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities",
-                    "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "unesco", "regionalCities"])
+                    "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "waterfalls", "unesco", "filmLocations", "regionalCities"])
         #expect(PlaceGroup.baseGroups.map(\.rawValue)
                 == ["nationalParks", "stateAndRegionalParks", "natureReserves", "historicSites", "landmarks"])
         // World Heritage is no base group any more: UNESCO is a collection (the unesco interest group).
@@ -61,7 +61,7 @@ struct PlaceGroupMappingTests {
     @Test func caseOrderIsFixed() {
         #expect(PlaceGroup.allCases == [.nationalParks, .stateAndRegionalParks, .natureReserves,
                                         .historicSites, .landmarks, .lighthouses, .castles, .mountains, .diveSites, .caves, .capitals, .cities,
-                                        .beaches, .skiResorts, .sacredPlaces, .airports, .entertainmentParks, .zoosAndGardens, .museums, .lakes, .unesco, .regionalCities])
+                                        .beaches, .skiResorts, .sacredPlaces, .airports, .entertainmentParks, .zoosAndGardens, .museums, .lakes, .waterfalls, .unesco, .filmLocations, .regionalCities])
         #expect(PlaceGroup.allCases.prefix(5).elementsEqual(PlaceGroup.baseGroups))
     }
 

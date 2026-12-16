@@ -1,0 +1,114 @@
+{
+  "comment": "Presets are deep-merged over 'defaults'. selection.targetCount picks the threshold that keeps about that many places by score (before overrides); selection.threshold sets it directly and wins if both are given. No hard quotas by default (minPerCountry/minPerCategory 0; supported but unused). unknown.zeroWeightIfOtherKnows: a model with conf <= unknown.maxConf (or the GPT sentinel) gets weight 0 when the other model knows the place. calibration.mode: none | percentile (per-model percentile of the score) | offset (per-category additive offset so both models share the same mean on commonly known places). Model f is scaled to 0..10 when mixed in. UNESCO, named art and old feat are never inputs. balanced-7500 pins threshold 4.9 (the value targetCount 7500 gave on the first 20,339 places) so that adding places never moves the cut-off and never changes the status of existing places; targetCount is then informational.",
+  "models": [
+    "claude-sonnet",
+    "gpt-6.2"
+  ],
+  "recommended": "balanced-7500",
+  "defaults": {
+    "ratingWeights": {
+      "rg": 0.35,
+      "rgc": 0.25,
+      "rc": 0.25,
+      "rcc": 0.15
+    },
+    "fWeight": 0.0,
+    "confWeights": {
+      "3": 1.0,
+      "2": 0.6,
+      "1": 0.2
+    },
+    "sentinel": {
+      "models": [
+        "gpt-6.2"
+      ],
+      "rg": 1.0,
+      "rgc": 1.5,
+      "mode": "exclude"
+    },
+    "needsReview": {
+      "enabled": true
+    },
+    "selection": {
+      "threshold": null,
+      "targetCount": 7500,
+      "minPerCountry": 0,
+      "minPerCategory": 0
+    },
+    "applyOverrides": true,
+    "calibration": {
+      "mode": "none",
+      "minCategoryN": 30
+    },
+    "unknown": {
+      "maxConf": 1,
+      "zeroWeightIfOtherKnows": true
+    }
+  },
+  "presets": {
+    "strict-6000": {
+      "selection": {
+        "targetCount": 6000
+      }
+    },
+    "balanced-7500": {
+      "fWeight": 0.1,
+      "selection": {
+        "targetCount": 7500,
+        "threshold": 4.9
+      }
+    },
+    "calibrated-7500": {
+      "fWeight": 0.1,
+      "calibration": {
+        "mode": "offset"
+      },
+      "selection": {
+        "targetCount": 7500
+      }
+    },
+    "calibrated-8500": {
+      "fWeight": 0.1,
+      "calibration": {
+        "mode": "offset"
+      },
+      "selection": {
+        "targetCount": 8500
+      }
+    },
+    "inclusive-10000": {
+      "fWeight": 0.2,
+      "selection": {
+        "targetCount": 10000
+      }
+    },
+    "diag-rg-rc-7500": {
+      "diagnostic": true,
+      "note": "diagnostic: same as balanced-7500 but only rg and rc (rgc, rcc weight 0), to test whether category-relative ratings inflate shares",
+      "ratingWeights": {
+        "rg": 0.5,
+        "rgc": 0.0,
+        "rc": 0.5,
+        "rcc": 0.0
+      },
+      "fWeight": 0.1,
+      "selection": {
+        "targetCount": 7500
+      }
+    },
+    "superseded-quota-7500": {
+      "superseded": true,
+      "note": "SUPERSEDED: earlier variant with hard quotas (2 per country, 5 per category); kept only for comparison",
+      "fWeight": 0.1,
+      "selection": {
+        "targetCount": 7500,
+        "minPerCountry": 2,
+        "minPerCategory": 5
+      }
+    }
+  },
+  "inflationCheck": {
+    "base": "balanced-7500",
+    "diagnostic": "diag-rg-rc-7500"
+  }
+}

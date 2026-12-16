@@ -5,7 +5,7 @@ Sources: Wikidata SPARQL endpoint only. Sequential requests, ~200 ids per VALUES
 in Scripts/ratings/cache/<job>/ with its fetch date, so a rerun never refetches. Resume = run the same command again.
 Writes Scripts/ratings/signals.json (parsed signals + input hashes + coverage). No pageviews, no other site.
 
-    python3 Scripts/rating/collect_signals.py --catalog <catalog.json> --details <details.json>
+    python3 Scripts/rating/collect_signals.py --catalog <catalog.json> --details <details.sqlite>
 """
 import argparse
 import datetime
@@ -243,7 +243,7 @@ def main():
         jobs.append(("props", props_query(b)))
     for k in range(0, len(city_ids), BATCH):
         jobs.append(("pop", pop_query(city_ids[k:k + BATCH])))
-    det = lib.load_json(args.details)["details"]
+    det = lib.load_details(args.details)
     for props, subs in QUANT_GROUPS:
         gid = [i for i in ids if subtype[i] in subs and not (props == ["P2046"] and det.get("wd:" + i, {}).get("areaSquareKm"))]
         for k in range(0, len(gid), BATCH):

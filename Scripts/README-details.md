@@ -1,6 +1,6 @@
 # Place details builder
 
-`Scripts/build_details.py` builds `Roampass/Resources/details.json` (format of Core `DetailsCatalog`:
+`Scripts/build_details.py` builds `Roampass/Resources/details.sqlite` (via `Scripts/details_store.py`; each row is one record in the format of Core `PlaceDetails`:
 `{"details": {"wd:Q…": {…PlaceDetails…}}}`) for the places in `Roampass/Resources/catalog.json`.
 Python 3 standard library only.
 

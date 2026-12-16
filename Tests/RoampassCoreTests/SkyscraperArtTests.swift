@@ -197,10 +197,13 @@ struct SkyscraperArtTests {
         // National recreation areas get park scenery whatever their biome.
         ("national_recreation_area", "statepark"),
         ("museum", "museum"),
+        ("waterfall", "waterfall"),
+        // Heritage art: historic_town used to map to the "historic" biome art; it has its own category now (HeritageArtTests).
+        ("historic_town", "historictown"), ("cultural_landscape", "culturallandscape"), ("industrial_heritage", "industrial"),
     ]
 
     /// Subtypes without an art-only category (they keep the biome art).
-    static let unmappedSubtypes = ["monument", "waterfall", "national_park", "landmark", "world_heritage", "nature_reserve", "national_forest", "national_monument",
+    static let unmappedSubtypes = ["monument", "national_park", "landmark", "world_heritage", "nature_reserve", "national_forest", "national_monument",
                                     "national_preserve", "national_seashore", "nature_park", "", "x"]
 
     /// The nine categories delivered in round 4 and the number of images the real registry must hold for each (at least 3).

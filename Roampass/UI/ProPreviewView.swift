@@ -13,7 +13,7 @@ struct ProPreviewView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
                 Text("Roampass Pro").font(Theme.rounded(.largeTitle, weight: .bold))
                 Text("Roampass stays free. Pro will add extras for people who want more.")
                     .font(Theme.rounded(.body)).foregroundStyle(Theme.slate)

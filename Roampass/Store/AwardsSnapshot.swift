@@ -23,6 +23,8 @@ struct AwardsSnapshot: Sendable {
 
     var input: Input
     var awards: [AwardSeriesResult]
+    /// The nine collections (always present, in `CollectionID` order).
+    var collections: [AwardCollection]
     var groups: [GroupProgress]
     var months: [Month]
     var hasVisits: Bool
@@ -30,6 +32,7 @@ struct AwardsSnapshot: Sendable {
     static func compute(_ input: Input, visits: [Visit], catalog: Catalog) -> AwardsSnapshot {
         let awards = Awards.compute(visits: visits, catalog: catalog, homeCountry: input.home, interests: input.interests,
                                      hiddenBase: input.hiddenBase, tips: input.tips, remembered: input.remembered)
+        let collections = Awards.collections(visits: visits, catalog: catalog, homeCountry: input.home, remembered: input.remembered)
         let events = ActivityJournal.build(visits: visits, catalog: catalog, homeCountry: input.home, interests: input.interests,
                                          hiddenBase: input.hiddenBase, tips: input.tips, remembered: input.remembered)
         let summary = Progress.summary(catalog: catalog, visits: visits, scope: input.scope, homeCountry: input.progressHome, interests: input.interests,
@@ -49,6 +52,6 @@ struct AwardsSnapshot: Sendable {
             current?.events.append(e)
         }
         if let done = current { months.append(Month(id: done.key, title: done.title, events: done.events)) }
-        return AwardsSnapshot(input: input, awards: awards, groups: summary.groups, months: months, hasVisits: !events.isEmpty)
+        return AwardsSnapshot(input: input, awards: awards, collections: collections, groups: summary.groups, months: months, hasVisits: !events.isEmpty)
     }
 }

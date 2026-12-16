@@ -1,7 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// The Progress tab: category rings, the visa stamps of every visited place, and the activity journal.
+/// The Progress tab (screen title "Awards & Progress"): segments Awards (the badges and collections; the default), Progress (scope switcher and category rings), Stamps (the visa stamps of every
+/// visited place) and Activity (the journal).
 struct ProgressTabView: View {
     let catalog: Catalog
     let openExplore: () -> Void
@@ -15,8 +16,9 @@ struct ProgressTabView: View {
     @Query private var entities: [VisitEntity]
     @State private var snapshot: AwardsSnapshot?
     @State private var stamps: [StampSection]?
-    private enum Segment: String, CaseIterable { case progress = "Progress", stamps = "Stamps", activity = "Activity" }
-    @AppStorage("progress.segment.v1") private var segment: Segment = .progress
+    @State private var shareModels: ShareCardModels?
+    private enum Segment: String, CaseIterable { case awards = "Awards", progress = "Progress", stamps = "Stamps", activity = "Activity" }
+    @AppStorage("progress.segment.v2") private var segment: Segment = .awards
 
     private struct StampKey: Hashable { let keys: Set<VisitKey>; let home: String }
 
@@ -27,14 +29,20 @@ struct ProgressTabView: View {
         let input = AwardsSnapshot.Input(scope: target.scope, home: home, progressHome: target.home, keys: Set(visits.values.map(\.key)), interests: settings.interests, tips: tipLedger.tips, remembered: completionLedger.items)
         let onPaper = segment == .stamps
         NavigationStack {
+            ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
                     PersistenceWarning(mode: settings.persistence)
                     if dynamicTypeSize >= .accessibility1 { picker.pickerStyle(.menu) } else { picker.pickerStyle(.segmented) }
                     switch segment {
+                    case .awards:
+                        if let snapshot { AwardsContent(snapshot: snapshot, catalog: catalog, proxy: proxy) } else { LoadingRow() }
                     case .progress:
                         ScopeSwitcher(catalog: catalog)
-                        if let snapshot { progressContent(snapshot, hasVisits: !visits.isEmpty) } else { LoadingRow() }
+                        if let snapshot {
+                            progressContent(snapshot, hasVisits: !visits.isEmpty)
+                            ProgressCollectionsContent(snapshot: snapshot, catalog: catalog, proxy: proxy)
+                        } else { LoadingRow() }
                     case .stamps:
                         stampsContent(visits: visits, home: home)
                     case .activity:
@@ -42,15 +50,25 @@ struct ProgressTabView: View {
                     }
                 }
                 .opacity(segment != .stamps && snapshot.map({ $0.input != input }) == true ? 0.6 : 1)
-                .padding(.horizontal, ScreenTitle.horizontalPadding).padding(.top, ScreenTitle.contentTop).padding(.bottom, 24)
+                .screenContentPadding()
             }
             // Each segment starts at the top.
             .id(segment)
             // Stamps: the passport paper fills the whole screen (under the status bar, the header and the tab bar).
-            .background { if onPaper { PassportPaper().ignoresSafeArea() } else { Theme.canvas.ignoresSafeArea() } }
-            .screenHeader("Progress", plain: onPaper)
+            .background { if onPaper { PassportPaper(tone: .cream).ignoresSafeArea() } else { Theme.canvas.ignoresSafeArea() } }
+            .screenHeader("Awards & Progress", trailing: AnyView(shareButton(snapshot: snapshot, visits: visits, home: home)), plain: onPaper)
+            // On the paper the whole screen (title, picker, text) uses the light palette; the other segments follow the theme.
+            .environment(\.colorScheme, onPaper ? .light : colorScheme)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
+            // A tapped "Badge earned" notice opens the Awards segment of this tab, where the badges live.
+            .onChange(of: router.focusedAward?.id, initial: true) { _, _ in
+                if let award = router.focusedAward { segment = (award.series == .collection || award.series == .interest) ? .progress : .awards }
+            }
+            }
+        }
+        .sheet(item: Binding(get: { shareModels.map { ShareSheetItem(models: $0) } }, set: { if $0 == nil { shareModels = nil } })) {
+            ShareScreen(models: $0.models).appearanceChoice()
         }
         .task(id: input) {
             let catalog = catalog
@@ -69,6 +87,19 @@ struct ProgressTabView: View {
             }.value
             if !Task.isCancelled { stamps = result }
         }
+    }
+
+    /// Opens the share carousel; disabled while there is no card to share (no visits yet).
+    private func shareButton(snapshot: AwardsSnapshot?, visits: [String: Visit], home: String) -> some View {
+        let models = snapshot.map { ShareCardModels(snapshot: $0, visits: visits, catalog: catalog, home: home) }
+        let enabled = models.map { !$0.kinds.isEmpty } ?? false
+        return Button { shareModels = models } label: {
+            Image(systemName: "square.and.arrow.up").font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(enabled ? Theme.ink : Theme.slate.opacity(0.5)).frame(width: 44, height: 44)
+        }
+        .disabled(!enabled)
+        .accessibilityLabel("Share")
+        .accessibilityHint(enabled ? "Shares a card with your travels" : "Visit a place to share a card")
     }
 
     private var picker: some View {
@@ -98,7 +129,7 @@ struct ProgressTabView: View {
                 }
             }
             .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18))
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
         }
     }
 
@@ -119,7 +150,7 @@ struct ProgressTabView: View {
                 }
             }
             .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18))
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
         }
     }
 
@@ -127,14 +158,15 @@ struct ProgressTabView: View {
 
     @ViewBuilder
     private func stampsContent(visits: [String: Visit], home: String) -> some View {
-        let tone: PassportPaperTone = colorScheme == .dark ? .midnightBlue : .cream
+        // The stamps always sit on the light (cream) paper, in both appearances.
+        let tone: PassportPaperTone = .cream
         if let stamps {
             if stamps.isEmpty {
                 TabEmptyState(title: "No stamps yet", text: "Places you mark as visited get a stamp here.", symbol: "seal",
                               actionTitle: "Find places", action: openExplore)
             } else {
                 let side = sizeClass == .regular && dynamicTypeSize < .accessibility1 ? VisaStamp.largeSize : VisaStamp.standardSize
-                LazyVStack(alignment: .leading, spacing: 14) {
+                LazyVStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
                     ForEach(stamps) { section in
                         Text("\(Flag.emoji(section.code)) \(section.name)")
                             .font(.title3.weight(.bold)).foregroundStyle(tone.ink.opacity(0.8))
@@ -217,4 +249,13 @@ struct StampSection: Identifiable, Sendable {
             }
         }.map { StampSection(code: $0.0, name: catalog.profile(for: $0.0)?.name ?? $0.0, places: $0.1.map(\.0)) }
     }
+}
+
+/// Identifiable wrapper so the share carousel can be a `sheet(item:)`.
+private struct ShareSheetItem: Identifiable {
+    /// Constant: a new id on every body evaluation of the presenting view (any UserDefaults write re-evaluates it) would dismiss and
+    /// present the sheet again, so the whole share window would blink.
+    let id = "share"
+
+    let models: ShareCardModels
 }

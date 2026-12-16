@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Lazily loads the bundled `details.json` once and keeps it in memory.
+/// Lazily loads the bundled `details.sqlite` once and keeps it in memory.
 /// A missing or invalid file yields `nil` details; `loadError` is for debugging only.
 @MainActor
 @Observable
@@ -13,15 +13,19 @@ final class DetailsLoader {
     @ObservationIgnored private var loadTask: Task<DetailsCatalog?, Never>?
 
     func details(for placeID: String) async -> PlaceDetails? {
-        if let catalog { return catalog.details(for: placeID) }
+        await catalog()?.details(for: placeID)
+    }
+
+    /// The one shared, lazily opened catalog (nil when the file is missing or unreadable).
+    func catalog() async -> DetailsCatalog? {
+        if let catalog { return catalog }
         let task: Task<DetailsCatalog?, Never>
         if let loadTask {
             task = loadTask
         } else {
             task = Task.detached(priority: .userInitiated) { () -> DetailsCatalog? in
-                guard let url = Bundle.main.url(forResource: "details", withExtension: "json"),
-                      let data = try? Data(contentsOf: url) else { return nil }
-                return try? DetailsCatalog.decode(from: data)
+                guard let url = Bundle.main.url(forResource: "details", withExtension: "sqlite") else { return nil }
+                return try? DetailsCatalog(sqliteURL: url)
             }
             loadTask = task
         }
@@ -30,8 +34,8 @@ final class DetailsLoader {
             catalog = loaded
             loadError = nil
         } else if catalog == nil {
-            loadError = "details.json is missing or invalid"
+            loadError = "details.sqlite is missing or unreadable"
         }
-        return loaded?.details(for: placeID)
+        return loaded
     }
 }

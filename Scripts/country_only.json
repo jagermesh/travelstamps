@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "comment": "Places that stay featured on merit but are shown only when their own country is selected (never in the Global list): the restricted-access holy sites of Mecca and Medina. apply_opinions.py writes the optional boolean `countryOnly: true` on exactly these ids (absent = false) and removes it from every other place on each run. Russia is NOT handled here (code rule in the app). Proposal 2026-12-15, to be confirmed by the owner.",
+  "ids": [
+    ["wd:Q5806", "Mecca"],
+    ["wd:Q428858", "Al-Masjid Al-Haram"],
+    ["wd:Q216894", "Mount Arafat"],
+    ["wd:Q850602", "Hira (Jabal al-Nour cave)"],
+    ["wd:Q35484", "Medina"],
+    ["wd:Q486080", "Prophet's Mosque"],
+    ["wd:Q276569", "Quba Mosque"],
+    ["wd:Q2334553", "Masjid al-Qiblatain"]
+  ]
+}

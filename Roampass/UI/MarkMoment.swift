@@ -131,23 +131,30 @@ final class MarkMoment {
     nonisolated static func diff(before: AwardState, adding placeID: String, checkIn: Bool, catalog: Catalog, home: String,
                                  knownBefore: Set<String>? = nil, remembered: [RememberedCompletion] = [])
         -> (awards: [Award], earnedAfter: Set<String>, newlyCompleted: [RememberedCompletion]) {
-        func results(_ state: AwardState) -> [AwardSeriesResult] {
+        func visits(_ state: AwardState) -> [Visit] {
             let now = Date()
-            let visits = state.visited.map {
+            return state.visited.map {
                 Visit(id: UUID(), placeID: $0, visitedAt: now, note: "", inscription: "", stampSeed: 0, createdAt: now, updatedAt: now,
                       checkedInAt: state.checkedIn.contains($0) ? now : nil)
             }
-            return Awards.compute(visits: visits, catalog: catalog, homeCountry: home, remembered: remembered)
         }
         var next = before
         next.visited.insert(placeID)
         if checkIn { next.checkedIn.insert(placeID) }
-        let beforeIDs = knownBefore ?? Set(results(before).flatMap(\.earned).map(\.id))
-        let after = results(next)
+        let beforeIDs = knownBefore ?? Awards.earnedMedalIDs(visits: visits(before), catalog: catalog, homeCountry: home, remembered: remembered)
+        let nextVisits = visits(next)
+        let dated = Awards.datedVisits(nextVisits, catalog: catalog, homeCountry: home)
+        let after = Awards.compute(dated: dated, catalog: catalog, homeCountry: home, remembered: remembered)
+        let collections = Awards.collections(dated: dated, remembered: remembered).flatMap(\.earned)
         let known = Set(remembered.map(\.id))
-        let fresh = after.flatMap(\.earned).filter { $0.isCompletion && !known.contains($0.id) }
+        let fresh = (after.flatMap(\.earned) + collections).filter { $0.isCompletion && !known.contains($0.id) }
             .compactMap { a in a.earnedAt.map { RememberedCompletion(id: a.id, date: $0) } }
-        return (newlyEarned(before: beforeIDs, after: after), Set(after.flatMap(\.earned).map(\.id)), fresh)
+        // Ladder medals first, then collection completions, then collection items (a cross-border place can earn several).
+        var awards = newlyEarned(before: beforeIDs, after: after, limit: .max)
+        awards += collections.filter { $0.isCompletion && !beforeIDs.contains($0.id) }
+        awards += collections.filter { !$0.isCompletion && !beforeIDs.contains($0.id) }
+        let ids = Set(after.flatMap(\.earned).map(\.id)).union(collections.map(\.id))
+        return (Array(awards.prefix(3)), ids, fresh)
     }
 
     nonisolated static func newAwards(before visitedBefore: Set<String>, adding placeID: String, catalog: Catalog, home: String) -> [Award] {
@@ -247,6 +254,17 @@ final class MarkMoment {
     }
 }
 
+extension View {
+    /// The one place every screen shows milestone notices: a top overlay below the status bar, above all of the screen's content
+    /// (hero buttons included), not scrolling with the page. Sheets and screens that are presented separately apply it themselves.
+    func milestoneBanners(_ moment: MarkMoment, topInset: CGFloat = 0) -> some View {
+        overlay(alignment: .top) {
+            MilestoneBanners(moment: moment).padding(.top, topInset).zIndex(1000)
+                .accessibilitySortPriority(1000)
+        }
+    }
+}
+
 /// Notices that drop in from the top edge, one at a time: a soft card for short milestones, a medal card for awards.
 /// Tap or swipe up dismisses.
 struct MilestoneBanners: View {
@@ -254,6 +272,7 @@ struct MilestoneBanners: View {
     var edge: Edge = .top
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
+    @Environment(AppRouter.self) private var router: AppRouter?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Card height and icon circle follow Dynamic Type (60 and 40 pt at the default size).
     @ScaledMetric(relativeTo: .body) private var cardHeight: CGFloat = 60
@@ -267,8 +286,13 @@ struct MilestoneBanners: View {
                     // Announced on appearance; reachable (to dismiss) only when VoiceOver is running.
                     .accessibilityHidden(!UIAccessibility.isVoiceOverRunning)
                     .accessibilityElement(children: .combine)
-                    .accessibilityHint("Double tap to dismiss")
+                    .accessibilityHint(banner.award != nil && router != nil ? "Opens Awards & Progress" : "Double tap to dismiss")
                     .accessibilityAddTraits(.isButton)
+                    // A badge notice opens Awards on that badge; every other notice just dismisses. A swipe up never navigates.
+                    .onTapGesture {
+                        if let award = banner.award, let router { router.showAward(award) }
+                        moment.dismissBanners()
+                    }
                     .transition(reduceMotion ? .opacity : .move(edge: edge).combined(with: .opacity))
             }
         }
@@ -285,15 +309,15 @@ struct MilestoneBanners: View {
             })
     }
 
-    /// The one notice for every kind (frosted glass): a 40 pt circle at the left with a tinted fill holding the symbol (the
+    /// The one notice for every kind (a warm cream / raised surface card): a 40 pt circle at the left with a tinted fill holding the symbol (the
     /// badge symbol in its series tint for awards, mappin / flag.fill / location.fill in the accent colour for milestones),
     /// then a bold title and one secondary line, each on one line. One fixed height for all kinds, so the queue never jumps;
-    /// at accessibility sizes every kind grows the same way (text wraps, the card gets taller). No border.
+    /// at accessibility sizes every kind grows the same way (text wraps, the card gets taller).
     private func card(_ b: MilestoneBanner) -> some View {
         let large = dynamicTypeSize >= .accessibility1
         let tint = b.award != nil ? b.tint : Theme.accent
         return HStack(spacing: 12) {
-            Image(systemName: b.icon)
+            SymbolIcon(b.icon)
                 .font(.system(size: iconSize * 0.43, weight: .semibold)).foregroundStyle(tint)
                 .frame(width: iconSize, height: iconSize).background(tint.opacity(0.2), in: Circle())
                 .accessibilityHidden(true)
@@ -307,9 +331,15 @@ struct MilestoneBanners: View {
         }
         .padding(.horizontal, 14).padding(.vertical, 10)
         .frame(maxWidth: .infinity, minHeight: cardHeight, maxHeight: large ? nil : cardHeight, alignment: .leading)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(Self.noticeFill, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Self.noticeBorder, lineWidth: 0.7))
+        .shadow(color: .black.opacity(0.10), radius: 8, x: 0, y: 3)
     }
 
+    /// The notice surface: a very light warm cream in light mode (clearly apart from the white cards and the blue-grey screen),
+    /// a raised blue-grey surface a step lighter than the dark screen in dark mode. Local to this view (not an art token).
+    private static let noticeFill = Color(light: 0xF4EBDC, dark: 0x1D2838)
+    private static let noticeBorder = Color(light: 0xE2D4BD, dark: 0x2F3E54)
 }
 
 /// A real passport stamp (same look as the Passport pages) pressing onto a picture.

@@ -9,7 +9,7 @@ struct ScreenTitle: View {
     static let bottomPadding: CGFloat = 12
     static let contentTop: CGFloat = 4
     let title: String
-    /// Extra round controls placed before the settings gear (Explore's map toggle).
+    /// Extra round controls at the right (Explore's check-in and map toggle).
     var trailing: AnyView? = nil
     /// No canvas strip behind the title (a full-screen background shows through).
     var plain = false
@@ -27,7 +27,6 @@ struct ScreenTitle: View {
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
             trailing
-            SettingsButton()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Self.horizontalPadding)
@@ -101,14 +100,14 @@ struct PagedPlaceGrid: View {
 private struct OpenSettingsKey: EnvironmentKey { static let defaultValue: () -> Void = {} }
 
 extension EnvironmentValues {
-    /// Presents the Settings sheet (owned by `MainTabs`).
+    /// Switches to the Settings tab (owned by `MainTabs`).
     var openSettings: () -> Void {
         get { self[OpenSettingsKey.self] }
         set { self[OpenSettingsKey.self] = newValue }
     }
 }
 
-/// Round blurred 44 pt button used for the corner controls (settings, locate me).
+/// Round blurred 44 pt button used for the corner controls (check-in, map toggle, locate me).
 struct CircleIconButton: View {
     let systemImage: String
     let label: String
@@ -128,14 +127,5 @@ struct CircleIconButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
-    }
-}
-
-/// The gear that opens Settings; one component for every tab.
-struct SettingsButton: View {
-    var onMap = false
-    @Environment(\.openSettings) private var openSettings
-    var body: some View {
-        CircleIconButton(systemImage: "gearshape", label: "Settings", onMap: onMap) { openSettings() }
     }
 }

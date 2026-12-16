@@ -18,11 +18,11 @@ struct MuseumsTests {
         #expect(Interest.museums.rawValue == "museums" && PlaceGroup.museums.rawValue == "museums")
         #expect(PlaceGroup.museums.interest == .museums)
         let all = Interest.allCases
-        #expect(all.count == 17 && all[all.count - 5] == .zoosAndGardens && all[all.count - 4] == .museums && all[all.count - 3] == .lakes && all[all.count - 2] == .unesco && all.last == .regionalCities)
+        #expect(all.count == 19 && all[all.count - 7] == .zoosAndGardens && all[all.count - 6] == .museums && all[all.count - 5] == .lakes && all[all.count - 4] == .waterfalls && all[all.count - 3] == .unesco && all[all.count - 2] == .filmLocations && all.last == .regionalCities)
         let groups = PlaceGroup.allCases
-        #expect(groups.count == 22 && groups[groups.count - 5] == .zoosAndGardens && groups[groups.count - 4] == .museums && groups[groups.count - 3] == .lakes && groups[groups.count - 2] == .unesco && groups.last == .regionalCities)
-        #expect(Interest.awardInterests.count == 16 && Interest.awardInterests.contains(.museums))
-        #expect(PlaceGroup.curiosityGroups.count == 21 && PlaceGroup.curiosityGroups.contains(.museums))
+        #expect(groups.count == 24 && groups[groups.count - 7] == .zoosAndGardens && groups[groups.count - 6] == .museums && groups[groups.count - 5] == .lakes && groups[groups.count - 4] == .waterfalls && groups[groups.count - 3] == .unesco && groups[groups.count - 2] == .filmLocations && groups.last == .regionalCities)
+        #expect(Interest.awardInterests.count == 18 && Interest.awardInterests.contains(.museums))
+        #expect(PlaceGroup.curiosityGroups.count == 23 && PlaceGroup.curiosityGroups.contains(.museums))
         #expect(PlaceGroup.groups(enabling: [.museums, .regionalCities]) == PlaceGroup.baseGroups + [.museums, .regionalCities])
     }
 
@@ -117,10 +117,10 @@ struct MuseumsTests {
         let c = try I.catalog(specs)
         let withoutMuseum = ids.filter { $0 != "i_museums" }.enumerated().map { A.visit($0.element, day: Double($0.offset + 1)) }
         let s = try A.series(Awards.compute(visits: withoutMuseum, catalog: c, homeCountry: "US"), .curiosity)
-        #expect(s.earned.isEmpty && s.next?.progress == Award.Progress(current: 20, target: 21))
+        #expect(s.earned.isEmpty && s.next?.progress == Award.Progress(current: 22, target: 23))
         let all = try A.series(Awards.compute(visits: withoutMuseum + [A.visit("i_museums", day: 40)], catalog: c, homeCountry: "US"), .curiosity)
         #expect(all.earned.map(\.id) == ["curiosity.all"] && all.earned.first?.earnedAt == A.date(40))
-        #expect(all.earned.first?.progress == Award.Progress(current: 21, target: 21))
+        #expect(all.earned.first?.progress == Award.Progress(current: 23, target: 23))
     }
 
     @Test func theMuseumsRingFollowsTheGenericInterestRules() throws {
@@ -138,14 +138,14 @@ struct MuseumsTests {
         let museumSubtype = c.places.filter { !$0.retired && $0.subtype == "museum" }
         #expect(museumSubtype.allSatisfy { $0.kind == .landmark && $0.interests.contains(.museums) }, "every museum-subtype place carries the tag")
         let r = Awards.compute(visits: [], catalog: c, homeCountry: "US")
-        #expect(r.filter { $0.series == .interest }.count == 16)
+        #expect(r.filter { $0.series == .interest }.count == 18)
     }
 
-    /// Expected RED until the catalog rebuild adds museums.
+    /// Final catalog: 730 tagged museums.
     @Test func realCatalogHasMuseums() throws {
         let c = try CatalogDataTests.load()
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.museums) }
-        #expect((300...1_200).contains(tagged.count), "places tagged museums: \(tagged.count)")
+        #expect((650...810).contains(tagged.count), "places tagged museums: \(tagged.count)")   // measured 730
         let bySubtype = c.places.filter { !$0.retired && $0.subtype == "museum" }
         #expect(!bySubtype.isEmpty && bySubtype.allSatisfy { $0.interests.contains(.museums) }, "museum-subtype places: \(bySubtype.count)")
     }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Self-check for the stage 1 rating prototype: schema, ranges, NaN, monotonic sanity, determinism (two runs).
 
-    python3 Scripts/rating/selfcheck.py --catalog <catalog.json> --details <details.json>
+    python3 Scripts/rating/selfcheck.py --catalog <catalog.json> --details <details.sqlite>
 Exit code 0 = all checks passed.
 """
 import argparse
@@ -43,8 +43,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalog", default=lib.DEFAULT_CATALOG)
     ap.add_argument("--details", default=lib.DEFAULT_DETAILS)
-    ap.add_argument("--ratings-dir", default=lib.RATINGS)
+    ap.add_argument("--ratings-dir", default=None)
+    ap.add_argument("--pageviews", choices=["off", "on"], default="off")
+    ap.add_argument("--pageviews-file", default=os.path.join(lib.RATINGS, "pageviews.json"))
+    ap.add_argument("--titles", default=os.path.join(lib.RATINGS, "titles_pageviews_run.json"))
+    ap.add_argument("--country-langs", default=os.path.join(lib.RATINGS, "country_langs.json"))
+    ap.add_argument("--reference", default=None)
     args = ap.parse_args()
+    pv_on = args.pageviews == "on"
+    if args.ratings_dir is None:
+        args.ratings_dir = os.path.join(lib.RATINGS, "pv") if pv_on else lib.RATINGS
+    if args.reference is None:
+        args.reference = os.path.join(lib.RATINGS, "reference_pv_v1.json") if pv_on else lib.REFERENCE_PATH
+    pvflags = ["--pageviews", "on", "--pageviews-file", args.pageviews_file, "--titles", args.titles,
+               "--country-langs", args.country_langs] if pv_on else []
 
     rpath = os.path.join(args.ratings_dir, "ratings.json")
     bpath = os.path.join(args.ratings_dir, "breakdown.json")
@@ -105,12 +117,14 @@ def main():
     check("floors honoured, low-confidence cap honoured", not viol, str(viol[:5]))
 
     # monotonic sanity on the computation functions (more signal never lowers a known component or the raw score)
-    ref = cr.Ref(lib.load_json(lib.REFERENCE_PATH))
+    ref = cr.Ref(lib.load_json(args.reference))
     sigfile = lib.load_json(lib.SIGNALS_PATH)
-    details = lib.load_json(args.details)["details"]
+    details = lib.load_details(args.details)
     plist = sorted(cat["places"], key=lambda p: p["id"])
     snap_year = int(sigfile["meta"]["snapshotDate"][:4])
     inputs = cr.build_inputs(plist, details, sigfile["signals"], snap_year, cr.ski_curated())
+    if pv_on:
+        cr.attach_pv(inputs, plist, cr.load_pageviews(args.pageviews_file, args.titles, args.country_langs), ref)
     mono_bad, tested = [], 0
     for p in plist[::7]:
         x = inputs[p["id"]]
@@ -171,7 +185,7 @@ def main():
     with tempfile.TemporaryDirectory() as d1, tempfile.TemporaryDirectory() as d2:
         for d in (d1, d2):
             subprocess.run([sys.executable, os.path.join(lib.HERE, "compute_ratings.py"), "--catalog", args.catalog,
-                            "--details", args.details, "--out-dir", d], check=True, stdout=subprocess.DEVNULL,
+                            "--details", args.details, "--out-dir", d, "--reference", args.reference] + pvflags, check=True, stdout=subprocess.DEVNULL,
                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
             hashes.append((sha(os.path.join(d, "ratings.json")), sha(os.path.join(d, "breakdown.json"))))
     check("determinism: two fresh runs are byte-identical", hashes[0] == hashes[1], str(hashes))

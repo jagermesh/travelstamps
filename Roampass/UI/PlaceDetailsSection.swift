@@ -4,7 +4,7 @@ import SwiftUI
 /// with no details at all the view renders nothing.
 struct PlaceDetailsSection: View {
     /// The parent interleaves its own cards (visit, location) with these pieces.
-    enum Piece: CaseIterable { case about, facts, contact, sources }
+    enum Piece: CaseIterable { case about, facts, films, contact, sources }
 
     let piece: Piece
     let place: Place
@@ -31,12 +31,14 @@ struct PlaceDetailsSection: View {
                 let facts = factRows(details)
                 let hours = details.hours ?? [], fees = details.fees ?? []
                 if !facts.isEmpty || !hours.isEmpty || !fees.isEmpty {
-                    VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
                         if !facts.isEmpty { factsCard(facts) }
                         if !hours.isEmpty { hoursCard(hours) }
                         if !fees.isEmpty { feesCard(fees) }
                     }
                 }
+            case .films:
+                if let films = details.filmTitles?.filter({ clean($0.title) != nil }), !films.isEmpty { filmsCard(Array(films.prefix(6))) }
             case .contact:
                 EmptyView()
             case .sources:
@@ -95,14 +97,7 @@ struct PlaceDetailsSection: View {
     // MARK: Cards
 
     private func card<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(Theme.rounded(.subheadline, weight: .bold)).foregroundStyle(Theme.slate)
-                .accessibilityAddTraits(.isHeader)
-            content()
-        }
-        .foregroundStyle(Theme.ink)
-        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        SectionCard(title: title) { content() }
     }
 
     private func aboutCard(_ d: PlaceDetails, full: String) -> some View {
@@ -180,6 +175,25 @@ struct PlaceDetailsSection: View {
         }
     }
 
+    /// Titles as plain text; a title with an IMDb id also gets an "IMDb" link that opens in the browser.
+    private func filmsCard(_ films: [FilmTitle]) -> some View {
+        card("Film locations") {
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(Array(films.enumerated()), id: \.offset) { _, film in
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Text(clean(film.title) ?? "").font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(Theme.ink)
+                        Spacer(minLength: 12)
+                        if let link = film.imdbURL {
+                            Link("IMDb", destination: link)
+                                .font(Theme.rounded(.footnote, weight: .semibold)).foregroundStyle(accent)
+                                .accessibilityLabel("\(film.title) on IMDb")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private func feesCard(_ fees: [FeeEntry]) -> some View {
         card("Fees") {
             VStack(alignment: .leading, spacing: 10) {
@@ -210,7 +224,7 @@ struct PlaceDetailsSection: View {
         let search = googleSearchURL
         let others = hasOtherContact(d)
         if site != nil || search != nil || others {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
                 let buttons = webButtons(site: site, search: search)
                 if dynamicTypeSize.isAccessibilitySize {
                     VStack(spacing: PlaceActionMetrics.spacing) { buttons }
@@ -229,7 +243,7 @@ struct PlaceDetailsSection: View {
                           label: "Open official website of \(place.name)", hint: "Opens in your browser")
         }
         if let search {
-            websiteButton(search, title: "Search on Google", symbol: "magnifyingglass",
+            websiteButton(search, title: "Google search", symbol: "magnifyingglass",
                           label: "Search for \(place.name) on Google", hint: "Opens in your browser")
         }
     }

@@ -2,21 +2,25 @@ import Testing
 import Foundation
 @testable import RoampassCore
 
-/// Validates the bundled details file as data. Expected path: Roampass/Resources/details.json
-/// (built by Scripts/build_details.py from Wikidata CC0 and English Wikipedia intros CC BY-SA 4.0;
-/// loaded by path relative to the package root, not via Bundle).
+/// Validates the bundled details database as data. Expected path: Roampass/Resources/details.sqlite
+/// (schema 1, see DetailsSQLiteTests; built from Wikidata CC0 and English Wikipedia intros CC BY-SA 4.0;
+/// loaded by path relative to the package root, not via Bundle). details.sqlite is the single source: nothing here reads details.json.
 struct DetailsDataTests {
-    static let fileURL: URL = URL(fileURLWithPath: #filePath)
+    static let packageRoot: URL = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent()  // RoampassCoreTests
         .deletingLastPathComponent()  // Tests
         .deletingLastPathComponent()  // package root
-        .appendingPathComponent("Roampass/Resources/details.json")
+    static let sqliteURL: URL = packageRoot.appendingPathComponent("Roampass/Resources/details.sqlite")
+    static var fileURL: URL { sqliteURL }
 
-    private struct Root: Decodable { let details: [String: PlaceDetails] }
-
-    /// All records keyed by place ID (the catalog type does not expose its keys).
+    /// All records keyed by place ID, read from the SQLite file (a malformed row fails the test that asks for them).
     static func records() throws -> [String: PlaceDetails] {
-        try JSONDecoder().decode(Root.self, from: Data(contentsOf: fileURL)).details
+        let catalog = try DetailsCatalog(sqliteURL: sqliteURL)
+        var out: [String: PlaceDetails] = [:]
+        var malformed: [String] = []
+        catalog.forEachRecord { id, d in if let d { out[id] = d } else { malformed.append(id) } }
+        try #require(malformed.isEmpty, "malformed rows: \(malformed.prefix(5))")
+        return out
     }
 
     static func summaries() throws -> [(id: String, text: String, d: PlaceDetails)] {
@@ -28,17 +32,19 @@ struct DetailsDataTests {
 
     // MARK: file and structure
 
-    @Test func fileExistsAndIsUnder15MB() throws {
-        let attrs = try FileManager.default.attributesOfItem(atPath: Self.fileURL.path)
+    /// Replaces fileExistsAndIsUnder15MB (the 15 MiB limit was for details.json). Measured 17,514,496 bytes (page_size 8192, 20,244 rows);
+    /// the bounds leave room for the catalog to grow or shrink by about a third.
+    @Test func sqliteFileExistsAndHasAReasonableSize() throws {
+        let attrs = try FileManager.default.attributesOfItem(atPath: Self.sqliteURL.path)
         let size = try #require(attrs[.size] as? Int)
-        #expect(size > 0)
-        #expect(size < 15 * 1024 * 1024)
+        #expect(size > 12_000_000, "details.sqlite size \(size)")
+        #expect(size < 24_000_000, "details.sqlite size \(size)")
     }
 
-    @Test func fileDecodesWithDetailsCatalogDecode() throws {
-        let cat = try DetailsCatalog.decode(from: Data(contentsOf: Self.fileURL))
+    @Test func fileOpensWithDetailsCatalogSQLiteInit() throws {
+        let cat = try DetailsCatalog(sqliteURL: Self.sqliteURL)
         let ids = try Self.records().keys
-        #expect(!ids.isEmpty)
+        #expect(!ids.isEmpty && cat.count == ids.count)
         for id in ids.prefix(50) { #expect(cat.details(for: id) != nil) }
     }
 
@@ -49,6 +55,18 @@ struct DetailsDataTests {
     }
 
     // MARK: coverage thresholds
+
+    /// 20,508 records before the four owner landmarks, 20,512 after (Chichen Itza, Persepolis, Teotihuacan, Hagia Sophia), each
+    /// with Wikidata (CC0 1.0) and Wikipedia (CC BY-SA) sources. Expected RED until the catalog developer reports done.
+    @Test func theFourNewOwnerLandmarksHaveDetailsWithWikidataAndWikipediaSources() throws {
+        let recs = try Self.records()
+        #expect(recs.count == 20_512, "records = \(recs.count)")
+        for (id, name) in [("wd:Q5859", "Chichen Itza"), ("wd:Q129072", "Persepolis"), ("wd:Q172613", "Teotihuacan"), ("wd:Q12506", "Hagia Sophia")] {
+            let d = try #require(recs[id], "\(name) \(id) has no details record")
+            #expect(d.sources.contains { $0.name == "Wikidata" && $0.license == "CC0 1.0" }, "\(name): sources \(d.sources.map(\.name))")
+            #expect(d.sources.contains { $0.name.contains("Wikipedia") && $0.license == "CC BY-SA 4.0" }, "\(name): sources \(d.sources.map(\.name))")
+        }
+    }
 
     @Test func atLeast4000PlacesHaveDetails() throws {
         let n = try Self.records().count
@@ -100,8 +118,10 @@ struct DetailsDataTests {
 
     // MARK: summary text
 
-    @Test func summariesAreAtMost1200Characters() throws {
-        let bad = try Self.summaries().filter { $0.text.count > 1200 }.map(\.id)
+    /// Was summariesAreAtMost1200Characters (the old 450-character cut). Summaries are full Wikipedia lead text now; the ceiling is
+    /// a sanity bound over the measured maximum of 1,359 characters (p99 877, 143 over 900, 10 over 1,200).
+    @Test func summariesAreAtMost1500Characters() throws {
+        let bad = try Self.summaries().filter { $0.text.count > 1500 }.map(\.id)
         #expect(bad.isEmpty, "too long (\(bad.count)): \(bad.prefix(8))")
     }
 

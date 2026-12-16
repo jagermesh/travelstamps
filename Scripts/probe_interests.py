@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PROBE ONLY (does not touch catalog.json / details.json): measure what Wikidata (CC0) offers for the optional
+"""PROBE ONLY (does not touch catalog.json / details.sqlite): measure what Wikidata (CC0) offers for the optional
 interests Mountains, Dive sites and Caves. Reuses the query cache and pacing of build_catalog.py.
 Usage: python3 Scripts/probe_interests.py [mountains|dive|caves|famous|all]  -> report on stdout, data in
 $PROBE_OUT (default Scripts/.cache/probe_interests.json)."""

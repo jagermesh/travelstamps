@@ -11,14 +11,14 @@ enum PlaceGroup: String, CaseIterable, Codable, Sendable {
     case nationalParks, stateAndRegionalParks, natureReserves, historicSites, landmarks
     // Interest groups: only present while the matching `Interest` is enabled.
     case lighthouses, castles, mountains, diveSites, caves, capitals, cities,
-         beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens, museums, lakes, unesco
+         beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens, museums, lakes, waterfalls, unesco, filmLocations
     /// Regional capitals and large cities: a browsing layer only (off by default, no awards, not part of Curiosity).
     case regionalCities
 
-    /// The interest behind an interest group; nil for the six base groups.
+    /// The interest behind an interest group; nil for the five base groups.
     var interest: Interest? { Interest(rawValue: rawValue) }
 
-    /// The 21 groups Curiosity asks for: the five base groups and the groups of the 16 award interests (not `regionalCities`).
+    /// The 23 groups Curiosity asks for: the five base groups and the groups of the 18 award interests (not `regionalCities`).
     static let curiosityGroups: [PlaceGroup] = baseGroups + Interest.awardInterests.compactMap { PlaceGroup(rawValue: $0.rawValue) }
 
     static let baseGroups: [PlaceGroup] = [.nationalParks, .stateAndRegionalParks, .natureReserves,
@@ -37,14 +37,14 @@ enum PlaceGroup: String, CaseIterable, Codable, Sendable {
 }
 
 /// An optional topic (JSON `interest`) whose places are shown only when the user turns it on. Every interest is off by
-/// default; a place with an interest is still listed in its base group while the interest is off, if it is featured.
+/// default except Iconic cities (`AppSettings.defaultGroups`). A place with an interest is still listed in its base group while the interest is off, if it is featured.
 enum Interest: String, CaseIterable, Codable, Sendable {
     case lighthouses, castles, mountains, diveSites, caves, capitals, cities,
-         beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens, museums, lakes, unesco
+         beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens, museums, lakes, waterfalls, unesco, filmLocations
     /// UI title "Cities": regional capitals and large cities. Default off; no award series.
     case regionalCities
 
-    /// The 16 interests with award series (every case but `regionalCities`).
+    /// The 18 interests with award series (every case but `regionalCities`).
     static let awardInterests: [Interest] = allCases.filter { $0 != .regionalCities }
 }
 
@@ -132,13 +132,30 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
     let regions: [String]
     /// Region name -> uppercased ISO country code (JSON `regionCountries`); empty when absent, partial or malformed.
     let regionCountries: [String: String]
-    /// Shown in browse lists and counted in progress totals (JSON `feat`; absent = true).
-    let isFeatured: Bool
+    /// The old featured flag (JSON `feat`; absent = true). Kept for reference and legacy catalogs.
+    let oldFeatured: Bool
+    /// The AI featured flag (JSON `ai_featured`) when the catalog has a valid one.
+    let aiFeatured: Bool?
+    /// The AI rating (`ai_rating`), nil when absent or not a number.
+    let aiRating: Double?
+    /// The AI confidence (`ai_confidence`), nil when absent, not a number or outside 0...1.
+    let aiConfidence: Double?
+    /// The AI asks for a human review (`ai_review` is true); false when absent or malformed.
+    let needsReview: Bool
+    /// The single flag every screen uses: shown in browse lists and counted in progress totals. It is the AI flag
+    /// (`ai_featured`) when the catalog has one, else the old `feat` (absent = true). Visits never depend on it.
+    var isFeatured: Bool { aiFeatured ?? oldFeatured }
     /// Popularity score from the catalog (`pop`); 0 when absent.
     let popularity: Int
+    /// Optional catalog flag `countryOnly` (absent or malformed = false): the place is listed only in its own country's scope.
+    let countryOnly: Bool
+    /// Titles of well-known films and series shot here (JSON `films`, popularity order, up to 6); blank titles are dropped.
+    let films: [String]
     /// Optional topics of the place (JSON `interests` array; the legacy single `interest` key is accepted when `interests`
     /// is missing): canonical `Interest` order, no duplicates, unknown or malformed values dropped.
     let interests: [Interest]
+    /// What the two AI models think of the place (JSON `ai`); both nil when absent or malformed. Data only.
+    let opinions: PlaceOpinions
     /// The first interest, for callers that only need one.
     var interest: Interest? { interests.first }
 
@@ -146,7 +163,16 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
          biome: Biome, latitude: Double, longitude: Double, retired: Bool = false,
          region: String? = nil, popularity: Int = 0,
          regions: [String] = [], isFeatured: Bool = true, interest: Interest? = nil, interests: [Interest] = [],
-         regionCountries: [String: String] = [:]) {
+         regionCountries: [String: String] = [:], opinions: PlaceOpinions = PlaceOpinions(),
+         aiFeatured: Bool? = nil, aiRating: Double? = nil, aiConfidence: Double? = nil, needsReview: Bool = false,
+         countryOnly: Bool = false, films: [String] = []) {
+        self.countryOnly = countryOnly
+        self.films = Place.cleanFilms(films)
+        self.aiFeatured = aiFeatured
+        self.aiRating = aiRating
+        self.aiConfidence = aiConfidence.flatMap { (0...1).contains($0) ? $0 : nil }
+        self.needsReview = needsReview
+        self.opinions = opinions
         self.id = id
         self.name = name
         self.countryCodes = countryCodes
@@ -159,15 +185,17 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         self.region = region
         self.regions = regions
         self.regionCountries = regionCountries.mapValues { $0.uppercased() }
-        self.isFeatured = isFeatured
+        self.oldFeatured = isFeatured
         self.popularity = popularity
         self.interests = Place.canonical(interests + (interest.map { [$0] } ?? []))
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, name, countryCodes, kind, subtype, biome, latitude, longitude, retired, region, regions, regionCountries
-        case isFeatured = "feat"
-        case interest, interests
+        case oldFeatured = "feat"
+        case aiFeatured = "ai_featured", aiRating = "ai_rating", aiConfidence = "ai_confidence", needsReview = "ai_review"
+        case interest, interests, countryOnly, films
+        case opinions = "ai"
         case popularity = "pop"
     }
 
@@ -186,8 +214,15 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         regions = try c.decodeIfPresent([String].self, forKey: .regions) ?? []
         regionCountries = (((try? c.decodeIfPresent([String: String].self, forKey: .regionCountries)) ?? nil) ?? [:])
             .mapValues { $0.uppercased() }
-        isFeatured = try c.decodeIfPresent(Bool.self, forKey: .isFeatured) ?? true
+        oldFeatured = try c.decodeIfPresent(Bool.self, forKey: .oldFeatured) ?? true
+        aiFeatured = ((try? c.decodeIfPresent(Bool.self, forKey: .aiFeatured)) ?? nil)
+        aiRating = ((try? c.decodeIfPresent(Double.self, forKey: .aiRating)) ?? nil)
+        aiConfidence = ((try? c.decodeIfPresent(Double.self, forKey: .aiConfidence)) ?? nil).flatMap { (0...1).contains($0) ? $0 : nil }
+        needsReview = ((try? c.decodeIfPresent(Bool.self, forKey: .needsReview)) ?? nil) ?? false
         popularity = try c.decodeIfPresent(Int.self, forKey: .popularity) ?? 0
+        countryOnly = ((try? c.decodeIfPresent(Bool.self, forKey: .countryOnly)) ?? nil) ?? false
+        films = Place.cleanFilms(((try? c.decode([LenientString].self, forKey: .films)) ?? []).compactMap(\.value))
+        opinions = c.contains(.opinions) ? ((try? c.decode(PlaceOpinions.self, forKey: .opinions)) ?? PlaceOpinions()) : PlaceOpinions()
         if c.contains(.interests) {
             let raw = (try? c.decode([String].self, forKey: .interests)) ?? []
             interests = Place.canonical(raw.compactMap(Interest.init(rawValue:)))
@@ -250,9 +285,36 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         if !regions.isEmpty { try c.encode(regions, forKey: .regions) }
         if !regionCountries.isEmpty { try c.encode(regionCountries, forKey: .regionCountries) }
         try c.encode(popularity, forKey: .popularity)
-        if !isFeatured { try c.encode(false, forKey: .isFeatured) }
+        if !oldFeatured { try c.encode(false, forKey: .oldFeatured) }
+        try c.encodeIfPresent(aiFeatured, forKey: .aiFeatured)
+        try c.encodeIfPresent(aiRating, forKey: .aiRating)
+        try c.encodeIfPresent(aiConfidence, forKey: .aiConfidence)
+        if needsReview { try c.encode(true, forKey: .needsReview) }
         if !interests.isEmpty { try c.encode(interests.map(\.rawValue), forKey: .interests) }
+        if !opinions.isEmpty { try c.encode(opinions, forKey: .opinions) }
+        if countryOnly { try c.encode(true, forKey: .countryOnly) }
+        if !films.isEmpty { try c.encode(films, forKey: .films) }
     }
+
+    /// A string array element that decodes to nil for anything that is not a string.
+    private struct LenientString: Decodable {
+        let value: String?
+        init(from decoder: Decoder) throws { value = try? decoder.singleValueContainer().decode(String.self) }
+    }
+
+    /// Trimmed titles, blanks dropped.
+    private static func cleanFilms(_ raw: [String]) -> [String] {
+        raw.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+    }
+
+    /// Countries whose places never appear in Global browse surfaces (listed normally in their own country's scope).
+    static let globallyHiddenCountries: Set<String> = ["RU"]
+
+    /// The catalog flag, or any country code in `globallyHiddenCountries`.
+    var isCountryOnly: Bool { countryOnly || !Set(countryCodes).isDisjoint(with: Place.globallyHiddenCountries) }
+
+    /// The one scope rule: a country-only place is hidden in Global and shown in Home when it lists the home country.
+    func isHidden(in scope: Scope) -> Bool { scope == .global && isCountryOnly }
 }
 
 /// Per-country labels from the catalog.

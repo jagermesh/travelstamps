@@ -1,5 +1,7 @@
 # Explore ranking, category and named artwork audit
 
+Historical: describes the old feat algorithm; the app now uses ai_featured.
+
 **Status: refreshed after featured pass, 2026-12-14.** The catalog agent was rebuilding the catalog concurrently. The absence of `feat: false` in the initial snapshot was an expected intermediate build state, not a defect. The CSV and coverage numbers have now been refreshed against the featured-marked snapshot. This report does not change Core, catalog IDs, data, or classification.
 
 ## Executive finding
@@ -54,7 +56,7 @@ Refreshed snapshot after featured pass: 19,474 active places (7,748 featured), 2
 | Sightseeing/heritage | Stonehenge, Acropolis of Athens, Chillon Castle, Kew Gardens, L’Anse aux Meadows. Check related named artworks before generating duplicate sites (Giza pyramid complex vs Great Pyramid; Angkor vs Angkor Wat; serial UNESCO properties vs individual components). |
 | Entertainment, beaches and zoos | Disneyland, Walt Disney World Resort, Bronx Zoo, San Diego Zoo, London Zoo, Coney Island, Siesta Key. No brand logos or copyrighted character artwork. |
 
-Do not generate Mecca (owner preference). Some artwork proposals may already be underway in a separate batch; recheck the master and plan before requesting generation. Prioritize visually specific subjects rather than names that merely rank high.
+Mecca and Al-Masjid Al-Haram may be drawn like any other place (the earlier "do not generate Mecca (owner preference)" note had no owner statement behind it; removed 2026-12-15). Some artwork proposals may already be underway in a separate batch; recheck the master and plan before requesting generation. Prioritize visually specific subjects rather than names that merely rank high.
 
 ## Recommendations for catalog / Core agents
 

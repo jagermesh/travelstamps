@@ -52,6 +52,26 @@ public struct FeeEntry: Codable, Equatable, Sendable {
     }
 }
 
+/// A film or series shot at a place: the title, its Wikidata item and, when known, its IMDb id (`tt` plus 7 to 9 digits).
+public struct FilmTitle: Codable, Equatable, Sendable {
+    public let title: String
+    public let qid: String?
+    public let imdb: String?
+
+    public init(title: String, qid: String? = nil, imdb: String? = nil) {
+        self.title = title
+        self.qid = qid
+        self.imdb = imdb
+    }
+
+    /// The IMDb page of the title; nil without a well-formed id (`^tt\d{7,9}$`).
+    public var imdbURL: URL? {
+        guard let imdb, imdb.hasPrefix("tt"), (9...11).contains(imdb.count), imdb.dropFirst(2).allSatisfy({ $0.isASCII && $0.isNumber })
+        else { return nil }
+        return URL(string: "https://www.imdb.com/title/\(imdb)/")
+    }
+}
+
 /// Extra, optional information about one place. Read-only, bundled.
 public struct PlaceDetails: Codable, Equatable, Sendable {
     public var summary: String?
@@ -69,6 +89,8 @@ public struct PlaceDetails: Codable, Equatable, Sendable {
     public var address: String?
     public var hours: [DetailEntry]?
     public var fees: [FeeEntry]?
+    /// Films and series shot here (catalog agent's `filmTitles`), popularity order; the app shows at most 6.
+    public var filmTitles: [FilmTitle]?
     public var sources: [Attribution]
 
     private static func present(_ s: String?) -> Bool {
@@ -85,6 +107,7 @@ public struct PlaceDetails: Codable, Equatable, Sendable {
             || annualVisitors != nil || unescoYear != nil { return true }
         if let hours, !hours.isEmpty { return true }
         if let fees, !fees.isEmpty { return true }
+        if let filmTitles, !filmTitles.isEmpty { return true }
         return false
     }
 

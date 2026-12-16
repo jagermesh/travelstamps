@@ -2,8 +2,9 @@ import Testing
 import Foundation
 @testable import RoampassCore
 
-/// Owner decision: the "Suggested places" list (`Catalog.popular`, whose only caller is SearchView) never contains a
-/// place whose country codes include RU. Everything else (search, progress, counts, visits) is unchanged.
+/// Owner decision (updated): the "Suggested places" list (`Catalog.popular`, whose only caller is SearchView) never contains a
+/// country-only place (any RU code) in Global scope; in `.home` scope of one of the place's own countries they are listed
+/// normally (home RU lists the Russian places). See RussiaScopeTests for the full rule.
 struct SuggestionsExclusionTests {
     typealias R = CatalogRegionTests
     typealias F = TestFixtures
@@ -47,8 +48,9 @@ struct SuggestionsExclusionTests {
         #expect(!ids.contains("wd:shared2"))
     }
 
-    @Test(arguments: [("RU", [String]()), ("KZ", ["wd:kz"]), ("US", ["wd:us1", "wd:us2"]), ("FR", ["wd:fr"])])
-    func homeScopeListsExactlyTheNonRussianPlacesOfTheHomeCountry(_ c: (String, [String])) throws {
+    @Test(arguments: [("RU", ["wd:ru1", "wd:shared", "wd:shared2"]), ("KZ", ["wd:shared", "wd:shared2", "wd:kz"]),
+                      ("US", ["wd:us1", "wd:us2"]), ("FR", ["wd:fr"])])
+    func homeScopeListsExactlyThePlacesOfTheHomeCountryRussianOnesIncluded(_ c: (String, [String])) throws {
         let cat = try catalog()
         let r = cat.popular(in: .home, homeCountry: c.0, kind: nil, limit: 10, excluding: [])
         #expect(R.ids(r) == c.1, "home \(c.0)")
@@ -57,15 +59,16 @@ struct SuggestionsExclusionTests {
     @Test(arguments: [
         (PlaceKind.national, ["wd:kz", "wd:us1", "wd:us2"]), (.landmark, ["wd:fr"]), (.regional, []), (.protected, []),
     ])
-    func everyKindFilterListsExactlyTheNonRussianPlacesOfThatKind(_ c: (PlaceKind, [String])) throws {
+    func everyKindFilterListsExactlyThePlacesOfThatKindGloballyWithoutRussianOnes(_ c: (PlaceKind, [String])) throws {
         let cat = try catalog()
         #expect(R.ids(cat.popular(in: .global, homeCountry: "US", kind: c.0, limit: 10, excluding: [])) == c.1)
-        // Home scope: RU home is always empty, US home keeps the US places of that kind.
-        #expect(cat.popular(in: .home, homeCountry: "RU", kind: c.0, limit: 10, excluding: []).isEmpty)
+        // Home RU lists the Russian places of that kind (popularity order); US home keeps the US places of that kind.
+        let ru: [PlaceKind: [String]] = [.national: ["wd:shared", "wd:shared2"], .landmark: ["wd:ru1"]]
+        #expect(R.ids(cat.popular(in: .home, homeCountry: "RU", kind: c.0, limit: 10, excluding: [])) == ru[c.0, default: []])
         let us = c.1.filter { $0.hasPrefix("wd:us") }
         #expect(R.ids(cat.popular(in: .home, homeCountry: "US", kind: c.0, limit: 10, excluding: [])) == us)
-        let kz = c.1.filter { $0 == "wd:kz" }
-        #expect(R.ids(cat.popular(in: .home, homeCountry: "KZ", kind: c.0, limit: 10, excluding: [])) == kz)
+        let kzAll: [PlaceKind: [String]] = [.national: ["wd:shared", "wd:shared2", "wd:kz"]]
+        #expect(R.ids(cat.popular(in: .home, homeCountry: "KZ", kind: c.0, limit: 10, excluding: [])) == kzAll[c.0, default: []])
     }
 
     @Test func groupsOnOrOffDoNotBringRussianPlacesBack() throws {
@@ -101,23 +104,24 @@ struct SuggestionsExclusionTests {
 
     // MARK: nothing else changes
 
-    @Test func russianPlacesStayFindableByName() throws {
+    @Test func russianPlacesAreFindableByNameInTheirOwnCountryOnly() throws {
         let c = try catalog()
-        let ids = R.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "Kremlin"))
-        #expect(ids == ["wd:ru1"])
-        #expect(R.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "Steppe")) == ["wd:shared"])
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Kremlin").isEmpty, "hidden in Global")
+        #expect(R.ids(c.places(in: .home, homeCountry: "RU", kind: nil, query: "Kremlin")) == ["wd:ru1"])
+        #expect(R.ids(c.places(in: .home, homeCountry: "RU", kind: nil, query: "Steppe")) == ["wd:shared"])
+        #expect(R.ids(c.places(in: .home, homeCountry: "KZ", kind: nil, query: "Steppe")) == ["wd:shared"])
     }
 
     @Test func russianPlacesStillCountForProgressAndCanBeVisited() throws {
         let c = try catalog()
         let none = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US")
-        #expect(none.total == 7)
+        #expect(none.total == 4, "Global total: the four non-Russian places (all featured)")
         let visits = [visit("wd:ru1")]
         let s = Progress.summary(catalog: c, visits: visits, scope: .global, homeCountry: "US")
-        #expect(s.total == 7)
-        #expect(s.visited == 1)
+        #expect(s.total == 5 && s.visited == 1, "a visited Russian place counts in visited and in total")
         #expect(c.place(id: "wd:ru1") != nil)
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "").count == 7)
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "").count == 4)
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "", includingCountryOnly: true).count == 7)
         #expect(c.places(in: .home, homeCountry: "RU", kind: nil, query: "").count == 3)
     }
 
@@ -140,14 +144,14 @@ struct SuggestionsExclusionTests {
         #expect(r.allSatisfy { !$0.countryCodes.contains("RU") })
     }
 
-    @Test func realRussianHomeAndDeepListsHaveNoRussianPlaces() throws {
+    @Test func realGlobalDeepListsHaveNoRussianPlacesAndHomeRussiaHasThem() throws {
         let c = try CatalogDataTests.load()
         let all = Set(Interest.allCases)
         let deep = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 3_000, excluding: [], interests: all)
         #expect(deep.count == 3_000)
         #expect(deep.allSatisfy { !$0.countryCodes.contains("RU") })
         let home = c.popular(in: .home, homeCountry: "RU", kind: nil, limit: 6, excluding: [], interests: all)
-        #expect(home.isEmpty)
+        #expect(home.count == 6 && home.allSatisfy { $0.countryCodes.contains("RU") })
         for kind in PlaceKind.allCases {
             let r = c.popular(in: .global, homeCountry: "US", kind: kind, limit: 6, excluding: [])
             #expect(r.count == 6)
@@ -155,9 +159,10 @@ struct SuggestionsExclusionTests {
         }
     }
 
-    @Test func moscowStaysSearchableAndCounted() throws {
+    @Test func moscowIsSearchableInRussiaOnlyAndStillCounted() throws {
         let c = try CatalogDataTests.load()
-        let found = c.places(in: .global, homeCountry: "US", kind: nil, query: "Moscow")
+        #expect(!c.places(in: .global, homeCountry: "US", kind: nil, query: "Moscow").contains { $0.id == "wd:Q649" })
+        let found = c.places(in: .home, homeCountry: "RU", kind: nil, query: "Moscow")
         #expect(found.contains { $0.id == "wd:Q649" })
         let s = Progress.summary(catalog: c, visits: [visit("wd:Q649")],
                                  scope: .global, homeCountry: "US")

@@ -1,15 +1,15 @@
 """Shared importance-score and featured-set logic (used by rank_probe.py and apply_featured.py).
 Standard library only. Pure functions: no file writes."""
 import json, math, collections, os, time
+import details_store
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'Roampass', 'Resources')
 CATALOG = os.path.join(RES, 'catalog.json')
-DETAILS = os.path.join(RES, 'details.json')
 TOP_FRAC, SMALL_COUNTRY, MIN_GUARANTEE, CAP, POP_RULE = 0.35, 120, 40, 1200, 5
 
 
 def load_json_retry(path, tries=8, delay=1.0):
-    """Read JSON; retry on parse errors (a crawler rewrites details.json atomically)."""
+    """Read JSON; retry on parse errors (a crawler rewrites the file atomically)."""
     for i in range(tries):
         try:
             with open(path) as f:
@@ -22,7 +22,7 @@ def load_json_retry(path, tries=8, delay=1.0):
 
 def load_inputs():
     cat = load_json_retry(CATALOG)
-    det = load_json_retry(DETAILS)['details']
+    det = details_store.load()
     return cat, det
 
 

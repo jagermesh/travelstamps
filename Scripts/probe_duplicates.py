@@ -3,7 +3,7 @@
 Rule A: same normalised name + same primary country + < 3 km.
 Rule B: a world_heritage inscription item and another place within 2 km whose names overlap.
 Rule C (not merged): parent / child pairs such as a national park and its mountain.
-Keeper: has bundled art > carries interest tags > most sitelinks (pop) > lowest QID. Writes the report to argv[1]."""
+Keeper: has bundled art > carries interest tags > most sitelinks (pop) > lowest QID. Writes the report to argv[1], default Scripts/admin/data/duplicates-probe.md (read by Scripts/admin)."""
 import json
 import math
 import re
@@ -124,7 +124,9 @@ def main():
             if hit:
                 refs.append((str(f.relative_to(ROOT)), hit))
     lines += ["", "dropped ids referenced in source / tests / docs / scripts:"] + [f"- {f}: {h}" for f, h in refs]
-    Path(sys.argv[1]).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Scripts/admin/data/duplicates-probe.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("B-strict", len(strict), sum(len(g) - 1 for g in strict))
     print(f"A groups {len(ga)} ({sum(len(g) - 1 for g in ga)} drops), B groups {len(gb)} ({sum(len(g) - 1 for g in gb)} drops), "
           f"tags move in {moved_tags} groups, art conflicts "

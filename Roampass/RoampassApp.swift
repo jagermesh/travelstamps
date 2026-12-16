@@ -5,8 +5,8 @@ import SwiftData
 struct RoampassApp: App {
     private let setup: PersistenceSetup
     @State private var loader = CatalogLoader()
-    @State private var detailsLoader = DetailsLoader()
-    @State private var checkIn = CheckInService()
+    @State private var detailsLoader: DetailsLoader
+    @State private var checkIn: CheckInService
     @State private var tipLedger: TipLedger
     @State private var completions: CompletionLedger
     @State private var tipJar: TipJarService
@@ -17,6 +17,11 @@ struct RoampassApp: App {
         let setup = PersistenceFactory.make()
         self.setup = setup
         _store = State(initialValue: VisitStore(context: setup.container.mainContext))
+        let details = DetailsLoader()
+        _detailsLoader = State(initialValue: details)
+        let checkInService = CheckInService()
+        checkInService.detailsLoader = details
+        _checkIn = State(initialValue: checkInService)
         let ledger = TipLedger()
         _tipLedger = State(initialValue: ledger)
         let completions = CompletionLedger()
@@ -37,6 +42,7 @@ struct RoampassApp: App {
                 .environment(settings)
                 .environment(store)
                 .tint(Theme.accent)
+                .appearanceChoice()
         }
         .modelContainer(setup.container)
     }

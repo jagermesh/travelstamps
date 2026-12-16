@@ -92,6 +92,9 @@ JOBS = [
     dict(kind="landmark", subtype="city", special="owner_added", minsl=0, limit=400),
     dict(kind="landmark", subtype="museum", special="museums", minsl=0, limit=10000),
     dict(kind="landmark", subtype="lake", special="lakes", minsl=0, limit=10000),
+    dict(kind="landmark", subtype="waterfall", special="waterfalls", minsl=0, limit=10000),
+    dict(kind="landmark", subtype="landmark", special="filmLocations", minsl=0, limit=10000),
+    dict(kind="landmark", subtype="landmark", special="ownerLandmarks", minsl=0, limit=10000),
     dict(kind="landmark", subtype="city", special="regional_cities", minsl=0, limit=10000),
     dict(kind="landmark", subtype="new_interests", special="new_interests", minsl=0, limit=10000),
     dict(kind="landmark", subtype="cave", seeds=["Q35509"], minsl=15, limit=300),
@@ -111,7 +114,7 @@ NAME_OVERRIDES = {"Q1367167": "Golden Gate, Jerusalem", "Q19675": "Louvre Museum
 COUNTRY_OVERRIDES = {"Q2370029": ["UA"], "Q4482233": ["UA"]}  # Tuzla Spit (Kerch Strait), Fedotova Spit (Zaporizhzhia Oblast)
 # Places added on purpose (normal places, no interest tag unless a threshold gives one): applied after the filters.
 OWNER_ADDED_IDS = {"Q43421", "Q42308", "Q72", "Q23768"}  # Richmond VA (check-in test location); Kharkiv, Zurich: owner decision 2026-12-14
-OWNER_CITY_TAGGED = {"Q42308", "Q72", "Q23768"}  # Kharkiv, Zurich also carry the `cities` tag (Iconic cities) until the broad Cities layer exists
+OWNER_CITY_TAGGED = {"Q72", "Q23768"}  # Zurich, Las Vegas also carry the `cities` tag (Iconic cities) until the broad Cities layer exists
 # ... and every US state capital (P36 of the items that are instances of "U.S. state", Q35657): the owner's wish-list.
 US_STATE_CLASS = "Q35657"
 OWNER_ADDED = set()  # qids found by the "owner_added" job (filled at build time)
@@ -140,7 +143,7 @@ HIGH_POINT_CLAIM = {}  # peak qid -> country qid whose P610 it is (fallback coun
 # dissolved), at most 3 per country (most sitelinks first). Every capital is tagged `capitals`; tags are a list (`interests`).
 CAPITALS = set()
 INTEREST_ORDER = ["lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities", "beaches", "skiResorts",
-                  "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "unesco", "regionalCities"]  # Core Interest order (+ the new Cities layer tag last)
+                  "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "waterfalls", "unesco", "regionalCities", "filmLocations"]  # Core Interest order (+ the new Cities layer tag last)
 CAPITAL_REPORT = {}  # country qid -> [capital qids] (for the build report)
 MAX_CAPITALS = 3
 
@@ -326,7 +329,8 @@ def run_job(job, refresh):
     elif job.get("special") == "new_interests":
         import interest_sets
         rows, tags, subs = interest_sets.build_sets(refresh, frozenset(CAPITALS))
-        NEW_TAGS.update(tags)
+        for q_, t_ in tags.items():
+            NEW_TAGS.setdefault(q_, set()).update(t_)   # merge: other sets (e.g. filmLocations) may already tag the same place
         NEW_SUBTYPE.update(subs)
     elif job.get("special") == "owner_added":
         rows = owner_added_rows(refresh)
@@ -346,6 +350,23 @@ def run_job(job, refresh):
         for q in lake_set.SELECTED:
             NEW_TAGS.setdefault(q, set()).add("lakes")
             NEW_SUBTYPE.setdefault(q, "lake")
+    elif job.get("special") == "waterfalls":
+        import waterfall_set
+        prev = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if OUT.exists() else {}
+        rows = waterfall_set.collect(refresh, prev)
+        for q in waterfall_set.SELECTED:
+            NEW_TAGS.setdefault(q, set()).add("waterfalls")
+            NEW_SUBTYPE.setdefault(q, "waterfall")
+    elif job.get("special") == "filmLocations":
+        import film_set
+        prev = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if OUT.exists() else {}
+        rows = film_set.collect(refresh, prev)
+        for q in film_set.SELECTED:
+            NEW_TAGS.setdefault(q, set()).add("filmLocations")
+    elif job.get("special") == "ownerLandmarks":
+        import owner_landmarks
+        prev = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if OUT.exists() else {}
+        rows = owner_landmarks.collect(refresh, prev)
     elif job.get("special") == "regional_cities":
         import regional_cities
         rows = []
@@ -508,6 +529,27 @@ def details(qids, refresh):
     return info
 
 
+def details_mul(qids, refresh):
+    """Like details() for items whose label is only in `mul` (Wikidata's language-neutral label); the English label wins when both exist."""
+    info = {}
+    qids = sorted(qids, key=lambda q: int(q[1:]))
+    for k in range(0, len(qids), 100):
+        values = " ".join("wd:" + q for q in qids[k:k + 100])
+        q = f"""SELECT ?item ?name ?d ?t WHERE {{ VALUES ?item {{ {values} }}
+  OPTIONAL {{ ?item wdt:P576 ?d }} OPTIONAL {{ ?item wdt:P1366 ?d }} OPTIONAL {{ ?item wdt:P31 ?t }}
+  SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul". ?item rdfs:label ?name }} }}"""
+        for b in sparql(q, refresh)["results"]["bindings"]:
+            name = b["name"]["value"]
+            if re.fullmatch(r"Q\d+", name):
+                continue   # no label at all
+            d = info.setdefault(qid(b["item"]["value"]), dict(name=name, dissolved=False, types=set()))
+            if "d" in b:
+                d["dissolved"] = True
+            if "t" in b:
+                d["types"].add(qid(b["t"]["value"]))
+    return info
+
+
 # --- Build -------------------------------------------------------------------------------------
 def parse_point(wkt):
     m = re.match(r"Point\(\s*(-?[\d.eE+-]+)\s+(-?[\d.eE+-]+)\s*\)", wkt)
@@ -574,6 +616,8 @@ CRIMEA_AUTONOMOUS_REPUBLIC = "Q756294"  # Autonomous Republic of Crimea
 CRIMEA_RUSSIAN_CLAIM = "Q15966495"      # Republic of Crimea (unrecognised Russian division, same territory)
 CRIMEA_SEVASTOPOL = "Q7525"             # Sevastopol
 CRIMEA_PENINSULA = "Q7835"              # Crimea
+OCCUPIED_UA_REGIONS = {"Donetsk Oblast", "Luhansk Oblast", "Zaporizhzhia Oblast", "Kherson Oblast", "Autonomous Republic of Crimea", "Sevastopol"}
+OCCUPIED_UA_IDS = {"Q4084156"}  # Berdiansk Spit (Zaporizhzhia Oblast; no region in the catalog, so the region rule cannot see it)
 CRIMEA_ENTITIES = {CRIMEA_AUTONOMOUS_REPUBLIC, CRIMEA_RUSSIAN_CLAIM, CRIMEA_SEVASTOPOL, CRIMEA_PENINSULA}
 
 
@@ -751,6 +795,16 @@ def build(refresh, pin_existing=True):
     for q, it in found.items():
         if not it["cs"] and HIGH_POINT_CLAIM.get(q) in ccmap:
             it["cs"] = {HIGH_POINT_CLAIM[q]}  # a country's highest point without any country of its own (Vinson Massif)
+    # an existing place whose country statement (P17) vanished on Wikidata keeps its previous country codes (stable ids: visits refer to them)
+    _po = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"places": []}
+    _prev_codes = {p["id"][3:]: p["countryCodes"] for p in _po.get("places", [])}
+    _by_code = {}
+    for _q, (_code, _n) in sorted(ccmap.items(), key=lambda kv: int(kv[0][1:])):
+        _by_code.setdefault(_code, _q)
+    for q, it in found.items():
+        if not it["cs"] and q in _prev_codes:
+            it["cs"] = {_by_code[c] for c in _prev_codes[q] if c in _by_code}
+            print(f"  {q}: no country on Wikidata, kept previous {_prev_codes[q]}", file=sys.stderr)
     found = {q: it for q, it in found.items() if it["cs"]}
     print(f"details for {len(found)} items ...", file=sys.stderr)
     info = details(found, refresh)
@@ -762,10 +816,19 @@ def build(refresh, pin_existing=True):
     _prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     OLD_IDS = {p["id"] for p in _prev.get("places", [])}
     PREV_ALIASES.update(_prev.get("aliases", {}))
+    # Wikidata is moving labels to the language-neutral `mul`: an item can lose its English label and `details()` (en only) would drop it.
+    # A place that already exists in the catalog (stable ids: user visits refer to them) or is a selected film location keeps working: ask again
+    # with the label service (en, then mul).
+    import film_set as _film, owner_landmarks as _ol
+    lost = [q for q in found if q not in info and ("wd:" + q in OLD_IDS or q in _film.SELECTED or q in _ol.SELECTED)]
+    if lost:
+        print(f"  {len(lost)} items without an English label: asking for en/mul labels: {lost[:12]}", file=sys.stderr)
+        info.update(details_mul(lost, refresh))
     places = []
     for q, it in found.items():
         d = info.get(q)
-        if d is None or (d["dissolved"] and q not in OVERRIDES and q not in CAPITALS and q not in __import__("regional_cities").TOURISM_CITIES):  # P1366 on a capital (Monaco) is not a dissolution
+        if d is None or (d["dissolved"] and q not in OVERRIDES and q not in CAPITALS and q not in __import__("regional_cities").TOURISM_CITIES
+                                   and q not in __import__("film_set").SELECTED and q not in __import__("owner_landmarks").SELECTED):  # film locations may be ruins (abbeys, walls); P1366 on a capital (Monaco) is not a dissolution
             continue
         name = OVERRIDES.get(q, {}).get("name") or d["name"].strip()
         if not name or len(name) > 120 or re.fullmatch(r"Q\d+", name):
@@ -819,6 +882,9 @@ def build(refresh, pin_existing=True):
                     p["regions"] = ["Autonomous Republic of Crimea", "Sevastopol"]
             else:
                 p["region"] = "Sevastopol"
+        elif ("RU" in p["countryCodes"] and 44.3 <= p["latitude"] <= 46.3 and 32.4 <= p["longitude"] <= 36.7
+              and p["id"][3:] not in COUNTRY_OVERRIDES and p["id"][3:] != "Q2011735"):
+            p["countryCodes"] = ["UA"]  # Crimea box fallback when the P131 walk found no Crimean ancestor (e.g. Uchan-su waterfall)
         tags = set()
         # lighthouses / castles: by the final subtype only; mountains / caves: by job candidate (landmark kind only)
         cand_tags = {INTEREST_BY_CANDIDATE[c] for c in p["_cands"] if c in INTEREST_BY_CANDIDATE}
@@ -859,8 +925,14 @@ def build(refresh, pin_existing=True):
     classification_fixes.apply(places)
     import unesco_layout  # UNESCO = tag `unesco` + a normal type (owner variant C); reviewed layout in Scripts/unesco_layout.csv
     unesco_layout.apply(places)
+    classification_fixes.apply_palaces(places)
     import museum_set
     museum_set.retype(places)
+    import waterfall_set  # waterfall items: generic landmarks -> subtype waterfall, every waterfall tagged (never a city/capital/airport)
+    waterfall_set.retype(places)
+    import film_set  # film locations: guard (never a city / capital / airport) and the `films` titles key
+    film_set.retype(places)
+    film_set.apply(places)
     import apply_overrides  # hand edits from Scripts/admin (overrides.json); optional file
     import dedupe_places  # owner-approved duplicate removal; dropped ids go to the `aliases` map
     dedupe_places.apply(places, set(json.loads((ROOT / "Scripts/dedupe_scope.json").read_text())), PREV_ALIASES)
@@ -868,6 +940,7 @@ def build(refresh, pin_existing=True):
         if p["subtype"] == "airport" and "airports" not in p.get("interests", []):
             tags = set(p.get("interests", [])) | {"airports"}
             p["interests"] = [i for i in INTEREST_ORDER if i in tags]
+    apply_overrides.apply(places, dedupe_places.ALIASES)  # hand edits (no file = no change); after dedupe and airport tags
     for p in places:  # pinning can restore an older subtype: castle / lighthouse tags follow the final subtype
         if "interests" in p:
             keep = [i for i in p["interests"]
@@ -876,6 +949,9 @@ def build(refresh, pin_existing=True):
                 p["interests"] = keep
             else:
                 del p["interests"]
+    for p in places:  # owner: occupied Ukrainian territories belong to Ukraine (general form of the Crimea rule)
+        if p.get("region") in OCCUPIED_UA_REGIONS or p["id"][3:] in OCCUPIED_UA_IDS:
+            p["countryCodes"] = ["UA"]
     import region_countries  # per-place region -> country mapping for multi-country places
     region_countries.apply(places, refresh)
 

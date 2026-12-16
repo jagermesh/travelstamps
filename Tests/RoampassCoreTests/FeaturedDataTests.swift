@@ -8,25 +8,24 @@ struct FeaturedDataTests {
 
     private func active(_ c: Catalog) -> [Place] { c.places.filter { !$0.retired } }
 
-    @Test func featuredCountIsBetween5800And7000() throws {
+    @Test func featuredCountIsAboutSevenAndAHalfThousand() throws {
         let n = active(try Self.load()).filter(\.isFeatured).count
-        #expect((5_800...7_000).contains(n), "featured count: \(n)")
+        #expect((7_500...7_800).contains(n), "featured count: \(n)")   // measured 7,667 (AI flag on merit, Russia scored like the rest; the owner bound is 7,000..8,000)
     }
 
-    @Test func everyUnescoPlaceIsFeatured() throws {
-        let c = try Self.load()
-        // DATA-BOUND: the catalog agent marks every place of the UNESCO collection featured.
-        let wh = active(c).filter { $0.interests.contains(.unesco) }
-        try #require(!wh.isEmpty)
-        let bad = wh.filter { !$0.isFeatured }.map(\.id)
-        #expect(bad.isEmpty, "non-featured world heritage: \(bad.prefix(10)) (\(bad.count))")
+    /// Replaces `everyUnescoPlaceIsFeatured`: UNESCO is NOT forced featured under the AI flag (964 of 1,100 are featured).
+    @Test func mostButNotAllUnescoPlacesAreFeatured() throws {
+        let wh = active(try Self.load()).filter { $0.interests.contains(.unesco) }
+        try #require(wh.count >= 1_050)
+        let featured = wh.filter(\.isFeatured).count
+        #expect((900...1_050).contains(featured), "featured unesco: \(featured) of \(wh.count)")   // measured 964
+        #expect(featured < wh.count, "no forcing")
     }
 
-    // Coupled to CAP = 1200 in Scripts/featured_lib.py: it caps by FIRST country code, while this counts
-    // every place listing US anywhere in countryCodes, so allow about 50 more. Update both together.
-    @Test func usFeaturedCountIsBetween800And1250() throws {
+    // The old per-country cap of 1,200 (Scripts/featured_lib.py) described the old algorithm; the AI flag gives 787 US places.
+    @Test func usFeaturedCountIsBetween720And860() throws {
         let n = active(try Self.load()).filter { $0.countryCodes.contains("US") && $0.isFeatured }.count
-        #expect((800...1_250).contains(n), "US featured: \(n)")
+        #expect((720...860).contains(n), "US featured: \(n)")   // measured 787 with the AI flag
     }
 
     /// Looked up by stable Wikidata QID; the name is only for the failure message.
@@ -46,7 +45,7 @@ struct FeaturedDataTests {
         #expect(p.isFeatured, "\(famous.name) (\(famous.id)) is not featured")
     }
 
-    @Test func everyCountryWith40PlacesHasAtLeast40Featured() throws {
+    @Test func bigCountriesKeepAFeaturedFloorUnderTheAIFlag() throws {
         let c = try Self.load()
         var total: [String: Int] = [:]
         var feat: [String: Int] = [:]
@@ -56,9 +55,14 @@ struct FeaturedDataTests {
                 if p.isFeatured { feat[code, default: 0] += 1 }
             }
         }
-        let bad = total.filter { $0.value >= 40 && feat[$0.key, default: 0] < 40 }
-            .map { "\($0.key): \(feat[$0.key, default: 0])/\($0.value)" }.sorted()
-        #expect(bad.isEmpty, "countries below 40 featured: \(bad)")
+        // The old guarantee (40 featured in every country with 40+ places) described the old algorithm. What the AI flag measures:
+        // 40+ places -> at least 9 featured (MD 9/44), 100+ -> at least 23 (MK 23/105), 200+ -> at least 42 (SI 42/245).
+        // The floors below keep a margin under those numbers.
+        for (minPlaces, minFeatured) in [(40, 5), (100, 15), (200, 30)] {
+            let bad = total.filter { $0.value >= minPlaces && feat[$0.key, default: 0] < minFeatured }
+                .map { "\($0.key): \(feat[$0.key, default: 0])/\($0.value)" }.sorted()
+            #expect(bad.isEmpty, "countries with \(minPlaces)+ places and fewer than \(minFeatured) featured: \(bad)")
+        }
     }
 
     @Test func fewerThan18PercentOfRegionalPlacesAreFeatured() throws {

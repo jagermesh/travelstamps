@@ -10,6 +10,13 @@ struct CatalogLookup: Sendable {
     /// Folded UTF-8 regions back to back, a place's regions joined by 0x1F (empty range when none).
     private let regionBytes: [UInt8]
     private let regionStarts: [Int32]
+    /// Folded film titles back to back, a place's titles joined by 0x1F (empty range when none); indexed once at build.
+    private let filmBytes: [UInt8]
+    private let filmStarts: [Int32]
+    /// Positions of the places Global shows (every place but the country-only ones), ascending; and per kind with them all.
+    private let globalPositions: [Int32]
+    private let allByKind: [PlaceKind: [Int32]]
+    private let hasCountryOnly: Bool
     /// Sorted positions by popularity descending, then name order (position order).
     private let popOrder: [Int32]
     private let byKind: [PlaceKind: [Int32]]
@@ -92,6 +99,11 @@ struct CatalogLookup: Sendable {
         var starts: [Int32] = []
         var regionBytes: [UInt8] = []
         var regionStarts: [Int32] = []
+        var filmBytes: [UInt8] = []
+        var filmStarts: [Int32] = []
+        var globalPositions: [Int32] = []
+        var allByKind: [PlaceKind: [Int32]] = [:]
+        var hasCountryOnly = false
         regionStarts.reserveCapacity(rows.count + 1)
         sorted.reserveCapacity(rows.count)
         starts.reserveCapacity(rows.count + 1)
@@ -113,16 +125,26 @@ struct CatalogLookup: Sendable {
             bytes.append(contentsOf: row.key.utf8)
             regionStarts.append(Int32(regionBytes.count))
             regionBytes.append(contentsOf: row.region.utf8)
+            filmStarts.append(Int32(filmBytes.count))
+            filmBytes.append(contentsOf: row.place.films.map(CatalogLookup.foldFast).joined(separator: "\u{1F}").utf8)
             let group = row.place.group
             // A city or capital has no base group: it is in no base group bucket and in no featured bucket (only an enabled
             // interest shows it); search and the plain kind lists still reach it.
             let inBase = row.place.hasBaseGroup
-            byKind[row.place.kind, default: []].append(pos)
-            if inBase { byGroup[group, default: []].append(pos) }
-            if row.place.isFeatured && inBase {
-                featAll.append(pos)
-                featByKind[row.place.kind, default: []].append(pos)
-                featByGroup[group, default: []].append(pos)
+            allByKind[row.place.kind, default: []].append(pos)
+            // Global shows no country-only place (Russian places, restricted holy sites): the global buckets skip them, the
+            // per-country buckets below keep them so the own country lists them normally.
+            let inGlobal = !row.place.isCountryOnly
+            if !inGlobal { hasCountryOnly = true }
+            if inGlobal {
+                globalPositions.append(pos)
+                byKind[row.place.kind, default: []].append(pos)
+                if inBase { byGroup[group, default: []].append(pos) }
+                if row.place.isFeatured && inBase {
+                    featAll.append(pos)
+                    featByKind[row.place.kind, default: []].append(pos)
+                    featByGroup[group, default: []].append(pos)
+                }
             }
             for code in Set(row.place.countryCodes) {
                 byCountry[code, default: []].append(pos)
@@ -137,6 +159,12 @@ struct CatalogLookup: Sendable {
         }
         starts.append(Int32(bytes.count))
         regionStarts.append(Int32(regionBytes.count))
+        filmStarts.append(Int32(filmBytes.count))
+        self.filmBytes = filmBytes
+        self.filmStarts = filmStarts
+        self.globalPositions = globalPositions
+        self.allByKind = allByKind
+        self.hasCountryOnly = hasCountryOnly
         self.regionBytes = regionBytes
         self.regionStarts = regionStarts
         self.popOrder = sorted.indices.map { Int32($0) }.sorted {
@@ -173,7 +201,7 @@ struct CatalogLookup: Sendable {
 
     /// Positions of the scope's places, ascending (all non-retired places worldwide, or those listing `home`).
     private func scopePositions(_ scope: Scope, _ home: String) -> [Int32] {
-        scope == .global ? Array(sorted.indices.map { Int32($0) }) : (byCountry[home] ?? [])
+        scope == .global ? globalPositions : (byCountry[home] ?? [])
     }
 
     /// Shown-predicate bucket for a non-empty interest set (kind variant). Featured-only keeps featured places and the
@@ -203,7 +231,7 @@ struct CatalogLookup: Sendable {
         let shown: [Int32]
         if case .positions(let p) = bucket(scope: scope, home: home, kind: kind, featuredOnly: true, interests: interests, hiddenBase: hiddenBase) {
             shown = p
-        } else { shown = Array(sorted.indices.map { Int32($0) }) }
+        } else { shown = globalPositions }
         let order = shown.sorted { a, b in
             let pa = sorted[Int(a)], pb = sorted[Int(b)]
             // The featured flag alone decides, like search: a featured city, capital or airport ranks among the featured places.
@@ -254,11 +282,19 @@ struct CatalogLookup: Sendable {
             }
         }
         switch (scope, kind) {
-        case (.global, nil): return .all
+        case (.global, nil): return hasCountryOnly ? .positions(globalPositions) : .all
         case (.global, let k?): return .positions(byKind[k] ?? [])
         case (.home, nil): return .positions(byCountry[home] ?? [])
         case (.home, let k?): return .positions(byCountryKind[home]?[k] ?? [])
         }
+    }
+
+    /// Global places INCLUDING the country-only ones (the Journey and visited lists intersect them with the user's visits).
+    func bucketIncludingCountryOnly(kind: PlaceKind?, featuredOnly: Bool, interests: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> Bucket {
+        let base: [Int32] = kind.map { allByKind[$0] ?? [] } ?? sorted.indices.map { Int32($0) }
+        guard featuredOnly else { return .positions(base) }
+        let hidden = hiddenBase.intersection(Self.baseSet)
+        return .positions(base.filter { sorted[Int($0)].isShown(enabled: interests, hiddenBase: hidden) })
     }
 
     /// Membership bucket of a group. A base group holds its places (featured ones only when `featuredOnly`, and none when
@@ -300,7 +336,7 @@ struct CatalogLookup: Sendable {
     }
 
     /// Places of the bucket whose folded name contains `needle` (folded UTF-8; empty matches all).
-    func select(_ bucket: Bucket, needle: [UInt8]) -> [Place] {
+    func select(_ bucket: Bucket, needle: [UInt8], interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place] {
         if needle.isEmpty {
             switch bucket {
             case .all: return sorted
@@ -310,6 +346,7 @@ struct CatalogLookup: Sendable {
         if needle.contains(0) || needle.contains(0x1F) { return [] }
         let byName = CatalogLookup.hits(buffer: bytes, starts: starts, needle: needle)
         let byRegion = CatalogLookup.hits(buffer: regionBytes, starts: regionStarts, needle: needle)
+        let byFilm = filmBytes.isEmpty ? [] : CatalogLookup.hits(buffer: filmBytes, starts: filmStarts, needle: needle)
         // Union of two ascending position lists.
         var matched: [Int32]
         if byRegion.isEmpty {
@@ -328,6 +365,13 @@ struct CatalogLookup: Sendable {
                 }
             }
         }
+        // Places matched only by a film title rank after every name or region match.
+        var filmOnly = Set<Int32>()
+        if !byFilm.isEmpty {
+            let nameOrRegion = Set(matched)
+            filmOnly = Set(byFilm.filter { !nameOrRegion.contains($0) })
+            matched = Array(Set(matched).union(byFilm)).sorted()
+        }
         if matched.isEmpty { return [] }
         // Positions of the bucket that match, ascending (= folded name, then id order).
         var found: [Int32]
@@ -345,21 +389,24 @@ struct CatalogLookup: Sendable {
             }
         }
         if found.isEmpty { return [] }
-        // Rank only the matches: tier 1 name prefix, 2 prefix of a later word, 3 inside a word, 4 region only; then
-        // featured places first, then popularity descending, then position (folded name, id). Keys are built once, then one sort.
-        var keys: [(tier: UInt8, featured: Bool, pop: Int, pos: Int32)] = []
+        // Rank only the matches: tier 1 name prefix, 2 prefix of a later word, 3 inside a word, 4 region only, 5 film title only; then
+        // featured or shown places first (`isShown` for the given interests and hidden base groups), then popularity descending, then position (folded name, id). Keys are built once, then one sort.
+        // Without enabled interests `isShown` implies `isFeatured`, so the key is just the featured flag (the hot path while typing).
+        let hasInterests = !interests.isEmpty
+        var keys: [(tier: UInt8, shown: Bool, pop: Int, pos: Int32)] = []
         keys.reserveCapacity(found.count)
         bytes.withUnsafeBufferPointer { buf in
             needle.withUnsafeBufferPointer { nb in
                 for pos in found {
                     let lo = Int(starts[Int(pos)]), hi = Int(starts[Int(pos) + 1])
-                    keys.append((CatalogLookup.tier(buf, lo, hi, nb), sorted[Int(pos)].isFeatured, sorted[Int(pos)].popularity, pos))
+                    let t = filmOnly.contains(pos) ? UInt8(5) : CatalogLookup.tier(buf, lo, hi, nb)
+                    keys.append((t, sorted[Int(pos)].isFeatured || (hasInterests && sorted[Int(pos)].isShown(enabled: interests, hiddenBase: hiddenBase)), sorted[Int(pos)].popularity, pos))
                 }
             }
         }
         keys.sort { l, r in
             if l.tier != r.tier { return l.tier < r.tier }
-            if l.featured != r.featured { return l.featured }
+            if l.shown != r.shown { return l.shown }
             if l.pop != r.pop { return l.pop > r.pop }
             return l.pos < r.pos
         }
@@ -444,8 +491,8 @@ struct CatalogLookup: Sendable {
             if let kind, p.kind != kind { continue }
             // Deliberately duplicated for speed; must stay identical to the `Catalog.places(in:)` scope semantics.
             if scope == .home && !p.countryCodes.contains(home) { continue }
-            // Suggestions never include a place that lists RU (any position); the rest of the catalog is unaffected.
-            if p.countryCodes.contains("RU") { continue }
+            // Country-only places (Russian places, restricted holy sites) are never suggested in Global; Home lists them normally.
+            if p.isHidden(in: scope) { continue }
             if !p.isShown(enabled: interests, hiddenBase: hiddenBase) || excluding.contains(p.id) { continue }
             result.append(p)
             if result.count == limit { break }

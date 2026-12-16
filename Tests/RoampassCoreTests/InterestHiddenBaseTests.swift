@@ -291,7 +291,8 @@ struct InterestHiddenBaseTests {
         let c = try CatalogDataTests.load()
         let s = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", interests: [],
                                  hiddenBase: Self.uiDefaultHidden)
-        let all = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", interests: Set(Interest.allCases))
+        // The browsing-only Cities layer is not part of the rings unless it is passed explicitly, so compare with the award interests.
+        let all = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", interests: Set(Interest.awardInterests))
         #expect(s == all)
         #expect(s.total >= 5_000, "everything shown: \(s.total)")
         #expect(s.groups.prefix(5).map(\.group) == PlaceGroup.baseGroups)

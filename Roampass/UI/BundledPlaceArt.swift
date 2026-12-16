@@ -13,11 +13,69 @@ enum BundledPlaceArt {
         ["wd:Q7011245", "wd:Q31818549"] // New River Gorge
     ]
 
-    private static let urls: [String: URL] = {
+    /// One place's pictures: the unseasonal base and the `_spring/_summer/_fall/_winter` variants (`PlaceArtName.parse`).
+    private struct Entry {
+        var base: URL?
+        var seasons: [Season: URL] = [:]
+    }
+
+    private static let entries: [String: Entry] = {
         let files = Bundle.main.urls(forResourcesWithExtension: "heic", subdirectory: "PlaceArt/places") ?? []
-        return Dictionary(files.map { ($0.deletingPathExtension().lastPathComponent, $0) },
-                          uniquingKeysWith: { first, _ in first })
+        var out: [String: Entry] = [:]
+        for url in files {
+            let name = PlaceArtName.parse(fileName: url.lastPathComponent)
+            if let season = name.season { out[name.placeKey, default: Entry()].seasons[season] = url }
+            else { out[name.placeKey, default: Entry()].base = url }
+        }
+        return out
     }()
+
+    /// Visit dates by place id, kept in step with the user's visits by `RootView`: art for a visited place follows the season of
+    /// its visit date, the art of an unvisited place the season of today. Read by the code-drawn views (`StickerArt`) that
+    /// only know the place.
+    private static let visitDateLock = NSLock()
+    nonisolated(unsafe) private static var visitDates: [String: Date] = [:]
+
+    static func setVisitDates(_ dates: [String: Date]) {
+        visitDateLock.lock(); visitDates = dates; visitDateLock.unlock()
+    }
+
+    private static func registeredVisitDate(_ id: String) -> Date? {
+        visitDateLock.lock(); defer { visitDateLock.unlock() }
+        return visitDates[id]
+    }
+
+    private static func entry(for place: Place) -> Entry? {
+        let candidates = relatedIDs.first(where: { $0.contains(place.id) }) ?? [place.id]
+        for id in candidates {
+            if let e = entries[id.replacingOccurrences(of: ":", with: "_")] { return e }
+        }
+        return nil
+    }
+
+    private static func choices(_ e: Entry, _ place: Place, date: Date?, gallery: Bool) -> [SeasonalArtChoice.Choice] {
+        let day = SeasonalArtDate.resolve(visitDate: date ?? registeredVisitDate(place.id), today: Date())
+        let wanted = Season.of(date: day, latitude: place.latitude, calendar: .current)
+        let available = Set(e.seasons.keys)
+        if gallery {
+            return SeasonalArtChoice.gallery(available: available, hasBase: e.base != nil, wanted: wanted, seed: place.id)
+        }
+        return SeasonalArtChoice.pick(available: available, hasBase: e.base != nil, wanted: wanted, seed: place.id).map { [$0] } ?? []
+    }
+
+    private static func resolve(_ c: SeasonalArtChoice.Choice, _ e: Entry) -> URL? {
+        switch c {
+        case .base: return e.base
+        case .season(let s): return e.seasons[s]
+        }
+    }
+
+    /// Every picture of the place in swipe order, the first one being the one cards show (`url(for:date:)`).
+    /// More than one only for a place with seasonal art. `date` is the visit date (nil: the registered one, else today).
+    static func variants(for place: Place, date: Date? = nil) -> [URL] {
+        guard let e = entry(for: place) else { return url(for: place, date: date).map { [$0] } ?? [] }
+        return choices(e, place, date: date, gallery: true).compactMap { resolve($0, e) }
+    }
 
     /// Cached display-resolution thumbnails, not the full print originals.
     private static let cache: NSCache<NSString, CGImage> = {
@@ -41,12 +99,10 @@ enum BundledPlaceArt {
         return (available, urls)
     }()
 
-    /// Resolution order: individual illustration, then generic art for biome and climate, else nil (code-drawn art).
-    static func url(for place: Place) -> URL? {
-        let candidates = relatedIDs.first(where: { $0.contains(place.id) }) ?? [place.id]
-        for id in candidates {
-            if let url = urls[id.replacingOccurrences(of: ":", with: "_")] { return url }
-        }
+    /// Resolution order: individual illustration (the seasonal variant for the visit date or today, else the base), then generic
+    /// art for biome and climate, else nil (code-drawn art).
+    static func url(for place: Place, date: Date? = nil) -> URL? {
+        if let e = entry(for: place), let c = choices(e, place, date: date, gallery: false).first, let url = resolve(c, e) { return url }
         guard let choice = GenericArtChoice.pick(for: place, available: generic.available) else { return nil }
         return generic.urls["\(choice.biome)_\(choice.climate.rawValue)_\(choice.variant)"]
     }
@@ -72,10 +128,26 @@ enum BundledPlaceArt {
         await Task.detached(priority: .userInitiated) { _ = thumbnail(at: url, maxPixels: pixels) }.value
     }
 
+    /// The same three calls for one given picture (a gallery page), not the one chosen for the place.
+    static func isReady(url: URL, area: CGSize, displayScale: CGFloat) -> Bool {
+        guard area.width > 0, area.height > 0 else { return true }
+        return cache.object(forKey: cacheKey(url, maxPixels(area: area, displayScale: displayScale))) != nil
+    }
+
+    static func warm(url: URL, area: CGSize, displayScale: CGFloat) async {
+        let pixels = maxPixels(area: area, displayScale: displayScale)
+        await Task.detached(priority: .userInitiated) { _ = thumbnail(at: url, maxPixels: pixels) }.value
+    }
+
     static func draw(_ place: Place, context: GraphicsContext, area: CGRect, displayScale: CGFloat) -> Bool {
+        guard let url = url(for: place) else { return false }
+        return draw(url: url, context: context, area: area, displayScale: displayScale)
+    }
+
+    static func draw(url: URL, context: GraphicsContext, area: CGRect, displayScale: CGFloat) -> Bool {
         guard area.width > 0, area.height > 0 else { return false }
         let maxPixels = maxPixels(area: area.size, displayScale: displayScale)
-        guard let url = url(for: place), let image = thumbnail(at: url, maxPixels: maxPixels) else { return false }
+        guard let image = thumbnail(at: url, maxPixels: maxPixels) else { return false }
         let factor = max(area.width / CGFloat(image.width), area.height / CGFloat(image.height))
         let width = CGFloat(image.width) * factor
         let height = CGFloat(image.height) * factor

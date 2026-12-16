@@ -32,16 +32,17 @@ struct CheckInSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) { content }
+                VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) { content }
                     .padding(.horizontal, 18).padding(.vertical, 12)
             }
             .background(Theme.canvas)
             .navigationTitle("Check in here").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
-            .overlay(alignment: .top) { MilestoneBanners(moment: moment) }
+            .milestoneBanners(moment)
         }
         .task { await locate() }
+        .onChange(of: router.dismissPresentationsTick) { _, _ in dismiss() }
         .onDisappear { moment.cancel() }
     }
 
@@ -91,8 +92,8 @@ struct CheckInSheet: View {
             .frame(maxWidth: .infinity, minHeight: 100, alignment: .bottomLeading)
             .padding(14)
             .background { PlateBackground(place: place) }
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius, style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(done ? "\(place.name), checked in" : "Check in at \(place.name)")
@@ -103,7 +104,7 @@ struct CheckInSheet: View {
     }
 
     private func nothingHere(position: GeoPosition, near: [NearbyPlace]) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
             EmptyStateView(title: "Nothing from Roampass is here yet",
                            message: near.isEmpty ? "No places within 30 km." : nil, systemImage: "mappin.slash")
             if !near.isEmpty {
@@ -123,7 +124,7 @@ struct CheckInSheet: View {
                                 .accessibilityHidden(true)
                         }
                         .padding(14).frame(minHeight: 44)
-                        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius, style: .continuous))
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)

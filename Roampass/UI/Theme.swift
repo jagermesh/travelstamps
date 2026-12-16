@@ -60,6 +60,30 @@ enum Theme {
                      blue: Double(hex & 255) / 255)
     }
 
+    /// Icon accent families for round visit stamps: calm vintage inks, no red, coral or amber.
+    /// Light values sit on cream paper (contrast 5.2:1 or better), dark values on midnight paper.
+    static func visaAccent(_ accent: VisaStampAccent, dark: Bool) -> Color {
+        let hex: UInt32 = switch (accent, dark) {
+        case (.moss, false): 0x3A6B2C
+        case (.moss, true): 0xA9D08F
+        case (.olive, false): 0x6B6128
+        case (.olive, true): 0xD2C98C
+        case (.slate, false): 0x4A6078
+        case (.slate, true): 0xB4C7DB
+        case (.teal, false): 0x1F6B73
+        case (.teal, true): 0x91D0D4
+        case (.indigo, false): 0x34417F
+        case (.indigo, true): 0xB3BDEC
+        case (.plum, false): 0x6A4377
+        case (.plum, true): 0xD6B8E4
+        case (.umber, false): 0x6A5236
+        case (.umber, true): 0xD8BE9C
+        }
+        return Color(red: Double((hex >> 16) & 255) / 255,
+                     green: Double((hex >> 8) & 255) / 255,
+                     blue: Double(hex & 255) / 255)
+    }
+
     static let passportCover = Color(light: 0x203A42, dark: 0x203A42)
     static let passportCoverLight = Color(light: 0x34535A, dark: 0x34535A)
     static let passportCoverShade = Color(light: 0x10282F, dark: 0x10282F)
@@ -131,10 +155,22 @@ enum Theme {
     static let groupAirports = Color(light: 0x4A6572, dark: 0xAFC4CF)
     static let groupEntertainment = Color(light: 0x6C5BA8, dark: 0xC4BBF0)
     static let groupZoos = Color(light: 0x7E6A5A, dark: 0xD0BFAF)
+    static let groupFilmLocations = Color(light: 0x4A4F72, dark: 0xB8BDDB)   // film-noir graphite violet-blue
     // Award series tints (reuse the existing tokens: blue family, cyan, violet; firsts use their group colour).
     static let awardPlaces = accent
     static let awardCountries = groupNature
     static let awardContinents = groupRegional
+
+    // Collection outline medals: one calm tint per collection (no red, orange or green).
+    static let collectionUS = Color(light: 0x4F73A6, dark: 0x9DB9DE)            // faded denim
+    static let collectionCanada = Color(light: 0x8C5E6E, dark: 0xE0B9C6)        // dusty rose
+    static let collectionAustralia = Color(light: 0x8A7440, dark: 0xDCC98F)     // sand gold
+    static let collectionEurope = Color(light: 0x3F4F94, dark: 0xB0BAEA)        // indigo
+    static let collectionAsia = Color(light: 0x7A4F8C, dark: 0xD6B6E4)          // plum
+    static let collectionAfrica = Color(light: 0x7C6445, dark: 0xDBC3A0)        // umber
+    static let collectionNorthAmerica = Color(light: 0x2F6F7E, dark: 0x8FCAD6)  // teal
+    static let collectionSouthAmerica = Color(light: 0x756F5E, dark: 0xD0CBB8)  // stone
+    static let collectionOceania = Color(light: 0x6C5BA8, dark: 0xC4BBF0)       // periwinkle
     /// Errors and destructive actions only.
     static let danger = coral
 
@@ -171,6 +207,8 @@ enum Theme {
         case .zoosAndGardens: return groupZoos
         case .museums: return groupHistoric   // existing mauve token, no new colour
         case .unesco: return groupWorldHeritage   // the former World Heritage indigo
+        case .filmLocations: return groupFilmLocations
+        case .waterfalls: return groupMountains   // existing steel blue-cyan token, differs from Lakes
         case .lakes: return groupLighthouses   // existing deep blue token, distinct from the Cities ocean teal
         case .regionalCities: return ocean   // existing teal-blue token: no new colour
         }
@@ -248,18 +286,39 @@ extension PlaceGroup {
         case .zoosAndGardens: return "Zoos and gardens"
         case .museums: return "Museums"
         case .lakes: return "Lakes"
+        case .waterfalls: return "Waterfalls"
         case .unesco: return "UNESCO World Heritage"
+        case .filmLocations: return "Film locations"
         case .regionalCities: return "Cities"
         }
     }
     /// A short plain note shown under the group's row in Settings (only the optional layers have one).
     var footnote: String? {
         switch self {
-        case .regionalCities: return "Regional capitals and large cities. Off by default."
-        case .museums: return "Art, history and science museums. Off by default."
-        case .lakes: return "Lakes and reservoirs. Off by default."
-        case .unesco: return "Sites on the UNESCO World Heritage List. Off by default."
-        default: return nil
+        case .nationalParks: return "Parks run by national governments"
+        case .stateAndRegionalParks: return "State, provincial and regional parks"
+        case .natureReserves: return "Nature reserves and protected areas"
+        case .historicSites: return "Historic sites, towns and ruins"
+        case .landmarks: return "Monuments and other well-known sights"
+        case .lighthouses: return "Notable lighthouses"
+        case .castles: return "Castles and fortresses"
+        case .mountains: return "Peaks and volcanoes"
+        case .diveSites: return "Well known places to scuba dive"
+        case .caves: return "Show caves and cave systems"
+        case .capitals: return "National capital cities"
+        case .cities: return "Famous cities of the world"
+        case .beaches: return "Famous beaches and coastlines"
+        case .skiResorts: return "Major ski areas and resorts"
+        case .sacredPlaces: return "Religious and pilgrimage sites"
+        case .airports: return "Major airports around the world"
+        case .entertainmentParks: return "Theme parks and amusement parks"
+        case .zoosAndGardens: return "Notable zoos and gardens"
+        case .museums: return "Art, history and science museums"
+        case .lakes: return "Lakes and reservoirs"
+        case .waterfalls: return "Waterfalls and cascades"
+        case .unesco: return "Sites on the UNESCO World Heritage List"
+        case .filmLocations: return "Places where well-known films and series were shot"
+        case .regionalCities: return "Regional capitals and large cities"
         }
     }
     /// Long title for list headers.
@@ -277,7 +336,7 @@ extension PlaceGroup {
         case .castles: return "shield"
         case .mountains: return "mountain.2"
         case .diveSites: return "water.waves"
-        case .caves: return "circle.dotted"
+        case .caves: return SymbolIcon.cave   // our own glyph (no SF Symbol)
         case .capitals: return "building.2"
         case .cities: return "building.2.crop.circle"
         case .beaches: return "beach.umbrella"
@@ -288,7 +347,9 @@ extension PlaceGroup {
         case .zoosAndGardens: return "hare"
         case .museums: return "photo.artframe"
         case .lakes: return "drop.fill"
+        case .waterfalls: return SymbolIcon.waterfall   // our own glyph (no SF Symbol); draw symbols through `SymbolIcon`
         case .unesco: return "globe.europe.africa"   // the former World Heritage symbol
+        case .filmLocations: return "movieclapper"
         case .regionalCities: return "building.fill"
         }
     }
@@ -312,7 +373,9 @@ extension Interest {
         case .zoosAndGardens: return "Zoos and gardens"
         case .museums: return "Museums"
         case .lakes: return "Lakes"
+        case .waterfalls: return "Waterfalls"
         case .unesco: return "UNESCO World Heritage"
+        case .filmLocations: return "Film locations"
         case .regionalCities: return "Cities"
         }
     }

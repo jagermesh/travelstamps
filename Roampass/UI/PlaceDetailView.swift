@@ -19,11 +19,24 @@ struct PlaceDetailView: View {
     @State private var showingDatePicker = false
     @State private var draftDate = Date()
     @State private var moment = MarkMoment()
+    @State private var heroPage = 0
+    @State private var showingViewer = false
+    @State private var preparingShare = false
+    @State private var showingPlaceShare = false
     @Environment(CheckInService.self) private var checkInService
     @State private var checkInNote: CheckInNote?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private enum Field { case note }
     @FocusState private var focus: Field?
+
+    /// The picture currently shown in the hero (the selected season of the gallery, else the default art).
+    private var shownPictureURL: URL? {
+        let urls = BundledPlaceArt.variants(for: place, date: visit?.visitedAt)
+        if urls.count > 1, urls.indices.contains(heroPage) { return urls[heroPage] }
+        return BundledPlaceArt.url(for: place, date: visit?.visitedAt)
+    }
+
+    private func shareVisitedPlace() { showingPlaceShare = true }
 
     private var visit: Visit? { resolvedVisits(entities, catalog: catalog)[place.id] }
     private var tint: Color { Theme.color(for: place.kind) }
@@ -31,21 +44,27 @@ struct PlaceDetailView: View {
     var body: some View {
         GeometryReader { geo in
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    PlaceArtwork(place: place, visit: visit, style: .hero)
+                VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
+                    SeasonalHero(place: place, visit: visit, page: $heroPage)
                         .frame(height: max(240, geo.size.width * 0.75) + geo.safeAreaInsets.top)
+                        // Tapping the picture opens the zoomable viewer (the overlays after this are above it and keep their own taps).
+                        .contentShape(Rectangle())
+                        .onTapGesture { if shownPictureURL != nil { showingViewer = true } }
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityHint("Opens the picture full screen")
                         .overlay(alignment: .bottom) { markMomentOverlay }
-                    VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
                         header
-                        primaryButton
-                        // A checked-in visit is already verified: the button (and its result) only upgrades a plain visit.
-                        if visit?.checkedInAt == nil { checkInButton }
-                        if visit != nil {
-                            dateCard
+                        // The two action buttons stack at the action-button gap (10 pt), not at the 18 pt between blocks.
+                        VStack(alignment: .leading, spacing: PlaceActionMetrics.spacing) {
+                            primaryButton
+                            // A checked-in visit is already verified: the button (and its result) only upgrades a plain visit.
+                            if visit?.checkedInAt == nil { checkInButton }
                         }
+                        if let visit { dateCard }
                         locationCard
-                        // Order: About, Facts, Contact, then the visit Notes, then Sources.
-                        ForEach([PlaceDetailsSection.Piece.about, .facts, .contact], id: \.self) {
+                        // Order: Film locations, About, Facts, Contact, then the visit Notes, then Sources.
+                        ForEach([PlaceDetailsSection.Piece.films, .about, .facts, .contact], id: \.self) {
                             PlaceDetailsSection(piece: $0, place: place, details: details, accent: tint,
                                                 searchCountry: place.countryNames(in: catalog, home: home))
                         }
@@ -86,8 +105,34 @@ struct PlaceDetailView: View {
             .accessibilityLabel("Back")
             .padding(12)
         }
+        // Any place can be shared (cards and postcards): round button at the top right, same size and style as the back button.
+        .overlay(alignment: .topTrailing) {
+            do {
+                Button { shareVisitedPlace() } label: {
+                    Group {
+                        if preparingShare { ProgressView().tint(.white) }
+                        else { Image(systemName: "square.and.arrow.up").font(.body.weight(.semibold)).foregroundStyle(.white) }
+                    }
+                    .frame(width: 44, height: 44)
+                    .background(.ultraThinMaterial, in: Circle())
+                    .overlay(Circle().strokeBorder(.white.opacity(0.15), lineWidth: 0.5))
+                    .environment(\.colorScheme, .dark)
+                    .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .disabled(preparingShare)
+                .accessibilityLabel("Share this place")
+                .padding(12)
+            }
+        }
+        .fullScreenCover(isPresented: $showingViewer) {
+            if let url = shownPictureURL { PictureViewer(url: url, title: place.name) }
+        }
+        .sheet(isPresented: $showingPlaceShare) {
+            PlaceShareScreen(place: place, visit: visit, catalog: catalog, home: home, details: details, initialPicture: heroPage)
+        }
         // Above the back button; hit testing is off while no banner is showing.
-        .overlay(alignment: .top) { MilestoneBanners(moment: moment).padding(.top, 56) }
+        .milestoneBanners(moment, topInset: 56)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focus = nil } }
         }
@@ -170,7 +215,7 @@ struct PlaceDetailView: View {
                         .accessibilityHint("Asks to confirm before removing this visit")
                     }
                     .padding(.leading, PlaceActionMetrics.horizontalPadding).padding(.trailing, 4)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .transition(.opacity)
                 }
             }
@@ -228,10 +273,10 @@ struct PlaceDetailView: View {
             }
             .buttonStyle(.plain).accessibilityLabel("Dismiss message")
         }
-        .padding(.leading, 14).padding(.vertical, 2)
+        .padding(.leading, 14).padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.line, lineWidth: 0.5))
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.noticeRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: ScreenMetrics.noticeRadius, style: .continuous).strokeBorder(Theme.line, lineWidth: 0.5))
         .accessibilityElement(children: .contain)
     }
 
@@ -257,9 +302,13 @@ struct PlaceDetailView: View {
         let result = await checkInService.locateAndMatch(catalog: catalog)
         switch result {
         case .failed(let failure):
-            show(CheckInNote(icon: "location.slash", title: failure.message,
-                             detail: failure == .denied ? "Allow location in Settings." : "Try again in a moment.",
-                             opensSettings: failure == .denied))
+            // Title and detail are two different sentences (never the full `failure.message` plus a repeat of its second half).
+            let (title, detail): (String, String) = switch failure {
+            case .denied: ("Location is off for Roampass", "Allow location in Settings.")
+            case .unavailable: ("Your position is not available right now", "Try again in a moment.")
+            case .timedOut: ("Could not find your position in time", "Try again with a clearer view of the sky.")
+            }
+            show(CheckInNote(icon: "location.slash", title: title, detail: detail, opensSettings: failure == .denied))
         case .found(let position, let matches):
             if matches.contains(where: { $0.place.id == place.id }) {
                 moment.mark(place, visitedBefore: Set(resolvedVisits(entities, catalog: catalog).keys), catalog: catalog, home: home, store: store,
@@ -274,7 +323,7 @@ struct PlaceDetailView: View {
         }
     }
 
-    /// The pressed stamp and milestone chips over the bottom of the hero picture.
+    /// The pressed stamp over the bottom of the hero picture (milestone notices are a separate top overlay).
     private var markMomentOverlay: some View {
         ZStack(alignment: .bottomTrailing) {
             if moment.stampedPlaceID == place.id, let visit {
@@ -298,15 +347,8 @@ struct PlaceDetailView: View {
         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { confirmingUnvisit = value }
     }
 
-    private func card<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(Theme.rounded(.subheadline, weight: .bold)).foregroundStyle(Theme.slate)
-                .accessibilityAddTraits(.isHeader)
-            content()
-        }
-        .foregroundStyle(Theme.ink)
-        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    private func card<Content: View>(_ title: String, bottomPadding: CGFloat = ScreenMetrics.cardPadding, @ViewBuilder _ content: () -> Content) -> some View {
+        SectionCard(title: title, bottomPadding: bottomPadding) { content() }
     }
 
     private var dateCard: some View {

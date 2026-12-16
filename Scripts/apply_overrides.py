@@ -13,7 +13,7 @@ import build_catalog as bc
 
 PATH = bc.ROOT / "Scripts" / "overrides.json"
 INTERESTS = {"lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities", "beaches", "skiResorts",
-             "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "unesco", "regionalCities"}
+             "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "waterfalls", "unesco", "regionalCities", "filmLocations"}
 REPORT = {}
 
 

@@ -9,9 +9,10 @@
 <body>
 <header>
   <h1>Roampass catalog admin <span class="local">local only</span></h1>
-  <div class="warn" role="note"><strong>Not wired up yet:</strong> the catalog builder does not apply <code>Scripts/overrides.json</code> yet. The catalog owner will add that later. Until then your edits are only stored, not applied to the app catalog.</div>
+  <div class="note" role="note">Edits are saved to <code>Scripts/overrides.json</code>. They reach the app only after <code>python3 Scripts/build_catalog.py</code> then <code>python3 Scripts/apply_featured.py</code>, and a new app build.</div>
   <nav id="tabs">
     <button data-tab="places" class="active">Places</button>
+    <button data-tab="review">Review queue</button>
     <button data-tab="flags">Flagged</button>
     <button data-tab="dups">Duplicates</button>
     <button data-tab="art">Missing art</button>

@@ -20,11 +20,14 @@ enum AwardSeries: String, CaseIterable, Sendable {
     case places
     /// Distinct places with a check-in (see `Visit.checkedInAt`), dated by the check-in times.
     case checkIns
-    case countries, continents, firsts
-    /// One visit in every one of the 21 place groups (6 base groups and the 15 award interests).
+    case countries, continents
+    case firsts
+    /// One visit in every one of the 21 place groups (5 base groups and the 16 award interests).
     case curiosity
     /// One series per `Interest` (see `AwardSeriesResult.interest`).
     case interest
+    /// The per-item collection medals (see `AwardCollection`); never returned by `Awards.compute`, never archived.
+    case collection
     /// The single "Trail Companion" badge for leaving a tip; listed only once earned.
     case supporter
 }
@@ -36,6 +39,54 @@ struct AwardSeriesResult: Hashable, Sendable {
     let next: Award?
     /// The interest of an `.interest` series; nil for the others.
     var interest: Interest? = nil
+
+    /// Earned medals that stay in the main Awards area: the highest tier of a tiered series, everything of the others.
+    var current: [Award] { split.current }
+    /// Earned medals superseded by a higher medal of the same series (shown under "Archived"), in `earned` order.
+    var archived: [Award] { split.archived }
+
+    /// A view only: `earned` and `next` are untouched. Tiered series (places, check-ins, countries, each interest):
+    /// the highest earned medal (a completion medal is above every threshold) stays, the lower ones are archived. Continents
+    /// are equal tiers and are archived only once "continents.all" is earned. Firsts, Curiosity and the supporter badge are
+    /// never split.
+    private var split: (current: [Award], archived: [Award]) {
+        switch series {
+        case .places, .checkIns, .countries, .interest:
+            guard earned.count > 1, let top = earned.max(by: { Self.rank($0) < Self.rank($1) }) else { return (earned, []) }
+            return (earned.filter { $0.id == top.id }, earned.filter { $0.id != top.id })
+        case .continents:
+            guard let all = earned.first(where: { $0.isCompletion }) else { return (earned, []) }
+            return ([all], earned.filter { $0.id != all.id })
+        case .firsts, .curiosity, .collection, .supporter:
+            return (earned, [])
+        }
+    }
+
+    private static func rank(_ a: Award) -> (Int, Int) { (a.isCompletion ? 1 : 0, a.progress.target) }
+}
+
+extension Awards {
+    /// Every archived medal of the results, newest first; the same day by series order, then by id.
+    static func archived(in results: [AwardSeriesResult]) -> [Award] {
+        let order = Dictionary(uniqueKeysWithValues: AwardSeries.allCases.enumerated().map { ($1, $0) })
+        return results.flatMap(\.archived).sorted { a, b in
+            let (x, y) = (a.earnedAt ?? .distantPast, b.earnedAt ?? .distantPast)
+            if x != y { return x > y }
+            if a.series != b.series { return order[a.series]! < order[b.series]! }
+            return a.id < b.id
+        }
+    }
+}
+
+/// The 50 states of the United States (English names as in the catalog `region`). No District of Columbia or territories.
+enum USStates {
+    static let names: [String] = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware",
+        "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine",
+        "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada",
+        "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon",
+        "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia",
+        "Washington", "West Virginia", "Wisconsin", "Wyoming"]
+    static let set = Set(names)
 }
 
 /// One visited place with its date; the common input of awards and the journal.
@@ -106,10 +157,11 @@ enum Awards {
                                remembered: [RememberedCompletion]) -> [RememberedCompletion] {
         let known = Set(remembered.map(\.id))
         var out: [RememberedCompletion] = []
-        for series in compute(visits: visits, catalog: catalog, homeCountry: homeCountry) {
-            for a in series.earned where a.isCompletion && !known.contains(a.id) {
-                if let date = a.earnedAt { out.append(RememberedCompletion(id: a.id, date: date)) }
-            }
+        let dated = datedVisits(visits, catalog: catalog, homeCountry: homeCountry)
+        let earned = compute(dated: dated, catalog: catalog, homeCountry: homeCountry).flatMap(\.earned)
+            + collections(dated: dated).flatMap(\.earned)
+        for a in earned where a.isCompletion && !known.contains(a.id) {
+            if let date = a.earnedAt { out.append(RememberedCompletion(id: a.id, date: date)) }
         }
         return out.sorted { $0.id < $1.id }
     }

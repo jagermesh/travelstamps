@@ -26,7 +26,14 @@ KEEP_BOTH = {"mont ventoux"}  # owner: a mountain and a regional nature park are
 B_STRICT_DROPS = {"wd:Q445649", "wd:Q726803", "wd:Q2601433", "wd:Q2707802", "wd:Q3034552", "wd:Q3320442", "wd:Q15728389",
                   "wd:Q24082981", "wd:Q15726304", "wd:Q11288310", "wd:Q135448360"}
 REVOKED = {"wd:Q3678423", "wd:Q8343766", "wd:Q28502997"}  # separate UNESCO entries of Verona, Quito, Cusco: kept (owner: cities must be cities, inscriptions stay)
-MANUAL_ALIASES = {"wd:Q2627792": "wd:Q19253"}  # owner: Lake Peipus appears twice; stored visits are never rewritten
+MANUAL_ALIASES = {"wd:Q2627792": "wd:Q19253",  # owner: Lake Peipus appears twice; stored visits are never rewritten
+                  # UNESCO inscription entries of national parks fold into the park entry (the unesco tag moves to the keeper)
+                  "wd:Q57072712": "wd:Q474205",   # Iguazu National Park World Heritage Site
+                  "wd:Q64705367": "wd:Q620593",   # Goreme National Park and the Rock Sites of Cappadocia
+                  "wd:Q115409303": "wd:Q741636",  # Coiba (inscription) -> Coiba National Park
+                  "wd:Q65937857": "wd:Q12217059", # Sanganeb + Dungonab (inscription) -> Sanganeb Marine National Park
+                  "wd:Q63863168": "wd:Q191824",   # Redwood National and State Parks (inscription) -> Redwood National Park; the three state parks stay separate
+                  "wd:Q211778": "wd:Q11811449"}   # Lake District (region / lake area) -> Lake District National Park (P31 national park)
 ALIASES = {}
 REPORT = {"groupsA": 0, "groupsB": 0, "review": [], "tags_moved": 0, "art_conflicts": [], "art_lost": [], "lines": []}
 
@@ -72,6 +79,8 @@ def groups_of(pairs):
 
 
 def apply(places, old_ids=None, prev_aliases=None):
+    import apply_overrides
+    IGNORED = apply_overrides.ignored_groups()  # groups the admin tool marked "not a duplicate"
     art = art_ids()
     by = {p["id"]: p for p in places}
     protected = {"wd:" + q for q in bc.OWNER_ADDED_IDS}
@@ -111,6 +120,9 @@ def apply(places, old_ids=None, prev_aliases=None):
     lines = REPORT["lines"]
     for g in sorted(groups_of(A)):
         if any(i in drop_to for i in g):
+            continue
+        if any(i in IGNORED for i in g):
+            REPORT["review"].append(["ignored (overrides) " + i for i in sorted(g)])
             continue
         ps = sorted((by[i] for i in g), key=order)
         if key(ps[0]["name"]) in KEEP_BOTH or (all((x.get("pop") or 0) >= 15 for x in ps) and not any(x["subtype"] == "world_heritage" for x in ps)):

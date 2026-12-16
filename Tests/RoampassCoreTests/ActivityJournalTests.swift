@@ -31,7 +31,7 @@ struct ActivityJournalTests {
     @Test func firstVisitProducesVisitedCountryAndAwardEventsOnItsDate() throws {
         let e = try build([A.visit("us1", day: 3)], specs)
         #expect(labels(e) == ["visited:us1", "country:US", "award:places.1", "award:continents.northAmerica",
-                              "award:firsts.nationalParks"])
+                              "award:firsts.nationalParks", "award:collection.northAmerica.us"])   // the country item of the North America collection
         #expect(e.allSatisfy { $0.date == A.date(3) })
         #expect(Set(e.map(\.id)).count == e.count, "event ids must be unique")
     }

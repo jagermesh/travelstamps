@@ -16,9 +16,11 @@ struct CatalogPerformanceTests {
 
     /// Reference: filter, then sort by folded name, then id.
     static func referencePlaces(_ catalog: Catalog, scope: Scope, home: String, kind: PlaceKind?, query: String,
-                                featuredOnly: Bool = false) -> [Place] {
+                                featuredOnly: Bool = false, includingCountryOnly: Bool = false,
+                                rankInterests: Set<Interest> = [], rankHiddenBase: Set<PlaceGroup> = []) -> [Place] {
         let needle = fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
-        // Rank of a text match: 1 whole-name prefix, 2 prefix of a later word, 3 inside a word, 4 region only.
+        // Rank of a text match: 1 whole-name prefix, 2 prefix of a later word, 3 inside a word, 4 region only, 5 film title only
+        // (a place matched by a film title but by neither its name nor its region; listed once, after every other match).
         func tier(_ key: String, _ p: Place) -> Int {
             if needle.isEmpty { return 0 }
             if key.hasPrefix(needle) { return 1 }
@@ -39,19 +41,25 @@ struct CatalogPerformanceTests {
             let noBase = p.kind == .landmark && NoBaseGroupSubtypeTests.noBaseSubtypes.contains(p.subtype)
             if p.retired || (featuredOnly && (!p.isFeatured || noBase)) { return nil }
             if scope == .home && !p.countryCodes.contains(home) { return nil }
+            // Country-only places (any RU code, or the countryOnly flag) are hidden in Global (RussiaScopeTests).
+            if scope == .global && p.isCountryOnly && !includingCountryOnly { return nil }
             if let kind, p.kind != kind { return nil }
             let key = fold(p.name)
             if !needle.isEmpty {
                 let nameHit = key.range(of: needle) != nil
                 let regionHit = p.allRegions.contains { fold($0).range(of: needle) != nil }
-                if !nameHit && !regionHit { return nil }
+                let filmHit = p.films.contains { fold($0).range(of: needle) != nil }
+                if !nameHit && !regionHit && !filmHit { return nil }
+                if !nameHit && !regionHit { return (p, key, 5) }
             }
             return (p, key, tier(key, p))
         }
-        // Empty query: folded name, then id. Otherwise tier, featured before non-featured, popularity descending, folded name, id.
+        // Empty query: folded name, then id. Otherwise tier, counted before not counted (SearchRankingInterestTests: counted = featured, or shown by an
+        // enabled interest), popularity descending, folded name, id.
+        func shown(_ p: Place) -> Bool { p.isFeatured || p.isShown(enabled: rankInterests, hiddenBase: rankHiddenBase) }
         return rows.sorted { a, b in
             if a.2 != b.2 { return a.2 < b.2 }
-            if a.2 != 0, a.0.isFeatured != b.0.isFeatured { return a.0.isFeatured }
+            if a.2 != 0, shown(a.0) != shown(b.0) { return shown(a.0) }
             if a.2 != 0, a.0.popularity != b.0.popularity { return a.0.popularity > b.0.popularity }
             return a.1 != b.1 ? a.1 < b.1 : a.0.id < b.0.id
         }.map(\.0)
@@ -65,8 +73,8 @@ struct CatalogPerformanceTests {
             // Documented rule: the Cities layer never widens suggestions (only the featured flag decides for it).
             let shownBy = interests.subtracting([.regionalCities])
             if p.retired || !p.isShown(enabled: shownBy, hiddenBase: hiddenBase) || excluding.contains(p.id) { return nil }
-            // Suggestions never contain a place with RU among its country codes (owner decision).
-            if p.countryCodes.contains("RU") { return nil }
+            // Country-only places are hidden in Global and listed in `.home` of their own countries (owner decision).
+            if scope == .global && p.isCountryOnly { return nil }
             if scope == .home && !p.countryCodes.contains(home) { return nil }
             if let kind, p.kind != kind { return nil }
             return (p, fold(p.name))
@@ -84,13 +92,16 @@ struct CatalogPerformanceTests {
     }
 
     static func referenceSummary(_ catalog: Catalog, visits: [Visit], scope: Scope, home: String) -> ProgressSummary {
-        let all = referencePlaces(catalog, scope: scope, home: home, kind: nil, query: "")
+        let visited = Set(visits.map(\.placeID))
+        let shownPlaces = referencePlaces(catalog, scope: scope, home: home, kind: nil, query: "")
+        // Global: visited country-only places count in visited and in total (they are added back), unvisited ones stay out.
+        let hiddenVisited = scope == .global ? catalog.places.filter { !$0.retired && $0.isCountryOnly && visited.contains($0.id) } : []
+        let all = shownPlaces + hiddenVisited
         // Rings always cover the base groups and the award interests: a place counts when it is featured (and has a base group)
         // or carries an award interest. The Cities layer (`regionalCities`) counts only when the caller enables it, which
         // none of these comparisons does.
         let everything = Set(Interest.awardInterests)
         let inScope = all.filter { $0.isShown(enabled: everything, hiddenBase: []) }
-        let visited = Set(visits.map(\.placeID))
         var kinds: [KindProgress] = []
         for kind in PlaceKind.allCases {
             let ofKind = inScope.filter { $0.kind == kind }
@@ -286,18 +297,21 @@ struct CatalogPerformanceTests {
         }
     }
 
-    @Test func theReferenceItselfContainsNoRussianPlace() throws {
+    @Test func theReferenceHidesCountryOnlyPlacesInGlobalAndListsThemAtHome() throws {
         let catalog = try Self.shared()
-        for (scope, home) in [(Scope.global, "US"), (.home, "US"), (.home, "RU")] {
+        for (scope, home) in [(Scope.global, "US"), (.global, "RU"), (.home, "US")] {
             let r = Self.referencePopular(catalog, scope: scope, home: home, kind: nil, limit: 2_000, excluding: [],
                                           interests: Set(Interest.allCases))
-            #expect(r.allSatisfy { !$0.countryCodes.contains("RU") }, "\(scope) \(home)")
+            #expect(r.allSatisfy { !$0.isCountryOnly }, "\(scope) \(home)")
         }
-        // Moscow is a popular place the reference must skip, and the rule is not vacuous: the catalog does have RU places.
+        // The rule is not vacuous: the catalog has RU places, Moscow is hidden in Global and listed with Russia as the scope.
         #expect(catalog.places.contains { $0.countryCodes.contains("RU") })
         let global = Self.referencePopular(catalog, scope: .global, home: "US", kind: nil, limit: 2_000, excluding: [],
                                            interests: Set(Interest.allCases))
         #expect(!global.contains { $0.id == "wd:Q649" })
+        let ru = Self.referencePopular(catalog, scope: .home, home: "RU", kind: nil, limit: 2_000, excluding: [],
+                                       interests: Set(Interest.allCases))
+        #expect(!ru.isEmpty && ru.allSatisfy { $0.countryCodes.contains("RU") } && ru.contains { $0.id == "wd:Q649" })
     }
 
     @Test func referencePopularIsNotVacuous() throws {

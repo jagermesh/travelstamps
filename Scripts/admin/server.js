@@ -1,6 +1,6 @@
 'use strict';
 // Roampass catalog admin: LOCAL dev tool. Binds to 127.0.0.1 only. Never part of the app target.
-// Reads Roampass/Resources/catalog.json and details.json (read-only). The ONLY thing it writes
+// Reads Roampass/Resources/catalog.json and details.sqlite (read-only). The ONLY thing it writes
 // besides its own out/ and backups/ folders is Scripts/overrides.json.
 
 const express = require('express');
@@ -10,20 +10,27 @@ const { execFile } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const CATALOG_PATH = path.join(ROOT, 'Roampass', 'Resources', 'catalog.json');
-const DETAILS_PATH = path.join(ROOT, 'Roampass', 'Resources', 'details.json');
-const OVERRIDES_PATH = path.join(ROOT, 'Scripts', 'overrides.json');
+const DETAILS_PATH = path.join(ROOT, 'Roampass', 'Resources', 'details.sqlite');
+const OVERRIDES_PATH = process.env.OVERRIDES_FILE ? path.resolve(process.env.OVERRIDES_FILE) : path.join(ROOT, 'Scripts', 'overrides.json'); // env override is for tests only
 const ART_DIR = path.join(ROOT, 'Art', 'places');
 const STAMP_SWIFT = path.join(ROOT, 'Roampass', 'UI', 'PassportStampView.swift');
-const DUP_PROBE = '/private/tmp/claude-501/s/987171293061/scratchpad/duplicates-probe.md';
+// Duplicates probe: inside the repo by default (written by Scripts/probe_duplicates.py); DUPLICATES_PROBE overrides it.
+const DUP_PROBE = process.env.DUPLICATES_PROBE ? path.resolve(process.env.DUPLICATES_PROBE) : path.join(__dirname, 'data', 'duplicates-probe.md');
+const DUP_PROBE_LABEL = (() => { const r = path.relative(ROOT, DUP_PROBE); return r.startsWith('..') ? '(custom path from DUPLICATES_PROBE)' : r; })();
+const DUP_REGEN = 'python3 Scripts/probe_duplicates.py';
+const RULE_HELP = {
+  A: 'Rule A: same normalised name, same primary country and less than 3 km apart.',
+  B: 'Rule B: a World Heritage inscription item and a physical place within 2 km whose names overlap.',
+};
 const OUT_DIR = path.join(__dirname, 'out');
-const BACKUP_DIR = path.join(__dirname, 'backups');
+const BACKUP_DIR = process.env.OVERRIDES_FILE ? path.join(path.dirname(OVERRIDES_PATH), 'backups') : path.join(__dirname, 'backups');
 const IMPORT_DIR = path.join(__dirname, 'imports');
 const THUMB_DIR = path.join(OUT_DIR, 'thumbs');
 const HOST = '127.0.0.1';
 const PORT = Number(process.env.PORT || 4780);
 
 const INTERESTS = ['lighthouses', 'castles', 'mountains', 'diveSites', 'caves', 'capitals', 'cities',
-  'beaches', 'skiResorts', 'sacredPlaces', 'airports', 'entertainmentParks', 'zoosAndGardens', 'museums', 'lakes', 'unesco',
+  'beaches', 'skiResorts', 'sacredPlaces', 'airports', 'entertainmentParks', 'zoosAndGardens', 'museums', 'lakes', 'waterfalls', 'unesco',
   'regionalCities'];
 const ID_RE = /^wd:Q\d{1,12}$/;
 const MAX_BACKUPS = 20;
@@ -51,8 +58,11 @@ function loadCatalog() {
 function loadDetails() {
   const st = fs.statSync(DETAILS_PATH);
   if (st.mtimeMs !== det.mtime) {
-    const j = JSON.parse(fs.readFileSync(DETAILS_PATH, 'utf8'));
-    det = { mtime: st.mtimeMs, map: j.details || {} };
+    const { DatabaseSync } = require('node:sqlite');   // details.sqlite is the single details store (read-only here)
+    const db = new DatabaseSync(DETAILS_PATH, { readOnly: true });
+    const map = {};
+    try { for (const row of db.prepare('SELECT id, json FROM details').all()) map[row.id] = JSON.parse(row.json); } finally { db.close(); }
+    det = { mtime: st.mtimeMs, map };
   }
   return det.map;
 }
@@ -61,6 +71,10 @@ function artFile(id) { return 'wd_' + id.slice(3) + '.png'; }
 function artSet() {
   try { return new Set(fs.readdirSync(ART_DIR)); } catch { return new Set(); }
 }
+
+
+const columns = require('./columns');
+try { columns.loadStatic(); } catch (e) { console.error('columns load failed: ' + e.message); }
 
 // ---------- overrides ----------
 function emptyOverrides() { return { version: 1, places: {}, aliases: {}, ignoredDuplicateGroups: [] }; }
@@ -95,7 +109,7 @@ function saveOverrides(o) {
 const FIELDS = ['name', 'subtype', 'interests', 'region', 'feat', 'retired', 'note'];
 function effective(p, ov) {
   const o = ov || {};
-  const catFeat = p.feat !== false;
+  const catFeat = columns.aiFinal(p); // AI featured flag (ai_featured / preview); an override still wins
   return {
     name: o.name != null ? o.name : p.name,
     subtype: o.subtype != null ? o.subtype : p.subtype,
@@ -156,7 +170,7 @@ function buildDiff(ov) {
       add('interests', (p.interests || []).join(', ') || '(none)', o.interests.join(', ') || '(none)');
     }
     if (o.region != null && e.region !== (p.region || '')) add('region', p.region || '(none)', e.region);
-    if (typeof o.feat === 'boolean' && o.feat !== (p.feat !== false)) add('feat', String(p.feat !== false), String(o.feat));
+    if (typeof o.feat === 'boolean' && o.feat !== columns.aiFinal(p)) add('feat (AI featured)', String(columns.aiFinal(p)), String(o.feat));
     if (o.retired === true) add('retired', 'false', 'true (removed from catalog)');
     if (o.note) add('note', '', o.note);
   }
@@ -183,7 +197,8 @@ function parseProbe() {
     if (/^- REVIEW/.test(line)) { review = true; continue; }
     const m = lineRe.exec(line);
     if (!m) continue;
-    const item = { id: m[2], name: m[3] != null ? m[3] : m[4], meta: m[5] };
+    const slm = /\bsl (\d+)/.exec(m[5]);
+    const item = { id: m[2], name: m[3] != null ? m[3] : m[4], meta: m[5], sl: slm ? Number(slm[1]) : undefined };
     if (m[1] === 'KEEP') {
       cur = { key: item.id, rule, review, keep: item, drops: [] };
       groups.push(cur);
@@ -239,13 +254,19 @@ const wrap = (fn) => (req, res) => {
 };
 const checkId = (id) => typeof id === 'string' && ID_RE.test(id);
 
-function summary(p, ov, arts, details) {
-  const e = effective(p, ov);
+function ctxOf(p, ov, arts, details, alias) {
+  return { p, det: details[p.id], eff: effective(p, ov), o: ov, alias, hasArt: arts.has(artFile(p.id)) };
+}
+function summary(p, ov, arts, details, alias) {
+  const ctx = ctxOf(p, ov, arts, details, alias);
+  const e = ctx.eff;
+  const r = {};
+  for (const c of columns.COLS) { const v = columns.value(c.key, ctx); if (v !== undefined && v !== null) r[c.key] = v; }
   return {
     id: p.id, name: e.name, catalogName: p.name, countryCodes: p.countryCodes, kind: p.kind, subtype: e.subtype,
     interests: e.interests, region: e.region, pop: p.pop || 0, feat: e.feat, retired: e.retired,
-    hasArt: arts.has(artFile(p.id)), hasDetails: !!(details[p.id] && details[p.id].summary),
-    edited: !!ov, aliased: false,
+    hasArt: ctx.hasArt, hasDetails: !!(details[p.id] && details[p.id].summary),
+    edited: !!ov, aliased: !!alias, featOverride: ov && typeof ov.feat === 'boolean' ? ov.feat : null, r,
   };
 }
 
@@ -256,7 +277,7 @@ app.get('/api/meta', wrap((req, res) => {
     generatedAt: c.generatedAt, total: c.places.length, interests: INTERESTS, kinds: c.kinds, subtypes: c.subtypes,
     countries: Object.entries(c.countries).map(([code, name]) => ({ code, name })).sort((a, b) => a.name.localeCompare(b.name)),
     editedCount: Object.keys(ov.places).length, aliasCount: Object.keys(ov.aliases).length,
-    builderIntegration: false,
+    builderIntegration: false, cols: columns.COLS, colsInfo: columns.status(),
   });
 }));
 
@@ -281,16 +302,37 @@ app.get('/api/places', wrap((req, res) => {
     if (!yn(art, arts.has(artFile(p.id)))) continue;
     if (!yn(hasDet, !!(details[p.id] && details[p.id].summary))) continue;
     if (!yn(edited, !!o)) continue;
+    if (req.query.aiClaude === 'yes' || req.query.aiClaude === 'no') { const x = columns.opinionFor('Claude', p.id); if (!x || (x.f === 1) !== (req.query.aiClaude === 'yes')) continue; }
+    if (req.query.aiGpt === 'yes' || req.query.aiGpt === 'no') { const x = columns.opinionFor('Gpt', p.id); if (!x || (x.f === 1) !== (req.query.aiGpt === 'yes')) continue; }
+    if (req.query.aiReview === 'yes' || req.query.aiReview === 'no') { const i = columns.aiInfo(p); if (i.review !== (req.query.aiReview === 'yes')) continue; }
+    if (req.query.aiReason && columns.aiInfo(p).reason !== req.query.aiReason) continue;
+    if (req.query.aiDiffers === 'yes' || req.query.aiDiffers === 'no') { const dv = columns.value('aiDiffers', { p, eff: e }); if ((dv === true) !== (req.query.aiDiffers === 'yes')) continue; }
+    if (req.query.aiAgree) { const ag = columns.agree(p.id); if (ag !== ({ yes: 'both yes', no: 'both no', split: 'split' })[req.query.aiAgree]) continue; }
     list.push(p);
   }
   const dir = req.query.dir === 'asc' ? 1 : -1;
-  if (req.query.sort === 'name') list.sort((a, b) => -dir * a.name.localeCompare(b.name));
-  else list.sort((a, b) => dir * ((a.pop || 0) - (b.pop || 0)) || a.name.localeCompare(b.name));
+  const sortKey = columns.COL_KEYS.has(req.query.sort) ? req.query.sort : 'pop';
+  const col = columns.COL_BY_KEY.get(sortKey);
+  const keyed = list.map((p) => {
+    const o = ov.places[p.id];
+    const v = columns.value(sortKey, ctxOf(p, o, arts, details, ov.aliases[p.id]));
+    return { p, v: col.type === 'text' ? (v === undefined ? undefined : String(v).toLowerCase()) : col.type === 'bool' ? (v ? 1 : undefined) : col.type === 'tri' ? (v === undefined ? undefined : v ? 1 : 0) : v };
+  });
+  keyed.sort((a, b) => {
+    if (a.v === undefined || b.v === undefined) {
+      if (a.v === b.v) return (b.p.pop || 0) - (a.p.pop || 0);
+      return a.v === undefined ? 1 : -1; // empty last, either direction
+    }
+    const c = col.type === 'text' ? (a.v < b.v ? -1 : a.v > b.v ? 1 : 0) : a.v - b.v;
+    return c ? dir * c : (b.p.pop || 0) - (a.p.pop || 0);
+  });
+  list = keyed.map((x) => x.p);
   const pageSize = Math.min(200, Math.max(10, parseInt(req.query.pageSize, 10) || 50));
   const pages = Math.max(1, Math.ceil(list.length / pageSize));
   const page = Math.min(pages, Math.max(1, parseInt(req.query.page, 10) || 1));
-  const rows = list.slice((page - 1) * pageSize, page * pageSize).map((p) => summary(p, ov.places[p.id], arts, details));
-  for (const r of rows) r.aliased = !!ov.aliases[r.id];
+  const withNotes = req.query.withNotes === '1';
+  const rows = list.slice((page - 1) * pageSize, page * pageSize).map((p) => summary(p, ov.places[p.id], arts, details, ov.aliases[p.id]));
+  if (withNotes) for (const r of rows) { const op = columns.opinionsFor(r.id); r.notes = { claude: op.claude ? op.claude.n || '' : '', gpt: op.gpt ? op.gpt.n || '' : '' }; }
   res.json({ total: list.length, page, pages, pageSize, rows });
 }));
 
@@ -310,6 +352,7 @@ app.get('/api/places/:id', wrap((req, res) => {
     alias: ov.aliases[id] || null,
     aliasedFrom: Object.keys(ov.aliases).filter((k) => ov.aliases[k] === id),
     hasArt: artSet().has(artFile(id)),
+    opinions: columns.opinionsFor(id),
     countryNames: p.countryCodes.map((cc) => c.countries[cc] || cc),
   });
 }));
@@ -360,19 +403,72 @@ app.get('/api/diff', wrap((req, res) => {
 }));
 
 // Duplicates
+function haversineKm(a, b) {
+  const R = 6371, rad = Math.PI / 180;
+  const dLat = (b.latitude - a.latitude) * rad, dLon = (b.longitude - a.longitude) * rad;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.latitude * rad) * Math.cos(b.latitude * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+const normName = (n) => String(n || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// Everything the compare cards show about one place of a probe group.
+function dupCard(it, c, ov, arts, details) {
+  const p = c.byId.get(it.id);
+  const out = { id: it.id, name: it.name, probeMeta: it.meta, sl: it.sl, inCatalog: !!p, hasArt: arts.has(artFile(it.id)), mergedInto: ov.aliases[it.id] || null,
+    wikidataUrl: 'https://www.wikidata.org/wiki/' + it.id.slice(3) };
+  if (!p) return out;
+  const e = effective(p, ov.places[it.id]);
+  const d = details[it.id] || {};
+  const ai = columns.aiInfo(p);
+  Object.assign(out, {
+    name: p.name, kind: p.kind, subtype: e.subtype, biome: p.biome, countryCodes: p.countryCodes, region: e.region || p.region || '', regions: p.regions || [],
+    latitude: p.latitude, longitude: p.longitude, interests: e.interests, pop: p.pop || 0, aiFeat: e.feat, oldFeat: p.feat !== false, aiRating: ai.rating, aiConf: ai.conf, aiReview: ai.review,
+    wikipediaUrl: d.wikipediaURL || '', shortDescription: d.shortDescription || '', summary: d.summary ? d.summary.slice(0, 300) : '',
+    mapUrl: `https://www.google.com/maps/search/?api=1&query=${p.latitude},${p.longitude}`,
+  });
+  return out;
+}
+function dupSummary(a, b) {
+  if (!a.inCatalog || !b.inCatalog) return { text: 'one of the two ids is not a live catalog place; merging it away only records an alias, no live place changes', flags: ['notlive'] };
+  const parts = [], flags = [];
+  const nameSame = normName(a.name) === normName(b.name);
+  parts.push(nameSame ? 'same name' : 'name differs'); if (!nameSame) flags.push('name');
+  const kindSame = a.kind === b.kind && a.subtype === b.subtype;
+  parts.push(kindSame ? 'same kind' : `different kind (${a.kind}/${a.subtype} vs ${b.kind}/${b.subtype})`); if (!kindSame) flags.push('kind');
+  if (a.region && b.region && a.region !== b.region) { parts.push('different region'); flags.push('region'); }
+  const km = haversineKm(a, b);
+  parts.push(`${km < 10 ? km.toFixed(1) : Math.round(km)} km apart`); if (km >= 3) flags.push('distance');
+  return { text: parts.join(', '), flags, km };
+}
+
 app.get('/api/duplicates', wrap((req, res) => {
   const c = loadCatalog();
   const ov = loadOverrides();
   const probe = parseProbe();
+  const arts = artSet();
+  const details = loadDetails();
   const groups = probe.groups.map((g) => {
-    const all = [g.keep, ...g.drops];
-    for (const it of all) it.inCatalog = c.byId.has(it.id);
-    for (const d of g.drops) d.mergedInto = ov.aliases[d.id] || null;
-    const merged = g.drops.length > 0 && g.drops.every((d) => ov.aliases[d.id] === g.keep.id);
+    const keep = dupCard(g.keep, c, ov, arts, details);
+    const drops = g.drops.map((d) => { const card = dupCard(d, c, ov, arts, details); card.summary2 = dupSummary(keep, card); return card; });
+    const members = [keep, ...drops];
+    const target = members.find((m) => members.every((o) => o.id === m.id || ov.aliases[o.id] === m.id)); // the place everyone else was merged into
+    const merged = !!target;
+    const sugg = [];
+    { // why the probe suggests the first member as keeper (probe rule: art > interest tags > most sitelinks > lowest QID)
+      const o = drops[0];
+      if (keep.inCatalog && !o.inCatalog) sugg.push('is live in the catalog');
+      if (keep.hasArt && !o.hasArt) sugg.push('has named art');
+      if (keep.inCatalog && o.inCatalog && (keep.interests || []).length > (o.interests || []).length) sugg.push('carries interest tags');
+      if ((keep.sl ?? keep.pop ?? 0) > (o.sl ?? o.pop ?? 0)) sugg.push('more sitelinks');
+      if (!sugg.length) sugg.push('lowest id');
+    }
     const ignored = ov.ignoredDuplicateGroups.includes(g.key);
-    return { ...g, status: ignored ? 'ignored' : merged ? 'merged' : g.drops.some((d) => ov.aliases[d.id]) ? 'partial' : 'open' };
+    const ruleKey = (/^Rule ([A-Z])/.exec(g.rule) || [])[1] || '?';
+    return { key: g.key, rule: g.rule, ruleKey, ruleHelp: RULE_HELP[ruleKey] || g.rule, review: g.review, keep, drops,
+      bothLive: keep.inCatalog && drops.every((d) => d.inCatalog),
+      status: ignored ? 'ignored' : merged ? 'merged' : members.some((d) => ov.aliases[d.id]) ? 'partial' : 'open',
+      mergedInto: target ? target.id : null, suggestedKeeper: keep.id, suggestedReason: sugg.join(', ') };
   });
-  res.json({ available: probe.available, source: DUP_PROBE, groups });
+  res.json({ available: probe.available, source: DUP_PROBE_LABEL, regenerate: DUP_REGEN, groups });
 }));
 
 app.post('/api/duplicates/decide', wrap((req, res) => {
@@ -396,10 +492,12 @@ app.post('/api/duplicates/decide', wrap((req, res) => {
       if (!ov.ignoredDuplicateGroups.includes(keep)) ov.ignoredDuplicateGroups.push(keep);
       for (const d of drops) if (ov.aliases[d] === keep) delete ov.aliases[d];
       break;
-    case 'reset':
-      ov.ignoredDuplicateGroups = ov.ignoredDuplicateGroups.filter((k) => k !== keep);
-      for (const d of drops) if (ov.aliases[d] === keep) delete ov.aliases[d];
+    case 'reset': { // undo in either direction: the group may have been merged into any of its members
+      const ids = new Set([keep, ...drops]);
+      ov.ignoredDuplicateGroups = ov.ignoredDuplicateGroups.filter((k) => !ids.has(k));
+      for (const m of ids) if (ov.aliases[m] && ids.has(ov.aliases[m])) delete ov.aliases[m];
       break;
+    }
     default: return res.status(400).json({ error: 'bad action' });
   }
   saveOverrides(ov);

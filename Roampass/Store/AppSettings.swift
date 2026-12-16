@@ -86,6 +86,14 @@ final class AppSettings {
         KeyValueMirror.set(raw, forKey: Self.groupsKey)
     }
 
+    /// Sets every group at once (Select all, Reset to defaults). Visits are never touched.
+    func setGroups(_ groups: Set<PlaceGroup>) {
+        enabledGroups = groups
+        let raw = PlaceGroup.allCases.filter { groups.contains($0) }.map(\.rawValue).joined(separator: ",")
+        UserDefaults.standard.set(raw, forKey: Self.groupsKey)
+        KeyValueMirror.set(raw, forKey: Self.groupsKey)
+    }
+
     /// Picks a scope. A country becomes the newest recent (deduplicated, at most 3; Home is never a recent).
     func setScope(_ choice: ScopeChoice, catalog: Catalog) {
         let home = homeCountry(in: catalog)

@@ -59,4 +59,28 @@ struct CatalogHistoricalDataTests {
             #expect(ids.contains(id), "\(name) (\(id)) not found in the Crimea box")
         }
     }
+
+    private static let occupiedRegions: Set<String> = ["Donetsk Oblast", "Luhansk Oblast", "Zaporizhzhia Oblast", "Kherson Oblast",
+                                                       "Autonomous Republic of Crimea", "Sevastopol"]
+
+    /// Every place in these Ukrainian regions belongs to Ukraine only (the Crimea box test above stays as it is).
+    @Test func placesInTheOccupiedRegionsBelongToUkraineOnly() throws {
+        let c = try CatalogDataTests.load()
+        let inRegions = c.places.filter { p in !p.regions.isEmpty ? !Set(p.regions).isDisjoint(with: Self.occupiedRegions) : p.region.map(Self.occupiedRegions.contains) ?? false }
+        try #require(inRegions.count >= 30, "places in the six regions: \(inRegions.count)")   // measured 40
+        let bad = inRegions.filter { $0.countryCodes != ["UA"] }.map { "\($0.name) \($0.id) \($0.countryCodes)" }
+        #expect(bad.isEmpty, "places in the occupied regions not exactly [UA] (\(bad.count)): \(bad)")
+    }
+
+    @Test(arguments: [("wd:Q134279", "Luhansk"), ("wd:Q43070", "Donetsk"), ("wd:Q19566", "Simferopol"), ("wd:Q33349", "Melitopol"), ("wd:Q156732", "Kherson"),
+                                                              ("wd:Q4329256", "Obytichna Spit"), ("wd:Q4084156", "Berdiansk Spit")])
+    func namedOccupiedCitiesAreUkraineOnly(_ row: (String, String)) throws {
+        let p = try #require(try CatalogDataTests.load().place(id: row.0), "\(row.1) missing")
+        #expect(p.countryCodes == ["UA"], "\(row.1): \(p.countryCodes)")
+    }
+
+    @Test func luhanskStaysOutOfTheAIFeaturedSet() throws {
+        let p = try #require(try CatalogDataTests.load().place(id: "wd:Q134279"))
+        #expect(!p.isFeatured, "Luhansk must stay ai_featured false")
+    }
 }

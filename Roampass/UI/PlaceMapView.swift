@@ -30,8 +30,11 @@ final class PlaceAnnotation: NSObject, MKAnnotation {
     let name: String
     let coordinate: CLLocationCoordinate2D
     var isVisited: Bool
+    /// The place's main category for the unvisited marker: the first of its interests in `Interest` order; nil without one (the plain pin).
+    let markerGroup: PlaceGroup?
 
     init(place: Place, visited: Bool) {
+        markerGroup = Interest.allCases.first(where: place.interests.contains)?.group
         placeID = place.id
         name = place.name
         coordinate = CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude)
@@ -67,6 +70,15 @@ enum MarkerImages {
             }
             .padding(6)
         }
+    }
+
+    /// The unvisited category marker (`MapMarkerArt`), at most about 17 groups x selected x scheme bitmaps, each drawn once.
+    static func category(group: PlaceGroup, selected: Bool, scheme: ColorScheme) -> UIImage {
+        let key = "cat-\(group.rawValue)-\(selected)-\(scheme == .dark)"
+        if let hit = cache[key] { return hit }
+        let result = MapMarkerArt.image(symbol: group.symbol, visited: false, selected: selected, scheme: scheme, tint: Theme.color(for: group))
+        cache[key] = result
+        return result
     }
 
     static func bubble(text: String, visited: Bool, scheme: ColorScheme) -> UIImage {
@@ -139,7 +151,11 @@ class PlaceAnnotationView: MKAnnotationView {
     /// Image and labels only; never the clustering identifier.
     @MainActor func refresh() {
         guard let place = annotation as? PlaceAnnotation else { return }
-        image = MarkerImages.pin(visited: place.isVisited, selected: isSelected, scheme: schemeOf(self))
+        if !place.isVisited, let group = place.markerGroup {
+            image = MarkerImages.category(group: group, selected: isSelected, scheme: schemeOf(self))
+        } else {
+            image = MarkerImages.pin(visited: place.isVisited, selected: isSelected, scheme: schemeOf(self))
+        }
         accessibilityLabel = place.name + (place.isVisited ? ", visited" : ", not visited")
     }
 }
