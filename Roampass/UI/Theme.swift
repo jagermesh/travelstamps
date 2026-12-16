@@ -19,6 +19,8 @@ enum Theme {
     static let slate = Color(light: 0x4B5C73, dark: 0x9FAEC4)
     static let line = Color(light: 0xD6DEEA, dark: 0x263449)
     static let accent = Color(light: 0x2B6CB0, dark: 0x8CCBFF)
+    /// Fill of a prominent button: the same solid mid blue in both appearances (white text on it is 5.4:1), unlike the pale dark-mode `accent`.
+    static let buttonBlue = Color(light: 0x2B6CB0, dark: 0x2B6CB0)
     static let forest = Color(light: 0x2B6CB0, dark: 0x6FD0F0)
     static let ocean = Color(light: 0x286A7B, dark: 0x86A8FF)
     static let violet = Color(light: 0x63558B, dark: 0xC2B0FF)
@@ -436,7 +438,7 @@ struct EmptyStateView: View {
             }
             .accessibilityElement(children: .combine)
             if let actionTitle, let action {
-                Button(actionTitle, action: action).buttonStyle(.borderedProminent).tint(Theme.accent)
+                Button(actionTitle, action: action).buttonStyle(.borderedProminent).tint(Theme.buttonBlue)
             }
         }
         .padding(32).frame(maxWidth: .infinity)

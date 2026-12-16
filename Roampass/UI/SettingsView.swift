@@ -160,6 +160,17 @@ struct SettingsView: View {
                         SectionCard(title: "Roampass Pro", singleRow: true) {
                             CardLinkRow { ProPreviewView() } label: { Text("About Roampass Pro") }
                         }
+                        SectionCard(singleRow: true) {
+                            Button { router.showsOnboarding = true } label: {
+                                HStack {
+                                    Text("Welcome tour")
+                                    Spacer(minLength: 8)
+                                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate).accessibilityHidden(true)
+                                }
+                                .frame(minHeight: 44).contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                        }
                         SectionCard(title: "About") {
                             LabeledContent("Version", value: versionString)
                             Text("A passport for parks, protected areas and landmarks. All stamps and stickers are drawn by us. Place data comes from open sources and is bundled in the app. Your visits stay on your device and in your own iCloud.")

@@ -194,6 +194,9 @@ def main():
         print(f'  {cc}: {cc_feat[cc]}/{cc_tot[cc]}')
     import apply_opinions  # AI opinion ratings (data only); runs after the featured flags
     apply_opinions.main()
+    import sync_art_overrides  # owner rule: named art means featured; a new art batch must not leave the catalog out of sync
+    if not sync_art_overrides.check():
+        sys.exit(1)
 
 
 if __name__ == '__main__':

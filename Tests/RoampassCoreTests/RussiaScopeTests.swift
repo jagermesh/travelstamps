@@ -408,7 +408,7 @@ struct RussiaScopeTests {
         let live = c.places.filter { !$0.retired }
         // The one exact owner pin of the featured total (everything below is derived from the data).
         let featuredTotal = live.filter(\.isFeatured).count
-        #expect(featuredTotal == 7_731, "featured total")   // 7,667 + 4 owner landmarks + 64 named-art overrides - 4 duplicates aliased away
+        #expect(featuredTotal == 7_759, "featured total")   // 7,731 + 28 named-art overrides added with the new art
         let hidden = live.filter(\.isCountryOnly)
         let russianCount = live.filter { $0.countryCodes.contains("RU") }.count
         #expect(hidden.count == russianCount + 8, "country-only places: every RU place + 8 Saudi sites: \(hidden.count)")

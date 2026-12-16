@@ -192,7 +192,7 @@ struct AIFeaturedFlagTests {
         #expect((7_500...7_800).contains(featured), "ai_featured true: \(featured)")    // measured 7,731 (balanced-7500, Russia scored like the rest; owner bound 7,000..8,000)
         let review = live.filter { $0.needsReview }.count
         #expect((3_900...4_150).contains(review), "needs review: \(review)")      // measured 4,019
-        #expect((8_600...8_650).contains(live.filter { $0.oldFeatured }.count), "old feat count, measured 8,625 (8,579 + the 64 named-art feat:true overrides - Superquadra, which lost its unesco tag) (was 8,488 before the film places and owner landmarks; they carry no feat key, absent means true): \(live.filter { $0.oldFeatured }.count)")
+        #expect((8_640...8_650).contains(live.filter { $0.oldFeatured }.count), "old feat count, measured 8,645 (8,579 + the 64 named-art feat:true overrides - Superquadra, which lost its unesco tag, + 20 of the 28 later overrides) (was 8,488 before the film places and owner landmarks; they carry no feat key, absent means true): \(live.filter { $0.oldFeatured }.count)")
     }
 
     /// Owner decision 2026-12-15: every place with named art (Art/places/wd_Q<id>.png) is featured. A named-art place that the score

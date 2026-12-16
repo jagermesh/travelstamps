@@ -1,8 +1,10 @@
 Ideas
 - [ ] Уровень путешественника
+- [ ] Traveler rank (owner idea 2026-12-16: beginner / traveler / guru...): proposal in the chat, computed on the fly from visits (no stored rank, no schema change), 7 levels, points = places + 5/country + 15/continent + 2x for check-ins; show on Journey summary + share card; level-up notice. Needs owner OK on names/weights before work (Core + tests first).
+- [ ] Pro candidates (owner asked for an opinion 2026-12-16; nothing is implemented, see AGENTS.md): decide BEFORE the first public release what is free, so nothing free is taken away later. Leaning: keep recording/search/map/stamps/badges/basic share free; Pro = passport themes/covers, year-in-review poster and extra share templates, widgets, photos on visits, wish list ("Want to go"), maybe export; one-time unlock, no subscription.
 - [ ] Report wrong picture
 - [ ] Sloboda National Park - картинка показывает северное сияние :)
-- [ ] Onboarding (welcome tour) on first launch: 4-5 swipeable pages, scaled-down live app screens with a one-line caption each (explore + films, map with clusters, passport stamps, badges/progress, share cards), Skip + Get started, shown once (a local "seen" flag on the device is fine, owner confirmed; nothing in iCloud), replay from Settings. No permission requests, no subscription. Idea from the owner 2026-12-16; needs design before work.
+- [ ] (IN PROGRESS with the developer, 2026-12-16) Onboarding (welcome tour) on first launch: 4-5 swipeable pages, scaled-down live app screens with a one-line caption each (explore + films, map with clusters, passport stamps, badges/progress, share cards), Skip + Get started, shown once (a local "seen" flag on the device is fine, owner confirmed; nothing in iCloud), replay from Settings. No permission requests, no subscription. Idea from the owner 2026-12-16; needs design before work.
 
 Issues (open)
 - [x] Map: ~100% CPU idle on the map tab (feedback loop in `PlaceClusterView.prepareForDisplay()` setting `displayPriority`). Fixed 2026-12-16 in PlaceMapView.swift (properties set once, guarded); simulator: 0% idle, clusters OK after chip on/off. In rel20 on the phone the loop is still present: ships with rel21.
@@ -45,7 +47,14 @@ Written for users, English, short, no internal jargon. Every user-visible change
 Last uploaded build: TestFlight build 3, uploaded by the owner on 2026-12-16 (about 02:00 local), built from git `67ee506`. The working tree was clean then (only the artist's untracked `Art/places/*.png` outside it), so everything in the repo up to that commit is IN build 3. Anything changed after it is NOT.
 
 Changes since build 3:
-- (nothing yet)
+- Welcome tour on first launch (5 pages; replay from Settings > Welcome tour).
+- Traveler rank (Beginner to Legend) on the Journey summary, with a levels sheet and a "New rank" notice.
+- Search for national parks and similar queries is faster.
+- The keyboard hides when you scroll the search results.
+- The Journey summary card's first page is headed "Summary".
+- Named-art places: 28 more places are featured (catalog).
+- Journey card: Rank is its own first page; headings removed, constant height.
+- Prominent buttons are readable in dark mode.
 
 Archive (shipped versions):
 - (none yet)

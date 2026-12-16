@@ -61,9 +61,9 @@ struct CheckInSheet: View {
                 if failure == .denied {
                     Button("Open Settings") {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    }.buttonStyle(.borderedProminent)
+                    }.buttonStyle(.borderedProminent).tint(Theme.buttonBlue)
                 } else {
-                    Button("Try Again") { Task { await locate() } }.buttonStyle(.borderedProminent)
+                    Button("Try Again") { Task { await locate() } }.buttonStyle(.borderedProminent).tint(Theme.buttonBlue)
                 }
             }
             .frame(maxWidth: .infinity)

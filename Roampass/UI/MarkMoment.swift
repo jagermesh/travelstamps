@@ -12,6 +12,8 @@ struct MilestoneBanner: Identifiable, Equatable {
     let subtitle: String
     /// Set for an award notice (title "Badge earned", the line below is the badge name); nil for a milestone notice.
     var award: Award? = nil
+    /// Set for a level-up notice (title "New rank"): the traveler level index; the notice shows its emblem instead of the symbol circle.
+    var rankLevel: Int? = nil
 }
 
 @MainActor @Observable
@@ -92,8 +94,9 @@ final class MarkMoment {
             let short = isNew ? Self.banners(for: milestones, catalog: catalog,
                                              dropPlaceCount: medals.contains { $0.series == .places },
                                              dropFirstStamp: medals.contains { $0.id == "places.1" }) : []
-            let lines = Array((lines + short).prefix(max(0, 3 - medals.count)))
-            let all = lines + medals.map(Self.awardBanner)
+            let rank = diff.levelUp.map(Self.rankBanner)
+            let lines = Array((lines + short).prefix(max(0, 3 - medals.count - (rank == nil ? 0 : 1))))
+            let all = lines + medals.map(Self.awardBanner) + (rank.map { [$0] } ?? [])
             self.speak(spoken, all)
             self.show(all)
         }
@@ -109,6 +112,11 @@ final class MarkMoment {
     func announce(award: Award) {
         speak(nil, [Self.awardBanner(award)])
         show([Self.awardBanner(award)])
+    }
+
+    /// The level-up notice: "New rank" and the level name; the card draws the level's emblem.
+    static func rankBanner(_ level: TravelerLevel) -> MilestoneBanner {
+        .init(icon: "", tint: Theme.ocean, title: "New rank", subtitle: level.name, rankLevel: level.index)
     }
 
     static func awardBanner(_ award: Award) -> MilestoneBanner {
@@ -130,7 +138,7 @@ final class MarkMoment {
     /// `knownBefore` skips the first pass.
     nonisolated static func diff(before: AwardState, adding placeID: String, checkIn: Bool, catalog: Catalog, home: String,
                                  knownBefore: Set<String>? = nil, remembered: [RememberedCompletion] = [])
-        -> (awards: [Award], earnedAfter: Set<String>, newlyCompleted: [RememberedCompletion]) {
+        -> (awards: [Award], earnedAfter: Set<String>, newlyCompleted: [RememberedCompletion], levelUp: TravelerLevel?) {
         func visits(_ state: AwardState) -> [Visit] {
             let now = Date()
             return state.visited.map {
@@ -154,7 +162,10 @@ final class MarkMoment {
         awards += collections.filter { $0.isCompletion && !beforeIDs.contains($0.id) }
         awards += collections.filter { !$0.isCompletion && !beforeIDs.contains($0.id) }
         let ids = Set(after.flatMap(\.earned).map(\.id)).union(collections.map(\.id))
-        return (Array(awards.prefix(3)), ids, fresh)
+        // The traveler rank before and after this very action (derived from the visits, nothing stored).
+        let rankBefore = TravelerRank.compute(visits: visits(before), catalog: catalog, homeCountry: home).points
+        let rankAfter = TravelerRank.compute(visits: nextVisits, catalog: catalog, homeCountry: home).points
+        return (Array(awards.prefix(3)), ids, fresh, TravelerRank.levelUp(fromPoints: rankBefore, toPoints: rankAfter))
     }
 
     nonisolated static func newAwards(before visitedBefore: Set<String>, adding placeID: String, catalog: Catalog, home: String) -> [Award] {
@@ -276,10 +287,21 @@ enum BannerWindowHost {
         }
     }
     private static var window: UIWindow?
+    private static var boundCenter: ObjectIdentifier?
+    private static var boundRouter: ObjectIdentifier?
 
+    /// The scene the notices are shown in: the active one, else an inactive foreground one.
+    private static func targetScene() -> UIWindowScene? {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        return scenes.first { $0.activationState == .foregroundActive } ?? scenes.first { $0.activationState == .foregroundInactive }
+    }
+
+    /// Installs the window, or rebinds it when the center or router changed, or when its scene went away (a reconnected scene).
     static func install(center: BannerCenter, router: AppRouter) {
-        guard window == nil,
-              let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
+        if let w = window, w.windowScene != nil,
+           boundCenter == ObjectIdentifier(center), boundRouter == ObjectIdentifier(router) { return }
+        guard let scene = targetScene() else { return }
+        window?.isHidden = true
         let host = UIHostingController(rootView: BannerCenterOverlay(center: center).environment(router).environment(center).appearanceChoice())
         host.view.backgroundColor = .clear
         let w = PassthroughWindow(windowScene: scene)
@@ -288,6 +310,8 @@ enum BannerWindowHost {
         w.rootViewController = host
         w.isHidden = false
         window = w
+        boundCenter = ObjectIdentifier(center)
+        boundRouter = ObjectIdentifier(router)
     }
 }
 
@@ -392,10 +416,14 @@ struct MilestoneBanners: View {
         let large = dynamicTypeSize >= .accessibility1
         let tint = b.award != nil ? b.tint : Theme.accent
         return HStack(spacing: 12) {
-            SymbolIcon(b.icon)
-                .font(.system(size: iconSize * 0.43, weight: .semibold)).foregroundStyle(tint)
-                .frame(width: iconSize, height: iconSize).background(tint.opacity(0.2), in: Circle())
-                .accessibilityHidden(true)
+            if let level = b.rankLevel {
+                RankEmblem(level: level, size: iconSize).accessibilityHidden(true)
+            } else {
+                SymbolIcon(b.icon)
+                    .font(.system(size: iconSize * 0.43, weight: .semibold)).foregroundStyle(tint)
+                    .frame(width: iconSize, height: iconSize).background(tint.opacity(0.2), in: Circle())
+                    .accessibilityHidden(true)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(b.title).font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink)
                 Text(b.subtitle).font(.footnote).foregroundStyle(Theme.slate)

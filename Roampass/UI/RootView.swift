@@ -21,7 +21,7 @@ struct RootView: View {
             case .failed(let message):
                 VStack(spacing: 16) {
                     EmptyStateView(title: "Catalog unavailable", message: message, systemImage: "exclamationmark.triangle")
-                    Button("Try Again") { Task { await loader.load() } }.buttonStyle(.borderedProminent)
+                    Button("Try Again") { Task { await loader.load() } }.buttonStyle(.borderedProminent).tint(Theme.buttonBlue)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .loaded(let catalog):
@@ -57,6 +57,8 @@ final class AppRouter {
     var focusedAward: Award?
     /// Set by Journey's "Badges" page: the Progress tab shows its Badges segment, then clears it.
     var showsAwardsSegment = false
+    /// True while the welcome tour is open (first launch, or "Welcome tour" in Settings).
+    var showsOnboarding = false
     /// Bumped when the already selected Explore tab item is tapped again: Explore leaves its map and shows the list.
     var exploreRetapTick = 0
     /// Bumped to close presented sheets (Settings, Check in) before switching tabs.
@@ -120,7 +122,12 @@ struct MainTabs: View {
         .environment(listingMoment)
         .environment(router)
         .environment(bannerCenter)
+        .fullScreenCover(isPresented: Binding(get: { router.showsOnboarding }, set: { router.showsOnboarding = $0 })) {
+            OnboardingView(catalog: catalog) { Onboarding.markSeen(); router.showsOnboarding = false }
+                .environment(router)
+        }
         .onAppear {
+            if Onboarding.shouldAutoShow() { router.showsOnboarding = true }
             bannerCenter.add(listingMoment)
             BannerWindowHost.install(center: bannerCenter, router: router)
         }

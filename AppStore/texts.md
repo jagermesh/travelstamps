@@ -39,7 +39,7 @@ Roampass keeps a private record of the national parks, state and regional parks,
 
 Stamp the places you have visited.
 
-Search a catalog of about 20,000 places in more than 200 countries and territories, and mark the ones you have seen. Every place you mark gets a round passport-style stamp. Roampass notices your first stamp, each new country, and the badges you earn along the way.
+Search a catalog of about 20,600 places in more than 200 countries and territories, and mark the ones you have seen. Every place you mark gets a round passport-style stamp. Roampass notices your first stamp, each new country, and the badges you earn along the way.
 
 Explore and search.
 
@@ -47,7 +47,7 @@ Search places, states, and countries, browse by category, or open the popular pl
 
 See your journey.
 
-Journey lists the places you have visited, newest first, with counters for places, countries and continents. Switch between your home country and the whole world.
+Journey lists the places you have visited, newest first, with counters for places, countries and continents, and a traveler rank from Beginner to Legend that grows with every place, country and continent. Switch between your home country and the whole world.
 
 Check in.
 
