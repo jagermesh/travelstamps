@@ -30,6 +30,7 @@ Outstanding (to do)
 - [x] DONE 2026-12-16 (owner created it; sync works on his phone): iCloud container `iCloud.com.jagermesh.roampass` was not registered (sync shows "iCloud is not available"); owner creates it in Xcode before the first real device run with iCloud.
 - [x] DONE 2026-12-16 (owner): CloudKit schema deployed to production. Any later model change must be a CloudKit-compatible additive change and re-deployed by the owner.
 - [ ] App Store Connect: record "Roampass: Travel Passport" is awaiting approval.
+- [ ] Upload fresh screenshots
 
 Parked / later
 - [ ] Artist art needed: Chichen Itza, Persepolis, Teotihuacan, Hagia Sophia + 113 places (`docs/art-priority.csv`); Red Square stays in the artist list.
