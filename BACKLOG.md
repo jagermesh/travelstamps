@@ -38,3 +38,14 @@ Parked / later
 - [ ] Terms additions
 - [ ] Natural Earth terms URL unconfirmed
 - [ ] GPT opinion run
+
+What's new (for the next TestFlight / App Store text)
+Written for users, English, short, no internal jargon. Every user-visible change after the last uploaded build is appended here as it lands; the text is written from this list with the next upload.
+
+Last uploaded build: TestFlight build 3, uploaded by the owner on 2026-12-16 (about 02:00 local), built from git `67ee506`. The working tree was clean then (only the artist's untracked `Art/places/*.png` outside it), so everything in the repo up to that commit is IN build 3. Anything changed after it is NOT.
+
+Changes since build 3:
+- (nothing yet)
+
+Archive (shipped versions):
+- (none yet)
