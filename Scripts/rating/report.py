@@ -263,7 +263,7 @@ def main():
         len(cs), dict(thr), N - len(cs), statistics.mean(cs), statistics.median(cs)))
     flagged = sorted([pid for pid in comp_ids if bd[pid]["raw"] is not None and bd[pid]["raw"] >= 7 and rat[pid]["confidence"] < 0.4],
                      key=lambda x: (rat[x]["confidence"], x))
-    w("Список ручной проверки (raw >= 7 и conf < 0.4, вкладка Flagged): **%d мест**%s.\n" % (len(flagged), "" if flagged else ""))
+    w("Список ручной проверки (raw >= 7 и conf < 0.4): **%d мест**%s.\n" % (len(flagged), "" if flagged else ""))
     if flagged:
         w(md([[nm(x), byid[x]["subtype"], byid[x]["countryCodes"][0], fmt(bd[x]["raw"], 1), fmt(rat[x]["rating"]), "%.2f" % rat[x]["confidence"], ", ".join(bd[x]["missing"])]
               for x in flagged[:40]], ["Место", "Subtype", "Страна", "raw", "rating", "conf", "Чего нет"]))

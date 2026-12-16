@@ -27,7 +27,7 @@ Roampass is a global "passport" for visited parks, protected areas and landmarks
 
 **Privacy:** no personal data leaves the device except through the user's own iCloud. `PrivacyInfo.xcprivacy` stays accurate. The developer-only reviewer mode (`REVIEW_TOOLS`) was removed from the app (owner decision 2026-12-15).
 
-**Do not** run `xcodebuild` with signing for archive or upload. Signed device builds (team 836JZC63SK, `-allowProvisioningUpdates`, install with `xcrun devicectl`) only when the user asks for one in that message; otherwise simulator builds and `swift test` only. The iCloud container is not registered on the team yet: until the user adds it in Xcode, device builds pass `CODE_SIGN_ENTITLEMENTS` with an empty entitlements file (local storage only).
+**Do not** run `xcodebuild` with signing for archive or upload. Signed device builds (team 836JZC63SK, `-allowProvisioningUpdates`, install with `xcrun devicectl`) only when the user asks for one in that message; otherwise simulator builds and `swift test` only. The iCloud container `iCloud.com.jagermesh.roampass` is registered and the CloudKit schema is deployed to production (owner, 2026-12-16); device builds use the project entitlements. Schema changes must be additive and are re-deployed by the owner in CloudKit Console.
 
 # Agent pipeline
 
