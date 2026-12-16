@@ -1,7 +1,7 @@
 'use strict';
 // Roampass catalog admin: LOCAL dev tool. Binds to 127.0.0.1 only. Never part of the app target.
 // Reads Roampass/Resources/catalog.json and details.sqlite (read-only). The ONLY thing it writes
-// besides its own out/ and backups/ folders is Scripts/overrides.json.
+// besides its own out/ and backups/ folders is Scripts/overrides.json and Scripts/stories.json (travel stories; build_stories.py then writes Roampass/Resources/stories.json).
 
 const express = require('express');
 const fs = require('fs');
@@ -12,6 +12,8 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const CATALOG_PATH = path.join(ROOT, 'Roampass', 'Resources', 'catalog.json');
 const DETAILS_PATH = path.join(ROOT, 'Roampass', 'Resources', 'details.sqlite');
 const OVERRIDES_PATH = process.env.OVERRIDES_FILE ? path.resolve(process.env.OVERRIDES_FILE) : path.join(ROOT, 'Scripts', 'overrides.json'); // env override is for tests only
+const STORIES_PATH = process.env.STORIES_FILE ? path.resolve(process.env.STORIES_FILE) : path.join(ROOT, 'Scripts', 'stories.json'); // env override is for tests only
+const STORIES_BUILD = path.join(ROOT, 'Scripts', 'build_stories.py');
 const ART_DIR = path.join(ROOT, 'Art', 'places');
 const STAMP_SWIFT = path.join(ROOT, 'Roampass', 'UI', 'PassportStampView.swift');
 // Duplicates probe: inside the repo by default (written by Scripts/probe_duplicates.py); DUPLICATES_PROBE overrides it.
@@ -103,6 +105,56 @@ function saveOverrides(o) {
   const tmp = OVERRIDES_PATH + '.tmp-' + process.pid;
   fs.writeFileSync(tmp, text);
   fs.renameSync(tmp, OVERRIDES_PATH);
+}
+
+// ---------- travel stories (Scripts/stories.json) ----------
+const MAX_STORIES = 5;
+function loadStories() {
+  try {
+    const j = JSON.parse(fs.readFileSync(STORIES_PATH, 'utf8'));
+    return { version: 1, stories: j.stories && typeof j.stories === 'object' ? j.stories : {} };
+  } catch (e) {
+    if (e.code === 'ENOENT') return { version: 1, stories: {} };
+    throw e;
+  }
+}
+function saveStories(st) {
+  const text = JSON.stringify(st, null, 1) + '\n';
+  fs.mkdirSync(BACKUP_DIR, { recursive: true });
+  if (fs.existsSync(STORIES_PATH)) {
+    const ts = new Date().toISOString().replace(/[:.]/g, '-');
+    fs.copyFileSync(STORIES_PATH, path.join(BACKUP_DIR, `stories-${ts}.json`));
+    const olds = fs.readdirSync(BACKUP_DIR).filter((f) => /^stories-.*\.json$/.test(f)).sort();
+    for (const f of olds.slice(0, Math.max(0, olds.length - MAX_BACKUPS))) fs.unlinkSync(path.join(BACKUP_DIR, f));
+  }
+  const tmp = STORIES_PATH + '.tmp-' + process.pid;
+  fs.writeFileSync(tmp, text);
+  fs.renameSync(tmp, STORIES_PATH);
+}
+// Same rules as Scripts/build_stories.py (which stays the authority); returns a list of messages.
+function storyProblems(list) {
+  const errs = [];
+  if (!Array.isArray(list)) return ['stories must be a list'];
+  if (list.length > MAX_STORIES) errs.push(`at most ${MAX_STORIES} stories per place (now ${list.length})`);
+  const seen = new Set();
+  list.forEach((s, i) => {
+    const n = `story ${i + 1}`;
+    if (!s || typeof s !== 'object') { errs.push(`${n}: invalid`); return; }
+    if (!String(s.title || '').trim()) errs.push(`${n}: title is empty`);
+    if (!String(s.author || '').trim()) errs.push(`${n}: author is empty`);
+    const u = String(s.url || '').trim();
+    let ok = false;
+    try { const x = new URL(u); ok = x.protocol === 'https:' && !!x.hostname; } catch (e) { ok = false; }
+    if (!ok) errs.push(`${n}: the url must be an https link`);
+    else if (seen.has(u)) errs.push(`${n}: duplicate url`);
+    seen.add(u);
+    if (!/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/.test(String(s.lang || 'en'))) errs.push(`${n}: lang must be a code like en, de, fr`);
+  });
+  return errs;
+}
+function runStoriesBuild(cb) {
+  if (process.env.STORIES_FILE) return cb(null, '', ''); // tests: do not touch the real Resources file
+  execFile('python3', [STORIES_BUILD], { cwd: ROOT, timeout: 60000 }, (err, stdout, stderr) => cb(err, stdout, stderr));
 }
 
 const FIELDS = ['name', 'subtype', 'interests', 'region', 'feat', 'retired', 'note'];
@@ -391,6 +443,38 @@ app.delete('/api/places/:id', wrap((req, res) => {
   saveOverrides(ov);
   res.json({ ok: true });
 }));
+
+// Travel stories
+app.get('/api/stories', wrap((req, res) => {
+  const c = loadCatalog();
+  const st = loadStories().stories;
+  const rows = Object.keys(st).map((id) => { const p = c.byId.get(id); return { id, name: p ? p.name : '(not in catalog)', countryCodes: p ? p.countryCodes : [], count: st[id].length, stories: st[id] }; })
+    .sort((a, b) => a.name.localeCompare(b.name));
+  res.json({ rows, max: MAX_STORIES });
+}));
+app.get('/api/stories/:id', wrap((req, res) => {
+  if (!checkId(req.params.id)) return res.status(400).json({ error: 'bad id' });
+  res.json({ stories: loadStories().stories[req.params.id] || [], max: MAX_STORIES });
+}));
+app.put('/api/stories/:id', (req, res) => {
+  try {
+    const id = req.params.id;
+    if (!checkId(id)) return res.status(400).json({ error: 'bad id' });
+    if (!loadCatalog().byId.get(id)) return res.status(404).json({ error: 'no such place' });
+    const list = ((req.body && req.body.stories) || []).map((s) => ({
+      title: String((s && s.title) || '').trim(), author: String((s && s.author) || '').trim(), url: String((s && s.url) || '').trim(), lang: String((s && s.lang) || 'en').trim() || 'en' }));
+    const errs = storyProblems(list);
+    if (errs.length) return res.status(400).json({ error: errs.join('; '), problems: errs });
+    const st = loadStories();
+    if (list.length) st.stories[id] = list; else delete st.stories[id];
+    st.stories = Object.fromEntries(Object.keys(st.stories).sort((a, b) => Number(a.slice(4)) - Number(b.slice(4))).map((k) => [k, st.stories[k]]));
+    saveStories(st);
+    runStoriesBuild((err, stdout, stderr) => {
+      if (err) return res.status(200).json({ ok: true, built: false, message: 'Saved Scripts/stories.json, but build_stories.py reported problems: ' + (stderr || err.message) });
+      res.json({ ok: true, built: true, message: (stdout || 'Saved.').trim() });
+    });
+  } catch (e) { console.error(e); res.status(500).json({ error: String(e.message || e) }); }
+});
 
 app.get('/api/overrides', wrap((req, res) => res.json(loadOverrides())));
 

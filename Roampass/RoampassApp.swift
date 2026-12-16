@@ -6,6 +6,7 @@ struct RoampassApp: App {
     private let setup: PersistenceSetup
     @State private var loader = CatalogLoader()
     @State private var detailsLoader: DetailsLoader
+    @State private var storyLoader = StoryLoader()
     @State private var checkIn: CheckInService
     @State private var tipLedger: TipLedger
     @State private var completions: CompletionLedger
@@ -35,6 +36,8 @@ struct RoampassApp: App {
             RootView(setup: setup)
                 .environment(loader)
                 .environment(detailsLoader)
+                .environment(storyLoader)
+                .task { await storyLoader.load() }
                 .environment(checkIn)
                 .environment(tipJar)
                 .environment(tipLedger)

@@ -29,7 +29,7 @@ function go(tab, arg) {
   document.querySelectorAll('.drawer, .ctxmenu').forEach((e) => e.remove());
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
   view.replaceChildren();
-  ({ places: placesView, edit: editView, review: reviewView, dups: dupsView, art: artView, stamps: stampsView, diff: diffView })[tab](arg).catch(fail);
+  ({ places: placesView, edit: editView, review: reviewView, dups: dupsView, art: artView, stamps: stampsView, stories: storiesView, diff: diffView })[tab](arg).catch(fail);
 }
 const sel = (opts, value, onchange, any) => {
   const s = h('select', { onchange: (e) => onchange(e.target.value) }, h('option', { value: '' }, any),
@@ -183,6 +183,61 @@ async function placesView() {
   await load();
 }
 
+// Travel stories card (editor): ordered list, at most max; saved to Scripts/stories.json, then build_stories.py runs.
+async function storiesCard(id) {
+  const d = await api('/api/stories/' + encodeURIComponent(id));
+  let list = d.stories.map((x) => ({ title: x.title, author: x.author, url: x.url, lang: x.lang || 'en' }));
+  const box = h('div', {}), msg = h('p', { class: 'mut' });
+  const problems = () => {
+    const e = [], seen = new Set();
+    if (list.length > d.max) e.push(`at most ${d.max} stories per place`);
+    list.forEach((x, i) => {
+      if (!x.title.trim()) e.push(`story ${i + 1}: title is empty`);
+      if (!x.author.trim()) e.push(`story ${i + 1}: author is empty`);
+      const u = x.url.trim(); let ok = false;
+      try { const p = new URL(u); ok = p.protocol === 'https:' && !!p.hostname; } catch (err) { ok = false; }
+      if (!ok) e.push(`story ${i + 1}: the url must be an https link`); else if (seen.has(u)) e.push(`story ${i + 1}: duplicate url`);
+      seen.add(u);
+    });
+    return e;
+  };
+  const draw = () => {
+    const pr = problems();
+    msg.className = pr.length ? 'bad' : 'mut';
+    msg.textContent = pr.length ? pr.join('; ') : `${list.length} of ${d.max} stories`;
+    box.replaceChildren(...list.map((x, i) => h('div', { class: 'card' },
+      h('div', { class: 'grid' },
+        h('label', {}, 'Title'), h('input', { type: 'text', value: x.title, maxlength: 200, oninput: (e) => { x.title = e.target.value; msg.textContent = ''; } }),
+        h('label', {}, 'Author'), h('input', { type: 'text', value: x.author, maxlength: 120, oninput: (e) => { x.author = e.target.value; } }),
+        h('label', {}, 'URL (https)'), h('input', { type: 'text', value: x.url, maxlength: 500, oninput: (e) => { x.url = e.target.value; } }),
+        h('label', {}, 'Language'), h('input', { type: 'text', value: x.lang, maxlength: 8, oninput: (e) => { x.lang = e.target.value; } })),
+      h('div', { class: 'bar' },
+        h('button', { disabled: i === 0, onclick: () => { [list[i - 1], list[i]] = [list[i], list[i - 1]]; draw(); } }, '↑'),
+        h('button', { disabled: i === list.length - 1, onclick: () => { [list[i + 1], list[i]] = [list[i], list[i + 1]]; draw(); } }, '↓'),
+        h('button', { class: 'danger', onclick: () => { list.splice(i, 1); draw(); } }, 'Remove')))));
+  };
+  draw();
+  const save = async () => {
+    const pr = problems();
+    if (pr.length) { msg.className = 'bad'; msg.textContent = pr.join('; '); return; }
+    const r = await api('/api/stories/' + encodeURIComponent(id), 'PUT', { stories: list });
+    toast(r.built ? 'Stories saved and built' : 'Saved, see message'); msg.className = r.built ? 'ok' : 'bad'; msg.textContent = r.message;
+  };
+  return h('div', { class: 'card' }, h('h3', {}, 'Travel stories (links to a blogger\'s review, opened in the app)'),
+    h('p', { class: 'mut' }, 'We link out only; the text and pictures stay on the author\'s site. Keep the author\'s written permission.'),
+    box, msg,
+    h('div', { class: 'bar' }, h('button', { onclick: () => { if (list.length >= d.max) { toast('At most ' + d.max); return; } list.push({ title: '', author: '', url: 'https://', lang: 'en' }); draw(); } }, 'Add story'),
+      h('button', { class: 'primary', onclick: () => save().catch(fail) }, 'Save stories')));
+}
+
+async function storiesView() {
+  const d = await api('/api/stories');
+  view.append(h('p', {}, `${d.rows.length} places with travel stories (${d.rows.reduce((a, r) => a + r.count, 0)} stories). Open a place in Places to add one.`),
+    h('table', {}, h('thead', {}, h('tr', {}, ['Place', 'Id', 'Country', 'Stories'].map((x) => h('th', {}, x)))),
+      h('tbody', {}, d.rows.map((r) => h('tr', { class: 'click', onclick: () => go('edit', r.id) }, h('td', {}, r.name), h('td', { class: 'mut' }, r.id), h('td', {}, r.countryCodes.join(', ')),
+        h('td', {}, r.stories.map((x) => x.title).join(' | ')))))));
+}
+
 async function editView(id) {
   meta = meta || await api('/api/meta');
   const d = await api('/api/places/' + encodeURIComponent(id));
@@ -225,7 +280,8 @@ async function editView(id) {
             h('label', {}, 'Remove from catalog'), h('label', {}, f.retired, ' retired'),
             h('label', {}, 'Note'), f.note),
           h('div', { class: 'bar' }, h('button', { class: 'primary', onclick: () => save().catch(fail) }, 'Save'),
-            h('button', { class: 'danger', onclick: () => api('/api/places/' + encodeURIComponent(id), 'DELETE').then(() => { toast('Edits cleared'); go('edit', id); }).catch(fail) }, 'Clear my edits')))),
+            h('button', { class: 'danger', onclick: () => api('/api/places/' + encodeURIComponent(id), 'DELETE').then(() => { toast('Edits cleared'); go('edit', id); }).catch(fail) }, 'Clear my edits'))),
+        await storiesCard(id)),
       h('div', {},
         d.hasArt ? h('img', { src: '/api/art/' + encodeURIComponent(id), alt: 'Art for ' + c.name }) : h('p', { class: 'mut' }, 'No art (Art/places/' + 'wd_' + id.slice(3) + '.png)'),
         Object.keys(d.opinions || {}).length ? h('div', { class: 'card' }, h('h3', {}, 'AI opinions (read-only)'),

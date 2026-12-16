@@ -7,6 +7,7 @@ struct PlaceDetailView: View {
     @Environment(VisitStore.self) private var store
     @Environment(AppSettings.self) private var settings
     @Environment(DetailsLoader.self) private var detailsLoader
+    @Environment(StoryLoader.self) private var storyLoader
     @State private var details: PlaceDetails?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -63,11 +64,15 @@ struct PlaceDetailView: View {
                         }
                         if let visit { dateCard }
                         locationCard
-                        // Order: Film locations, About, Facts, Contact, then the visit Notes, then Sources.
-                        ForEach([PlaceDetailsSection.Piece.films, .about, .facts, .contact], id: \.self) {
+                        // Order: Film locations, About, Facts, Travel story, Contact, then the visit Notes, then Sources.
+                        ForEach([PlaceDetailsSection.Piece.films, .about, .facts], id: \.self) {
                             PlaceDetailsSection(piece: $0, place: place, details: details, accent: tint,
                                                 searchCountry: place.countryNames(in: catalog, home: home))
                         }
+                        let stories = storyLoader.index.stories(for: catalog.canonicalID(place.id))
+                        if !stories.isEmpty { StoryCard(stories: stories, placeID: catalog.canonicalID(place.id)) }
+                        PlaceDetailsSection(piece: .contact, place: place, details: details, accent: tint,
+                                            searchCountry: place.countryNames(in: catalog, home: home))
                         if visit != nil { noteCard }
                         reportErrorSection
                         PlaceDetailsSection(piece: .sources, place: place, details: details, accent: tint)
