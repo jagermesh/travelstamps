@@ -13,6 +13,11 @@ struct CatalogLookup: Sendable {
     /// Folded film titles back to back, a place's titles joined by 0x1F (empty range when none); indexed once at build.
     private let filmBytes: [UInt8]
     private let filmStarts: [Int32]
+    /// Per position, the ranking key of a search without the tier, packed into one integer so a search never touches the `Place`
+    /// values to rank: not featured (bit 60) | dense popularity rank (bits 28...59; 0 = most popular, equal popularity = equal rank) | position.
+    private let rankKeys: [UInt64]
+    /// Number of bits the largest popularity rank needs.
+    private let popRankBits: Int
     /// Positions of the places Global shows (every place but the country-only ones), ascending; and per kind with them all.
     private let globalPositions: [Int32]
     private let allByKind: [PlaceKind: [Int32]]
@@ -171,6 +176,14 @@ struct CatalogLookup: Sendable {
             let a = sorted[Int($0)].popularity, b = sorted[Int($1)].popularity
             return a != b ? a > b : $0 < $1
         }
+        let pops = Array(Set(sorted.map(\.popularity))).sorted(by: >)
+        var rankOf: [Int: UInt32] = [:]
+        rankOf.reserveCapacity(pops.count)
+        for (r, p) in pops.enumerated() { rankOf[p] = UInt32(r) }
+        self.rankKeys = (0..<sorted.count).map { i in
+            (sorted[i].isFeatured ? 0 : UInt64(1) << 60) | UInt64(rankOf[sorted[i].popularity] ?? 0) << 28 | UInt64(i)
+        }
+        self.popRankBits = max(1, UInt32.bitWidth - UInt32(max(0, pops.count - 1)).leadingZeroBitCount)
         self.sorted = sorted
         self.bytes = bytes
         self.starts = starts
@@ -365,12 +378,23 @@ struct CatalogLookup: Sendable {
                 }
             }
         }
-        // Places matched only by a film title rank after every name or region match.
-        var filmOnly = Set<Int32>()
+        // Places matched only by a film title rank after every name or region match (`filmOnly`, ascending).
+        var filmOnly: [Int32] = []
         if !byFilm.isEmpty {
-            let nameOrRegion = Set(matched)
-            filmOnly = Set(byFilm.filter { !nameOrRegion.contains($0) })
-            matched = Array(Set(matched).union(byFilm)).sorted()
+            // Linear merge of two ascending lists; a film position that is not already matched is film-only.
+            var merged: [Int32] = []
+            merged.reserveCapacity(matched.count + byFilm.count)
+            var x = 0, y = 0
+            while x < matched.count || y < byFilm.count {
+                if y == byFilm.count || (x < matched.count && matched[x] < byFilm[y]) {
+                    merged.append(matched[x]); x += 1
+                } else if x == matched.count || byFilm[y] < matched[x] {
+                    merged.append(byFilm[y]); filmOnly.append(byFilm[y]); y += 1
+                } else {
+                    merged.append(matched[x]); x += 1; y += 1
+                }
+            }
+            matched = merged
         }
         if matched.isEmpty { return [] }
         // Positions of the bucket that match, ascending (= folded name, then id order).
@@ -392,25 +416,86 @@ struct CatalogLookup: Sendable {
         // Rank only the matches: tier 1 name prefix, 2 prefix of a later word, 3 inside a word, 4 region only, 5 film title only; then
         // featured or shown places first (`isShown` for the given interests and hidden base groups), then popularity descending, then position (folded name, id). Keys are built once, then one sort.
         // Without enabled interests `isShown` implies `isFeatured`, so the key is just the featured flag (the hot path while typing).
+        // One packed integer per match, so the sort compares plain UInt64 values: tier (3 bits) | not shown (1 bit) |
+        // dense popularity rank, most popular first (32 bits) | position (28 bits). Positions are unique, so the order is total.
         let hasInterests = !interests.isEmpty
-        var keys: [(tier: UInt8, shown: Bool, pop: Int, pos: Int32)] = []
-        keys.reserveCapacity(found.count)
-        bytes.withUnsafeBufferPointer { buf in
+        var filmCursor = 0
+        let filmCount = filmOnly.count
+        var keys = [UInt64](unsafeUninitializedCapacity: found.count) { out, written in
+            written = found.count
+            bytes.withUnsafeBufferPointer { buf in
             needle.withUnsafeBufferPointer { nb in
-                for pos in found {
-                    let lo = Int(starts[Int(pos)]), hi = Int(starts[Int(pos) + 1])
-                    let t = filmOnly.contains(pos) ? UInt8(5) : CatalogLookup.tier(buf, lo, hi, nb)
-                    keys.append((t, sorted[Int(pos)].isFeatured || (hasInterests && sorted[Int(pos)].isShown(enabled: interests, hiddenBase: hiddenBase)), sorted[Int(pos)].popularity, pos))
+            starts.withUnsafeBufferPointer { stb in
+            rankKeys.withUnsafeBufferPointer { rankb in
+            filmOnly.withUnsafeBufferPointer { filmb in
+            found.withUnsafeBufferPointer { foundb in
+                // Raw pointers: this loop runs once per match (thousands for a short prefix).
+                let st = stb.baseAddress!, rk = rankb.baseAddress!
+                for k in 0..<foundb.count {
+                    let pos = foundb[k]
+                    let i = Int(pos)
+                    var isFilmOnly = false
+                    if filmCount > 0 {
+                        while filmCursor < filmCount && filmb[filmCursor] < pos { filmCursor += 1 }
+                        isFilmOnly = filmCursor < filmCount && filmb[filmCursor] == pos
+                    }
+                    let t = isFilmOnly ? UInt8(5) : CatalogLookup.tier(buf, Int(st[i]), Int(st[i + 1]), nb)
+                    var key = rk[i]
+                    // An enabled interest can also make a not featured place shown.
+                    if hasInterests, key & (UInt64(1) << 60) != 0,
+                       sorted[i].isShown(enabled: interests, hiddenBase: hiddenBase) { key &= ~(UInt64(1) << 60) }
+                    out[k] = UInt64(t) << 61 | key
+                }
+            }}}}}}
+        }
+        Self.sortRanked(&keys, rankBits: popRankBits)
+        var out: [Place] = []
+        out.reserveCapacity(keys.count)
+        for k in keys { out.append(sorted[Int(k & 0x0FFF_FFFF)]) }
+        return out
+    }
+
+    /// Sorts the packed ranking keys of `select` (tier | not shown | rank | position, see there). The keys arrive in ascending
+    /// position order, so a stable least-significant-digit radix sort on the rank bits and then on the tier / shown bits gives
+    /// exactly the order of a full sort (ties on every field are impossible: positions are unique). Small inputs use `sort()`.
+    private static func sortRanked(_ keys: inout [UInt64], rankBits: Int) {
+        let n = keys.count
+        if n < 256 { keys.sort(); return }
+        let chunk = 11
+        var spare = [UInt64](repeating: 0, count: n)
+        var counts = [Int](repeating: 0, count: 1 << chunk)
+        // The digits, least significant first: the rank in chunks of 11 bits, then the 4 tier / shown bits.
+        var digits: [(shift: UInt64, bits: Int)] = []
+        var done = 0
+        while done < rankBits { let b = min(chunk, rankBits - done); digits.append((UInt64(28 + done), b)); done += b }
+        digits.append((60, 4))
+        keys.withUnsafeMutableBufferPointer { a in
+            spare.withUnsafeMutableBufferPointer { b in
+                counts.withUnsafeMutableBufferPointer { c in
+                    var src = a.baseAddress!, dst = b.baseAddress!
+                    let cp = c.baseAddress!
+                    var swapped = false
+                    for (shift, bits) in digits {
+                        let size = 1 << bits
+                        let mask = UInt64(size - 1)
+                        for i in 0..<size { cp[i] = 0 }
+                        for i in 0..<n { cp[Int((src[i] >> shift) & mask)] += 1 }
+                        var total = 0
+                        for i in 0..<size { let k = cp[i]; cp[i] = total; total += k }
+                        for i in 0..<n {
+                            let v = src[i]
+                            let d = Int((v >> shift) & mask)
+                            dst[cp[d]] = v
+                            cp[d] += 1
+                        }
+                        swap(&src, &dst)
+                        swapped.toggle()
+                    }
+                    // After an odd number of passes the sorted data sits in the spare buffer.
+                    if swapped { a.baseAddress!.update(from: b.baseAddress!, count: n) }
                 }
             }
         }
-        keys.sort { l, r in
-            if l.tier != r.tier { return l.tier < r.tier }
-            if l.shown != r.shown { return l.shown }
-            if l.pop != r.pop { return l.pop > r.pop }
-            return l.pos < r.pos
-        }
-        return keys.map { sorted[Int($0.pos)] }
     }
 
     /// True when the character just before byte index `i` (not before `lo`) is a letter or digit, in Unicode. ASCII is
@@ -435,18 +520,16 @@ struct CatalogLookup: Sendable {
     /// Match tier of the name bytes `lo..<hi` for `needle` (1 prefix, 2 later word start, 3 inside a word, 4 not in the name).
     private static func tier(_ buf: UnsafeBufferPointer<UInt8>, _ lo: Int, _ hi: Int, _ needle: UnsafeBufferPointer<UInt8>) -> UInt8 {
         let n = needle.count
-        guard hi - lo >= n else { return 4 }
+        guard hi - lo >= n, let base = buf.baseAddress, let nd = needle.baseAddress else { return 4 }
         var best: UInt8 = 4
         var i = lo
-        while i + n <= hi {
-            var j = 0
-            while j < n && buf[i + j] == needle[j] { j += 1 }
-            if j == n {
-                if i == lo { return 1 }
-                if !endsWithWordCharacter(buf, lo, i) { return 2 }
-                best = 3
-            }
-            i += 1
+        // memmem (C speed) finds each occurrence inside the name; Swift only looks at the occurrences.
+        while i + n <= hi, let hit = memmem(base + i, hi - i, nd, n) {
+            let h = base.distance(to: hit.assumingMemoryBound(to: UInt8.self))
+            if h == lo { return 1 }
+            if !endsWithWordCharacter(buf, lo, h) { return 2 }
+            best = 3
+            i = h + 1
         }
         return best
     }

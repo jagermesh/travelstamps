@@ -12,15 +12,15 @@ Issues (open)
 - [x] Explore list<->map button gets a text label ("Map" on the list, "List" on the map) so it stands out (owner 2026-12-16). Done and verified on the simulator (list: "Map", map: "List"); SE width not checked; not yet on the phone.
 - [x] Explore search: the keyboard stays up while scrolling the results and hides the cards; it should hide on scroll (`scrollDismissesKeyboard`, interactive). Owner 2026-12-16. Done in sources: it was `.interactively` (only hides on a downward drag), now `.immediately` in SearchView, DashboardView (Journey search) and the country picker; not yet on the phone, not seen on screen.
 - [ ] Badge-earned notice: tapping it only dismisses it, it does not open Progress and the badge section (2026-12-16, owner: do not fix now, risk of breaking things). Code reading says `router.showAward` from the tap in MarkMoment.swift:334 should do it; verify on a device first.
-- [ ] Perf test `typingNationalParkGloballyIsMuchFasterThanTheReference` red under heavy machine load (bound stays as is): rerun alone on a quiet machine; if still red it is a real slowdown.
+- [x] Search got slower (2 ms -> ~20 ms per short prefix; bound 20 ms): CatalogLookup.select optimised 2026-12-16 (Debug 18.5 -> 6.6 ms, Release 2.3 -> 1.6 ms), same results; new SearchRankingEquivalenceTests (12 tests, ~10 s). Code review: no bug. Test review: running. In sources only, not on the phone yet.
 - [ ] Unverified on screen (blocked by machine load): Home=Ukraine map chips include categories that exist only elsewhere (Film locations, Waterfalls...); badge notice floats above the round buttons (list, map, place page); Progress sections start collapsed; film line on cards uses the clapperboard; Europe share card without Russia.
 - [ ] Progress segment name "Places": rename to "Interests"? (owner has not answered)
-- [ ] AGENTS.md wording: location is requested on the locate-me button AND on check-in (one fix on tap); needs owner OK to edit AGENTS.md.
+- [x] AGENTS.md wording (done 2026-12-16 on owner's word): location is requested on the locate-me button AND on check-in (one fix on tap); needs owner OK to edit AGENTS.md.
 - [ ] Leftovers of the removed reviewer mode: `Scripts/admin/imports/sample-review-flags.json`, mentions in `docs/rating-prototype-report.md:763`, `Scripts/rating/report.py:266` (owner decides).
 - [ ] Idle-CPU question closed for the Explore list (0%); only the map tab is affected.
 
 Outstanding (to do)
-- [x] New App Store screenshots (10, dark + light) done 2026-12-16 in AppStore/ (PNG in original-6.9/), site copies + site gallery and numbers updated in /Users/jagermesh/projects/jagermesh.com/apps/roampass (source only, owner publishes; old site images deleted on his word, backup in scratchpad `site-publishing-backup-2026-12-16`). Open: old unused files in AppStore/ (02-search, 05-checkin, 06-journey, 07-progress, 08-stamps, 09-activity, 10-awards, 11-badge, 12-notice): owner decides; AppStore/texts.md numbers; 09-share-story has empty space at the bottom of the Story card (design).
+- [x] New App Store screenshots (10, dark + light) done 2026-12-16 in AppStore/ (PNG in original-6.9/), site copies + site gallery and numbers updated in /Users/jagermesh/projects/jagermesh.com/apps/roampass (source only, owner publishes; old site images deleted on his word, backup in scratchpad `site-publishing-backup-2026-12-16`). Old unused files in AppStore/ deleted 2026-12-16 on owner's word (backup in scratchpad appstore-backup-2026-12-15). Open: AppStore/texts.md numbers; 09-share-story has empty space at the bottom of the Story card (design).
 - [ ] Full test run on a quiet machine: `./Scripts/check.sh --skip DetailsDataTests` and `--filter DetailsDataTests`.
 - [ ] Phone build rel21 (map CPU-loop fix is in the sources) for the owner's phone, only on his explicit ask; rel20 on the phone has the map lag. Anna's phone is still on rel19 (has the time-of-day toggle, old map).
 - [ ] iCloud container `iCloud.com.jagermesh.roampass` not registered yet (sync shows "iCloud is not available"); owner creates it in Xcode before the first real device run with iCloud.
@@ -29,6 +29,7 @@ Outstanding (to do)
 
 Parked / later
 - [ ] Artist art needed: Chichen Itza, Persepolis, Teotihuacan, Hagia Sophia + 113 places (`docs/art-priority.csv`); Red Square stays in the artist list.
+- [ ] Artist keeps adding place pictures in `Art/places/` (untracked, 2026-12-16): when he says a batch is done, run `python3 Scripts/optimize_art.py`, update `docs/art-priority.csv` / art coverage, and rebuild; they ship only with the next build.
 - [ ] Five near-duplicate pairs not merged (Courchevel, Can Tho, Mont Ventoux, Strbske Pleso, Tokyo: different objects).
 - [ ] Friend feed
 - [ ] Tip product naming
