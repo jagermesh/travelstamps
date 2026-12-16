@@ -12,7 +12,6 @@ struct DashboardView: View {
     @State private var snapshot: DashboardSnapshot?
     /// Page of the summary card; always starts at the first and is never remembered.
     @State private var pageID: Int? = 0
-    @AppStorage("progress.segment.v2") private var awardsSegment = "Awards"
     @Environment(AppRouter.self) private var router
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .body) private var pagerScale: CGFloat = 1
@@ -120,7 +119,7 @@ struct DashboardView: View {
                 return kept.isEmpty ? nil : JourneyMonth(id: m.id, title: m.title, places: kept)
             }
             if sections.isEmpty && (!wanted.isEmpty || (!query.isEmpty && visitedMatches != nil)) {
-                Text("No visits match").font(.subheadline).foregroundStyle(Theme.slate)
+                Text("No visited places match").font(.subheadline).foregroundStyle(Theme.slate)
                     .frame(maxWidth: .infinity).padding(.vertical, 24)
             } else {
                 ForEach(sections) { month in
@@ -154,10 +153,10 @@ struct DashboardView: View {
             : selectedGroups.count > 1 ? "Search selected categories" : "Search visited places"
     }
 
-    /// The summary card: a small pager (Summary, Top interests, Latest awards), always starting on the first page, remembering nothing.
-    /// A tap opens Awards & Progress; a horizontal swipe (or, for VoiceOver, an adjustable swipe) changes the page.
+    /// The summary card: a small pager (Summary, Top interests, Latest badges), always starting on the first page, remembering nothing.
+    /// A tap opens Progress; a horizontal swipe (or, for VoiceOver, an adjustable swipe) changes the page.
     private func summaryStrip(_ snap: DashboardSnapshot) -> some View {
-        let pageTitles = ["Achievements", "Top interests", "Latest awards"]
+        let pageTitles = ["Badges", "Top interests", "Latest badges"]
         let tops = topInterests(snap)
         return VStack(spacing: 8) {
             // Native paging: the pages follow the finger and snap; a tap anywhere opens Awards & Progress.
@@ -187,7 +186,7 @@ struct DashboardView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(pageTitles[summaryPage])
         .accessibilityValue(spokenPage(snap, tops))
-        .accessibilityHint("Opens Awards and Progress. Swipe up or down to change the view.")
+        .accessibilityHint("Opens Progress. Swipe up or down to change the view.")
         .accessibilityAddTraits(.isButton)
         .accessibilityAdjustableAction { direction in changePage(direction == .increment ? 1 : -1) }
     }
@@ -211,7 +210,7 @@ struct DashboardView: View {
     }
 
     private func openAwards() {
-        awardsSegment = "Awards"
+        router.showsAwardsSegment = true
         router.tab = .awards
     }
 
@@ -228,7 +227,7 @@ struct DashboardView: View {
             return tops.isEmpty ? "Visit a place to see your interests here"
                 : tops.map { "\($0.group.title), \($0.visited) of \($0.total) \($0.total == 1 ? "place" : "places") visited" }.joined(separator: ". ")
         default:
-            return snap.latestAwards.isEmpty ? "No awards yet"
+            return snap.latestAwards.isEmpty ? "No badges yet"
                 : snap.latestAwards.map { "\($0.title), \(Self.awardDate($0))" }.joined(separator: ". ")
         }
     }
@@ -273,9 +272,9 @@ struct DashboardView: View {
 
     private func awardsPage(_ awards: [Award]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Latest awards").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate)
+            Text("Latest badges").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate)
             if awards.isEmpty {
-                Text("No awards yet").font(.subheadline).foregroundStyle(Theme.slate)
+                Text("No badges yet").font(.subheadline).foregroundStyle(Theme.slate)
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 HStack(alignment: .top, spacing: 6) {
@@ -297,7 +296,7 @@ struct DashboardView: View {
     /// The three numbers with the single "N of M places explored" bar (page one of the summary card).
     private func summaryPageContent(_ snap: DashboardSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Achievements").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate)
+            Text("Badges").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate)
             if dynamicTypeSize < .accessibility1 {
                 HStack(spacing: 0) {
                     stat(snap.places, "Places", accessibility: "")

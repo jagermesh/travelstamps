@@ -6,7 +6,7 @@ import Foundation
 // - `Interest.unesco` (raw "unesco", catalog `interests` tag) sits after waterfalls and BEFORE regionalCities (still last).
 // - `PlaceGroup.worldHeritage` is REMOVED: base groups are 5 (nationalParks, stateAndRegionalParks, natureReserves, historicSites,
 //   landmarks); `PlaceGroup.unesco` is the interest group.
-// - Counts: Interest.allCases 18, awardInterests 17, PlaceGroup.allCases 23, curiosityGroups 22 (5 base + 17).
+// - Counts: Interest.allCases 19, awardInterests 18, PlaceGroup.allCases 24, curiosityGroups 23 (5 base + 18).
 // - Subtype table: "world_heritage" (leftover) falls into Landmarks; "historic_town" is a Historic site; "cultural_landscape" and
 //   "industrial_heritage" are Landmarks.
 // - A unesco-tagged place has its normal base group by subtype AND the unesco group when the interest is enabled.
@@ -129,7 +129,7 @@ struct UnescoCollectionTests {
         #expect(s.next?.id == "interest.unesco.all" && s.next?.isCompletion == true && s.next?.progress == Award.Progress(current: 10, target: 12))
         let done = try X.interest(Awards.compute(visits: visits(12), catalog: c, homeCountry: "US"), .unesco)
         #expect(done.earned.last?.id == "interest.unesco.all" && done.earned.last?.earnedAt == A.date(12))
-        let big = try X.interest(Awards.compute(visits: Array(visits(210)), catalog: try collection(250), homeCountry: "US"), .unesco)
+        let big = try X.interest(Awards.compute(visits: visits(210), catalog: try collection(250), homeCountry: "US"), .unesco)
         #expect(big.earned.map(\.id) == ["interest.unesco.1", "interest.unesco.5", "interest.unesco.10", "interest.unesco.25",
                                          "interest.unesco.50", "interest.unesco.100", "interest.unesco.200"])
         let order = Awards.compute(visits: [], catalog: c, homeCountry: "US").filter { $0.series == .interest }.compactMap(\.interest)

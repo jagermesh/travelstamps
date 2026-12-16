@@ -56,7 +56,7 @@ struct SettingsView: View {
         PlaceGroup.allCases.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
     }
 
-    /// The storage state: an icon and one headline, a divider, then one quiet paragraph. Diagnostics only in the review build.
+    /// The storage state: an icon and one headline, a divider, then one quiet paragraph.
     @ViewBuilder private var iCloudRows: some View {
         switch settings.persistence {
         case .cloudKit:
@@ -77,12 +77,6 @@ struct SettingsView: View {
         case .memoryOnly:
             PersistenceWarning(mode: .memoryOnly)
         }
-#if REVIEW_TOOLS
-        if settings.persistence != .cloudKit, let reason = settings.fallbackReason {
-            Text("Reason: \(reason)").font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
-        }
-        Text("iCloud account: \(settings.accountStatus ?? "checking")").font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
-#endif
     }
 
     private var versionString: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0" }
@@ -92,7 +86,7 @@ struct SettingsView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
-                        SectionCard {
+                        SectionCard(singleRow: !tipLedger.isSupporter) {
                             CardLinkRow { TipJarView() } label: {
                                 // Outline in the accent colour until the first tip; a filled violet heart for good afterwards.
                                 Label {
@@ -117,7 +111,7 @@ struct SettingsView: View {
                             .accessibilityLabel("Appearance")
                             .accessibilityHint("Auto follows the system setting")
                         }
-                        SectionCard(title: "Home country") {
+                        SectionCard(title: "Home country", singleRow: true) {
                             // The section title says what it is; the row shows only the value (flag and country name).
                             Picker("Home country", selection: Binding(
                                 get: { settings.homeCountry(in: catalog) },
@@ -162,12 +156,9 @@ struct SettingsView: View {
                                 .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
                         }
                         .id("interests")
-#if REVIEW_TOOLS
-                        ReviewFlagsSettingsSection()
-#endif
                         SectionCard(title: "iCloud") { iCloudRows }
-                        SectionCard(title: "Roampass Pro") {
-                            CardLinkRow { ProPreviewView() } label: { Text("What is coming") }
+                        SectionCard(title: "Roampass Pro", singleRow: true) {
+                            CardLinkRow { ProPreviewView() } label: { Text("About Roampass Pro") }
                         }
                         SectionCard(title: "About") {
                             LabeledContent("Version", value: versionString)
@@ -177,7 +168,7 @@ struct SettingsView: View {
                                 .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
                         }
                         // The last card: keep it at the bottom.
-                        SectionCard {
+                        SectionCard(singleRow: true) {
                             CardLinkRow { SourcesView() } label: { Text("Sources and licenses") }
                         }
                     }
@@ -189,7 +180,7 @@ struct SettingsView: View {
                 // The same in-content title block as Explore, Visited places and Awards & Progress (the navigation bar is hidden on root tabs).
                 .screenHeader("Settings")
                 .toolbar(.hidden, for: .navigationBar)
-                // Explore's "Customize" switches to this tab and asks for the Interests section.
+                // Explore's empty state "Open Settings" switches to this tab and asks for the Interests section.
                 .onChange(of: router.settingsScrollsToInterests, initial: true) { _, wanted in
                     guard wanted else { return }
                     router.settingsScrollsToInterests = false

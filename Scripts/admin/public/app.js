@@ -29,7 +29,7 @@ function go(tab, arg) {
   document.querySelectorAll('.drawer, .ctxmenu').forEach((e) => e.remove());
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
   view.replaceChildren();
-  ({ places: placesView, edit: editView, review: reviewView, flags: flagsView, dups: dupsView, art: artView, stamps: stampsView, diff: diffView })[tab](arg).catch(fail);
+  ({ places: placesView, edit: editView, review: reviewView, dups: dupsView, art: artView, stamps: stampsView, diff: diffView })[tab](arg).catch(fail);
 }
 const sel = (opts, value, onchange, any) => {
   const s = h('select', { onchange: (e) => onchange(e.target.value) }, h('option', { value: '' }, any),
@@ -266,84 +266,9 @@ async function reviewView() {
   await load();
 }
 
-const fstate = { reason: '', status: 'open', art: '', country: '', subtype: '', sort: 'flaggedAt', dir: 'desc' };
-const fopen = new Set();
-async function flagsView() {
-  meta = meta || await api('/api/meta');
-  const d = await api('/api/flags');
-  const top = h('div', { class: 'bar' });
-  const doImport = (p) => p.then((r) => { toast(`Imported ${r.count} flags`); go('flags'); }).catch(fail);
-  const fileIn = h('input', { type: 'file', accept: '.json,application/json', onchange: (e) => { const f = e.target.files[0]; if (!f) return; f.text().then((t) => { let j; try { j = JSON.parse(t); } catch { return fail(new Error('not valid JSON')); } doImport(api('/api/flags/import', 'POST', { data: j })); }); } });
-  const paste = h('textarea', { rows: 2, placeholder: 'or paste review-flags.json here' });
-  top.append(fileIn,
-    ...['review-flags.json', 'sample-review-flags.json'].map((n) => h('button', { disabled: !d.files.includes(n), onclick: () => doImport(api('/api/flags/load-file', 'POST', { name: n })) }, 'Load imports/' + n)),
-    h('button', { onclick: () => { let j; try { j = JSON.parse(paste.value); } catch { return fail(new Error('pasted text is not valid JSON')); } doImport(api('/api/flags/import', 'POST', { data: j })); } }, 'Import pasted text'));
-  view.append(top, paste);
-  if (!d.loaded) { view.append(h('p', { class: 'mut' }, 'No flags loaded. Run Scripts/pull_review_flags.sh, upload a file, or load the sample.')); return; }
-  const box = h('div');
-  const vals = (r) => r.current || r.snapshot;
-  const countries = [...new Set(d.rows.flatMap((r) => vals(r).countryCodes || []))].sort();
-  const subtypes = [...new Set(d.rows.map((r) => vals(r).subtype).filter(Boolean))].sort();
-  const bar = h('div', { class: 'bar' },
-    sel(d.reasons, fstate.reason, (v) => { fstate.reason = v; draw(); }, 'Reason: any'),
-    sel([{ v: 'open', t: 'open' }, { v: 'resolved', t: 'resolved' }], fstate.status, (v) => { fstate.status = v; draw(); }, 'Status: any'),
-    sel([{ v: 'yes', t: 'yes' }, { v: 'no', t: 'no' }], fstate.art, (v) => { fstate.art = v; draw(); }, 'Has art: any'),
-    sel(countries, fstate.country, (v) => { fstate.country = v; draw(); }, 'Country: any'),
-    sel(subtypes, fstate.subtype, (v) => { fstate.subtype = v; draw(); }, 'Subtype: any'),
-    h('button', { class: 'primary', onclick: () => api('/api/flags/art-export', 'POST', {}).then((r) => toast(`Wrote ${r.file} (${r.count})`)).catch(fail) }, 'Art brief from flags'));
-  const patch = (r, body, msg) => api('/api/places/' + encodeURIComponent(r.id), 'PATCH', body).then(() => { toast(msg); return refresh(); }).catch(fail);
-  const refresh = async () => { const n = await api('/api/flags'); d.rows = n.rows; draw(); };
-  const resolve = (r) => api('/api/flags/resolve', 'POST', { id: r.id, flaggedAt: r.flaggedAt, resolved: !r.resolved }).then(refresh).catch(fail);
-  const cmp = (label, snapV, curV, ch) => h('div', {}, h('span', { class: 'mut' }, label + ': '), snapV, ch ? h('span', { class: 'bad' }, ' → now ' + curV) : null);
-  function detail(r) {
-    const s = r.snapshot, cur = r.current;
-    const iName = h('input', { type: 'text', value: r.effective ? r.effective.name : r.name }), iSub = h('input', { type: 'text', list: 'subtypes', value: r.effective ? r.effective.subtype : '' }), iReg = h('input', { type: 'text', value: r.effective ? r.effective.region : '' });
-    const act = (label, input, field) => h('div', { class: 'bar' }, input, h('button', { onclick: () => patch(r, { [field]: input.value.trim() || null }, `${label} saved`) }, 'Set ' + label));
-    return h('div', { class: 'flagcols' },
-      r.hasArt ? h('img', { class: 'thumb', loading: 'lazy', src: '/api/art/' + encodeURIComponent(r.id), alt: 'Art for ' + r.name }) : h('div', { class: 'thumb mut' }, 'no art (' + r.artKey + ')'),
-      h('div', {}, h('div', { class: 'mut' }, 'Snapshot at flag time → current catalog'),
-        cmp('kind', s.kind, cur && cur.kind, r.changed.includes('kind')), cmp('subtype', s.subtype, cur && cur.subtype, r.changed.includes('subtype')),
-        cmp('region', s.region, cur && cur.region, r.changed.includes('region')), cmp('countries', (s.countryCodes || []).join(', '), cur && cur.countryCodes.join(', '), r.changed.includes('countryCodes')),
-        cmp('interests', (s.interests || []).join(', '), cur && cur.interests.join(', '), r.changed.includes('interests')),
-        h('div', {}, h('span', { class: 'mut' }, 'group: '), s.group || '', h('span', { class: 'mut' }, '  own art then: '), String(s.hasOwnArt), h('span', { class: 'mut' }, '  now: '), String(r.hasArt)),
-        r.note ? h('p', {}, '“', r.note, '”') : null),
-      h('div', {}, act('name', iName, 'name'), act('subtype', iSub, 'subtype'), act('region', iReg, 'region'),
-        h('div', { class: 'bar' }, h('button', { class: 'danger', disabled: !r.inCatalog, onclick: () => patch(r, { retired: true }, 'Retired (remove)') }, 'Remove from catalog'),
-          h('button', { onclick: () => go('dups', r.id) }, 'Mark as duplicate'))));
-  }
-  const keyOf = { name: (r) => r.name.toLowerCase(), art: (r) => (r.hasArt ? 1 : 0), country: (r) => (vals(r).countryCodes || []).join(), subtype: (r) => `${vals(r).kind}/${vals(r).subtype}`,
-    reasons: (r) => r.reasons.join(), flaggedAt: (r) => r.flaggedAt, status: (r) => (r.resolved ? 1 : 0), id: (r) => r.id };
-  function draw() {
-    let list = d.rows.filter((r) => (!fstate.reason || r.reasons.includes(fstate.reason)) && (!fstate.status || (fstate.status === 'resolved') === r.resolved)
-      && (!fstate.art || (fstate.art === 'yes') === r.hasArt) && (!fstate.country || (vals(r).countryCodes || []).includes(fstate.country)) && (!fstate.subtype || vals(r).subtype === fstate.subtype));
-    const k = keyOf[fstate.sort] || keyOf.flaggedAt, m = fstate.dir === 'asc' ? 1 : -1;
-    list = list.slice().sort((x, y) => m * (k(x) < k(y) ? -1 : k(x) > k(y) ? 1 : 0));
-    const th = (label, key) => h('th', { class: 'sort', onclick: () => { fstate.dir = fstate.sort === key && fstate.dir === 'desc' ? 'asc' : 'desc'; fstate.sort = key; draw(); } },
-      label + (fstate.sort === key ? (fstate.dir === 'desc' ? ' ▾' : ' ▴') : ''));
-    const rows = list.flatMap((r) => {
-      const v = vals(r), key = r.key;
-      const tr = h('tr', {},
-        h('td', { class: 'artcol' }, r.hasArt ? '✓' : ''),
-        h('td', {}, r.effective && r.effective.feat ? h('span', { class: 'tag', title: 'AI featured' }, 'AI \u2713') : null, r.name, r.override ? h('span', { class: 'tag edit' }, 'edited') : null, !r.inCatalog ? h('span', { class: 'tag bad' }, 'not in catalog') : null, r.aliasedTo ? h('span', { class: 'tag bad' }, 'alias') : null),
-        h('td', { class: 'mut' }, r.id), h('td', {}, (v.countryCodes || []).join(', ')), h('td', {}, `${v.kind || ''} / ${v.subtype || ''}`),
-        h('td', {}, (v.interests || []).map((i) => h('span', { class: 'tag' }, i))), h('td', {}, r.reasons.map((x) => h('span', { class: 'tag bad' }, x))),
-        h('td', { class: 'note' }, r.note), h('td', { class: 'mut nowrap' }, r.flaggedAt.replace('T', ' ').replace('Z', '')),
-        h('td', {}, r.resolved ? h('span', { class: 'tag edit' }, 'resolved') : 'open'),
-        h('td', { class: 'nowrap' }, h('button', { onclick: () => { fopen.has(key) ? fopen.delete(key) : fopen.add(key); draw(); } }, fopen.has(key) ? 'Hide' : 'Actions'),
-          ' ', h('button', { onclick: () => go('edit', r.id) }, 'Editor'), ' ', h('button', { onclick: () => resolve(r) }, r.resolved ? 'Unresolve' : 'Resolve')));
-      return fopen.has(key) ? [tr, h('tr', {}, h('td', { colspan: 11 }, detail(r)))] : [tr];
-    });
-    box.replaceChildren(h('p', { class: 'mut' }, `${list.length} of ${d.rows.length} flags. Source: ${d.source}, exported ${d.exportedAt}, imported ${d.importedAt}.`),
-      h('table', {}, h('thead', {}, h('tr', {}, th('Art', 'art'), th('Name', 'name'), th('Id', 'id'), th('Country', 'country'), th('Kind / subtype', 'subtype'), h('th', {}, 'Interests'),
-        th('Reasons', 'reasons'), h('th', {}, 'Note'), th('Flagged at', 'flaggedAt'), th('Status', 'status'), h('th', {}, 'Actions'))), h('tbody', {}, rows)));
-  }
-  view.append(h('datalist', { id: 'subtypes' }, meta.subtypes.map((x) => h('option', { value: x }))), bar, box);
-  draw();
-}
-
 const dstate = { mode: 'compare', status: 'open', rule: '', live: false, idx: 0 };
 const fmtKm = (km) => (km < 10 ? km.toFixed(1) : String(Math.round(km)));
-async function dupsView(focusId) {
+async function dupsView() {
   const d = await api('/api/duplicates');
   if (!d.available) { view.append(h('div', { class: 'card' }, h('p', {}, 'The duplicates probe file was not found: ' + d.source), h('p', { class: 'mut' }, 'Regenerate it from the repo root with:'), h('pre', {}, d.regenerate))); return; }
   // Members of a group in panel order; choosing panel i keeps member i and merges the others into it (alias other -> kept).
@@ -354,16 +279,6 @@ async function dupsView(focusId) {
   };
   const ruleTag = (g) => h('span', { class: 'tag', title: g.ruleHelp }, 'Rule ' + g.ruleKey);
   const stTag = (g) => h('span', { class: 'tag ' + (g.status === 'open' ? '' : 'edit') }, g.status);
-
-  if (focusId) {   // coming from the Flagged tab: show only groups holding that id, plus a manual merge box
-    const groups = d.groups.filter((g) => [g.keep, ...g.drops].some((x) => x.id === focusId));
-    const inp = h('input', { type: 'text', placeholder: 'wd:Q... (kept id)' });
-    view.append(h('div', { class: 'card' }, h('div', {}, `Flagged place ${focusId}: ${groups.length ? groups.length + ' probe group(s) contain it.' : 'no probe group contains it.'} You can also merge it into a kept id by hand:`),
-      h('div', { class: 'bar' }, inp, h('button', { class: 'primary', onclick: () => api('/api/duplicates/decide', 'POST', { keep: inp.value.trim(), drops: [focusId], action: 'merge' }).then(() => { toast('Alias saved'); go('dups', focusId); }).catch(fail) }, 'Merge into kept id (alias)'),
-        h('button', { onclick: () => go('flags') }, 'Back to Flagged'), h('button', { onclick: () => go('dups') }, 'Show all groups'))));
-    for (const g of groups) view.append(h('div', { class: 'card' }, h('div', { class: 'bar' }, ruleTag(g), stTag(g)), cardPair(g)));
-    return;
-  }
 
   const counts = { open: 0, merged: 0, ignored: 0 };
   for (const g of d.groups) { if (counts[g.status] !== undefined) counts[g.status]++; }

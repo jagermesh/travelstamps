@@ -14,6 +14,7 @@ SUBTYPE_FIX = {"wd:Q40758": "mountain",  # Mount Damavand
                "wd:Q39671": "monument",
                "wd:Q35525": "landmark", "wd:Q42182": "landmark",  # White House, Buckingham Palace: owner flagged "category" (not castles)
                "wd:Q5788": "archaeological_site", "wd:Q5724": "archaeological_site",
+               "wd:Q97626914": "landmark",   # Brasilia superquadra: no longer a UNESCO-tagged place (owner 2026-12-15)
                "wd:Q5859": "archaeological_site", "wd:Q129072": "archaeological_site"}  # Chichen Itza, Persepolis (owner landmarks 2026-12-15): ruined ancient cities, not the unmarked world_heritage subtype  # Petra, Anuradhapura: ruined cities = Historic sites  # Stonehenge: owner wants it in Landmarks (not Historic sites)
 # Owner: castle means a real castle; palaces are Landmarks. Reviewed list in Scripts/palace_retype.json (see admin/imports/palaces-applied.csv)
 import json as _json, pathlib as _pl

@@ -26,6 +26,8 @@ struct SearchView: View {
     @State private var summary: (id: SummaryID, value: ProgressSummary, suggestions: [Place])?
     /// Compact rows (several places on the first screen) by default; the toggle switches to the large cards.
     @AppStorage("explore.listCompact.v2") private var listCompact = false
+    /// The map's chip groups (worldwide, see `worldwideGroups`), refreshed when the enabled groups change.
+    @State private var mapGroups: [PlaceGroup] = []
     /// Suggested places stay as they are while the user marks some of them (so a mistaken tap can be undone); they are
     /// recomputed when the scope, groups or interests change, or when the screen disappears and comes back.
     @State private var suggestionsStale = false
@@ -116,6 +118,9 @@ struct SearchView: View {
                 UIAccessibility.post(notification: .announcement, argument: text)
             }
             .onAppear { openPendingGroup() }
+            // Tapping the Explore tab item again while the map is shown goes back to the list (the same change as the list button).
+            .onChange(of: router.exploreRetapTick) { _, _ in if mapMode { mapMode = false } }
+            .task(id: settings.enabledGroups.map(\.rawValue).sorted().joined(separator: ",")) { mapGroups = worldwideGroups() }
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: text.isEmpty)
             .onDisappear { if summary != nil { suggestionsStale = true } }
             .onAppear { if suggestionsStale { refreshToken += 1 } }
@@ -178,8 +183,9 @@ struct SearchView: View {
                     }
                     .padding(.horizontal, ScreenTitle.horizontalPadding)
                     // The same chips and selection as the list, over the map under the header buttons.
-                    if !settings.enabledGroups.isEmpty, let listed = listedGroups {
-                        chipRow(listed, onMap: true).padding(.horizontal, ScreenTitle.horizontalPadding)
+                    // The map is not filtered by country: its chips come from every place it can show, worldwide.
+                    if !settings.enabledGroups.isEmpty, !mapGroups.isEmpty {
+                        chipRow(mapGroups, onMap: true).padding(.horizontal, ScreenTitle.horizontalPadding)
                     }
                 }
                 .padding(.top, ScreenTitle.topPadding)
@@ -231,15 +237,24 @@ struct SearchView: View {
         }
     }
 
-    /// One scrolling row: a chip per listed group, then "Customize". Tapping a chip selects it; tapping it again clears it.
+    /// The chips of the map: every enabled group with more than one place anywhere (the map shows places worldwide), in group order.
+    /// Computed once per change of the enabled groups, not per render.
+    private func worldwideGroups() -> [PlaceGroup] {
+        let (enabled, hidden) = (settings.interests, settings.hiddenBase)
+        var counts: [PlaceGroup: Int] = [:]
+        for p in catalog.places where !p.retired {
+            for g in p.groups(enabled: enabled, hiddenBase: hidden) { counts[g, default: 0] += 1 }
+        }
+        return PlaceGroup.allCases.filter { settings.enabledGroups.contains($0) && (counts[$0] ?? 0) > 1 }
+    }
+
+    /// One scrolling row: a chip per listed group. Tapping a chip selects it; tapping it again clears it.
     private var listedGroups: [PlaceGroup]? {
         summary.map { $0.value.groups.filter { $0.isListed && settings.enabledGroups.contains($0.group) }.map(\.group) }
     }
 
     private func chipRow(_ groups: [PlaceGroup], onMap: Bool) -> some View {
-        CategoryChipRow(groups: groups, selection: $selectedGroups, onMap: onMap) {
-            router.settingsScrollsToInterests = true; openSettings()
-        }
+        CategoryChipRow(groups: groups, selection: $selectedGroups, onMap: onMap)
     }
 
     /// "Suggested places" with the compact / large toggle. A selected category lists all its unvisited places by popularity.
@@ -250,7 +265,7 @@ struct SearchView: View {
         let ready = filtered.flatMap { f in filterKey(t) == f.key ? f : nil }
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
-                Text("Suggested places").font(.title3.bold()).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
+                Text("Popular places").font(.title3.bold()).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button { listCompact.toggle() } label: {
                     Image(systemName: listCompact ? "rectangle.grid.1x2" : "list.bullet")
@@ -269,7 +284,7 @@ struct SearchView: View {
                                    systemImage: "checkmark.seal")
                 } else { PagedPlaceGrid(places: places, visits: visits, catalog: catalog, compact: listCompact) }
             } else if summary.suggestions.isEmpty {
-                Text("No suggestions here yet. Try Worldwide, or search for a place.").font(.subheadline).foregroundStyle(Theme.slate)
+                Text("Nothing to suggest here yet. Switch to Worldwide or search for a place.").font(.subheadline).foregroundStyle(Theme.slate)
             } else {
                 suggestedList(Self.visibleSuggestions(summary.suggestions, visited: Set(visits.keys)), visits: visits)
             }

@@ -111,6 +111,7 @@ PREV_ALIASES = {}
 REGION_CHANGES = {}
 RECLASSIFIED = {}  # place id -> (old, new subtype) from reclass_subtypes (for the report)
 NAME_OVERRIDES = {"Q1367167": "Golden Gate, Jerusalem", "Q19675": "Louvre Museum"}
+NAME_OVERRIDES.update(json.loads((ROOT / "Scripts" / "name_fixes.json").read_text(encoding="utf-8"))["names"])   # owner-approved odd-name fixes (2026-12-15)
 COUNTRY_OVERRIDES = {"Q2370029": ["UA"], "Q4482233": ["UA"]}  # Tuzla Spit (Kerch Strait), Fedotova Spit (Zaporizhzhia Oblast)
 # Places added on purpose (normal places, no interest tag unless a threshold gives one): applied after the filters.
 OWNER_ADDED_IDS = {"Q43421", "Q42308", "Q72", "Q23768"}  # Richmond VA (check-in test location); Kharkiv, Zurich: owner decision 2026-12-14

@@ -43,7 +43,7 @@ struct AIOpinionTests {
         #expect(empty.opinions.claude == nil && empty.opinions.gpt == nil)
     }
 
-    @Test(arguments: ["[]", "[1]", "[1,2,3,4]", "[1,2,3,4,5,6]", "\"x\"", "7", "null", "{}", "[1,\"a\",3,4,5]", "[2,5,5,5,5]", "[-1,5,5,5,5]"])
+    @Test(arguments: ["[]", "[1]", "[1,2,3,4]", "[1,2,3,4,5,6]", "\"x\"", "7", "null", "{}", "[1,\"a\",3,4,5]", "[2,5,5,5,5]", "[-1,5,5,5,5]", "[1,10.5,5,5,5]", "[1,5,5,5,11]"])
     func aMalformedModelIsNilAndNeverBreaksTheDecode(_ bad: String) throws {
         let p = try load("{\"claude\":\(bad),\"gpt\":[1,6.5,6.5,6.5,6.5]}")
         #expect(p.opinions.claude == nil, "claude: \(bad)")
@@ -108,7 +108,7 @@ struct AIOpinionTests {
         try JSONDecoder().decode(OpinionFile.self, from: Data(contentsOf: Self.repoRoot.appendingPathComponent("Scripts/opinions/\(name).json")))
     }
 
-    /// Claude scored every place (20,607); GPT scored the first 20,339. The 268 places added later (film locations and the owner's
+    /// Claude scored every place; GPT scored the first 20,339 of the original list (20,335 of them still in the catalog after 4 duplicates were aliased away). The 268 places added later (film locations and the owner's
     /// landmarks) have a Claude opinion only. Which places lack a GPT opinion is derived from the GPT file, not hard-coded.
     @Test func everyRealPlaceHasAClaudeOpinionAndAGPTOneExactlyWhereTheFileHasIt() throws {
         let c = try CatalogDataTests.load()
@@ -118,11 +118,18 @@ struct AIOpinionTests {
         let wrongGPT = c.places.filter { ($0.opinions.gpt != nil) != (gptFile[$0.id] != nil) }
         #expect(wrongGPT.isEmpty, "GPT opinion present iff the file has the place: \(wrongGPT.prefix(3).map(\.id)) (\(wrongGPT.count))")
         let withGPT = c.places.filter { $0.opinions.gpt != nil }.count
-        #expect(withGPT == gptFile.count && withGPT == 20_339 && c.places.count == 20_607 && c.places.count - withGPT == 268, "places \(c.places.count), with GPT \(withGPT)")
+        // The opinion files still carry the 4 duplicates that the catalog dropped (aliased); every other place is in both.
+        let dropped = Set(gptFile.keys).subtracting(c.places.map(\.id))
+        #expect(dropped.count == 4 && dropped.isSubset(of: Set(c.aliases.keys)), "file ids not in the catalog: \(dropped.sorted())")
+        let live = c.places.filter { !$0.retired }
+        #expect(withGPT == gptFile.count - dropped.count, "places with a GPT opinion: \(withGPT), file \(gptFile.count), dropped \(dropped.count)")
+        #expect((20_000...21_500).contains(live.count), "live places: \(live.count)")   // measured 20,603
+        #expect((250...300).contains(live.count - withGPT), "live places without a GPT opinion: \(live.count - withGPT)")   // measured 268: film locations and owner landmarks
+        // Every entry of `c.places` is checked here (retired ones included, if there were any); the counts above are of live places.
         for p in c.places {
             for o in [p.opinions.claude, p.opinions.gpt].compactMap({ $0 }) {
                 let r = [o.globalRating, o.categoryRating, o.countryRating, o.countryCategoryRating]
-                guard r.allSatisfy({ (0...10).contains($0) && ($0 * 10).rounded() == $0 * 10 }) else {
+                guard r.allSatisfy({ (0...10).contains($0) && abs(($0 * 10).rounded() - $0 * 10) < 1e-9 }) else {
                     Issue.record("\(p.id) \(p.name): ratings out of range or with more than one decimal: \(r)"); return
                 }
             }

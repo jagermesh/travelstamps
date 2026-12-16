@@ -13,6 +13,7 @@ import build_catalog as bc
 
 CSV = bc.ROOT / "Scripts" / "unesco_layout.csv"
 SKIP_FLAGS = {"duplicate", "data_issue", "component"}
+UNTAGGED = {"wd:Q97626914"}   # Brasilia superquadra (component, no English article): owner 2026-12-15 removed it from the UNESCO list (id stays; not featured)
 REPORT = {"retyped": [], "kept": [], "tagged": 0, "kind_changes": []}
 
 
@@ -31,7 +32,7 @@ def apply(places):
         REPORT[k] = [] if isinstance(REPORT[k], list) else 0
     for r in rows():
         p = by.get(r["id"])
-        if p is None:
+        if p is None or r["id"] in UNTAGGED:
             continue  # dropped as a duplicate or retired
         tags = set(p.get("interests", [])) | {"unesco"}
         p["interests"] = [i for i in bc.INTEREST_ORDER if i in tags]
@@ -49,6 +50,11 @@ def apply(places):
                 REPORT["kind_changes"].append((p["id"], old[0], new[0]))
             p["kind"], p["subtype"] = new
             REPORT["retyped"].append((p["id"], old[1], new[1]))
+    for i in UNTAGGED:
+        if i in by and "interests" in by[i]:
+            by[i]["interests"] = [t for t in by[i]["interests"] if t != "unesco"]
+            if not by[i]["interests"]:
+                del by[i]["interests"]
     print(f"  unesco: {REPORT['tagged']} tagged, {len(REPORT['retyped'])} retyped, {len(REPORT['kept'])} kept as world_heritage, "
           f"{len(REPORT['kind_changes'])} kind changes", file=sys.stderr)
     return REPORT

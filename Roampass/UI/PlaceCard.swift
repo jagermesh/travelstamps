@@ -77,17 +77,19 @@ struct PlaceCard: View {
         .accessibilityAddTraits(.isButton)
     }
 
-    /// The film titles shot here, quiet secondary text, up to three lines, then "+N more". Large cards only; absent without films.
+    /// The film titles shot here as ONE quiet line (two at most) behind a small video-camera icon: "Title, Title, Title +N more".
+    /// Large cards only; absent without films. Each title carries its release year when known (`Place.filmLabels()`).
     private var filmTitles: some View {
-        let shown = Array(place.films.prefix(3))
-        let more = place.films.count - shown.count
-        return VStack(alignment: .leading, spacing: 1) {
-            ForEach(Array(shown.enumerated()), id: \.offset) { _, title in
-                Text(title).font(.caption).foregroundStyle(Theme.slate).lineLimit(1).truncationMode(.tail)
-            }
-            if more > 0 { Text("+\(more) more").font(.caption).foregroundStyle(Theme.slate) }
-        }
-        .accessibilityHidden(true)
+        Text("\(Image(systemName: PlaceGroup.filmLocations.symbol)) \(filmLine)")
+            .font(.caption).foregroundStyle(Theme.slate).lineLimit(2).truncationMode(.tail)
+            .accessibilityHidden(true)
+    }
+
+    private var filmLine: String {
+        let labels = place.filmLabels()
+        let shown = Array(labels.prefix(3))
+        let more = labels.count - shown.count
+        return shown.joined(separator: ", ") + (more > 0 ? " +\(more) more" : "")
     }
 
     /// The visit stamp (the one of the Stamps tab) at the bottom right of the caption area under the picture. Long names wrap
@@ -109,7 +111,7 @@ struct PlaceCard: View {
 
     private var accessibilityText: String {
         let location = country
-        let films = place.films.isEmpty ? "" : ", films: " + place.films.prefix(3).joined(separator: ", ")
+        let films = place.films.isEmpty ? "" : ", film locations: " + filmLine
         guard let visit else { return "\(place.name), \(location)\(films), not visited yet" }
         let checked = visit.checkedInAt != nil ? ", checked in" : ""
         if let d = visit.visitedAt { return "\(place.name), \(location), visited \(d.formatted(.dateTime.month(.wide).year()))\(checked)" }
@@ -145,9 +147,6 @@ struct ListedPlaceCard: View {
         } onRemove: {
             store.unmark(placeID: place.id)
         }
-#if REVIEW_TOOLS
-        .overlay(alignment: .topTrailing) { ReviewFlagGlyph(place: place, catalog: catalog) }
-#endif
     }
 }
 
@@ -189,7 +188,6 @@ struct PlaceArtwork: View {
     var pictureURL: URL?
     @Environment(\.displayScale) private var displayScale
     @State private var warmedKey = ""
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         // Every place image goes through `BundledPlaceArt`. The bitmap is decoded off the main thread first;

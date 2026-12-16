@@ -69,9 +69,6 @@ struct PlaceDetailView: View {
                                                 searchCountry: place.countryNames(in: catalog, home: home))
                         }
                         if visit != nil { noteCard }
-#if REVIEW_TOOLS
-                        ReviewFlagButton(place: place, catalog: catalog)
-#endif
                         reportErrorSection
                         PlaceDetailsSection(piece: .sources, place: place, details: details, accent: tint)
                     }
@@ -131,8 +128,8 @@ struct PlaceDetailView: View {
         .sheet(isPresented: $showingPlaceShare) {
             PlaceShareScreen(place: place, visit: visit, catalog: catalog, home: home, details: details, initialPicture: heroPage)
         }
-        // Above the back button; hit testing is off while no banner is showing.
-        .milestoneBanners(moment, topInset: 56)
+        // Shown by the root host, above the navigation bar buttons and the hero buttons.
+        .hostedMilestoneBanners(moment)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focus = nil } }
         }
@@ -236,7 +233,7 @@ struct PlaceDetailView: View {
     private var reportErrorSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Link(destination: ReportErrorMail.url(placeName: place.name, placeID: place.id)) {
-                Label("Report error", systemImage: "exclamationmark.bubble").placeAction(.secondary)
+                Label("Report a mistake", systemImage: "exclamationmark.bubble").placeAction(.secondary)
             }
             .accessibilityHint("Opens a mail you can edit before sending")
             Text("Tell us if the picture, the description or anything else about this place is wrong.")

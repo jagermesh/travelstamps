@@ -448,7 +448,7 @@ struct PersistenceWarning: View {
     let mode: PersistenceMode
     var body: some View {
         if mode == .memoryOnly {
-            Label("Visits will not be saved. The app could not open its storage, so anything you mark is lost when you close it.",
+            Label("Visits cannot be saved right now. Anything you mark is lost when you close the app.",
                   systemImage: "exclamationmark.triangle.fill")
                 .font(Theme.rounded(.subheadline, weight: .medium)).foregroundStyle(Theme.coralText)
                 .padding(12).frame(maxWidth: .infinity, alignment: .leading)

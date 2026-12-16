@@ -35,6 +35,9 @@ struct SectionCard<Content: View>: View {
     var title: String? = nil
     /// Overrides the bottom padding when the last row carries its own air.
     var bottomPadding: CGFloat = ScreenMetrics.cardPadding
+    /// True when the card holds exactly one 44 pt row (a link row or a picker row): the row's own height is the card height, with no
+    /// extra vertical padding (the card hugs a normal list row).
+    var singleRow = false
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -48,7 +51,7 @@ struct SectionCard<Content: View>: View {
                 content
             }
             .foregroundStyle(Theme.ink)
-            .padding(.horizontal, ScreenMetrics.cardPadding).padding(.top, ScreenMetrics.cardPadding).padding(.bottom, bottomPadding)
+            .padding(.horizontal, ScreenMetrics.cardPadding).padding(.top, singleRow ? 0 : ScreenMetrics.cardPadding).padding(.bottom, singleRow ? 0 : bottomPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius, style: .continuous))
         }

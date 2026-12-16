@@ -231,6 +231,7 @@ def main():
             merged[c["qid"]] = dict(c, source="curated")
             merged[c["qid"]].pop("lat_lon", None); merged[c["qid"]]["lat_lon"] = c["lat_lon"]
     # ---- frozen selection consumed by the catalog builder (Scripts/film_set.py): one place, all its titles (up to 6, by popularity)
+    OWNER_DROPPED_TITLES = {("Q3569306", "Q117662601")}   # (place, film item): Harry Potter TV series (HBO, 2026) on Windsor Great Park: bare label misleads (owner 2026-12-15)
     OWNER_DROPPED = {"Q55885851", "Q131315947", "Q1859009"}   # Sycamore Gap Tree, Hotel Sidi Driss, Popeye Village (owner 2026-12-15)
     titles_of = {}
     for l, fl in perloc.items():
@@ -246,7 +247,7 @@ def main():
     for e in sorted(merged.values(), key=lambda e: int(e["qid"][1:])):
         if e["qid"] in OWNER_DROPPED:
             continue
-        items = {fq: [sl, lab] for fq, (sl, lab) in titles_of.get(e["qid"], {}).items()}
+        items = {fq: [sl, lab] for fq, (sl, lab) in titles_of.get(e["qid"], {}).items() if (e["qid"], fq) not in OWNER_DROPPED_TITLES}
         sep = lambda lab, s: lab.startswith(s) and lab[len(s):len(s) + 1] in " :\u2013-("
         for fq, (sl, lab) in list(items.items()):          # a series-level title replaces its film-level titles
             subs = [k for k, (s2, l2) in items.items() if k != fq and sep(l2, lab) and l2 != lab]

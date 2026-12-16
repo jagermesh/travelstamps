@@ -43,7 +43,7 @@ Search a catalog of about 20,000 places in more than 200 countries and territori
 
 Explore and search.
 
-Search places, states, and countries, browse by category, or open the suggested places. Explore also opens a map: places you have visited stand out, and tapping one shows its card. In Settings, under Interests, choose what you care about: national parks, state and regional parks, nature reserves, historic sites and landmarks, plus lighthouses, castles, mountains, dive sites, caves, capitals, iconic cities, beaches, ski resorts, sacred places, airports, entertainment parks, zoos and gardens, museums, lakes, waterfalls, UNESCO World Heritage and Cities.
+Search places, states, and countries, browse by category, or open the popular places. Explore also opens a map: places you have visited stand out, and tapping one shows its card. In Settings, under Interests, choose what you care about: national parks, state and regional parks, nature reserves, historic sites and landmarks, plus lighthouses, castles, mountains, dive sites, caves, capitals, iconic cities, beaches, ski resorts, sacred places, airports, entertainment parks, zoos and gardens, museums, lakes, waterfalls, film locations, UNESCO World Heritage and Cities.
 
 See your journey.
 
@@ -55,11 +55,11 @@ Standing at a place? Tap check in and Roampass offers the places around you. You
 
 Progress, stamps and activity.
 
-Progress shows a ring for every category. Stamps puts every place you have visited on one long passport sheet, grouped by country. Activity is a diary of your visits, check-ins, new countries and badges.
+In Progress, Places shows a ring for every category. Stamps puts every place you have visited on one long passport sheet, grouped by country. Activity is a diary of your visits, check-ins, new countries and badges.
 
 Badges.
 
-Awards collects the badges you earn: for places and countries, for every continent, for check-ins, for a first place in each kind of destination, and for finishing a category. A gold rim marks a completed set. Tap a badge to see what it means.
+Badges collects the badges you earn: for places and countries, for every continent, for check-ins, for a first place in each kind of destination, and for finishing a category. A gold rim marks a completed set. Tap a badge to see what it means.
 
 Open a place.
 
@@ -67,7 +67,7 @@ A place page shows its picture, the facts we have, an About text with a link to 
 
 Tips, if you like.
 
-Roampass is free and complete. Settings has an optional tip jar with four small tips. Tips unlock no features; as a thank-you, any tip adds a Trail Companion badge to your Awards. Payments are handled by Apple.
+Roampass is free and complete. Settings has an optional tip jar with four small tips. Tips unlock no features; as a thank-you, any tip adds a Trail Companion badge to your Badges. Payments are handled by Apple.
 
 Your list, on your phones.
 

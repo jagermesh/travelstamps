@@ -151,6 +151,8 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
     let countryOnly: Bool
     /// Titles of well-known films and series shot here (JSON `films`, popularity order, up to 6); blank titles are dropped.
     let films: [String]
+    /// Release years aligned with `films` (same length; 0 = unknown). Display data only: search and ranking never see them.
+    let filmYears: [Int]
     /// Optional topics of the place (JSON `interests` array; the legacy single `interest` key is accepted when `interests`
     /// is missing): canonical `Interest` order, no duplicates, unknown or malformed values dropped.
     let interests: [Interest]
@@ -165,9 +167,11 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
          regions: [String] = [], isFeatured: Bool = true, interest: Interest? = nil, interests: [Interest] = [],
          regionCountries: [String: String] = [:], opinions: PlaceOpinions = PlaceOpinions(),
          aiFeatured: Bool? = nil, aiRating: Double? = nil, aiConfidence: Double? = nil, needsReview: Bool = false,
-         countryOnly: Bool = false, films: [String] = []) {
+         countryOnly: Bool = false, films: [String] = [], filmYears: [Int] = []) {
         self.countryOnly = countryOnly
-        self.films = Place.cleanFilms(films)
+        let cleaned = Place.cleanFilms(films.map { Optional($0) }, years: filmYears)
+        self.films = cleaned.titles
+        self.filmYears = cleaned.years
         self.aiFeatured = aiFeatured
         self.aiRating = aiRating
         self.aiConfidence = aiConfidence.flatMap { (0...1).contains($0) ? $0 : nil }
@@ -194,7 +198,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         case id, name, countryCodes, kind, subtype, biome, latitude, longitude, retired, region, regions, regionCountries
         case oldFeatured = "feat"
         case aiFeatured = "ai_featured", aiRating = "ai_rating", aiConfidence = "ai_confidence", needsReview = "ai_review"
-        case interest, interests, countryOnly, films
+        case interest, interests, countryOnly, films, filmYears
         case opinions = "ai"
         case popularity = "pop"
     }
@@ -221,7 +225,11 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         needsReview = ((try? c.decodeIfPresent(Bool.self, forKey: .needsReview)) ?? nil) ?? false
         popularity = try c.decodeIfPresent(Int.self, forKey: .popularity) ?? 0
         countryOnly = ((try? c.decodeIfPresent(Bool.self, forKey: .countryOnly)) ?? nil) ?? false
-        films = Place.cleanFilms(((try? c.decode([LenientString].self, forKey: .films)) ?? []).compactMap(\.value))
+        let rawFilms = ((try? c.decode([LenientString].self, forKey: .films)) ?? []).map(\.value)
+        let rawYears = (try? c.decode([LenientInt].self, forKey: .filmYears)) ?? []
+        let cleaned = Place.cleanFilms(rawFilms, years: rawYears.count == rawFilms.count ? rawYears.map(\.value) : [])
+        films = cleaned.titles
+        filmYears = cleaned.years
         opinions = c.contains(.opinions) ? ((try? c.decode(PlaceOpinions.self, forKey: .opinions)) ?? PlaceOpinions()) : PlaceOpinions()
         if c.contains(.interests) {
             let raw = (try? c.decode([String].self, forKey: .interests)) ?? []
@@ -294,6 +302,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         if !opinions.isEmpty { try c.encode(opinions, forKey: .opinions) }
         if countryOnly { try c.encode(true, forKey: .countryOnly) }
         if !films.isEmpty { try c.encode(films, forKey: .films) }
+        if filmYears.contains(where: { $0 > 0 }) { try c.encode(filmYears, forKey: .filmYears) }
     }
 
     /// A string array element that decodes to nil for anything that is not a string.
@@ -302,9 +311,30 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         init(from decoder: Decoder) throws { value = try? decoder.singleValueContainer().decode(String.self) }
     }
 
-    /// Trimmed titles, blanks dropped.
-    private static func cleanFilms(_ raw: [String]) -> [String] {
-        raw.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+    /// An integer array element that decodes to 0 for anything that is not a non-negative integer.
+    private struct LenientInt: Decodable {
+        let value: Int
+        init(from decoder: Decoder) throws {
+            let v = (try? decoder.singleValueContainer().decode(Int.self)) ?? 0
+            value = max(0, v)
+        }
+    }
+
+    /// Trimmed titles, blanks (and missing titles) dropped together with their years. `years` of the wrong length means all unknown.
+    private static func cleanFilms(_ raw: [String?], years: [Int]) -> (titles: [String], years: [Int]) {
+        let aligned = years.count == raw.count ? years : Array(repeating: 0, count: raw.count)
+        var titles: [String] = [], out: [Int] = []
+        for (t, y) in zip(raw, aligned) {
+            guard let t = t?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty else { continue }
+            titles.append(t)
+            out.append(max(0, y))
+        }
+        return (titles, out)
+    }
+
+    /// The film titles with their release year ("Title (2011)") where known, in order.
+    func filmLabels(currentYear: Int = FilmLabel.currentYear) -> [String] {
+        zip(films, filmYears).map { FilmLabel.text(title: $0, year: $1, currentYear: currentYear) }
     }
 
     /// Countries whose places never appear in Global browse surfaces (listed normally in their own country's scope).

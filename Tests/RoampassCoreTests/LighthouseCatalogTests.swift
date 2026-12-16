@@ -57,7 +57,7 @@ struct LighthouseCatalogTests {
     private static let sample: [(id: String, name: String, kind: String, subtype: String)] = [
         ("wd:Q213679", "Pella", "landmark", "archaeological_site"),
         ("wd:Q48435", "Sagrada Família", "landmark", "basilica"),
-        ("wd:Q284444", "pont Saint-Bénézet", "landmark", "bridge"),
+        ("wd:Q284444", "Pont Saint-Bénézet", "landmark", "bridge"),
         ("wd:Q329852", "Luxembourg Palace", "landmark", "castle"),
         ("wd:Q191739", "Florence Cathedral", "landmark", "cathedral"),
         ("wd:Q205416", "Zion Gate", "landmark", "gate"),
@@ -121,12 +121,12 @@ struct LighthouseCatalogTests {
     }
 
     // The flags must survive a rebuild (the place and featured bands are pinned elsewhere): some places stay
-    // non-featured and the featured subset stays small. Current catalog: about 20,567 places (20,339 plus the film places), 7,508 featured (AI flag).
+    // non-featured and the featured subset stays small. Current catalog: about 20,603 places, 7,731 featured (AI flag).
     @Test func rebuildDoesNotShrinkPlaceOrFeaturedCounts() throws {
         let c = try CatalogDataTests.load()
         let featured = c.places.filter { !$0.retired && $0.isFeatured }.count
         // The featured flag must survive the rebuild: some places stay non-featured and the subset stays small.
-        // The tight featured-count pin lives in FeaturedDataTests (7,250...7,450); only the survival of the non-featured set is checked here.
+        // The tight featured-count pin lives in FeaturedDataTests (7,500...7,800); only the survival of the non-featured set is checked here.
         #expect(featured < c.places.filter { !$0.retired }.count / 2, "featured: \(featured)")
         #expect(c.places.contains { !$0.retired && !$0.isFeatured }, "no non-featured places: flags were lost")
     }

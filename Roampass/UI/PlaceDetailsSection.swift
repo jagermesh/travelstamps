@@ -181,7 +181,7 @@ struct PlaceDetailsSection: View {
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(Array(films.enumerated()), id: \.offset) { _, film in
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text(clean(film.title) ?? "").font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(Theme.ink)
+                        Text(FilmLabel.text(title: clean(film.title) ?? "", year: film.year)).font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(Theme.ink)
                         Spacer(minLength: 12)
                         if let link = film.imdbURL {
                             Link("IMDb", destination: link)

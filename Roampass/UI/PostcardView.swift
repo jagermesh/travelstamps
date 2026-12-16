@@ -28,7 +28,7 @@ struct PlaceShareScreen: View {
         var postcardStyle: PostcardStyle? { self == .postcardGallery ? .gallery : self == .postcardPanorama ? .panorama : nil }
     }
 
-    @AppStorage("share.place.page.v1") private var storedPage = 0
+    @State private var storedPage = 0
     @State private var pageID: Int?
     @State private var includeDate = false
     /// Full-size picture (2400 px) for the exported postcard; the small copy is what the live postcard previews show.

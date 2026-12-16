@@ -323,7 +323,7 @@ struct CatalogAliasTests {
 
     // MARK: real catalog
 
-    /// Data-agnostic: passes (vacuously for the alias loops) while the catalog has no aliases.
+    /// The catalog has aliases (39 at the time of writing): every alias resolves to a live kept place, with no chains.
     @Test func realCatalogAliasesAreConsistentAndSmokeWorks() throws {
         let c = try CatalogDataTests.load()
         let ids = Set(c.places.map(\.id))
@@ -337,17 +337,34 @@ struct CatalogAliasTests {
         for p in c.places.prefix(200) { #expect(c.canonicalID(p.id) == p.id) }
         #expect(c.canonicalID("wd:not-a-place") == "wd:not-a-place")
         for (dropped, kept) in c.aliases.sorted(by: { $0.key < $1.key }).prefix(20) {
-            let a = Progress.summary(catalog: c, visits: [visit(dropped)], scope: .global, homeCountry: "US")
-            let b = Progress.summary(catalog: c, visits: [visit(kept)], scope: .global, homeCountry: "US")
-            #expect(a == b, "\(dropped) -> \(kept)")
-            let both = Progress.summary(catalog: c, visits: [visit(dropped), visit(kept)], scope: .global, homeCountry: "US")
-            #expect(both == b)
+            let both = VisitResolver.resolve([visit(dropped), visit(kept)], catalog: c)
+            #expect(both.count == 1 && both[0].placeID == kept, "\(dropped) -> \(kept): \(both.map(\.placeID))")
         }
     }
 
-    /// Expected RED until the duplicate cleanup lands in the catalog (the catalog then carries a non-empty `aliases`).
+    /// The duplicate cleanup is in the catalog: it carries aliases.
     @Test func realCatalogHasAliasesAfterDuplicateCleanup() throws {
         let c = try CatalogDataTests.load()
         #expect(!c.aliases.isEmpty, "the catalog has no aliases yet")
+    }
+
+    /// The 4 duplicate pairs aliased in the latest cleanup (35 -> 39 aliases): the dropped ids resolve to the surviving places.
+    @Test func realTheFourLatestDuplicatesResolveToTheirSurvivors() throws {
+        let c = try CatalogDataTests.load()
+        #expect(c.aliases.count >= 39, "aliases: \(c.aliases.count)")   // 39 at the time of writing; the explicit pairs below are the pin
+        let pairs = [("wd:Q64617589", "wd:Q207945"), ("wd:Q33707919", "wd:Q36433"), ("wd:Q23696223", "wd:Q51103"), ("wd:Q65130425", "wd:Q212773")]
+        for (dropped, kept) in pairs {
+            #expect(c.aliases[dropped] == kept && c.canonicalID(dropped) == kept, "\(dropped) -> \(kept)")
+            let survivor = try #require(c.place(id: kept), "\(kept) missing")
+            #expect(!survivor.retired)
+            #expect(c.place(id: dropped)?.id == kept, "place(id:) follows the alias")
+            #expect(!c.places.contains { $0.id == dropped }, "\(dropped) is no longer a place of its own")
+            let both = VisitResolver.resolve([visit(dropped, created: 1), visit(kept, created: 2)], catalog: c)
+            #expect(both.count == 1 && both[0].placeID == kept, "a visit on the dropped id and one on the survivor count once: \(both.map(\.placeID))")
+            #expect(VisitResolver.resolve([visit(dropped)], catalog: c).map(\.placeID) == [kept])
+        }
+        for id in ["wd:Q207945", "wd:Q212773"] {
+            #expect(c.place(id: id)?.interests.contains(.unesco) == true, "\(id) carries the unesco tag")
+        }
     }
 }

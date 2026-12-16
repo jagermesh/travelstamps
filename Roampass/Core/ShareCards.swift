@@ -44,6 +44,15 @@ enum ShareRegion: CaseIterable, Hashable, Sendable {
         }
     }
 
+    /// Countries left off the share card only (every other screen still counts them).
+    var excludedCountryCodes: [String] { self == .europe ? ["RU"] : [] }
+
+    /// The countries the share card uses: `countryCodes` minus `excludedCountryCodes` (case-insensitive).
+    var shareCountryCodes: [String] {
+        let out = Set(excludedCountryCodes.map { $0.uppercased() })
+        return countryCodes.filter { !out.contains($0.uppercased()) }
+    }
+
     /// True when the tiles are countries (Europe), false for the subdivision atlases.
     var isContinentAtlas: Bool { self == .europe }
 }
@@ -103,13 +112,13 @@ enum ShareCards {
 
     static func regionsAvailable(visitsByCountry: [String: Int]) -> [ShareRegion] {
         let upper = Dictionary(visitsByCountry.map { ($0.key.uppercased(), $0.value) }, uniquingKeysWith: +)
-        return ShareRegion.allCases.filter { r in r.countryCodes.contains { (upper[$0] ?? 0) >= 1 } }
+        return ShareRegion.allCases.filter { r in r.shareCountryCodes.contains { (upper[$0] ?? 0) >= 1 } }
     }
 
     /// The tiles of a continent atlas: the catalog's countries inside the region, by code; nil for a subdivision atlas and without a visited tile.
     static func continentAtlas(_ region: ShareRegion, catalogCountryCodes: [String], visitsByCountry: [String: Int]) -> ShareContinentAtlas? {
         guard region.isContinentAtlas else { return nil }
-        let inRegion = Set(region.countryCodes)
+        let inRegion = Set(region.shareCountryCodes)
         let codes = Set(catalogCountryCodes.map { $0.uppercased() }).filter(inRegion.contains).sorted()
         let upper = Dictionary(visitsByCountry.map { ($0.key.uppercased(), $0.value) }, uniquingKeysWith: +)
         let tiles = codes.map { ShareAtlasTile(code: $0, visited: (upper[$0] ?? 0) >= 1) }

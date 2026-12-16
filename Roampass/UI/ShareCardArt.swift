@@ -450,7 +450,7 @@ struct ShareCardRegionsView: View {
     }
 
     private func storyGrid(twoLines: Bool) -> some View {
-        // 45 to 50 tiles (US states 50, Europe 49) share ONE grid, the one computed for 50: the same rows, tile size and margins; with fewer
+        // 45 to 50 tiles (US states 50, Europe 48) share ONE grid, the one computed for 50: the same rows, tile size and margins; with fewer
         // tiles the last row is simply shorter and centred.
         let n = data.regions.count
         let l = Self.storyLayout(count: (45...50).contains(n) ? 50 : n, twoLines: twoLines)
@@ -483,7 +483,7 @@ struct ShareCardCountryTile: Identifiable {
 
 extension ShareCardRegions {
     /// The Europe card: the same atlas of outline medals as the US states card, with countries as the units. Pass the countries to show in
-    /// the order to draw them (the caller sorts, for example by name; about 45 to 54 entries from `Continent.europe`). Outlines come from the
+    /// the order to draw them (the caller sorts, for example by name; 48 entries today: the catalog's European countries minus Russia). Outlines come from the
     /// same data as the Countries card (`OutlineGeometry.country`); a country without an outline draws the small-country dot. No flags.
     /// Eyebrow "European countries", headline "N of M countries".
     static func europe(countries: [ShareCardCountryTile], geometry: OutlineGeometry? = OutlineGeometry.shared) -> ShareCardRegions {

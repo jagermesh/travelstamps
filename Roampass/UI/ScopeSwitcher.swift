@@ -59,7 +59,7 @@ struct ScopeSwitcher: View {
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.controlRadius, style: .continuous))
             }
         }
-        .accessibilityLabel("Scope: \(title)")
+        .accessibilityLabel("Showing: \(title)")
         .accessibilityHint("Choose which country to show")
         .sheet(isPresented: $showPicker) {
             CountryPicker(countries: countries) { settings.setScope(.country($0.countryCode), catalog: catalog); showPicker = false }

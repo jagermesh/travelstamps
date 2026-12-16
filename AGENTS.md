@@ -25,7 +25,7 @@ Roampass is a global "passport" for visited parks, protected areas and landmarks
 
 **Catalog opinions and scope (owner decision 2026-12-15):** `ai_featured`, `ai_rating` and `ai_confidence` are our own editorial data (model opinions computed offline in `Scripts/`), not third-party data. Places in the occupied Ukrainian regions carry country code UA only, never RU. Russia is featured like any other country; its places are kept out of the Global lists by the country-only scope rule (`Place.globallyHiddenCountries`, `countryOnly`) and shown when the Home or selected country is Russia; visited places are always counted.
 
-**Privacy:** no personal data leaves the device except through the user's own iCloud. `PrivacyInfo.xcprivacy` stays accurate. A developer-only build (compile flag `REVIEW_TOOLS`, never in archive or App Store builds) keeps a local `Documents/review-flags.json` of places the reviewer flagged; it stays on the phone and leaves only by the reviewer's own Share button or a `devicectl` copy (owner decision 2026-12-14).
+**Privacy:** no personal data leaves the device except through the user's own iCloud. `PrivacyInfo.xcprivacy` stays accurate. The developer-only reviewer mode (`REVIEW_TOOLS`) was removed from the app (owner decision 2026-12-15).
 
 **Do not** run `xcodebuild` with signing for archive or upload. Signed device builds (team 836JZC63SK, `-allowProvisioningUpdates`, install with `xcrun devicectl`) only when the user asks for one in that message; otherwise simulator builds and `swift test` only. The iCloud container is not registered on the team yet: until the user adds it in Xcode, device builds pass `CODE_SIGN_ENTITLEMENTS` with an empty entitlements file (local storage only).
 

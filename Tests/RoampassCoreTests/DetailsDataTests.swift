@@ -32,7 +32,7 @@ struct DetailsDataTests {
 
     // MARK: file and structure
 
-    /// Replaces fileExistsAndIsUnder15MB (the 15 MiB limit was for details.json). Measured 17,514,496 bytes (page_size 8192, 20,244 rows);
+    /// Replaces fileExistsAndIsUnder15MB (the 15 MiB limit was for details.json). Measured 17,514,496 bytes (page_size 8192, 20,508 rows);
     /// the bounds leave room for the catalog to grow or shrink by about a third.
     @Test func sqliteFileExistsAndHasAReasonableSize() throws {
         let attrs = try FileManager.default.attributesOfItem(atPath: Self.sqliteURL.path)
@@ -56,11 +56,16 @@ struct DetailsDataTests {
 
     // MARK: coverage thresholds
 
-    /// 20,508 records before the four owner landmarks, 20,512 after (Chichen Itza, Persepolis, Teotihuacan, Hagia Sophia), each
-    /// with Wikidata (CC0 1.0) and Wikipedia (CC BY-SA) sources. Expected RED until the catalog developer reports done.
+    /// 20,508 records after the duplicate cleanup (20,512 before the four aliased duplicates were dropped).
+    @Test func theDetailsDatabaseHasTheExpectedRecordCount() throws {
+        let n = try Self.records().count
+        #expect(n == 20_508, "records = \(n)")
+    }
+
+    /// The four owner landmarks (Chichen Itza, Persepolis, Teotihuacan, Hagia Sophia) each have Wikidata (CC0 1.0) and Wikipedia
+    /// (CC BY-SA 4.0) sources.
     @Test func theFourNewOwnerLandmarksHaveDetailsWithWikidataAndWikipediaSources() throws {
         let recs = try Self.records()
-        #expect(recs.count == 20_512, "records = \(recs.count)")
         for (id, name) in [("wd:Q5859", "Chichen Itza"), ("wd:Q129072", "Persepolis"), ("wd:Q172613", "Teotihuacan"), ("wd:Q12506", "Hagia Sophia")] {
             let d = try #require(recs[id], "\(name) \(id) has no details record")
             #expect(d.sources.contains { $0.name == "Wikidata" && $0.license == "CC0 1.0" }, "\(name): sources \(d.sources.map(\.name))")

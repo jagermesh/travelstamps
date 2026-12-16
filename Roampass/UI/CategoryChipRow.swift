@@ -3,12 +3,10 @@ import SwiftUI
 /// The category filter row shared by Explore (list and map) and Journey: one horizontally scrolling line of chips, a chip per
 /// group (symbol in the group colour and the title). Single-select: choosing a chip replaces the previous one and tapping the selected chip clears it; nothing selected means
 /// no filter. A selection of several groups (from an older version or a caller) is still shown and simply replaced by the next tap.
-/// `onCustomize` adds a trailing neutral "Customize" chip (Explore only).
 struct CategoryChipRow: View {
     let groups: [PlaceGroup]
     @Binding var selection: Set<PlaceGroup>
     var onMap = false
-    var onCustomize: (() -> Void)? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -35,21 +33,6 @@ struct CategoryChipRow: View {
                         .accessibilityLabel(group.title)
                         .accessibilityAddTraits(selected ? .isSelected : [])
                         .id(group)
-                    }
-                    if let onCustomize {
-                        Button(action: onCustomize) {
-                            HStack(spacing: 6) {
-                                Image(systemName: "slider.horizontal.3").accessibilityHidden(true)
-                                Text("Customize").lineLimit(1)
-                            }
-                            .font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(Theme.slate)
-                            .padding(.horizontal, 14).frame(minHeight: 44)
-                            .background { fill(selected: false, tint: Theme.slate) }
-                            .contentShape(Capsule())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityHint("Opens Settings to choose categories")
-                        .id("customize")
                     }
                 }
                 .padding(.horizontal, ScreenTitle.horizontalPadding)

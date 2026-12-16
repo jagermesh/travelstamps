@@ -9,21 +9,25 @@ import Foundation
 ///    (europe: 53 codes, the table in Continent.swift, Russia included; the table stays the single source).
 ///  - `ShareRegion.europe`, appended: `ShareRegion.allCases == [.usStates, .canada, .australia, .europe]`.
 ///  - `ShareRegion.countryCodes: [String]`: ["US"], ["CA"], ["AU"] and, for europe, `Continent.europe.countryCodes`.
+///  - `ShareRegion.excludedCountryCodes: [String]`: ["RU"] for europe, [] for the others. `ShareRegion.shareCountryCodes: [String]` =
+///    `countryCodes` minus the excluded ones (europe: 52 codes; the others unchanged). Only the share card is affected: `countryCodes`,
+///    `Continent.europe` and every other screen keep Russia. `regionsAvailable` and `continentAtlas` use `shareCountryCodes`.
 ///  - `ShareRegion.isContinentAtlas: Bool`: true for europe only (its tiles are countries; the three others are subdivision atlases).
 ///  - `ShareRegion.countryCode: String` keeps its value for the three existing regions and returns "" for europe (there is no single
 ///    country; callers use `countryCodes` / `isContinentAtlas`).
 ///  - `ShareCards.regionsAvailable(visitsByCountry:)`: a region is available when ANY of its `countryCodes` has >= 1 visit (codes
-///    compared case-insensitively); order stays `ShareRegion.allCases`. Russia counts for europe: visited places are always counted.
+///    compared case-insensitively); order stays `ShareRegion.allCases`. Owner decision: Russia is NOT part of the Europe share card, so a
+///    visit in RU alone does not make it available (see `shareCountryCodes`).
 ///  - `struct ShareAtlasTile: Equatable, Sendable { let code: String; let visited: Bool }` and
 ///    `struct ShareContinentAtlas: Equatable, Sendable { let tiles: [ShareAtlasTile]; let visited: Int; let total: Int }`.
 ///  - `ShareCards.continentAtlas(_ region: ShareRegion, catalogCountryCodes: [String], visitsByCountry: [String: Int]) -> ShareContinentAtlas?`
 ///    nil for a region that is not a continent atlas, and nil when none of the tiles is visited. The tiles are the catalog's country
 ///    codes (upper-cased, deduplicated) that are in `region.countryCodes`, sorted by code ascending: TOTAL = tiles.count, which is
-///    the number of European countries present in the catalog (49 today: the continent table has 53, and GI, GG, SJ and AX have no
+///    the number of European countries present in the catalog (48 today: the continent table has 53, minus RU (excluded from the card), and GI, GG, SJ and AX have no
 ///    place in the catalog). A tile is visited when `visitsByCountry` has >= 1 for its code (case-insensitive); `visited` counts them.
 ///    A visit in a continent code that is not in the catalog adds no tile (it only makes the card available).
 ///  - `ShareCaption.text(kind: .regions(.europe), ...)`: "My travels so far: N of M European countries. Roampass: Travel Passport"
-///    (regionVisited of regionTotal; "1 of 49 European countries" keeps "countries": the label is the whole set, not the count).
+///    (regionVisited of regionTotal; "1 of 48 European countries" keeps "countries": the label is the whole set, not the count).
 struct ShareEuropeAtlasTests {
     private static let europeCodes = "AL AD AT BY BE BA BG HR CY CZ DK EE FO FI FR DE GI GR GG VA HU IS IE IM IT JE XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO RU SM RS SK SI ES SJ SE CH UA GB AX"
         .split(separator: " ").map(String.init)
@@ -67,9 +71,10 @@ struct ShareEuropeAtlasTests {
     @Test func aVisitInAnyEuropeanCountryMakesTheEuropeCardAvailable() {
         #expect(ShareCards.regionsAvailable(visitsByCountry: ["FR": 1]) == [.europe])
         #expect(ShareCards.regionsAvailable(visitsByCountry: ["fr": 2]) == [.europe], "case-insensitive")
-        #expect(ShareCards.regionsAvailable(visitsByCountry: ["RU": 1]) == [.europe], "Russia counts: visited places are always counted")
+        #expect(ShareCards.regionsAvailable(visitsByCountry: ["RU": 1]).isEmpty, "Russia alone does not make the Europe card available")
+        #expect(ShareCards.regionsAvailable(visitsByCountry: ["RU": 4, "FR": 1]) == [.europe], "another European country does")
         #expect(ShareCards.regionsAvailable(visitsByCountry: ["CY": 1]) == [.europe], "Cyprus is in the table's Europe")
-        for code in Self.europeCodes { #expect(ShareCards.regionsAvailable(visitsByCountry: [code: 1]) == [.europe], "\(code)") }
+        for code in Self.europeCodes where code != "RU" { #expect(ShareCards.regionsAvailable(visitsByCountry: [code: 1]) == [.europe], "\(code)") }
     }
 
     @Test func noEuropeCardWithoutAVisitInEurope() {
@@ -92,6 +97,10 @@ struct ShareEuropeAtlasTests {
         #expect(k == [.interests, .countries, .regions(.usStates), .regions(.europe)])
         #expect(ShareCards.available(interestGroups: [], earnedAwards: [], visitedCountries: 1, visitsByCountry: ["FR": 1], totalVisits: 1)
                 == [.countries, .regions(.europe)])
+        let ruOnly = ShareCards.available(interestGroups: [], earnedAwards: [], visitedCountries: 1, visitsByCountry: ["RU": 1], totalVisits: 1)
+        #expect(ruOnly.contains(.countries) && !ruOnly.contains(.regions(.europe)), "Russia alone: Countries card yes, Europe card no: \(ruOnly)")
+        #expect(ShareCards.available(interestGroups: [], earnedAwards: [], visitedCountries: 2, visitsByCountry: ["RU": 1, "FR": 1], totalVisits: 2)
+                == [.countries, .regions(.europe)])
         #expect(ShareCards.available(interestGroups: [], earnedAwards: [], visitedCountries: 1, visitsByCountry: ["FR": 1], totalVisits: 0).isEmpty,
                 "no visits, no cards")
     }
@@ -102,27 +111,43 @@ struct ShareEuropeAtlasTests {
 
     @Test func theTilesAreTheCatalogsEuropeanCountriesSortedByCode() throws {
         let atlas = try #require(ShareCards.continentAtlas(.europe, catalogCountryCodes: Self.catalogCodes, visitsByCountry: ["FR": 2, "DE": 1]))
-        #expect(atlas.total == 49 && atlas.tiles.count == 49)
-        #expect(atlas.tiles.map(\.code) == Self.europeCodes.filter { !["GI", "GG", "SJ", "AX"].contains($0) }.sorted(), "catalog-present European codes, ascending, no US or TR, no duplicate FR")
+        #expect(atlas.total == 48 && atlas.tiles.count == 48)
+        #expect(atlas.tiles.map(\.code) == Self.europeCodes.filter { !["GI", "GG", "SJ", "AX", "RU"].contains($0) }.sorted(), "catalog-present European codes, ascending, no RU, US or TR, no duplicate FR")
         #expect(atlas.visited == 2 && atlas.tiles.filter(\.visited).map(\.code) == ["DE", "FR"])
     }
 
     @Test func aTileIsVisitedWithOneVisitAndNotWithZeroAndCodesAreCaseInsensitive() throws {
-        let atlas = try #require(ShareCards.continentAtlas(.europe, catalogCountryCodes: Self.catalogCodes, visitsByCountry: ["it": 3, "ES": 0, "Pt": 1, "RU": 1]))
-        #expect(atlas.tiles.filter(\.visited).map(\.code) == ["IT", "PT", "RU"], "Russia is a tile like the others")
-        #expect(atlas.visited == 3 && atlas.total == 49)
+        let atlas = try #require(ShareCards.continentAtlas(.europe, catalogCountryCodes: Self.catalogCodes, visitsByCountry: ["it": 3, "ES": 0, "Pt": 1, "RU": 5]))
+        #expect(atlas.tiles.filter(\.visited).map(\.code) == ["IT", "PT"], "Russia is not a tile and lights nothing")
+        #expect(atlas.visited == 2 && atlas.total == 48 && !atlas.tiles.contains { $0.code == "RU" })
     }
 
     @Test func aVisitOutsideEuropeOrOutsideTheCatalogAddsNoTile() throws {
         let atlas = try #require(ShareCards.continentAtlas(.europe, catalogCountryCodes: Self.catalogCodes, visitsByCountry: ["FR": 1, "US": 9, "TR": 4, "GI": 2, "XX": 1]))
-        #expect(atlas.visited == 1 && atlas.total == 49, "GI is a European code with no catalog place: no tile")
+        #expect(atlas.visited == 1 && atlas.total == 48, "GI is a European code with no catalog place: no tile")
         #expect(!atlas.tiles.contains { $0.code == "GI" || $0.code == "US" })
     }
 
     @Test func noVisitInTheCatalogsEuropeMeansNoAtlas() {
         #expect(ShareCards.continentAtlas(.europe, catalogCountryCodes: Self.catalogCodes, visitsByCountry: [:]) == nil)
         #expect(ShareCards.continentAtlas(.europe, catalogCountryCodes: Self.catalogCodes, visitsByCountry: ["US": 3, "FR": 0]) == nil)
+        #expect(ShareCards.continentAtlas(.europe, catalogCountryCodes: Self.catalogCodes, visitsByCountry: ["RU": 7]) == nil, "only Russia: no atlas")
+        #expect(ShareCards.continentAtlas(.europe, catalogCountryCodes: Self.catalogCodes, visitsByCountry: ["ru": 2, "US": 1]) == nil)
         #expect(ShareCards.continentAtlas(.europe, catalogCountryCodes: [], visitsByCountry: ["FR": 1]) == nil, "an empty catalog has no tiles")
+    }
+
+    @Test func russiaPlusAnotherEuropeanCountryCountsOnlyTheOther() throws {
+        let atlas = try #require(ShareCards.continentAtlas(.europe, catalogCountryCodes: Self.catalogCodes, visitsByCountry: ["RU": 9, "LV": 1]))
+        #expect(atlas.visited == 1 && atlas.total == 48 && atlas.tiles.filter(\.visited).map(\.code) == ["LV"])
+        #expect(ShareCaption.text(kind: .regions(.europe), counts: ShareCaptionCounts(regionVisited: atlas.visited, regionTotal: atlas.total), appStoreURL: nil)
+                == "My travels so far: 1 of 48 European countries. Roampass: Travel Passport")
+    }
+
+    @Test func russiaIsOnlyLeftOutOfTheShareCard() {
+        #expect(ShareRegion.europe.excludedCountryCodes == ["RU"])
+        for r in [ShareRegion.usStates, .canada, .australia] { #expect(r.excludedCountryCodes.isEmpty && r.shareCountryCodes == r.countryCodes, "\(r)") }
+        #expect(ShareRegion.europe.countryCodes.contains("RU") && Continent.europe.countryCodes.contains("RU") && Continent.of(countryCode: "RU") == .europe)
+        #expect(ShareRegion.europe.shareCountryCodes == Continent.europe.countryCodes.filter { $0 != "RU" } && ShareRegion.europe.shareCountryCodes.count == 52)
     }
 
     @Test func onlyContinentAtlasesHaveTiles() {
@@ -135,7 +160,7 @@ struct ShareEuropeAtlasTests {
         let atlas = try #require(ShareCards.continentAtlas(.europe, catalogCountryCodes: Self.catalogCodes, visitsByCountry: ["FR": 1, "DE": 1, "PL": 1]))
         let counts = ShareCaptionCounts(regionVisited: atlas.visited, regionTotal: atlas.total)
         #expect(ShareCaption.text(kind: .regions(.europe), counts: counts, appStoreURL: nil)
-                == "My travels so far: 3 of 49 European countries. Roampass: Travel Passport")
+                == "My travels so far: 3 of 48 European countries. Roampass: Travel Passport")
     }
 
     // MARK: Caption
@@ -160,17 +185,17 @@ struct ShareEuropeAtlasTests {
 
     // MARK: Real catalog
 
-    @Test func theRealCatalogHas49EuropeanCountriesAndRussiaIsOneOfThem() throws {
+    @Test func theRealCatalogHas48EuropeanCountryTilesAndRussiaIsNotOneOfThem() throws {
         let c = try CatalogDataTests.load()
         let codes = c.countries.map(\.countryCode)
         let atlas = try #require(ShareCards.continentAtlas(.europe, catalogCountryCodes: codes, visitsByCountry: ["RU": 1, "FR": 1]))
-        #expect(atlas.total == 49, "European countries with a profile in the catalog: \(atlas.total)")   // measured: 53 table codes minus GI, GG, SJ, AX
-        #expect(atlas.visited == 2 && atlas.tiles.contains { $0.code == "RU" && $0.visited })
+        #expect(atlas.total == 48, "European countries with a profile in the catalog: \(atlas.total)")   // measured: 53 table codes minus RU, GI, GG, SJ, AX
+        #expect(atlas.visited == 1 && !atlas.tiles.contains { $0.code == "RU" })
         let missing = Continent.europe.countryCodes.filter { !codes.contains($0) }
         #expect(missing == ["AX", "GG", "GI", "SJ"], "table codes without a catalog country: \(missing)")
-        // Every European place of the catalog belongs to a tile, so a visit anywhere in Europe lights a tile.
+        // Every European place of the catalog outside Russia belongs to a tile, so a visit anywhere in Europe (but Russia) lights a tile.
         let tiles = Set(atlas.tiles.map(\.code))
-        let stray = c.places.filter { !$0.retired && $0.countryCodes.contains { Continent.of(countryCode: $0) == .europe && !tiles.contains($0) } }
+        let stray = c.places.filter { !$0.retired && $0.countryCodes.contains { Continent.of(countryCode: $0) == .europe && $0 != "RU" && !tiles.contains($0) } }
         #expect(stray.isEmpty, "European places whose country is not a tile: \(stray.prefix(3).map(\.id))")
     }
 }

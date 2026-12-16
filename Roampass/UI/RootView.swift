@@ -51,10 +51,14 @@ final class AppRouter {
     var tab: Tab = .explore
     /// Set by a Journey ring; Explore consumes it (resets to its root, then pushes the group's list).
     var pendingGroup: (group: PlaceGroup, scope: Scope, home: String)?
-    /// Set by Explore's "Customize": Settings scrolls to the Interests section when it opens.
+    /// Set by the "No categories selected" empty state of Explore: Settings scrolls to the Interests section when it opens.
     var settingsScrollsToInterests = false
     /// Set by a tap on a "Badge earned" notice; Awards expands the matching collection or scrolls to the badge, then clears it.
     var focusedAward: Award?
+    /// Set by Journey's "Badges" page: the Progress tab shows its Badges segment, then clears it.
+    var showsAwardsSegment = false
+    /// Bumped when the already selected Explore tab item is tapped again: Explore leaves its map and shows the list.
+    var exploreRetapTick = 0
     /// Bumped to close presented sheets (Settings, Check in) before switching tabs.
     var dismissPresentationsTick = 0
 
@@ -96,9 +100,13 @@ struct MainTabs: View {
     }
     /// Shared by the listing cards: milestone banners only, no stamp.
     @State private var listingMoment = MarkMoment()
+    @State private var bannerCenter = BannerCenter()
 
     var body: some View {
-        TabView(selection: $router.tab) {
+        TabView(selection: Binding(get: { router.tab }, set: { new in
+            // A tap on the item of the tab that is already shown is reported with the same value.
+            if new == router.tab, new == .explore { router.exploreRetapTick += 1 } else { router.tab = new }
+        })) {
             SearchView(catalog: catalog)
                 .tabItem { Label("Explore", systemImage: "safari") }.tag(Tab.explore)
             DashboardView(catalog: catalog, openExplore: { tab = .explore })
@@ -111,7 +119,9 @@ struct MainTabs: View {
         .environment(\.openSettings, { [router] in router.tab = .settings })
         .environment(listingMoment)
         .environment(router)
-        .milestoneBanners(listingMoment)
+        .environment(bannerCenter)
+        .onAppear { bannerCenter.add(listingMoment) }
+        .overlay { BannerCenterOverlay(center: bannerCenter) }
         .onAppear { store.catalog = catalog; store.cleanupDuplicates() }
         // Seasonal place art follows the visit date of a visited place (today for the others).
         .task(id: entities.map { "\($0.placeID)|\($0.visitedAt?.timeIntervalSince1970 ?? 0)" }) {

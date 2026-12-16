@@ -31,10 +31,7 @@ tr.click{cursor:pointer}tr.click:hover{background:color-mix(in srgb,var(--acc) 1
 input[type=text],textarea,select{width:100%}
 #toast{position:fixed;bottom:16px;right:16px;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.show{opacity:1}
-.flagcols{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.2fr);gap:14px}
-@media(max-width:900px){.flagcols{grid-template-columns:1fr}}
 .thumb{width:150px;min-height:60px;border-radius:6px;border:1px solid var(--line);object-fit:cover;font-size:11px;padding:4px}
-.flag .bar{margin-bottom:6px}
 .bar select,.bar input[type=text]{width:auto;max-width:100%}.grid input[type=text],.grid select,.grid textarea{width:100%}
 td.artcol{color:var(--ok);font-weight:700}td.boolcol{text-align:center}
 .nowrap{white-space:nowrap}td.note{max-width:260px}

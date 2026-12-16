@@ -134,10 +134,10 @@ struct CheckInSheet: View {
             Button {
                 openURL(SuggestPlaceMail.url(position: position))
             } label: {
-                Label("Suggest this place", systemImage: "envelope").placeAction(.primary)
+                Label("Suggest a missing place", systemImage: "envelope").placeAction(.primary)
             }
             .accessibilityHint("Opens a mail you can edit before sending")
-            Text("Your position is added to the mail only because you just checked in. It is your mail to edit before you send it.")
+            Text("Your position is added to this message only because you just checked in. You can edit the message before you send it.")
                 .font(.footnote).foregroundStyle(Theme.slate)
         }
     }

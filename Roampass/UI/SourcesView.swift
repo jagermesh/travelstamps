@@ -23,7 +23,7 @@ struct SourceSection: Identifiable {
 enum SourcesContent {
     static let sections: [SourceSection] = [
         SourceSection(title: "Place data", entries: [
-            SourceEntry(name: "Wikidata", use: "Names, coordinates, countries, areas and other facts about places.",
+            SourceEntry(name: "Wikidata", use: "Names, coordinates, countries, areas, film locations and release years, and other facts about places.",
                         licence: "CC0 1.0",
                         summary: "No rights reserved: free to use and redistribute.",
                         link: URL(string: "https://www.wikidata.org/wiki/Wikidata:Licensing"))]),
@@ -62,8 +62,8 @@ enum SourcesContent {
                         link: URL(string: "https://openai.com/policies/terms-of-use/"), linkTitle: "OpenAI Terms of Use"),
             SourceEntry(name: "Stamps, medals and icons", use: "Drawn by us in code. System symbols are SF Symbols from Apple.",
                         licence: "Ours; SF Symbols under Apple's terms")]),
-        SourceSection(title: "Featured places and ratings", entries: [
-            SourceEntry(name: "Our own selection", use: "Which places are featured and how they are rated is computed by us from public data with AI assistance.",
+        SourceSection(title: "Highlighted places and ratings", entries: [
+            SourceEntry(name: "Our own selection", use: "Which places are highlighted and how they are rated is chosen by us from public data, with help from AI.",
                         licence: "Ours")]),
         SourceSection(title: "Fonts", entries: [
             SourceEntry(name: "System fonts", use: "Roampass uses the fonts that come with iOS.", licence: "Apple")]),
@@ -85,7 +85,7 @@ struct SourcesView: View {
                                     Text(entry.use).font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
                                     Text("Licence: \(entry.licence)").font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
                                     if let summary = entry.summary {
-                                        Text("In short: \(summary)").font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
+                                        Text("Summary: \(summary)").font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
                                     }
                                 }
                                 .accessibilityElement(children: .combine)

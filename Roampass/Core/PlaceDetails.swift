@@ -57,11 +57,38 @@ public struct FilmTitle: Codable, Equatable, Sendable {
     public let title: String
     public let qid: String?
     public let imdb: String?
+    /// The release year when known (missing, null, non-integer, negative or 0 decode to nil).
+    public let year: Int?
 
-    public init(title: String, qid: String? = nil, imdb: String? = nil) {
+    public init(title: String, qid: String? = nil, imdb: String? = nil, year: Int? = nil) {
         self.title = title
         self.qid = qid
         self.imdb = imdb
+        self.year = year
+    }
+
+    private enum CodingKeys: String, CodingKey { case title, qid, imdb, year }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        title = try c.decode(String.self, forKey: .title)
+        qid = try c.decodeIfPresent(String.self, forKey: .qid)
+        imdb = try c.decodeIfPresent(String.self, forKey: .imdb)
+        let y = ((try? c.decodeIfPresent(Int.self, forKey: .year)) ?? nil)
+        year = y.flatMap { $0 > 0 ? $0 : nil }
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(title, forKey: .title)
+        try c.encodeIfPresent(qid, forKey: .qid)
+        try c.encodeIfPresent(imdb, forKey: .imdb)
+        try c.encodeIfPresent(year, forKey: .year)
+    }
+
+    /// "Title (2011)" when the year is known and plausible, otherwise the title (see `FilmLabel`).
+    public func displayText(currentYear: Int = FilmLabel.currentYear) -> String {
+        FilmLabel.text(title: title, year: year, currentYear: currentYear)
     }
 
     /// The IMDb page of the title; nil without a well-formed id (`^tt\d{7,9}$`).

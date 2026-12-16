@@ -57,7 +57,7 @@ struct AwardsContent: View {
         return Group {
             if medals.isEmpty {
                 // No visits yet: nothing to list here.
-                TabEmptyState(title: "No awards yet", text: "Mark places as visited and your badges appear here.", symbol: "rosette")
+                TabEmptyState(title: "No badges yet", text: "Mark places as visited and your badges appear here.", symbol: "rosette")
             } else {
                 VStack(alignment: .leading, spacing: 14) {
                     LazyVGrid(columns: columns, spacing: 16) {

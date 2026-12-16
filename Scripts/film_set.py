@@ -86,13 +86,24 @@ def retype(places):
 
 
 def apply(places):
-    """Catalog key `films`: plain titles (max 6, popularity order, deduplicated) on the tagged places; removed from every other place."""
-    titles = {"wd:" + e["qid"]: [f["title"] for f in e["films"]][:MAX_TITLES] for e in load()}
-    n = 0
+    """Catalog keys on the tagged places, removed from every other place: `films` = plain titles (max 6, popularity order, deduplicated) and the
+    optional parallel `filmYears` = release year per title (0 = unknown; the key is omitted when no title has a year)."""
+    titles = {}
+    for e in load():
+        seen, row = set(), []
+        for f in e["films"][:MAX_TITLES]:
+            if f["title"] in seen:
+                continue
+            seen.add(f["title"]); row.append((f["title"], f.get("year") or 0))
+        titles["wd:" + e["qid"]] = row
+    n = ny = 0
     for p in places:
-        p.pop("films", None)
+        p.pop("films", None); p.pop("filmYears", None)
         if "filmLocations" in p.get("interests", []) and titles.get(p["id"]):
-            p["films"] = list(dict.fromkeys(titles[p["id"]]))
+            row = titles[p["id"]]
+            p["films"] = [t for t, _ in row]
             n += 1
-    print(f"  films key on {n} places", file=sys.stderr)
+            if any(y for _, y in row):
+                p["filmYears"] = [y for _, y in row]; ny += 1
+    print(f"  films key on {n} places, filmYears on {ny}", file=sys.stderr)
     return n

@@ -61,7 +61,7 @@ struct MapTabView: View {
         .onChange(of: path.count) { _, count in detailShown = count > 0 }
         .onAppear { start(visitedIDs) }
         .task(id: FitKey(scope: settings.scopeTarget(in: catalog).scope, home: settings.scopeTarget(in: catalog).home, interests: settings.interests, hiddenBase: settings.hiddenBase)) { await fitScope() }
-        .milestoneBanners(moment)
+        .hostedMilestoneBanners(moment)
         .onChange(of: selectedID) { _, _ in moment.endStamp() }
         .onDisappear { moment.cancel() }
         .simultaneousGesture(TapGesture().onEnded { moment.dismissBanners() })
@@ -107,7 +107,7 @@ struct MapTabView: View {
                         HStack { Spacer(); legend; Spacer() }.padding(.bottom, Self.legendLift).transition(.opacity)
                     }
                     if voiceOver {
-                        Button { stackedIDs = nil; showingList = true } label: { Label("Places list", systemImage: "list.bullet") }
+                        Button { stackedIDs = nil; showingList = true } label: { Label("List of places", systemImage: "list.bullet") }
                             .buttonStyle(.bordered).tint(Theme.mapVisited)
                     }
                     if let id = selectedID, let place = catalog.place(id: id) {

@@ -116,8 +116,6 @@ struct ShareCardModels {
 }
 
 extension ShareCardFormat {
-    /// AppStorage key of the chosen format, shared by every share screen.
-    static let storageKey = "share.format.v1"
     var storedValue: String { self == .story9x16 ? "story" : "feed" }
     init(storedValue: String?) { self = storedValue == "story" ? .story9x16 : .feed4x5 }
     var title: String { self == .story9x16 ? "Story 9:16" : "Feed 4:5" }
@@ -137,11 +135,11 @@ struct ShareInviteLine: View {
 struct ShareFormatPicker: View {
     @Binding var storedFormat: String
     var body: some View {
-        Picker("Format", selection: $storedFormat) {
+        Picker("Shape", selection: $storedFormat) {
             ForEach(ShareCardFormat.allCases, id: \.self) { Text($0.title).tag($0.storedValue) }
         }
         .pickerStyle(.segmented)
-        .accessibilityHint("Chooses the card shape: feed post or story")
+        .accessibilityHint("Chooses the picture shape: post or tall story")
     }
 }
 
@@ -152,7 +150,7 @@ struct ShareScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var pageID: Int? = 0
     private var page: Int { pageID ?? 0 }
-    @AppStorage(ShareCardFormat.storageKey) private var storedFormat = ShareCardFormat.feed4x5.storedValue
+    @State private var storedFormat = ShareCardFormat.feed4x5.storedValue
     private var format: ShareCardFormat { ShareCardFormat(storedValue: storedFormat) }
     @State private var image: UIImage?
     /// A render for the chosen card and format is running; the previous image stays until it is ready.
@@ -218,7 +216,7 @@ struct ShareScreen: View {
                     .padding(.horizontal, ScreenTitle.horizontalPadding)
                     .disabled(rendering).opacity(rendering ? 0.6 : 1)
                 } else {
-                    Label("Preparing card", systemImage: "square.and.arrow.up").placeAction(.primary).opacity(0.5).padding(.horizontal, ScreenTitle.horizontalPadding)
+                    Label("Preparing picture", systemImage: "square.and.arrow.up").placeAction(.primary).opacity(0.5).padding(.horizontal, ScreenTitle.horizontalPadding)
                 }
             }
             .padding(.bottom, ScreenTitle.bottomPadding)

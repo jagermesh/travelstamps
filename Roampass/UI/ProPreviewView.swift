@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// Describes the future Pro plan. No purchase flow: the button only says it is not available yet.
+/// Describes the future Pro plan. No purchase flow and nothing to buy yet.
 struct ProPreviewView: View {
-    @State private var showUnavailable = false
 
     private static let items: [(ProFeature, String, String, String)] = [
         (.friendFeed, "person.2", "Friend feeds", "See where friends have been, privately."),
@@ -15,7 +14,7 @@ struct ProPreviewView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
                 Text("Roampass Pro").font(Theme.rounded(.largeTitle, weight: .bold))
-                Text("Roampass stays free. Pro will add extras for people who want more.")
+                Text("Roampass stays free. These are the extras we are planning for people who want more.")
                     .font(Theme.rounded(.body)).foregroundStyle(Theme.slate)
                 ForEach(Self.items, id: \.0) { feature, icon, title, text in
                     HStack(alignment: .top, spacing: 12) {
@@ -29,19 +28,15 @@ struct ProPreviewView: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
-                Button { showUnavailable = true } label: { Text("Subscribe").frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent).controlSize(.large)
-                if showUnavailable {
-                    Text("Not available yet").font(Theme.rounded(.subheadline)).foregroundStyle(Theme.slate)
-                        .frame(maxWidth: .infinity).accessibilityAddTraits(.updatesFrequently)
-                }
+                // Nothing is purchasable yet: no subscribe button, only the plain statement.
+                Text("Pro is not available yet.").font(Theme.rounded(.subheadline)).foregroundStyle(Theme.slate)
+                    .frame(maxWidth: .infinity)
             }
             .foregroundStyle(Theme.ink)
             .padding()
         }
         .background(Theme.canvas)
-        .navigationTitle("Pro preview")
+        .navigationTitle("Roampass Pro")
         .navigationBarTitleDisplayMode(.inline)
-        .alert("Not available yet", isPresented: $showUnavailable) { Button("OK", role: .cancel) {} }
     }
 }

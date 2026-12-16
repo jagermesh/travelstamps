@@ -33,7 +33,12 @@ MANUAL_ALIASES = {"wd:Q2627792": "wd:Q19253",  # owner: Lake Peipus appears twic
                   "wd:Q115409303": "wd:Q741636",  # Coiba (inscription) -> Coiba National Park
                   "wd:Q65937857": "wd:Q12217059", # Sanganeb + Dungonab (inscription) -> Sanganeb Marine National Park
                   "wd:Q63863168": "wd:Q191824",   # Redwood National and State Parks (inscription) -> Redwood National Park; the three state parks stay separate
-                  "wd:Q211778": "wd:Q11811449"}   # Lake District (region / lake area) -> Lake District National Park (P31 national park)
+                  "wd:Q211778": "wd:Q11811449",
+                  # owner-approved true duplicates (2026-12-15), same object, same name; the older / featured id survives, tags move to it
+                  "wd:Q64617589": "wd:Q207945",   # Rila Monastery (UNESCO item) -> Rila Monastery
+                  "wd:Q33707919": "wd:Q36433",    # Porto (city seat item) -> Porto
+                  "wd:Q23696223": "wd:Q51103",    # Cali (duplicate item) -> Cali
+                  "wd:Q65130425": "wd:Q212773"}   # Antigua Guatemala (UNESCO item) -> Antigua Guatemala
 ALIASES = {}
 REPORT = {"groupsA": 0, "groupsB": 0, "review": [], "tags_moved": 0, "art_conflicts": [], "art_lost": [], "lines": []}
 

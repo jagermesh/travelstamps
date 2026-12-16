@@ -254,6 +254,47 @@ final class MarkMoment {
     }
 }
 
+/// Hosts the notices of the screens inside the tab bar ONCE, at the root, above the tab content, the pushed screens and their round
+/// buttons (a notice shown inside a pushed screen would sit below the navigation bar buttons). Screens register their own
+/// `MarkMoment` with `hostedMilestoneBanners`; separately presented screens (sheets) keep `milestoneBanners`.
+@MainActor @Observable
+final class BannerCenter {
+    private(set) var moments: [MarkMoment] = []
+    func add(_ moment: MarkMoment) { if !moments.contains(where: { $0 === moment }) { moments.append(moment) } }
+    func remove(_ moment: MarkMoment) { moments.removeAll { $0 === moment } }
+}
+
+/// The root overlay of the `BannerCenter`: only a visible notice takes touches, everything else passes through.
+struct BannerCenterOverlay: View {
+    let center: BannerCenter
+    var body: some View {
+        ZStack(alignment: .top) {
+            ForEach(Array(center.moments.enumerated()), id: \.offset) { _, moment in
+                MilestoneBanners(moment: moment)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .zIndex(1000)
+    }
+}
+
+private struct HostedBanners: ViewModifier {
+    let moment: MarkMoment
+    @Environment(BannerCenter.self) private var center: BannerCenter?
+    func body(content: Content) -> some View {
+        if let center {
+            content.onAppear { center.add(moment) }.onDisappear { center.remove(moment) }
+        } else {
+            content.milestoneBanners(moment)
+        }
+    }
+}
+
+extension View {
+    /// The notices of `moment` are shown by the root host above every screen and button (see `BannerCenter`).
+    func hostedMilestoneBanners(_ moment: MarkMoment) -> some View { modifier(HostedBanners(moment: moment)) }
+}
+
 extension View {
     /// The one place every screen shows milestone notices: a top overlay below the status bar, above all of the screen's content
     /// (hero buttons included), not scrolling with the page. Sheets and screens that are presented separately apply it themselves.
@@ -286,7 +327,7 @@ struct MilestoneBanners: View {
                     // Announced on appearance; reachable (to dismiss) only when VoiceOver is running.
                     .accessibilityHidden(!UIAccessibility.isVoiceOverRunning)
                     .accessibilityElement(children: .combine)
-                    .accessibilityHint(banner.award != nil && router != nil ? "Opens Awards & Progress" : "Double tap to dismiss")
+                    .accessibilityHint(banner.award != nil && router != nil ? "Opens Progress" : "Double tap to dismiss")
                     .accessibilityAddTraits(.isButton)
                     // A badge notice opens Awards on that badge; every other notice just dismisses. A swipe up never navigates.
                     .onTapGesture {

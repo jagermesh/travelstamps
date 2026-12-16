@@ -1,6 +1,6 @@
 # Store and site screenshots (repeatable)
 
-Owner rules: no tip jar screen; **no Russia and no Moscow anywhere** (no Russian place, flag, country section or map view; keep the map viewport away from Russia, and check every frame for a Russian place in a list, Suggested row or Stamps section before keeping it).
+Owner rules: no tip jar screen; **no Russia and no Moscow anywhere** (no Russian place, flag, country section or map view; keep the map viewport away from Russia, and check every frame for a Russian place in a list, Popular places row or Stamps section before keeping it).
 
 ## Setup (never the owner's simulator or data)
 - Create or reuse a dedicated simulator device named `Roampass-Shots` (iPhone 17 Pro Max class, 6.9 inch, 1320 x 2868 px). Never touch simulator `02D875D9-7A32-407F-A087-DCEC5360A626` (the owner's).
@@ -16,9 +16,9 @@ Owner rules: no tip jar screen; **no Russia and no Moscow anywhere** (no Russian
 4. `04-place` a place page of a checked-in visit (Golden Gate Bridge): "Visited" bar with the Checked in marker, action buttons.
 5. `05-checkin` the check-in result card (simulate location near a seeded place with `xcrun simctl location`; if it cannot be reached, skip and say so).
 6. `06-journey` Journey, "Visited places" with the numbers card, chips and month headers.
-7. `07-progress` Progress segment (rings).
+7. `07-progress` Places segment of Progress (rings).
 8. `08-stamps` Stamps (passport paper, country sections; scroll so no Russian stamp appears, the demo has none).
 9. `09-activity` Activity journal (visited, checked in, award and tip events).
-10. `10-awards` Awards with earned badges; open one badge detail sheet in a separate extra shot `11-badge` for the site only.
+10. `10-awards` Badges with earned badges; open one badge detail sheet in a separate extra shot `11-badge` for the site only.
 
-Also update `AppStore/texts.md` after the shots: the numbers (places count, countries) and the tab names (Explore, Journey, Progress, Awards; no "Passport tab", no 12,800) must match the app and the catalog at the time of the run.
+Also update `AppStore/texts.md` after the shots: the numbers (places count, countries) and the tab names (Explore, Journey, Progress, Settings; no "Passport tab", no 12,800) must match the app and the catalog at the time of the run.

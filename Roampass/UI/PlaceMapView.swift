@@ -30,11 +30,12 @@ final class PlaceAnnotation: NSObject, MKAnnotation {
     let name: String
     let coordinate: CLLocationCoordinate2D
     var isVisited: Bool
-    /// The place's main category for the unvisited marker: the first of its interests in `Interest` order; nil without one (the plain pin).
-    let markerGroup: PlaceGroup?
+    /// The category glyph of the unvisited marker; nil without one (the plain pin). Set by the coordinator: the chosen category chip
+    /// when there is one, else the first of the place's interests in `Interest` order.
+    var markerGroup: PlaceGroup?
 
-    init(place: Place, visited: Bool) {
-        markerGroup = Interest.allCases.first(where: place.interests.contains)?.group
+    init(place: Place, visited: Bool, markerGroup: PlaceGroup?) {
+        self.markerGroup = markerGroup
         placeID = place.id
         name = place.name
         coordinate = CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude)
@@ -133,14 +134,16 @@ class PlaceAnnotationView: MKAnnotationView {
     }
     required init?(coder: NSCoder) { fatalError() }
 
-    /// Set once, from `init` only.
+    /// The clustering identifier, priority and collision mode. Set in `init` AND again before every display and on every dequeue:
+    /// a view that comes back from the reuse queue (after annotations were removed, e.g. by a category chip) must still cluster.
+    /// The values never differ between calls, so the "never changed" rule of MapKit holds.
     func configure() {
         clusteringIdentifier = Self.clusterID
         displayPriority = .defaultLow
     }
 
     override var annotation: MKAnnotation? { didSet { refresh() } }
-    override func prepareForDisplay() { super.prepareForDisplay(); refresh() }
+    override func prepareForDisplay() { super.prepareForDisplay(); configure(); collisionMode = .circle; refresh() }
     override func setSelected(_ selected: Bool, animated: Bool) { super.setSelected(selected, animated: animated); refresh() }
 
     /// Generous touch target around the small marker image.
@@ -186,7 +189,7 @@ final class PlaceClusterView: MKAnnotationView {
     required init?(coder: NSCoder) { fatalError() }
 
     override var annotation: MKAnnotation? { didSet { refresh() } }
-    override func prepareForDisplay() { super.prepareForDisplay(); refresh() }
+    override func prepareForDisplay() { super.prepareForDisplay(); collisionMode = .circle; displayPriority = .defaultHigh; refresh() }
 
     override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
         bounds.insetBy(dx: min(0, (bounds.width - 44) / 2), dy: min(0, (bounds.height - 44) / 2)).contains(point)
@@ -271,6 +274,21 @@ struct PlaceMapView: UIViewRepresentable {
 
         init(_ parent: PlaceMapView) { self.parent = parent }
 
+        /// The glyph of an unvisited marker: with a category chip chosen, that category (the first chosen group the place belongs to,
+        /// whatever its other interests are); without one, the first of its interests; nil = the plain pin.
+        private func markerGroup(for p: Place) -> PlaceGroup? {
+            let chosen = parent.groups
+            if !chosen.isEmpty {
+                let mine = p.groups(enabled: parent.interests, hiddenBase: parent.hiddenBase)
+                return PlaceGroup.allCases.first { chosen.contains($0) && mine.contains($0) }
+            }
+            return Interest.allCases.first(where: p.interests.contains)?.group
+        }
+
+        private func makeAnnotation(_ p: Place, visited: Bool) -> PlaceAnnotation {
+            PlaceAnnotation(place: p, visited: visited, markerGroup: markerGroup(for: p))
+        }
+
         func apply(_ map: MKMapView) {
             if let region = parent.initialRegion, !appliedInitial {
                 appliedInitial = true
@@ -342,7 +360,9 @@ struct PlaceMapView: UIViewRepresentable {
             }
         }
 
-        /// The shown set changed while the map is live: remove what left, create what is new, keep the rest untouched.
+        /// The shown set changed while the map is live (an interest or a category chip). The annotations are replaced as a whole, in two
+        /// steps in different run loop turns: MapKit's clustering can stay off after a large incremental removal, and re-adding in the
+        /// same pass as the removal was already known to leave it off. The marker glyphs follow the new filter.
         private func rebuild(_ map: MKMapView) {
             let (enabled, hidden, groups) = (parent.interests, parent.hiddenBase, parent.groups)
             appliedInterests = enabled; appliedHidden = hidden; appliedGroups = groups
@@ -352,23 +372,22 @@ struct PlaceMapView: UIViewRepresentable {
                 main.append(p)
             }
             main.sort { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
-            var keep = Set(main.map(\.id))
-            if groups.isEmpty { for id in visited where parent.catalog.place(id: id).map({ !$0.retired }) == true { keep.insert(id) } }
-            // Leaving annotations first (from the old table), then the table itself.
-            let leaving = present.filter { !keep.contains($0) }
-            if !leaving.isEmpty {
-                map.removeAnnotations(leaving.compactMap { byID[$0] })
-                present.subtract(leaving)
-            }
-            byID = byID.filter { keep.contains($0.key) }
-            for p in main where byID[p.id] == nil { byID[p.id] = PlaceAnnotation(place: p, visited: visited.contains(p.id)) }
+            // Step 1: take every place annotation off the map (the selected one stays, it is re-added by the sync).
+            syncTask?.cancel(); syncVersion += 1
+            let onMap = map.annotations.filter { $0 is PlaceAnnotation }
+            if !onMap.isEmpty { map.removeAnnotations(onMap) }
+            present = []
+            // A fresh table: new annotations carry the glyph of the new filter.
+            byID = [:]
+            for p in main { byID[p.id] = makeAnnotation(p, visited: visited.contains(p.id)) }
             if groups.isEmpty {
                 for id in visited where byID[id] == nil {
-                    if let p = parent.catalog.place(id: id), !p.retired { byID[id] = PlaceAnnotation(place: p, visited: true) }
+                    if let p = parent.catalog.place(id: id), !p.retired { byID[id] = makeAnnotation(p, visited: true) }
                 }
             }
             ranked = main.map(\.id)
-            syncAnnotations(map)
+            // Step 2: add the new set on a later turn.
+            syncAnnotations(map, after: .milliseconds(80))
         }
 
         private func load(_ map: MKMapView) {
@@ -380,10 +399,10 @@ struct PlaceMapView: UIViewRepresentable {
             }
             main.sort { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
             ranked = main.map(\.id)
-            for p in main { byID[p.id] = PlaceAnnotation(place: p, visited: visited.contains(p.id)) }
+            for p in main { byID[p.id] = makeAnnotation(p, visited: visited.contains(p.id)) }
             // With a category chosen, visited places of other categories stay off the map.
             for id in visited where byID[id] == nil && parent.groups.isEmpty {
-                if let p = parent.catalog.place(id: id), !p.retired { byID[id] = PlaceAnnotation(place: p, visited: true) }
+                if let p = parent.catalog.place(id: id), !p.retired { byID[id] = makeAnnotation(p, visited: true) }
             }
             tier = Self.rawTier(span: map.region.span.latitudeDelta)
             present = ids(forTier: tier).filter { byID[$0] != nil }
@@ -438,12 +457,13 @@ struct PlaceMapView: UIViewRepresentable {
             syncAnnotations(map)  // also finishes additions a cancelled run left behind
         }
 
-        private func syncAnnotations(_ map: MKMapView) {
+        private func syncAnnotations(_ map: MKMapView, after delay: Duration? = nil) {
             syncTask?.cancel()
             syncVersion += 1
             let version = syncVersion
             syncTask = Task { @MainActor [weak self, weak map] in
-                guard let self, let map, version == self.syncVersion else { return }
+                if let delay { try? await Task.sleep(for: delay) }
+                guard !Task.isCancelled, let self, let map, version == self.syncVersion else { return }
                 let desired = self.desiredIDs()
                 // Removals and the first batch of additions go out in the same tick.
                 self.removeFromMap(map, ids: Array(self.present.subtracting(desired)))
@@ -473,7 +493,7 @@ struct PlaceMapView: UIViewRepresentable {
             visited = new
             for id in changed {
                 let on = new.contains(id)
-                if byID[id] == nil, on, parent.groups.isEmpty, let p = parent.catalog.place(id: id), !p.retired { byID[id] = PlaceAnnotation(place: p, visited: true) }
+                if byID[id] == nil, on, parent.groups.isEmpty, let p = parent.catalog.place(id: id), !p.retired { byID[id] = makeAnnotation(p, visited: true) }
                 guard let a = byID[id] else { continue }
                 a.isVisited = on
                 if !present.contains(id) {
@@ -518,13 +538,26 @@ struct PlaceMapView: UIViewRepresentable {
 
         func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
             if let place = annotation as? PlaceAnnotation {
-                return mapView.dequeueReusableAnnotationView(
+                let view = mapView.dequeueReusableAnnotationView(
                     withIdentifier: place.isVisited ? VisitedPinView.visitedReuseID : PlaceAnnotationView.reuseID, for: annotation)
+                // Every returned view, new or recycled, carries its clustering identifier (a recycled view must not lose it).
+                (view as? PlaceAnnotationView)?.configure()
+                return view
             }
             if annotation is MKClusterAnnotation {
-                return mapView.dequeueReusableAnnotationView(withIdentifier: MKMapViewDefaultClusterAnnotationViewReuseIdentifier, for: annotation)
+                let view = mapView.dequeueReusableAnnotationView(withIdentifier: MKMapViewDefaultClusterAnnotationViewReuseIdentifier, for: annotation)
+                view.collisionMode = .circle; view.displayPriority = .defaultHigh
+                return view
             }
             return nil
+        }
+
+        /// Every unvisited place view must cluster (DEBUG check; the views are repaired in Release).
+        func mapView(_ mapView: MKMapView, didAdd views: [MKAnnotationView]) {
+            for v in views {
+                guard let pv = v as? PlaceAnnotationView, let place = pv.annotation as? PlaceAnnotation, !place.isVisited else { continue }
+                if pv.clusteringIdentifier == nil { assertionFailure("place view without a clusteringIdentifier"); pv.configure() }
+            }
         }
 
         func mapView(_ mapView: MKMapView, didSelect annotation: MKAnnotation) {

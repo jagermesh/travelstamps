@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// The Progress tab (screen title "Awards & Progress"): segments Awards (the badges and collections; the default), Progress (scope switcher and category rings), Stamps (the visa stamps of every
+/// The Progress tab (screen title "Progress"): segments Badges (the badges and collections; the default), Places (scope switcher and category rings), Stamps (the visa stamps of every
 /// visited place) and Activity (the journal).
 struct ProgressTabView: View {
     let catalog: Catalog
@@ -17,8 +17,8 @@ struct ProgressTabView: View {
     @State private var snapshot: AwardsSnapshot?
     @State private var stamps: [StampSection]?
     @State private var shareModels: ShareCardModels?
-    private enum Segment: String, CaseIterable { case awards = "Awards", progress = "Progress", stamps = "Stamps", activity = "Activity" }
-    @AppStorage("progress.segment.v2") private var segment: Segment = .awards
+    private enum Segment: String, CaseIterable { case awards = "Badges", progress = "Places", stamps = "Stamps", activity = "Activity" }
+    @State private var segment: Segment = .awards
 
     private struct StampKey: Hashable { let keys: Set<VisitKey>; let home: String }
 
@@ -56,11 +56,14 @@ struct ProgressTabView: View {
             .id(segment)
             // Stamps: the passport paper fills the whole screen (under the status bar, the header and the tab bar).
             .background { if onPaper { PassportPaper(tone: .cream).ignoresSafeArea() } else { Theme.canvas.ignoresSafeArea() } }
-            .screenHeader("Awards & Progress", trailing: AnyView(shareButton(snapshot: snapshot, visits: visits, home: home)), plain: onPaper)
+            .screenHeader("Progress", trailing: AnyView(shareButton(snapshot: snapshot, visits: visits, home: home)), plain: onPaper)
             // On the paper the whole screen (title, picker, text) uses the light palette; the other segments follow the theme.
             .environment(\.colorScheme, onPaper ? .light : colorScheme)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
+            .onChange(of: router.showsAwardsSegment, initial: true) { _, wanted in
+                if wanted { segment = .awards; router.showsAwardsSegment = false }
+            }
             // A tapped "Badge earned" notice opens the Awards segment of this tab, where the badges live.
             .onChange(of: router.focusedAward?.id, initial: true) { _, _ in
                 if let award = router.focusedAward { segment = (award.series == .collection || award.series == .interest) ? .progress : .awards }

@@ -24,14 +24,13 @@ const RULE_HELP = {
 };
 const OUT_DIR = path.join(__dirname, 'out');
 const BACKUP_DIR = process.env.OVERRIDES_FILE ? path.join(path.dirname(OVERRIDES_PATH), 'backups') : path.join(__dirname, 'backups');
-const IMPORT_DIR = path.join(__dirname, 'imports');
 const THUMB_DIR = path.join(OUT_DIR, 'thumbs');
 const HOST = '127.0.0.1';
 const PORT = Number(process.env.PORT || 4780);
 
 const INTERESTS = ['lighthouses', 'castles', 'mountains', 'diveSites', 'caves', 'capitals', 'cities',
   'beaches', 'skiResorts', 'sacredPlaces', 'airports', 'entertainmentParks', 'zoosAndGardens', 'museums', 'lakes', 'waterfalls', 'unesco',
-  'regionalCities'];
+  'filmLocations', 'regionalCities'];
 const ID_RE = /^wd:Q\d{1,12}$/;
 const MAX_BACKUPS = 20;
 
@@ -245,7 +244,6 @@ app.use((req, res, next) => {
   });
   next();
 });
-app.use('/api/flags/import', express.json({ limit: '5mb' }));
 app.use(express.json({ limit: '64kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -554,148 +552,6 @@ app.get('/api/stamps', wrap((req, res) => {
     };
   });
   res.json({ available: s.available, source: path.relative(ROOT, STAMP_SWIFT), missing: rows.filter((r) => !r.inCatalog).length, rows });
-}));
-
-// ---------- review flags (from the phone app's reviewer mode) ----------
-const REASONS = ['art', 'category', 'region', 'name', 'duplicate', 'remove', 'other'];
-const IMPORT_FILES = { 'review-flags.json': 'review-flags.json', 'sample-review-flags.json': 'sample-review-flags.json' };
-let flagsImport = null; // { source, importedAt, exportedAt, app, flags }
-
-function validateFlags(j) {
-  if (!j || typeof j !== 'object' || Array.isArray(j)) return 'file must be a JSON object';
-  if (j.version !== 1) return 'unsupported version (expected 1)';
-  if (!Array.isArray(j.flags)) return 'flags must be an array';
-  if (j.flags.length > 20000) return 'too many flags';
-  const isStr = (v, max) => typeof v === 'string' && v.length <= max;
-  for (let i = 0; i < j.flags.length; i++) {
-    const f = j.flags[i], at = `flags[${i}]: `;
-    if (!f || typeof f !== 'object') return at + 'not an object';
-    if (!checkId(f.id)) return at + 'bad id';
-    if (!isStr(f.name, 300)) return at + 'bad name';
-    if (!Array.isArray(f.reasons) || f.reasons.length > 10 || f.reasons.some((r) => !REASONS.includes(r))) return at + 'bad reasons';
-    if (f.note != null && !isStr(f.note, 4000)) return at + 'bad note';
-    if (!isStr(f.flaggedAt, 40)) return at + 'bad flaggedAt';
-    const s = f.snapshot;
-    if (s != null) {
-      if (typeof s !== 'object' || Array.isArray(s)) return at + 'bad snapshot';
-      for (const k of ['kind', 'subtype', 'region', 'group']) if (s[k] != null && !isStr(s[k], 200)) return at + 'bad snapshot.' + k;
-      for (const k of ['countryCodes', 'interests']) if (s[k] != null && (!Array.isArray(s[k]) || s[k].length > 20 || s[k].some((x) => !isStr(x, 60)))) return at + 'bad snapshot.' + k;
-      if (s.hasOwnArt != null && typeof s.hasOwnArt !== 'boolean') return at + 'bad snapshot.hasOwnArt';
-    }
-  }
-  return null;
-}
-function setFlags(j, source) {
-  flagsImport = {
-    source, importedAt: new Date().toISOString(), exportedAt: String(j.exportedAt || ''), app: String(j.app || ''),
-    flags: j.flags.map((f) => ({ id: f.id, name: f.name, reasons: f.reasons, note: f.note || '', flaggedAt: f.flaggedAt, snapshot: f.snapshot || {} })),
-  };
-}
-function loadResolved() {
-  try {
-    const j = JSON.parse(fs.readFileSync(path.join(IMPORT_DIR, 'resolved.json'), 'utf8'));
-    return Array.isArray(j.resolved) ? j.resolved.filter((x) => typeof x === 'string') : [];
-  } catch { return []; }
-}
-const flagKey = (f) => `${f.id}|${f.flaggedAt}`;
-function readImportFile(name) {
-  const j = JSON.parse(fs.readFileSync(path.join(IMPORT_DIR, IMPORT_FILES[name]), 'utf8'));
-  const err = validateFlags(j);
-  if (err) throw new Error(`${name}: ${err}`);
-  return j;
-}
-try { if (fs.existsSync(path.join(IMPORT_DIR, 'review-flags.json'))) setFlags(readImportFile('review-flags.json'), 'imports/review-flags.json'); }
-catch (e) { console.error('startup import skipped: ' + e.message); }
-
-app.get('/api/flags', wrap((req, res) => {
-  const files = Object.keys(IMPORT_FILES).filter((n) => fs.existsSync(path.join(IMPORT_DIR, n)));
-  if (!flagsImport) return res.json({ loaded: false, files, rows: [] });
-  const c = loadCatalog();
-  const ov = loadOverrides();
-  const arts = artSet();
-  const resolved = new Set(loadResolved());
-  const rows = flagsImport.flags.map((f) => {
-    const p = c.byId.get(f.id);
-    const o = ov.places[f.id];
-    const e = p ? effective(p, o) : null;
-    const s = f.snapshot;
-    const cur = p ? { kind: p.kind, subtype: p.subtype, region: p.region || '', countryCodes: p.countryCodes, interests: p.interests || [], name: p.name } : null;
-    const changed = [];
-    if (cur) {
-      if (s.kind != null && s.kind !== cur.kind) changed.push('kind');
-      if (s.subtype != null && s.subtype !== cur.subtype) changed.push('subtype');
-      if (s.region != null && s.region !== cur.region) changed.push('region');
-      if (s.countryCodes && s.countryCodes.join() !== cur.countryCodes.join()) changed.push('countryCodes');
-      if (s.interests && s.interests.join() !== cur.interests.join()) changed.push('interests');
-      if (f.name !== cur.name) changed.push('name');
-    }
-    return {
-      ...f, key: flagKey(f), resolved: resolved.has(flagKey(f)), inCatalog: !!p, current: cur, changed,
-      override: o || null, effective: e, artKey: artFile(f.id), hasArt: arts.has(artFile(f.id)), aliasedTo: ov.aliases[f.id] || null,
-    };
-  });
-  res.json({ loaded: true, files, source: flagsImport.source, importedAt: flagsImport.importedAt, exportedAt: flagsImport.exportedAt, app: flagsImport.app, reasons: REASONS, rows });
-}));
-
-app.post('/api/flags/import', wrap((req, res) => {
-  const j = req.body && req.body.data !== undefined ? req.body.data : req.body;
-  const err = validateFlags(j);
-  if (err) return res.status(400).json({ error: err });
-  setFlags(j, 'upload');
-  fs.mkdirSync(IMPORT_DIR, { recursive: true });
-  const ts = new Date().toISOString().replace(/[:.]/g, '-');
-  fs.writeFileSync(path.join(IMPORT_DIR, `import-${ts}.json`), JSON.stringify(j, null, 2) + '\n');
-  res.json({ ok: true, count: j.flags.length });
-}));
-
-app.post('/api/flags/load-file', wrap((req, res) => {
-  const name = req.body && req.body.name;
-  if (typeof name !== 'string' || !Object.prototype.hasOwnProperty.call(IMPORT_FILES, name)) return res.status(400).json({ error: 'unknown file' });
-  if (!fs.existsSync(path.join(IMPORT_DIR, name))) return res.status(404).json({ error: name + ' not found in imports/' });
-  let j;
-  try { j = readImportFile(name); } catch (e) { return res.status(400).json({ error: e.message }); }
-  setFlags(j, 'imports/' + name);
-  if (name === 'review-flags.json') {
-    const ts = new Date().toISOString().replace(/[:.]/g, '-');
-    fs.writeFileSync(path.join(IMPORT_DIR, `import-${ts}.json`), JSON.stringify(j, null, 2) + '\n');
-  }
-  res.json({ ok: true, count: j.flags.length });
-}));
-
-app.post('/api/flags/resolve', wrap((req, res) => {
-  const { id, flaggedAt, resolved } = req.body || {};
-  if (!checkId(id) || typeof flaggedAt !== 'string' || flaggedAt.length > 40 || typeof resolved !== 'boolean') return res.status(400).json({ error: 'bad request' });
-  const key = `${id}|${flaggedAt}`;
-  const set = new Set(loadResolved());
-  if (resolved) set.add(key); else set.delete(key);
-  fs.mkdirSync(IMPORT_DIR, { recursive: true });
-  const tmp = path.join(IMPORT_DIR, 'resolved.json.tmp-' + process.pid);
-  fs.writeFileSync(tmp, JSON.stringify({ resolved: [...set].sort() }, null, 2) + '\n');
-  fs.renameSync(tmp, path.join(IMPORT_DIR, 'resolved.json'));
-  res.json({ ok: true });
-}));
-
-app.post('/api/flags/art-export', wrap((req, res) => {
-  if (!flagsImport) return res.status(400).json({ error: 'no flags imported' });
-  const c = loadCatalog();
-  const arts = artSet();
-  const resolved = new Set(loadResolved());
-  const mdEsc = (s) => String(s || '').replace(/\r?\n/g, ' ').replace(/[|\\`*_{}[\]<>#]/g, (m) => '\\' + m);
-  const rows = flagsImport.flags.filter((f) => f.reasons.includes('art') && !resolved.has(flagKey(f)));
-  const lines = [
-    '# Art flagged in review', '',
-    `Generated ${new Date().toISOString()} from ${flagsImport.source} (exported ${flagsImport.exportedAt || 'unknown'}). ${rows.length} places flagged "art" and not resolved.`,
-    '', '| # | id | name | country | subtype | note | current art key |', '|---|----|------|---------|---------|------|-----------------|',
-  ];
-  rows.forEach((f, i) => {
-    const p = c.byId.get(f.id);
-    const key = artFile(f.id) + (arts.has(artFile(f.id)) ? '' : ' (none)');
-    lines.push(`| ${i + 1} | ${f.id} | ${mdEsc(p ? p.name : f.name)} | ${(p ? p.countryCodes : f.snapshot.countryCodes || []).join(', ')} | ${mdEsc(p ? p.subtype : f.snapshot.subtype)} | ${mdEsc(f.note)} | ${key} |`);
-  });
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-  const file = path.join(OUT_DIR, 'art-flagged.md');
-  fs.writeFileSync(file, lines.join('\n') + '\n');
-  res.json({ ok: true, file: path.relative(ROOT, file), count: rows.length });
 }));
 
 // Art images: id is validated, only fixed args reach sips.
