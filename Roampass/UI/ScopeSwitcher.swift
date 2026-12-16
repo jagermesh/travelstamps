@@ -92,6 +92,7 @@ struct CountryPicker: View {
                 .listRowBackground(Theme.surface)
             }
             .scrollContentBackground(.hidden)
+            .scrollDismissesKeyboard(.immediately)
             .background(Theme.canvas)
             .navigationTitle("Country")
             .navigationBarTitleDisplayMode(.inline)

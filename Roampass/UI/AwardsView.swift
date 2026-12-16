@@ -93,7 +93,7 @@ struct ProgressCollectionsContent: View {
     /// The collection outlines, decoded once off the main thread when the content first appears.
     @State private var geometry: OutlineGeometry?
     /// The user's own open/close choices of the collection sections in this session only (not saved): a section with no choice is
-    /// open by default only when it holds an earned badge (see `isOpen`).
+    /// closed by default (see `isOpen`).
     @State private var choicesCollections: [String: Bool] = [:]
     /// Same for the interest sections (`Interest` raw values).
     @State private var choicesInterests: [String: Bool] = [:]
@@ -101,8 +101,8 @@ struct ProgressCollectionsContent: View {
     /// Sections a "Badge earned" notice opened in this session only: a notice must never be saved as the user's own choice.
     @State private var noticeOpened: Set<String> = []
 
-    /// The user's choice if there is one, else open only when the section holds an earned badge.
-    private static func isOpen(_ id: String, choices: [String: Bool], hasEarned: Bool) -> Bool { choices[id] ?? hasEarned }
+    /// The user's choice in this session if there is one, else closed.
+    private static func isOpen(_ id: String, choices: [String: Bool]) -> Bool { choices[id] ?? false }
 
     var body: some View {
         VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
@@ -151,7 +151,7 @@ struct ProgressCollectionsContent: View {
             ForEach(Array(rows.enumerated()), id: \.element.interest) { index, row in
                 if index > 0 { Divider().padding(.horizontal, 16) }
                 InterestSection(series: row.series, interest: row.interest, visited: row.visited, total: row.total, columns: columns,
-                                isExpanded: noticeOpened.contains("interest.\(row.interest.rawValue)") || Self.isOpen(row.interest.rawValue, choices: choices, hasEarned: !row.series.earned.isEmpty)) { open in
+                                isExpanded: noticeOpened.contains("interest.\(row.interest.rawValue)") || Self.isOpen(row.interest.rawValue, choices: choices)) { open in
                     noticeOpened.remove("interest.\(row.interest.rawValue)")
                     choicesInterests[row.interest.rawValue] = open
                 }
@@ -167,8 +167,7 @@ struct ProgressCollectionsContent: View {
             ForEach(Array(snap.collections.enumerated()), id: \.element.collection) { index, col in
                 if index > 0 { Divider().padding(.horizontal, 16) }
                 CollectionSection(collection: col, geometry: geometry, columns: columns,
-                                  isExpanded: noticeOpened.contains("collection.\(col.collection.rawValue)") || Self.isOpen(col.collection.rawValue, choices: choices,
-                                                          hasEarned: col.completion.earnedAt != nil || col.items.contains { $0.earnedAt != nil })) { open in
+                                  isExpanded: noticeOpened.contains("collection.\(col.collection.rawValue)") || Self.isOpen(col.collection.rawValue, choices: choices)) { open in
                     noticeOpened.remove("collection.\(col.collection.rawValue)")
                     choicesCollections[col.collection.rawValue] = open
                 }

@@ -264,7 +264,34 @@ final class BannerCenter {
     func remove(_ moment: MarkMoment) { moments.removeAll { $0 === moment } }
 }
 
-/// The root overlay of the `BannerCenter`: only a visible notice takes touches, everything else passes through.
+/// The root host of the `BannerCenter`: a transparent window above the app window (so above tab content, pushed screens and their
+/// navigation bars, round buttons, sheets and full-screen covers). Only a visible notice takes touches, everything else passes
+/// through to the app. Notices are never part of any screen's content flow.
+@MainActor
+enum BannerWindowHost {
+    private final class PassthroughWindow: UIWindow {
+        override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+            let hit = super.hitTest(point, with: event)
+            return hit === rootViewController?.view ? nil : hit
+        }
+    }
+    private static var window: UIWindow?
+
+    static func install(center: BannerCenter, router: AppRouter) {
+        guard window == nil,
+              let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
+        let host = UIHostingController(rootView: BannerCenterOverlay(center: center).environment(router).environment(center).appearanceChoice())
+        host.view.backgroundColor = .clear
+        let w = PassthroughWindow(windowScene: scene)
+        w.windowLevel = .normal + 10
+        w.backgroundColor = .clear
+        w.rootViewController = host
+        w.isHidden = false
+        window = w
+    }
+}
+
+/// The notices of every registered `MarkMoment`, stacked at the top.
 struct BannerCenterOverlay: View {
     let center: BannerCenter
     var body: some View {
@@ -283,7 +310,14 @@ private struct HostedBanners: ViewModifier {
     @Environment(BannerCenter.self) private var center: BannerCenter?
     func body(content: Content) -> some View {
         if let center {
-            content.onAppear { center.add(moment) }.onDisappear { center.remove(moment) }
+            content.onAppear {
+                center.add(moment)
+                #if DEBUG
+                if UserDefaults.standard.bool(forKey: "RoampassNoticeDemo") {
+                    Task { try? await Task.sleep(for: .seconds(1)); moment.say(icon: "checkmark", title: "Notice demo", subtitle: "Shown by this screen's host") }
+                }
+                #endif
+            }.onDisappear { center.remove(moment) }
         } else {
             content.milestoneBanners(moment)
         }

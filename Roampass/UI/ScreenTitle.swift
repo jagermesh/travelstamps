@@ -108,22 +108,30 @@ extension EnvironmentValues {
 }
 
 /// Round blurred 44 pt button used for the corner controls (check-in, map toggle, locate me).
+/// With a `title` it becomes a 44 pt capsule (icon + short label) in the same material and outline.
 struct CircleIconButton: View {
     let systemImage: String
     let label: String
+    var title: String? = nil
     var onMap = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: systemImage)
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundStyle(Theme.ink)
-                .frame(width: 44, height: 44)
-                .background(.ultraThinMaterial, in: Circle())
-                .overlay(Circle().strokeBorder(Theme.line, lineWidth: 0.5))
-                .shadow(color: .black.opacity(onMap ? 0.2 : 0), radius: 3, y: 1)
-                .contentShape(Circle())
+            HStack(spacing: 6) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 18, weight: .semibold))
+                if let title {
+                    Text(title).font(.system(size: 15, weight: .semibold)).lineLimit(1).fixedSize()
+                }
+            }
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, title == nil ? 0 : 14)
+            .frame(minWidth: 44, minHeight: 44, maxHeight: 44)
+            .background(.ultraThinMaterial, in: Capsule())
+            .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 0.5))
+            .shadow(color: .black.opacity(onMap ? 0.2 : 0), radius: 3, y: 1)
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)

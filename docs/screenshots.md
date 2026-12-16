@@ -10,15 +10,17 @@ Owner rules: no tip jar screen; **no Russia and no Moscow anywhere** (no Russian
 - Capture with `xcrun simctl io <udid> screenshot` as PNG (1320 x 2868) into `AppStore/original-6.9/` (dark) and `AppStore/light/original-6.9/` (light), then JPG copies (1206 x 2622, quality about 90) in `AppStore/` and `AppStore/light/`. Names `NN-name.png` / `.jpg`. The site copy goes to `/Users/jagermesh/projects/jagermesh.com/apps/roampass/images/publishing/` (files only: copy, no git, no deploy).
 
 ## Shots (10, in this order; the App Store allows 10)
-1. `01-explore` Explore, home US, a category chip selected, large cards.
-2. `02-search` Explore with a search typed (for example "yo"), ranked results.
-3. `03-map` Map with clusters and the chip row, US West viewport.
-4. `04-place` a place page of a checked-in visit (Golden Gate Bridge): "Visited" bar with the Checked in marker, action buttons.
-5. `05-checkin` the check-in result card (simulate location near a seeded place with `xcrun simctl location`; if it cannot be reached, skip and say so).
-6. `06-journey` Journey, "Visited places" with the numbers card, chips and month headers.
-7. `07-progress` Places segment of Progress (rings).
-8. `08-stamps` Stamps (passport paper, country sections; scroll so no Russian stamp appears, the demo has none).
-9. `09-activity` Activity journal (visited, checked in, award and tip events).
-10. `10-awards` Badges with earned badges; open one badge detail sheet in a separate extra shot `11-badge` for the site only.
+1. `01-explore` Explore, home US, a category chip selected (National parks), large cards.
+2. `02-films` Explore search "star wars" (Worldwide scope, no chip selected): cards with the clapperboard film line "Title (year)" (Lake Como first). Check that no frame shows a film title with "Russia".
+3. `03-map` Map with category icon markers and clusters, legend visible, US West viewport (no Russia). No chip selected; wait for the tiles to settle (the app is slow in the simulator).
+4. `04-place` place page of a checked-in visit (Golden Gate Bridge): "Visited" bar with the Checked in marker.
+5. `05-journey` Journey, "Visited places" with the numbers card (58 places, 20 countries, 6 continents).
+6. `06-progress` Progress, Places segment (rings, Worldwide).
+7. `07-stamps` Progress, Stamps (passport paper, US stamps; no Russian stamp).
+8. `08-badges` Progress, Badges with earned badges.
+9. `09-share-story` Progress share sheet, Story 9:16, the interests rings card. The share sheet is always dark and the card is paper, so dark and light files are the same.
+10. `10-share-regions` Share sheet, Story 9:16, the "United States, 8 of 50 states" card (swipe the pager; avoid the continents card, its maps include Russia). Same in dark and light.
+
+Do not capture any frame with a "Badge earned" notice. Old shots (02-search, 05-checkin, 06-journey, 07-progress, 08-stamps, 09-activity, 10-awards, 11-badge, 12-notice) are no longer part of the set.
 
 Also update `AppStore/texts.md` after the shots: the numbers (places count, countries) and the tab names (Explore, Journey, Progress, Settings; no "Passport tab", no 12,800) must match the app and the catalog at the time of the run.

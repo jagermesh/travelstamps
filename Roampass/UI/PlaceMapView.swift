@@ -137,13 +137,15 @@ class PlaceAnnotationView: MKAnnotationView {
     /// The clustering identifier, priority and collision mode. Set in `init` AND again before every display and on every dequeue:
     /// a view that comes back from the reuse queue (after annotations were removed, e.g. by a category chip) must still cluster.
     /// The values never differ between calls, so the "never changed" rule of MapKit holds.
+    /// Every assignment is guarded: MapKit re-runs its annotation layout on each set, even of an equal value, which would loop.
     func configure() {
-        clusteringIdentifier = Self.clusterID
-        displayPriority = .defaultLow
+        if clusteringIdentifier != Self.clusterID { clusteringIdentifier = Self.clusterID }
+        if displayPriority != .defaultLow { displayPriority = .defaultLow }
+        if collisionMode != .circle { collisionMode = .circle }
     }
 
     override var annotation: MKAnnotation? { didSet { refresh() } }
-    override func prepareForDisplay() { super.prepareForDisplay(); configure(); collisionMode = .circle; refresh() }
+    override func prepareForDisplay() { super.prepareForDisplay(); refresh() }
     override func setSelected(_ selected: Bool, animated: Bool) { super.setSelected(selected, animated: animated); refresh() }
 
     /// Generous touch target around the small marker image.
@@ -154,11 +156,13 @@ class PlaceAnnotationView: MKAnnotationView {
     /// Image and labels only; never the clustering identifier.
     @MainActor func refresh() {
         guard let place = annotation as? PlaceAnnotation else { return }
+        let new: UIImage
         if !place.isVisited, let group = place.markerGroup {
-            image = MarkerImages.category(group: group, selected: isSelected, scheme: schemeOf(self))
+            new = MarkerImages.category(group: group, selected: isSelected, scheme: schemeOf(self))
         } else {
-            image = MarkerImages.pin(visited: place.isVisited, selected: isSelected, scheme: schemeOf(self))
+            new = MarkerImages.pin(visited: place.isVisited, selected: isSelected, scheme: schemeOf(self))
         }
+        if image !== new { image = new }  // the bitmaps are cached: an unchanged marker must not touch MapKit's layout
         accessibilityLabel = place.name + (place.isVisited ? ", visited" : ", not visited")
     }
 }
@@ -168,13 +172,15 @@ final class VisitedPinView: PlaceAnnotationView {
     static let visitedReuseID = "visited"
 
     override func configure() {
-        clusteringIdentifier = nil
-        displayPriority = .required
+        if clusteringIdentifier != nil { clusteringIdentifier = nil }
+        if displayPriority != .required { displayPriority = .required }
+        if collisionMode != .circle { collisionMode = .circle }
     }
 }
 
 final class PlaceClusterView: MKAnnotationView {
     static let weakTable = NSHashTable<PlaceClusterView>.weakObjects()
+    private var lastSignature = -1
 
     override init(annotation: MKAnnotation?, reuseIdentifier: String?) {
         super.init(annotation: annotation, reuseIdentifier: reuseIdentifier)
@@ -189,7 +195,7 @@ final class PlaceClusterView: MKAnnotationView {
     required init?(coder: NSCoder) { fatalError() }
 
     override var annotation: MKAnnotation? { didSet { refresh() } }
-    override func prepareForDisplay() { super.prepareForDisplay(); collisionMode = .circle; displayPriority = .defaultHigh; refresh() }
+    override func prepareForDisplay() { super.prepareForDisplay(); refresh() }
 
     override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
         bounds.insetBy(dx: min(0, (bounds.width - 44) / 2), dy: min(0, (bounds.height - 44) / 2)).contains(point)
@@ -200,6 +206,10 @@ final class PlaceClusterView: MKAnnotationView {
         let members = cluster.memberAnnotations
         let visited = members.contains { ($0 as? PlaceAnnotation)?.isVisited == true }
         let count = members.count
+        // Only redraw when the bubble changes (same count and visited flag: nothing to do).
+        let signature = count * 2 + (visited ? 1 : 0)
+        guard signature != lastSignature || image == nil else { return }
+        lastSignature = signature
         image = MarkerImages.bubble(text: count > 999 ? "999+" : "\(count)", visited: visited, scheme: schemeOf(self))
         accessibilityLabel = "\(count) places" + (visited ? ", some visited" : "")
         accessibilityHint = "Zooms in"
@@ -545,9 +555,7 @@ struct PlaceMapView: UIViewRepresentable {
                 return view
             }
             if annotation is MKClusterAnnotation {
-                let view = mapView.dequeueReusableAnnotationView(withIdentifier: MKMapViewDefaultClusterAnnotationViewReuseIdentifier, for: annotation)
-                view.collisionMode = .circle; view.displayPriority = .defaultHigh
-                return view
+                return mapView.dequeueReusableAnnotationView(withIdentifier: MKMapViewDefaultClusterAnnotationViewReuseIdentifier, for: annotation)
             }
             return nil
         }

@@ -120,8 +120,20 @@ struct MainTabs: View {
         .environment(listingMoment)
         .environment(router)
         .environment(bannerCenter)
-        .onAppear { bannerCenter.add(listingMoment) }
-        .overlay { BannerCenterOverlay(center: bannerCenter) }
+        .onAppear {
+            bannerCenter.add(listingMoment)
+            BannerWindowHost.install(center: bannerCenter, router: router)
+        }
+        #if DEBUG
+        // `-RoampassNoticeDemo YES`: a notice every 6 s on whatever screen is open (also shown once by each screen's own host).
+        .task {
+            guard UserDefaults.standard.bool(forKey: "RoampassNoticeDemo") else { return }
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(6))
+                listingMoment.say(icon: "checkmark", title: "Notice demo", subtitle: "Shown by the root host")
+            }
+        }
+        #endif
         .onAppear { store.catalog = catalog; store.cleanupDuplicates() }
         // Seasonal place art follows the visit date of a visited place (today for the others).
         .task(id: entities.map { "\($0.placeID)|\($0.visitedAt?.timeIntervalSince1970 ?? 0)" }) {

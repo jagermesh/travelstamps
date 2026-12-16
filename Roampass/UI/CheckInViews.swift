@@ -39,7 +39,7 @@ struct CheckInSheet: View {
             .navigationTitle("Check in here").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
-            .milestoneBanners(moment)
+            .hostedMilestoneBanners(moment)
         }
         .task { await locate() }
         .onChange(of: router.dismissPresentationsTick) { _, _ in dismiss() }

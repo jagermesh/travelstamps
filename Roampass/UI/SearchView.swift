@@ -87,7 +87,7 @@ struct SearchView: View {
                 }
                 .screenContentPadding()
             }
-            .scrollDismissesKeyboard(.interactively)
+            .scrollDismissesKeyboard(.immediately)
             .background(Theme.canvas)
             .screenHeader("Explore", trailing: AnyView(HStack(spacing: 12) { checkInButton; mapToggle }))
             .toolbar(.hidden, for: .navigationBar)
@@ -205,7 +205,8 @@ struct SearchView: View {
 
     /// The one map/search toggle: same place in both modes, only the icon changes.
     private var mapToggle: some View {
-        CircleIconButton(systemImage: mapMode ? "list.bullet" : "map", label: mapMode ? "Back to search" : "Show map") {
+        CircleIconButton(systemImage: mapMode ? "list.bullet" : "map", label: mapMode ? "Back to search" : "Show map",
+                         title: mapMode ? "List" : "Map", onMap: mapMode) {
             if mapMode { mapMode = false } else { mapLoaded = true; mapMode = true }
         }
     }

@@ -54,7 +54,7 @@ struct DashboardView: View {
                 }
                 .screenContentPadding()
             }
-            .scrollDismissesKeyboard(.interactively)
+            .scrollDismissesKeyboard(.immediately)
             .background(Theme.canvas)
             .screenHeader("Visited places", trailing: AnyView(
                 CircleIconButton(systemImage: compact ? "rectangle.grid.1x2" : "list.bullet", label: compact ? "Large cards" : "Compact list") {
@@ -156,7 +156,7 @@ struct DashboardView: View {
     /// The summary card: a small pager (Summary, Top interests, Latest badges), always starting on the first page, remembering nothing.
     /// A tap opens Progress; a horizontal swipe (or, for VoiceOver, an adjustable swipe) changes the page.
     private func summaryStrip(_ snap: DashboardSnapshot) -> some View {
-        let pageTitles = ["Badges", "Top interests", "Latest badges"]
+        let pageTitles = ["Summary", "Top interests", "Latest badges"]
         let tops = topInterests(snap)
         return VStack(spacing: 8) {
             // Native paging: the pages follow the finger and snap; a tap anywhere opens Awards & Progress.
@@ -296,7 +296,7 @@ struct DashboardView: View {
     /// The three numbers with the single "N of M places explored" bar (page one of the summary card).
     private func summaryPageContent(_ snap: DashboardSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Badges").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate)
+            Text("Summary").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate)
             if dynamicTypeSize < .accessibility1 {
                 HStack(spacing: 0) {
                     stat(snap.places, "Places", accessibility: "")
