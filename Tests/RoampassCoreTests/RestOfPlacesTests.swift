@@ -227,8 +227,8 @@ struct RestOfPlacesTests {
         let ids = Set(suggested.map(\.id))
         let all = c.restOfPlaces(in: .home, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: [], offset: 0, limit: 100_000)
         let rest = c.restOfPlaces(in: .home, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 0, limit: 100_000)
-        // AI flag catalog: 168 shown places for GB with the app defaults (measured; 146 before the film places and the owner's landmarks), bound with a margin.
-        #expect((155...185).contains(all.count), "shown places for GB with the app defaults: \(all.count)")
+        // AI flag catalog: 187 shown places for GB with the app defaults (measured after the 64 named-art overrides; 168 before them; 146 before the film places and the owner's landmarks), bound with a margin.
+        #expect((170...210).contains(all.count), "shown places for GB with the app defaults: \(all.count)")
         #expect(suggested.count <= 40 && Set(rest.map(\.id)).isDisjoint(with: ids) && Set(rest.map(\.id)).count == rest.count)
         #expect(suggested.count + rest.count >= all.count - 1, "Suggested + rest cover the shown places (RU rule aside)")
         #expect(all.allSatisfy { $0.countryCodes.contains("GB") && !$0.retired })
@@ -241,7 +241,7 @@ struct RestOfPlacesTests {
         #expect(suggested.count == 40)
         let ids = Set(suggested.map(\.id))
         let rest = c.restOfPlaces(in: .global, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 0, limit: 100_000)
-        #expect((4_050...4_400).contains(rest.count), "worldwide rest with the app defaults: \(rest.count)")   // measured 4,216 with the AI flag
+        #expect((4_200...4_650).contains(rest.count), "worldwide rest with the app defaults: \(rest.count)")   // measured 4,406 (4,216 before the 64 named-art overrides made more places featured, hence shown)
         #expect(Set(rest.map(\.id)).count == rest.count && Set(rest.map(\.id)).isDisjoint(with: ids))
         let page1 = c.restOfPlaces(in: .global, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 0, limit: 100)
         let page2 = c.restOfPlaces(in: .global, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 100, limit: 100)
