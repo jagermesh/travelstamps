@@ -312,7 +312,7 @@ struct RegionalCitiesTests {
 
     @Test func buffaloRochesterAndSeattleAreThere() throws {
         let c = try CatalogDataTests.load()
-        for (id, name, featured) in [("wd:Q40435", "Buffalo", false), ("wd:Q49218", "Rochester", false), ("wd:Q5083", "Seattle", true)] {
+        for (id, name, featured) in [("wd:Q40435", "Buffalo", true), ("wd:Q49218", "Rochester", true), ("wd:Q5083", "Seattle", true)] {
             let p = try #require(c.place(id: id), "\(name) missing")
             #expect(p.name == name && p.subtype == "city" && p.interests.contains(.regionalCities) && p.countryCodes == ["US"] && p.isFeatured == featured, "\(name): featured \(p.isFeatured) (want \(featured)) subtype \(p.subtype)")
         }

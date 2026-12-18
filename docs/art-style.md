@@ -243,6 +243,8 @@ Use standard system typography with Dynamic Type for UI; artwork, including stam
 
 
 ## Provenance of artwork
+
+The project-local evidence archive is `Art/provenance/` (see its `README.md`). It preserves available generation prompts and records, original source bytes where no identical master exists, SHA-256 inventories of masters and sources, and verified source-to-master transformations. The archive is separate from bundled artwork.
 - **Code-drawn art** (biome kits, stamps, standalone passport papers and cover): written by us in SwiftUI / Python, fully ours.
 - **App icon:** original artwork generated with OpenAI image tools specifically for Roampass, with no logos, official emblems or copied designs. The bundled PNG is resized from the original square image. The same OpenAI output rights and caveats below apply.
 - **Tip jar illustrations** (`Art/tips/tip_1.png` through `tip_4.png`): original 2000 × 800 (2.5:1) painterly travel vignettes generated with OpenAI image tools specifically for Roampass, composed with subjects on the left, generous vertical crop-safe margins and calm, low-contrast natural painted details (not artificial blur or vignettes) on the bottom right for the app's text overlay, without logos, text, borders or copied designs. The same OpenAI output rights and caveats below apply.

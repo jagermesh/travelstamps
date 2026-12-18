@@ -299,8 +299,8 @@ struct AIFeaturedFlagTests {
     /// Tscheppaschlucht and Buky Canyon (blog entries without subtype or interest keys): scored by the model, below the featured line.
     static let scoredNotFeatured: Set<String> = ["wd:Q2457740", "wd:Q4098663"]
     /// The only blog places (of the 52 with their own subtype and interests) that the model features on merit: Bergamo, Deauville, Liverpool, Lugano,
-    /// Manchester, Montreux, Nazare, and Sedona (wd:Q80041, added with the museum batch). All the other entries (and the two canyons above) are scored and not featured.
-    static let blogPlacesFeaturedOnMerit: Set<String> = ["wd:Q628", "wd:Q209021", "wd:Q24826", "wd:Q7024", "wd:Q18125", "wd:Q69354", "wd:Q497179", "wd:Q80041"]
+    /// Manchester, Montreux, Nazare, Sedona (wd:Q80041, museum batch), and Buffalo (wd:Q40435) and Rochester (wd:Q49218), which are featured by feat:true overrides since the artist drew their own art (not on merit). All the other entries (and the two canyons above) are scored and not featured.
+    static let blogPlacesFeaturedOnMerit: Set<String> = ["wd:Q628", "wd:Q209021", "wd:Q24826", "wd:Q7024", "wd:Q18125", "wd:Q69354", "wd:Q497179", "wd:Q80041", "wd:Q40435", "wd:Q49218"]
 
     @Test func theFourNewOwnerLandmarksAreFeaturedLandmarks() throws {
         let c = try CatalogDataTests.load()
