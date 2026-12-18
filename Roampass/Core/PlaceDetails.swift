@@ -118,7 +118,95 @@ public struct PlaceDetails: Codable, Equatable, Sendable {
     public var fees: [FeeEntry]?
     /// Films and series shot here (catalog agent's `filmTitles`), popularity order; the app shows at most 6.
     public var filmTitles: [FilmTitle]?
+    // "Fun facts" (all optional and lenient: a wrong type or an invalid value drops only that field).
+    /// Inhabitants (> 0); shown only together with `populationYear`.
+    public var population: Int?
+    public var populationYear: Int?
+    /// "century" or "millennium": `inceptionYear` is then a year inside that span, not an exact year. Any other value decodes to nil.
+    public var inceptionPrecision: String?
+    public var openedYear: Int?
+    public var namedAfter: String?
+    public var architect: String?
+    public var architecturalStyle: String?
+    public var heightMeters: Double?
+    public var floors: Int?
+    public var lengthMeters: Double?
+    public var highestPoint: String?
+    public var prominenceMeters: Double?
+    /// At most 80 characters (longer texts decode to nil).
+    public var nickname: String?
+    public var motto: String?
     public var sources: [Attribution]
+
+    private enum CodingKeys: String, CodingKey {
+        case summary, shortDescription, inceptionYear, website, wikipediaURL, areaSquareKm, elevationMeters, managedBy, annualVisitors
+        case unescoYear, phone, email, address, hours, fees, filmTitles, sources
+        case population, populationYear, inceptionPrecision, openedYear, namedAfter, architect, architecturalStyle, heightMeters, floors
+        case lengthMeters, highestPoint, prominenceMeters, nickname, motto
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        // The old keys keep their strict decoding (a wrong type rejects the record).
+        summary = try c.decodeIfPresent(String.self, forKey: .summary)
+        shortDescription = try c.decodeIfPresent(String.self, forKey: .shortDescription)
+        inceptionYear = try c.decodeIfPresent(Int.self, forKey: .inceptionYear)
+        website = try c.decodeIfPresent(String.self, forKey: .website)
+        wikipediaURL = try c.decodeIfPresent(String.self, forKey: .wikipediaURL)
+        areaSquareKm = try c.decodeIfPresent(Double.self, forKey: .areaSquareKm)
+        elevationMeters = try c.decodeIfPresent(Double.self, forKey: .elevationMeters)
+        managedBy = try c.decodeIfPresent(String.self, forKey: .managedBy)
+        annualVisitors = try c.decodeIfPresent(Int.self, forKey: .annualVisitors)
+        unescoYear = try c.decodeIfPresent(Int.self, forKey: .unescoYear)
+        phone = try c.decodeIfPresent(String.self, forKey: .phone)
+        email = try c.decodeIfPresent(String.self, forKey: .email)
+        address = try c.decodeIfPresent(String.self, forKey: .address)
+        hours = try c.decodeIfPresent([DetailEntry].self, forKey: .hours)
+        fees = try c.decodeIfPresent([FeeEntry].self, forKey: .fees)
+        filmTitles = try c.decodeIfPresent([FilmTitle].self, forKey: .filmTitles)
+        sources = try c.decode([Attribution].self, forKey: .sources)
+        // The fun-fact keys are lenient: whatever is wrong with one of them drops that field only.
+        func lenient<T: Decodable>(_ type: T.Type, _ key: CodingKeys) -> T? { ((try? c.decodeIfPresent(type, forKey: key)) ?? nil) }
+        func positiveInt(_ key: CodingKeys) -> Int? { lenient(Int.self, key).flatMap { $0 > 0 ? $0 : nil } }
+        func positiveNumber(_ key: CodingKeys) -> Double? { lenient(Double.self, key).flatMap { $0.isFinite && $0 > 0 ? $0 : nil } }
+        func trimmed(_ key: CodingKeys, maxCharacters: Int? = nil) -> String? {
+            guard let t = lenient(String.self, key)?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty else { return nil }
+            if let maxCharacters, t.count > maxCharacters { return nil }
+            return t
+        }
+        population = positiveInt(.population)
+        populationYear = lenient(Int.self, .populationYear)
+        inceptionPrecision = lenient(String.self, .inceptionPrecision).flatMap { $0 == "century" || $0 == "millennium" ? $0 : nil }
+        openedYear = positiveInt(.openedYear)
+        namedAfter = trimmed(.namedAfter)
+        architect = trimmed(.architect)
+        architecturalStyle = trimmed(.architecturalStyle)
+        heightMeters = positiveNumber(.heightMeters)
+        floors = positiveInt(.floors)
+        lengthMeters = positiveNumber(.lengthMeters)
+        highestPoint = trimmed(.highestPoint)
+        prominenceMeters = positiveNumber(.prominenceMeters)
+        nickname = trimmed(.nickname, maxCharacters: 80)
+        motto = trimmed(.motto, maxCharacters: 80)
+    }
+
+    public init(summary: String? = nil, shortDescription: String? = nil, inceptionYear: Int? = nil, website: String? = nil,
+                wikipediaURL: String? = nil, areaSquareKm: Double? = nil, elevationMeters: Double? = nil, managedBy: String? = nil,
+                annualVisitors: Int? = nil, unescoYear: Int? = nil, phone: String? = nil, email: String? = nil, address: String? = nil,
+                hours: [DetailEntry]? = nil, fees: [FeeEntry]? = nil, filmTitles: [FilmTitle]? = nil,
+                population: Int? = nil, populationYear: Int? = nil, inceptionPrecision: String? = nil, openedYear: Int? = nil,
+                namedAfter: String? = nil, architect: String? = nil, architecturalStyle: String? = nil, heightMeters: Double? = nil,
+                floors: Int? = nil, lengthMeters: Double? = nil, highestPoint: String? = nil, prominenceMeters: Double? = nil,
+                nickname: String? = nil, motto: String? = nil, sources: [Attribution]) {
+        self.summary = summary; self.shortDescription = shortDescription; self.inceptionYear = inceptionYear; self.website = website
+        self.wikipediaURL = wikipediaURL; self.areaSquareKm = areaSquareKm; self.elevationMeters = elevationMeters
+        self.managedBy = managedBy; self.annualVisitors = annualVisitors; self.unescoYear = unescoYear; self.phone = phone
+        self.email = email; self.address = address; self.hours = hours; self.fees = fees; self.filmTitles = filmTitles
+        self.population = population; self.populationYear = populationYear; self.inceptionPrecision = inceptionPrecision
+        self.openedYear = openedYear; self.namedAfter = namedAfter; self.architect = architect; self.architecturalStyle = architecturalStyle
+        self.heightMeters = heightMeters; self.floors = floors; self.lengthMeters = lengthMeters; self.highestPoint = highestPoint
+        self.prominenceMeters = prominenceMeters; self.nickname = nickname; self.motto = motto; self.sources = sources
+    }
 
     private static func present(_ s: String?) -> Bool {
         guard let s else { return false }
@@ -135,6 +223,10 @@ public struct PlaceDetails: Codable, Equatable, Sendable {
         if let hours, !hours.isEmpty { return true }
         if let fees, !fees.isEmpty { return true }
         if let filmTitles, !filmTitles.isEmpty { return true }
+        if (population != nil && populationYear != nil) || openedYear != nil || heightMeters != nil || floors != nil
+            || lengthMeters != nil || prominenceMeters != nil { return true }
+        if Self.present(namedAfter) || Self.present(architect) || Self.present(architecturalStyle) || Self.present(highestPoint)
+            || Self.present(nickname) || Self.present(motto) { return true }
         return false
     }
 
@@ -162,23 +254,70 @@ public struct PlaceDetails: Codable, Equatable, Sendable {
             return f.string(from: NSNumber(value: v)) ?? String(v)
         }
 
-        if let y = inceptionYear { out.append(Fact(label: "Established", value: String(y))) }
-        if let m = text(managedBy) { out.append(Fact(label: "Managed by", value: m)) }
-        if let km2 = areaSquareKm {
+        func meters(_ m: Double) -> String {
+            unit == .metric ? number(m, fractionDigits: 0) + " m" : number(m * 3.28084, fractionDigits: 0) + " ft"
+        }
+
+        if let p = population, let py = populationYear { out.append(Fact(label: "Population", value: number(Double(p), fractionDigits: 0) + " (\(py))")) }
+        if let y = inceptionYear, let value = Self.yearText(y, precision: inceptionPrecision) { out.append(Fact(label: "Established", value: value)) }
+        if let y = openedYear { out.append(Fact(label: "Opened", value: String(y))) }
+        if let t = text(namedAfter) { out.append(Fact(label: "Named after", value: t)) }
+        if let t = text(nickname) { out.append(Fact(label: "Nickname", value: t)) }
+        if let t = text(motto) { out.append(Fact(label: "Motto", value: t)) }
+        if let t = text(architect) { out.append(Fact(label: "Architect", value: t)) }
+        if let t = text(architecturalStyle) { out.append(Fact(label: "Style", value: t)) }
+        if let m = heightMeters { out.append(Fact(label: "Height", value: meters(m))) }
+        if let f = floors { out.append(Fact(label: "Floors", value: String(f))) }
+        if let m = lengthMeters {
+            let value: String
+            if unit == .metric {
+                if m < 1000 { value = number(m, fractionDigits: 0) + " m" }
+                else { let km = m / 1000; value = number(km, fractionDigits: km < 10 ? 1 : 0) + " km" }
+            } else {
+                let ft = m * 3.28084
+                if ft < 5280 { value = number(ft, fractionDigits: 0) + " ft" }
+                else { let mi = m / 1609.344; value = number(mi, fractionDigits: mi < 10 ? 1 : 0) + " mi" }
+            }
+            out.append(Fact(label: "Length", value: value))
+        }
+        if let km2 = areaSquareKm, km2 >= 0.05 {
             let value = unit == .metric ? km2 : km2 * 0.386102
             let s = number(value, fractionDigits: value < 10 ? 1 : 0)
             out.append(Fact(label: "Area", value: s + (unit == .metric ? " km²" : " mi²")))
         }
-        if let m = elevationMeters {
-            let value = unit == .metric ? m : m * 3.28084
-            out.append(Fact(label: "Elevation", value: number(value, fractionDigits: 0) + (unit == .metric ? " m" : " ft")))
-        }
+        if let m = elevationMeters { out.append(Fact(label: "Elevation", value: meters(m))) }
+        if let m = prominenceMeters { out.append(Fact(label: "Prominence", value: meters(m))) }
+        if let t = text(highestPoint) { out.append(Fact(label: "Highest point", value: t)) }
+        if let m = text(managedBy) { out.append(Fact(label: "Managed by", value: m)) }
         if let v = annualVisitors { out.append(Fact(label: "Annual visitors", value: number(Double(v), fractionDigits: 0))) }
         if let y = unescoYear { out.append(Fact(label: "UNESCO World Heritage", value: String(y))) }
         if let a = text(address) { out.append(Fact(label: "Address", value: a)) }
         if let p = text(phone) { out.append(Fact(label: "Phone", value: p)) }
         if let e = text(email) { out.append(Fact(label: "Email", value: e)) }
         return out
+    }
+
+    /// "1832", "100 BC", "5th century", "5th century BC", "2nd millennium BC"; nil for year 0 (there is none).
+    static func yearText(_ year: Int, precision: String?) -> String? {
+        guard year != 0 else { return nil }
+        let bc = year < 0
+        let n = abs(year)
+        func ordinal(_ k: Int) -> String {
+            let tail = k % 100
+            if (11...13).contains(tail) { return "\(k)th" }
+            switch k % 10 {
+            case 1: return "\(k)st"
+            case 2: return "\(k)nd"
+            case 3: return "\(k)rd"
+            default: return "\(k)th"
+            }
+        }
+        let suffix = bc ? " BC" : ""
+        switch precision {
+        case "century": return ordinal((n + 99) / 100) + " century" + suffix
+        case "millennium": return ordinal((n + 999) / 1000) + " millennium" + suffix
+        default: return String(n) + suffix
+        }
     }
 
     /// The summary cut at the last sentence end that fits `maxCharacters`.

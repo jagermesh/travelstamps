@@ -1,0 +1,168 @@
+# Roampass art style ("Modern Explorer")
+
+Everything visual is **ours**: drawn in code (SwiftUI `Canvas` / `Shape`) or as our own vector/PNG assets. Never trace, recolor or imitate a specific copyrighted illustration: not National Park Passport stickers, NPS arrowhead or park logos, WPA poster originals, UNESCO emblem, or any park authority's branding. Our artwork is an interpretation, not an official representation or a photograph.
+
+## Mood
+
+A personal atlas and collection of travel postcards. Deep navy-graphite in dark appearance, cool light surfaces in light appearance, blue accents, and calm, crisp typography. Art is the hero: original AI-generated painterly landscape postcards with brush texture, atmospheric depth, region-appropriate natural tones, and generous negative space. The native vector fallback uses flat, layered shapes without gradients or noisy outlines. Neither source dims artwork for unvisited places.
+
+## Palette
+
+All UI and native drawing colors are tokens in `Theme.swift`; never hard-code hex elsewhere in code. UI colors adapt to light and dark appearance. Primary UI text on canvas and surface and secondary UI text maintain accessible contrast. The native artwork and paper swatches are fixed; the round Passport stamps keep the same six ink families in both appearances, with lighter values on midnight paper. The generated PNG illustrations retain their original colors.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `canvas` | #EEF2F8 | #0A1018 | background |
+| `surface` | #FFFFFF | #141D2A | cards, rows |
+| `ink` | #0E1B33 | #EEF3FA | primary text |
+| `slate` | #4B5C73 | #9FAEC4 | secondary text |
+| `line` | #D6DEEA | #263449 | dividers, tracks |
+| `accent` / `forest` | #2B6CB0 | #8CCBFF | app accent, actions (blue in both themes) |
+| `actionFill` | #1F4E8C | #1F4E8C | solid fills for primary buttons, selected chips, the Map card capsule and the shared Visited badge (0.96 opacity on art); white text (8.3:1). |
+| `mapVisited` | #5AB0FF | #5AB0FF | visited map markers (22 pt pin with a white ring and check) and the Map legend swatch; brighter than `accent` for contrast on the dark map. Unvisited places are 8 pt `slate` dots |
+| `dangerFill` | #B03B3B | #B03B3B | removal confirmations (visit chip prompt, place-page bar); white text |
+| `chipScrim` | #0A1429 at 50% | clear | darkening over the frosted "Mark as visited" chip in light mode, so its white label is legible on pale art |
+| `cardScrim` | #F5F8FC | #0A0F1A | Dark-mode plate veil (ink, slate text) and the fill of the small label capsules; light mode uses a bottom band of `ink` with white text instead |
+| `bannerSurface`, `bannerBlue`, `bannerGold` | fixed | fixed | milestone banner surface, ring and icon tints |
+| `groupNational` | #355C8C text, #3F6C9E fill (white on it) | #9DBBDC | National parks, symbol `tree` (muted blue) |
+| `groupNature` | #2F7391 text, #3E86A6 fill (white on it) | #8EC3DB | Nature reserves, `pawprint` (steel blue) |
+| `groupRegional` | #62568A text, #6E6296 fill (white on it) | #B8AED8 | State and regional parks, `tent` (muted violet) |
+| `groupLandmark` | #7A6A55 text, #8C7B65 fill (white on it) | #D2C3A8 | Landmarks, `mappin.and.ellipse` (stone) |
+| `groupWorldHeritage` | #4C5BAE | #A9B4F0 | UNESCO World Heritage (interest group, raw value `unesco`; plain words only, no UNESCO emblem), `globe.europe.africa` (indigo); also the colour of the `firsts.worldHeritage` badge |
+| `groupHistoric` | #84507F | #D3A6CE | Historic sites, `building.columns` (mauve) |
+| | | | The five base group colours (and the collection tokens such as `groupWorldHeritage`) are used by the Journey rings, Explore rows and chips; no green, amber or red. |
+| `danger` / `coral` | #9E4946 | #FF9E9A | errors and destructive actions only; never a group colour |
+| `paper` / `paperInk` / `paperSlate` / `paperLine` | #E8EFEB / #243F35 / #516C60 / #BACBC0 | same | passport pages and stamp background |
+| `art*` | natural fixed palette | same | native fallback artwork |
+
+The native fallback `art*` colors are organized into natural families: blue-green sky, distant fog, deep pine, water, mountains, moss, sandstone, clay, and sun. Use a few complementary tones per scene, not random category colors. White die-cut borders and white snow are fixed.
+
+The standalone passport design kit uses additional fixed swatches in `Theme.swift`:
+
+| Paper tone | Ground | Engraved linework | Suggested text / custom stamp ink |
+| --- | --- | --- | --- |
+| Cream | #F3EBD7 | #998365 | #544733 |
+| Pale blue | #E1EAF0 | #768EA4 | #334F66 |
+| Midnight blue | #263B54 | #809EB8 | #CFDFEF |
+
+The cover uses deep blue-green leather (#203A42), shaded blue-green edges and warm gold foil (#D1B477). The paper linework is translucent so the collected content remains dominant.
+
+## Home, Explore, and cards
+
+Journey begins with compact statistics and the shared Home / Global switcher; Explore's suggested places use the same single-column `PlaceList` as the other lists. Every place card uses the entire available content width with a 16:9 landscape illustration, then category, place name and country; visits have a compact checkmark badge and date. Unvisited artwork is just as beautiful; there is no empty silhouette or “Not yet” badge. The detail page starts with full-bleed postcard art, then place details and the collected sticker. Earned stamps live in the Stamps segment of Progress, not on the postcard or detail.
+
+## Postcards and stickers
+
+- The full-bleed postcard and die-cut sticker first use optimized, bundled copies of our original AI-generated PNG artwork from `Art/places/wd_Q<id>.png`, matched by stable place ID (including known aliases). When no named illustration is present, use the generic painterly artwork collection by art category and climate (see below); `PlaceIllustration` is the native vector fallback.
+- The named master collection (see `Art/places`; 986 PNGs today: 982 numeric place ids plus 4 seasonal variants) consists of individually generated PNG compositions, including US and Canadian parks and worldwide landmarks. Named artwork is registered by stable place ID, including known aliases. Other places use deterministic generic illustrations or the native fallback. Generic and procedural artwork are stylized interpretations, not assertions of an actual vista.
+- The native scene primitives are normalized paths and fills; composition includes sky, distant landscape, a recognizable focal element, foreground, and one accent (sun, moon, bird). Bundled illustrations are aspect-filled, downsampled and cached at display resolution, with the original PNGs retained for future printing. Both sources work without device networking.
+- Die-cut shapes: circle, rounded square, shield, arch-top, arrowhead-free pennant. No NPS arrowhead. A white border separates the sticker silhouette from the artwork. No text or visit badge is part of the illustration.
+- These assets can be reused for a future print service; no print export, print ordering, or purchases are offered today.
+
+## Generic painterly postcard collection
+
+The original generated postcard collection now extends beyond the 64 named US national parks. Generic images illustrate a biome and approximate latitude band, not a particular park or landmark. They must not contain place names, copies of specific copyrighted illustrations, text, borders, logos, or official emblems. Maintain the same painterly travel-postcard grammar as the named PNG collection: 16:9 landscape compositions, region-appropriate vegetation and landforms, atmospheric perspective, varied seasons, lighting, and focal subjects. Each source PNG is 1672 × 941 pixels.
+
+Generic source images live in `Art/generic/` and use `<biome>_<climate>_<NN>.png` (e.g. `forest_boreal_01.png`). The registry `Art/generic/generic.json` is a JSON array of objects with exactly `biome`, `climate`, and `file` string keys; `file` is the PNG basename, not a path. Only actual existing images belong in the registry. Keep entries and filenames unique, with stable names, and use Core `Biome` raw values as art categories, plus art-only category keys from the design briefs (including `skyscraper` and round 3 categories). These keys do not add Core biomes; subtype mapping is separate application integration.
+
+Climate keys are defined by absolute latitude in degrees, identically in both hemispheres:
+
+| Key | Absolute latitude |
+| --- | --- |
+| `polar` | > 66° |
+| `boreal` | 55°–66° inclusive |
+| `temperate` | 35° to less than 55° |
+| `subtropical` | 23° to less than 35° |
+| `tropical` | Less than 23° |
+
+Aurora is reserved for a few polar variants only. All boreal and warmer generic artwork uses ordinary skies; aurora is present only in `forest_polar_02.png` and `glacier_polar_03.png` after the full visual audit of 322 registry entries on 2026-12-14.
+
+The offline selection order is named place-ID artwork (including known aliases), exact art-category and climate group, closest climate group in the same art category, and finally the existing native vector fallback when no usable generic group exists. Select among a group's variants deterministically by stable place ID, not random per render. Both postcards and die-cut stickers share the choice. The art-only skyscraper category is intended for selection by the catalog subtype, before the general biome category; its selector is part of the separate application integration work. The asset registry itself does not select artwork.
+
+The generic artwork registry comprises 443 distinct variants in 141 art-category/climate groups:
+
+| Art category | Polar | Boreal | Temperate | Subtropical | Tropical |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| airport | – | 2 | 3 | 2 | 2 |
+| beach | – | 1 | 3 | 3 | 4 |
+| canyon | – | – | 3 | 3 | 2 |
+| capital | – | 2 | 4 | 3 | 3 |
+| cave | – | – | 3 | 2 | 2 |
+| city | – | – | 3 | 2 | – |
+| coast | – | 8 | 10 | 3 | 8 |
+| desert | – | – | 2 | 3 | – |
+| forest | 2 | 10 | 14 | 11 | 11 |
+| glacier | 3 | – | – | – | – |
+| historic | – | 3 | 9 | 5 | 3 |
+| lake | 3 | 6 | 10 | 6 | 6 |
+| metropolis | – | 1 | 4 | 3 | 3 |
+| monument | – | 3 | 6 | 3 | 3 |
+| mountain | 2 | 8 | 10 | 3 | 3 |
+| plains | – | – | 3 | – | 3 |
+| sacred | – | 1 | 3 | 3 | 2 |
+| ski | 1 | 3 | 3 | 1 | – |
+| skyscraper | – | 2 | 3 | 3 | 3 |
+| volcano | – | – | – | – | 3 |
+| wetland | – | – | 3 | 3 | 3 |
+| themepark | – | – | 3 | 2 | 1 |
+| zoo | – | – | 3 | 2 | 2 |
+| garden | – | – | 3 | 2 | 1 |
+| divesite | – | – | 1 | 2 | 3 |
+| cavern | – | – | 2 | 2 | 1 |
+| peak | 1 | 3 | 3 | 2 | 2 |
+| statepark | – | 2 | 3 | 2 | – |
+| lighthouse | – | 2 | 3 | 2 | 1 |
+| castle | – | 2 | 3 | 2 | – |
+| bridge | – | 2 | 3 | 2 | 2 |
+| ruins | – | 1 | 2 | 3 | 2 |
+| temple | – | – | 2 | 2 | 2 |
+| tower | – | 1 | 2 | 2 | – |
+| cathedral | – | 1 | 3 | – | – |
+| mosque | – | – | 1 | 2 | – |
+| gate | – | – | 2 | 1 | – |
+| museum | 1 | 3 | 5 | 3 | 3 |
+| waterfall | 1 | 3 | 4 | 2 | 4 |
+| historictown | – | 3 | 3 | 3 | – |
+| culturallandscape | – | 3 | 3 | 3 | – |
+| industrial | – | 3 | 3 | 3 | – |
+| **Total** | **14** | **79** | **156** | **106** | **88** |
+
+Fourteen waterfall variants cover five climate bands, with dedicated waterfall art pending the subtype selector integration. Coastal variants include both sandy and rocky shorelines; temperate canyon variants include a waterfall and a river valley. The 11 skyscraper variants cover boreal, temperate, subtropical and tropical settings. Neutral modern city scenes (tree-lined residential street, waterfront bridge and urban park) now occupy `city_temperate_01–03.png`; the former European-style city originals are preserved byte-for-byte as `historic_temperate_07–09.png`. The registry is the source of truth for actual asset counts.
+
+Production queue metadata is kept separately in `Art/generic-plan.json`, `Art/landmarks-plan.json`, `Art/canada-parks-plan.json`, `Art/art-round-3-plan.json`, `Art/art-round-4-plan.json`, `Art/art-round-5-plan.json`, `Art/art-us-cities-plan.json`, `Art/art-top-places-plan.json`, `Art/art-mountains-plan.json`, `Art/art-audit-priority-plan.json`, `Art/art-museums-lakes-plan.json`, `Art/art-natural-world-plan.json` and `Art/art-us-airports-followup-plan.json`; only actual verified PNG masters belong in the generic registry.
+
+## Stamps
+
+- Collected visit stamps in the Stamps segment of Progress use one original round design, `VisaStamp`, with two fine concentric rings and optional small dot or star accents. Transparent ink sits directly on cream, sepia-leaning engraved passport paper, or midnight paper in dark appearance.
+- The upper name follows a left-to-right arc of up to 220°. Fixed-size bold type fits using measured glyph advances, down to 60% of its starting size; when necessary, common descriptive phrases are shortened and the label is capped at 34 characters including an ellipsis. The lower arc reads region and country left to right (upright), reducing its type and dropping the country if needed.
+- The date is centered in tracked monospaced capitals (`JUN 09 2022`) with an optional original monochrome engraving beneath. An undated stamp uses a larger engraving instead. Original single-color path engravings follow the specific place subtype where defined: bridges, castles, lighthouses, monuments, towers, skyscrapers, cities, capitals, ruins, temples, cathedrals/basilicas, mosques, sacred sites (faith-neutral), gates, airports, beaches, ski resorts, dive sites, zoos, gardens, theme parks and generic landmarks/attractions. Mountains, caves, rivers, waterfalls and islands use their matching landscape symbols; protected areas, mixed heritage sites and unrecognized subtypes retain their biome engraving. Eighteen original named engravings take precedence by stable place ID: Statue of Liberty, Eiffel Tower, Big Ben, Taj Mahal, the Giza pyramids, Sydney Opera House, Sagrada Família, Leaning Tower of Pisa, Notre-Dame de Paris, Christ the Redeemer, Great Wall, Stonehenge, Petra, Angkor Wat, Great Sphinx, Burj Khalifa, Kyiv and Kharkiv. All other places retain their subtype or biome engraving. The same selector serves the collected and newly pressed stamp; never use a real park seal, emblem or logo.
+- Six country-stable ink families (blue, graphite, pine, violet, wine, ochre) have corresponding light and dark paper swatches in `Theme.swift`. Small deterministic variations in rotation and position, pinprick-sized ink wear and a lightly faded edge give the impression character.
+- **Icon accent.** Ring, accents and lettering keep the country ink; only the central engraving takes a category accent from seven calm vintage inks (`VisaStampAccent`, mapping in `VisaStampSymbol.accent`, colours in `Theme.visaAccent`; no red, coral or amber). Light values sit on cream (contrast 5.2:1 or better), dark values on midnight paper (6.2:1 or better), both appearances use the same families:
+
+| Accent | Light / dark | Symbols |
+| --- | --- | --- |
+| moss | #3A6B2C / #A9D08F | forest, garden, zoo (forests, parks) |
+| olive | #6B6128 / #D2C98C | desert, plains, canyon, beach |
+| slate | #4A6078 / #B4C7DB | mountain, glacier, volcano, cave, ski |
+| teal | #1F6B73 / #91D0D4 | coast, lake, river, waterfall, island, wetland, dive, lighthouse |
+| indigo | #34417F / #B3BDEC | city, capital, skyscraper, tower, bridge, airport, gate, theme park, Statue of Liberty, Eiffel Tower, Big Ben, Sydney Opera House, Burj Khalifa, Kyiv, Kharkiv |
+| plum | #6A4377 / #D6B8E4 | temple, cathedral, mosque, sacred site, Taj Mahal, Sagrada Familia, Notre-Dame, Christ the Redeemer, Angkor Wat |
+| umber | #6A5236 / #D8BE9C | historic, monument, castle, ruins, landmark, Giza, Pisa, Great Wall, Stonehenge, Petra, Sphinx |
+
+  Protected areas and unrecognized subtypes use their biome engraving and therefore that symbol's accent (unknown biome falls back to plains, olive). A new symbol must be added to the `accent` switch (it is exhaustive).
+- Country pages show up to six stamps in two columns, sized at 160 pt (200 pt on larger pages) and proportionally fitted only when the available slot is smaller. Stamp lettering is not independently affected by Dynamic Type. Tapping an impression opens the place detail; the accessibility name retains the full place name and visit date or unknown-date state.
+- Twelve example impressions in each theme are available as Xcode previews and in [the light proof](../Art/passport/visa-stamps-light.png) and [the dark proof](../Art/passport/visa-stamps-dark.png). The proof dates are illustrative.
+
+## Postcard art
+
+`Roampass/UI/PostcardArt.swift` holds the pure postcard drawings (plain values in, a fixed 1000 pt wide layout out; no dependency on the screen or the catalog). The postcard is the front only, shared as an image: no note, no back side, no stamp, no PDF. Two styles, `PostcardArtStyle.gallery` (the default) and `.panorama`. Fonts are iOS system faces only (no bundled fonts, so ImageRenderer matches the preview on every device).
+
+- **Gallery** (white mat, caption below; 1000 pt wide, 40 pt mat, 920 x 600 picture, caption area of about 130 to 190 pt that grows with the title): the name bottom-left in small tracked **Avenir Next** DemiBold capitals (32 pt, up to three lines) with the muted type line under it; the location ("Region, Country", muted tracked capitals, up to two lines) right-aligned at the right of the caption with the visit date ABOVE it: the date slot is always reserved (the line is invisible when "Include date" is off), so toggling the date moves nothing, and the caption height is at least 30 + 90 + 30 pt, never dependent on the date. The Roampass wordmark is a quiet watermark in the bottom-right corner of the picture itself (18% of the picture width, inset 3%, 65% opacity, a very soft shadow): cream by default, dark when `darkWatermark` is set for a light corner. No other text sits on the picture.
+- **Panorama** (full-bleed 3:2 picture, 1000 x 667): a frosted-glass plate in the top-right corner, 28 pt from the edges. The plate hugs its text (widest line plus 28 pt padding each side, 600 pt at most: 60% of the picture) and is never taller than 30% of the picture. The name is always one line: it widens the plate, and only when 600 pt is not enough does it shrink to a floor of 60% of its size and then truncate with an ellipsis; `PostcardText.fitTitle` is not used for the name here. The location line may wrap to two lines; if the plate would exceed 30% of the picture height every size scales down together. The glass is drawn from the picture itself (so it renders the same offscreen): a copy of the picture, blurred with radius 18, clipped to the plate (10 pt corners), under a tint of the plate fill at 28 to 46% and a hairline in the accent colour; the picture stays clearly recognisable through it. All text is right-aligned with a soft shadow in the plate tone: small wordmark, the name in tracked **Palatino** capitals (30 pt), the type line, the location in bold accent capitals and, when asked, the date in a small quiet line under the location. The plate scale `k` always counts the date line, so the wordmark (130 pt wide at k = 1), the name and the other lines keep their size when the date is toggled; the plate is anchored at the top-right corner and only grows downward by the date line (and leftward if the date were the widest line).
+- **Plate colours** come from the picture region under the plate (see "Postcard palette"): `PostcardArtPlateStyle` carries the tint colour, tint opacity, name ink and the location accent; the hairline is the accent at 35%. `.paperDefault` (paperWarm at 0.46) is the fallback when the region was not sampled. Gallery needs no adaptive colour: its caption sits on white paper in navy and muted grey.
+- **Date**: only when the visit date is known and "Include date" is on; otherwise `date` is nil and nothing is drawn. The postcard exists for visited and unvisited places alike.
+- **Location line**: "<region>, <country>" (for example "California, United States"); several countries are joined with " · "; when the region equals the country name or is empty only the country is shown.
+
+### Postcard palette (plate colours from the picture)
+
+Input: statistics of the region under the Panorama plate, the right 44% x top 30% of the picture as it is drawn (aspect-filled to 3:2: crop the image to 3:2 around its centre first, then take x from 56% to 100% and y from 0 to 30% of that crop), drawn into a 16 x 16 sRGB bitmap context (medium interpolation), 256 pixels. `mean`, `p10`, `p90` are WCAG relative luminance (sRGB linearised, 0.2126 R + 0.7152 G + 0.0722 B) of the pixels (sorted: p10 is index 25, p90 index 230); `hue` (0..<360) and `saturation` (0...1, HSV) belong to the mean colour (average of the 256 sRGB values).

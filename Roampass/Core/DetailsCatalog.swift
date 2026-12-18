@@ -156,9 +156,9 @@ public struct DetailsCatalog: Sendable {
         if let w = d.website, !isWebURL(w) { return "website" }
         if let w = d.wikipediaURL, !isWebURL(w) { return "wikipediaURL" }
         if let e = d.email, !isEmail(e) { return "email" }
-        for (key, year) in [("inceptionYear", d.inceptionYear), ("unescoYear", d.unescoYear)] {
-            if let y = year, !(1000...2100).contains(y) { return key }
-        }
+        // An inception year may be BCE (negative) or early; there is no year 0.
+        if let y = d.inceptionYear, y == 0 || y > 2100 { return "inceptionYear" }
+        if let y = d.unescoYear, !(1000...2100).contains(y) { return "unescoYear" }
         if let a = d.areaSquareKm, !(a >= 0) { return "areaSquareKm" }
         if let v = d.annualVisitors, v < 0 { return "annualVisitors" }
         if let e = d.elevationMeters, !(e >= -500 && e <= 9000) { return "elevationMeters" }

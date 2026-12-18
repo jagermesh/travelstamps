@@ -60,18 +60,62 @@ struct GenericArtChoice: Equatable, Sendable {
         "cultural_landscape": "culturallandscape", "industrial_heritage": "industrial",
         "marine_protected_area": "marineprotectedarea", "national_forest": "nationalforest", "national_monument": "nationalmonument",
         "national_preserve": "nationalpreserve", "national_seashore": "nationalseashore", "nature_park": "naturepark",
-        "nature_reserve": "naturereserve", "wilderness": "wilderness", "wildlife_refuge": "wildliferefuge",
+        "nature_reserve": "naturereserve", "wilderness": "wilderness", "wildlife_refuge": "wildliferefuge", "national_park": "nationalpark",
     ]
+
+
+    /// Style regions of the generic city art (owner decision 2026-12-18): the first country code of a `city` place selects one of ten
+    /// categories, because typical city scenery depends on the country. Files are `<category>_<climate>_<NN>`; a region without a file in
+    /// the bundle falls back to `metropolis`. ISO 3166 alpha-2, upper case; every code is in exactly one group. Borderline choices:
+    /// Cyprus, Slovenia and Greenland (Danish) go with west Europe; Turkey, the Central Asian republics, Sudan, Mauritania and Western
+    /// Sahara go with MENA; Djibouti, Somalia and Eritrea with Africa; North America is only US and CA, so Bermuda, the Falklands,
+    /// Saint-Pierre and Miquelon and every Caribbean territory go with Latin America; Hawaii-style US territories (GU, MP, AS) with Oceania.
+    static let cityRegionCategories: [String: Set<String>] = [
+        "citywesteurope": ["AD", "AT", "AX", "BE", "CH", "CY", "DE", "DK", "ES", "FI", "FO", "FR", "GB", "GG", "GI", "GL", "GR", "HR", "IE", "IM",
+                           "IS", "IT", "JE", "LI", "LU", "MC", "MT", "NL", "NO", "PT", "SE", "SI", "SJ", "SM", "VA"],
+        "cityeasteurope": ["AL", "AM", "AZ", "BA", "BG", "BY", "CZ", "EE", "GE", "HU", "LT", "LV", "MD", "ME", "MK", "PL", "RO", "RS", "RU", "SK",
+                           "UA", "XK"],
+        "citynamerica": ["CA", "US"],
+        "citylatam": ["AG", "AI", "AR", "AW", "BB", "BL", "BM", "BO", "BQ", "BR", "BS", "BZ", "CL", "CO", "CR", "CU", "CW", "DM", "DO", "EC", "FK",
+                      "GD", "GF", "GP", "GS", "GT", "GY", "HN", "HT", "JM", "KN", "KY", "LC", "MF", "MQ", "MS", "MX", "NI", "PA", "PE", "PM", "PR",
+                      "PY", "SR", "SV", "SX", "TC", "TT", "UY", "VC", "VE", "VG", "VI"],
+        "cityeastasia": ["CN", "HK", "JP", "KP", "KR", "MN", "MO", "TW"],
+        "citysoutheastasia": ["BN", "ID", "KH", "LA", "MM", "MY", "PH", "SG", "TH", "TL", "VN"],
+        "citysouthasia": ["BD", "BT", "IN", "LK", "MV", "NP", "PK"],
+        "citymena": ["AE", "AF", "BH", "DZ", "EG", "EH", "IL", "IQ", "IR", "JO", "KG", "KW", "KZ", "LB", "LY", "MA", "MR", "OM", "PS", "QA", "SA",
+                     "SD", "SY", "TJ", "TM", "TN", "TR", "UZ", "YE"],
+        "cityafrica": ["AO", "BF", "BI", "BJ", "BW", "CD", "CF", "CG", "CI", "CM", "CV", "DJ", "ER", "ET", "GA", "GH", "GM", "GN", "GQ", "GW", "KE",
+                       "KM", "LR", "LS", "MG", "ML", "MU", "MW", "MZ", "NA", "NE", "NG", "RE", "RW", "SC", "SH", "SL", "SN", "SO", "SS", "ST", "SZ",
+                       "TD", "TG", "TZ", "UG", "YT", "ZA", "ZM", "ZW"],
+        "cityoceania": ["AS", "AU", "CC", "CK", "CX", "FJ", "FM", "GU", "KI", "MH", "MP", "NC", "NF", "NR", "NU", "NZ", "PF", "PG", "PN", "PW", "SB",
+                        "TK", "TO", "TV", "VU", "WF", "WS"],
+    ]
+
+    private static let cityRegionByCountry: [String: String] = {
+        var out: [String: String] = [:]
+        for (category, codes) in cityRegionCategories { for code in codes { out[code] = category } }
+        return out
+    }()
+
+    /// The region category of a country code (exact, case-sensitive), or nil when the country is in no group.
+    static func cityCategory(forCountry code: String) -> String? { cityRegionByCountry[code] }
 
     /// The art category a subtype selects, or nil when the subtype has none (the biome is used then).
     static func category(forSubtype subtype: String) -> String? { subtypeCategories[subtype] }
 
     /// Every art category the app can select: the biome categories and the subtype ones.
-    static var knownCategories: Set<String> { Set(categories.values).union(subtypeCategories.values) }
+    static var knownCategories: Set<String> {
+        Set(categories.values).union(subtypeCategories.values).union(cityRegionCategories.keys)
+    }
 
     /// A mapped subtype uses its own art category (with the place's climate) when `available` has at least one non-empty
     /// entry in it; otherwise, and for every other subtype, the biome's category decides.
     static func pick(for place: Place, available: [String: [Int]]) -> GenericArtChoice? {
+        // A city takes its art from the style region of its first country when the bundle has files for it (else `metropolis`, as before).
+        if place.subtype == "city", let region = place.countryCodes.first.flatMap(cityCategory(forCountry:)),
+           let choice = pick(category: region, climate: place.climate, placeID: place.id, available: available) {
+            return choice
+        }
         if let category = subtypeCategories[place.subtype],
            let choice = pick(category: category, climate: place.climate, placeID: place.id, available: available) {
             return choice

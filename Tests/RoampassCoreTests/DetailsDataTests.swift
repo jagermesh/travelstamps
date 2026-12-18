@@ -32,7 +32,7 @@ struct DetailsDataTests {
 
     // MARK: file and structure
 
-    /// Replaces fileExistsAndIsUnder15MB (the 15 MiB limit was for details.json). Measured 17,514,496 bytes (page_size 8192, 20,508 rows);
+    /// Replaces fileExistsAndIsUnder15MB (the 15 MiB limit was for details.json). Measured 19,013,632 bytes (page_size 8192, 21,312 rows, with the fun-facts fields);
     /// the bounds leave room for the catalog to grow or shrink by about a third.
     @Test func sqliteFileExistsAndHasAReasonableSize() throws {
         let attrs = try FileManager.default.attributesOfItem(atPath: Self.sqliteURL.path)
@@ -90,12 +90,12 @@ struct DetailsDataTests {
 
     @Test func atLeast1500RecordsHaveInceptionYear() throws {
         let n = try Self.records().values.filter { $0.inceptionYear != nil }.count
-        #expect(n >= 1500, "inceptionYear = \(n)")
+        #expect(n >= 12_000, "inceptionYear = \(n)")   // measured 12,256 (Wikidata inception, BCE and coarse years included)
     }
 
     @Test func atLeast1000RecordsHaveArea() throws {
         let n = try Self.records().values.filter { $0.areaSquareKm != nil }.count
-        #expect(n >= 1000, "areaSquareKm = \(n)")
+        #expect(n >= 10_000, "areaSquareKm = \(n)")   // measured 10,471 with 1000 or more; areas under 0.05 km² are not stored
     }
 
     // MARK: attribution
@@ -119,6 +119,115 @@ struct DetailsDataTests {
             return !d.sources.contains { $0.name == "Wikidata" && $0.license == "CC0 1.0" }
         }.map(\.key)
         #expect(bad.isEmpty, "missing Wikidata attribution (\(bad.count)): \(bad.sorted().prefix(8))")
+    }
+
+    // MARK: fun facts
+
+    private static func newFieldNames(_ d: PlaceDetails) -> [String] {
+        var out: [String] = []
+        if d.population != nil { out.append("population") }
+        if d.populationYear != nil { out.append("populationYear") }
+        if d.inceptionPrecision != nil { out.append("inceptionPrecision") }
+        if d.openedYear != nil { out.append("openedYear") }
+        if d.namedAfter != nil { out.append("namedAfter") }
+        if d.architect != nil { out.append("architect") }
+        if d.architecturalStyle != nil { out.append("architecturalStyle") }
+        if d.heightMeters != nil { out.append("heightMeters") }
+        if d.floors != nil { out.append("floors") }
+        if d.lengthMeters != nil { out.append("lengthMeters") }
+        if d.highestPoint != nil { out.append("highestPoint") }
+        if d.prominenceMeters != nil { out.append("prominenceMeters") }
+        if d.nickname != nil { out.append("nickname") }
+        if d.motto != nil { out.append("motto") }
+        return out
+    }
+
+    /// Records with a value per new field, measured 2026-12 (population 3,963, namedAfter 2,314, openedYear 1,410, architect 921, architecturalStyle 756,
+    /// heightMeters 661, highestPoint 248, inceptionPrecision 232, prominenceMeters 188, lengthMeters 129, motto 95, floors 86, nickname 70);
+    /// the bands leave room of about a quarter for data refreshes.
+    @Test func everyFunFactFieldHasTheExpectedCoverage() throws {
+        let all = try Self.records().values
+        let bands: [(String, (PlaceDetails) -> Bool, ClosedRange<Int>)] = [
+            ("population", { $0.population != nil }, 3_000...4_900), ("namedAfter", { $0.namedAfter != nil }, 1_750...2_900),
+            ("openedYear", { $0.openedYear != nil }, 1_050...1_800), ("architect", { $0.architect != nil }, 690...1_150),
+            ("architecturalStyle", { $0.architecturalStyle != nil }, 570...950), ("heightMeters", { $0.heightMeters != nil }, 500...830),
+            ("highestPoint", { $0.highestPoint != nil }, 185...310), ("inceptionPrecision", { $0.inceptionPrecision != nil }, 175...290),
+            ("prominenceMeters", { $0.prominenceMeters != nil }, 140...235), ("lengthMeters", { $0.lengthMeters != nil }, 95...165),
+            ("motto", { $0.motto != nil }, 70...120), ("floors", { $0.floors != nil }, 65...110), ("nickname", { $0.nickname != nil }, 50...90),
+        ]
+        for (name, has, band) in bands {
+            let n = all.filter(has).count
+            #expect(band.contains(n), "\(name) = \(n), expected \(band)")
+        }
+    }
+
+    @Test func everyPopulationHasItsYearAndTheOtherWayRound() throws {
+        let bad = try Self.records().filter { _, d in (d.population == nil) != (d.populationYear == nil) }.map(\.key)
+        #expect(bad.isEmpty, "population / populationYear mismatch (\(bad.count)): \(bad.sorted().prefix(8))")
+    }
+
+    @Test func populationAndYearsAreSane() throws {
+        let year = Calendar.current.component(.year, from: Date())
+        for (id, d) in try Self.records() {
+            if let p = d.population { #expect(p > 0 && p < 100_000_000, "\(id) population \(p)") }
+            if let y = d.populationYear { #expect((1800...year).contains(y), "\(id) populationYear \(y)") }
+            if let y = d.openedYear { #expect((1...year).contains(y), "\(id) openedYear \(y)") }
+            if let p = d.inceptionPrecision { #expect(p == "century" || p == "millennium", "\(id) precision \(p)") }
+        }
+    }
+
+    @Test func inceptionYearsReachBackToBCE() throws {
+        let years = try Self.records().values.compactMap(\.inceptionYear)
+        let negative = years.filter { $0 < 0 }.count
+        #expect((100...170).contains(negative), "negative inceptionYear = \(negative)")   // measured 133
+        #expect(!years.contains(0), "there is no year 0")
+        #expect(years.allSatisfy { $0 <= Calendar.current.component(.year, from: Date()) })
+    }
+
+    @Test func aCoarsePrecisionComesWithAYear() throws {
+        let bad = try Self.records().filter { _, d in d.inceptionPrecision != nil && d.inceptionYear == nil }.map(\.key)
+        #expect(bad.isEmpty, "precision without a year: \(bad.sorted().prefix(8))")
+    }
+
+    @Test func everyRecordWithAFunFactListsWikidataAsASource() throws {
+        let bad = try Self.records().filter { _, d in
+            !Self.newFieldNames(d).isEmpty && !d.sources.contains { $0.name == "Wikidata" && $0.license == "CC0 1.0" }
+        }.map(\.key)
+        #expect(bad.isEmpty, "fun facts without a Wikidata source (\(bad.count)): \(bad.sorted().prefix(8))")
+    }
+
+    @Test func funFactTextsAreCleanAndNicknamesAndMottosAreShort() throws {
+        for (id, d) in try Self.records() {
+            for (name, text) in [("namedAfter", d.namedAfter), ("architect", d.architect), ("architecturalStyle", d.architecturalStyle),
+                                 ("highestPoint", d.highestPoint), ("nickname", d.nickname), ("motto", d.motto)] {
+                guard let text else { continue }
+                #expect(text == text.trimmingCharacters(in: .whitespacesAndNewlines) && !text.isEmpty, "\(id) \(name) '\(text)'")
+                #expect(!text.contains("\n"), "\(id) \(name) has a line break")
+            }
+            if let n = d.nickname { #expect(n.count <= 80, "\(id) nickname has \(n.count) characters") }
+            if let m = d.motto { #expect(m.count <= 80, "\(id) motto has \(m.count) characters") }
+        }
+    }
+
+    @Test func noStoredAreaIsTiny() throws {
+        let bad = try Self.records().filter { _, d in (d.areaSquareKm ?? 1) < 0.05 }.map(\.key)
+        #expect(bad.isEmpty, "areas under 0.05 km² must be dropped (\(bad.count)): \(bad.sorted().prefix(8))")
+    }
+
+    @Test func thePisaAndNeuschwansteinAreasAreGoneAndTheirOtherFactsStay() throws {
+        let records = try Self.records()
+        for id in ["wd:Q39054", "wd:Q4152"] {
+            let d = try #require(records[id], "\(id)")
+            #expect(d.areaSquareKm == nil, "\(id)")
+            #expect(d.heightMeters != nil, "\(id) height")
+        }
+    }
+
+    @Test func everyRecordWithDisplayableDataShowsAtLeastOneRowInBothUnits() throws {
+        for (id, d) in try Self.records() where !Self.newFieldNames(d).isEmpty && d.population != nil {
+            #expect(d.facts(unit: .metric).contains { $0.label == "Population" }, "\(id)")
+            #expect(d.facts(unit: .imperial).contains { $0.label == "Population" }, "\(id)")
+        }
     }
 
     // MARK: summary text

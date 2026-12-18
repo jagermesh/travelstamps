@@ -121,7 +121,8 @@ enum DetailsFixtures {
     }
 
     @Test func yearBoundaries() {
-        for key in ["inceptionYear", "unescoYear"] {
+        // inceptionYear has its own range now (BCE and early years are valid): see DetailsFunFactsTests.
+        for key in ["unescoYear"] {
             #expect(rejects("\"\(key)\":999"), "\(key)")
             #expect(rejects("\"\(key)\":2101"), "\(key)")
             #expect(accepts("\"\(key)\":1000"), "\(key)")
@@ -168,10 +169,11 @@ enum DetailsFixtures {
         #expect(d.hasContent == false)
     }
 
+    // 2101 is the bad year: 5 became valid when early and BCE years were allowed.
     @Test func oneBadRecordFailsWholeCatalog() {
         let data = Data("""
         {"details":{"wd:Q1":{"inceptionYear":1900,"sources":[]},
-        "wd:Q2":{"inceptionYear":5,"sources":[]}}}
+        "wd:Q2":{"inceptionYear":2101,"sources":[]}}}
         """.utf8)
         #expect(throws: DetailsError.self) { _ = try DetailsCatalog.decode(from: data) }
     }

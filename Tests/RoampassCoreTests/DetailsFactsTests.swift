@@ -19,7 +19,8 @@ import Testing
         "elevationMeters":4000,"areaSquareKm":1234,"managedBy":"NPS","inceptionYear":1890
         """)
         let labels = d.facts(unit: .metric).map(\.label)
-        #expect(labels == ["Established", "Managed by", "Area", "Elevation", "Annual visitors",
+        // Fun-facts order (Area and Elevation now come before Managed by); the full order is pinned in DetailsFunFactsTests.
+        #expect(labels == ["Established", "Area", "Elevation", "Managed by", "Annual visitors",
                            "UNESCO World Heritage", "Address", "Phone", "Email"])
     }
 
