@@ -1,0 +1,9 @@
+badgeatlas
+stampitall
+MarkedThere
+VistoPass
+SvitPass
+scenicstamp
+roamstamp
+keepplaces
+keeptrails

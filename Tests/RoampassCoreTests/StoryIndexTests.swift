@@ -70,6 +70,12 @@ struct StoryIndexTests {
         for other in ["wd:q1", "WD:Q1", " wd:Q1", "wd:Q1 ", "Q1", "wd:Q10", "wd:Q"] { #expect(i.stories(for: other).isEmpty, "'\(other)'") }
     }
 
+    @Test func placeIdsAreSortedAscendingWhateverTheFileOrder() {
+        let i = Self.index(Self.file([Self.place("wd:Q9", [Self.entry(url: "https://x.example/9")]), Self.place("wd:Q2", [Self.entry(url: "https://x.example/2")]),
+                                      Self.place("wd:Q10", [Self.entry(url: "https://x.example/10")]), Self.place("wd:Q1", [Self.entry(url: "https://x.example/1")])].joined(separator: ",")))
+        #expect(i.placeIDs == ["wd:Q1", "wd:Q10", "wd:Q2", "wd:Q9"], "plain string order, not numeric")
+    }
+
     @Test func unknownExtraKeysAreIgnored() {
         let json = "{\"version\":1,\"generated\":\"2026-12-16\",\"note\":{\"x\":1},\"stories\":{\"wd:Q1\":[\(Self.entry(extra: "\"rating\":5,\"tags\":[\"a\"]"))]}}"
         let i = Self.index(json)
@@ -78,19 +84,38 @@ struct StoryIndexTests {
 
     // MARK: Malformed input never crashes
 
-    @Test(arguments: ["", "   ", "not json", "{", "[]", "null", "{}", "{\"version\":1}", "{\"stories\":{}}", "{\"version\":2,\"stories\":{}}",
-                      "{\"version\":\"1\",\"stories\":{}}", "{\"version\":null,\"stories\":{}}", "{\"version\":1,\"stories\":[]}", "{\"version\":1,\"stories\":\"x\"}",
-                      "{\"version\":1,\"stories\":null}", "\u{FEFF}{\"version\":1,\"stories\":{\"wd:Q1\":[]}}"])
+    @Test(arguments: ["", "   ", "not json", "{", "[]", "null", "{}", "{\"version\":1}", "{\"stories\":{}}",
+                      "{\"version\":1,\"stories\":[]}", "{\"version\":1,\"stories\":\"x\"}", "{\"version\":1,\"stories\":null}", "{\"version\":1,\"stories\":{\"wd:Q1\":[]}}"])
     func malformedOrForeignFilesGiveAnEmptyIndex(_ json: String) {
         let i = Self.index(json)
         #expect(i.placeCount == 0 && i.stories(for: "wd:Q1").isEmpty, "'\(json)'")
         #expect(i == StoryIndex.empty)
     }
 
-    @Test func aWrongVersionWithValidStoriesIsStillEmpty() {
-        #expect(Self.index(Self.file(Self.place("wd:Q1", [Self.entry()]), version: "2")).placeCount == 0)
-        #expect(Self.index(Self.file(Self.place("wd:Q1", [Self.entry()]), version: "0")).placeCount == 0)
-        #expect(Self.index(Self.file(Self.place("wd:Q1", [Self.entry()]), version: "1")).placeCount == 1)
+    /// The stories are valid and non-empty in every case, so only the version check can make the index empty. Only the number 1 is a version:
+    /// a string, null, a missing key, a boolean (`true` is bridged to a number in Foundation, the implementation rejects it), a fraction, an array,
+    /// 2 and 0 are all foreign.
+    @Test(arguments: ["\"1\"", "null", "true", "false", "1.5", "[1]", "2", "0", "-1", "{\"v\":1}", "\"\"", "10"])
+    func aWrongVersionWithValidStoriesGivesAnEmptyIndex(_ version: String) {
+        let stories = Self.place("wd:Q1", [Self.entry()])
+        let i = Self.index("{\"version\":\(version),\"stories\":{\(stories)}}")
+        #expect(i == StoryIndex.empty && i.placeCount == 0, "version \(version)")
+    }
+
+    @Test func aMissingVersionWithValidStoriesGivesAnEmptyIndex() {
+        #expect(Self.index("{\"stories\":{\(Self.place("wd:Q1", [Self.entry()]))}}") == StoryIndex.empty)
+    }
+
+    @Test func versionOneWithTheSameStoriesIsKept() {
+        let i = Self.index(Self.file(Self.place("wd:Q1", [Self.entry()])))
+        #expect(i.placeCount == 1 && i.stories(for: "wd:Q1").count == 1, "the control: the same file with version 1")
+    }
+
+    @Test func aByteOrderMarkInFrontOfAValidFileIsSkipped() {
+        let json = "\u{FEFF}" + Self.file(Self.place("wd:Q1", [Self.entry()]))
+        let i = Self.index(json)
+        // Foundation's JSON reader skips a UTF-8 BOM (measured), so the file is read exactly like the one without it.
+        #expect(i == Self.index(Self.file(Self.place("wd:Q1", [Self.entry()]))) && i.placeCount == 1)
     }
 
     @Test func emptyData() {
@@ -118,13 +143,21 @@ struct StoryIndexTests {
 
     @Test func onlyHTTPSURLsAreKept() {
         let bad = ["http://example.com/a", "ftp://example.com/a", "javascript:alert(1)", "file:///etc/passwd", "mailto:a@b.example", "data:text/html,hi",
-                   "", "   ", "not a url", "example.com/a", "//example.com/a", "https://", "https:///path", "tel:123", "https:example.com", "x-apple.shortcuts://run"]
+                   "", "   ", "not a url", "example.com/a", "//example.com/a", "https://", "https:///path", "tel:123", "https:example.com", "x-apple.shortcuts://run", "https://@", "https:// /x", "https://:443/", "https://\t/"]
         for u in bad {
             let i = Self.index(Self.file(Self.place("wd:Q1", [Self.entry(url: u)])))
             #expect(i.stories(for: "wd:Q1").isEmpty && i.placeCount == 0, "'\(u)' must be dropped")
         }
         let good = Self.index(Self.file(Self.place("wd:Q1", [Self.entry(url: "https://everymilestory.com/trips/schwyz-a-quiet-town-at-the-heart-of-switzerland/")])))
         #expect(good.stories(for: "wd:Q1").first?.url.scheme == "https")
+    }
+
+    /// A host that is only an escaped space is not a host: such a link cannot open (the story index must drop it).
+    @Test func aWhitespaceOnlyHostIsDropped() {
+        for u in ["https://%20/", "https://%20%20/x", "https://%09/"] {
+            let i = Self.index(Self.file(Self.place("wd:Q1", [Self.entry(url: u)])))
+            #expect(i.stories(for: "wd:Q1").isEmpty, "'\(u)' has no real host")
+        }
     }
 
     @Test func theSchemeIsCaseInsensitiveAndSurroundingWhitespaceIsTrimmed() {
@@ -150,6 +183,12 @@ struct StoryIndexTests {
         #expect(two.placeCount == 2 && two.stories(for: "wd:Q2").count == 1)
     }
 
+    @Test func duplicateURLsAreComparedAfterTrimming() {
+        let i = Self.index(Self.file(Self.place("wd:Q1", [Self.entry("A", url: " https://x.example/a"), Self.entry("B", url: "https://x.example/a"), Self.entry("C", url: "https://x.example/a\n"),
+                                                          Self.entry("D", url: "https://x.example/b")])))
+        #expect(i.stories(for: "wd:Q1").map(\.title) == ["A", "D"], "the trimmed URL is the identity")
+    }
+
     @Test func urlsAreNotNormalisedWhenComparingDuplicates() {
         let i = Self.index(Self.file(Self.place("wd:Q1", [Self.entry("A", url: "https://x.example/a"), Self.entry("B", url: "https://x.example/a/"), Self.entry("C", url: "https://X.example/a")])))
         #expect(i.stories(for: "wd:Q1").count == 3, "different strings are different URLs")
@@ -173,6 +212,8 @@ struct StoryIndexTests {
         let i = Self.index(Self.file(Self.place("wd:Q1", [Self.entry("A", url: "https://x.example/1", lang: nil), Self.entry("B", url: "https://x.example/2", lang: ""),
                                                           Self.entry("C", url: "https://x.example/3", lang: "de")])))
         #expect(i.stories(for: "wd:Q1").map(\.lang) == [nil, nil, "de"])
+        let padded = Self.index(Self.file(Self.place("wd:Q1", [Self.entry("D", url: "https://x.example/4", lang: " de\n"), Self.entry("E", url: "https://x.example/5", lang: "  ")])))
+        #expect(padded.stories(for: "wd:Q1").map(\.lang) == ["de", nil], "lang is trimmed like the author")
     }
 
     @Test func veryLongAndUnicodeTitlesAreKeptAsIs() {
@@ -215,6 +256,20 @@ struct StoryIndexTests {
 
     private static let storiesURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         .appendingPathComponent("Roampass/Resources/stories.json")
+
+    /// The blog stories of the travel blog, attached to catalog places (Scripts/blog/attach_stories.py): 73 stories on 72 places, Baar with two.
+    /// Exact pins: they move only when stories are added to the file on purpose.
+    @Test func theBundledStoriesCountsAreTheExpectedOnes() throws {
+        let data = try Data(contentsOf: Self.storiesURL)
+        let index = StoryIndex(data: data)
+        #expect(index.placeCount == 72, "places with stories: \(index.placeCount)")
+        #expect(index.placeIDs.reduce(0) { $0 + index.stories(for: $1).count } == 73, "stories in all")
+        #expect(index.stories(for: "wd:Q64087").count == 2, "Baar has two stories")
+        #expect(index.placeIDs.filter { index.stories(for: $0).count > 1 } == ["wd:Q64087"], "Baar is the only place with more than one story")
+        let catalog = try CatalogDataTests.load()
+        #expect(catalog.place(id: "wd:Q64087")?.name == "Baar")
+        #expect(index.placeIDs.allSatisfy { catalog.place(id: $0) != nil }, "every story place is in the catalog")
+    }
 
     /// Must pass on the empty file `{"version":1,"stories":{}}` and on a filled one: it parses to a valid index (the version is 1), nothing in it is
     /// silently dropped by the rules above, every place exists in the catalog and is not retired, and every URL is https with no duplicates.

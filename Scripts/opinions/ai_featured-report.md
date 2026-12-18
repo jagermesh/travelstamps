@@ -1,30 +1,30 @@
 # ai_featured preview
 
-Analysis only. Inputs: claude-sonnet (20607 places), gpt-6.2 (20339 places). UNESCO, named art and old feat are not inputs; manual overrides (feat true/false) win.
+Analysis only. Inputs: claude-sonnet (21411 places), gpt-6.2 (20339 places). UNESCO, named art and old feat are not inputs; manual overrides (feat true/false) win.
 
 ## Summary
 
 | preset | target | real count | threshold | needs review | UNESCO left out | named art left out by score | both (old+new) | only new | only old | decided by one model | countries with 0 | categories with 0 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| strict-6000 | 6000 | 6019 | 5.69 | 4019 | 189 | 16 | 4070 | 1949 | 4509 | 7277 | 2 | 0 |
-| balanced-7500 | 7500 | 7671 | 4.90 | 4019 | 136 | 15 | 4904 | 2767 | 3675 | 7277 | 1 | 0 |
-| calibrated-7500 | 7500 | 7512 | 4.97 | 4019 | 137 | 14 | 4836 | 2676 | 3743 | 7277 | 2 | 0 |
-| calibrated-8500 | 8500 | 8502 | 4.58 | 4019 | 118 | 5 | 5260 | 3242 | 3319 | 7277 | 2 | 0 |
-| inclusive-10000 | 10000 | 10011 | 3.63 | 4019 | 91 | 2 | 5902 | 4109 | 2677 | 7277 | 0 | 0 |
-| diag-rg-rc-7500 (diagnostic) | 7500 | 7508 | 4.56 | 4019 | 138 | 14 | 4840 | 2668 | 3739 | 7277 | 1 | 0 |
-| superseded-quota-7500 (SUPERSEDED, quotas) | 7500 | 7524 | 4.97 | 4019 | 139 | 15 | 4835 | 2689 | 3744 | 7277 | 0 | 0 |
+| strict-6000 | 6000 | 6145 | 5.71 | 4053 | 189 | 150 | 4208 | 1937 | 4746 | 8081 | 2 | 0 |
+| balanced-7500 | 7500 | 7886 | 4.90 | 4053 | 135 | 149 | 5091 | 2795 | 3863 | 8081 | 1 | 0 |
+| calibrated-7500 | 7500 | 7608 | 5.01 | 4053 | 136 | 105 | 4993 | 2615 | 3961 | 8081 | 2 | 0 |
+| calibrated-8500 | 8500 | 8590 | 4.70 | 4053 | 125 | 79 | 5415 | 3175 | 3539 | 8081 | 2 | 0 |
+| inclusive-10000 | 10000 | 10075 | 3.73 | 4053 | 92 | 71 | 6070 | 4005 | 2884 | 8081 | 0 | 0 |
+| diag-rg-rc-7500 (diagnostic) | 7500 | 7650 | 4.61 | 4053 | 137 | 149 | 4984 | 2666 | 3970 | 8081 | 1 | 0 |
+| superseded-quota-7500 (SUPERSEDED, quotas) | 7500 | 7634 | 5.01 | 4053 | 139 | 149 | 4967 | 2667 | 3987 | 8081 | 0 | 0 |
 
 Overlap between presets (places featured in both / smaller preset size):
 
 |  | strict-6000 | balanced-7500 | calibrated-7500 | calibrated-8500 | inclusive-10000 | diag-rg-rc-7500 | superseded-quota-7500 |
 |---|---|---|---|---|---|---|---|
-| strict-6000 | 6019 | 6019 | 5999 | 6003 | 6019 | 6001 | 6019 |
-| balanced-7500 | 6019 | 7671 | 7398 | 7626 | 7671 | 7429 | 7521 |
-| calibrated-7500 | 5999 | 7398 | 7512 | 7512 | 7512 | 7289 | 7354 |
-| calibrated-8500 | 6003 | 7626 | 7512 | 8502 | 8487 | 7464 | 7480 |
-| inclusive-10000 | 6019 | 7671 | 7512 | 8487 | 10011 | 7508 | 7523 |
-| diag-rg-rc-7500 | 6001 | 7429 | 7289 | 7464 | 7508 | 7508 | 7356 |
-| superseded-quota-7500 | 6019 | 7521 | 7354 | 7480 | 7523 | 7356 | 7524 |
+| strict-6000 | 6145 | 6145 | 6124 | 6129 | 6145 | 6127 | 6145 |
+| balanced-7500 | 6145 | 7886 | 7501 | 7831 | 7886 | 7593 | 7631 |
+| calibrated-7500 | 6124 | 7501 | 7608 | 7608 | 7608 | 7380 | 7447 |
+| calibrated-8500 | 6129 | 7831 | 7608 | 8590 | 8442 | 7598 | 7588 |
+| inclusive-10000 | 6145 | 7886 | 7608 | 8442 | 10075 | 7650 | 7633 |
+| diag-rg-rc-7500 | 6127 | 7593 | 7380 | 7598 | 7650 | 7650 | 7468 |
+| superseded-quota-7500 | 6145 | 7631 | 7447 | 7588 | 7633 | 7468 | 7634 |
 
 ### Zero featured, to check manually (nothing is raised automatically)
 
@@ -41,48 +41,48 @@ Overlap between presets (places featured in both / smaller preset size):
 
 ## Check: are the high shares inflated by category-relative ratings?
 
-`balanced-7500` uses all four ratings; `diag-rg-rc-7500` is the same preset with only rg and rc (rgc and rcc weight 0). Real counts: 7671 vs 7508.
+`balanced-7500` uses all four ratings; `diag-rg-rc-7500` is the same preset with only rg and rc (rgc and rcc weight 0). Real counts: 7886 vs 7650.
 
 | category | balanced-7500 featured / total | share | diag-rg-rc-7500 featured / total | share | change |
 |---|---|---|---|---|---|
-| State or regional park | 562 / 5988 | 9% | 497 / 5988 | 8% | -65 |
-| City | 990 / 3769 | 26% | 1014 / 3769 | 27% | +24 |
-| National park | 1416 / 3333 | 42% | 1424 / 3333 | 43% | +8 |
-| Nature reserve | 350 / 1165 | 30% | 313 / 1165 | 27% | -37 |
-| Landmark | 742 / 1106 | 67% | 741 / 1106 | 67% | -1 |
-| Historic site | 708 / 853 | 83% | 710 / 853 | 83% | +2 |
-| Museum | 537 / 729 | 74% | 531 / 729 | 73% | -6 |
-| Lake | 289 / 539 | 54% | 283 / 539 | 53% | -6 |
-| Waterfall | 218 / 421 | 52% | 212 / 421 | 50% | -6 |
-| Sacred place | 379 / 405 | 94% | 379 / 405 | 94% | +0 |
-| Beach | 147 / 289 | 51% | 144 / 289 | 50% | -3 |
-| Ski resort | 138 / 244 | 57% | 136 / 244 | 56% | -2 |
-| Airport | 103 / 243 | 42% | 59 / 243 | 24% | -44 |
-| Mountain | 217 / 238 | 91% | 215 / 238 | 90% | -2 |
-| Zoo or garden | 162 / 237 | 68% | 151 / 237 | 64% | -11 |
+| State or regional park | 563 / 5988 | 9% | 484 / 5988 | 8% | -79 |
+| City | 1047 / 4276 | 24% | 1067 / 4276 | 25% | +20 |
+| National park | 1416 / 3333 | 42% | 1401 / 3333 | 42% | -15 |
+| Nature reserve | 350 / 1165 | 30% | 310 / 1165 | 27% | -40 |
+| Landmark | 856 / 1109 | 77% | 849 / 1109 | 77% | -7 |
+| Museum | 576 / 1015 | 57% | 566 / 1015 | 56% | -10 |
+| Historic site | 707 / 851 | 83% | 708 / 851 | 83% | +1 |
+| Lake | 289 / 540 | 54% | 280 / 540 | 52% | -9 |
+| Waterfall | 218 / 421 | 52% | 211 / 421 | 50% | -7 |
+| Sacred place | 384 / 404 | 95% | 383 / 404 | 95% | -1 |
+| Beach | 147 / 289 | 51% | 142 / 289 | 49% | -5 |
+| Ski resort | 138 / 244 | 57% | 135 / 244 | 55% | -3 |
+| Airport | 103 / 243 | 42% | 58 / 243 | 24% | -45 |
+| Mountain | 217 / 242 | 90% | 215 / 242 | 89% | -2 |
+| Zoo or garden | 162 / 239 | 68% | 146 / 239 | 61% | -16 |
 | Capital | 204 / 206 | 99% | 204 / 206 | 99% | +0 |
 | Castle | 180 / 185 | 97% | 179 / 185 | 97% | -1 |
-| Marine protected area | 62 / 176 | 35% | 59 / 176 | 34% | -3 |
-| Cave | 112 / 169 | 66% | 110 / 169 | 65% | -2 |
+| Marine protected area | 62 / 176 | 35% | 58 / 176 | 33% | -4 |
+| Cave | 112 / 169 | 66% | 109 / 169 | 64% | -3 |
 | Entertainment park | 116 / 156 | 74% | 114 / 156 | 73% | -2 |
-| Dive site | 16 / 100 | 16% | 14 / 100 | 14% | -2 |
-| Lighthouse | 23 / 56 | 41% | 19 / 56 | 34% | -4 |
+| Dive site | 16 / 100 | 16% | 13 / 100 | 13% | -3 |
+| Lighthouse | 23 / 56 | 41% | 18 / 56 | 32% | -5 |
 
-High-share categories (castle, sacred, mountain, capital): Castle 180/185 -> 179/185 (-1); Sacred place 379/405 -> 379/405 (+0); Mountain 217/238 -> 215/238 (-2); Capital 204/206 -> 204/206 (+0).
+High-share categories (castle, sacred, mountain, capital): Castle 180/185 -> 179/185 (-1); Sacred place 384/404 -> 383/404 (-1); Mountain 217/242 -> 215/242 (-2); Capital 204/206 -> 204/206 (+0).
 
-Together these four lose 3 of 980 featured places (0.3%) when category-relative ratings are removed, against 163 overall. A small loss means the share comes from a small, already well-selected set (these categories hold few places and mostly famous ones); a large loss would mean rgc/rcc inflate them.
+Together these four lose 4 of 985 featured places (0.4%) when category-relative ratings are removed, against 236 overall. A small loss means the share comes from a small, already well-selected set (these categories hold few places and mostly famous ones); a large loss would mean rgc/rcc inflate them.
 
 ## Review queue (needs_review)
 
-Places no model knows (every model has conf 1 or the GPT sentinel): **4019**. They are not featured by score and nothing is deleted or excluded automatically; the preview file carries `needs_review` and a reason code.
+Places no model knows (every model has conf 1 or the GPT sentinel): **4053**. They are not featured by score and nothing is deleted or excluded automatically; the preview file carries `needs_review` and a reason code.
 
-Reason codes: both_conf1 74, conf1_and_sentinel 3945
+Reason codes: both_conf1 74, both_unknown 34, conf1_and_sentinel 3945
 
 ### Per kind
 
 | kind | review / total |
 |---|---|
-| landmark | 395 / 9815 |
+| landmark | 429 / 10615 |
 | regional | 2633 / 5988 |
 | national | 757 / 3306 |
 | protected | 234 / 1498 |
@@ -91,42 +91,42 @@ Reason codes: both_conf1 74, conf1_and_sentinel 3945
 
 | country | review / total |
 |---|---|
-| United States | 1594 / 4777 |
-| Canada | 791 / 1684 |
-| Australia | 510 / 1158 |
-| Brazil | 118 / 362 |
+| United States | 1595 / 4878 |
+| Canada | 791 / 1693 |
+| Australia | 510 / 1159 |
+| Brazil | 118 / 426 |
 | Thailand | 75 / 262 |
-| Azerbaijan | 59 / 108 |
-| Germany | 54 / 349 |
-| Democratic Republic of the Congo | 48 / 88 |
-| France | 44 / 501 |
-| North Macedonia | 44 / 98 |
-| Japan | 38 / 323 |
-| Peru | 34 / 110 |
+| Azerbaijan | 59 / 110 |
+| Germany | 56 / 387 |
+| Democratic Republic of the Congo | 48 / 90 |
+| France | 45 / 529 |
+| North Macedonia | 45 / 99 |
+| Japan | 38 / 360 |
+| Peru | 34 / 111 |
 | Latvia | 28 / 96 |
-| Turkey | 26 / 281 |
+| Turkey | 26 / 284 |
 | New Zealand | 24 / 130 |
-| Finland | 21 / 119 |
+| Ukraine | 24 / 197 |
+| Finland | 22 / 128 |
 | Chad | 20 / 34 |
-| Argentina | 19 / 125 |
-| Austria | 19 / 129 |
-| Iran | 19 / 138 |
-| Ukraine | 17 / 171 |
-| India | 16 / 372 |
+| Argentina | 19 / 128 |
+| Austria | 19 / 141 |
+| Iran | 19 / 140 |
+| India | 18 / 441 |
 | Israel | 16 / 134 |
-| Lithuania | 16 / 109 |
-| Philippines | 16 / 150 |
-| Mexico | 15 / 187 |
+| Lithuania | 16 / 112 |
+| Philippines | 16 / 173 |
+| Mexico | 15 / 200 |
 | Algeria | 14 / 83 |
-| Bangladesh | 13 / 43 |
+| Bangladesh | 14 / 47 |
 | Central African Republic | 13 / 28 |
-| Colombia | 13 / 90 |
+| Colombia | 13 / 89 |
 
-Overlap with the old feat: **658** of the 4019 review places were featured before (old feat), 3361 were not. In terms of the old set (8579 places) that is 7.7% of it now waiting for review.
+Overlap with the old feat: **653** of the 4053 review places were featured before (old feat), 3400 were not. In terms of the old set (8954 places) that is 7.3% of it now waiting for review.
 
 ## Calibration: is one model stricter?
 
-Computed on the 13256 places both models know (conf 2 or 3, not the GPT sentinel). Fields: rg, rgc, rc, rcc. Diff = gpt-6.2 minus claude-sonnet.
+Computed on the 13252 places both models know (conf 2 or 3, not the GPT sentinel). Fields: rg, rgc, rc, rcc. Diff = gpt-6.2 minus claude-sonnet.
 
 ### Overall distribution
 
@@ -147,15 +147,15 @@ Cells: mean claude-sonnet/gpt-6.2 (diff); median claude-sonnet/gpt-6.2. Last col
 
 | category | n | rg | rgc | rc | rcc | avg abs diff |
 |---|---|---|---|---|---|---|
-| City | 2987 | 3.0/4.3 (+1.4); med 2.5/4.0 | 3.6/5.3 (+1.7); med 3.0/5.0 | 3.8/5.7 (+1.9); med 3.0/5.5 | 4.8/6.7 (+1.8); med 4.5/6.5 | 1.70 |
+| City | 2985 | 3.0/4.3 (+1.4); med 2.5/4.0 | 3.6/5.3 (+1.7); med 3.0/5.0 | 3.8/5.7 (+1.9); med 3.0/5.5 | 4.8/6.7 (+1.8); med 4.5/6.5 | 1.70 |
 | National park | 2034 | 4.0/5.3 (+1.3); med 3.5/5.0 | 5.1/6.4 (+1.4); med 5.0/6.3 | 5.0/7.1 (+2.1); med 4.5/7.0 | 6.4/7.9 (+1.6); med 6.0/8.1 | 1.58 |
 | State or regional park | 1918 | 2.9/4.0 (+1.1); med 2.5/3.7 | 4.1/5.5 (+1.4); med 4.0/5.3 | 3.0/5.0 (+2.0); med 2.8/5.0 | 4.6/6.5 (+1.9); med 4.5/6.3 | 1.60 |
 | Landmark | 821 | 4.8/5.7 (+0.9); med 4.5/5.7 | 5.8/6.7 (+1.0); med 5.5/6.8 | 5.5/7.1 (+1.7); med 5.5/7.3 | 6.7/7.9 (+1.2); med 7.0/8.2 | 1.18 |
-| Historic site | 768 | 5.4/6.7 (+1.3); med 5.5/6.5 | 6.2/7.7 (+1.4); med 6.5/7.7 | 6.6/8.1 (+1.5); med 7.0/8.4 | 7.4/8.7 (+1.3); med 7.5/9.0 | 1.39 |
+| Historic site | 767 | 5.4/6.7 (+1.3); med 5.5/6.5 | 6.2/7.6 (+1.4); med 6.5/7.7 | 6.6/8.1 (+1.5); med 7.0/8.4 | 7.4/8.7 (+1.4); med 7.5/9.0 | 1.39 |
 | Museum | 715 | 4.3/5.7 (+1.4); med 4.0/5.9 | 5.5/6.8 (+1.3); med 5.5/7.0 | 5.0/7.4 (+2.4); med 5.0/7.5 | 6.8/8.3 (+1.5); med 6.5/8.5 | 1.66 |
 | Nature reserve | 694 | 3.3/4.9 (+1.6); med 3.0/4.5 | 4.5/6.2 (+1.8); med 4.0/6.0 | 3.6/6.3 (+2.7); med 3.0/6.0 | 5.4/7.6 (+2.2); med 5.0/7.7 | 2.06 |
 | Lake | 492 | 4.0/5.2 (+1.2); med 3.5/5.0 | 5.2/6.3 (+1.1); med 5.0/6.0 | 4.9/6.7 (+1.8); med 4.5/7.0 | 6.7/7.7 (+1.0); med 6.5/8.0 | 1.29 |
-| Sacred place | 388 | 6.0/7.0 (+1.0); med 6.0/7.0 | 7.0/8.0 (+1.0); med 7.0/8.0 | 6.9/8.3 (+1.3); med 7.0/8.5 | 8.1/8.9 (+0.9); med 8.5/9.0 | 1.04 |
+| Sacred place | 387 | 6.0/7.0 (+1.0); med 6.0/7.0 | 7.0/8.0 (+1.0); med 7.0/8.0 | 6.9/8.3 (+1.3); med 7.0/8.5 | 8.1/8.9 (+0.9); med 8.5/9.0 | 1.04 |
 | Waterfall | 342 | 3.7/5.2 (+1.5); med 3.5/5.0 | 5.1/6.5 (+1.4); med 5.0/6.2 | 4.6/7.0 (+2.4); med 4.0/7.0 | 6.8/8.1 (+1.3); med 6.5/8.0 | 1.66 |
 | Airport | 243 | 3.6/3.9 (+0.3); med 3.5/4.0 | 5.9/6.2 (+0.2); med 6.0/6.0 | 3.5/4.8 (+1.4); med 3.5/5.0 | 7.1/7.2 (+0.1); med 7.0/7.0 | 0.50 |
 | Beach | 243 | 3.9/5.0 (+1.2); med 3.5/5.0 | 5.1/6.2 (+1.1); med 5.0/6.0 | 4.5/6.6 (+2.1); med 4.0/6.8 | 6.3/7.6 (+1.2); med 6.0/8.0 | 1.38 |
@@ -170,7 +170,7 @@ Cells: mean claude-sonnet/gpt-6.2 (diff); median claude-sonnet/gpt-6.2. Last col
 | Dive site | 67 | 2.5/3.3 (+0.7); med 2.5/3.5 | 4.0/4.1 (+0.1); med 4.0/4.5 | 2.6/4.5 (+1.9); med 2.0/5.0 | 4.5/5.3 (+0.9); med 4.0/6.0 | 0.89 |
 | Lighthouse | 47 | 3.4/4.7 (+1.3); med 3.5/4.5 | 5.2/6.1 (+0.9); med 5.0/6.0 | 4.1/6.4 (+2.4); med 4.0/6.4 | 6.9/7.9 (+1.0); med 6.5/8.0 | 1.37 |
 
-Largest differences by category (n at least 20): Nature reserve (2.06, n=694); Ski resort (1.93, n=216); City (1.70, n=2987); Museum (1.66, n=715); Waterfall (1.66, n=342).
+Largest differences by category (n at least 20): Nature reserve (2.06, n=694); Ski resort (1.93, n=216); City (1.70, n=2985); Museum (1.66, n=715); Waterfall (1.66, n=342).
 Smallest: Airport (0.50, n=243); Dive site (0.89, n=67); Capital (1.04, n=206).
 
 ### By kind
@@ -179,27 +179,27 @@ Cells: mean claude-sonnet/gpt-6.2 (diff); median claude-sonnet/gpt-6.2. Last col
 
 | kind | n | rg | rgc | rc | rcc | avg abs diff |
 |---|---|---|---|---|---|---|
-| landmark | 8372 | 4.0/5.3 (+1.3); med 3.5/5.1 | 5.0/6.4 (+1.4); med 5.0/6.5 | 4.9/6.8 (+1.9); med 4.5/7.0 | 6.3/7.7 (+1.3); med 6.5/8.0 | 1.46 |
+| landmark | 8368 | 4.0/5.3 (+1.3); med 3.5/5.1 | 5.0/6.4 (+1.4); med 5.0/6.5 | 4.9/6.8 (+1.9); med 4.5/7.0 | 6.3/7.7 (+1.3); med 6.5/8.0 | 1.46 |
 | national | 2007 | 4.0/5.3 (+1.3); med 3.5/5.0 | 5.1/6.4 (+1.4); med 5.0/6.3 | 5.0/7.1 (+2.1); med 4.5/7.0 | 6.4/7.9 (+1.6); med 6.0/8.1 | 1.59 |
 | regional | 1918 | 2.9/4.0 (+1.1); med 2.5/3.7 | 4.1/5.5 (+1.4); med 4.0/5.3 | 3.0/5.0 (+2.0); med 2.8/5.0 | 4.6/6.5 (+1.9); med 4.5/6.3 | 1.60 |
 | protected | 959 | 3.4/4.8 (+1.4); med 3.0/4.5 | 4.6/6.1 (+1.5); med 4.5/6.0 | 3.7/6.4 (+2.7); med 3.2/6.1 | 5.5/7.6 (+2.1); med 5.0/7.9 | 1.92 |
 
-Largest differences by kind (n at least 20): protected (1.92, n=959); regional (1.60, n=1918); national (1.59, n=2007); landmark (1.46, n=8372).
-Smallest: landmark (1.46, n=8372); national (1.59, n=2007); regional (1.60, n=1918).
+Largest differences by kind (n at least 20): protected (1.92, n=959); regional (1.60, n=1918); national (1.59, n=2007); landmark (1.46, n=8368).
+Smallest: landmark (1.46, n=8368); national (1.59, n=2007); regional (1.60, n=1918).
 
 Overall mean difference per field (gpt-6.2 minus claude-sonnet): rg +1.27, rgc +1.38, rc +1.97, rcc +1.51. On the shared known places **claude-sonnet** is the stricter model.
 
 ## Places both models do not know
 
-Definition: every model has conf 1 or (GPT) the sentinel pair rg 1.0 / rgc 1.5. Count: **4019** of 20607.
+Definition: every model has conf 1 or (GPT) the sentinel pair rg 1.0 / rgc 1.5. Count: **4053** of 21407.
 
-By kind: regional 2633, national 757, landmark 395, protected 234
+By kind: regional 2633, national 757, landmark 429, protected 234
 
-By category: State or regional park 2633, National park 757, City 268, Nature reserve 196, Historic site 45, Marine protected area 37, Waterfall 33, Ski resort 18, Dive site 10, Beach 6, Cave 3, Landmark 3, Zoo or garden 3, Lake 2, Sacred place 2, Entertainment park 1, Lighthouse 1, Museum 1
+By category: State or regional park 2633, National park 757, City 282, Nature reserve 196, Historic site 45, Marine protected area 37, Waterfall 33, Museum 21, Ski resort 18, Dive site 10, Beach 6, Cave 3, Landmark 3, Zoo or garden 3, Lake 2, Sacred place 2, Entertainment park 1, Lighthouse 1
 
-Top 20 countries: United States 1594/4777, Canada 791/1684, Australia 510/1158, Brazil 118/362, Thailand 75/262, Azerbaijan 59/108, Germany 54/349, Democratic Republic of the Congo 48/88, France 44/501, North Macedonia 44/98, Japan 38/323, Peru 34/110, Latvia 28/96, Turkey 26/281, New Zealand 24/130, Finland 21/119, Chad 20/34, Argentina 19/125, Austria 19/129, Iran 19/138
+Top 20 countries: United States 1595/4878, Canada 791/1693, Australia 510/1159, Brazil 118/426, Thailand 75/262, Azerbaijan 59/110, Germany 56/387, Democratic Republic of the Congo 48/90, France 45/529, North Macedonia 45/99, Japan 38/360, Peru 34/111, Latvia 28/96, Turkey 26/284, New Zealand 24/130, Ukraine 24/197, Finland 22/128, Chad 20/34, Argentina 19/128, Austria 19/141
 
-Guess for all of them (rules over model notes `n` and catalog fields only, no web): gem? 1101, junk? 98, unclear 2820.
+Guess for all of them (rules over model notes `n` and catalog fields only, no web): gem? 1121, junk? 99, unclear 2833.
 Rules: `junk?` if a note mentions duplicate, district, variant, wrong country, not a destination (or similar), if the name is an administrative unit, or it is an airport; `gem?` if it is a natural or heritage category with no such flag; `unclear` for small settlements and local parks.
 
 ### 60 examples (20 per guess group)
@@ -214,6 +214,7 @@ Rules: `junk?` if a note mentions duplicate, district, variant, wrong country, n
 | wd:Q126902614 | Marktplein (Sint-Lievens-Houtem) | Belgium | Historic site | landmark | junk? | model note flags it: village square, doubtful classification | village square, doubtful classification |
 | wd:Q10370379 | Serra dos Martírios/Andorinhas State Park | Brazil | State or regional park | regional | junk? | model note flags it: duplicate of q28221008 duplicate of next row | duplicate of Q28221008 / duplicate of next row |
 | wd:Q117444806 | Winagami Wildland Provincial Park | Canada | State or regional park | regional | junk? | model note flags it: duplicate of winagami wildland provincial park duplicate nam | duplicate of Winagami Wildland Provincial Park / duplicate name |
+| wd:Q2737757 | Plitvički Ljeskovac | Croatia | City | landmark | junk? | model note flags it: settlement inside plitvice lakes park, not a destination | settlement inside Plitvice Lakes park, not a destination |
 | wd:Q54806811 | Confluence Beach | France | Historic site | landmark | junk? | model note flags it: part of loire/nantes area listing; not a real destination | Part of Loire/Nantes area listing; not a real destination |
 | wd:Q1614027 | Marceau-Denkmal | Germany | Historic site | landmark | junk? | model note flags it: marceau monument, koblenz area; doubtful | Marceau monument, Koblenz area; doubtful |
 | wd:Q112032638 | National Park of Messolonghi - Aitoliko lagoons | Greece | National park | national | junk? | model note flags it: duplicate of missolonghi lagoons park duplicates missolonghi | duplicate of Missolonghi lagoons park / duplicates Missolonghi–Aitoliko Lagoons |
@@ -225,7 +226,6 @@ Rules: `junk?` if a note mentions duplicate, district, variant, wrong country, n
 | wd:Q113140909 | Seven Streams Staging Area | United States | State or regional park | regional | junk? | model note flags it: staging area, not a destination | staging area, not a destination |
 | wd:Q10794020 | Minh Xuân | Vietnam | City | landmark | junk? | model note flags it: commune, not a destination possible ward rather than city | commune, not a destination / Possible ward rather than city |
 | wd:Q1741227 | Quilamba Quiaxi | Angola | City | landmark | junk? | model note flags it: luanda district, not a destination district or municipality  | Luanda district, not a destination / District or municipality of Luanda, not separate major destination. |
-| wd:Q6699586 | Luenge National Park | Angola | National park | national | junk? | model note flags it: possible variant of luengue-luiana possibly overlaps luengue | Possible variant of Luengue-Luiana / Possibly overlaps Luengue-Luiana National Park. |
 | wd:Q108101590 | Nuristan National Park | Afghanistan | National park | national | gem? | natural/heritage entry the models do not know, no flag in notes | - |
 | wd:Q1969108 | Zall-Gjoçaj National Park | Albania | National park | national | gem? | natural/heritage entry the models do not know, no flag in notes | - |
 | wd:Q21484382 | Djebel Aissa National Park | Algeria | National park | national | gem? | natural/heritage entry the models do not know, no flag in notes | - |
@@ -237,10 +237,10 @@ Rules: `junk?` if a note mentions duplicate, district, variant, wrong country, n
 | wd:Q1021029 | Bürgeralpe | Austria | Ski resort | landmark | gem? | natural/heritage entry the models do not know, no flag in notes | - |
 | wd:Q12844337 | Qax State Nature Reserve | Azerbaijan | National park | national | gem? | natural/heritage entry the models do not know, no flag in notes | - |
 | wd:Q112764820 | Dharmapur National Forest | Bangladesh | National park | national | gem? | natural/heritage entry the models do not know, no flag in notes | - |
-| wd:Q1469140 | HMS Basilisk | Belgium | Dive site | landmark | gem? | natural/heritage entry the models do not know, no flag in notes | wreck; country likely wrong |
+| wd:Q1165167 | Jewish Museum of Belgium | Belgium | Museum | landmark | gem? | natural/heritage entry the models do not know, no flag in notes | - |
 | wd:Q14201448 | Aguas Turbias National Park | Belize | National park | national | gem? | natural/heritage entry the models do not know, no flag in notes | - |
 | wd:Q65164168 | Llica National Park | Bolivia | National park | national | gem? | natural/heritage entry the models do not know, no flag in notes | - |
-| wd:Q16110042 | Govještica | Bosnia and Herzegovina | Cave | landmark | gem? | natural/heritage entry the models do not know, no flag in notes | - |
+| wd:Q12755799 | Museum of Old Herzegovina | Bosnia and Herzegovina | Museum | landmark | gem? | natural/heritage entry the models do not know, no flag in notes | - |
 | wd:Q10300355 | Church of Our Lady of the Good Death | Brazil | Sacred place | landmark | gem? | natural/heritage entry the models do not know, no flag in notes | - |
 | wd:Q12271645 | Alibotoush | Bulgaria | Nature reserve | protected | gem? | natural/heritage entry the models do not know, no flag in notes | - |
 | wd:Q137756657 | O'Yadav National Park | Cambodia | National park | national | gem? | natural/heritage entry the models do not know, no flag in notes | - |
@@ -254,6 +254,7 @@ Rules: `junk?` if a note mentions duplicate, district, variant, wrong country, n
 | wd:Q124416446 | Harrington Beach State Park | Australia | State or regional park | regional | unclear | local park, no notes | - |
 | wd:Q1373109 | Naturpark Landseer Berge | Austria | State or regional park | regional | unclear | local park, no notes | - |
 | wd:Q1000844 | Khojavend | Azerbaijan | City | landmark | unclear | small settlement, no notes | - |
+| wd:Q2579193 | Sirajganj | Bangladesh | City | landmark | unclear | small settlement, no notes | - |
 | wd:Q1970640 | Parc naturel des Plaines de l'Escaut | Belgium | State or regional park | regional | unclear | local park, no notes | - |
 | wd:Q4505681 | Tsimasham | Bhutan | City | landmark | unclear | small settlement, no notes | Tsimasham is Chhukha town, not clearly a destination |
 | wd:Q10344937 | Dois Irmãos State Park | Brazil | State or regional park | regional | unclear | local park, no notes | - |
@@ -265,7 +266,6 @@ Rules: `junk?` if a note mentions duplicate, district, variant, wrong country, n
 | wd:Q1001941 | San José de las Lajas | Cuba | City | landmark | unclear | small settlement, no notes | - |
 | wd:Q12048280 | Nature park Údolí Bílého potoka | Czech Republic | State or regional park | regional | unclear | local park, no notes | - |
 | wd:Q1004822 | Bumba | Democratic Republic of the Congo | City | landmark | unclear | small settlement, no notes | - |
-| wd:Q2754082 | Hosaena | Ethiopia | City | landmark | unclear | small settlement, no notes | - |
 
 ## Boundary of preset `balanced-7500` (threshold 4.9)
 
@@ -281,7 +281,7 @@ Ranked by ai_rating rounded to 2 decimals; ids order places inside a tie group f
 | wd:Q7057261 | North West Highlands Geopark | United Kingdom | State or regional park | 4.898 | 3.5 / 6.3 | 2 / 2 |  |  | 0 | - |
 | wd:Q680501 | Berlin–Ichthyosaur State Park | United States | State or regional park | 4.898 | 3.5 / 6.3 | 2 / 2 |  |  | 1 | - |
 | wd:Q6106259 | Illa de Tabarca | Spain | Marine protected area | 4.898 | 3.9 / 5.9 | 2 / 2 |  |  | 0 | - |
-| wd:Q582128 | Gyachung Kang | People's Republic of China | Mountain | 4.900 | 4.0 / 5.8 | 2 / 2 |  |  | 0 | On China-Nepal border |
+| wd:Q582128 | Gyachung Kang | People's Republic of China | Mountain | 4.900 | 4.0 / 5.8 | 2 / 2 |  |  | 1 | On China-Nepal border |
 | wd:Q5579923 | Golden Trout Wilderness | United States | Nature reserve | 4.895 | 2.0 / 4.9 | 1 / 2 |  |  | 1 | - |
 | wd:Q4953665 | Brackendale Eagles Provincial Park | Canada | State or regional park | 4.903 | 2.9 / 6.1 | 2 / 3 |  |  | 1 | - |
 | wd:Q262958 | Bash Bish Falls State Park | United States | State or regional park | 4.898 | 3.5 / 6.3 | 2 / 2 |  |  | 0 | - |
@@ -365,55 +365,55 @@ Ranked by ai_rating rounded to 2 decimals; ids order places inside a tie group f
 
 Config: `{"applyOverrides": true, "calibration": {"minCategoryN": 30, "mode": "none"}, "confWeights": {"1": 0.2, "2": 0.6, "3": 1.0}, "fWeight": 0.0, "needsReview": {"enabled": true}, "ratingWeights": {"rc": 0.25, "rcc": 0.15, "rg": 0.35, "rgc": 0.25}, "selection": {"minPerCategory": 0, "minPerCountry": 0, "targetCount": 6000, "threshold": null}, "sentinel": {"mode": "exclude", "models": ["gpt-6.2"], "rg": 1.0, "rgc": 1.5}, "unknown": {"maxConf": 1, "zeroWeightIfOtherKnows": true}}`
 
-- Threshold on ai_rating: 5.69
-- Featured total: **6019** (by score 6003, added by minimum guarantees 0, forced in by overrides 16, forced out 0)
-- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 7277
-- Needs review (no model knows the place; never featured by score): 4019
-- Target 6000, real count by score 6003 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
+- Threshold on ai_rating: 5.71
+- Featured total: **6145** (by score 5995, added by minimum guarantees 0, forced in by overrides 150, forced out 0)
+- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 8081
+- Needs review (no model knows the place; never featured by score): 4053
+- Target 6000, real count by score 5995 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
 
 | score | group size | cumulative count | included |
 |---|---|---|---|
-| 5.72 | 27 | 5927 | yes |
-| 5.71 | 30 | 5957 | yes |
-| 5.7 | 17 | 5974 | yes |
-| 5.69 | 29 | 6003 | yes |
-| 5.68 | 18 | 6021 | no |
-| 5.67 | 19 | 6040 | no |
-| 5.66 | 18 | 6058 | no |
+| 5.74 | 32 | 5922 | yes |
+| 5.73 | 16 | 5938 | yes |
+| 5.72 | 27 | 5965 | yes |
+| 5.71 | 30 | 5995 | yes |
+| 5.7 | 17 | 6012 | no |
+| 5.69 | 29 | 6041 | no |
+| 5.68 | 18 | 6059 | no |
 
 
-- Information only: UNESCO places 1100, left out by this preset 189; named-art places 50, left out by score alone (before overrides) 16, left out finally 0
-- Overlap with old feat (information only): old 8579; both 4070; only new 1949; only old 4509
+- Information only: UNESCO places 1099, left out by this preset 189; named-art places 184, left out by score alone (before overrides) 150, left out finally 0
+- Overlap with old feat (information only): old 8954; both 4208; only new 1937; only old 4746
 
 ### Featured per country: 25 largest countries by total places
 
 | country | featured / total | share |
 |---|---|---|
-| United States | 536 / 4777 | 11% |
-| Canada | 195 / 1684 | 12% |
-| Australia | 147 / 1158 | 13% |
-| People's Republic of China | 188 / 584 | 32% |
-| Italy | 212 / 515 | 41% |
-| France | 277 / 501 | 55% |
-| Spain | 194 / 433 | 45% |
-| Russia | 126 / 418 | 30% |
-| United Kingdom | 178 / 377 | 47% |
-| India | 174 / 372 | 47% |
-| Brazil | 115 / 362 | 32% |
-| Germany | 168 / 349 | 48% |
-| Japan | 134 / 323 | 41% |
-| Turkey | 93 / 281 | 33% |
+| United States | 551 / 4878 | 11% |
+| Canada | 195 / 1693 | 12% |
+| Australia | 146 / 1159 | 13% |
+| People's Republic of China | 187 / 617 | 30% |
+| Italy | 219 / 539 | 41% |
+| France | 291 / 529 | 55% |
+| Spain | 198 / 443 | 45% |
+| India | 171 / 441 | 39% |
+| Brazil | 113 / 426 | 27% |
+| Russia | 126 / 424 | 30% |
+| United Kingdom | 219 / 404 | 54% |
+| Germany | 183 / 387 | 47% |
+| Japan | 134 / 360 | 37% |
+| Turkey | 93 / 284 | 33% |
 | Thailand | 60 / 262 | 23% |
-| Slovenia | 32 / 240 | 13% |
-| Mexico | 98 / 187 | 52% |
-| Greece | 99 / 173 | 57% |
-| Ukraine | 50 / 171 | 29% |
-| Indonesia | 46 / 165 | 28% |
-| Norway | 60 / 163 | 37% |
-| Philippines | 30 / 150 | 20% |
-| Sweden | 33 / 146 | 23% |
-| Iran | 58 / 138 | 42% |
-| Israel | 44 / 134 | 33% |
+| Slovenia | 32 / 242 | 13% |
+| Mexico | 99 / 200 | 50% |
+| Ukraine | 51 / 197 | 26% |
+| Greece | 102 / 187 | 55% |
+| Indonesia | 46 / 173 | 27% |
+| Philippines | 30 / 173 | 17% |
+| Norway | 69 / 170 | 41% |
+| Switzerland | 57 / 155 | 37% |
+| Sweden | 33 / 152 | 22% |
+| Austria | 69 / 141 | 49% |
 
 ### Featured per country: bottom 25 by share (countries with at least 20 places)
 
@@ -421,29 +421,29 @@ Config: `{"applyOverrides": true, "calibration": {"minCategoryN": 30, "mode": "n
 |---|---|---|
 | Liberia | 2 / 23 | 9% |
 | Maldives | 2 / 22 | 9% |
-| United States | 536 / 4777 | 11% |
-| North Macedonia | 11 / 98 | 11% |
-| Canada | 195 / 1684 | 12% |
+| North Macedonia | 11 / 99 | 11% |
+| United States | 551 / 4878 | 11% |
+| Canada | 195 / 1693 | 12% |
 | Algeria | 10 / 83 | 12% |
-| Australia | 147 / 1158 | 13% |
+| Australia | 146 / 1159 | 13% |
+| Moldova | 6 / 46 | 13% |
 | Papua New Guinea | 3 / 23 | 13% |
-| Slovenia | 32 / 240 | 13% |
-| Moldova | 6 / 44 | 14% |
+| Slovenia | 32 / 242 | 13% |
 | Paraguay | 4 / 29 | 14% |
 | Chad | 5 / 34 | 15% |
-| Angola | 6 / 37 | 16% |
+| Angola | 6 / 39 | 15% |
 | Latvia | 16 / 96 | 17% |
-| Azerbaijan | 19 / 108 | 18% |
+| Philippines | 30 / 173 | 17% |
+| Democratic Republic of the Congo | 16 / 90 | 18% |
 | Central African Republic | 5 / 28 | 18% |
-| Democratic Republic of the Congo | 16 / 88 | 18% |
-| Philippines | 30 / 150 | 20% |
+| Mauritania | 4 / 21 | 19% |
+| Azerbaijan | 21 / 110 | 19% |
+| Lithuania | 22 / 112 | 20% |
 | South Sudan | 4 / 20 | 20% |
-| Lithuania | 22 / 109 | 20% |
 | Libya | 7 / 33 | 21% |
+| Sweden | 33 / 152 | 22% |
 | Afghanistan | 10 / 45 | 22% |
-| Sweden | 33 / 146 | 23% |
 | Thailand | 60 / 262 | 23% |
-| Mauritania | 5 / 21 | 24% |
 
 Country with zero featured (check manually, nothing is raised automatically): 2: Anguilla, Isle of Man
 
@@ -451,26 +451,26 @@ Country with zero featured (check manually, nothing is raised automatically): 2:
 
 | category | featured / total | share |
 |---|---|---|
-| State or regional park | 303 / 5988 | 5% |
-| City | 699 / 3769 | 19% |
-| National park | 1055 / 3333 | 32% |
-| Nature reserve | 237 / 1165 | 20% |
-| Landmark | 638 / 1106 | 58% |
-| Historic site | 657 / 853 | 77% |
-| Museum | 435 / 729 | 60% |
-| Lake | 220 / 539 | 41% |
+| State or regional park | 299 / 5988 | 5% |
+| City | 724 / 4276 | 17% |
+| National park | 1048 / 3333 | 31% |
+| Nature reserve | 233 / 1165 | 20% |
+| Landmark | 745 / 1109 | 67% |
+| Museum | 455 / 1015 | 45% |
+| Historic site | 655 / 851 | 77% |
+| Lake | 216 / 540 | 40% |
 | Waterfall | 157 / 421 | 37% |
-| Sacred place | 365 / 405 | 90% |
+| Sacred place | 369 / 404 | 91% |
 | Beach | 106 / 289 | 37% |
-| Ski resort | 118 / 244 | 48% |
-| Airport | 75 / 243 | 31% |
-| Mountain | 196 / 238 | 82% |
-| Zoo or garden | 123 / 237 | 52% |
+| Ski resort | 117 / 244 | 48% |
+| Airport | 74 / 243 | 30% |
+| Mountain | 196 / 242 | 81% |
+| Zoo or garden | 120 / 239 | 50% |
 | Capital | 199 / 206 | 97% |
-| Castle | 172 / 185 | 93% |
-| Marine protected area | 42 / 176 | 24% |
+| Castle | 171 / 185 | 92% |
+| Marine protected area | 41 / 176 | 23% |
 | Cave | 94 / 169 | 56% |
-| Entertainment park | 99 / 156 | 63% |
+| Entertainment park | 97 / 156 | 62% |
 | Dive site | 12 / 100 | 12% |
 | Lighthouse | 17 / 56 | 30% |
 
@@ -480,10 +480,10 @@ Category with zero featured (check manually, nothing is raised automatically): 0
 
 | kind | featured / total | share |
 |---|---|---|
-| landmark | 4357 / 9815 | 44% |
-| regional | 303 / 5988 | 5% |
-| national | 1040 / 3306 | 31% |
-| protected | 319 / 1498 | 21% |
+| landmark | 4499 / 10615 | 42% |
+| regional | 299 / 5988 | 5% |
+| national | 1033 / 3306 | 31% |
+| protected | 314 / 1498 | 21% |
 
 Kind with zero featured (check manually, nothing is raised automatically): 0
 
@@ -491,111 +491,111 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
+| wd:Q48909666 | Qilian Mountain National Park | People's Republic of China | National park | 5.70 | 4.4 / 6.5 | 0.80 | 0 |
+| wd:Q5072887 | Chapada das Mesas National Park | Brazil | National park | 5.70 | 4.0 / 6.7 | 0.80 | 1 |
+| wd:Q736627 | Montréal–Trudeau International Airport | Canada | Airport | 5.70 | 5.0 / 6.4 | 1.00 | 1 |
+| wd:Q686544 | Donauturm | Austria | Landmark | 5.70 | 4.9 / 6.5 | 1.00 | 0 |
+| wd:Q223469 | Tivat | Montenegro | City | 5.70 | 5.4 / 6.2 | 0.80 | 1 |
+| wd:Q2549607 | Jozani Chwaka Bay National Park | Tanzania | National park | 5.70 | 5.0 / 6.4 | 1.00 | 1 |
+| wd:Q2792626 | Sutter's Fort | United States | State or regional park | 5.70 | 5.1 / 6.3 | 1.00 | 1 |
+| wd:Q280791 | Hryshko National Botanical Garden | Ukraine | Zoo or garden | 5.70 | 5.0 / 6.4 | 1.00 | 0 |
+| wd:Q3936838 | Riserva naturale marina Isole Tremiti | Italy | Marine protected area | 5.70 | 5.4 / 6.2 | 0.80 | 0 |
+| wd:Q1143049 | Château de Montsoreau | France | Castle | 5.70 | 5.1 / 6.3 | 1.00 | 1 |
+| wd:Q2496699 | Nagashima Spa Land | Japan | Entertainment park | 5.70 | 4.6 / 6.8 | 1.00 | 0 |
+| wd:Q3437 | Perugia | Italy | City | 5.70 | 5.0 / 6.4 | 1.00 | 1 |
+| wd:Q5047540 | Korean Central History Museum | North Korea | Museum | 5.70 | 4.2 / 6.6 | 0.80 | 0 |
+| wd:Q6923450 | Mount San Jacinto State Park | United States | State or regional park | 5.70 | 4.1 / 6.7 | 0.80 | 0 |
+| wd:Q110218 | Mwanza | Tanzania | City | 5.70 | 4.5 / 6.4 | 0.80 | 1 |
+| wd:Q5471946 | Fort Ross State Historic Park | United States | State or regional park | 5.70 | 5.5 / 5.9 | 1.00 | 1 |
+| wd:Q591878 | Northern Velebit National Park | Croatia | National park | 5.70 | 4.4 / 7.0 | 1.00 | 1 |
+| wd:Q163255 | Botanic Garden and Botanical Museum Berlin | Germany | Zoo or garden | 5.69 | 5.9 / 5.4 | 0.80 | 0 |
+| wd:Q16579288 | Baie Ternay Marine National Park | Seychelles | National park | 5.69 | 4.0 / 6.7 | 0.80 | 1 |
+| wd:Q191687 | Heliopolis | Egypt | Historic site | 5.69 | 2.9 / 7.4 | 0.80 | 1 |
+| wd:Q14704332 | Johnson's Shut-Ins State Park | United States | State or regional park | 5.69 | 5.9 / 5.5 | 1.00 | 0 |
+| wd:Q184184 | Nouadhibou | Mauritania | City | 5.69 | 4.2 / 6.6 | 0.80 | 0 |
+| wd:Q1060962 | Lake Chamo | Ethiopia | Lake | 5.69 | 4.4 / 6.5 | 0.80 | 0 |
+| wd:Q808934 | Barrington Tops National Park | Australia | National park | 5.69 | 4.0 / 6.7 | 0.80 | 1 |
+| wd:Q1207543 | Indian Wild Ass Sanctuary | India | Nature reserve | 5.69 | 3.7 / 6.9 | 0.80 | 0 |
+| wd:Q2930683 | Suối Tiên Theme Park | Vietnam | Entertainment park | 5.69 | 3.7 / 6.9 | 0.80 | 0 |
+| wd:Q3530830 | Nilgiri Biosphere Reserve | India | Nature reserve | 5.69 | 3.7 / 6.9 | 0.80 | 0 |
+| wd:Q6343582 | Kaas Plateau | India | Nature reserve | 5.69 | 3.7 / 6.9 | 0.80 | 1 |
+| wd:Q102217 | Vitebsk | Belarus | City | 5.69 | 4.5 / 6.9 | 1.00 | 0 |
+| wd:Q1043983 | Carnegie Museum of Natural History | United States | Museum | 5.69 | 5.0 / 6.4 | 1.00 | 1 |
+| wd:Q117923 | Lake Chūzenji | Japan | Lake | 5.69 | 4.6 / 6.8 | 1.00 | 0 |
+| wd:Q173596 | Vänern | Sweden | Lake | 5.69 | 4.6 / 6.8 | 1.00 | 0 |
+| wd:Q2060860 | Sir John Soane's Museum | United Kingdom | Museum | 5.69 | 5.0 / 6.4 | 1.00 | 0 |
+| wd:Q2119741 | Palace of Peace and Reconciliation | Kazakhstan | Landmark | 5.69 | 4.8 / 6.6 | 1.00 | 1 |
+| wd:Q220083 | Beijing Zoo | People's Republic of China | Zoo or garden | 5.69 | 4.9 / 6.5 | 1.00 | 0 |
+| wd:Q225896 | Silbury Hill | United Kingdom | Landmark | 5.69 | 5.2 / 6.2 | 1.00 | 0 |
+| wd:Q272380 | Lake Managua | Nicaragua | Lake | 5.69 | 4.8 / 6.6 | 1.00 | 0 |
+| wd:Q44057 | Millennium Bridge | United Kingdom | Landmark | 5.69 | 5.0 / 6.4 | 1.00 | 0 |
+| wd:Q581526 | Menai Suspension Bridge | United Kingdom | Landmark | 5.69 | 5.0 / 6.4 | 1.00 | 0 |
+| wd:Q684594 | Porte Saint-Denis | France | Landmark | 5.69 | 5.1 / 6.3 | 1.00 | 1 |
+| wd:Q739364 | Westminster Cathedral | United Kingdom | Sacred place | 5.69 | 5.0 / 6.4 | 1.00 | 1 |
+| wd:Q935116 | Sandringham House | United Kingdom | Landmark | 5.69 | 4.5 / 6.9 | 1.00 | 1 |
+| wd:Q534206 | Saint-Gervais-les-Bains | France | Ski resort | 5.69 | 3.7 / 6.9 | 0.80 | 1 |
+| wd:Q6981621 | Yedigöller National Park | Turkey | National park | 5.69 | 4.5 / 6.4 | 0.80 | 1 |
+| wd:Q5709006 | Hells Canyon Wilderness | United States | Nature reserve | 5.69 | 3.3 / 7.1 | 0.80 | 1 |
+| wd:Q10345030 | Pedra da Boca State Park | Brazil | State or regional park | 5.69 | 2.9 / 5.7 | 0.30 | 0 |
 | wd:Q743584 | Wichita Mountains Wildlife Refuge | United States | Nature reserve | 5.68 | 4.6 / 6.8 | 1.00 | 1 |
 | wd:Q12757025 | Nature Park "Šargan– Mokra Gora" | Serbia | State or regional park | 5.68 | 4.0 / 6.7 | 0.80 | 0 |
 | wd:Q549295 | Rāzna National Park | Latvia | National park | 5.68 | 4.1 / 6.6 | 0.80 | 1 |
 | wd:Q38177 | Dhuandhar Falls | India | Waterfall | 5.68 | 4.5 / 6.4 | 0.80 | 0 |
-| wd:Q12335729 | National Park Skjoldungernes Land | Denmark | National park | 5.68 | 2.9 / 5.7 | 0.30 | 1 |
-| wd:Q695880 | Kellerwald-Edersee National Park | Germany | National park | 5.68 | 4.3 / 7.1 | 1.00 | 1 |
-| wd:Q702528 | Hainich National Park | Germany | National park | 5.68 | 4.3 / 7.1 | 1.00 | 1 |
-| wd:Q1509547 | Lake George | Uganda | Lake | 5.68 | 4.5 / 6.4 | 0.80 | 0 |
-| wd:Q142874 | Yugyd Va National Park | Russia | National park | 5.68 | 4.1 / 6.6 | 0.80 | 1 |
-| wd:Q18408135 | Land of the Leopard National Park | Russia | National park | 5.68 | 4.1 / 6.6 | 0.80 | 1 |
-| wd:Q4915544 | Bir Hima Rock Petroglyphs and Inscriptions | Saudi Arabia | Historic site | 5.68 | 4.1 / 6.6 | 0.80 | 1 |
-| wd:Q7162965 | Peninsula State Park | United States | State or regional park | 5.68 | 5.5 / 5.8 | 1.00 | 1 |
-| wd:Q37426 | Valaste Waterfall | Estonia | Waterfall | 5.68 | 4.5 / 6.9 | 0.60 | 0 |
-| wd:Q4420168 | Synevyr National Nature Park | Ukraine | National park | 5.68 | 5.2 / 6.2 | 1.00 | 1 |
-| wd:Q5994097 | Troy Museum | Turkey | Museum | 5.68 | 5.0 / 6.4 | 1.00 | 0 |
-| wd:Q897623 | Fertő-Hanság National Park | Hungary | National park | 5.68 | 5.2 / 6.2 | 0.60 | 1 |
-| wd:Q912192 | Hôtel Matignon | France | Landmark | 5.68 | 5.3 / 6.1 | 1.00 | 1 |
-| wd:Q918349 | Lough Derg | Ireland | Lake | 5.68 | 5.2 / 6.2 | 0.60 | 1 |
-| wd:Q2634943 | Sukhumi botanical garden | Georgia | Zoo or garden | 5.67 | 3.9 / 6.8 | 0.80 | 0 |
-| wd:Q385655 | Walls of Jerusalem National Park | Australia | National park | 5.67 | 5.7 / 5.6 | 1.00 | 1 |
-| wd:Q6612760 | Mariana Trench Marine National Monument | United States | Marine protected area | 5.67 | 4.5 / 6.9 | 1.00 | 1 |
-| wd:Q7703142 | Terra Ronca State Park | Brazil | State or regional park | 5.67 | 4.0 / 6.7 | 0.80 | 0 |
-| wd:Q843241 | Antalya Museum | Turkey | Museum | 5.67 | 4.5 / 6.9 | 1.00 | 0 |
-| wd:Q144983 | Banská Bystrica | Slovakia | City | 5.67 | 4.0 / 6.7 | 0.80 | 0 |
-| wd:Q145002 | Trenčín | Slovakia | City | 5.67 | 4.0 / 6.7 | 0.80 | 0 |
-| wd:Q26397 | Nitra | Slovakia | City | 5.67 | 4.0 / 6.7 | 0.80 | 0 |
-| wd:Q593464 | Djurs Sommerland | Denmark | Entertainment park | 5.67 | 4.7 / 6.7 | 1.00 | 1 |
-| wd:Q1134517 | Ba Vi National Park | Vietnam | National park | 5.67 | 4.5 / 6.4 | 0.80 | 1 |
-| wd:Q1321012 | Shatsk National Natural Park | Ukraine | National park | 5.67 | 4.5 / 6.4 | 0.80 | 1 |
-| wd:Q1749057 | Tam Dao National Park | Vietnam | National park | 5.67 | 4.5 / 6.4 | 0.80 | 1 |
-| wd:Q4411701 | National Nature Park Holy Mountains | Ukraine | National park | 5.67 | 4.5 / 6.4 | 0.80 | 1 |
-| wd:Q51678 | Pago Pago | United States | City | 5.67 | 4.1 / 6.6 | 0.80 | 1 |
-| wd:Q170287 | Subotica | Serbia | City | 5.67 | 4.0 / 6.7 | 0.80 | 1 |
-| wd:Q20808678 | Kazungula Bridge | Botswana | Landmark | 5.67 | 4.5 / 6.8 | 1.00 | 1 |
-| wd:Q1139153 | Three-Country Cairn | Finland | Landmark | 5.67 | 3.8 / 6.8 | 0.80 | 0 |
-| wd:Q37774 | Great Falls | United States | Waterfall | 5.67 | 4.2 / 6.6 | 0.80 | 0 |
-| wd:Q7127675 | Palić Lake | Serbia | Lake | 5.67 | 4.0 / 6.7 | 0.80 | 0 |
-| wd:Q1144576 | Little Hagia Sophia | Turkey | Sacred place | 5.66 | 4.9 / 6.4 | 1.00 | 1 |
-| wd:Q125050 | Manhattan Bridge | United States | Landmark | 5.66 | 4.9 / 6.4 | 1.00 | 1 |
-| wd:Q466786 | Newark Liberty International Airport | United States | Airport | 5.66 | 5.0 / 6.4 | 1.00 | 1 |
-| wd:Q740804 | Maaloula | Syria | Historic site | 5.66 | 4.6 / 6.7 | 1.00 | 0 |
-| wd:Q756189 | Fatih Istanbul Mosque | Turkey | Sacred place | 5.66 | 4.9 / 6.4 | 1.00 | 1 |
-| wd:Q894579 | Boston Public Garden | United States | Zoo or garden | 5.66 | 4.9 / 6.4 | 1.00 | 1 |
-| wd:Q964035 | Computer History Museum | United States | Museum | 5.66 | 4.9 / 6.4 | 1.00 | 0 |
-| wd:Q168372 | Cheile Nerei-Beușnița National Park | Romania | National park | 5.66 | 3.9 / 6.7 | 0.80 | 1 |
-| wd:Q2985193 | Singalila National Park | India | National park | 5.66 | 3.6 / 6.9 | 0.80 | 0 |
-| wd:Q186853 | Gasherbrum II | People's Republic of China | Mountain | 5.66 | 4.8 / 6.5 | 1.00 | 1 |
-| wd:Q661235 | Lagoa dos Patos | Brazil | Lake | 5.66 | 4.8 / 6.5 | 1.00 | 0 |
-| wd:Q6912732 | Morne Diablotin National Park | Dominica | National park | 5.66 | 4.9 / 6.4 | 0.60 | 1 |
-| wd:Q1759349 | Alberto de Agostini National Park | Chile | National park | 5.66 | 5.2 / 6.4 | 0.80 | 1 |
 
 ### 50 lowest-rated included places
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
+| wd:Q60527 | Episkopi Cantonment | United Kingdom | City | 0.91 | 1.8 / 0.0 | 1.00 | 1 |
+| wd:Q1635867 | Rothera Research Station | United Kingdom | City | 0.91 | 1.8 / 0.0 | 1.00 | 1 |
+| wd:Q810177 | Basiluzzo | Italy | Landmark | 2.20 | 2.2 / - | 0.50 | 1 |
+| wd:Q671263 | Inch Abbey | United Kingdom | Landmark | 2.73 | 2.7 / - | 0.30 | 1 |
+| wd:Q7606901 | Steinkjer | Norway | City | 2.85 | 1.9 / 3.8 | 0.60 | 1 |
+| wd:Q257014 | Olonkinbyen | Norway | City | 2.85 | 1.9 / 3.8 | 0.60 | 1 |
+| wd:Q8030602 | Wolvesey Castle | United Kingdom | Landmark | 3.02 | 3.0 / - | 0.50 | 1 |
+| wd:Q4918900 | Mentmore Towers | United Kingdom | Landmark | 3.02 | 3.0 / - | 0.50 | 1 |
+| wd:Q486587 | Findlater Castle | United Kingdom | Landmark | 3.02 | 3.0 / - | 0.50 | 1 |
+| wd:Q1643105 | Hôtel de Beauvais | France | Landmark | 3.02 | 3.0 / - | 0.30 | 1 |
+| wd:Q1534537 | Schnals Valley | Italy | Landmark | 3.02 | 3.0 / - | 0.30 | 1 |
+| wd:Q1323635 | Petit-Pont-Cardinal-Lustiger | France | Landmark | 3.02 | 3.0 / - | 0.50 | 1 |
+| wd:Q1143701 | Cumberland Lodge | United Kingdom | Landmark | 3.02 | 3.0 / - | 0.50 | 1 |
+| wd:Q1130666 | Lambeth Bridge | United Kingdom | Landmark | 3.05 | 2.8 / 3.5 | 0.80 | 1 |
+| wd:Q68155 | Schwyz | Switzerland | City | 3.12 | 2.6 / 4.0 | 0.80 | 1 |
+| wd:Q4081677 | Aq Qaya | Ukraine | Landmark | 3.23 | 3.2 / - | 0.30 | 1 |
+| wd:Q12375138 | Skien | Norway | City | 3.39 | 2.0 / 4.8 | 0.60 | 1 |
+| wd:Q108025 | Sarpsborg | Norway | City | 3.39 | 2.0 / 4.8 | 0.60 | 1 |
+| wd:Q879819 | Moritzburg | Germany | Landmark | 3.52 | 3.5 / - | 0.30 | 1 |
+| wd:Q7969192 | Old Wardour Castle | United Kingdom | Landmark | 3.52 | 3.5 / - | 0.50 | 1 |
+| wd:Q513655 | Pont de la Tournelle | France | Landmark | 3.52 | 3.5 / - | 0.50 | 1 |
+| wd:Q3295796 | Lake Lanier | United States | Landmark | 3.52 | 3.5 / - | 0.50 | 1 |
+| wd:Q2628510 | Badminton House | United Kingdom | Landmark | 3.52 | 3.5 / - | 0.50 | 1 |
+| wd:Q1327827 | Pont au Change | France | Landmark | 3.52 | 3.5 / - | 0.50 | 1 |
 | wd:Q1100795 | Cleveland Hopkins International Airport | United States | Airport | 3.57 | 3.3 / 3.8 | 1.00 | 1 |
-| wd:Q216185 | Charing Cross | United Kingdom | Landmark | 4.05 | 3.5 / 5.0 | 0.80 | 1 |
-| wd:Q31683747 | Mount Sunday | New Zealand | Landmark | 4.42 | 4.4 / - | 0.50 | 1 |
-| wd:Q18013 | Sacramento | United States | City | 4.49 | 3.6 / 5.9 | 0.80 | 1 |
-| wd:Q615337 | Mount Mitchell | United States | Mountain | 4.52 | 3.7 / 5.9 | 0.80 | 1 |
-| wd:Q676576 | Ronald Reagan Washington National Airport | United States | Airport | 4.64 | 4.1 / 5.2 | 1.00 | 1 |
-| wd:Q94895 | Baltimore/Washington International Thurgood Marshall Airport | United States | Airport | 4.77 | 4.3 / 5.2 | 1.00 | 1 |
-| wd:Q512128 | Philadelphia International Airport | United States | Airport | 4.77 | 4.3 / 5.2 | 1.00 | 1 |
-| wd:Q16682903 | Oleshky Sands National Nature Park | Ukraine | National park | 4.83 | 3.8 / 5.9 | 0.60 | 1 |
-| wd:Q156711 | Uzhhorod | Ukraine | City | 4.95 | 4.4 / 5.9 | 0.80 | 1 |
-| wd:Q477677 | Boryspil International Airport | Ukraine | Airport | 5.04 | 4.9 / 5.2 | 1.00 | 1 |
-| wd:Q8703 | London Gatwick Airport | United Kingdom | Airport | 5.06 | 5.0 / 5.2 | 1.00 | 1 |
-| wd:Q319654 | LaGuardia Airport | United States | Airport | 5.09 | 5.0 / 5.2 | 1.00 | 1 |
-| wd:Q289972 | Geneva International Airport | Switzerland | Airport | 5.35 | 5.3 / 5.3 | 1.00 | 1 |
-| wd:Q912916 | Phoenix Sky Harbor International Airport | United States | Airport | 5.36 | 4.3 / 6.4 | 1.00 | 1 |
-| wd:Q2305375 | Bell Rock Lighthouse | United Kingdom | Lighthouse | 5.49 | 4.6 / 6.4 | 1.00 | 1 |
-| wd:Q10345030 | Pedra da Boca State Park | Brazil | State or regional park | 5.69 | 2.9 / 5.7 | 0.30 | 0 |
-| wd:Q5709006 | Hells Canyon Wilderness | United States | Nature reserve | 5.69 | 3.3 / 7.1 | 0.80 | 1 |
-| wd:Q6981621 | Yedigöller National Park | Turkey | National park | 5.69 | 4.5 / 6.4 | 0.80 | 1 |
-| wd:Q534206 | Saint-Gervais-les-Bains | France | Ski resort | 5.69 | 3.7 / 6.9 | 0.80 | 1 |
-| wd:Q935116 | Sandringham House | United Kingdom | Landmark | 5.69 | 4.5 / 6.9 | 1.00 | 1 |
-| wd:Q739364 | Westminster Cathedral | United Kingdom | Sacred place | 5.69 | 5.0 / 6.4 | 1.00 | 1 |
-| wd:Q684594 | Porte Saint-Denis | France | Landmark | 5.69 | 5.1 / 6.3 | 1.00 | 1 |
-| wd:Q581526 | Menai Suspension Bridge | United Kingdom | Landmark | 5.69 | 5.0 / 6.4 | 1.00 | 0 |
-| wd:Q44057 | Millennium Bridge | United Kingdom | Landmark | 5.69 | 5.0 / 6.4 | 1.00 | 0 |
-| wd:Q272380 | Lake Managua | Nicaragua | Lake | 5.69 | 4.8 / 6.6 | 1.00 | 0 |
-| wd:Q225896 | Silbury Hill | United Kingdom | Landmark | 5.69 | 5.2 / 6.2 | 1.00 | 0 |
-| wd:Q220083 | Beijing Zoo | People's Republic of China | Zoo or garden | 5.69 | 4.9 / 6.5 | 1.00 | 0 |
-| wd:Q2119741 | Palace of Peace and Reconciliation | Kazakhstan | Landmark | 5.69 | 4.8 / 6.6 | 1.00 | 1 |
-| wd:Q2060860 | Sir John Soane's Museum | United Kingdom | Museum | 5.69 | 5.0 / 6.4 | 1.00 | 0 |
-| wd:Q173596 | Vänern | Sweden | Lake | 5.69 | 4.6 / 6.8 | 1.00 | 0 |
-| wd:Q117923 | Lake Chūzenji | Japan | Lake | 5.69 | 4.6 / 6.8 | 1.00 | 0 |
-| wd:Q1043983 | Carnegie Museum of Natural History | United States | Museum | 5.69 | 5.0 / 6.4 | 1.00 | 1 |
-| wd:Q102217 | Vitebsk | Belarus | City | 5.69 | 4.5 / 6.9 | 1.00 | 0 |
-| wd:Q6343582 | Kaas Plateau | India | Nature reserve | 5.69 | 3.7 / 6.9 | 0.80 | 1 |
-| wd:Q3530830 | Nilgiri Biosphere Reserve | India | Nature reserve | 5.69 | 3.7 / 6.9 | 0.80 | 0 |
-| wd:Q2930683 | Suối Tiên Theme Park | Vietnam | Entertainment park | 5.69 | 3.7 / 6.9 | 0.80 | 0 |
-| wd:Q1207543 | Indian Wild Ass Sanctuary | India | Nature reserve | 5.69 | 3.7 / 6.9 | 0.80 | 0 |
-| wd:Q808934 | Barrington Tops National Park | Australia | National park | 5.69 | 4.0 / 6.7 | 0.80 | 1 |
-| wd:Q1060962 | Lake Chamo | Ethiopia | Lake | 5.69 | 4.4 / 6.5 | 0.80 | 0 |
-| wd:Q184184 | Nouadhibou | Mauritania | City | 5.69 | 4.2 / 6.6 | 0.80 | 0 |
-| wd:Q14704332 | Johnson's Shut-Ins State Park | United States | State or regional park | 5.69 | 5.9 / 5.5 | 1.00 | 0 |
-| wd:Q191687 | Heliopolis | Egypt | Historic site | 5.69 | 2.9 / 7.4 | 0.80 | 1 |
-| wd:Q16579288 | Baie Ternay Marine National Park | Seychelles | National park | 5.69 | 4.0 / 6.7 | 0.80 | 1 |
-| wd:Q163255 | Botanic Garden and Botanical Museum Berlin | Germany | Zoo or garden | 5.69 | 5.9 / 5.4 | 0.80 | 0 |
-| wd:Q591878 | Northern Velebit National Park | Croatia | National park | 5.70 | 4.4 / 7.0 | 1.00 | 1 |
-| wd:Q5471946 | Fort Ross State Historic Park | United States | State or regional park | 5.70 | 5.5 / 5.9 | 1.00 | 1 |
-| wd:Q110218 | Mwanza | Tanzania | City | 5.70 | 4.5 / 6.4 | 0.80 | 1 |
-| wd:Q6923450 | Mount San Jacinto State Park | United States | State or regional park | 5.70 | 4.1 / 6.7 | 0.80 | 0 |
-| wd:Q5047540 | Korean Central History Museum | North Korea | Museum | 5.70 | 4.2 / 6.6 | 0.80 | 0 |
+| wd:Q694747 | Vienna Volksoper | Austria | Landmark | 3.60 | 3.6 / - | 0.50 | 1 |
+| wd:Q628375 | Château de Puivert | France | Landmark | 3.60 | 3.6 / - | 0.50 | 1 |
+| wd:Q7908355 | Vadsø | Norway | City | 3.60 | 2.4 / 4.8 | 0.60 | 1 |
+| wd:Q649329 | Ennerdale Water | United Kingdom | Landmark | 3.72 | 3.7 / - | 0.50 | 1 |
+| wd:Q2164413 | Veltrusy Mansion | Czech Republic | Landmark | 3.72 | 3.7 / - | 0.50 | 1 |
+| wd:Q1431801 | Fort Ricasoli | Malta | Landmark | 3.72 | 3.7 / - | 0.50 | 1 |
+| wd:Q3738335 | Hamar | Norway | City | 3.80 | 2.8 / 4.8 | 0.60 | 1 |
+| wd:Q2373648 | Santuario della Madonna del Divino Amore | Italy | Sacred place | 3.90 | 3.9 / - | 0.50 | 1 |
+| wd:Q7814422 | Tollymore Forest Park | United Kingdom | Landmark | 3.92 | 3.9 / - | 0.50 | 1 |
+| wd:Q2243801 | Tjolöholm Castle | Sweden | Landmark | 3.92 | 3.9 / - | 0.50 | 1 |
+| wd:Q779211 | New Slains Castle | United Kingdom | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q691283 | St John's College | United Kingdom | Landmark | 4.02 | 4.0 / - | 0.30 | 1 |
+| wd:Q587888 | Ghost Ranch | United States | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q571421 | Kunsthaus Tacheles | Germany | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q2740733 | Cunda Island | Turkey | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q2600886 | Oxford Castle | United Kingdom | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q2443707 | Kedleston Hall | United Kingdom | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q2351129 | Ashdown Forest | United Kingdom | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q2121329 | Syon House | United Kingdom | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q2106892 | Powderham Castle | United Kingdom | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q2083316 | Bréhat | France | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q19841 | Knebworth House | United Kingdom | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q1981760 | West Wycombe Park House | United Kingdom | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q1643144 | Hôtel de Sully | France | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
+| wd:Q1632912 | Palais Galliera | France | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
 
 ### 50 places where the models differ most (claude-sonnet vs gpt-6.2 score)
 
@@ -652,7 +652,7 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 | wd:Q8011223 | Tolmin | Slovenia | City | 5.49 | 2.8 / 7.1 | 0.80 | 0 |
 | wd:Q24943916 | Chundikkulam National Park | Sri Lanka | National park | 5.71 | 1.4 / 5.7 | 0.30 | 1 |
 
-Needs review: 4019 places (examples below, highest rated first)
+Needs review: 4053 places (examples below, highest rated first)
 
 ### Needs review, 30 examples
 
@@ -710,7 +710,6 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q2583681 | Grand Egyptian Museum | Egypt | Museum | 9.31 | 8.9 / 9.7 | 1.00 | 0 |
 | wd:Q83425 | Saint Peter's Square | Vatican City | Landmark | 9.30 | 9.3 / - | 0.50 | 0 |
 | wd:Q819729 | Auschwitz-Birkenau State Museum | Poland | Museum | 9.29 | 9.1 / 9.4 | 1.00 | 0 |
-| wd:Q76122 | Salar de Uyuni | Bolivia | Landmark | 9.22 | 9.2 / - | 0.50 | 0 |
 | wd:Q2209873 | Paro Taktsang | Bhutan | Sacred place | 9.22 | 8.9 / 9.5 | 1.00 | 0 |
 | wd:Q1072342 | Moraine Lake | Canada | Lake | 9.20 | 8.9 / 9.5 | 1.00 | 0 |
 | wd:Q524249 | National Museum of Anthropology | Mexico | Museum | 9.10 | 8.8 / 9.4 | 1.00 | 0 |
@@ -723,11 +722,34 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q183562 | Umayyad Mosque | Syria | Sacred place | 8.88 | 8.6 / 9.2 | 1.00 | 0 |
 | wd:Q390275 | Bran Castle | Romania | Castle | 8.88 | 8.3 / 9.4 | 1.00 | 0 |
 | wd:Q1320475 | American Falls | United States | Waterfall | 8.87 | 8.5 / 9.3 | 1.00 | 0 |
+| wd:Q258348 | Jemaa el-Fnaa | Morocco | Landmark | 8.85 | 8.8 / - | 0.50 | 0 |
 
 ### 30 only-old (old feat, not featured now), highest rated
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
+| wd:Q5072887 | Chapada das Mesas National Park | Brazil | National park | 5.70 | 4.0 / 6.7 | 0.80 | 1 |
+| wd:Q736627 | Montréal–Trudeau International Airport | Canada | Airport | 5.70 | 5.0 / 6.4 | 1.00 | 1 |
+| wd:Q223469 | Tivat | Montenegro | City | 5.70 | 5.4 / 6.2 | 0.80 | 1 |
+| wd:Q2549607 | Jozani Chwaka Bay National Park | Tanzania | National park | 5.70 | 5.0 / 6.4 | 1.00 | 1 |
+| wd:Q2792626 | Sutter's Fort | United States | State or regional park | 5.70 | 5.1 / 6.3 | 1.00 | 1 |
+| wd:Q1143049 | Château de Montsoreau | France | Castle | 5.70 | 5.1 / 6.3 | 1.00 | 1 |
+| wd:Q3437 | Perugia | Italy | City | 5.70 | 5.0 / 6.4 | 1.00 | 1 |
+| wd:Q110218 | Mwanza | Tanzania | City | 5.70 | 4.5 / 6.4 | 0.80 | 1 |
+| wd:Q5471946 | Fort Ross State Historic Park | United States | State or regional park | 5.70 | 5.5 / 5.9 | 1.00 | 1 |
+| wd:Q591878 | Northern Velebit National Park | Croatia | National park | 5.70 | 4.4 / 7.0 | 1.00 | 1 |
+| wd:Q16579288 | Baie Ternay Marine National Park | Seychelles | National park | 5.69 | 4.0 / 6.7 | 0.80 | 1 |
+| wd:Q191687 | Heliopolis | Egypt | Historic site | 5.69 | 2.9 / 7.4 | 0.80 | 1 |
+| wd:Q808934 | Barrington Tops National Park | Australia | National park | 5.69 | 4.0 / 6.7 | 0.80 | 1 |
+| wd:Q6343582 | Kaas Plateau | India | Nature reserve | 5.69 | 3.7 / 6.9 | 0.80 | 1 |
+| wd:Q1043983 | Carnegie Museum of Natural History | United States | Museum | 5.69 | 5.0 / 6.4 | 1.00 | 1 |
+| wd:Q2119741 | Palace of Peace and Reconciliation | Kazakhstan | Landmark | 5.69 | 4.8 / 6.6 | 1.00 | 1 |
+| wd:Q684594 | Porte Saint-Denis | France | Landmark | 5.69 | 5.1 / 6.3 | 1.00 | 1 |
+| wd:Q739364 | Westminster Cathedral | United Kingdom | Sacred place | 5.69 | 5.0 / 6.4 | 1.00 | 1 |
+| wd:Q935116 | Sandringham House | United Kingdom | Landmark | 5.69 | 4.5 / 6.9 | 1.00 | 1 |
+| wd:Q534206 | Saint-Gervais-les-Bains | France | Ski resort | 5.69 | 3.7 / 6.9 | 0.80 | 1 |
+| wd:Q6981621 | Yedigöller National Park | Turkey | National park | 5.69 | 4.5 / 6.4 | 0.80 | 1 |
+| wd:Q5709006 | Hells Canyon Wilderness | United States | Nature reserve | 5.69 | 3.3 / 7.1 | 0.80 | 1 |
 | wd:Q743584 | Wichita Mountains Wildlife Refuge | United States | Nature reserve | 5.68 | 4.6 / 6.8 | 1.00 | 1 |
 | wd:Q549295 | Rāzna National Park | Latvia | National park | 5.68 | 4.1 / 6.6 | 0.80 | 1 |
 | wd:Q12335729 | National Park Skjoldungernes Land | Denmark | National park | 5.68 | 2.9 / 5.7 | 0.30 | 1 |
@@ -736,82 +758,60 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q142874 | Yugyd Va National Park | Russia | National park | 5.68 | 4.1 / 6.6 | 0.80 | 1 |
 | wd:Q18408135 | Land of the Leopard National Park | Russia | National park | 5.68 | 4.1 / 6.6 | 0.80 | 1 |
 | wd:Q4915544 | Bir Hima Rock Petroglyphs and Inscriptions | Saudi Arabia | Historic site | 5.68 | 4.1 / 6.6 | 0.80 | 1 |
-| wd:Q7162965 | Peninsula State Park | United States | State or regional park | 5.68 | 5.5 / 5.8 | 1.00 | 1 |
-| wd:Q4420168 | Synevyr National Nature Park | Ukraine | National park | 5.68 | 5.2 / 6.2 | 1.00 | 1 |
-| wd:Q897623 | Fertő-Hanság National Park | Hungary | National park | 5.68 | 5.2 / 6.2 | 0.60 | 1 |
-| wd:Q912192 | Hôtel Matignon | France | Landmark | 5.68 | 5.3 / 6.1 | 1.00 | 1 |
-| wd:Q918349 | Lough Derg | Ireland | Lake | 5.68 | 5.2 / 6.2 | 0.60 | 1 |
-| wd:Q385655 | Walls of Jerusalem National Park | Australia | National park | 5.67 | 5.7 / 5.6 | 1.00 | 1 |
-| wd:Q6612760 | Mariana Trench Marine National Monument | United States | Marine protected area | 5.67 | 4.5 / 6.9 | 1.00 | 1 |
-| wd:Q593464 | Djurs Sommerland | Denmark | Entertainment park | 5.67 | 4.7 / 6.7 | 1.00 | 1 |
-| wd:Q1134517 | Ba Vi National Park | Vietnam | National park | 5.67 | 4.5 / 6.4 | 0.80 | 1 |
-| wd:Q1321012 | Shatsk National Natural Park | Ukraine | National park | 5.67 | 4.5 / 6.4 | 0.80 | 1 |
-| wd:Q1749057 | Tam Dao National Park | Vietnam | National park | 5.67 | 4.5 / 6.4 | 0.80 | 1 |
-| wd:Q4411701 | National Nature Park Holy Mountains | Ukraine | National park | 5.67 | 4.5 / 6.4 | 0.80 | 1 |
-| wd:Q51678 | Pago Pago | United States | City | 5.67 | 4.1 / 6.6 | 0.80 | 1 |
-| wd:Q170287 | Subotica | Serbia | City | 5.67 | 4.0 / 6.7 | 0.80 | 1 |
-| wd:Q20808678 | Kazungula Bridge | Botswana | Landmark | 5.67 | 4.5 / 6.8 | 1.00 | 1 |
-| wd:Q1144576 | Little Hagia Sophia | Turkey | Sacred place | 5.66 | 4.9 / 6.4 | 1.00 | 1 |
-| wd:Q125050 | Manhattan Bridge | United States | Landmark | 5.66 | 4.9 / 6.4 | 1.00 | 1 |
-| wd:Q466786 | Newark Liberty International Airport | United States | Airport | 5.66 | 5.0 / 6.4 | 1.00 | 1 |
-| wd:Q756189 | Fatih Istanbul Mosque | Turkey | Sacred place | 5.66 | 4.9 / 6.4 | 1.00 | 1 |
-| wd:Q894579 | Boston Public Garden | United States | Zoo or garden | 5.66 | 4.9 / 6.4 | 1.00 | 1 |
-| wd:Q168372 | Cheile Nerei-Beușnița National Park | Romania | National park | 5.66 | 3.9 / 6.7 | 0.80 | 1 |
-| wd:Q186853 | Gasherbrum II | People's Republic of China | Mountain | 5.66 | 4.8 / 6.5 | 1.00 | 1 |
 
 ## Preset `balanced-7500`
 
 Config: `{"applyOverrides": true, "calibration": {"minCategoryN": 30, "mode": "none"}, "confWeights": {"1": 0.2, "2": 0.6, "3": 1.0}, "fWeight": 0.1, "needsReview": {"enabled": true}, "ratingWeights": {"rc": 0.25, "rcc": 0.15, "rg": 0.35, "rgc": 0.25}, "selection": {"minPerCategory": 0, "minPerCountry": 0, "targetCount": 7500, "threshold": 4.9}, "sentinel": {"mode": "exclude", "models": ["gpt-6.2"], "rg": 1.0, "rgc": 1.5}, "unknown": {"maxConf": 1, "zeroWeightIfOtherKnows": true}}`
 
 - Threshold on ai_rating: 4.9
-- Featured total: **7671** (by score 7656, added by minimum guarantees 0, forced in by overrides 15, forced out 0)
-- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 7277
-- Needs review (no model knows the place; never featured by score): 4019
-- Target 7500, real count by score 7656 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
+- Featured total: **7886** (by score 7737, added by minimum guarantees 0, forced in by overrides 149, forced out 0)
+- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 8081
+- Needs review (no model knows the place; never featured by score): 4053
+- Target 7500, real count by score 7737 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
 
 | score | group size | cumulative count | included |
 |---|---|---|---|
-| 4.93 | 27 | 7596 | yes |
-| 4.92 | 19 | 7615 | yes |
-| 4.91 | 21 | 7636 | yes |
-| 4.9 | 20 | 7656 | yes |
-| 4.89 | 34 | 7690 | no |
-| 4.88 | 19 | 7709 | no |
-| 4.87 | 15 | 7724 | no |
+| 4.93 | 27 | 7677 | yes |
+| 4.92 | 19 | 7696 | yes |
+| 4.91 | 21 | 7717 | yes |
+| 4.9 | 20 | 7737 | yes |
+| 4.89 | 34 | 7771 | no |
+| 4.88 | 19 | 7790 | no |
+| 4.87 | 15 | 7805 | no |
 
 
-- Information only: UNESCO places 1100, left out by this preset 136; named-art places 50, left out by score alone (before overrides) 15, left out finally 0
-- Overlap with old feat (information only): old 8579; both 4904; only new 2767; only old 3675
+- Information only: UNESCO places 1099, left out by this preset 135; named-art places 184, left out by score alone (before overrides) 149, left out finally 0
+- Overlap with old feat (information only): old 8954; both 5091; only new 2795; only old 3863
 
 ### Featured per country: 25 largest countries by total places
 
 | country | featured / total | share |
 |---|---|---|
-| United States | 802 / 4777 | 17% |
-| Canada | 264 / 1684 | 16% |
-| Australia | 222 / 1158 | 19% |
-| People's Republic of China | 240 / 584 | 41% |
-| Italy | 267 / 515 | 52% |
-| France | 313 / 501 | 62% |
-| Spain | 215 / 433 | 50% |
-| Russia | 167 / 418 | 40% |
-| United Kingdom | 228 / 377 | 60% |
-| India | 215 / 372 | 58% |
-| Brazil | 155 / 362 | 43% |
-| Germany | 198 / 349 | 57% |
-| Japan | 165 / 323 | 51% |
-| Turkey | 131 / 281 | 47% |
+| United States | 849 / 4878 | 17% |
+| Canada | 265 / 1693 | 16% |
+| Australia | 222 / 1159 | 19% |
+| People's Republic of China | 241 / 617 | 39% |
+| Italy | 277 / 539 | 51% |
+| France | 331 / 529 | 63% |
+| Spain | 220 / 443 | 50% |
+| India | 217 / 441 | 49% |
+| Brazil | 156 / 426 | 37% |
+| Russia | 167 / 424 | 39% |
+| United Kingdom | 275 / 404 | 68% |
+| Germany | 217 / 387 | 56% |
+| Japan | 168 / 360 | 47% |
+| Turkey | 132 / 284 | 46% |
 | Thailand | 74 / 262 | 28% |
-| Slovenia | 38 / 240 | 16% |
-| Mexico | 112 / 187 | 60% |
-| Greece | 118 / 173 | 68% |
-| Ukraine | 73 / 171 | 43% |
-| Indonesia | 65 / 165 | 39% |
-| Norway | 75 / 163 | 46% |
-| Philippines | 45 / 150 | 30% |
-| Sweden | 53 / 146 | 36% |
-| Iran | 67 / 138 | 49% |
-| Israel | 57 / 134 | 43% |
+| Slovenia | 38 / 242 | 16% |
+| Mexico | 113 / 200 | 56% |
+| Ukraine | 75 / 197 | 38% |
+| Greece | 121 / 187 | 65% |
+| Indonesia | 65 / 173 | 38% |
+| Philippines | 45 / 173 | 26% |
+| Norway | 84 / 170 | 49% |
+| Switzerland | 68 / 155 | 44% |
+| Sweden | 54 / 152 | 36% |
+| Austria | 82 / 141 | 58% |
 
 ### Featured per country: bottom 25 by share (countries with at least 20 places)
 
@@ -820,28 +820,28 @@ Config: `{"applyOverrides": true, "calibration": {"minCategoryN": 30, "mode": "n
 | Liberia | 3 / 23 | 13% |
 | Papua New Guinea | 3 / 23 | 13% |
 | Maldives | 3 / 22 | 14% |
-| Canada | 264 / 1684 | 16% |
-| Slovenia | 38 / 240 | 16% |
-| United States | 802 / 4777 | 17% |
+| Canada | 265 / 1693 | 16% |
+| Slovenia | 38 / 242 | 16% |
+| United States | 849 / 4878 | 17% |
 | Chad | 6 / 34 | 18% |
 | Central African Republic | 5 / 28 | 18% |
-| North Macedonia | 18 / 98 | 18% |
-| Australia | 222 / 1158 | 19% |
-| Moldova | 9 / 44 | 20% |
+| North Macedonia | 18 / 99 | 18% |
+| Australia | 222 / 1159 | 19% |
+| Moldova | 9 / 46 | 20% |
 | Algeria | 17 / 83 | 20% |
 | Latvia | 20 / 96 | 21% |
-| Democratic Republic of the Congo | 19 / 88 | 22% |
-| Lithuania | 24 / 109 | 22% |
-| Azerbaijan | 26 / 108 | 24% |
+| Democratic Republic of the Congo | 19 / 90 | 21% |
+| Lithuania | 24 / 112 | 21% |
 | South Sudan | 5 / 20 | 25% |
+| Azerbaijan | 28 / 110 | 25% |
+| Angola | 10 / 39 | 26% |
+| Philippines | 45 / 173 | 26% |
 | Afghanistan | 12 / 45 | 27% |
-| Angola | 10 / 37 | 27% |
 | Libya | 9 / 33 | 27% |
 | Paraguay | 8 / 29 | 28% |
 | Thailand | 74 / 262 | 28% |
-| Philippines | 45 / 150 | 30% |
-| Peru | 35 / 110 | 32% |
-| Dominican Republic | 15 / 47 | 32% |
+| Nigeria | 22 / 73 | 30% |
+| Peru | 35 / 111 | 32% |
 
 Country with zero featured (check manually, nothing is raised automatically): 1: Isle of Man
 
@@ -849,21 +849,21 @@ Country with zero featured (check manually, nothing is raised automatically): 1:
 
 | category | featured / total | share |
 |---|---|---|
-| State or regional park | 562 / 5988 | 9% |
-| City | 990 / 3769 | 26% |
+| State or regional park | 563 / 5988 | 9% |
+| City | 1047 / 4276 | 24% |
 | National park | 1416 / 3333 | 42% |
 | Nature reserve | 350 / 1165 | 30% |
-| Landmark | 742 / 1106 | 67% |
-| Historic site | 708 / 853 | 83% |
-| Museum | 537 / 729 | 74% |
-| Lake | 289 / 539 | 54% |
+| Landmark | 856 / 1109 | 77% |
+| Museum | 576 / 1015 | 57% |
+| Historic site | 707 / 851 | 83% |
+| Lake | 289 / 540 | 54% |
 | Waterfall | 218 / 421 | 52% |
-| Sacred place | 379 / 405 | 94% |
+| Sacred place | 384 / 404 | 95% |
 | Beach | 147 / 289 | 51% |
 | Ski resort | 138 / 244 | 57% |
 | Airport | 103 / 243 | 42% |
-| Mountain | 217 / 238 | 91% |
-| Zoo or garden | 162 / 237 | 68% |
+| Mountain | 217 / 242 | 90% |
+| Zoo or garden | 162 / 239 | 68% |
 | Capital | 204 / 206 | 99% |
 | Castle | 180 / 185 | 97% |
 | Marine protected area | 62 / 176 | 35% |
@@ -878,8 +878,8 @@ Category with zero featured (check manually, nothing is raised automatically): 0
 
 | kind | featured / total | share |
 |---|---|---|
-| landmark | 5235 / 9815 | 53% |
-| regional | 562 / 5988 | 9% |
+| landmark | 5449 / 10615 | 51% |
+| regional | 563 / 5988 | 9% |
 | national | 1397 / 3306 | 42% |
 | protected | 477 / 1498 | 32% |
 
@@ -944,56 +944,56 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
+| wd:Q60527 | Episkopi Cantonment | United Kingdom | City | 0.83 | 1.7 / 0.0 | 1.00 | 1 |
+| wd:Q1635867 | Rothera Research Station | United Kingdom | City | 0.83 | 1.7 / 0.0 | 1.00 | 1 |
+| wd:Q810177 | Basiluzzo | Italy | Landmark | 2.00 | 2.0 / - | 0.50 | 1 |
+| wd:Q671263 | Inch Abbey | United Kingdom | Landmark | 2.48 | 2.5 / - | 0.30 | 1 |
+| wd:Q7606901 | Steinkjer | Norway | City | 2.59 | 1.7 / 3.5 | 0.60 | 1 |
+| wd:Q257014 | Olonkinbyen | Norway | City | 2.59 | 1.7 / 3.5 | 0.60 | 1 |
+| wd:Q8030602 | Wolvesey Castle | United Kingdom | Landmark | 2.75 | 2.7 / - | 0.50 | 1 |
+| wd:Q4918900 | Mentmore Towers | United Kingdom | Landmark | 2.75 | 2.7 / - | 0.50 | 1 |
+| wd:Q486587 | Findlater Castle | United Kingdom | Landmark | 2.75 | 2.7 / - | 0.50 | 1 |
+| wd:Q1643105 | Hôtel de Beauvais | France | Landmark | 2.75 | 2.7 / - | 0.30 | 1 |
+| wd:Q1534537 | Schnals Valley | Italy | Landmark | 2.75 | 2.7 / - | 0.30 | 1 |
+| wd:Q1323635 | Petit-Pont-Cardinal-Lustiger | France | Landmark | 2.75 | 2.7 / - | 0.50 | 1 |
+| wd:Q1143701 | Cumberland Lodge | United Kingdom | Landmark | 2.75 | 2.7 / - | 0.50 | 1 |
+| wd:Q1130666 | Lambeth Bridge | United Kingdom | Landmark | 2.77 | 2.5 / 3.2 | 0.80 | 1 |
+| wd:Q68155 | Schwyz | Switzerland | City | 2.84 | 2.4 / 3.6 | 0.80 | 1 |
+| wd:Q4081677 | Aq Qaya | Ukraine | Landmark | 2.93 | 2.9 / - | 0.30 | 1 |
+| wd:Q12375138 | Skien | Norway | City | 3.08 | 1.8 / 4.4 | 0.60 | 1 |
+| wd:Q108025 | Sarpsborg | Norway | City | 3.08 | 1.8 / 4.4 | 0.60 | 1 |
+| wd:Q879819 | Moritzburg | Germany | Landmark | 3.20 | 3.2 / - | 0.30 | 1 |
+| wd:Q7969192 | Old Wardour Castle | United Kingdom | Landmark | 3.20 | 3.2 / - | 0.50 | 1 |
+| wd:Q513655 | Pont de la Tournelle | France | Landmark | 3.20 | 3.2 / - | 0.50 | 1 |
+| wd:Q3295796 | Lake Lanier | United States | Landmark | 3.20 | 3.2 / - | 0.50 | 1 |
+| wd:Q2628510 | Badminton House | United Kingdom | Landmark | 3.20 | 3.2 / - | 0.50 | 1 |
+| wd:Q1327827 | Pont au Change | France | Landmark | 3.20 | 3.2 / - | 0.50 | 1 |
 | wd:Q1100795 | Cleveland Hopkins International Airport | United States | Airport | 3.25 | 3.0 / 3.5 | 1.00 | 1 |
-| wd:Q216185 | Charing Cross | United Kingdom | Landmark | 3.68 | 3.2 / 4.5 | 0.80 | 1 |
-| wd:Q31683747 | Mount Sunday | New Zealand | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
-| wd:Q676576 | Ronald Reagan Washington National Airport | United States | Airport | 4.22 | 3.7 / 4.7 | 1.00 | 1 |
-| wd:Q94895 | Baltimore/Washington International Thurgood Marshall Airport | United States | Airport | 4.34 | 3.9 / 4.7 | 1.00 | 1 |
-| wd:Q512128 | Philadelphia International Airport | United States | Airport | 4.34 | 3.9 / 4.7 | 1.00 | 1 |
-| wd:Q18013 | Sacramento | United States | City | 4.43 | 3.3 / 6.3 | 0.80 | 1 |
-| wd:Q615337 | Mount Mitchell | United States | Mountain | 4.45 | 3.4 / 6.3 | 0.80 | 1 |
-| wd:Q477677 | Boryspil International Airport | Ukraine | Airport | 4.58 | 4.5 / 4.7 | 1.00 | 1 |
-| wd:Q8703 | London Gatwick Airport | United Kingdom | Airport | 4.60 | 4.5 / 4.7 | 1.00 | 1 |
-| wd:Q319654 | LaGuardia Airport | United States | Airport | 4.63 | 4.5 / 4.7 | 1.00 | 1 |
-| wd:Q156711 | Uzhhorod | Ukraine | City | 4.84 | 4.0 / 6.3 | 0.80 | 1 |
-| wd:Q16682903 | Oleshky Sands National Nature Park | Ukraine | National park | 4.84 | 3.4 / 6.3 | 0.60 | 1 |
-| wd:Q289972 | Geneva International Airport | Switzerland | Airport | 4.86 | 4.9 / 4.9 | 1.00 | 1 |
-| wd:Q912916 | Phoenix Sky Harbor International Airport | United States | Airport | 4.87 | 3.9 / 5.8 | 1.00 | 1 |
-| wd:Q5579923 | Golden Trout Wilderness | United States | Nature reserve | 4.90 | 2.0 / 4.9 | 0.30 | 1 |
-| wd:Q936482 | Murray - Sunset National Park | Australia | National park | 4.90 | 3.4 / 6.4 | 0.60 | 1 |
-| wd:Q243293 | Sekondi-Takoradi | Ghana | City | 4.90 | 3.6 / 6.2 | 0.60 | 0 |
-| wd:Q7259254 | Pulau Tiga National Park | Malaysia | National park | 4.90 | 3.9 / 6.5 | 0.80 | 1 |
-| wd:Q7057261 | North West Highlands Geopark | United Kingdom | State or regional park | 4.90 | 3.5 / 6.3 | 0.60 | 0 |
-| wd:Q680501 | Berlin–Ichthyosaur State Park | United States | State or regional park | 4.90 | 3.5 / 6.3 | 0.60 | 1 |
-| wd:Q6106259 | Illa de Tabarca | Spain | Marine protected area | 4.90 | 3.9 / 5.9 | 0.60 | 0 |
-| wd:Q262958 | Bash Bish Falls State Park | United States | State or regional park | 4.90 | 3.5 / 6.3 | 0.60 | 0 |
-| wd:Q17339437 | Wereldmuseum Leiden | Kingdom of the Netherlands | Museum | 4.90 | 3.9 / 6.5 | 0.80 | 0 |
-| wd:Q157034 | Kruševo | North Macedonia | City | 4.90 | 3.2 / 6.5 | 0.60 | 1 |
-| wd:Q15122 | Weisshorn | Switzerland | Mountain | 4.90 | 4.7 / 5.1 | 1.00 | 1 |
-| wd:Q132272 | Kish | Iraq | Historic site | 4.90 | 3.9 / 6.5 | 0.80 | 1 |
-| wd:Q1131589 | Wereldmuseum Amsterdam | Kingdom of the Netherlands | Museum | 4.90 | 3.9 / 6.5 | 0.80 | 0 |
-| wd:Q1011711 | Phōnsavan | Laos | City | 4.90 | 3.2 / 6.5 | 0.60 | 0 |
-| wd:Q582128 | Gyachung Kang | People's Republic of China | Mountain | 4.90 | 4.0 / 5.8 | 0.60 | 0 |
-| wd:Q894653 | N.V. Tsitsin Main Botanical Garden | Russia | Zoo or garden | 4.90 | 4.0 / 5.8 | 0.60 | 0 |
-| wd:Q2016654 | Avtovo | Russia | Landmark | 4.90 | 4.0 / 5.8 | 0.60 | 0 |
-| wd:Q1990013 | Peter the Great Botanical Garden | Russia | Zoo or garden | 4.90 | 4.0 / 5.8 | 0.60 | 0 |
-| wd:Q1475 | Quezon City | Philippines | City | 4.90 | 4.2 / 6.0 | 0.80 | 1 |
-| wd:Q4953665 | Brackendale Eagles Provincial Park | Canada | State or regional park | 4.90 | 2.9 / 6.1 | 0.80 | 1 |
-| wd:Q932964 | Yanchep National Park | Australia | National park | 4.91 | 3.5 / 5.7 | 0.80 | 1 |
-| wd:Q7797070 | Thousand Springs State Park | United States | State or regional park | 4.91 | 3.0 / 6.1 | 0.80 | 0 |
-| wd:Q397919 | Malam Jabba | Pakistan | Ski resort | 4.91 | 4.0 / 6.5 | 0.80 | 0 |
-| wd:Q185458 | Quetta | Pakistan | City | 4.91 | 4.0 / 6.5 | 0.80 | 1 |
-| wd:Q994312 | Tena | Ecuador | City | 4.91 | 2.6 / 6.3 | 0.80 | 1 |
-| wd:Q2916397 | Beth Alpha synagogue | Israel | National park | 4.91 | 3.3 / 6.5 | 0.60 | 1 |
-| wd:Q209270 | Appenzell | Switzerland | City | 4.91 | 3.9 / 5.9 | 1.00 | 1 |
-| wd:Q1444264 | Loch Morar | United Kingdom | Lake | 4.91 | 4.1 / 6.3 | 0.80 | 0 |
-| wd:Q1363409 | Loch Tay | United Kingdom | Lake | 4.91 | 4.1 / 6.3 | 0.80 | 0 |
-| wd:Q1310646 | Loch Maree | United Kingdom | Lake | 4.91 | 4.1 / 6.3 | 0.80 | 0 |
-| wd:Q5149849 | Columbia State Historic Park | United States | State or regional park | 4.91 | 3.5 / 6.3 | 0.60 | 0 |
-| wd:Q476313 | Dykh-Tau | Russia | Mountain | 4.91 | 4.1 / 5.7 | 0.60 | 0 |
-| wd:Q34921434 | Charles Towne Landing State Historic Site | United States | State or regional park | 4.91 | 3.5 / 6.3 | 0.60 | 0 |
-| wd:Q3331373 | Phrumsengla National Park | Bhutan | National park | 4.91 | 3.0 / 6.8 | 0.60 | 1 |
-| wd:Q1101379 | Ruacana Falls | Angola | Waterfall | 4.91 | 3.5 / 6.3 | 0.60 | 0 |
+| wd:Q694747 | Vienna Volksoper | Austria | Landmark | 3.27 | 3.3 / - | 0.50 | 1 |
+| wd:Q628375 | Château de Puivert | France | Landmark | 3.27 | 3.3 / - | 0.50 | 1 |
+| wd:Q7908355 | Vadsø | Norway | City | 3.27 | 2.2 / 4.4 | 0.60 | 1 |
+| wd:Q649329 | Ennerdale Water | United Kingdom | Landmark | 3.39 | 3.4 / - | 0.50 | 1 |
+| wd:Q2164413 | Veltrusy Mansion | Czech Republic | Landmark | 3.39 | 3.4 / - | 0.50 | 1 |
+| wd:Q1431801 | Fort Ricasoli | Malta | Landmark | 3.39 | 3.4 / - | 0.50 | 1 |
+| wd:Q3738335 | Hamar | Norway | City | 3.45 | 2.5 / 4.4 | 0.60 | 1 |
+| wd:Q2373648 | Santuario della Madonna del Divino Amore | Italy | Sacred place | 3.55 | 3.5 / - | 0.50 | 1 |
+| wd:Q7814422 | Tollymore Forest Park | United Kingdom | Landmark | 3.57 | 3.6 / - | 0.50 | 1 |
+| wd:Q2243801 | Tjolöholm Castle | Sweden | Landmark | 3.57 | 3.6 / - | 0.50 | 1 |
+| wd:Q779211 | New Slains Castle | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q691283 | St John's College | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.30 | 1 |
+| wd:Q587888 | Ghost Ranch | United States | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q571421 | Kunsthaus Tacheles | Germany | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2740733 | Cunda Island | Turkey | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2600886 | Oxford Castle | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2443707 | Kedleston Hall | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2351129 | Ashdown Forest | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2121329 | Syon House | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2106892 | Powderham Castle | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2083316 | Bréhat | France | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q19841 | Knebworth House | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q1981760 | West Wycombe Park House | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q1643144 | Hôtel de Sully | France | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q1632912 | Palais Galliera | France | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
 
 ### 50 places where the models differ most (claude-sonnet vs gpt-6.2 score)
 
@@ -1050,7 +1050,7 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 | wd:Q5646870 | Hanalei National Wildlife Refuge | United States | Nature reserve | 5.15 | 2.2 / 6.9 | 0.80 | 0 |
 | wd:Q203476 | Srivijayapuram | India | City | 5.32 | 2.4 / 7.1 | 0.80 | 1 |
 
-Needs review: 4019 places (examples below, highest rated first)
+Needs review: 4053 places (examples below, highest rated first)
 
 ### Needs review, 30 examples
 
@@ -1107,7 +1107,6 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q2583681 | Grand Egyptian Museum | Egypt | Museum | 9.37 | 9.0 / 9.7 | 1.00 | 0 |
 | wd:Q83425 | Saint Peter's Square | Vatican City | Landmark | 9.36 | 9.4 / - | 0.50 | 0 |
 | wd:Q819729 | Auschwitz-Birkenau State Museum | Poland | Museum | 9.35 | 9.2 / 9.5 | 1.00 | 0 |
-| wd:Q76122 | Salar de Uyuni | Bolivia | Landmark | 9.30 | 9.3 / - | 0.50 | 0 |
 | wd:Q2209873 | Paro Taktsang | Bhutan | Sacred place | 9.29 | 9.0 / 9.6 | 1.00 | 0 |
 | wd:Q1072342 | Moraine Lake | Canada | Lake | 9.27 | 9.0 / 9.5 | 1.00 | 0 |
 | wd:Q524249 | National Museum of Anthropology | Mexico | Museum | 9.18 | 8.9 / 9.5 | 1.00 | 0 |
@@ -1121,6 +1120,7 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q183562 | Umayyad Mosque | Syria | Sacred place | 8.98 | 8.7 / 9.2 | 1.00 | 0 |
 | wd:Q390275 | Bran Castle | Romania | Castle | 8.98 | 8.5 / 9.5 | 1.00 | 0 |
 | wd:Q1320475 | American Falls | United States | Waterfall | 8.97 | 8.6 / 9.3 | 1.00 | 0 |
+| wd:Q258348 | Jemaa el-Fnaa | Morocco | Landmark | 8.95 | 9.0 / - | 0.50 | 0 |
 
 ### 30 only-old (old feat, not featured now), highest rated
 
@@ -1149,97 +1149,97 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q5146971 | Collegiate Peaks Wilderness | United States | Nature reserve | 4.88 | 2.7 / 6.2 | 0.80 | 1 |
 | wd:Q1165291 | Tomaree National Park | Australia | National park | 4.88 | 3.8 / 6.0 | 0.60 | 1 |
 | wd:Q271733 | Moshi | Tanzania | City | 4.88 | 4.0 / 6.3 | 0.80 | 1 |
-| wd:Q498153 | Edinburgh of the Seven Seas | United Kingdom | City | 4.88 | 2.6 / 7.2 | 1.00 | 1 |
 | wd:Q34205 | Cockburn Town | United Kingdom | City | 4.87 | 3.0 / 6.7 | 1.00 | 1 |
 | wd:Q925217 | El Tuparro National Natural Park | Colombia | National park | 4.87 | 3.1 / 6.7 | 0.60 | 1 |
 | wd:Q103377 | Alexandrov | Russia | Historic site | 4.87 | 3.9 / 5.8 | 0.60 | 1 |
 | wd:Q535534 | Hohhot | People's Republic of China | City | 4.87 | 3.8 / 5.9 | 0.60 | 1 |
 | wd:Q58401 | Shijiazhuang | People's Republic of China | City | 4.87 | 3.8 / 5.9 | 0.60 | 1 |
 | wd:Q863593 | Santa Maria della Vittoria | Italy | Sacred place | 4.87 | 4.3 / 5.8 | 0.80 | 1 |
+| wd:Q160450 | Samsun | Turkey | City | 4.86 | 3.0 / 6.7 | 1.00 | 1 |
 
 ## Preset `calibrated-7500`
 
 Config: `{"applyOverrides": true, "calibration": {"minCategoryN": 30, "mode": "offset"}, "confWeights": {"1": 0.2, "2": 0.6, "3": 1.0}, "fWeight": 0.1, "needsReview": {"enabled": true}, "ratingWeights": {"rc": 0.25, "rcc": 0.15, "rg": 0.35, "rgc": 0.25}, "selection": {"minPerCategory": 0, "minPerCountry": 0, "targetCount": 7500, "threshold": null}, "sentinel": {"mode": "exclude", "models": ["gpt-6.2"], "rg": 1.0, "rgc": 1.5}, "unknown": {"maxConf": 1, "zeroWeightIfOtherKnows": true}}`
 
-- Threshold on ai_rating: 4.97
-- Featured total: **7512** (by score 7498, added by minimum guarantees 0, forced in by overrides 14, forced out 0)
-- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 7277
-- Needs review (no model knows the place; never featured by score): 4019
-- Target 7500, real count by score 7498 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
+- Threshold on ai_rating: 5.01
+- Featured total: **7608** (by score 7503, added by minimum guarantees 0, forced in by overrides 105, forced out 0)
+- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 8081
+- Needs review (no model knows the place; never featured by score): 4053
+- Target 7500, real count by score 7503 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
 
 | score | group size | cumulative count | included |
 |---|---|---|---|
-| 5.0 | 57 | 7419 | yes |
-| 4.99 | 34 | 7453 | yes |
-| 4.98 | 19 | 7472 | yes |
-| 4.97 | 26 | 7498 | yes |
-| 4.96 | 19 | 7517 | no |
-| 4.95 | 25 | 7542 | no |
-| 4.94 | 26 | 7568 | no |
+| 5.04 | 15 | 7414 | yes |
+| 5.03 | 49 | 7463 | yes |
+| 5.02 | 29 | 7492 | yes |
+| 5.01 | 11 | 7503 | yes |
+| 5.0 | 53 | 7556 | no |
+| 4.99 | 37 | 7593 | no |
+| 4.98 | 19 | 7612 | no |
 
 
-- Information only: UNESCO places 1100, left out by this preset 137; named-art places 50, left out by score alone (before overrides) 14, left out finally 0
-- Overlap with old feat (information only): old 8579; both 4836; only new 2676; only old 3743
+- Information only: UNESCO places 1099, left out by this preset 136; named-art places 184, left out by score alone (before overrides) 105, left out finally 0
+- Overlap with old feat (information only): old 8954; both 4993; only new 2615; only old 3961
 
 ### Featured per country: 25 largest countries by total places
 
 | country | featured / total | share |
 |---|---|---|
-| United States | 740 / 4777 | 15% |
-| Canada | 239 / 1684 | 14% |
-| Australia | 206 / 1158 | 18% |
-| People's Republic of China | 233 / 584 | 40% |
-| Italy | 275 / 515 | 53% |
-| France | 315 / 501 | 63% |
-| Spain | 213 / 433 | 49% |
-| Russia | 155 / 418 | 37% |
-| United Kingdom | 238 / 377 | 63% |
-| India | 213 / 372 | 57% |
-| Brazil | 149 / 362 | 41% |
-| Germany | 205 / 349 | 59% |
-| Japan | 168 / 323 | 52% |
-| Turkey | 127 / 281 | 45% |
+| United States | 775 / 4878 | 16% |
+| Canada | 238 / 1693 | 14% |
+| Australia | 203 / 1159 | 18% |
+| People's Republic of China | 224 / 617 | 36% |
+| Italy | 283 / 539 | 53% |
+| France | 326 / 529 | 62% |
+| Spain | 215 / 443 | 49% |
+| India | 213 / 441 | 48% |
+| Brazil | 147 / 426 | 35% |
+| Russia | 148 / 424 | 35% |
+| United Kingdom | 277 / 404 | 69% |
+| Germany | 225 / 387 | 58% |
+| Japan | 168 / 360 | 47% |
+| Turkey | 126 / 284 | 44% |
 | Thailand | 73 / 262 | 28% |
-| Slovenia | 38 / 240 | 16% |
-| Mexico | 113 / 187 | 60% |
-| Greece | 118 / 173 | 68% |
-| Ukraine | 72 / 171 | 42% |
-| Indonesia | 65 / 165 | 39% |
-| Norway | 73 / 163 | 45% |
-| Philippines | 45 / 150 | 30% |
-| Sweden | 52 / 146 | 36% |
-| Iran | 69 / 138 | 50% |
-| Israel | 57 / 134 | 43% |
+| Slovenia | 38 / 242 | 16% |
+| Mexico | 114 / 200 | 57% |
+| Ukraine | 77 / 197 | 39% |
+| Greece | 116 / 187 | 62% |
+| Indonesia | 62 / 173 | 36% |
+| Philippines | 45 / 173 | 26% |
+| Norway | 81 / 170 | 48% |
+| Switzerland | 65 / 155 | 42% |
+| Sweden | 48 / 152 | 32% |
+| Austria | 81 / 141 | 57% |
 
 ### Featured per country: bottom 25 by share (countries with at least 20 places)
 
 | country | featured / total | share |
 |---|---|---|
+| Moldova | 6 / 46 | 13% |
 | Maldives | 3 / 22 | 14% |
-| Moldova | 6 / 44 | 14% |
-| Canada | 239 / 1684 | 14% |
-| United States | 740 / 4777 | 15% |
-| Slovenia | 38 / 240 | 16% |
-| North Macedonia | 17 / 98 | 17% |
+| Canada | 238 / 1693 | 14% |
+| Slovenia | 38 / 242 | 16% |
+| United States | 775 / 4878 | 16% |
+| North Macedonia | 16 / 99 | 16% |
 | Liberia | 4 / 23 | 17% |
+| Australia | 203 / 1159 | 18% |
 | Chad | 6 / 34 | 18% |
-| Australia | 206 / 1158 | 18% |
 | Central African Republic | 5 / 28 | 18% |
 | Algeria | 15 / 83 | 18% |
-| Democratic Republic of the Congo | 18 / 88 | 20% |
+| Democratic Republic of the Congo | 18 / 90 | 20% |
+| Angola | 8 / 39 | 21% |
 | Latvia | 20 / 96 | 21% |
-| Angola | 8 / 37 | 22% |
-| Lithuania | 25 / 109 | 23% |
-| Azerbaijan | 26 / 108 | 24% |
+| Papua New Guinea | 5 / 23 | 22% |
+| Lithuania | 25 / 112 | 22% |
 | South Sudan | 5 / 20 | 25% |
+| Azerbaijan | 28 / 110 | 25% |
+| Philippines | 45 / 173 | 26% |
 | Afghanistan | 12 / 45 | 27% |
 | Libya | 9 / 33 | 27% |
 | Paraguay | 8 / 29 | 28% |
 | Thailand | 73 / 262 | 28% |
 | Mauritania | 6 / 21 | 29% |
-| Philippines | 45 / 150 | 30% |
-| Papua New Guinea | 7 / 23 | 30% |
-| Peru | 34 / 110 | 31% |
+| Peru | 33 / 111 | 30% |
 
 Country with zero featured (check manually, nothing is raised automatically): 2: Isle of Man, Niue
 
@@ -1247,26 +1247,26 @@ Country with zero featured (check manually, nothing is raised automatically): 2:
 
 | category | featured / total | share |
 |---|---|---|
-| State or regional park | 488 / 5988 | 8% |
-| City | 985 / 3769 | 26% |
-| National park | 1380 / 3333 | 41% |
-| Nature reserve | 301 / 1165 | 26% |
-| Landmark | 781 / 1106 | 71% |
-| Historic site | 709 / 853 | 83% |
-| Museum | 534 / 729 | 73% |
-| Lake | 287 / 539 | 53% |
-| Waterfall | 208 / 421 | 49% |
-| Sacred place | 383 / 405 | 95% |
-| Beach | 140 / 289 | 48% |
-| Ski resort | 138 / 244 | 57% |
-| Airport | 100 / 243 | 41% |
-| Mountain | 217 / 238 | 91% |
-| Zoo or garden | 157 / 237 | 66% |
-| Capital | 203 / 206 | 99% |
+| State or regional park | 472 / 5988 | 8% |
+| City | 1066 / 4276 | 25% |
+| National park | 1346 / 3333 | 40% |
+| Nature reserve | 293 / 1165 | 25% |
+| Landmark | 846 / 1109 | 76% |
+| Museum | 570 / 1015 | 56% |
+| Historic site | 707 / 851 | 83% |
+| Lake | 283 / 540 | 52% |
+| Waterfall | 205 / 421 | 49% |
+| Sacred place | 385 / 404 | 95% |
+| Beach | 138 / 289 | 48% |
+| Ski resort | 137 / 244 | 56% |
+| Airport | 92 / 243 | 38% |
+| Mountain | 213 / 242 | 88% |
+| Zoo or garden | 157 / 239 | 66% |
+| Capital | 202 / 206 | 98% |
 | Castle | 180 / 185 | 97% |
-| Marine protected area | 60 / 176 | 34% |
-| Cave | 110 / 169 | 65% |
-| Entertainment park | 117 / 156 | 75% |
+| Marine protected area | 59 / 176 | 34% |
+| Cave | 107 / 169 | 63% |
+| Entertainment park | 116 / 156 | 74% |
 | Dive site | 12 / 100 | 12% |
 | Lighthouse | 22 / 56 | 39% |
 
@@ -1276,10 +1276,10 @@ Category with zero featured (check manually, nothing is raised automatically): 0
 
 | kind | featured / total | share |
 |---|---|---|
-| landmark | 5235 / 9815 | 53% |
-| regional | 488 / 5988 | 8% |
-| national | 1362 / 3306 | 41% |
-| protected | 427 / 1498 | 29% |
+| landmark | 5394 / 10615 | 51% |
+| regional | 472 / 5988 | 8% |
+| national | 1328 / 3306 | 40% |
+| protected | 414 / 1498 | 28% |
 
 Kind with zero featured (check manually, nothing is raised automatically): 0
 
@@ -1288,110 +1288,110 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
 | wd:Q29760169 | Fundy Provincial Park | Canada | State or regional park | 6.55 | 6.6 / 0.3 | 0.10 | 0 |
-| wd:Q6120482 | Jacques Cartier Provincial Park | Canada | State or regional park | 4.96 | 2.0 / 5.0 | 0.30 | 1 |
-| wd:Q5031230 | Canaveral National Seashore | United States | National park | 4.96 | 4.7 / 5.4 | 0.80 | 1 |
-| wd:Q384565 | Alappuzha Beach | India | Beach | 4.96 | 4.2 / 5.7 | 0.60 | 0 |
-| wd:Q4068420 | Araguaia National Park | Brazil | National park | 4.96 | 4.5 / 5.4 | 0.60 | 1 |
-| wd:Q192176 | Bender | Moldova | City | 4.96 | 5.4 / 4.2 | 0.80 | 1 |
-| wd:Q849108 | Lake Ngami | Botswana | Lake | 4.96 | 4.0 / 5.6 | 0.80 | 0 |
-| wd:Q1661216 | Say Nuth Khaw Yum Provincial Park | Canada | State or regional park | 4.96 | 2.6 / 5.0 | 0.30 | 1 |
-| wd:Q22379972 | Saint Victor Petroglyphs Provincial Park | Canada | State or regional park | 4.96 | 3.6 / 5.0 | 0.30 | 0 |
-| wd:Q22410094 | Sandbanks Provincial Park | Canada | State or regional park | 4.96 | 2.2 / 5.0 | 0.30 | 1 |
-| wd:Q22427131 | Saskatchewan Landing Provincial Park | Canada | State or regional park | 4.96 | 2.9 / 5.0 | 0.30 | 1 |
-| wd:Q37593 | Pyramid Creek Falls Provincial Park | Canada | State or regional park | 4.96 | 3.4 / 5.0 | 0.30 | 1 |
-| wd:Q7178913 | Petroglyph Provincial Park | Canada | State or regional park | 4.96 | 3.0 / 5.0 | 0.30 | 1 |
-| wd:Q7304907 | Red Rock Coulée | Canada | State or regional park | 4.96 | 2.6 / 5.0 | 0.30 | 0 |
-| wd:Q7356621 | Tsútswecw Provincial Park | Canada | State or regional park | 4.96 | 2.6 / 5.0 | 0.30 | 0 |
-| wd:Q7426999 | Sauble Falls Provincial Park | Canada | State or regional park | 4.96 | 3.0 / 5.0 | 0.30 | 0 |
-| wd:Q7492427 | Sheep River Provincial Park | Canada | State or regional park | 4.96 | 3.5 / 5.0 | 0.30 | 1 |
-| wd:Q7849276 | Ts'ilʔos Provincial Park | Canada | State or regional park | 4.96 | 3.0 / 5.0 | 0.30 | 1 |
-| wd:Q6629785 | Picacho Peak State Park | United States | State or regional park | 4.96 | 4.3 / 5.3 | 0.80 | 0 |
-| wd:Q7208013 | Point Dume State Beach | United States | State or regional park | 4.96 | 4.3 / 5.4 | 0.80 | 0 |
-| wd:Q1335466 | Llyn Tegid | United Kingdom | Lake | 4.95 | 4.4 / 5.5 | 0.60 | 0 |
-| wd:Q998997 | Mónsul Beach | Spain | Beach | 4.95 | 4.9 / 5.0 | 0.60 | 0 |
-| wd:Q167862 | Taforalt Cave | Morocco | Cave | 4.95 | 4.4 / 5.5 | 0.60 | 0 |
-| wd:Q1894197 | Mount Barney National Park | Australia | National park | 4.95 | 4.8 / 5.1 | 0.60 | 1 |
-| wd:Q1194336 | Field of Mars | Russia | Landmark | 4.95 | 4.9 / 5.0 | 0.60 | 0 |
-| wd:Q1577987 | Polytechnical Museum in Moscow | Russia | Museum | 4.95 | 5.2 / 4.7 | 0.60 | 0 |
-| wd:Q1810964 | Walpole-Nornalup National Park | Australia | National park | 4.95 | 5.3 / 4.6 | 1.00 | 1 |
-| wd:Q1979112 | Blue Mosque | Armenia | Sacred place | 4.95 | 4.9 / 5.0 | 1.00 | 1 |
-| wd:Q2548788 | Terem Palace | Russia | Landmark | 4.95 | 4.9 / 5.0 | 0.60 | 0 |
-| wd:Q461190 | Padre Island National Seashore | United States | National park | 4.95 | 5.2 / 4.7 | 1.00 | 1 |
-| wd:Q559807 | Kubinka Tank Museum | Russia | Museum | 4.95 | 5.2 / 4.7 | 0.60 | 0 |
-| wd:Q6025863 | Karatepe-Aslantaş National Park | Turkey | National park | 4.95 | 4.5 / 5.4 | 0.60 | 1 |
-| wd:Q676093 | Tauride Palace | Russia | Landmark | 4.95 | 4.9 / 5.0 | 0.60 | 0 |
-| wd:Q1333875 | Yarra Ranges National Park | Australia | National park | 4.95 | 5.1 / 4.9 | 0.80 | 1 |
-| wd:Q787298 | Deux Balés National Park | Burkina Faso | National park | 4.95 | 4.3 / 5.6 | 0.60 | 1 |
-| wd:Q148543 | Kyushu National Museum | Japan | Museum | 4.95 | 4.8 / 5.1 | 0.80 | 0 |
-| wd:Q261233 | Museo del Novecento | Italy | Museum | 4.95 | 4.8 / 5.1 | 0.80 | 0 |
-| wd:Q2977589 | Ohara Museum of Art | Japan | Museum | 4.95 | 4.8 / 5.1 | 0.80 | 0 |
-| wd:Q985290 | Museum Meiji-mura | Japan | Museum | 4.95 | 4.8 / 5.1 | 0.80 | 0 |
-| wd:Q2342375 | Stellwagen Bank National Marine Sanctuary | United States | Marine protected area | 4.95 | 4.7 / 5.4 | 0.80 | 1 |
-| wd:Q1576543 | Quechee State Park | United States | State or regional park | 4.95 | 4.3 / 5.3 | 0.80 | 0 |
-| wd:Q156732 | Kherson | Ukraine | City | 4.95 | 4.7 / 5.4 | 0.80 | 1 |
-| wd:Q4045 | Fujairah | United Arab Emirates | City | 4.95 | 4.7 / 5.4 | 0.80 | 0 |
-| wd:Q4923543 | Blackwater National Wildlife Refuge | United States | Nature reserve | 4.95 | 3.8 / 5.6 | 0.80 | 1 |
-| wd:Q686220 | Nuremberg Zoo | Germany | Zoo or garden | 4.95 | 5.0 / 4.9 | 0.80 | 0 |
-| wd:Q12062240 | Muzhappilangad Beach | India | Beach | 4.94 | 4.2 / 5.7 | 0.60 | 0 |
-| wd:Q14375 | Lake Neuchâtel | Switzerland | Lake | 4.94 | 4.4 / 5.5 | 1.00 | 0 |
-| wd:Q4393351 | Repetek Biosphere State Reserve | Turkmenistan | Nature reserve | 4.94 | 4.7 / 5.2 | 0.60 | 0 |
-| wd:Q744001 | Tarxien | Malta | City | 4.94 | 4.2 / 5.7 | 0.60 | 0 |
-| wd:Q1517567 | Taka Bone Rate National Park | Indonesia | National park | 4.94 | 4.2 / 5.6 | 0.60 | 1 |
+| wd:Q1494110 | Gardens of Stone National Park | Australia | National park | 5.00 | 4.8 / 5.2 | 0.60 | 1 |
+| wd:Q210365 | Beihai | People's Republic of China | City | 5.00 | 5.0 / 5.1 | 0.60 | 0 |
+| wd:Q2104482 | Porongurup National Park | Australia | National park | 5.00 | 4.7 / 5.3 | 0.60 | 1 |
+| wd:Q216077 | Jiujiang | People's Republic of China | City | 5.00 | 5.0 / 5.1 | 0.60 | 0 |
+| wd:Q324293 | Anyang | People's Republic of China | City | 5.00 | 5.0 / 5.1 | 0.60 | 0 |
+| wd:Q382121 | Zifeng Tower | People's Republic of China | Landmark | 5.00 | 4.9 / 5.1 | 0.60 | 0 |
+| wd:Q533157 | Tianshui | People's Republic of China | City | 5.00 | 5.0 / 5.1 | 0.60 | 0 |
+| wd:Q571033 | Hulunbuir | People's Republic of China | City | 5.00 | 5.0 / 5.1 | 0.60 | 0 |
+| wd:Q58560 | Qinhuangdao | People's Republic of China | City | 5.00 | 5.0 / 5.1 | 0.60 | 0 |
+| wd:Q59227 | Chaozhou | People's Republic of China | City | 5.00 | 5.0 / 5.1 | 0.60 | 0 |
+| wd:Q83640 | Dian Lake | People's Republic of China | Lake | 5.00 | 4.9 / 5.1 | 0.60 | 0 |
+| wd:Q894 | Samara | Russia | City | 5.00 | 5.1 / 4.9 | 0.60 | 1 |
+| wd:Q908 | Rostov-on-Don | Russia | City | 5.00 | 5.1 / 4.9 | 0.60 | 1 |
+| wd:Q1841445 | Pelican Island National Wildlife Refuge | United States | Nature reserve | 5.00 | 3.8 / 5.7 | 0.80 | 1 |
+| wd:Q5471756 | Fort Niagara State Park | United States | State or regional park | 5.00 | 4.3 / 5.4 | 0.80 | 0 |
+| wd:Q278667 | Rajiv Gandhi International Airport | India | Airport | 5.00 | 5.0 / 5.0 | 1.00 | 0 |
+| wd:Q821557 | Nice Côte d'Azur Airport | France | Airport | 5.00 | 5.5 / 4.5 | 1.00 | 1 |
+| wd:Q1754183 | Skuleskogen National Park | Sweden | National park | 5.00 | 4.6 / 5.4 | 1.00 | 1 |
+| wd:Q19802324 | Mount Nemrut National Park | Turkey | National park | 5.00 | 5.4 / 4.7 | 0.80 | 0 |
+| wd:Q590552 | Jaraguá State Park | Brazil | State or regional park | 5.00 | 4.4 / 5.4 | 0.80 | 0 |
+| wd:Q1017362 | Mount Hagen | Papua New Guinea | City | 5.00 | 4.7 / 5.6 | 0.80 | 0 |
+| wd:Q16553 | San Jose | United States | City | 5.00 | 4.8 / 5.4 | 0.80 | 1 |
+| wd:Q498192 | Goroka | Papua New Guinea | City | 5.00 | 4.7 / 5.6 | 0.80 | 0 |
+| wd:Q1034435 | Cape Henlopen State Park | United States | State or regional park | 5.00 | 4.6 / 5.4 | 0.60 | 1 |
+| wd:Q1034453 | Cape Lookout State Park | United States | State or regional park | 5.00 | 4.6 / 5.4 | 0.60 | 0 |
+| wd:Q1050851 | Cathedral Caverns State Park | United States | State or regional park | 5.00 | 4.6 / 5.4 | 0.60 | 1 |
+| wd:Q1142817 | Mount Narodnaya | Russia | Mountain | 5.00 | 5.0 / 5.0 | 0.60 | 0 |
+| wd:Q37934777 | Cape Blanco State Park | United States | State or regional park | 5.00 | 4.6 / 5.4 | 0.60 | 0 |
+| wd:Q5182899 | Crawford Notch State Park | United States | State or regional park | 5.00 | 4.6 / 5.4 | 0.60 | 0 |
+| wd:Q6729649 | Magaluf Beach | Spain | Beach | 5.00 | 5.0 / 5.0 | 0.60 | 0 |
+| wd:Q713310 | Hualien City | Taiwan | City | 5.00 | 4.3 / 5.7 | 1.00 | 1 |
+| wd:Q1156679 | Saikai National Park | Japan | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q1350009 | H'Art Museum | Kingdom of the Netherlands | Museum | 5.00 | 4.5 / 5.5 | 0.60 | 0 |
+| wd:Q1577229 | Sør-Spitsbergen National Park | Norway | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q1681449 | Jamkaran Mosque | Iran | Landmark | 5.00 | 4.1 / 5.9 | 0.60 | 0 |
+| wd:Q1737898 | Keibul Lamjao National Park | India | National park | 5.00 | 4.2 / 5.8 | 1.00 | 1 |
+| wd:Q20095570 | Myōkō-Togakushi Renzan National Park | Japan | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q2568630 | Sint Eustatius National Marine Park | Kingdom of the Netherlands | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q271000 | Bouaké | Ivory Coast | City | 5.00 | 4.9 / 5.1 | 0.60 | 0 |
+| wd:Q3400914 | Gunung Merapi National Park | Indonesia | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q492760 | Movile Cave | Romania | Cave | 5.00 | 5.1 / 4.9 | 0.60 | 0 |
+| wd:Q7446357 | Gunung Ledang National Park | Malaysia | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q931881 | Olympic National Forest | United States | Nature reserve | 5.00 | 3.9 / 5.6 | 0.80 | 1 |
+| wd:Q60773825 | Betty's Bay Marine Protected Area | South Africa | Marine protected area | 5.00 | 4.1 / 5.0 | 0.30 | 0 |
+| wd:Q10345068 | Cristalino State Park | Brazil | State or regional park | 5.00 | 3.9 / 5.7 | 0.80 | 0 |
+| wd:Q1476823 | Tuzigoot National Monument | United States | Landmark | 5.00 | 4.0 / 6.0 | 1.00 | 1 |
+| wd:Q37480 | Upper Whitewater Falls | United States | Waterfall | 5.00 | 4.3 / 5.4 | 0.80 | 0 |
+| wd:Q335506 | Salto | Uruguay | City | 5.00 | 3.6 / 5.8 | 0.80 | 1 |
+| wd:Q3544439 | Chak Chak | Iran | Cave | 5.00 | 4.7 / 5.5 | 0.80 | 0 |
 
 ### 50 lowest-rated included places
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
+| wd:Q60527 | Episkopi Cantonment | United Kingdom | City | 1.27 | 2.5 / 0.0 | 1.00 | 1 |
+| wd:Q1635867 | Rothera Research Station | United Kingdom | City | 1.27 | 2.5 / 0.0 | 1.00 | 1 |
+| wd:Q7606901 | Steinkjer | Norway | City | 2.59 | 2.6 / 2.6 | 0.60 | 1 |
+| wd:Q257014 | Olonkinbyen | Norway | City | 2.59 | 2.6 / 2.6 | 0.60 | 1 |
+| wd:Q810177 | Basiluzzo | Italy | Landmark | 2.69 | 2.7 / - | 0.50 | 1 |
+| wd:Q1130666 | Lambeth Bridge | United Kingdom | Landmark | 2.94 | 3.2 / 2.5 | 0.80 | 1 |
+| wd:Q68155 | Schwyz | Switzerland | City | 3.06 | 3.3 / 2.7 | 0.80 | 1 |
+| wd:Q12375138 | Skien | Norway | City | 3.08 | 2.7 / 3.5 | 0.60 | 1 |
+| wd:Q108025 | Sarpsborg | Norway | City | 3.08 | 2.7 / 3.5 | 0.60 | 1 |
+| wd:Q671263 | Inch Abbey | United Kingdom | Landmark | 3.17 | 3.2 / - | 0.30 | 1 |
 | wd:Q1100795 | Cleveland Hopkins International Airport | United States | Airport | 3.25 | 3.3 / 3.2 | 1.00 | 1 |
+| wd:Q7908355 | Vadsø | Norway | City | 3.27 | 3.1 / 3.5 | 0.60 | 1 |
+| wd:Q8030602 | Wolvesey Castle | United Kingdom | Landmark | 3.44 | 3.4 / - | 0.50 | 1 |
+| wd:Q4918900 | Mentmore Towers | United Kingdom | Landmark | 3.44 | 3.4 / - | 0.50 | 1 |
+| wd:Q486587 | Findlater Castle | United Kingdom | Landmark | 3.44 | 3.4 / - | 0.50 | 1 |
+| wd:Q1323635 | Petit-Pont-Cardinal-Lustiger | France | Landmark | 3.44 | 3.4 / - | 0.50 | 1 |
+| wd:Q1143701 | Cumberland Lodge | United Kingdom | Landmark | 3.44 | 3.4 / - | 0.50 | 1 |
+| wd:Q1643105 | Hôtel de Beauvais | France | Landmark | 3.44 | 3.4 / - | 0.30 | 1 |
+| wd:Q1534537 | Schnals Valley | Italy | Landmark | 3.44 | 3.4 / - | 0.30 | 1 |
+| wd:Q3738335 | Hamar | Norway | City | 3.45 | 3.4 / 3.5 | 0.60 | 1 |
+| wd:Q4081677 | Aq Qaya | Ukraine | Landmark | 3.62 | 3.6 / - | 0.30 | 1 |
+| wd:Q2699921 | Arendal | Norway | City | 3.68 | 3.9 / 3.5 | 0.60 | 1 |
 | wd:Q216185 | Charing Cross | United Kingdom | Landmark | 3.85 | 3.8 / 3.9 | 0.80 | 1 |
+| wd:Q6348657 | Kaitoke Regional Park | New Zealand | State or regional park | 3.87 | 3.8 / 3.9 | 0.60 | 1 |
+| wd:Q879819 | Moritzburg | Germany | Landmark | 3.90 | 3.9 / - | 0.30 | 1 |
+| wd:Q7969192 | Old Wardour Castle | United Kingdom | Landmark | 3.90 | 3.9 / - | 0.50 | 1 |
+| wd:Q513655 | Pont de la Tournelle | France | Landmark | 3.90 | 3.9 / - | 0.50 | 1 |
+| wd:Q3295796 | Lake Lanier | United States | Landmark | 3.90 | 3.9 / - | 0.50 | 1 |
+| wd:Q2628510 | Badminton House | United Kingdom | Landmark | 3.90 | 3.9 / - | 0.50 | 1 |
+| wd:Q1327827 | Pont au Change | France | Landmark | 3.90 | 3.9 / - | 0.50 | 1 |
+| wd:Q694747 | Vienna Volksoper | Austria | Landmark | 3.96 | 4.0 / - | 0.50 | 1 |
+| wd:Q628375 | Château de Puivert | France | Landmark | 3.96 | 4.0 / - | 0.50 | 1 |
+| wd:Q649329 | Ennerdale Water | United Kingdom | Landmark | 4.08 | 4.1 / - | 0.50 | 1 |
+| wd:Q2164413 | Veltrusy Mansion | Czech Republic | Landmark | 4.08 | 4.1 / - | 0.50 | 1 |
+| wd:Q1431801 | Fort Ricasoli | Malta | Landmark | 4.08 | 4.1 / - | 0.50 | 1 |
+| wd:Q2373648 | Santuario della Madonna del Divino Amore | Italy | Sacred place | 4.15 | 4.2 / - | 0.50 | 1 |
 | wd:Q676576 | Ronald Reagan Washington National Airport | United States | Airport | 4.22 | 4.0 / 4.4 | 1.00 | 1 |
+| wd:Q7814422 | Tollymore Forest Park | United Kingdom | Landmark | 4.26 | 4.3 / - | 0.50 | 1 |
+| wd:Q2243801 | Tjolöholm Castle | Sweden | Landmark | 4.26 | 4.3 / - | 0.50 | 1 |
+| wd:Q14523328 | Schloss Leopoldskron | Austria | Sacred place | 4.33 | 4.3 / - | 0.50 | 1 |
 | wd:Q94895 | Baltimore/Washington International Thurgood Marshall Airport | United States | Airport | 4.34 | 4.2 / 4.4 | 1.00 | 1 |
 | wd:Q512128 | Philadelphia International Airport | United States | Airport | 4.34 | 4.2 / 4.4 | 1.00 | 1 |
-| wd:Q477677 | Boryspil International Airport | Ukraine | Airport | 4.58 | 4.7 / 4.4 | 1.00 | 1 |
-| wd:Q8703 | London Gatwick Airport | United Kingdom | Airport | 4.60 | 4.8 / 4.4 | 1.00 | 1 |
-| wd:Q319654 | LaGuardia Airport | United States | Airport | 4.63 | 4.8 / 4.4 | 1.00 | 1 |
-| wd:Q615337 | Mount Mitchell | United States | Mountain | 4.64 | 4.1 / 5.5 | 0.80 | 1 |
-| wd:Q18013 | Sacramento | United States | City | 4.65 | 4.2 / 5.4 | 0.80 | 1 |
-| wd:Q31683747 | Mount Sunday | New Zealand | Landmark | 4.71 | 4.7 / - | 0.50 | 1 |
-| wd:Q16682903 | Oleshky Sands National Nature Park | Ukraine | National park | 4.84 | 4.3 / 5.4 | 0.60 | 1 |
-| wd:Q289972 | Geneva International Airport | Switzerland | Airport | 4.86 | 5.1 / 4.6 | 1.00 | 1 |
-| wd:Q912916 | Phoenix Sky Harbor International Airport | United States | Airport | 4.87 | 4.2 / 5.5 | 1.00 | 1 |
-| wd:Q738716 | Kenozero National Park | Russia | National park | 4.97 | 5.1 / 4.8 | 0.60 | 1 |
-| wd:Q3888315 | Pribaikalsky National Park | Russia | National park | 4.97 | 5.1 / 4.8 | 0.60 | 1 |
-| wd:Q179431 | Road Town | United Kingdom | City | 4.97 | 3.6 / 6.3 | 1.00 | 1 |
-| wd:Q839630 | Koryaksky | Russia | Mountain | 4.97 | 4.9 / 5.0 | 0.60 | 0 |
-| wd:Q640980 | Magdeburg Canal Bridge | Germany | Landmark | 4.97 | 4.9 / 5.1 | 0.80 | 0 |
-| wd:Q3364527 | Mahatma Gandhi Marine National Park | India | National park | 4.97 | 3.5 / 5.8 | 0.80 | 0 |
-| wd:Q2985148 | Gorumara National Park | India | National park | 4.97 | 3.5 / 5.8 | 0.80 | 0 |
-| wd:Q2724481 | Marine National Park, Gulf of Kutch | India | National park | 4.97 | 3.5 / 5.8 | 0.80 | 0 |
-| wd:Q2373398 | Kali Tiger Reserve | India | National park | 4.97 | 3.5 / 5.8 | 0.80 | 0 |
-| wd:Q1209353 | Dibru-Saikhowa National Park | India | National park | 4.97 | 3.5 / 5.8 | 0.80 | 0 |
-| wd:Q289427 | Mausoleum of Theodoric | Italy | Landmark | 4.97 | 4.9 / 5.1 | 0.80 | 0 |
-| wd:Q893407 | Border Ranges National Park | Australia | National park | 4.97 | 4.6 / 5.4 | 0.60 | 1 |
-| wd:Q85787055 | Five-country Biosphere Reserve Mura-Drava-Danube | Austria | Nature reserve | 4.97 | 5.0 / 5.0 | 0.60 | 1 |
-| wd:Q3043 | Belmopan | Belize | Capital | 4.97 | 3.5 / 6.4 | 1.00 | 1 |
-| wd:Q619061 | Kampinos National Park | Poland | National park | 4.97 | 4.9 / 5.0 | 0.80 | 1 |
-| wd:Q1236908 | Gizo | Solomon Islands | City | 4.97 | 4.9 / 5.0 | 0.60 | 0 |
-| wd:Q8774216 | San Juan Islands National Monument | United States | Landmark | 4.97 | 4.6 / 5.6 | 0.80 | 1 |
-| wd:Q1983417 | Newberry National Volcanic Monument | United States | Landmark | 4.97 | 4.6 / 5.6 | 0.80 | 1 |
-| wd:Q1972239 | Navajo National Monument | United States | Landmark | 4.97 | 4.6 / 5.6 | 0.80 | 1 |
-| wd:Q7675357 | Tagus Estuary Natural Reserve | Portugal | Nature reserve | 4.97 | 5.1 / 4.8 | 0.80 | 0 |
-| wd:Q761535 | Pyramid Lake | United States | Lake | 4.97 | 4.6 / 5.5 | 0.80 | 0 |
-| wd:Q190377 | Central Radio and Television Tower | People's Republic of China | Landmark | 4.97 | 4.9 / 5.1 | 0.80 | 0 |
-| wd:Q828918 | El Palmar National Park | Argentina | National park | 4.97 | 5.0 / 4.9 | 0.60 | 1 |
-| wd:Q4907986 | Bill Baggs Cape Florida State Park | United States | State or regional park | 4.97 | 4.7 / 5.4 | 0.80 | 1 |
-| wd:Q466835 | Washington Dulles International Airport | United States | Airport | 4.97 | 4.4 / 5.5 | 1.00 | 1 |
-| wd:Q319104 | Röthbach Waterfall | Germany | Waterfall | 4.97 | 5.1 / 4.8 | 0.60 | 0 |
-| wd:Q7616927 | Stikine River Provincial Park | Canada | State or regional park | 4.98 | 4.0 / 5.6 | 0.80 | 0 |
-| wd:Q24953272 | Dadia-Lefkimi-Soufli Forest National Park | Greece | National park | 4.98 | 4.7 / 5.3 | 0.60 | 1 |
-| wd:Q2469996 | Domogled-Valea Cernei National Park | Romania | National park | 4.98 | 4.9 / 5.0 | 0.60 | 1 |
-| wd:Q662173 | Mabira Forest | Uganda | Nature reserve | 4.98 | 4.8 / 5.2 | 0.60 | 0 |
-| wd:Q6399178 | Khakaborazi National Park | Myanmar | National park | 4.98 | 4.3 / 5.6 | 0.60 | 1 |
-| wd:Q44564 | Charleston | United States | City | 4.98 | 3.3 / 6.7 | 1.00 | 1 |
-| wd:Q116341 | Korçë | Albania | City | 4.98 | 5.3 / 4.6 | 1.00 | 1 |
-| wd:Q5681288 | Hateg Country Dinosaur Geopark | Romania | State or regional park | 4.98 | 4.9 / 5.1 | 0.60 | 0 |
-| wd:Q223499 | Stockholm Arlanda Airport | Sweden | Airport | 4.98 | 5.2 / 4.7 | 1.00 | 0 |
-| wd:Q690035 | Kadesh | Syria | Historic site | 4.98 | 3.8 / 5.7 | 0.80 | 0 |
+| wd:Q779211 | New Slains Castle | United Kingdom | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q691283 | St John's College | United Kingdom | Landmark | 4.35 | 4.3 / - | 0.30 | 1 |
+| wd:Q587888 | Ghost Ranch | United States | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q571421 | Kunsthaus Tacheles | Germany | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q2740733 | Cunda Island | Turkey | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q2600886 | Oxford Castle | United Kingdom | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q2443707 | Kedleston Hall | United Kingdom | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q2351129 | Ashdown Forest | United Kingdom | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
 
 ### 50 places where the models differ most (claude-sonnet vs gpt-6.2 score)
 
@@ -1446,9 +1446,9 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 | wd:Q5563340 | Gio National Forest | Liberia | Nature reserve | 4.24 | 4.2 / 0.0 | 0.10 | 0 |
 | wd:Q897253 | Taubergießen | Germany | Nature reserve | 4.24 | 4.2 / 0.0 | 0.30 | 0 |
 | wd:Q16396 | Tsing Ma Bridge | People's Republic of China | Landmark | 5.70 | 7.3 / 3.1 | 0.80 | 0 |
-| wd:Q55140228 | ancient village of Northern Syria | Syria | Historic site | 4.53 | 4.5 / 0.3 | 0.30 | 1 |
+| wd:Q55140228 | Ancient village of Northern Syria | Syria | Historic site | 4.53 | 4.5 / 0.3 | 0.30 | 1 |
 
-Needs review: 4019 places (examples below, highest rated first)
+Needs review: 4053 places (examples below, highest rated first)
 
 ### Needs review, 30 examples
 
@@ -1491,7 +1491,7 @@ Needs review: 4019 places (examples below, highest rated first)
 |---|---|---|---|---|---|---|---|
 | wd:Q20883 | Mount Saint-Michel | France | Landmark | 10.00 | 10.0 / - | 0.50 | 0 |
 | wd:Q83425 | Saint Peter's Square | Vatican City | Landmark | 10.00 | 10.0 / - | 0.50 | 0 |
-| wd:Q76122 | Salar de Uyuni | Bolivia | Landmark | 9.99 | 10.0 / - | 0.50 | 0 |
+| wd:Q258348 | Jemaa el-Fnaa | Morocco | Landmark | 9.65 | 9.6 / - | 0.50 | 0 |
 | wd:Q1259626 | Al Khazneh | Jordan | Landmark | 9.62 | 9.9 / 9.3 | 1.00 | 0 |
 | wd:Q2943 | Sistine Chapel | Vatican City | Sacred place | 9.59 | 10.0 / 9.2 | 1.00 | 0 |
 | wd:Q7473516 | Tokyo | Japan | City | 9.56 | 10.0 / 9.1 | 1.00 | 0 |
@@ -1524,120 +1524,120 @@ Needs review: 4019 places (examples below, highest rated first)
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
-| wd:Q6120482 | Jacques Cartier Provincial Park | Canada | State or regional park | 4.96 | 2.0 / 5.0 | 0.30 | 1 |
-| wd:Q5031230 | Canaveral National Seashore | United States | National park | 4.96 | 4.7 / 5.4 | 0.80 | 1 |
-| wd:Q4068420 | Araguaia National Park | Brazil | National park | 4.96 | 4.5 / 5.4 | 0.60 | 1 |
-| wd:Q192176 | Bender | Moldova | City | 4.96 | 5.4 / 4.2 | 0.80 | 1 |
-| wd:Q1661216 | Say Nuth Khaw Yum Provincial Park | Canada | State or regional park | 4.96 | 2.6 / 5.0 | 0.30 | 1 |
-| wd:Q22410094 | Sandbanks Provincial Park | Canada | State or regional park | 4.96 | 2.2 / 5.0 | 0.30 | 1 |
-| wd:Q22427131 | Saskatchewan Landing Provincial Park | Canada | State or regional park | 4.96 | 2.9 / 5.0 | 0.30 | 1 |
-| wd:Q37593 | Pyramid Creek Falls Provincial Park | Canada | State or regional park | 4.96 | 3.4 / 5.0 | 0.30 | 1 |
-| wd:Q7178913 | Petroglyph Provincial Park | Canada | State or regional park | 4.96 | 3.0 / 5.0 | 0.30 | 1 |
-| wd:Q7492427 | Sheep River Provincial Park | Canada | State or regional park | 4.96 | 3.5 / 5.0 | 0.30 | 1 |
-| wd:Q7849276 | Ts'ilʔos Provincial Park | Canada | State or regional park | 4.96 | 3.0 / 5.0 | 0.30 | 1 |
-| wd:Q1894197 | Mount Barney National Park | Australia | National park | 4.95 | 4.8 / 5.1 | 0.60 | 1 |
-| wd:Q1810964 | Walpole-Nornalup National Park | Australia | National park | 4.95 | 5.3 / 4.6 | 1.00 | 1 |
-| wd:Q1979112 | Blue Mosque | Armenia | Sacred place | 4.95 | 4.9 / 5.0 | 1.00 | 1 |
-| wd:Q461190 | Padre Island National Seashore | United States | National park | 4.95 | 5.2 / 4.7 | 1.00 | 1 |
-| wd:Q6025863 | Karatepe-Aslantaş National Park | Turkey | National park | 4.95 | 4.5 / 5.4 | 0.60 | 1 |
-| wd:Q1333875 | Yarra Ranges National Park | Australia | National park | 4.95 | 5.1 / 4.9 | 0.80 | 1 |
-| wd:Q787298 | Deux Balés National Park | Burkina Faso | National park | 4.95 | 4.3 / 5.6 | 0.60 | 1 |
-| wd:Q2342375 | Stellwagen Bank National Marine Sanctuary | United States | Marine protected area | 4.95 | 4.7 / 5.4 | 0.80 | 1 |
-| wd:Q156732 | Kherson | Ukraine | City | 4.95 | 4.7 / 5.4 | 0.80 | 1 |
-| wd:Q4923543 | Blackwater National Wildlife Refuge | United States | Nature reserve | 4.95 | 3.8 / 5.6 | 0.80 | 1 |
-| wd:Q1517567 | Taka Bone Rate National Park | Indonesia | National park | 4.94 | 4.2 / 5.6 | 0.60 | 1 |
-| wd:Q1702815 | Weerribben-Wieden National Park | Kingdom of the Netherlands | National park | 4.94 | 4.2 / 5.6 | 0.60 | 1 |
-| wd:Q620407 | Wigry National Park | Poland | National park | 4.94 | 4.9 / 5.0 | 0.60 | 1 |
-| wd:Q6799898 | Sierra del Lacandón | Guatemala | National park | 4.94 | 4.6 / 5.3 | 0.60 | 1 |
-| wd:Q828353 | Lago Puelo National Park | Argentina | National park | 4.94 | 5.5 / 4.6 | 0.80 | 1 |
-| wd:Q549267 | Laacher See | Germany | Lake | 4.94 | 4.9 / 5.1 | 0.80 | 1 |
-| wd:Q1651467 | Carrasco National Park | Bolivia | National park | 4.94 | 4.2 / 5.7 | 0.60 | 1 |
-| wd:Q35188 | La Thuile | Italy | Ski resort | 4.94 | 4.8 / 5.1 | 0.80 | 1 |
-| wd:Q485496 | Shymkent | Kazakhstan | City | 4.93 | 4.2 / 5.7 | 0.60 | 1 |
+| wd:Q1494110 | Gardens of Stone National Park | Australia | National park | 5.00 | 4.8 / 5.2 | 0.60 | 1 |
+| wd:Q2104482 | Porongurup National Park | Australia | National park | 5.00 | 4.7 / 5.3 | 0.60 | 1 |
+| wd:Q894 | Samara | Russia | City | 5.00 | 5.1 / 4.9 | 0.60 | 1 |
+| wd:Q908 | Rostov-on-Don | Russia | City | 5.00 | 5.1 / 4.9 | 0.60 | 1 |
+| wd:Q1841445 | Pelican Island National Wildlife Refuge | United States | Nature reserve | 5.00 | 3.8 / 5.7 | 0.80 | 1 |
+| wd:Q821557 | Nice Côte d'Azur Airport | France | Airport | 5.00 | 5.5 / 4.5 | 1.00 | 1 |
+| wd:Q1754183 | Skuleskogen National Park | Sweden | National park | 5.00 | 4.6 / 5.4 | 1.00 | 1 |
+| wd:Q16553 | San Jose | United States | City | 5.00 | 4.8 / 5.4 | 0.80 | 1 |
+| wd:Q1034435 | Cape Henlopen State Park | United States | State or regional park | 5.00 | 4.6 / 5.4 | 0.60 | 1 |
+| wd:Q1050851 | Cathedral Caverns State Park | United States | State or regional park | 5.00 | 4.6 / 5.4 | 0.60 | 1 |
+| wd:Q713310 | Hualien City | Taiwan | City | 5.00 | 4.3 / 5.7 | 1.00 | 1 |
+| wd:Q1156679 | Saikai National Park | Japan | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q1577229 | Sør-Spitsbergen National Park | Norway | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q1737898 | Keibul Lamjao National Park | India | National park | 5.00 | 4.2 / 5.8 | 1.00 | 1 |
+| wd:Q20095570 | Myōkō-Togakushi Renzan National Park | Japan | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q2568630 | Sint Eustatius National Marine Park | Kingdom of the Netherlands | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q3400914 | Gunung Merapi National Park | Indonesia | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q7446357 | Gunung Ledang National Park | Malaysia | National park | 5.00 | 4.4 / 5.6 | 0.60 | 1 |
+| wd:Q931881 | Olympic National Forest | United States | Nature reserve | 5.00 | 3.9 / 5.6 | 0.80 | 1 |
+| wd:Q1476823 | Tuzigoot National Monument | United States | Landmark | 5.00 | 4.0 / 6.0 | 1.00 | 1 |
+| wd:Q335506 | Salto | Uruguay | City | 5.00 | 3.6 / 5.8 | 0.80 | 1 |
+| wd:Q671475 | Logan International Airport | United States | Airport | 5.00 | 4.5 / 5.5 | 1.00 | 1 |
+| wd:Q853886 | Harry Reid International Airport | United States | Airport | 5.00 | 4.5 / 5.5 | 1.00 | 1 |
+| wd:Q258559 | Alaska Peninsula National Wildlife Refuge | United States | Nature reserve | 5.00 | 3.5 / 5.9 | 0.80 | 1 |
+| wd:Q990385 | Horta | Portugal | City | 4.99 | 5.0 / 5.0 | 0.80 | 1 |
+| wd:Q4767301 | Anna Maria Island | United States | Beach | 4.99 | 4.7 / 5.4 | 0.80 | 1 |
+| wd:Q108661175 | Tokai Park | South Africa | National park | 4.99 | 3.1 / 5.0 | 0.30 | 1 |
+| wd:Q15238606 | Kismayo National Park | Somalia | National park | 4.99 | 2.8 / 5.0 | 0.30 | 1 |
+| wd:Q6471805 | Lag Badana-Bushbush National Park | Somalia | National park | 4.99 | 3.4 / 5.0 | 0.30 | 1 |
+| wd:Q191204 | Sulaymaniyah | Iraq | City | 4.99 | 4.6 / 5.7 | 0.80 | 1 |
 
 ## Preset `calibrated-8500`
 
 Config: `{"applyOverrides": true, "calibration": {"minCategoryN": 30, "mode": "offset"}, "confWeights": {"1": 0.2, "2": 0.6, "3": 1.0}, "fWeight": 0.1, "needsReview": {"enabled": true}, "ratingWeights": {"rc": 0.25, "rcc": 0.15, "rg": 0.35, "rgc": 0.25}, "selection": {"minPerCategory": 0, "minPerCountry": 0, "targetCount": 8500, "threshold": null}, "sentinel": {"mode": "exclude", "models": ["gpt-6.2"], "rg": 1.0, "rgc": 1.5}, "unknown": {"maxConf": 1, "zeroWeightIfOtherKnows": true}}`
 
-- Threshold on ai_rating: 4.58
-- Featured total: **8502** (by score 8497, added by minimum guarantees 0, forced in by overrides 5, forced out 0)
-- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 7277
-- Needs review (no model knows the place; never featured by score): 4019
-- Target 8500, real count by score 8497 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
+- Threshold on ai_rating: 4.7
+- Featured total: **8590** (by score 8511, added by minimum guarantees 0, forced in by overrides 79, forced out 0)
+- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 8081
+- Needs review (no model knows the place; never featured by score): 4053
+- Target 8500, real count by score 8511 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
 
 | score | group size | cumulative count | included |
 |---|---|---|---|
-| 4.61 | 20 | 8408 | yes |
-| 4.6 | 35 | 8443 | yes |
-| 4.59 | 20 | 8463 | yes |
-| 4.58 | 34 | 8497 | yes |
-| 4.57 | 49 | 8546 | no |
-| 4.56 | 23 | 8569 | no |
-| 4.55 | 27 | 8596 | no |
+| 4.73 | 25 | 8418 | yes |
+| 4.72 | 52 | 8470 | yes |
+| 4.71 | 18 | 8488 | yes |
+| 4.7 | 23 | 8511 | yes |
+| 4.69 | 33 | 8544 | no |
+| 4.68 | 26 | 8570 | no |
+| 4.67 | 25 | 8595 | no |
 
 
-- Information only: UNESCO places 1100, left out by this preset 118; named-art places 50, left out by score alone (before overrides) 5, left out finally 0
-- Overlap with old feat (information only): old 8579; both 5260; only new 3242; only old 3319
+- Information only: UNESCO places 1099, left out by this preset 125; named-art places 184, left out by score alone (before overrides) 79, left out finally 0
+- Overlap with old feat (information only): old 8954; both 5415; only new 3175; only old 3539
 
 ### Featured per country: 25 largest countries by total places
 
 | country | featured / total | share |
 |---|---|---|
-| United States | 882 / 4777 | 18% |
-| Canada | 287 / 1684 | 17% |
-| Australia | 254 / 1158 | 22% |
-| People's Republic of China | 281 / 584 | 48% |
-| Italy | 292 / 515 | 57% |
-| France | 326 / 501 | 65% |
-| Spain | 277 / 433 | 64% |
-| Russia | 199 / 418 | 48% |
-| United Kingdom | 273 / 377 | 72% |
-| India | 232 / 372 | 62% |
-| Brazil | 162 / 362 | 45% |
-| Germany | 252 / 349 | 72% |
-| Japan | 180 / 323 | 56% |
-| Turkey | 139 / 281 | 49% |
-| Thailand | 90 / 262 | 34% |
-| Slovenia | 48 / 240 | 20% |
-| Mexico | 117 / 187 | 63% |
-| Greece | 138 / 173 | 80% |
-| Ukraine | 80 / 171 | 47% |
-| Indonesia | 75 / 165 | 45% |
-| Norway | 87 / 163 | 53% |
-| Philippines | 50 / 150 | 33% |
-| Sweden | 60 / 146 | 41% |
-| Iran | 76 / 138 | 55% |
-| Israel | 64 / 134 | 48% |
+| United States | 929 / 4878 | 19% |
+| Canada | 279 / 1693 | 16% |
+| Australia | 242 / 1159 | 21% |
+| People's Republic of China | 267 / 617 | 43% |
+| Italy | 302 / 539 | 56% |
+| France | 348 / 529 | 66% |
+| Spain | 243 / 443 | 55% |
+| India | 235 / 441 | 53% |
+| Brazil | 178 / 426 | 42% |
+| Russia | 189 / 424 | 45% |
+| United Kingdom | 314 / 404 | 78% |
+| Germany | 263 / 387 | 68% |
+| Japan | 185 / 360 | 51% |
+| Turkey | 135 / 284 | 48% |
+| Thailand | 88 / 262 | 34% |
+| Slovenia | 43 / 242 | 18% |
+| Mexico | 117 / 200 | 58% |
+| Ukraine | 85 / 197 | 43% |
+| Greece | 141 / 187 | 75% |
+| Indonesia | 74 / 173 | 43% |
+| Philippines | 59 / 173 | 34% |
+| Norway | 98 / 170 | 58% |
+| Switzerland | 77 / 155 | 50% |
+| Sweden | 59 / 152 | 39% |
+| Austria | 86 / 141 | 61% |
 
 ### Featured per country: bottom 25 by share (countries with at least 20 places)
 
 | country | featured / total | share |
 |---|---|---|
-| Canada | 287 / 1684 | 17% |
+| Canada | 279 / 1693 | 16% |
 | Liberia | 4 / 23 | 17% |
+| Moldova | 8 / 46 | 17% |
 | Chad | 6 / 34 | 18% |
+| Slovenia | 43 / 242 | 18% |
 | Central African Republic | 5 / 28 | 18% |
-| Moldova | 8 / 44 | 18% |
-| United States | 882 / 4777 | 18% |
-| North Macedonia | 19 / 98 | 19% |
-| Slovenia | 48 / 240 | 20% |
+| Maldives | 4 / 22 | 18% |
+| North Macedonia | 18 / 99 | 18% |
+| United States | 929 / 4878 | 19% |
+| Australia | 242 / 1159 | 21% |
 | Algeria | 18 / 83 | 22% |
-| Australia | 254 / 1158 | 22% |
-| Maldives | 5 / 22 | 23% |
-| Lithuania | 25 / 109 | 23% |
-| Latvia | 23 / 96 | 24% |
-| Democratic Republic of the Congo | 22 / 88 | 25% |
+| Latvia | 21 / 96 | 22% |
+| Lithuania | 26 / 112 | 23% |
 | South Sudan | 5 / 20 | 25% |
-| Azerbaijan | 28 / 108 | 26% |
+| Azerbaijan | 28 / 110 | 25% |
+| Democratic Republic of the Congo | 23 / 90 | 26% |
 | Afghanistan | 12 / 45 | 27% |
+| Angola | 11 / 39 | 28% |
 | Mauritania | 6 / 21 | 29% |
-| Angola | 12 / 37 | 32% |
+| Dominican Republic | 15 / 47 | 32% |
 | Libya | 11 / 33 | 33% |
-| Philippines | 50 / 150 | 33% |
-| Dominican Republic | 16 / 47 | 34% |
+| Thailand | 88 / 262 | 34% |
+| Philippines | 59 / 173 | 34% |
 | Honduras | 13 / 38 | 34% |
-| Thailand | 90 / 262 | 34% |
-| Republic of the Congo | 7 / 20 | 35% |
+| Peru | 38 / 111 | 34% |
 
 Country with zero featured (check manually, nothing is raised automatically): 2: Isle of Man, Niue
 
@@ -1645,28 +1645,28 @@ Country with zero featured (check manually, nothing is raised automatically): 2:
 
 | category | featured / total | share |
 |---|---|---|
-| State or regional park | 665 / 5988 | 11% |
-| City | 1164 / 3769 | 31% |
-| National park | 1552 / 3333 | 47% |
-| Nature reserve | 373 / 1165 | 32% |
-| Landmark | 851 / 1106 | 77% |
-| Historic site | 726 / 853 | 85% |
-| Museum | 599 / 729 | 82% |
-| Lake | 325 / 539 | 60% |
-| Waterfall | 245 / 421 | 58% |
-| Sacred place | 389 / 405 | 96% |
-| Beach | 170 / 289 | 59% |
-| Ski resort | 149 / 244 | 61% |
-| Airport | 124 / 243 | 51% |
-| Mountain | 225 / 238 | 95% |
-| Zoo or garden | 183 / 237 | 77% |
+| State or regional park | 611 / 5988 | 10% |
+| City | 1282 / 4276 | 30% |
+| National park | 1510 / 3333 | 45% |
+| Nature reserve | 359 / 1165 | 31% |
+| Landmark | 890 / 1109 | 80% |
+| Museum | 723 / 1015 | 71% |
+| Historic site | 717 / 851 | 84% |
+| Lake | 316 / 540 | 59% |
+| Waterfall | 236 / 421 | 56% |
+| Sacred place | 388 / 404 | 96% |
+| Beach | 152 / 289 | 53% |
+| Ski resort | 144 / 244 | 59% |
+| Airport | 118 / 243 | 49% |
+| Mountain | 224 / 242 | 93% |
+| Zoo or garden | 177 / 239 | 74% |
 | Capital | 205 / 206 | 100% |
 | Castle | 181 / 185 | 98% |
-| Marine protected area | 72 / 176 | 41% |
-| Cave | 132 / 169 | 78% |
+| Marine protected area | 68 / 176 | 39% |
+| Cave | 122 / 169 | 72% |
 | Entertainment park | 121 / 156 | 78% |
-| Dive site | 19 / 100 | 19% |
-| Lighthouse | 32 / 56 | 57% |
+| Dive site | 16 / 100 | 16% |
+| Lighthouse | 30 / 56 | 54% |
 
 Category with zero featured (check manually, nothing is raised automatically): 0
 
@@ -1674,10 +1674,10 @@ Category with zero featured (check manually, nothing is raised automatically): 0
 
 | kind | featured / total | share |
 |---|---|---|
-| landmark | 5781 / 9815 | 59% |
-| regional | 665 / 5988 | 11% |
-| national | 1531 / 3306 | 46% |
-| protected | 525 / 1498 | 35% |
+| landmark | 5984 / 10615 | 56% |
+| regional | 611 / 5988 | 10% |
+| national | 1490 / 3306 | 45% |
+| protected | 505 / 1498 | 34% |
 
 Kind with zero featured (check manually, nothing is raised automatically): 0
 
@@ -1687,109 +1687,109 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 |---|---|---|---|---|---|---|---|
 | wd:Q29760169 | Fundy Provincial Park | Canada | State or regional park | 6.55 | 6.6 / 0.3 | 0.10 | 0 |
 | wd:Q37787 | Milmilgee Falls | Australia | Waterfall | 4.73 | 4.7 / 0.1 | 0.10 | 0 |
-| wd:Q2714832 | Qorlortorsuaq | Greenland | Waterfall | 4.59 | 4.6 / 0.1 | 0.10 | 0 |
-| wd:Q356518 | Mambajao | Philippines | City | 4.57 | 4.0 / 5.1 | 0.60 | 1 |
-| wd:Q626721 | Kalibo | Philippines | City | 4.57 | 4.0 / 5.1 | 0.60 | 1 |
-| wd:Q527157 | Kuwait International Airport | Kuwait | Airport | 4.57 | 4.6 / 4.5 | 0.80 | 0 |
-| wd:Q4921711 | Black Rock Desert Wilderness | United States | Nature reserve | 4.57 | 3.7 / 5.1 | 0.80 | 0 |
-| wd:Q3132732 | Kmeťov | Slovakia | Waterfall | 4.57 | 3.3 / 4.6 | 0.30 | 0 |
-| wd:Q1358069 | Tully Gorge National Park | Australia | National park | 4.57 | 4.2 / 4.9 | 0.60 | 1 |
-| wd:Q3492331 | Billy Frank Jr. Nisqually National Wildlife Refuge | United States | Nature reserve | 4.57 | 3.3 / 5.4 | 0.80 | 1 |
-| wd:Q121087198 | Emmett Till and Mamie Till-Mobley National Monument | United States | Landmark | 4.57 | 3.6 / 5.6 | 0.60 | 1 |
-| wd:Q121323959 | Baaj Nwaavjo I'tah Kukveni – Ancestral Footprints of the Grand Canyon National Monument | United States | Landmark | 4.57 | 3.6 / 5.6 | 0.60 | 1 |
-| wd:Q28126147 | President Lincoln and Soldiers’ Home National Monument | United States | Landmark | 4.57 | 3.6 / 5.6 | 0.60 | 0 |
-| wd:Q442279 | Cape Arid National Park | Australia | National park | 4.57 | 4.1 / 5.0 | 0.60 | 1 |
-| wd:Q47069184 | Gabal Elba National Park | Egypt | National park | 4.57 | 4.8 / 4.3 | 0.60 | 1 |
-| wd:Q1114231 | Fontana della Barcaccia | Italy | Landmark | 4.57 | 5.3 / 3.3 | 0.80 | 1 |
-| wd:Q3238222 | Hong Kong Wetland Park | People's Republic of China | Nature reserve | 4.57 | 4.5 / 4.7 | 0.80 | 0 |
-| wd:Q605796 | Lake Toplitz | Austria | Lake | 4.57 | 5.2 / 3.5 | 0.80 | 0 |
-| wd:Q4808549 | Assateague State Park | United States | State or regional park | 4.57 | 4.2 / 4.8 | 0.80 | 0 |
-| wd:Q49473444 | Baker Beach State Park | United States | State or regional park | 4.57 | 4.2 / 4.8 | 0.80 | 0 |
-| wd:Q338834 | Igel Column | Germany | Landmark | 4.57 | 4.2 / 5.1 | 0.80 | 0 |
-| wd:Q1002786 | Janjanbureh | The Gambia | City | 4.57 | 3.8 / 5.4 | 0.60 | 0 |
-| wd:Q215516 | Mount Helicon | Greece | Mountain | 4.57 | 3.7 / 5.5 | 0.60 | 0 |
-| wd:Q421811 | Shanghai Hongqiao International Airport | People's Republic of China | Airport | 4.57 | 5.3 / 3.9 | 1.00 | 0 |
-| wd:Q5823 | Ceuta | Spain | City | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q130628 | National Maritime Museum | South Korea | Museum | 4.57 | 4.3 / 4.8 | 0.60 | 0 |
-| wd:Q1560973 | Mirima National Park | Australia | National park | 4.57 | 4.4 / 4.8 | 0.60 | 0 |
-| wd:Q25395425 | Dream Island | Russia | Entertainment park | 4.57 | 4.4 / 4.7 | 0.60 | 0 |
-| wd:Q34562 | Cathedral of La Laguna | Spain | Sacred place | 4.57 | 3.9 / 5.3 | 0.60 | 1 |
-| wd:Q6378140 | El Chico National Park | Mexico | National park | 4.57 | 5.3 / 3.8 | 0.60 | 0 |
-| wd:Q972962 | Sturt National Park | Australia | National park | 4.57 | 4.3 / 4.8 | 0.60 | 1 |
-| wd:Q183185 | Canyons of the Ancients National Monument | United States | Landmark | 4.57 | 4.0 / 5.6 | 0.80 | 1 |
-| wd:Q2223242 | Santa Rosa and San Jacinto Mountains National Monument | United States | Landmark | 4.57 | 4.0 / 5.6 | 0.80 | 1 |
-| wd:Q5099407 | Chimney Rock National Monument | United States | Landmark | 4.57 | 4.0 / 5.6 | 0.80 | 1 |
-| wd:Q942676 | Cascade–Siskiyou National Monument | United States | Landmark | 4.57 | 4.0 / 5.6 | 0.80 | 1 |
-| wd:Q7680127 | Tallgrass Prairie National Preserve | United States | National park | 4.57 | 4.1 / 5.4 | 0.80 | 1 |
-| wd:Q15117 | Dom | Switzerland | Mountain | 4.57 | 5.1 / 4.0 | 1.00 | 1 |
-| wd:Q1331394 | Elk Falls Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q1342877 | Englishman River Falls Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q1395482 | Monts-Valin National Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q1625209 | Frontenac National Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q164074 | Fort Carlton | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q2051982 | Kuururjuaq National Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q22477787 | Five Islands Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 0 |
-| wd:Q3364670 | La Verendrye Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q3364752 | Mount Carleton Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q37272 | Nairn Falls Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q6350328 | Kalamalka Lake Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q6900925 | Monkman Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q7017867 | Newfoundland T'Railway | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 0 |
+| wd:Q16567 | Columbus | United States | City | 4.69 | 4.3 / 5.4 | 0.80 | 1 |
+| wd:Q1254270 | Drachenhauchloch | Namibia | Cave | 4.69 | 3.9 / 5.5 | 0.60 | 0 |
+| wd:Q1511987 | Kinchega National Park | Australia | National park | 4.69 | 4.7 / 4.7 | 0.60 | 1 |
+| wd:Q1749839 | Kon Ka Kinh National Park | Vietnam | National park | 4.69 | 4.0 / 5.4 | 0.60 | 1 |
+| wd:Q258397 | Lake Amatitlán | Guatemala | Lake | 4.69 | 4.0 / 5.4 | 0.60 | 0 |
+| wd:Q4155225 | Meanders of the Upper Daugava | Latvia | State or regional park | 4.69 | 3.7 / 5.7 | 0.60 | 1 |
+| wd:Q860729 | Kara | Togo | City | 4.69 | 4.0 / 5.4 | 0.60 | 0 |
+| wd:Q15632519 | National Natural Reserve of Saint Martin | France | Marine protected area | 4.69 | 4.7 / 0.2 | 0.30 | 0 |
+| wd:Q15632531 | National Natural Reserve of Saint Barthélemy | France | Marine protected area | 4.69 | 4.7 / 0.2 | 0.30 | 0 |
+| wd:Q200022 | Matsuyama | Japan | City | 4.69 | 4.5 / 4.9 | 0.80 | 1 |
+| wd:Q207321 | Matsue | Japan | City | 4.69 | 4.5 / 4.9 | 0.80 | 1 |
+| wd:Q936884 | Engelsberg Ironworks | Sweden | Historic site | 4.69 | 4.5 / 5.0 | 0.80 | 1 |
+| wd:Q101096033 | Granada UNESCO Global Geopark | Spain | State or regional park | 4.69 | 4.1 / 5.3 | 0.60 | 0 |
+| wd:Q1754073 | Sierra de Aracena and Picos de Aroche Natural Park | Spain | State or regional park | 4.69 | 4.1 / 5.3 | 0.60 | 0 |
+| wd:Q3055430 | Gorbea Natural Park | Spain | State or regional park | 4.69 | 4.1 / 5.3 | 0.60 | 0 |
+| wd:Q3175948 | Cadí-Moixeró Natural Park | Spain | State or regional park | 4.69 | 4.1 / 5.3 | 0.60 | 0 |
+| wd:Q3320875 | Fragas do Eume Natural Park | Spain | State or regional park | 4.69 | 4.1 / 5.3 | 0.60 | 0 |
+| wd:Q3329589 | Sant Llorenç del Munt i l'Obac Natural Park | Spain | State or regional park | 4.69 | 4.1 / 5.3 | 0.60 | 0 |
+| wd:Q3385422 | Cañón del Río Lobos Natural Park | Spain | State or regional park | 4.69 | 4.1 / 5.3 | 0.60 | 0 |
+| wd:Q5875351 | Hoces del Río Duratón Natural Park | Spain | State or regional park | 4.69 | 4.1 / 5.3 | 0.60 | 0 |
+| wd:Q816402 | Ben Lomond National Park | Australia | National park | 4.69 | 4.1 / 5.2 | 0.60 | 1 |
+| wd:Q1520216 | Tablas de Daimiel National Park | Spain | National park | 4.69 | 4.4 / 5.2 | 0.80 | 1 |
+| wd:Q994312 | Tena | Ecuador | City | 4.69 | 3.5 / 5.4 | 0.80 | 1 |
+| wd:Q1895 | Petrozavodsk | Russia | City | 4.69 | 4.4 / 4.9 | 0.60 | 1 |
+| wd:Q3927 | Astrakhan | Russia | City | 4.69 | 4.4 / 4.9 | 0.60 | 1 |
+| wd:Q4454 | Khabarovsk | Russia | City | 4.69 | 4.4 / 4.9 | 0.60 | 1 |
+| wd:Q6610 | Yakutsk | Russia | City | 4.69 | 4.4 / 4.9 | 0.60 | 1 |
+| wd:Q918615 | Diamantina National Park | Australia | National park | 4.69 | 4.9 / 4.5 | 0.60 | 1 |
+| wd:Q11909 | Vadodara | India | City | 4.69 | 4.3 / 5.3 | 0.80 | 0 |
+| wd:Q1513 | Nagpur | India | City | 4.69 | 4.3 / 5.3 | 0.80 | 1 |
+| wd:Q255455 | Jammu | India | City | 4.69 | 4.3 / 5.3 | 0.80 | 0 |
+| wd:Q4629 | Surat | India | City | 4.69 | 4.3 / 5.3 | 0.80 | 1 |
+| wd:Q66568 | Kanpur | India | City | 4.69 | 4.3 / 5.3 | 0.80 | 1 |
+| wd:Q180078 | Kermanshah | Iran | City | 4.68 | 3.7 / 5.7 | 0.60 | 1 |
+| wd:Q180103 | Ardabil | Iran | City | 4.68 | 3.7 / 5.7 | 0.60 | 1 |
+| wd:Q181578 | Qazvin | Iran | City | 4.68 | 3.7 / 5.7 | 0.60 | 1 |
+| wd:Q1817735 | Bayanaul National Park | Kazakhstan | National park | 4.68 | 5.2 / 4.2 | 0.60 | 1 |
+| wd:Q30988 | Hagåtña | United States | City | 4.68 | 4.0 / 5.4 | 0.60 | 1 |
+| wd:Q3485388 | Crystal River Archaeological State Park | United States | State or regional park | 4.68 | 3.9 / 5.4 | 0.60 | 0 |
+| wd:Q93830 | Rinyirru (Lakefield) National Park | Australia | National park | 4.68 | 4.3 / 5.1 | 0.60 | 1 |
+| wd:Q4406360 | Samarskaya Luka National Park | Russia | National park | 4.68 | 4.5 / 4.8 | 0.60 | 1 |
+| wd:Q4901585 | Bhawal National Park | Bangladesh | National park | 4.68 | 4.2 / 5.2 | 0.60 | 1 |
+| wd:Q491509 | Digya National Park | Ghana | National park | 4.68 | 4.1 / 5.3 | 0.60 | 1 |
+| wd:Q12061368 | Longhorn Cavern State Park | United States | State or regional park | 4.68 | 3.7 / 5.2 | 0.80 | 0 |
+| wd:Q932964 | Yanchep National Park | Australia | National park | 4.68 | 4.4 / 4.8 | 0.80 | 1 |
+| wd:Q5135680 | Cloud Peak Wilderness | United States | Nature reserve | 4.68 | 3.8 / 5.2 | 0.80 | 0 |
+| wd:Q1970506 | Taunus Nature Park | Germany | State or regional park | 4.68 | 4.4 / 5.0 | 0.60 | 0 |
+| wd:Q1970509 | Hessian Rhön Nature Park | Germany | State or regional park | 4.68 | 4.4 / 5.0 | 0.60 | 0 |
 
 ### 50 lowest-rated included places
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
+| wd:Q60527 | Episkopi Cantonment | United Kingdom | City | 1.27 | 2.5 / 0.0 | 1.00 | 1 |
+| wd:Q1635867 | Rothera Research Station | United Kingdom | City | 1.27 | 2.5 / 0.0 | 1.00 | 1 |
+| wd:Q7606901 | Steinkjer | Norway | City | 2.59 | 2.6 / 2.6 | 0.60 | 1 |
+| wd:Q257014 | Olonkinbyen | Norway | City | 2.59 | 2.6 / 2.6 | 0.60 | 1 |
+| wd:Q810177 | Basiluzzo | Italy | Landmark | 2.69 | 2.7 / - | 0.50 | 1 |
+| wd:Q1130666 | Lambeth Bridge | United Kingdom | Landmark | 2.94 | 3.2 / 2.5 | 0.80 | 1 |
+| wd:Q68155 | Schwyz | Switzerland | City | 3.06 | 3.3 / 2.7 | 0.80 | 1 |
+| wd:Q12375138 | Skien | Norway | City | 3.08 | 2.7 / 3.5 | 0.60 | 1 |
+| wd:Q108025 | Sarpsborg | Norway | City | 3.08 | 2.7 / 3.5 | 0.60 | 1 |
+| wd:Q671263 | Inch Abbey | United Kingdom | Landmark | 3.17 | 3.2 / - | 0.30 | 1 |
 | wd:Q1100795 | Cleveland Hopkins International Airport | United States | Airport | 3.25 | 3.3 / 3.2 | 1.00 | 1 |
+| wd:Q7908355 | Vadsø | Norway | City | 3.27 | 3.1 / 3.5 | 0.60 | 1 |
+| wd:Q8030602 | Wolvesey Castle | United Kingdom | Landmark | 3.44 | 3.4 / - | 0.50 | 1 |
+| wd:Q4918900 | Mentmore Towers | United Kingdom | Landmark | 3.44 | 3.4 / - | 0.50 | 1 |
+| wd:Q486587 | Findlater Castle | United Kingdom | Landmark | 3.44 | 3.4 / - | 0.50 | 1 |
+| wd:Q1323635 | Petit-Pont-Cardinal-Lustiger | France | Landmark | 3.44 | 3.4 / - | 0.50 | 1 |
+| wd:Q1143701 | Cumberland Lodge | United Kingdom | Landmark | 3.44 | 3.4 / - | 0.50 | 1 |
+| wd:Q1643105 | Hôtel de Beauvais | France | Landmark | 3.44 | 3.4 / - | 0.30 | 1 |
+| wd:Q1534537 | Schnals Valley | Italy | Landmark | 3.44 | 3.4 / - | 0.30 | 1 |
+| wd:Q3738335 | Hamar | Norway | City | 3.45 | 3.4 / 3.5 | 0.60 | 1 |
+| wd:Q4081677 | Aq Qaya | Ukraine | Landmark | 3.62 | 3.6 / - | 0.30 | 1 |
+| wd:Q2699921 | Arendal | Norway | City | 3.68 | 3.9 / 3.5 | 0.60 | 1 |
 | wd:Q216185 | Charing Cross | United Kingdom | Landmark | 3.85 | 3.8 / 3.9 | 0.80 | 1 |
+| wd:Q6348657 | Kaitoke Regional Park | New Zealand | State or regional park | 3.87 | 3.8 / 3.9 | 0.60 | 1 |
+| wd:Q879819 | Moritzburg | Germany | Landmark | 3.90 | 3.9 / - | 0.30 | 1 |
+| wd:Q7969192 | Old Wardour Castle | United Kingdom | Landmark | 3.90 | 3.9 / - | 0.50 | 1 |
+| wd:Q513655 | Pont de la Tournelle | France | Landmark | 3.90 | 3.9 / - | 0.50 | 1 |
+| wd:Q3295796 | Lake Lanier | United States | Landmark | 3.90 | 3.9 / - | 0.50 | 1 |
+| wd:Q2628510 | Badminton House | United Kingdom | Landmark | 3.90 | 3.9 / - | 0.50 | 1 |
+| wd:Q1327827 | Pont au Change | France | Landmark | 3.90 | 3.9 / - | 0.50 | 1 |
+| wd:Q694747 | Vienna Volksoper | Austria | Landmark | 3.96 | 4.0 / - | 0.50 | 1 |
+| wd:Q628375 | Château de Puivert | France | Landmark | 3.96 | 4.0 / - | 0.50 | 1 |
+| wd:Q649329 | Ennerdale Water | United Kingdom | Landmark | 4.08 | 4.1 / - | 0.50 | 1 |
+| wd:Q2164413 | Veltrusy Mansion | Czech Republic | Landmark | 4.08 | 4.1 / - | 0.50 | 1 |
+| wd:Q1431801 | Fort Ricasoli | Malta | Landmark | 4.08 | 4.1 / - | 0.50 | 1 |
+| wd:Q2373648 | Santuario della Madonna del Divino Amore | Italy | Sacred place | 4.15 | 4.2 / - | 0.50 | 1 |
 | wd:Q676576 | Ronald Reagan Washington National Airport | United States | Airport | 4.22 | 4.0 / 4.4 | 1.00 | 1 |
+| wd:Q7814422 | Tollymore Forest Park | United Kingdom | Landmark | 4.26 | 4.3 / - | 0.50 | 1 |
+| wd:Q2243801 | Tjolöholm Castle | Sweden | Landmark | 4.26 | 4.3 / - | 0.50 | 1 |
+| wd:Q14523328 | Schloss Leopoldskron | Austria | Sacred place | 4.33 | 4.3 / - | 0.50 | 1 |
 | wd:Q94895 | Baltimore/Washington International Thurgood Marshall Airport | United States | Airport | 4.34 | 4.2 / 4.4 | 1.00 | 1 |
 | wd:Q512128 | Philadelphia International Airport | United States | Airport | 4.34 | 4.2 / 4.4 | 1.00 | 1 |
-| wd:Q1420909 | President Lincoln's Cottage at the Soldiers' Home | United States | Landmark | 4.58 | 4.0 / 4.9 | 0.80 | 1 |
-| wd:Q1407274 | Baku TV Tower | Azerbaijan | Landmark | 4.58 | 5.2 / 3.5 | 0.80 | 0 |
-| wd:Q366985 | Lake Simcoe | Canada | Lake | 4.58 | 4.9 / 4.4 | 0.80 | 0 |
-| wd:Q99648 | Ibb | Yemen | City | 4.58 | 3.8 / 5.4 | 0.60 | 0 |
-| wd:Q991395 | Saada | Yemen | City | 4.58 | 3.8 / 5.4 | 0.60 | 0 |
-| wd:Q913533 | Bridal Veil Falls State Scenic Viewpoint | United States | State or regional park | 4.58 | 3.7 / 5.4 | 0.60 | 0 |
-| wd:Q562341 | Muju Resort | South Korea | Ski resort | 4.58 | 4.4 / 4.8 | 0.60 | 0 |
-| wd:Q49755159 | Saipan | United States | City | 4.58 | 5.5 / 3.7 | 0.60 | 0 |
-| wd:Q4929898 | Blue Spring State Park | United States | State or regional park | 4.58 | 3.7 / 5.4 | 0.60 | 1 |
-| wd:Q4890670 | Bentsen-Rio Grande Valley State Park | United States | State or regional park | 4.58 | 3.7 / 5.4 | 0.60 | 0 |
-| wd:Q4861485 | Barnegat Lighthouse State Park | United States | State or regional park | 4.58 | 3.7 / 5.4 | 0.60 | 0 |
-| wd:Q4306061 | Pirogov's Estate Museum in Vinnytsia | Ukraine | Museum | 4.58 | 3.9 / 5.2 | 0.60 | 0 |
-| wd:Q202776 | Ziguinchor | Senegal | City | 4.58 | 4.3 / 4.8 | 0.60 | 0 |
-| wd:Q1968824 | Khao Khitchakut National Park | Thailand | National park | 4.58 | 3.8 / 5.4 | 0.60 | 1 |
-| wd:Q1968761 | Chae Son National Park | Thailand | National park | 4.58 | 3.8 / 5.4 | 0.60 | 0 |
-| wd:Q477677 | Boryspil International Airport | Ukraine | Airport | 4.58 | 4.7 / 4.4 | 1.00 | 1 |
-| wd:Q271695 | Aon Center | United States | Landmark | 4.58 | 4.8 / 4.3 | 1.00 | 1 |
-| wd:Q156726 | Ivano-Frankivsk | Ukraine | City | 4.58 | 5.0 / 4.1 | 1.00 | 1 |
-| wd:Q6921965 | Mount Magazine State Park | United States | State or regional park | 4.58 | 3.5 / 5.2 | 0.80 | 0 |
-| wd:Q5894671 | Hong Kong Heritage Museum | People's Republic of China | Museum | 4.58 | 4.4 / 4.8 | 0.60 | 0 |
-| wd:Q245246 | CITIC Plaza | People's Republic of China | Landmark | 4.58 | 4.0 / 5.1 | 0.60 | 0 |
-| wd:Q1145412 | Curtain Fig National Park | Australia | National park | 4.58 | 4.2 / 4.9 | 0.60 | 0 |
-| wd:Q1144740 | Hong Kong Space Museum | People's Republic of China | Museum | 4.58 | 4.4 / 4.8 | 0.60 | 0 |
-| wd:Q716287 | Jingpo Lake | People's Republic of China | Lake | 4.58 | 4.1 / 5.1 | 0.60 | 0 |
-| wd:Q537374 | Hulun Lake | People's Republic of China | Nature reserve | 4.58 | 4.4 / 4.7 | 0.60 | 1 |
-| wd:Q2052005 | Oka National Park | Canada | State or regional park | 4.58 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q1626871 | Honeymoon Island State Park | United States | State or regional park | 4.58 | 3.5 / 5.2 | 0.80 | 1 |
-| wd:Q935054 | Parlee Beach Provincial Park | Canada | State or regional park | 4.58 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q2604365 | Arbatskaya | Russia | Landmark | 4.58 | 4.0 / 5.1 | 0.60 | 0 |
-| wd:Q1521388 | Mokala National Park | South Africa | National park | 4.58 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q1476888 | Tankwa Karoo National Park | South Africa | National park | 4.58 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q833759 | Brücke Museum | Germany | Museum | 4.58 | 4.5 / 4.8 | 0.80 | 0 |
-| wd:Q700222 | Berlinische Galerie | Germany | Museum | 4.58 | 4.5 / 4.8 | 0.80 | 0 |
-| wd:Q463748 | Karl-Marx-House museum | Germany | Museum | 4.58 | 4.5 / 4.8 | 0.80 | 0 |
-| wd:Q955433 | Mohammed V International Airport | Morocco | Airport | 4.59 | 4.7 / 4.4 | 0.80 | 1 |
-| wd:Q588136 | Candanchú ski resort | Spain | Ski resort | 4.59 | 4.2 / 5.0 | 0.60 | 0 |
-| wd:Q2747063 | Boí Taüll Resort | Spain | Ski resort | 4.59 | 4.2 / 5.0 | 0.60 | 0 |
-| wd:Q257264 | Kochelsee | Germany | Lake | 4.59 | 4.3 / 5.1 | 0.80 | 0 |
-| wd:Q7007061 | New Echota | United States | State or regional park | 4.59 | 3.5 / 5.2 | 0.80 | 1 |
-| wd:Q678082 | Herzog Anton Ulrich Museum | Germany | Museum | 4.59 | 4.4 / 4.8 | 0.60 | 0 |
-| wd:Q566661 | Museum der bildenden Künste | Germany | Museum | 4.59 | 4.4 / 4.8 | 0.60 | 0 |
-| wd:Q6699917 | Luengue-Luiana National Park | Angola | National park | 4.59 | 4.6 / 4.6 | 0.60 | 1 |
-| wd:Q312522 | Venus of Hohle Fels | Germany | Landmark | 4.59 | 4.1 / 5.1 | 0.60 | 0 |
-| wd:Q311217 | Lake Schwerin | Germany | Lake | 4.59 | 4.1 / 5.1 | 0.60 | 0 |
-| wd:Q693608 | Polish Army Museum | Poland | Museum | 4.59 | 4.3 / 4.9 | 0.60 | 0 |
+| wd:Q779211 | New Slains Castle | United Kingdom | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q691283 | St John's College | United Kingdom | Landmark | 4.35 | 4.3 / - | 0.30 | 1 |
+| wd:Q587888 | Ghost Ranch | United States | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q571421 | Kunsthaus Tacheles | Germany | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q2740733 | Cunda Island | Turkey | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q2600886 | Oxford Castle | United Kingdom | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q2443707 | Kedleston Hall | United Kingdom | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
+| wd:Q2351129 | Ashdown Forest | United Kingdom | Landmark | 4.35 | 4.3 / - | 0.50 | 1 |
 
 ### 50 places where the models differ most (claude-sonnet vs gpt-6.2 score)
 
@@ -1844,9 +1844,9 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 | wd:Q5563340 | Gio National Forest | Liberia | Nature reserve | 4.24 | 4.2 / 0.0 | 0.10 | 0 |
 | wd:Q897253 | Taubergießen | Germany | Nature reserve | 4.24 | 4.2 / 0.0 | 0.30 | 0 |
 | wd:Q16396 | Tsing Ma Bridge | People's Republic of China | Landmark | 5.70 | 7.3 / 3.1 | 0.80 | 0 |
-| wd:Q55140228 | ancient village of Northern Syria | Syria | Historic site | 4.53 | 4.5 / 0.3 | 0.30 | 1 |
+| wd:Q55140228 | Ancient village of Northern Syria | Syria | Historic site | 4.53 | 4.5 / 0.3 | 0.30 | 1 |
 
-Needs review: 4019 places (examples below, highest rated first)
+Needs review: 4053 places (examples below, highest rated first)
 
 ### Needs review, 30 examples
 
@@ -1889,7 +1889,7 @@ Needs review: 4019 places (examples below, highest rated first)
 |---|---|---|---|---|---|---|---|
 | wd:Q20883 | Mount Saint-Michel | France | Landmark | 10.00 | 10.0 / - | 0.50 | 0 |
 | wd:Q83425 | Saint Peter's Square | Vatican City | Landmark | 10.00 | 10.0 / - | 0.50 | 0 |
-| wd:Q76122 | Salar de Uyuni | Bolivia | Landmark | 9.99 | 10.0 / - | 0.50 | 0 |
+| wd:Q258348 | Jemaa el-Fnaa | Morocco | Landmark | 9.65 | 9.6 / - | 0.50 | 0 |
 | wd:Q1259626 | Al Khazneh | Jordan | Landmark | 9.62 | 9.9 / 9.3 | 1.00 | 0 |
 | wd:Q2943 | Sistine Chapel | Vatican City | Sacred place | 9.59 | 10.0 / 9.2 | 1.00 | 0 |
 | wd:Q7473516 | Tokyo | Japan | City | 9.56 | 10.0 / 9.1 | 1.00 | 0 |
@@ -1922,120 +1922,120 @@ Needs review: 4019 places (examples below, highest rated first)
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
-| wd:Q356518 | Mambajao | Philippines | City | 4.57 | 4.0 / 5.1 | 0.60 | 1 |
-| wd:Q626721 | Kalibo | Philippines | City | 4.57 | 4.0 / 5.1 | 0.60 | 1 |
-| wd:Q1358069 | Tully Gorge National Park | Australia | National park | 4.57 | 4.2 / 4.9 | 0.60 | 1 |
-| wd:Q3492331 | Billy Frank Jr. Nisqually National Wildlife Refuge | United States | Nature reserve | 4.57 | 3.3 / 5.4 | 0.80 | 1 |
-| wd:Q121087198 | Emmett Till and Mamie Till-Mobley National Monument | United States | Landmark | 4.57 | 3.6 / 5.6 | 0.60 | 1 |
-| wd:Q121323959 | Baaj Nwaavjo I'tah Kukveni – Ancestral Footprints of the Grand Canyon National Monument | United States | Landmark | 4.57 | 3.6 / 5.6 | 0.60 | 1 |
-| wd:Q442279 | Cape Arid National Park | Australia | National park | 4.57 | 4.1 / 5.0 | 0.60 | 1 |
-| wd:Q47069184 | Gabal Elba National Park | Egypt | National park | 4.57 | 4.8 / 4.3 | 0.60 | 1 |
-| wd:Q1114231 | Fontana della Barcaccia | Italy | Landmark | 4.57 | 5.3 / 3.3 | 0.80 | 1 |
-| wd:Q5823 | Ceuta | Spain | City | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q34562 | Cathedral of La Laguna | Spain | Sacred place | 4.57 | 3.9 / 5.3 | 0.60 | 1 |
-| wd:Q972962 | Sturt National Park | Australia | National park | 4.57 | 4.3 / 4.8 | 0.60 | 1 |
-| wd:Q183185 | Canyons of the Ancients National Monument | United States | Landmark | 4.57 | 4.0 / 5.6 | 0.80 | 1 |
-| wd:Q2223242 | Santa Rosa and San Jacinto Mountains National Monument | United States | Landmark | 4.57 | 4.0 / 5.6 | 0.80 | 1 |
-| wd:Q5099407 | Chimney Rock National Monument | United States | Landmark | 4.57 | 4.0 / 5.6 | 0.80 | 1 |
-| wd:Q942676 | Cascade–Siskiyou National Monument | United States | Landmark | 4.57 | 4.0 / 5.6 | 0.80 | 1 |
-| wd:Q7680127 | Tallgrass Prairie National Preserve | United States | National park | 4.57 | 4.1 / 5.4 | 0.80 | 1 |
-| wd:Q15117 | Dom | Switzerland | Mountain | 4.57 | 5.1 / 4.0 | 1.00 | 1 |
-| wd:Q1331394 | Elk Falls Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q1342877 | Englishman River Falls Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q1395482 | Monts-Valin National Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q1625209 | Frontenac National Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q164074 | Fort Carlton | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q2051982 | Kuururjuaq National Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q3364670 | La Verendrye Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q3364752 | Mount Carleton Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q37272 | Nairn Falls Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q6350328 | Kalamalka Lake Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q6900925 | Monkman Provincial Park | Canada | State or regional park | 4.57 | 4.2 / 5.0 | 0.60 | 1 |
-| wd:Q7424622 | Sarstoon-Temash National Park | Belize | National park | 4.57 | 3.7 / 5.4 | 0.60 | 1 |
+| wd:Q16567 | Columbus | United States | City | 4.69 | 4.3 / 5.4 | 0.80 | 1 |
+| wd:Q1511987 | Kinchega National Park | Australia | National park | 4.69 | 4.7 / 4.7 | 0.60 | 1 |
+| wd:Q1749839 | Kon Ka Kinh National Park | Vietnam | National park | 4.69 | 4.0 / 5.4 | 0.60 | 1 |
+| wd:Q4155225 | Meanders of the Upper Daugava | Latvia | State or regional park | 4.69 | 3.7 / 5.7 | 0.60 | 1 |
+| wd:Q200022 | Matsuyama | Japan | City | 4.69 | 4.5 / 4.9 | 0.80 | 1 |
+| wd:Q207321 | Matsue | Japan | City | 4.69 | 4.5 / 4.9 | 0.80 | 1 |
+| wd:Q936884 | Engelsberg Ironworks | Sweden | Historic site | 4.69 | 4.5 / 5.0 | 0.80 | 1 |
+| wd:Q816402 | Ben Lomond National Park | Australia | National park | 4.69 | 4.1 / 5.2 | 0.60 | 1 |
+| wd:Q1520216 | Tablas de Daimiel National Park | Spain | National park | 4.69 | 4.4 / 5.2 | 0.80 | 1 |
+| wd:Q994312 | Tena | Ecuador | City | 4.69 | 3.5 / 5.4 | 0.80 | 1 |
+| wd:Q1895 | Petrozavodsk | Russia | City | 4.69 | 4.4 / 4.9 | 0.60 | 1 |
+| wd:Q3927 | Astrakhan | Russia | City | 4.69 | 4.4 / 4.9 | 0.60 | 1 |
+| wd:Q4454 | Khabarovsk | Russia | City | 4.69 | 4.4 / 4.9 | 0.60 | 1 |
+| wd:Q6610 | Yakutsk | Russia | City | 4.69 | 4.4 / 4.9 | 0.60 | 1 |
+| wd:Q918615 | Diamantina National Park | Australia | National park | 4.69 | 4.9 / 4.5 | 0.60 | 1 |
+| wd:Q1513 | Nagpur | India | City | 4.69 | 4.3 / 5.3 | 0.80 | 1 |
+| wd:Q4629 | Surat | India | City | 4.69 | 4.3 / 5.3 | 0.80 | 1 |
+| wd:Q66568 | Kanpur | India | City | 4.69 | 4.3 / 5.3 | 0.80 | 1 |
+| wd:Q180078 | Kermanshah | Iran | City | 4.68 | 3.7 / 5.7 | 0.60 | 1 |
+| wd:Q180103 | Ardabil | Iran | City | 4.68 | 3.7 / 5.7 | 0.60 | 1 |
+| wd:Q181578 | Qazvin | Iran | City | 4.68 | 3.7 / 5.7 | 0.60 | 1 |
+| wd:Q1817735 | Bayanaul National Park | Kazakhstan | National park | 4.68 | 5.2 / 4.2 | 0.60 | 1 |
+| wd:Q30988 | Hagåtña | United States | City | 4.68 | 4.0 / 5.4 | 0.60 | 1 |
+| wd:Q93830 | Rinyirru (Lakefield) National Park | Australia | National park | 4.68 | 4.3 / 5.1 | 0.60 | 1 |
+| wd:Q4406360 | Samarskaya Luka National Park | Russia | National park | 4.68 | 4.5 / 4.8 | 0.60 | 1 |
+| wd:Q4901585 | Bhawal National Park | Bangladesh | National park | 4.68 | 4.2 / 5.2 | 0.60 | 1 |
+| wd:Q491509 | Digya National Park | Ghana | National park | 4.68 | 4.1 / 5.3 | 0.60 | 1 |
+| wd:Q932964 | Yanchep National Park | Australia | National park | 4.68 | 4.4 / 4.8 | 0.80 | 1 |
+| wd:Q55249696 | Augsburg Water Management System | Germany | Historic site | 4.68 | 4.3 / 5.0 | 0.60 | 1 |
+| wd:Q686539 | Hamburg Wadden Sea National Park | Germany | National park | 4.68 | 4.4 / 4.9 | 0.60 | 1 |
 
 ## Preset `inclusive-10000`
 
 Config: `{"applyOverrides": true, "calibration": {"minCategoryN": 30, "mode": "none"}, "confWeights": {"1": 0.2, "2": 0.6, "3": 1.0}, "fWeight": 0.2, "needsReview": {"enabled": true}, "ratingWeights": {"rc": 0.25, "rcc": 0.15, "rg": 0.35, "rgc": 0.25}, "selection": {"minPerCategory": 0, "minPerCountry": 0, "targetCount": 10000, "threshold": null}, "sentinel": {"mode": "exclude", "models": ["gpt-6.2"], "rg": 1.0, "rgc": 1.5}, "unknown": {"maxConf": 1, "zeroWeightIfOtherKnows": true}}`
 
-- Threshold on ai_rating: 3.63
-- Featured total: **10011** (by score 10009, added by minimum guarantees 0, forced in by overrides 2, forced out 0)
-- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 7277
-- Needs review (no model knows the place; never featured by score): 4019
-- Target 10000, real count by score 10009 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
+- Threshold on ai_rating: 3.73
+- Featured total: **10075** (by score 10004, added by minimum guarantees 0, forced in by overrides 71, forced out 0)
+- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 8081
+- Needs review (no model knows the place; never featured by score): 4053
+- Target 10000, real count by score 10004 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
 
 | score | group size | cumulative count | included |
 |---|---|---|---|
-| 3.66 | 14 | 9949 | yes |
-| 3.65 | 17 | 9966 | yes |
-| 3.64 | 14 | 9980 | yes |
-| 3.63 | 29 | 10009 | yes |
-| 3.62 | 17 | 10026 | no |
-| 3.61 | 32 | 10058 | no |
-| 3.6 | 30 | 10088 | no |
+| 3.76 | 14 | 9839 | yes |
+| 3.75 | 98 | 9937 | yes |
+| 3.74 | 14 | 9951 | yes |
+| 3.73 | 53 | 10004 | yes |
+| 3.72 | 11 | 10015 | no |
+| 3.71 | 23 | 10038 | no |
+| 3.7 | 21 | 10059 | no |
 
 
-- Information only: UNESCO places 1100, left out by this preset 91; named-art places 50, left out by score alone (before overrides) 2, left out finally 0
-- Overlap with old feat (information only): old 8579; both 5902; only new 4109; only old 2677
+- Information only: UNESCO places 1099, left out by this preset 92; named-art places 184, left out by score alone (before overrides) 71, left out finally 0
+- Overlap with old feat (information only): old 8954; both 6070; only new 4005; only old 2884
 
 ### Featured per country: 25 largest countries by total places
 
 | country | featured / total | share |
 |---|---|---|
-| United States | 1114 / 4777 | 23% |
-| Canada | 402 / 1684 | 24% |
-| Australia | 299 / 1158 | 26% |
-| People's Republic of China | 315 / 584 | 54% |
-| Italy | 324 / 515 | 63% |
-| France | 377 / 501 | 75% |
-| Spain | 350 / 433 | 81% |
-| Russia | 252 / 418 | 60% |
-| United Kingdom | 299 / 377 | 79% |
-| India | 277 / 372 | 74% |
-| Brazil | 189 / 362 | 52% |
-| Germany | 273 / 349 | 78% |
-| Japan | 219 / 323 | 68% |
-| Turkey | 161 / 281 | 57% |
+| United States | 1137 / 4878 | 23% |
+| Canada | 396 / 1693 | 23% |
+| Australia | 290 / 1159 | 25% |
+| People's Republic of China | 316 / 617 | 51% |
+| Italy | 322 / 539 | 60% |
+| France | 376 / 529 | 71% |
+| Spain | 353 / 443 | 80% |
+| India | 283 / 441 | 64% |
+| Brazil | 192 / 426 | 45% |
+| Russia | 252 / 424 | 59% |
+| United Kingdom | 320 / 404 | 79% |
+| Germany | 294 / 387 | 76% |
+| Japan | 223 / 360 | 62% |
+| Turkey | 161 / 284 | 57% |
 | Thailand | 110 / 262 | 42% |
-| Slovenia | 76 / 240 | 32% |
-| Mexico | 141 / 187 | 75% |
-| Greece | 142 / 173 | 82% |
-| Ukraine | 89 / 171 | 52% |
-| Indonesia | 91 / 165 | 55% |
-| Norway | 99 / 163 | 61% |
-| Philippines | 56 / 150 | 37% |
-| Sweden | 67 / 146 | 46% |
-| Iran | 82 / 138 | 59% |
-| Israel | 93 / 134 | 69% |
+| Slovenia | 73 / 242 | 30% |
+| Mexico | 139 / 200 | 70% |
+| Ukraine | 93 / 197 | 47% |
+| Greece | 143 / 187 | 76% |
+| Indonesia | 86 / 173 | 50% |
+| Philippines | 57 / 173 | 33% |
+| Norway | 105 / 170 | 62% |
+| Switzerland | 84 / 155 | 54% |
+| Sweden | 67 / 152 | 44% |
+| Austria | 96 / 141 | 68% |
 
 ### Featured per country: bottom 25 by share (countries with at least 20 places)
 
 | country | featured / total | share |
 |---|---|---|
 | Central African Republic | 5 / 28 | 18% |
-| North Macedonia | 20 / 98 | 20% |
-| United States | 1114 / 4777 | 23% |
+| North Macedonia | 20 / 99 | 20% |
+| United States | 1137 / 4878 | 23% |
+| Canada | 396 / 1693 | 23% |
 | Chad | 8 / 34 | 24% |
-| Canada | 402 / 1684 | 24% |
-| Australia | 299 / 1158 | 26% |
+| Australia | 290 / 1159 | 25% |
 | Liberia | 6 / 23 | 26% |
+| Moldova | 12 / 46 | 26% |
 | Maldives | 6 / 22 | 27% |
-| Moldova | 12 / 44 | 27% |
 | Afghanistan | 13 / 45 | 29% |
 | Algeria | 24 / 83 | 29% |
-| Azerbaijan | 33 / 108 | 31% |
-| Slovenia | 76 / 240 | 32% |
-| Lithuania | 37 / 109 | 34% |
-| Democratic Republic of the Congo | 30 / 88 | 34% |
+| Slovenia | 73 / 242 | 30% |
+| Azerbaijan | 34 / 110 | 31% |
+| Lithuania | 35 / 112 | 31% |
+| Democratic Republic of the Congo | 29 / 90 | 32% |
+| Philippines | 57 / 173 | 33% |
+| Latvia | 33 / 96 | 34% |
 | South Sudan | 7 / 20 | 35% |
-| Latvia | 34 / 96 | 35% |
 | Dominican Republic | 17 / 47 | 36% |
-| Philippines | 56 / 150 | 37% |
 | Paraguay | 11 / 29 | 38% |
 | Mauritania | 8 / 21 | 38% |
+| Angola | 15 / 39 | 38% |
 | Libya | 13 / 33 | 39% |
 | Republic of the Congo | 8 / 20 | 40% |
-| Angola | 15 / 37 | 41% |
-| Peru | 46 / 110 | 42% |
+| Peru | 46 / 111 | 41% |
 
 Country with zero featured (check manually, nothing is raised automatically): 0
 
@@ -2043,28 +2043,28 @@ Country with zero featured (check manually, nothing is raised automatically): 0
 
 | category | featured / total | share |
 |---|---|---|
-| State or regional park | 998 / 5988 | 17% |
-| City | 1450 / 3769 | 38% |
-| National park | 1819 / 3333 | 55% |
-| Nature reserve | 520 / 1165 | 45% |
-| Landmark | 907 / 1106 | 82% |
-| Historic site | 754 / 853 | 88% |
-| Museum | 661 / 729 | 91% |
-| Lake | 384 / 539 | 71% |
-| Waterfall | 305 / 421 | 72% |
-| Sacred place | 395 / 405 | 98% |
-| Beach | 199 / 289 | 69% |
-| Ski resort | 183 / 244 | 75% |
-| Airport | 176 / 243 | 72% |
-| Mountain | 230 / 238 | 97% |
-| Zoo or garden | 210 / 237 | 89% |
+| State or regional park | 964 / 5988 | 16% |
+| City | 1565 / 4276 | 37% |
+| National park | 1796 / 3333 | 54% |
+| Nature reserve | 509 / 1165 | 44% |
+| Landmark | 945 / 1109 | 85% |
+| Museum | 691 / 1015 | 68% |
+| Historic site | 751 / 851 | 88% |
+| Lake | 377 / 540 | 70% |
+| Waterfall | 293 / 421 | 70% |
+| Sacred place | 394 / 404 | 98% |
+| Beach | 193 / 289 | 67% |
+| Ski resort | 177 / 244 | 73% |
+| Airport | 169 / 243 | 70% |
+| Mountain | 230 / 242 | 95% |
+| Zoo or garden | 206 / 239 | 86% |
 | Capital | 205 / 206 | 100% |
-| Castle | 184 / 185 | 99% |
+| Castle | 183 / 185 | 99% |
 | Marine protected area | 81 / 176 | 46% |
-| Cave | 148 / 169 | 88% |
-| Entertainment park | 139 / 156 | 89% |
-| Dive site | 26 / 100 | 26% |
-| Lighthouse | 37 / 56 | 66% |
+| Cave | 147 / 169 | 87% |
+| Entertainment park | 138 / 156 | 88% |
+| Dive site | 25 / 100 | 25% |
+| Lighthouse | 36 / 56 | 64% |
 
 Category with zero featured (check manually, nothing is raised automatically): 0
 
@@ -2072,10 +2072,10 @@ Category with zero featured (check manually, nothing is raised automatically): 0
 
 | kind | featured / total | share |
 |---|---|---|
-| landmark | 6521 / 9815 | 66% |
-| regional | 998 / 5988 | 17% |
-| national | 1796 / 3306 | 54% |
-| protected | 696 / 1498 | 46% |
+| landmark | 6657 / 10615 | 63% |
+| regional | 964 / 5988 | 16% |
+| national | 1773 / 3306 | 54% |
+| protected | 681 / 1498 | 45% |
 
 Kind with zero featured (check manually, nothing is raised automatically): 0
 
@@ -2084,110 +2084,110 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
 | wd:Q29760169 | Fundy Provincial Park | Canada | State or regional park | 6.08 | 6.1 / 1.0 | 0.10 | 0 |
-| wd:Q1630749 | Hot Springs State Park | United States | State or regional park | 3.62 | 3.2 / 4.1 | 0.60 | 1 |
-| wd:Q2382013 | Asviejskaje Lake | Belarus | Lake | 3.62 | 3.0 / 3.6 | 0.30 | 0 |
-| wd:Q576856 | Lake of Tunis | Tunisia | Lake | 3.62 | 3.5 / 3.8 | 0.60 | 0 |
-| wd:Q22548267 | Cultus Lake Provincial Park | Canada | State or regional park | 3.62 | 3.1 / 4.2 | 0.60 | 0 |
-| wd:Q1323525 | Lake Washington | United States | Lake | 3.62 | 3.3 / 4.2 | 0.80 | 0 |
-| wd:Q200733 | Nikšić | Montenegro | City | 3.62 | 3.4 / 4.0 | 0.80 | 1 |
-| wd:Q328518 | Armenia | Colombia | City | 3.62 | 3.0 / 4.3 | 1.00 | 1 |
-| wd:Q3078936 | Forest of Retz | France | Nature reserve | 3.62 | 3.3 / 3.9 | 0.60 | 0 |
-| wd:Q516769 | Faya-Largeau | Chad | City | 3.62 | 2.3 / 3.6 | 0.30 | 0 |
-| wd:Q946384 | Ibarra | Ecuador | City | 3.62 | 2.2 / 4.5 | 0.80 | 1 |
-| wd:Q180215 | Macapá | Brazil | City | 3.62 | 2.7 / 4.6 | 1.00 | 1 |
-| wd:Q1968999 | Restinga de Jurubatiba National Park | Brazil | National park | 3.62 | 3.3 / 3.9 | 0.60 | 1 |
-| wd:Q2367062 | Škocjan | Slovenia | City | 3.62 | 1.0 / 6.2 | 0.60 | 0 |
-| wd:Q3897892 | Luče | Slovenia | City | 3.62 | 1.0 / 6.2 | 0.60 | 0 |
-| wd:Q10345232 | Mãe Bonifácia State Park | Brazil | State or regional park | 3.62 | 1.5 / 3.6 | 0.30 | 0 |
-| wd:Q5263873 | Deseret Peak Wilderness | United States | Nature reserve | 3.62 | 1.8 / 3.6 | 0.30 | 1 |
-| wd:Q6083013 | Island Beach State Park | United States | State or regional park | 3.62 | 3.2 / 3.9 | 0.80 | 1 |
-| wd:Q1058886 | Carmel Hai-Bar Nature Reserve | Israel | Nature reserve | 3.61 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q1064892 | Koishikawa Botanical Garden | Japan | Zoo or garden | 3.61 | 3.2 / 4.0 | 0.60 | 0 |
-| wd:Q1089516 | Mária Valéria Bridge | Hungary | Landmark | 3.61 | 2.9 / 4.3 | 0.60 | 1 |
-| wd:Q1140672 | Lake Inawashiro | Japan | Lake | 3.61 | 3.2 / 4.0 | 0.60 | 0 |
-| wd:Q1363820 | Sirente-Velino Regional Park | Italy | State or regional park | 3.61 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q1503573 | Parco dei Nebrodi | Italy | State or regional park | 3.61 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q1885849 | Bamingui-Bangoran National Park and Biosphere Reserve | Central African Republic | National park | 3.61 | 3.1 / 4.1 | 0.60 | 1 |
-| wd:Q19746970 | Pandawa Beach | Indonesia | Beach | 3.61 | 3.2 / 4.0 | 0.60 | 0 |
-| wd:Q248543 | Parco Regionale di Gallipoli Cognato Piccole Dolomiti Lucane | Italy | State or regional park | 3.61 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q2566561 | Whatipu Beach | New Zealand | Beach | 3.61 | 3.2 / 4.0 | 0.60 | 1 |
-| wd:Q2776670 | Nahal Ayun | Israel | Nature reserve | 3.61 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q3364601 | Mont Avic Natural Park | Italy | State or regional park | 3.61 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q3652636 | Ellenborough Falls | Australia | Waterfall | 3.61 | 3.4 / 3.8 | 0.60 | 0 |
-| wd:Q3895400 | Parco Geominerario della Sardegna | Italy | State or regional park | 3.61 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q3895555 | Parco regionale delle Orobie Bergamasche | Italy | State or regional park | 3.61 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q3895674 | Parco naturale regionale del complesso lacuale Bracciano - Martignano | Italy | State or regional park | 3.61 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q3895676 | Parco naturale regionale della Lessinia | Italy | State or regional park | 3.61 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q3895744 | Alto Garda Bresciano Regional Park | Italy | State or regional park | 3.61 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q4898101 | Bethpage State Park | United States | State or regional park | 3.61 | 3.1 / 4.2 | 0.60 | 1 |
-| wd:Q700908 | Yubu Island | Japan | Zoo or garden | 3.61 | 3.2 / 4.0 | 0.60 | 0 |
-| wd:Q5594893 | Grand Portage State Park | United States | State or regional park | 3.61 | 3.0 / 4.0 | 0.80 | 0 |
-| wd:Q751318 | Porta Maggiore | Italy | Landmark | 3.61 | 3.6 / 3.7 | 0.80 | 0 |
-| wd:Q82128 | Temuco | Chile | City | 3.61 | 3.0 / 4.2 | 1.00 | 1 |
-| wd:Q5641710 | Half Moon Bay State Beach | United States | State or regional park | 3.61 | 3.2 / 3.9 | 0.80 | 0 |
-| wd:Q1764854 | Cabo Orange National Park | Brazil | National park | 3.61 | 3.3 / 3.9 | 0.60 | 1 |
-| wd:Q7185634 | Phillip Burton Wilderness | United States | Nature reserve | 3.61 | 2.8 / 4.4 | 0.60 | 0 |
-| wd:Q2459274 | Kyiv Zoo | Ukraine | Zoo or garden | 3.61 | 3.5 / 3.8 | 0.80 | 0 |
-| wd:Q17053782 | Miri-Sibuti Coral Reef National Park | Malaysia | National park | 3.61 | 2.9 / 4.3 | 0.60 | 1 |
-| wd:Q38428 | El-Ourit Waterfalls | Algeria | Waterfall | 3.61 | 3.5 / 3.8 | 0.60 | 0 |
-| wd:Q1489775 | Gulaga National Park | Australia | National park | 3.61 | 3.5 / 3.7 | 0.60 | 0 |
-| wd:Q5039480 | Cariboo Mountains Provincial Park | Canada | State or regional park | 3.61 | 3.6 / 3.6 | 0.60 | 1 |
-| wd:Q84055 | La Tania | France | Ski resort | 3.61 | 2.6 / 4.6 | 0.60 | 0 |
+| wd:Q1278115 | Fort Ross | United States | Castle | 3.72 | 3.5 / 4.2 | 0.80 | 1 |
+| wd:Q1369185 | Kyiv TV Tower | Ukraine | Landmark | 3.72 | 3.5 / 4.2 | 0.80 | 0 |
+| wd:Q1438819 | Fort Worden State Park | United States | State or regional park | 3.72 | 3.2 / 4.0 | 0.80 | 0 |
+| wd:Q2509456 | Valmorel | France | Ski resort | 3.72 | 2.6 / 4.8 | 0.60 | 0 |
+| wd:Q776585 | Auron | France | Ski resort | 3.72 | 2.6 / 4.8 | 0.60 | 0 |
+| wd:Q1356004 | Jakarta History Museum | Indonesia | Museum | 3.72 | 3.4 / 4.3 | 0.80 | 0 |
+| wd:Q37648 | Gitgit Waterfall | Indonesia | Waterfall | 3.72 | 3.4 / 4.3 | 0.80 | 0 |
+| wd:Q220221 | Stazione Zoologica Anton Dohrn | Italy | Zoo or garden | 3.72 | 3.1 / 4.3 | 0.60 | 0 |
+| wd:Q18383 | Providence | United States | City | 3.72 | 2.9 / 4.6 | 1.00 | 1 |
+| wd:Q28848 | Saint Paul | United States | City | 3.72 | 2.9 / 4.6 | 1.00 | 1 |
+| wd:Q270225 | Kindu | Democratic Republic of the Congo | City | 3.72 | 1.8 / 3.7 | 0.30 | 1 |
+| wd:Q38572 | Josephine Falls | Australia | Waterfall | 3.71 | 3.5 / 4.0 | 0.60 | 0 |
+| wd:Q940892 | Guaíra Falls | Brazil | Waterfall | 3.71 | 3.2 / 4.0 | 0.80 | 0 |
+| wd:Q123177024 | Rio Preto State Park | Brazil | State or regional park | 3.71 | 1.5 / 3.7 | 0.30 | 0 |
+| wd:Q1562707 | Juruena National Park | Brazil | National park | 3.71 | 2.8 / 3.7 | 0.30 | 1 |
+| wd:Q1624 | Pasig | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q17175 | Marikina | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q18780 | Likasi | Democratic Republic of the Congo | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q261887 | Kikwit | Democratic Republic of the Congo | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q574903 | Lapu-Lapu | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q594275 | General Santos | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q685318 | Mactan | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q7208174 | Point Sur State Historic Park | United States | State or regional park | 3.71 | 3.5 / 3.9 | 0.60 | 0 |
+| wd:Q726993 | Cotabato City | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q8854 | Las Piñas | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q8861 | Malabon | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q5617523 | Gulf State Park | United States | State or regional park | 3.71 | 3.0 / 4.2 | 0.80 | 0 |
+| wd:Q189383 | Damietta | Egypt | City | 3.71 | 2.4 / 4.5 | 0.80 | 0 |
+| wd:Q10345008 | Pico Paraná State Park | Brazil | State or regional park | 3.71 | 3.3 / 4.1 | 0.60 | 0 |
+| wd:Q29962 | Asyut | Egypt | City | 3.71 | 2.5 / 4.4 | 0.80 | 1 |
+| wd:Q3364618 | Normandie-Maine Regional Natural Park | France | State or regional park | 3.71 | 2.9 / 4.6 | 0.60 | 0 |
+| wd:Q767660 | Monterrey-Gen. Mariano Escobedo | Mexico | Airport | 3.71 | 3.7 / 3.7 | 0.80 | 0 |
+| wd:Q267971 | Triton Fountain | Italy | Landmark | 3.71 | 3.7 / 3.7 | 0.80 | 0 |
+| wd:Q810735 | Batavia | Australia | Dive site | 3.71 | 3.4 / 3.9 | 0.80 | 0 |
+| wd:Q668300 | Museum Rietberg | Switzerland | Museum | 3.70 | 3.6 / 3.9 | 0.80 | 0 |
+| wd:Q1631337 | Lake Torrens National Park | Australia | National park | 3.70 | 2.6 / 3.7 | 0.30 | 0 |
+| wd:Q3501344 | Zreče | Slovenia | City | 3.70 | 1.2 / 6.2 | 0.60 | 0 |
+| wd:Q394340 | Žužemberk | Slovenia | City | 3.70 | 1.2 / 6.2 | 0.60 | 0 |
+| wd:Q631387 | Žalec | Slovenia | City | 3.70 | 1.2 / 6.2 | 0.60 | 0 |
+| wd:Q183111 | Jihlava | Czech Republic | City | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q7073634 | Oak Mountain State Park | United States | State or regional park | 3.70 | 3.5 / 3.9 | 0.60 | 0 |
+| wd:Q10842968 | Toccoa Falls | United States | Waterfall | 3.70 | 3.1 / 4.3 | 0.60 | 0 |
+| wd:Q4391975 | Verkiai Regional Park | Lithuania | State or regional park | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q1249761 | Gunung Palung National Park | Indonesia | National park | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q1412367 | Popham Beach State Park | United States | State or regional park | 3.70 | 3.4 / 4.0 | 0.60 | 0 |
+| wd:Q1651303 | Dwingelderveld National Park | Kingdom of the Netherlands | National park | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q1651364 | Siberut National Park | Indonesia | National park | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q1651436 | De Alde Feanen National Park | Kingdom of the Netherlands | National park | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q19401632 | Dwejra Tower | Malta | Landmark | 3.70 | 3.1 / 4.3 | 0.60 | 0 |
 
 ### 50 lowest-rated included places
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
+| wd:Q60527 | Episkopi Cantonment | United Kingdom | City | 0.76 | 1.5 / 0.0 | 1.00 | 1 |
+| wd:Q1635867 | Rothera Research Station | United Kingdom | City | 0.76 | 1.5 / 0.0 | 1.00 | 1 |
+| wd:Q810177 | Basiluzzo | Italy | Landmark | 1.83 | 1.8 / - | 0.50 | 1 |
+| wd:Q671263 | Inch Abbey | United Kingdom | Landmark | 2.27 | 2.3 / - | 0.30 | 1 |
+| wd:Q7606901 | Steinkjer | Norway | City | 2.38 | 1.6 / 3.2 | 0.60 | 1 |
+| wd:Q257014 | Olonkinbyen | Norway | City | 2.38 | 1.6 / 3.2 | 0.60 | 1 |
+| wd:Q8030602 | Wolvesey Castle | United Kingdom | Landmark | 2.52 | 2.5 / - | 0.50 | 1 |
+| wd:Q4918900 | Mentmore Towers | United Kingdom | Landmark | 2.52 | 2.5 / - | 0.50 | 1 |
+| wd:Q486587 | Findlater Castle | United Kingdom | Landmark | 2.52 | 2.5 / - | 0.50 | 1 |
+| wd:Q1643105 | Hôtel de Beauvais | France | Landmark | 2.52 | 2.5 / - | 0.30 | 1 |
+| wd:Q1534537 | Schnals Valley | Italy | Landmark | 2.52 | 2.5 / - | 0.30 | 1 |
+| wd:Q1323635 | Petit-Pont-Cardinal-Lustiger | France | Landmark | 2.52 | 2.5 / - | 0.50 | 1 |
+| wd:Q1143701 | Cumberland Lodge | United Kingdom | Landmark | 2.52 | 2.5 / - | 0.50 | 1 |
+| wd:Q1130666 | Lambeth Bridge | United Kingdom | Landmark | 2.54 | 2.3 / 2.9 | 0.80 | 1 |
+| wd:Q68155 | Schwyz | Switzerland | City | 2.60 | 2.2 / 3.3 | 0.80 | 1 |
+| wd:Q4081677 | Aq Qaya | Ukraine | Landmark | 2.69 | 2.7 / - | 0.30 | 1 |
+| wd:Q12375138 | Skien | Norway | City | 2.82 | 1.6 / 4.0 | 0.60 | 1 |
+| wd:Q108025 | Sarpsborg | Norway | City | 2.82 | 1.6 / 4.0 | 0.60 | 1 |
+| wd:Q879819 | Moritzburg | Germany | Landmark | 2.94 | 2.9 / - | 0.30 | 1 |
+| wd:Q7969192 | Old Wardour Castle | United Kingdom | Landmark | 2.94 | 2.9 / - | 0.50 | 1 |
+| wd:Q513655 | Pont de la Tournelle | France | Landmark | 2.94 | 2.9 / - | 0.50 | 1 |
+| wd:Q3295796 | Lake Lanier | United States | Landmark | 2.94 | 2.9 / - | 0.50 | 1 |
+| wd:Q2628510 | Badminton House | United Kingdom | Landmark | 2.94 | 2.9 / - | 0.50 | 1 |
+| wd:Q1327827 | Pont au Change | France | Landmark | 2.94 | 2.9 / - | 0.50 | 1 |
 | wd:Q1100795 | Cleveland Hopkins International Airport | United States | Airport | 2.98 | 2.8 / 3.2 | 1.00 | 1 |
-| wd:Q216185 | Charing Cross | United Kingdom | Landmark | 3.37 | 2.9 / 4.2 | 0.80 | 1 |
-| wd:Q28402604 | Sahamalaza National Park | Madagascar | National park | 3.63 | 2.9 / 4.3 | 0.60 | 1 |
-| wd:Q132676 | Mamoudzou | France | City | 3.63 | 2.7 / 4.2 | 0.80 | 1 |
-| wd:Q1107161 | Okomu National Park | Nigeria | National park | 3.63 | 2.9 / 4.3 | 0.60 | 1 |
-| wd:Q109123298 | Ivrea, industrial city of the 20th century | Italy | Historic site | 3.63 | 2.8 / 4.5 | 0.60 | 1 |
-| wd:Q2104652 | Canasvieiras | Brazil | Beach | 3.63 | 3.3 / 3.9 | 0.60 | 0 |
-| wd:Q154835 | Mahilyow | Belarus | City | 3.63 | 2.6 / 4.7 | 1.00 | 0 |
-| wd:Q1014783 | Lake Burgas | Bulgaria | Lake | 3.63 | 3.3 / 4.0 | 0.60 | 0 |
-| wd:Q5110818 | Christina Lake Provincial Park | Canada | State or regional park | 3.63 | 2.1 / 3.6 | 0.30 | 0 |
-| wd:Q791836 | Ax 3 Domaines | France | Ski resort | 3.63 | 2.6 / 4.6 | 0.60 | 0 |
-| wd:Q110943876 | Agramonte Park (Camaguey) | Cuba | Historic site | 3.63 | 2.8 / 4.4 | 0.60 | 1 |
-| wd:Q828386 | Linate Airport | Italy | Airport | 3.63 | 3.7 / 3.5 | 0.80 | 0 |
-| wd:Q1197455 | Naha Airport | Japan | Airport | 3.63 | 3.6 / 3.7 | 0.80 | 0 |
-| wd:Q165341 | Teresina | Brazil | City | 3.63 | 2.7 / 4.5 | 1.00 | 1 |
-| wd:Q37754 | Purlingbrook Falls | Australia | Waterfall | 3.63 | 3.4 / 3.8 | 0.60 | 0 |
-| wd:Q933000 | Forth Road Bridge | United Kingdom | Landmark | 3.63 | 3.3 / 4.2 | 0.80 | 0 |
-| wd:Q918066 | Britannia Bridge | United Kingdom | Landmark | 3.63 | 3.3 / 4.2 | 0.80 | 0 |
-| wd:Q823412 | St Margaret's Church, Westminster | United Kingdom | Sacred place | 3.63 | 3.3 / 4.2 | 0.80 | 1 |
-| wd:Q684879 | Baker Beach | United States | Beach | 3.63 | 3.6 / 3.8 | 0.80 | 1 |
-| wd:Q565521 | Clarence House | United Kingdom | Landmark | 3.63 | 3.3 / 4.2 | 0.80 | 1 |
-| wd:Q1850537 | Severn Bridge | United Kingdom | Landmark | 3.63 | 3.3 / 4.2 | 0.80 | 0 |
-| wd:Q1573860 | Hammersmith Bridge | United Kingdom | Landmark | 3.63 | 3.3 / 4.2 | 0.80 | 0 |
-| wd:Q1130266 | Lambeth Palace | United Kingdom | Sacred place | 3.63 | 3.6 / 3.8 | 0.80 | 1 |
-| wd:Q965973 | Lake Gairdner | Australia | Lake | 3.63 | 3.5 / 3.7 | 0.60 | 0 |
-| wd:Q5940240 | Humboldt–Toiyabe National Forest | United States | Nature reserve | 3.63 | 3.1 / 4.2 | 0.60 | 1 |
-| wd:Q427858 | Shoshone National Forest | United States | Nature reserve | 3.63 | 3.1 / 4.2 | 0.60 | 1 |
-| wd:Q2447196 | Dixie National Forest | United States | Nature reserve | 3.63 | 3.1 / 4.2 | 0.60 | 1 |
-| wd:Q1738788 | Kennedy Range National Park | Australia | National park | 3.63 | 3.5 / 3.8 | 0.60 | 1 |
-| wd:Q14708092 | New River State Park | United States | State or regional park | 3.63 | 1.3 / 3.6 | 0.30 | 0 |
-| wd:Q1165341 | Siuslaw National Forest | United States | Nature reserve | 3.63 | 3.1 / 4.2 | 0.60 | 1 |
-| wd:Q894659 | Reykjavík Botanic Garden | Iceland | Zoo or garden | 3.64 | 2.9 / 4.3 | 0.60 | 1 |
-| wd:Q68481 | Fuzhou | People's Republic of China | City | 3.64 | 4.3 / 3.0 | 0.60 | 1 |
-| wd:Q6760660 | Margoon Waterfall | Iran | Waterfall | 3.64 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q37823 | Tolmer Falls | Australia | Waterfall | 3.64 | 3.4 / 3.9 | 0.60 | 0 |
-| wd:Q178993 | Palmas | Brazil | City | 3.64 | 2.7 / 4.6 | 1.00 | 1 |
-| wd:Q4955401 | Bragg Creek Provincial Park | Canada | State or regional park | 3.64 | 2.1 / 3.6 | 0.30 | 1 |
-| wd:Q3112812 | Government Museum and Art Gallery, Chandigarh | India | Museum | 3.64 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q20060539 | Parque da Cidade | Brazil | State or regional park | 3.64 | 1.8 / 3.6 | 0.30 | 0 |
-| wd:Q1428044 | Patna Museum | India | Museum | 3.64 | 2.9 / 4.3 | 0.60 | 0 |
-| wd:Q7589353 | St. Joseph Peninsula State Park | United States | State or regional park | 3.64 | 3.2 / 4.1 | 0.60 | 0 |
-| wd:Q3364617 | Oise-Pays de France regional natural park | France | State or regional park | 3.64 | 2.9 / 4.4 | 0.60 | 0 |
-| wd:Q1800949 | Lake Hauroko | New Zealand | Lake | 3.64 | 3.2 / 4.3 | 0.80 | 0 |
-| wd:Q179830 | Jelgava | Latvia | City | 3.64 | 3.2 / 4.3 | 0.80 | 1 |
-| wd:Q19460644 | Bras d'Eau National Park | Mauritius | National park | 3.64 | 2.6 / 4.7 | 0.60 | 1 |
-| wd:Q974552 | Juxtlahuaca | Mexico | Cave | 3.65 | 3.0 / 4.3 | 0.60 | 0 |
-| wd:Q943839 | Loch Rannoch | United Kingdom | Lake | 3.65 | 3.3 / 4.2 | 0.80 | 0 |
-| wd:Q7084977 | Old Sitka | United States | State or regional park | 3.65 | 2.2 / 3.6 | 0.30 | 0 |
-| wd:Q684231 | Loch Lochy | United Kingdom | Lake | 3.65 | 3.3 / 4.2 | 0.80 | 0 |
-| wd:Q4406086 | Forest of la Coubre | France | Nature reserve | 3.65 | 3.3 / 4.0 | 0.60 | 0 |
+| wd:Q7908355 | Vadsø | Norway | City | 3.00 | 2.0 / 4.0 | 0.60 | 1 |
+| wd:Q694747 | Vienna Volksoper | Austria | Landmark | 3.00 | 3.0 / - | 0.50 | 1 |
+| wd:Q628375 | Château de Puivert | France | Landmark | 3.00 | 3.0 / - | 0.50 | 1 |
+| wd:Q649329 | Ennerdale Water | United Kingdom | Landmark | 3.10 | 3.1 / - | 0.50 | 1 |
+| wd:Q2164413 | Veltrusy Mansion | Czech Republic | Landmark | 3.10 | 3.1 / - | 0.50 | 1 |
+| wd:Q1431801 | Fort Ricasoli | Malta | Landmark | 3.10 | 3.1 / - | 0.50 | 1 |
+| wd:Q3738335 | Hamar | Norway | City | 3.17 | 2.3 / 4.0 | 0.60 | 1 |
+| wd:Q2373648 | Santuario della Madonna del Divino Amore | Italy | Sacred place | 3.25 | 3.2 / - | 0.50 | 1 |
+| wd:Q7814422 | Tollymore Forest Park | United Kingdom | Landmark | 3.27 | 3.3 / - | 0.50 | 1 |
+| wd:Q2243801 | Tjolöholm Castle | Sweden | Landmark | 3.27 | 3.3 / - | 0.50 | 1 |
+| wd:Q779211 | New Slains Castle | United Kingdom | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q691283 | St John's College | United Kingdom | Landmark | 3.35 | 3.4 / - | 0.30 | 1 |
+| wd:Q587888 | Ghost Ranch | United States | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q571421 | Kunsthaus Tacheles | Germany | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q2740733 | Cunda Island | Turkey | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q2600886 | Oxford Castle | United Kingdom | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q2443707 | Kedleston Hall | United Kingdom | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q2351129 | Ashdown Forest | United Kingdom | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q2121329 | Syon House | United Kingdom | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q2106892 | Powderham Castle | United Kingdom | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q2083316 | Bréhat | France | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q19841 | Knebworth House | United Kingdom | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q1981760 | West Wycombe Park House | United Kingdom | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q1643144 | Hôtel de Sully | France | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
+| wd:Q1632912 | Palais Galliera | France | Landmark | 3.35 | 3.4 / - | 0.50 | 1 |
 
 ### 50 places where the models differ most (claude-sonnet vs gpt-6.2 score)
 
@@ -2244,7 +2244,7 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 | wd:Q3364115 | Mount Washington State Park | United States | State or regional park | 5.68 | 2.5 / 7.6 | 0.80 | 0 |
 | wd:Q3423293 | Lower Klamath National Wildlife Refuge | United States | Nature reserve | 4.71 | 1.5 / 6.7 | 0.80 | 0 |
 
-Needs review: 4019 places (examples below, highest rated first)
+Needs review: 4053 places (examples below, highest rated first)
 
 ### Needs review, 30 examples
 
@@ -2301,7 +2301,6 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q2583681 | Grand Egyptian Museum | Egypt | Museum | 9.42 | 9.1 / 9.8 | 1.00 | 0 |
 | wd:Q83425 | Saint Peter's Square | Vatican City | Landmark | 9.42 | 9.4 / - | 0.50 | 0 |
 | wd:Q819729 | Auschwitz-Birkenau State Museum | Poland | Museum | 9.40 | 9.3 / 9.5 | 1.00 | 0 |
-| wd:Q76122 | Salar de Uyuni | Bolivia | Landmark | 9.35 | 9.4 / - | 0.50 | 0 |
 | wd:Q2209873 | Paro Taktsang | Bhutan | Sacred place | 9.35 | 9.1 / 9.6 | 1.00 | 0 |
 | wd:Q1072342 | Moraine Lake | Canada | Lake | 9.33 | 9.1 / 9.6 | 1.00 | 0 |
 | wd:Q524249 | National Museum of Anthropology | Mexico | Museum | 9.25 | 9.0 / 9.5 | 1.00 | 0 |
@@ -2314,96 +2313,97 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q183562 | Umayyad Mosque | Syria | Sacred place | 9.06 | 8.8 / 9.3 | 1.00 | 0 |
 | wd:Q390275 | Bran Castle | Romania | Castle | 9.06 | 8.6 / 9.5 | 1.00 | 0 |
 | wd:Q1320475 | American Falls | United States | Waterfall | 9.06 | 8.7 / 9.4 | 1.00 | 0 |
-| wd:Q9213 | Lumbini | Nepal | Sacred place | 9.04 | 8.6 / 9.5 | 1.00 | 0 |
+| wd:Q258348 | Jemaa el-Fnaa | Morocco | Landmark | 9.04 | 9.0 / - | 0.50 | 0 |
+| wd:Q273276 | Lake Atitlán | Guatemala | Lake | 9.03 | 8.9 / 9.2 | 1.00 | 0 |
 
 ### 30 only-old (old feat, not featured now), highest rated
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
-| wd:Q1630749 | Hot Springs State Park | United States | State or regional park | 3.62 | 3.2 / 4.1 | 0.60 | 1 |
-| wd:Q200733 | Nikšić | Montenegro | City | 3.62 | 3.4 / 4.0 | 0.80 | 1 |
-| wd:Q328518 | Armenia | Colombia | City | 3.62 | 3.0 / 4.3 | 1.00 | 1 |
-| wd:Q946384 | Ibarra | Ecuador | City | 3.62 | 2.2 / 4.5 | 0.80 | 1 |
-| wd:Q180215 | Macapá | Brazil | City | 3.62 | 2.7 / 4.6 | 1.00 | 1 |
-| wd:Q1968999 | Restinga de Jurubatiba National Park | Brazil | National park | 3.62 | 3.3 / 3.9 | 0.60 | 1 |
-| wd:Q5263873 | Deseret Peak Wilderness | United States | Nature reserve | 3.62 | 1.8 / 3.6 | 0.30 | 1 |
-| wd:Q6083013 | Island Beach State Park | United States | State or regional park | 3.62 | 3.2 / 3.9 | 0.80 | 1 |
-| wd:Q1089516 | Mária Valéria Bridge | Hungary | Landmark | 3.61 | 2.9 / 4.3 | 0.60 | 1 |
-| wd:Q1885849 | Bamingui-Bangoran National Park and Biosphere Reserve | Central African Republic | National park | 3.61 | 3.1 / 4.1 | 0.60 | 1 |
-| wd:Q2566561 | Whatipu Beach | New Zealand | Beach | 3.61 | 3.2 / 4.0 | 0.60 | 1 |
-| wd:Q4898101 | Bethpage State Park | United States | State or regional park | 3.61 | 3.1 / 4.2 | 0.60 | 1 |
-| wd:Q82128 | Temuco | Chile | City | 3.61 | 3.0 / 4.2 | 1.00 | 1 |
-| wd:Q1764854 | Cabo Orange National Park | Brazil | National park | 3.61 | 3.3 / 3.9 | 0.60 | 1 |
-| wd:Q17053782 | Miri-Sibuti Coral Reef National Park | Malaysia | National park | 3.61 | 2.9 / 4.3 | 0.60 | 1 |
-| wd:Q5039480 | Cariboo Mountains Provincial Park | Canada | State or regional park | 3.61 | 3.6 / 3.6 | 0.60 | 1 |
-| wd:Q1093592 | Carpenters' Hall | United States | Landmark | 3.60 | 3.6 / - | 0.50 | 1 |
-| wd:Q1241943 | Narragansett Bay | United States | Landmark | 3.60 | 3.6 / - | 0.50 | 1 |
-| wd:Q1435790 | Fontainebleau Miami Beach | United States | Landmark | 3.60 | 3.6 / - | 0.50 | 1 |
-| wd:Q2068997 | Alexander Hamilton U.S. Custom House | United States | Landmark | 3.60 | 3.6 / - | 0.50 | 1 |
-| wd:Q24861 | Albany | United States | City | 3.60 | 2.6 / 4.6 | 1.00 | 1 |
-| wd:Q28218 | Baton Rouge | United States | City | 3.60 | 2.6 / 4.6 | 1.00 | 1 |
-| wd:Q324541 | Eldey | Iceland | Nature reserve | 3.60 | 2.9 / 4.3 | 0.60 | 1 |
-| wd:Q3325973 | Neris Regional Park | Lithuania | State or regional park | 3.60 | 2.9 / 4.3 | 0.60 | 1 |
-| wd:Q41087 | Raleigh | United States | City | 3.60 | 2.6 / 4.6 | 1.00 | 1 |
-| wd:Q797693 | Dzharylhach National Nature Park | Ukraine | National park | 3.60 | 3.5 / 3.8 | 0.60 | 1 |
-| wd:Q1164803 | Deua National Park | Australia | National park | 3.60 | 3.5 / 3.7 | 0.60 | 1 |
-| wd:Q1206843 | Devils Punch Bowl State Natural Area | United States | State or regional park | 3.59 | 3.7 / 3.5 | 0.60 | 1 |
-| wd:Q388928 | Yukon–Charley Rivers National Preserve | United States | National park | 3.59 | 3.5 / 3.8 | 0.80 | 1 |
-| wd:Q4845617 | Guatopo National Park | Venezuela | National park | 3.59 | 3.4 / 3.8 | 0.60 | 1 |
+| wd:Q1278115 | Fort Ross | United States | Castle | 3.72 | 3.5 / 4.2 | 0.80 | 1 |
+| wd:Q18383 | Providence | United States | City | 3.72 | 2.9 / 4.6 | 1.00 | 1 |
+| wd:Q28848 | Saint Paul | United States | City | 3.72 | 2.9 / 4.6 | 1.00 | 1 |
+| wd:Q270225 | Kindu | Democratic Republic of the Congo | City | 3.72 | 1.8 / 3.7 | 0.30 | 1 |
+| wd:Q1562707 | Juruena National Park | Brazil | National park | 3.71 | 2.8 / 3.7 | 0.30 | 1 |
+| wd:Q1624 | Pasig | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q17175 | Marikina | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q18780 | Likasi | Democratic Republic of the Congo | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q261887 | Kikwit | Democratic Republic of the Congo | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q574903 | Lapu-Lapu | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q594275 | General Santos | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q685318 | Mactan | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q726993 | Cotabato City | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q8854 | Las Piñas | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q8861 | Malabon | Philippines | City | 3.71 | 3.7 / - | 0.30 | 1 |
+| wd:Q29962 | Asyut | Egypt | City | 3.71 | 2.5 / 4.4 | 0.80 | 1 |
+| wd:Q183111 | Jihlava | Czech Republic | City | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q4391975 | Verkiai Regional Park | Lithuania | State or regional park | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q1249761 | Gunung Palung National Park | Indonesia | National park | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q1651303 | Dwingelderveld National Park | Kingdom of the Netherlands | National park | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q1651364 | Siberut National Park | Indonesia | National park | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q1651436 | De Alde Feanen National Park | Kingdom of the Netherlands | National park | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q929856 | Bantimurung – Bulusaraung National Park | Indonesia | National park | 3.70 | 3.1 / 4.3 | 0.60 | 1 |
+| wd:Q42448 | Sheffield | United Kingdom | City | 3.70 | 3.7 / - | 0.50 | 1 |
+| wd:Q1193916 | Samuel Beckett Bridge | Ireland | Landmark | 3.70 | 3.3 / 4.3 | 0.80 | 1 |
+| wd:Q612901 | National Park Thayatal | Austria | National park | 3.69 | 3.5 / 4.1 | 0.80 | 1 |
+| wd:Q1585827 | Kutini-Payamu National Park | Australia | National park | 3.69 | 2.6 / 3.7 | 0.30 | 1 |
+| wd:Q4948647 | Bothnian Sea National Park | Finland | National park | 3.69 | 2.6 / 4.7 | 0.60 | 1 |
+| wd:Q167024 | Basse-Terre | France | City | 3.69 | 2.7 / 4.3 | 0.80 | 1 |
+| wd:Q8709 | London Stansted Airport | United Kingdom | Airport | 3.69 | 3.1 / 4.3 | 1.00 | 1 |
 
 ## Preset `diag-rg-rc-7500`
 
 Config: `{"applyOverrides": true, "calibration": {"minCategoryN": 30, "mode": "none"}, "confWeights": {"1": 0.2, "2": 0.6, "3": 1.0}, "diagnostic": true, "fWeight": 0.1, "needsReview": {"enabled": true}, "note": "diagnostic: same as balanced-7500 but only rg and rc (rgc, rcc weight 0), to test whether category-relative ratings inflate shares", "ratingWeights": {"rc": 0.5, "rcc": 0.0, "rg": 0.5, "rgc": 0.0}, "selection": {"minPerCategory": 0, "minPerCountry": 0, "targetCount": 7500, "threshold": null}, "sentinel": {"mode": "exclude", "models": ["gpt-6.2"], "rg": 1.0, "rgc": 1.5}, "unknown": {"maxConf": 1, "zeroWeightIfOtherKnows": true}}`
 
-- Threshold on ai_rating: 4.56
-- Featured total: **7508** (by score 7494, added by minimum guarantees 0, forced in by overrides 14, forced out 0)
-- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 7277
-- Needs review (no model knows the place; never featured by score): 4019
-- Target 7500, real count by score 7494 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
+- Threshold on ai_rating: 4.61
+- Featured total: **7650** (by score 7501, added by minimum guarantees 0, forced in by overrides 149, forced out 0)
+- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 8081
+- Needs review (no model knows the place; never featured by score): 4053
+- Target 7500, real count by score 7501 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
 
 | score | group size | cumulative count | included |
 |---|---|---|---|
-| 4.59 | 26 | 7463 | yes |
-| 4.58 | 2 | 7465 | yes |
-| 4.57 | 28 | 7493 | yes |
-| 4.56 | 1 | 7494 | yes |
-| 4.55 | 193 | 7687 | no |
-| 4.54 | 1 | 7688 | no |
-| 4.53 | 1 | 7689 | no |
+| 4.64 | 11 | 7470 | yes |
+| 4.63 | 7 | 7477 | yes |
+| 4.62 | 2 | 7479 | yes |
+| 4.61 | 22 | 7501 | yes |
+| 4.6 | 17 | 7518 | no |
+| 4.59 | 26 | 7544 | no |
+| 4.58 | 2 | 7546 | no |
 
 
-- Information only: UNESCO places 1100, left out by this preset 138; named-art places 50, left out by score alone (before overrides) 14, left out finally 0
-- Overlap with old feat (information only): old 8579; both 4840; only new 2668; only old 3739
+- Information only: UNESCO places 1099, left out by this preset 137; named-art places 184, left out by score alone (before overrides) 149, left out finally 0
+- Overlap with old feat (information only): old 8954; both 4984; only new 2666; only old 3970
 
 ### Featured per country: 25 largest countries by total places
 
 | country | featured / total | share |
 |---|---|---|
-| United States | 710 / 4777 | 15% |
-| Canada | 255 / 1684 | 15% |
-| Australia | 211 / 1158 | 18% |
-| People's Republic of China | 214 / 584 | 37% |
-| Italy | 265 / 515 | 51% |
-| France | 303 / 501 | 60% |
-| Spain | 208 / 433 | 48% |
-| Russia | 162 / 418 | 39% |
-| United Kingdom | 222 / 377 | 59% |
-| India | 216 / 372 | 58% |
-| Brazil | 151 / 362 | 42% |
-| Germany | 193 / 349 | 55% |
-| Japan | 165 / 323 | 51% |
-| Turkey | 133 / 281 | 47% |
+| United States | 740 / 4878 | 15% |
+| Canada | 255 / 1693 | 15% |
+| Australia | 208 / 1159 | 18% |
+| People's Republic of China | 215 / 617 | 35% |
+| Italy | 274 / 539 | 51% |
+| France | 320 / 529 | 60% |
+| Spain | 211 / 443 | 48% |
+| India | 217 / 441 | 49% |
+| Brazil | 151 / 426 | 35% |
+| Russia | 160 / 424 | 38% |
+| United Kingdom | 267 / 404 | 66% |
+| Germany | 204 / 387 | 53% |
+| Japan | 168 / 360 | 47% |
+| Turkey | 133 / 284 | 47% |
 | Thailand | 73 / 262 | 28% |
-| Slovenia | 37 / 240 | 15% |
-| Mexico | 112 / 187 | 60% |
-| Greece | 117 / 173 | 68% |
-| Ukraine | 71 / 171 | 42% |
-| Indonesia | 67 / 165 | 41% |
-| Norway | 73 / 163 | 45% |
-| Philippines | 45 / 150 | 30% |
-| Sweden | 52 / 146 | 36% |
-| Iran | 68 / 138 | 49% |
-| Israel | 58 / 134 | 43% |
+| Slovenia | 37 / 242 | 15% |
+| Mexico | 113 / 200 | 56% |
+| Ukraine | 73 / 197 | 37% |
+| Greece | 120 / 187 | 64% |
+| Indonesia | 67 / 173 | 39% |
+| Philippines | 41 / 173 | 24% |
+| Norway | 82 / 170 | 48% |
+| Switzerland | 64 / 155 | 41% |
+| Sweden | 51 / 152 | 34% |
+| Austria | 79 / 141 | 56% |
 
 ### Featured per country: bottom 25 by share (countries with at least 20 places)
 
@@ -2411,29 +2411,29 @@ Config: `{"applyOverrides": true, "calibration": {"minCategoryN": 30, "mode": "n
 |---|---|---|
 | Liberia | 3 / 23 | 13% |
 | Maldives | 3 / 22 | 14% |
-| United States | 710 / 4777 | 15% |
-| Canada | 255 / 1684 | 15% |
-| Slovenia | 37 / 240 | 15% |
+| Canada | 255 / 1693 | 15% |
+| United States | 740 / 4878 | 15% |
+| Slovenia | 37 / 242 | 15% |
 | Chad | 6 / 34 | 18% |
 | Central African Republic | 5 / 28 | 18% |
-| Australia | 211 / 1158 | 18% |
-| North Macedonia | 18 / 98 | 18% |
-| Algeria | 17 / 83 | 20% |
+| Australia | 208 / 1159 | 18% |
+| North Macedonia | 18 / 99 | 18% |
+| Algeria | 16 / 83 | 19% |
 | Latvia | 20 / 96 | 21% |
-| Democratic Republic of the Congo | 19 / 88 | 22% |
-| Moldova | 10 / 44 | 23% |
-| Lithuania | 25 / 109 | 23% |
-| Azerbaijan | 26 / 108 | 24% |
+| Democratic Republic of the Congo | 19 / 90 | 21% |
+| Moldova | 10 / 46 | 22% |
+| Lithuania | 25 / 112 | 22% |
+| Philippines | 41 / 173 | 24% |
 | South Sudan | 5 / 20 | 25% |
+| Azerbaijan | 28 / 110 | 25% |
+| Angola | 10 / 39 | 26% |
 | Afghanistan | 12 / 45 | 27% |
-| Angola | 10 / 37 | 27% |
 | Libya | 9 / 33 | 27% |
 | Thailand | 73 / 262 | 28% |
-| Philippines | 45 / 150 | 30% |
-| Peru | 34 / 110 | 31% |
+| Peru | 31 / 111 | 28% |
 | Dominican Republic | 15 / 47 | 32% |
 | Mauritania | 7 / 21 | 33% |
-| Honduras | 13 / 38 | 34% |
+| Sweden | 51 / 152 | 34% |
 
 Country with zero featured (check manually, nothing is raised automatically): 1: Isle of Man
 
@@ -2441,28 +2441,28 @@ Country with zero featured (check manually, nothing is raised automatically): 1:
 
 | category | featured / total | share |
 |---|---|---|
-| State or regional park | 497 / 5988 | 8% |
-| City | 1014 / 3769 | 27% |
-| National park | 1424 / 3333 | 43% |
-| Nature reserve | 313 / 1165 | 27% |
-| Landmark | 741 / 1106 | 67% |
-| Historic site | 710 / 853 | 83% |
-| Museum | 531 / 729 | 73% |
-| Lake | 283 / 539 | 53% |
-| Waterfall | 212 / 421 | 50% |
-| Sacred place | 379 / 405 | 94% |
-| Beach | 144 / 289 | 50% |
-| Ski resort | 136 / 244 | 56% |
-| Airport | 59 / 243 | 24% |
-| Mountain | 215 / 238 | 90% |
-| Zoo or garden | 151 / 237 | 64% |
+| State or regional park | 484 / 5988 | 8% |
+| City | 1067 / 4276 | 25% |
+| National park | 1401 / 3333 | 42% |
+| Nature reserve | 310 / 1165 | 27% |
+| Landmark | 849 / 1109 | 77% |
+| Museum | 566 / 1015 | 56% |
+| Historic site | 708 / 851 | 83% |
+| Lake | 280 / 540 | 52% |
+| Waterfall | 211 / 421 | 50% |
+| Sacred place | 383 / 404 | 95% |
+| Beach | 142 / 289 | 49% |
+| Ski resort | 135 / 244 | 55% |
+| Airport | 58 / 243 | 24% |
+| Mountain | 215 / 242 | 89% |
+| Zoo or garden | 146 / 239 | 61% |
 | Capital | 204 / 206 | 99% |
 | Castle | 179 / 185 | 97% |
-| Marine protected area | 59 / 176 | 34% |
-| Cave | 110 / 169 | 65% |
+| Marine protected area | 58 / 176 | 33% |
+| Cave | 109 / 169 | 64% |
 | Entertainment park | 114 / 156 | 73% |
-| Dive site | 14 / 100 | 14% |
-| Lighthouse | 19 / 56 | 34% |
+| Dive site | 13 / 100 | 13% |
+| Lighthouse | 18 / 56 | 32% |
 
 Category with zero featured (check manually, nothing is raised automatically): 0
 
@@ -2470,10 +2470,10 @@ Category with zero featured (check manually, nothing is raised automatically): 0
 
 | kind | featured / total | share |
 |---|---|---|
-| landmark | 5169 / 9815 | 53% |
-| regional | 497 / 5988 | 8% |
-| national | 1405 / 3306 | 42% |
-| protected | 437 / 1498 | 29% |
+| landmark | 5353 / 10615 | 50% |
+| regional | 484 / 5988 | 8% |
+| national | 1382 / 3306 | 42% |
+| protected | 431 / 1498 | 29% |
 
 Kind with zero featured (check manually, nothing is raised automatically): 0
 
@@ -2482,110 +2482,110 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
 | wd:Q29760169 | Fundy Provincial Park | Canada | State or regional park | 5.45 | 5.5 / 0.9 | 0.10 | 0 |
-| wd:Q1841445 | Pelican Island National Wildlife Refuge | United States | Nature reserve | 4.55 | 2.1 / 6.0 | 0.80 | 1 |
-| wd:Q258559 | Alaska Peninsula National Wildlife Refuge | United States | Nature reserve | 4.55 | 1.9 / 6.1 | 0.80 | 1 |
-| wd:Q1817735 | Bayanaul National Park | Kazakhstan | National park | 4.55 | 4.1 / 5.0 | 0.60 | 1 |
-| wd:Q637237 | National Archaeological Museum | Italy | Museum | 4.55 | 4.1 / 5.0 | 0.60 | 0 |
-| wd:Q1006457 | Ustaoset | Norway | Ski resort | 4.55 | 1.6 / 4.5 | 0.30 | 0 |
-| wd:Q1012424 | Nakhon Si Thammarat | Thailand | City | 4.55 | 3.0 / 6.1 | 0.60 | 0 |
-| wd:Q1017113 | Shimokita Hanto Quasi-National Park | Japan | State or regional park | 4.55 | 2.0 / 4.5 | 0.30 | 0 |
-| wd:Q1020241 | Børgefjell National Park | Norway | National park | 4.55 | 2.7 / 6.4 | 0.60 | 1 |
-| wd:Q1021638 | Port Mathurin | Mauritius | City | 4.55 | 2.7 / 6.4 | 0.60 | 0 |
-| wd:Q105624140 | Parangtritis Beach | Indonesia | Beach | 4.55 | 3.6 / 5.5 | 0.60 | 0 |
-| wd:Q1071023 | Tsugaru Quasi-National Park | Japan | State or regional park | 4.55 | 1.6 / 4.5 | 0.30 | 0 |
-| wd:Q1071028 | Tanzawa-Ōyama Quasi-National Park | Japan | State or regional park | 4.55 | 2.0 / 4.5 | 0.30 | 0 |
-| wd:Q1071139 | Nichinan Kaigan Quasi-National Park | Japan | State or regional park | 4.55 | 1.6 / 4.5 | 0.30 | 0 |
-| wd:Q1072511 | Chōkai Quasi-National Park | Japan | State or regional park | 4.55 | 2.0 / 4.5 | 0.30 | 0 |
-| wd:Q1072585 | Oga Quasi-National Park | Japan | State or regional park | 4.55 | 2.5 / 4.5 | 0.30 | 0 |
-| wd:Q1072765 | Iki-Tsushima Quasi-National Park | Japan | State or regional park | 4.55 | 2.0 / 4.5 | 0.30 | 0 |
-| wd:Q1072799 | Muroto-Anan Kaigan Quasi-National Park | Japan | State or regional park | 4.55 | 1.6 / 4.5 | 0.30 | 0 |
-| wd:Q1072878 | Tsurugisan Quasi-National Park | Japan | State or regional park | 4.55 | 2.0 / 4.5 | 0.30 | 0 |
-| wd:Q1073135 | Minami Bōsō Quasi-National Park | Japan | State or regional park | 4.55 | 1.6 / 4.5 | 0.30 | 0 |
-| wd:Q1076666 | Khosrov State Reserve | Armenia | Nature reserve | 4.55 | 3.4 / 5.7 | 0.60 | 1 |
-| wd:Q10806542 | Mỹ Tho | Vietnam | City | 4.55 | 3.0 / 6.1 | 0.60 | 0 |
-| wd:Q108531545 | Wairarapa Moana Wetlands | New Zealand | State or regional park | 4.55 | 1.8 / 4.5 | 0.30 | 0 |
-| wd:Q108907996 | Omo forest reserve | Nigeria | National park | 4.55 | 1.1 / 4.5 | 0.30 | 1 |
-| wd:Q109356 | Hamhung | North Korea | City | 4.55 | 2.7 / 6.4 | 0.60 | 0 |
-| wd:Q10993300 | Seaside Regional Park | Lithuania | State or regional park | 4.55 | 2.4 / 4.5 | 0.30 | 1 |
-| wd:Q1101379 | Ruacana Falls | Angola | Waterfall | 4.55 | 3.0 / 6.1 | 0.60 | 0 |
-| wd:Q110516565 | Imphal Peace Museum | India | Museum | 4.55 | 2.3 / 4.5 | 0.30 | 0 |
-| wd:Q112114452 | Ulytau national park | Kazakhstan | National park | 4.55 | 2.7 / 4.5 | 0.30 | 1 |
-| wd:Q11291936 | Oshinkoshin Falls | Japan | Waterfall | 4.55 | 1.4 / 4.5 | 0.30 | 0 |
-| wd:Q1164871 | Mutawintji National Park | Australia | National park | 4.55 | 3.4 / 5.7 | 0.60 | 1 |
-| wd:Q1196295 | Lake Shikotsu | Japan | Lake | 4.55 | 3.2 / 5.9 | 0.60 | 0 |
-| wd:Q1203756 | Lake Yamanaka | Japan | Lake | 4.55 | 3.2 / 5.9 | 0.60 | 0 |
-| wd:Q12183776 | Castle Clinton National Monument | United States | Landmark | 4.55 | 3.6 / 5.5 | 1.00 | 0 |
-| wd:Q1218874 | Novohrad – Nograd Geopark | Hungary | State or regional park | 4.55 | 2.5 / 4.5 | 0.30 | 0 |
-| wd:Q1277657 | Hovden | Norway | Ski resort | 4.55 | 2.7 / 6.4 | 0.60 | 0 |
-| wd:Q1287859 | Mussenden Temple | United Kingdom | Landmark | 4.55 | 4.5 / - | 0.50 | 0 |
-| wd:Q131155425 | Ramon Colors National Park | Israel | National park | 4.55 | 2.5 / 4.5 | 0.30 | 1 |
-| wd:Q1313342 | Sierra Mazateca | Mexico | Nature reserve | 4.55 | 2.7 / 4.5 | 0.30 | 0 |
-| wd:Q1322836 | Doi Phu Kha National Park | Thailand | National park | 4.55 | 3.0 / 6.1 | 0.60 | 1 |
-| wd:Q1335466 | Llyn Tegid | United Kingdom | Lake | 4.55 | 3.0 / 6.1 | 0.60 | 0 |
-| wd:Q1340614 | Griffith Park | United States | Landmark | 4.55 | 4.5 / - | 0.50 | 1 |
-| wd:Q1404574 | Femundsmarka National Park | Norway | National park | 4.55 | 2.7 / 6.4 | 0.60 | 1 |
-| wd:Q140877582 | Tynwald National Park and Arboretum | Isle of Man | National park | 4.55 | 2.7 / 4.5 | 0.30 | 1 |
-| wd:Q1424460 | Ubari | Libya | City | 4.55 | 2.7 / 6.4 | 0.60 | 0 |
-| wd:Q14375 | Lake Neuchâtel | Switzerland | Lake | 4.55 | 3.0 / 6.1 | 1.00 | 0 |
-| wd:Q1500087 | Geopark Ries | Germany | State or regional park | 4.55 | 3.6 / 5.5 | 0.60 | 0 |
-| wd:Q15114 | Zurich Airport | Switzerland | Airport | 4.55 | 4.8 / 4.3 | 1.00 | 1 |
-| wd:Q1517688 | Jotapata | Israel | National park | 4.55 | 2.3 / 4.5 | 0.30 | 1 |
-| wd:Q1519989 | Thung Salaeng Luang National Park | Thailand | National park | 4.55 | 3.0 / 6.1 | 0.60 | 1 |
+| wd:Q1404704 | Nimrod Fortress | Syria | National park | 4.60 | 4.3 / 4.8 | 0.80 | 1 |
+| wd:Q156198 | Messeturm | Germany | Landmark | 4.60 | 4.1 / 5.5 | 0.80 | 0 |
+| wd:Q174645 | Walchensee | Germany | Lake | 4.60 | 4.1 / 5.5 | 0.80 | 0 |
+| wd:Q175404 | Alpsee | Germany | Lake | 4.60 | 4.1 / 5.5 | 0.80 | 0 |
+| wd:Q2066231 | Pedernales Falls State Park | United States | State or regional park | 4.60 | 3.4 / 5.3 | 0.80 | 1 |
+| wd:Q27876724 | Ilha do Cardoso State Park | Brazil | State or regional park | 4.60 | 2.7 / 5.7 | 0.80 | 0 |
+| wd:Q29641869 | Monadnock State Park | United States | State or regional park | 4.60 | 3.0 / 5.6 | 0.80 | 0 |
+| wd:Q321789 | Einstein Tower | Germany | Landmark | 4.60 | 4.1 / 5.5 | 0.80 | 0 |
+| wd:Q3350326 | Bangladesh National Zoo | Bangladesh | Zoo or garden | 4.60 | 2.7 / 5.7 | 0.80 | 1 |
+| wd:Q3367227 | Pasayten Wilderness | United States | Nature reserve | 4.60 | 3.0 / 5.6 | 0.80 | 1 |
+| wd:Q573852 | Uluburun shipwreck | Turkey | Dive site | 4.60 | 3.2 / 5.5 | 0.80 | 0 |
+| wd:Q6743398 | Malibu Creek State Park | United States | State or regional park | 4.60 | 3.0 / 5.6 | 0.80 | 1 |
+| wd:Q688353 | Ethnological Museum Berlin | Germany | Museum | 4.60 | 4.1 / 5.5 | 0.80 | 0 |
+| wd:Q702771 | Tierpark Berlin | Germany | Zoo or garden | 4.60 | 4.1 / 5.5 | 0.80 | 0 |
+| wd:Q707660 | Botanischer Garten München-Nymphenburg | Germany | Zoo or garden | 4.60 | 4.1 / 5.5 | 0.80 | 0 |
+| wd:Q708477 | Western Pomerania Lagoon Area National Park | Germany | National park | 4.60 | 4.1 / 5.5 | 0.80 | 1 |
+| wd:Q753791 | Temple of Vesta | Italy | Sacred place | 4.60 | 4.1 / 5.5 | 0.80 | 1 |
+| wd:Q1420336 | Sierra de las Nieves National Park | Spain | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q1438951 | Kosterhavet National Park | Sweden | National park | 4.59 | 3.2 / 6.0 | 1.00 | 1 |
+| wd:Q1505447 | Stora Sjöfallet National Park | Sweden | National park | 4.59 | 3.2 / 6.0 | 1.00 | 1 |
+| wd:Q15206232 | Byeonsan-bando National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q17413589 | Mudeungsan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q1744024 | Slovak National Gallery | Slovakia | Museum | 4.59 | 3.9 / 5.3 | 0.60 | 0 |
+| wd:Q20031360 | Mounts Banahaw–San Cristobal Protected Landscape | Philippines | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q264948 | Cordillera Azul National Park | Peru | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q27306451 | Taebaeksan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q2812162 | Alto Purús National Park | Peru | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q291093 | Pont Mirabeau | France | Landmark | 4.59 | 3.9 / 5.3 | 1.00 | 0 |
+| wd:Q3303191 | Gjergj Kastrioti Skënderbeu National Museum | Albania | Museum | 4.59 | 3.6 / 5.5 | 0.60 | 0 |
+| wd:Q3375188 | Chiaksan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q3376479 | Sõrve Lighthouse | Estonia | Lighthouse | 4.59 | 2.7 / 6.5 | 0.60 | 1 |
+| wd:Q38221 | Maria Cristina Falls | Philippines | Waterfall | 4.59 | 3.4 / 5.8 | 0.60 | 0 |
+| wd:Q488639 | Taeanhaean National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q494689 | Juwangsan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q5624093 | Gyeryongsan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q579632 | Sobaeksan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q587174 | Bahuaja-Sonene National Park | Peru | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q6729649 | Magaluf Beach | Spain | Beach | 4.59 | 3.6 / 5.5 | 0.60 | 0 |
+| wd:Q6904489 | Montauk Point State Park | United States | State or regional park | 4.59 | 3.4 / 5.8 | 1.00 | 0 |
+| wd:Q705557 | Art Gallery of South Australia | Australia | Museum | 4.59 | 3.2 / 6.0 | 1.00 | 0 |
+| wd:Q706301 | Wolchulsan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q770357 | Sohoton Natural Bridge National Park | Philippines | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q211516 | Võrtsjärv | Estonia | Lake | 4.59 | 3.4 / 6.5 | 0.80 | 0 |
+| wd:Q1475 | Quezon City | Philippines | City | 4.58 | 3.9 / 5.8 | 0.80 | 1 |
+| wd:Q5354093 | Eldorado Canyon State Park | United States | State or regional park | 4.58 | 3.3 / 5.4 | 0.80 | 0 |
+| wd:Q1024971 | Cabrillo National Monument | United States | Landmark | 4.57 | 3.6 / 6.1 | 0.80 | 1 |
+| wd:Q1069148 | Chelsea Physic Garden | United Kingdom | Zoo or garden | 4.57 | 3.6 / 6.1 | 0.80 | 0 |
+| wd:Q1121848 | Quoddy Head State Park | United States | State or regional park | 4.57 | 3.4 / 5.3 | 0.80 | 0 |
+| wd:Q1128074 | Yuma Territorial Prison | United States | State or regional park | 4.57 | 2.7 / 5.7 | 0.80 | 1 |
 
 ### 50 lowest-rated included places
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
+| wd:Q60527 | Episkopi Cantonment | United Kingdom | City | 0.68 | 1.4 / 0.0 | 1.00 | 1 |
+| wd:Q1635867 | Rothera Research Station | United Kingdom | City | 0.68 | 1.4 / 0.0 | 1.00 | 1 |
+| wd:Q810177 | Basiluzzo | Italy | Landmark | 1.82 | 1.8 / - | 0.50 | 1 |
+| wd:Q671263 | Inch Abbey | United Kingdom | Landmark | 2.27 | 2.3 / - | 0.30 | 1 |
+| wd:Q7606901 | Steinkjer | Norway | City | 2.39 | 1.6 / 3.2 | 0.60 | 1 |
+| wd:Q257014 | Olonkinbyen | Norway | City | 2.39 | 1.6 / 3.2 | 0.60 | 1 |
 | wd:Q1100795 | Cleveland Hopkins International Airport | United States | Airport | 2.39 | 2.0 / 2.7 | 1.00 | 1 |
+| wd:Q8030602 | Wolvesey Castle | United Kingdom | Landmark | 2.50 | 2.5 / - | 0.50 | 1 |
+| wd:Q4918900 | Mentmore Towers | United Kingdom | Landmark | 2.50 | 2.5 / - | 0.50 | 1 |
+| wd:Q486587 | Findlater Castle | United Kingdom | Landmark | 2.50 | 2.5 / - | 0.50 | 1 |
+| wd:Q1643105 | Hôtel de Beauvais | France | Landmark | 2.50 | 2.5 / - | 0.30 | 1 |
+| wd:Q1534537 | Schnals Valley | Italy | Landmark | 2.50 | 2.5 / - | 0.30 | 1 |
+| wd:Q1323635 | Petit-Pont-Cardinal-Lustiger | France | Landmark | 2.50 | 2.5 / - | 0.50 | 1 |
+| wd:Q1143701 | Cumberland Lodge | United Kingdom | Landmark | 2.50 | 2.5 / - | 0.50 | 1 |
+| wd:Q1130666 | Lambeth Bridge | United Kingdom | Landmark | 2.53 | 2.3 / 3.0 | 0.80 | 1 |
+| wd:Q68155 | Schwyz | Switzerland | City | 2.56 | 2.0 / 3.4 | 0.80 | 1 |
+| wd:Q4081677 | Aq Qaya | Ukraine | Landmark | 2.73 | 2.7 / - | 0.30 | 1 |
+| wd:Q12375138 | Skien | Norway | City | 2.84 | 1.6 / 4.1 | 0.60 | 1 |
+| wd:Q108025 | Sarpsborg | Norway | City | 2.84 | 1.6 / 4.1 | 0.60 | 1 |
+| wd:Q879819 | Moritzburg | Germany | Landmark | 2.95 | 3.0 / - | 0.30 | 1 |
+| wd:Q7969192 | Old Wardour Castle | United Kingdom | Landmark | 2.95 | 3.0 / - | 0.50 | 1 |
+| wd:Q694747 | Vienna Volksoper | Austria | Landmark | 2.95 | 3.0 / - | 0.50 | 1 |
+| wd:Q628375 | Château de Puivert | France | Landmark | 2.95 | 3.0 / - | 0.50 | 1 |
+| wd:Q513655 | Pont de la Tournelle | France | Landmark | 2.95 | 3.0 / - | 0.50 | 1 |
+| wd:Q3295796 | Lake Lanier | United States | Landmark | 2.95 | 3.0 / - | 0.50 | 1 |
+| wd:Q2628510 | Badminton House | United Kingdom | Landmark | 2.95 | 3.0 / - | 0.50 | 1 |
+| wd:Q1327827 | Pont au Change | France | Landmark | 2.95 | 3.0 / - | 0.50 | 1 |
+| wd:Q7908355 | Vadsø | Norway | City | 3.07 | 2.0 / 4.1 | 0.60 | 1 |
 | wd:Q676576 | Ronald Reagan Washington National Airport | United States | Airport | 3.07 | 2.5 / 3.6 | 1.00 | 1 |
 | wd:Q94895 | Baltimore/Washington International Thurgood Marshall Airport | United States | Airport | 3.18 | 2.7 / 3.6 | 1.00 | 1 |
+| wd:Q649329 | Ennerdale Water | United Kingdom | Landmark | 3.18 | 3.2 / - | 0.50 | 1 |
 | wd:Q512128 | Philadelphia International Airport | United States | Airport | 3.18 | 2.7 / 3.6 | 1.00 | 1 |
+| wd:Q2373648 | Santuario della Madonna del Divino Amore | Italy | Sacred place | 3.18 | 3.2 / - | 0.50 | 1 |
+| wd:Q2164413 | Veltrusy Mansion | Czech Republic | Landmark | 3.18 | 3.2 / - | 0.50 | 1 |
+| wd:Q1431801 | Fort Ricasoli | Malta | Landmark | 3.18 | 3.2 / - | 0.50 | 1 |
+| wd:Q3738335 | Hamar | Norway | City | 3.18 | 2.3 / 4.1 | 0.60 | 1 |
 | wd:Q216185 | Charing Cross | United Kingdom | Landmark | 3.32 | 2.7 / 4.3 | 0.80 | 1 |
-| wd:Q319654 | LaGuardia Airport | United States | Airport | 3.48 | 3.3 / 3.6 | 1.00 | 1 |
-| wd:Q477677 | Boryspil International Airport | Ukraine | Airport | 3.52 | 3.2 / 3.9 | 1.00 | 1 |
-| wd:Q912916 | Phoenix Sky Harbor International Airport | United States | Airport | 3.57 | 2.7 / 4.4 | 1.00 | 1 |
-| wd:Q8703 | London Gatwick Airport | United Kingdom | Airport | 3.66 | 3.5 / 3.9 | 1.00 | 1 |
-| wd:Q31683747 | Mount Sunday | New Zealand | Landmark | 3.86 | 3.9 / - | 0.50 | 1 |
-| wd:Q289972 | Geneva International Airport | Switzerland | Airport | 3.86 | 3.9 / 3.9 | 1.00 | 1 |
-| wd:Q615337 | Mount Mitchell | United States | Mountain | 4.15 | 3.0 / 6.1 | 0.80 | 1 |
-| wd:Q18013 | Sacramento | United States | City | 4.23 | 3.1 / 6.1 | 0.80 | 1 |
-| wd:Q16682903 | Oleshky Sands National Nature Park | Ukraine | National park | 4.43 | 2.7 / 6.1 | 0.60 | 1 |
-| wd:Q3885480 | Ordino | Andorra | City | 4.56 | 3.6 / 6.1 | 0.80 | 0 |
-| wd:Q918211 | Mbam Djerem National Park | Cameroon | National park | 4.57 | 3.0 / 6.2 | 0.60 | 1 |
-| wd:Q828918 | El Palmar National Park | Argentina | National park | 4.57 | 3.6 / 5.5 | 0.60 | 1 |
-| wd:Q540250 | Washington-on-the-Brazos | United States | State or regional park | 4.57 | 3.4 / 5.7 | 1.00 | 1 |
-| wd:Q4362259 | Orda Cave | Russia | Cave | 4.57 | 3.6 / 5.5 | 0.60 | 0 |
-| wd:Q384788 | Ministro Pistarini International Airport | Argentina | Airport | 4.57 | 3.4 / 5.7 | 1.00 | 0 |
-| wd:Q320015 | Pasto | Colombia | City | 4.57 | 3.0 / 6.2 | 1.00 | 1 |
-| wd:Q2580089 | Djurdjura National Park | Algeria | National park | 4.57 | 3.6 / 5.5 | 0.60 | 1 |
-| wd:Q1051476 | KV7 | Egypt | Landmark | 4.57 | 3.4 / 5.7 | 0.60 | 0 |
-| wd:Q103377 | Alexandrov | Russia | Historic site | 4.57 | 3.6 / 5.5 | 0.60 | 1 |
-| wd:Q2170687 | Rowley Shoals Marine Park | Australia | Marine protected area | 4.57 | 3.2 / 6.0 | 0.60 | 0 |
-| wd:Q12061017 | Kinzua Bridge State Park | United States | State or regional park | 4.57 | 3.5 / 5.6 | 1.00 | 0 |
-| wd:Q880724 | Blackbuck National Park | India | National park | 4.57 | 3.5 / 6.4 | 0.80 | 1 |
-| wd:Q72818 | Haiphong | Vietnam | City | 4.57 | 3.6 / 6.1 | 0.80 | 1 |
-| wd:Q6113737 | Jack London State Historic Park | United States | State or regional park | 4.57 | 2.7 / 5.7 | 0.80 | 1 |
-| wd:Q5589777 | Governors Island National Monument | United States | Landmark | 4.57 | 3.6 / 6.1 | 0.80 | 1 |
-| wd:Q4841007 | Badlands Wilderness | United States | Nature reserve | 4.57 | 1.8 / 6.2 | 0.80 | 1 |
-| wd:Q3312744 | Sea Life London Aquarium | United Kingdom | Zoo or garden | 4.57 | 3.6 / 6.1 | 0.80 | 0 |
-| wd:Q2665933 | Snowbasin | United States | Ski resort | 4.57 | 3.6 / 6.1 | 0.80 | 1 |
-| wd:Q2566990 | White River National Forest | United States | Nature reserve | 4.57 | 3.6 / 6.1 | 0.80 | 1 |
-| wd:Q21933611 | Parramatta Park | Australia | State or regional park | 4.57 | 3.2 / 5.4 | 0.80 | 0 |
-| wd:Q2170717 | Roxborough State Park | United States | State or regional park | 4.57 | 3.2 / 5.4 | 0.80 | 0 |
-| wd:Q16890300 | Chihsingtan Beach | Taiwan | Beach | 4.57 | 2.7 / 5.7 | 0.80 | 1 |
-| wd:Q156711 | Uzhhorod | Ukraine | City | 4.57 | 3.6 / 6.1 | 0.80 | 1 |
-| wd:Q1131688 | Coquihalla Canyon Provincial Park | Canada | State or regional park | 4.57 | 2.7 / 5.7 | 0.80 | 1 |
-| wd:Q1128074 | Yuma Territorial Prison | United States | State or regional park | 4.57 | 2.7 / 5.7 | 0.80 | 1 |
-| wd:Q1121848 | Quoddy Head State Park | United States | State or regional park | 4.57 | 3.4 / 5.3 | 0.80 | 0 |
-| wd:Q1069148 | Chelsea Physic Garden | United Kingdom | Zoo or garden | 4.57 | 3.6 / 6.1 | 0.80 | 0 |
-| wd:Q1024971 | Cabrillo National Monument | United States | Landmark | 4.57 | 3.6 / 6.1 | 0.80 | 1 |
-| wd:Q5354093 | Eldorado Canyon State Park | United States | State or regional park | 4.58 | 3.3 / 5.4 | 0.80 | 0 |
-| wd:Q1475 | Quezon City | Philippines | City | 4.58 | 3.9 / 5.8 | 0.80 | 1 |
-| wd:Q211516 | Võrtsjärv | Estonia | Lake | 4.59 | 3.4 / 6.5 | 0.80 | 0 |
-| wd:Q770357 | Sohoton Natural Bridge National Park | Philippines | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
-| wd:Q706301 | Wolchulsan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
-| wd:Q705557 | Art Gallery of South Australia | Australia | Museum | 4.59 | 3.2 / 6.0 | 1.00 | 0 |
-| wd:Q6904489 | Montauk Point State Park | United States | State or regional park | 4.59 | 3.4 / 5.8 | 1.00 | 0 |
+| wd:Q691283 | St John's College | United Kingdom | Landmark | 3.41 | 3.4 / - | 0.30 | 1 |
+| wd:Q3054354 | Engyō-ji Temple | Japan | Landmark | 3.41 | 3.4 / - | 0.30 | 1 |
+| wd:Q7814422 | Tollymore Forest Park | United Kingdom | Landmark | 3.41 | 3.4 / - | 0.50 | 1 |
+| wd:Q779211 | New Slains Castle | United Kingdom | Landmark | 3.41 | 3.4 / - | 0.50 | 1 |
+| wd:Q587888 | Ghost Ranch | United States | Landmark | 3.41 | 3.4 / - | 0.50 | 1 |
+| wd:Q571421 | Kunsthaus Tacheles | Germany | Landmark | 3.41 | 3.4 / - | 0.50 | 1 |
+| wd:Q2600886 | Oxford Castle | United Kingdom | Landmark | 3.41 | 3.4 / - | 0.50 | 1 |
+| wd:Q2443707 | Kedleston Hall | United Kingdom | Landmark | 3.41 | 3.4 / - | 0.50 | 1 |
+| wd:Q2351129 | Ashdown Forest | United Kingdom | Landmark | 3.41 | 3.4 / - | 0.50 | 1 |
+| wd:Q2243801 | Tjolöholm Castle | Sweden | Landmark | 3.41 | 3.4 / - | 0.50 | 1 |
+| wd:Q2241121 | Château de Fénelon | France | Landmark | 3.41 | 3.4 / - | 0.50 | 1 |
+| wd:Q2121329 | Syon House | United Kingdom | Landmark | 3.41 | 3.4 / - | 0.50 | 1 |
+| wd:Q2106892 | Powderham Castle | United Kingdom | Landmark | 3.41 | 3.4 / - | 0.50 | 1 |
 
 ### 50 places where the models differ most (claude-sonnet vs gpt-6.2 score)
 
@@ -2642,7 +2642,7 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 | wd:Q2367062 | Škocjan | Slovenia | City | 3.30 | 0.9 / 5.7 | 0.60 | 0 |
 | wd:Q2642108 | Bonaire National Marine Park | Kingdom of the Netherlands | National park | 7.30 | 4.3 / 9.1 | 0.80 | 1 |
 
-Needs review: 4019 places (examples below, highest rated first)
+Needs review: 4053 places (examples below, highest rated first)
 
 ### Needs review, 30 examples
 
@@ -2668,6 +2668,8 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q7335842 | Riscos de Momostenango | Guatemala | National park | 2.95 | 3.0 / 0.9 | 0.10 | 1 |
 | wd:Q10345017 | Serra do Aracá State Park | Brazil | State or regional park | 2.73 | 2.7 / 0.9 | 0.10 | 0 |
 | wd:Q1109041 | Manda National Park | Chad | National park | 2.73 | 2.7 / 0.9 | 0.10 | 1 |
+| wd:Q1251261 | Wah Cantonment | Pakistan | City | 2.73 | 2.7 / - | 0.10 | 0 |
+| wd:Q1273644 | Pikine | Senegal | City | 2.73 | 2.7 / - | 0.10 | 0 |
 | wd:Q132891238 | Anacaona National Park | Dominican Republic | National park | 2.73 | 2.7 / 0.9 | 0.10 | 1 |
 | wd:Q135274656 | Prehistoric Sites of the Khorramabad Valley | Iran | Historic site | 2.73 | 2.7 / 0.9 | 0.10 | 1 |
 | wd:Q139559732 | Cabo Cabrón National Park | Dominican Republic | National park | 2.73 | 2.7 / 0.9 | 0.10 | 1 |
@@ -2676,8 +2678,6 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q1564835 | HMS Hostile | Tunisia | Dive site | 2.73 | 2.7 / 0.9 | 0.10 | 0 |
 | wd:Q1588750 | Furna Feia National Park | Brazil | National park | 2.73 | 2.7 / 0.9 | 0.10 | 1 |
 | wd:Q16668926 | Sacromonte National Park | Mexico | National park | 2.73 | 2.7 / 0.9 | 0.10 | 0 |
-| wd:Q17265421 | Campos Amazônicos National Park | Brazil | National park | 2.73 | 2.7 / 0.9 | 0.10 | 1 |
-| wd:Q1764926 | Fuentes Brotantes de Tlalpan National Park | Mexico | National park | 2.73 | 2.7 / 0.9 | 0.10 | 0 |
 
 ### 30 only-new (featured now, not in old feat), highest rated
 
@@ -2696,7 +2696,6 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q819729 | Auschwitz-Birkenau State Museum | Poland | Museum | 9.32 | 9.2 / 9.4 | 1.00 | 0 |
 | wd:Q201219 | Egyptian Museum | Egypt | Museum | 9.32 | 9.1 / 9.5 | 1.00 | 0 |
 | wd:Q224124 | Van Gogh Museum | Kingdom of the Netherlands | Museum | 9.32 | 8.6 / 10.0 | 1.00 | 0 |
-| wd:Q76122 | Salar de Uyuni | Bolivia | Landmark | 9.32 | 9.3 / - | 0.50 | 0 |
 | wd:Q83425 | Saint Peter's Square | Vatican City | Landmark | 9.32 | 9.3 / - | 0.50 | 0 |
 | wd:Q2209873 | Paro Taktsang | Bhutan | Sacred place | 9.30 | 9.1 / 9.5 | 1.00 | 0 |
 | wd:Q1367398 | Lake Louise | Canada | Lake | 9.27 | 9.0 / 9.6 | 1.00 | 0 |
@@ -2711,97 +2710,98 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q683632 | Great Mosque of Djenné | Mali | Sacred place | 8.98 | 8.4 / 9.5 | 1.00 | 0 |
 | wd:Q643098 | Shah Mosque | Iran | Landmark | 8.86 | 8.6 / 9.1 | 1.00 | 0 |
 | wd:Q679590 | Mount Bromo | Indonesia | Mountain | 8.86 | 8.6 / 9.1 | 1.00 | 0 |
-| wd:Q9213 | Lumbini | Nepal | Sacred place | 8.86 | 8.2 / 9.5 | 1.00 | 0 |
 | wd:Q187635 | Qutb Minar | India | Landmark | 8.84 | 8.5 / 9.2 | 1.00 | 0 |
+| wd:Q273276 | Lake Atitlán | Guatemala | Lake | 8.84 | 8.6 / 9.0 | 1.00 | 0 |
+| wd:Q183562 | Umayyad Mosque | Syria | Sacred place | 8.82 | 8.4 / 9.2 | 1.00 | 0 |
 
 ### 30 only-old (old feat, not featured now), highest rated
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
-| wd:Q1841445 | Pelican Island National Wildlife Refuge | United States | Nature reserve | 4.55 | 2.1 / 6.0 | 0.80 | 1 |
-| wd:Q258559 | Alaska Peninsula National Wildlife Refuge | United States | Nature reserve | 4.55 | 1.9 / 6.1 | 0.80 | 1 |
-| wd:Q1817735 | Bayanaul National Park | Kazakhstan | National park | 4.55 | 4.1 / 5.0 | 0.60 | 1 |
-| wd:Q1020241 | Børgefjell National Park | Norway | National park | 4.55 | 2.7 / 6.4 | 0.60 | 1 |
-| wd:Q1076666 | Khosrov State Reserve | Armenia | Nature reserve | 4.55 | 3.4 / 5.7 | 0.60 | 1 |
-| wd:Q108907996 | Omo forest reserve | Nigeria | National park | 4.55 | 1.1 / 4.5 | 0.30 | 1 |
-| wd:Q10993300 | Seaside Regional Park | Lithuania | State or regional park | 4.55 | 2.4 / 4.5 | 0.30 | 1 |
-| wd:Q112114452 | Ulytau national park | Kazakhstan | National park | 4.55 | 2.7 / 4.5 | 0.30 | 1 |
-| wd:Q1164871 | Mutawintji National Park | Australia | National park | 4.55 | 3.4 / 5.7 | 0.60 | 1 |
-| wd:Q131155425 | Ramon Colors National Park | Israel | National park | 4.55 | 2.5 / 4.5 | 0.30 | 1 |
-| wd:Q1322836 | Doi Phu Kha National Park | Thailand | National park | 4.55 | 3.0 / 6.1 | 0.60 | 1 |
-| wd:Q1340614 | Griffith Park | United States | Landmark | 4.55 | 4.5 / - | 0.50 | 1 |
-| wd:Q1404574 | Femundsmarka National Park | Norway | National park | 4.55 | 2.7 / 6.4 | 0.60 | 1 |
-| wd:Q140877582 | Tynwald National Park and Arboretum | Isle of Man | National park | 4.55 | 2.7 / 4.5 | 0.30 | 1 |
-| wd:Q15114 | Zurich Airport | Switzerland | Airport | 4.55 | 4.8 / 4.3 | 1.00 | 1 |
-| wd:Q1517688 | Jotapata | Israel | National park | 4.55 | 2.3 / 4.5 | 0.30 | 1 |
-| wd:Q1519989 | Thung Salaeng Luang National Park | Thailand | National park | 4.55 | 3.0 / 6.1 | 0.60 | 1 |
-| wd:Q1536858 | Khao Phra Wihan National Park | Thailand | National park | 4.55 | 3.0 / 6.1 | 0.60 | 1 |
-| wd:Q15877 | Izola | Slovenia | City | 4.55 | 3.4 / 5.7 | 0.60 | 1 |
-| wd:Q1600845 | Reinheimen National Park | Norway | National park | 4.55 | 2.7 / 6.4 | 0.60 | 1 |
-| wd:Q170693 | Keflavík | Iceland | City | 4.55 | 3.2 / 5.9 | 0.60 | 1 |
-| wd:Q1740891 | San Lorenzo Marine Archipelago National Park | Mexico | National park | 4.55 | 3.2 / 4.5 | 0.30 | 1 |
-| wd:Q175708 | Doi Pha Hom Pok National Park | Thailand | National park | 4.55 | 3.0 / 6.1 | 0.60 | 1 |
-| wd:Q180078 | Kermanshah | Iran | City | 4.55 | 2.7 / 6.4 | 0.60 | 1 |
-| wd:Q180103 | Ardabil | Iran | City | 4.55 | 2.7 / 6.4 | 0.60 | 1 |
-| wd:Q181578 | Qazvin | Iran | City | 4.55 | 2.7 / 6.4 | 0.60 | 1 |
-| wd:Q185591 | Pietermaritzburg | South Africa | City | 4.55 | 3.4 / 5.7 | 0.60 | 1 |
-| wd:Q189059 | Mytilene | Greece | City | 4.55 | 3.2 / 5.9 | 0.60 | 1 |
-| wd:Q1894197 | Mount Barney National Park | Australia | National park | 4.55 | 3.3 / 5.8 | 0.60 | 1 |
-| wd:Q194316 | Suvarnabhumi Airport | Thailand | Airport | 4.55 | 5.2 / 3.9 | 1.00 | 1 |
+| wd:Q1404704 | Nimrod Fortress | Syria | National park | 4.60 | 4.3 / 4.8 | 0.80 | 1 |
+| wd:Q2066231 | Pedernales Falls State Park | United States | State or regional park | 4.60 | 3.4 / 5.3 | 0.80 | 1 |
+| wd:Q3350326 | Bangladesh National Zoo | Bangladesh | Zoo or garden | 4.60 | 2.7 / 5.7 | 0.80 | 1 |
+| wd:Q3367227 | Pasayten Wilderness | United States | Nature reserve | 4.60 | 3.0 / 5.6 | 0.80 | 1 |
+| wd:Q6743398 | Malibu Creek State Park | United States | State or regional park | 4.60 | 3.0 / 5.6 | 0.80 | 1 |
+| wd:Q708477 | Western Pomerania Lagoon Area National Park | Germany | National park | 4.60 | 4.1 / 5.5 | 0.80 | 1 |
+| wd:Q753791 | Temple of Vesta | Italy | Sacred place | 4.60 | 4.1 / 5.5 | 0.80 | 1 |
+| wd:Q1420336 | Sierra de las Nieves National Park | Spain | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q1438951 | Kosterhavet National Park | Sweden | National park | 4.59 | 3.2 / 6.0 | 1.00 | 1 |
+| wd:Q1505447 | Stora Sjöfallet National Park | Sweden | National park | 4.59 | 3.2 / 6.0 | 1.00 | 1 |
+| wd:Q15206232 | Byeonsan-bando National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q17413589 | Mudeungsan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q20031360 | Mounts Banahaw–San Cristobal Protected Landscape | Philippines | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q264948 | Cordillera Azul National Park | Peru | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q27306451 | Taebaeksan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q2812162 | Alto Purús National Park | Peru | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q3375188 | Chiaksan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q3376479 | Sõrve Lighthouse | Estonia | Lighthouse | 4.59 | 2.7 / 6.5 | 0.60 | 1 |
+| wd:Q488639 | Taeanhaean National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q494689 | Juwangsan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q5624093 | Gyeryongsan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q579632 | Sobaeksan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q587174 | Bahuaja-Sonene National Park | Peru | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q706301 | Wolchulsan National Park | South Korea | National park | 4.59 | 3.6 / 5.5 | 0.60 | 1 |
+| wd:Q770357 | Sohoton Natural Bridge National Park | Philippines | National park | 4.59 | 3.4 / 5.8 | 0.60 | 1 |
+| wd:Q1475 | Quezon City | Philippines | City | 4.58 | 3.9 / 5.8 | 0.80 | 1 |
+| wd:Q1024971 | Cabrillo National Monument | United States | Landmark | 4.57 | 3.6 / 6.1 | 0.80 | 1 |
+| wd:Q1128074 | Yuma Territorial Prison | United States | State or regional park | 4.57 | 2.7 / 5.7 | 0.80 | 1 |
+| wd:Q1131688 | Coquihalla Canyon Provincial Park | Canada | State or regional park | 4.57 | 2.7 / 5.7 | 0.80 | 1 |
+| wd:Q16890300 | Chihsingtan Beach | Taiwan | Beach | 4.57 | 2.7 / 5.7 | 0.80 | 1 |
 
 ## Preset `superseded-quota-7500`
 
 Config: `{"applyOverrides": true, "calibration": {"minCategoryN": 30, "mode": "none"}, "confWeights": {"1": 0.2, "2": 0.6, "3": 1.0}, "fWeight": 0.1, "needsReview": {"enabled": true}, "note": "SUPERSEDED: earlier variant with hard quotas (2 per country, 5 per category); kept only for comparison", "ratingWeights": {"rc": 0.25, "rcc": 0.15, "rg": 0.35, "rgc": 0.25}, "selection": {"minPerCategory": 5, "minPerCountry": 2, "targetCount": 7500, "threshold": null}, "sentinel": {"mode": "exclude", "models": ["gpt-6.2"], "rg": 1.0, "rgc": 1.5}, "superseded": true, "unknown": {"maxConf": 1, "zeroWeightIfOtherKnows": true}}`
 
-- Threshold on ai_rating: 4.97
-- Featured total: **7524** (by score 7506, added by minimum guarantees 3, forced in by overrides 15, forced out 0)
-- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 7277
-- Needs review (no model knows the place; never featured by score): 4019
-- Target 7500, real count by score 7506 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
+- Threshold on ai_rating: 5.01
+- Featured total: **7634** (by score 7482, added by minimum guarantees 3, forced in by overrides 149, forced out 0)
+- Decided by one model only (the other model does not know the place, so it has weight 0 and no penalty): 8081
+- Needs review (no model knows the place; never featured by score): 4053
+- Target 7500, real count by score 7482 (tie groups are taken whole). Tie groups at the cut-off (score rounded to 2 decimals; included = in the set):
 
 | score | group size | cumulative count | included |
 |---|---|---|---|
-| 5.0 | 42 | 7443 | yes |
-| 4.99 | 23 | 7466 | yes |
-| 4.98 | 23 | 7489 | yes |
-| 4.97 | 17 | 7506 | yes |
-| 4.96 | 8 | 7514 | no |
-| 4.95 | 23 | 7537 | no |
-| 4.94 | 32 | 7569 | no |
+| 5.04 | 10 | 7407 | yes |
+| 5.03 | 28 | 7435 | yes |
+| 5.02 | 31 | 7466 | yes |
+| 5.01 | 16 | 7482 | yes |
+| 5.0 | 42 | 7524 | no |
+| 4.99 | 23 | 7547 | no |
+| 4.98 | 23 | 7570 | no |
 
 
-- Information only: UNESCO places 1100, left out by this preset 139; named-art places 50, left out by score alone (before overrides) 15, left out finally 0
-- Overlap with old feat (information only): old 8579; both 4835; only new 2689; only old 3744
+- Information only: UNESCO places 1099, left out by this preset 139; named-art places 184, left out by score alone (before overrides) 149, left out finally 0
+- Overlap with old feat (information only): old 8954; both 4967; only new 2667; only old 3987
 
 ### Featured per country: 25 largest countries by total places
 
 | country | featured / total | share |
 |---|---|---|
-| United States | 775 / 4777 | 16% |
-| Canada | 261 / 1684 | 15% |
-| Australia | 214 / 1158 | 18% |
-| People's Republic of China | 236 / 584 | 40% |
-| Italy | 266 / 515 | 52% |
-| France | 312 / 501 | 62% |
-| Spain | 210 / 433 | 48% |
-| Russia | 157 / 418 | 38% |
-| United Kingdom | 221 / 377 | 59% |
-| India | 213 / 372 | 57% |
-| Brazil | 153 / 362 | 42% |
-| Germany | 191 / 349 | 55% |
-| Japan | 164 / 323 | 51% |
-| Turkey | 127 / 281 | 45% |
+| United States | 803 / 4878 | 16% |
+| Canada | 261 / 1693 | 15% |
+| Australia | 209 / 1159 | 18% |
+| People's Republic of China | 227 / 617 | 37% |
+| Italy | 275 / 539 | 51% |
+| France | 328 / 529 | 62% |
+| Spain | 214 / 443 | 48% |
+| India | 213 / 441 | 48% |
+| Brazil | 153 / 426 | 36% |
+| Russia | 151 / 424 | 36% |
+| United Kingdom | 267 / 404 | 66% |
+| Germany | 209 / 387 | 54% |
+| Japan | 164 / 360 | 46% |
+| Turkey | 125 / 284 | 44% |
 | Thailand | 74 / 262 | 28% |
-| Slovenia | 38 / 240 | 16% |
-| Mexico | 111 / 187 | 59% |
-| Greece | 116 / 173 | 67% |
-| Ukraine | 72 / 171 | 42% |
-| Indonesia | 61 / 165 | 37% |
-| Norway | 71 / 163 | 44% |
-| Philippines | 44 / 150 | 29% |
-| Sweden | 53 / 146 | 36% |
-| Iran | 67 / 138 | 49% |
-| Israel | 56 / 134 | 42% |
+| Slovenia | 38 / 242 | 16% |
+| Mexico | 112 / 200 | 56% |
+| Ukraine | 73 / 197 | 37% |
+| Greece | 116 / 187 | 62% |
+| Indonesia | 56 / 173 | 32% |
+| Philippines | 43 / 173 | 25% |
+| Norway | 79 / 170 | 46% |
+| Switzerland | 65 / 155 | 42% |
+| Sweden | 49 / 152 | 32% |
+| Austria | 81 / 141 | 57% |
 
 ### Featured per country: bottom 25 by share (countries with at least 20 places)
 
@@ -2810,28 +2810,28 @@ Config: `{"applyOverrides": true, "calibration": {"minCategoryN": 30, "mode": "n
 | Liberia | 3 / 23 | 13% |
 | Papua New Guinea | 3 / 23 | 13% |
 | Maldives | 3 / 22 | 14% |
-| Canada | 261 / 1684 | 15% |
-| Slovenia | 38 / 240 | 16% |
-| United States | 775 / 4777 | 16% |
-| North Macedonia | 17 / 98 | 17% |
+| Canada | 261 / 1693 | 15% |
+| Slovenia | 38 / 242 | 16% |
+| North Macedonia | 16 / 99 | 16% |
+| United States | 803 / 4878 | 16% |
 | Chad | 6 / 34 | 18% |
 | Central African Republic | 5 / 28 | 18% |
+| Australia | 209 / 1159 | 18% |
 | Algeria | 15 / 83 | 18% |
-| Australia | 214 / 1158 | 18% |
-| Moldova | 9 / 44 | 20% |
+| Moldova | 9 / 46 | 20% |
+| Angola | 8 / 39 | 21% |
 | Latvia | 20 / 96 | 21% |
-| Democratic Republic of the Congo | 19 / 88 | 22% |
-| Angola | 8 / 37 | 22% |
-| Lithuania | 24 / 109 | 22% |
-| Azerbaijan | 26 / 108 | 24% |
+| Democratic Republic of the Congo | 19 / 90 | 21% |
+| Lithuania | 24 / 112 | 21% |
+| Philippines | 43 / 173 | 25% |
 | South Sudan | 5 / 20 | 25% |
+| Azerbaijan | 28 / 110 | 25% |
 | Afghanistan | 12 / 45 | 27% |
 | Libya | 9 / 33 | 27% |
 | Paraguay | 8 / 29 | 28% |
 | Thailand | 74 / 262 | 28% |
-| Philippines | 44 / 150 | 29% |
-| Peru | 34 / 110 | 31% |
-| Dominican Republic | 15 / 47 | 32% |
+| Peru | 33 / 111 | 30% |
+| Nigeria | 22 / 73 | 30% |
 
 Country with zero featured (check manually, nothing is raised automatically): 0
 
@@ -2839,26 +2839,26 @@ Country with zero featured (check manually, nothing is raised automatically): 0
 
 | category | featured / total | share |
 |---|---|---|
-| State or regional park | 544 / 5988 | 9% |
-| City | 977 / 3769 | 26% |
-| National park | 1388 / 3333 | 42% |
-| Nature reserve | 337 / 1165 | 29% |
-| Landmark | 727 / 1106 | 66% |
-| Historic site | 703 / 853 | 82% |
-| Museum | 526 / 729 | 72% |
-| Lake | 278 / 539 | 52% |
-| Waterfall | 216 / 421 | 51% |
-| Sacred place | 378 / 405 | 93% |
-| Beach | 143 / 289 | 49% |
+| State or regional park | 533 / 5988 | 9% |
+| City | 1004 / 4276 | 23% |
+| National park | 1362 / 3333 | 41% |
+| Nature reserve | 331 / 1165 | 28% |
+| Landmark | 838 / 1109 | 76% |
+| Museum | 560 / 1015 | 55% |
+| Historic site | 701 / 851 | 82% |
+| Lake | 274 / 540 | 51% |
+| Waterfall | 214 / 421 | 51% |
+| Sacred place | 383 / 404 | 95% |
+| Beach | 142 / 289 | 49% |
 | Ski resort | 137 / 244 | 56% |
-| Airport | 98 / 243 | 40% |
-| Mountain | 214 / 238 | 90% |
-| Zoo or garden | 156 / 237 | 66% |
-| Capital | 204 / 206 | 99% |
+| Airport | 92 / 243 | 38% |
+| Mountain | 212 / 242 | 88% |
+| Zoo or garden | 154 / 239 | 64% |
+| Capital | 202 / 206 | 98% |
 | Castle | 179 / 185 | 97% |
 | Marine protected area | 61 / 176 | 35% |
-| Cave | 109 / 169 | 64% |
-| Entertainment park | 113 / 156 | 72% |
+| Cave | 107 / 169 | 63% |
+| Entertainment park | 112 / 156 | 72% |
 | Dive site | 14 / 100 | 14% |
 | Lighthouse | 22 / 56 | 39% |
 
@@ -2868,10 +2868,10 @@ Category with zero featured (check manually, nothing is raised automatically): 0
 
 | kind | featured / total | share |
 |---|---|---|
-| landmark | 5151 / 9815 | 52% |
-| regional | 544 / 5988 | 9% |
-| national | 1370 / 3306 | 41% |
-| protected | 459 / 1498 | 31% |
+| landmark | 5305 / 10615 | 50% |
+| regional | 533 / 5988 | 9% |
+| national | 1344 / 3306 | 41% |
+| protected | 452 / 1498 | 30% |
 
 Kind with zero featured (check manually, nothing is raised automatically): 0
 
@@ -2880,110 +2880,110 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
 | wd:Q29760169 | Fundy Provincial Park | Canada | State or regional park | 5.73 | 5.7 / 1.1 | 0.10 | 0 |
-| wd:Q175404 | Alpsee | Germany | Lake | 4.96 | 4.5 / 5.8 | 0.80 | 0 |
-| wd:Q321789 | Einstein Tower | Germany | Landmark | 4.96 | 4.5 / 5.8 | 0.80 | 0 |
-| wd:Q688353 | Ethnological Museum Berlin | Germany | Museum | 4.96 | 4.5 / 5.8 | 0.80 | 0 |
-| wd:Q384565 | Alappuzha Beach | India | Beach | 4.96 | 3.4 / 6.5 | 0.60 | 0 |
-| wd:Q44217 | San Salvador de Jujuy | Argentina | City | 4.96 | 3.2 / 6.0 | 0.80 | 0 |
-| wd:Q5523621 | Garner State Park | United States | State or regional park | 4.96 | 3.2 / 6.0 | 0.80 | 1 |
-| wd:Q4068420 | Araguaia National Park | Brazil | National park | 4.96 | 3.6 / 6.3 | 0.60 | 1 |
-| wd:Q6698805 | Ludington State Park | United States | State or regional park | 4.96 | 3.3 / 5.9 | 0.80 | 0 |
-| wd:Q1335466 | Llyn Tegid | United Kingdom | Lake | 4.95 | 3.6 / 6.3 | 0.60 | 0 |
-| wd:Q167862 | Taforalt Cave | Morocco | Cave | 4.95 | 3.4 / 6.5 | 0.60 | 0 |
-| wd:Q1894197 | Mount Barney National Park | Australia | National park | 4.95 | 3.9 / 6.0 | 0.60 | 1 |
-| wd:Q6025863 | Karatepe-Aslantaş National Park | Turkey | National park | 4.95 | 3.6 / 6.3 | 0.60 | 1 |
-| wd:Q998997 | Mónsul Beach | Spain | Beach | 4.95 | 4.0 / 5.9 | 0.60 | 0 |
-| wd:Q1194336 | Field of Mars | Russia | Landmark | 4.95 | 4.2 / 5.7 | 0.60 | 0 |
-| wd:Q1577987 | Polytechnical Museum in Moscow | Russia | Museum | 4.95 | 4.2 / 5.7 | 0.60 | 0 |
-| wd:Q1810964 | Walpole-Nornalup National Park | Australia | National park | 4.95 | 4.4 / 5.5 | 1.00 | 1 |
-| wd:Q1979112 | Blue Mosque | Armenia | Sacred place | 4.95 | 4.3 / 5.6 | 1.00 | 1 |
-| wd:Q2548788 | Terem Palace | Russia | Landmark | 4.95 | 4.2 / 5.7 | 0.60 | 0 |
-| wd:Q461190 | Padre Island National Seashore | United States | National park | 4.95 | 4.3 / 5.6 | 1.00 | 1 |
-| wd:Q559807 | Kubinka Tank Museum | Russia | Museum | 4.95 | 4.2 / 5.7 | 0.60 | 0 |
-| wd:Q676093 | Tauride Palace | Russia | Landmark | 4.95 | 4.2 / 5.7 | 0.60 | 0 |
-| wd:Q787298 | Deux Balés National Park | Burkina Faso | National park | 4.95 | 3.4 / 6.5 | 0.60 | 1 |
-| wd:Q139743355 | Tessellated Pavement State Reserve | Australia | State or regional park | 4.95 | 3.2 / 6.0 | 0.80 | 0 |
-| wd:Q1866643 | Lizard Lighthouse | United Kingdom | Lighthouse | 4.95 | 4.2 / 6.3 | 0.80 | 0 |
-| wd:Q192369 | Lake İznik | Turkey | Lake | 4.95 | 4.2 / 6.3 | 0.80 | 0 |
-| wd:Q192680 | New York Times Building | United States | Landmark | 4.95 | 4.2 / 6.3 | 0.80 | 1 |
-| wd:Q503301 | Salton Sea | United States | Lake | 4.95 | 4.2 / 6.3 | 0.80 | 0 |
-| wd:Q546221 | Trump International Hotel and Tower | United States | Landmark | 4.95 | 4.2 / 6.3 | 0.80 | 1 |
-| wd:Q5135680 | Cloud Peak Wilderness | United States | Nature reserve | 4.95 | 2.7 / 6.3 | 0.80 | 0 |
-| wd:Q214248 | Benguela | Angola | City | 4.95 | 3.8 / 5.6 | 0.80 | 0 |
-| wd:Q3162686 | Manor d'Eyrignac Gardens | France | Zoo or garden | 4.95 | 4.7 / 5.3 | 0.80 | 0 |
-| wd:Q4393351 | Repetek Biosphere State Reserve | Turkmenistan | Nature reserve | 4.94 | 3.6 / 6.3 | 0.60 | 0 |
-| wd:Q620407 | Wigry National Park | Poland | National park | 4.94 | 4.0 / 5.9 | 0.60 | 1 |
-| wd:Q849786 | Trajan's Bridge | Romania | Landmark | 4.94 | 4.0 / 5.9 | 0.60 | 0 |
-| wd:Q12062240 | Muzhappilangad Beach | India | Beach | 4.94 | 3.3 / 6.5 | 0.60 | 0 |
-| wd:Q14375 | Lake Neuchâtel | Switzerland | Lake | 4.94 | 3.6 / 6.3 | 1.00 | 0 |
-| wd:Q1517567 | Taka Bone Rate National Park | Indonesia | National park | 4.94 | 3.3 / 6.5 | 0.60 | 1 |
-| wd:Q1702815 | Weerribben-Wieden National Park | Kingdom of the Netherlands | National park | 4.94 | 3.3 / 6.5 | 0.60 | 1 |
-| wd:Q2580424 | Creswell Crags | United Kingdom | Cave | 4.94 | 3.6 / 6.3 | 0.60 | 0 |
-| wd:Q2669590 | Portugal dos Pequenitos | Portugal | Entertainment park | 4.94 | 4.4 / 5.9 | 0.80 | 0 |
-| wd:Q744001 | Tarxien | Malta | City | 4.94 | 3.3 / 6.5 | 0.60 | 0 |
-| wd:Q24953273 | Amvrakikos Wetlands National Park | Greece | National park | 4.94 | 3.7 / 6.2 | 0.60 | 0 |
-| wd:Q6799898 | Sierra del Lacandón | Guatemala | National park | 4.94 | 3.7 / 6.2 | 0.60 | 1 |
-| wd:Q935991 | Idaean Cave | Greece | Cave | 4.94 | 3.7 / 6.2 | 0.60 | 0 |
-| wd:Q1500087 | Geopark Ries | Germany | State or regional park | 4.94 | 4.1 / 5.8 | 0.60 | 0 |
-| wd:Q1970642 | Siebengebirge Nature Park | Germany | State or regional park | 4.94 | 4.1 / 5.8 | 0.60 | 0 |
-| wd:Q278616 | Thuringian Forest Nature Park | Germany | State or regional park | 4.94 | 4.1 / 5.8 | 0.60 | 0 |
-| wd:Q314045 | Spreepark | Germany | Entertainment park | 4.94 | 4.1 / 5.8 | 0.60 | 0 |
-| wd:Q1121835 | Wouda pumping station | Kingdom of the Netherlands | Historic site | 4.94 | 4.0 / 6.5 | 0.80 | 1 |
+| wd:Q1494110 | Gardens of Stone National Park | Australia | National park | 5.00 | 3.9 / 6.1 | 0.60 | 1 |
+| wd:Q210365 | Beihai | People's Republic of China | City | 5.00 | 4.1 / 5.9 | 0.60 | 0 |
+| wd:Q2104482 | Porongurup National Park | Australia | National park | 5.00 | 3.8 / 6.2 | 0.60 | 1 |
+| wd:Q216077 | Jiujiang | People's Republic of China | City | 5.00 | 4.1 / 5.9 | 0.60 | 0 |
+| wd:Q324293 | Anyang | People's Republic of China | City | 5.00 | 4.1 / 5.9 | 0.60 | 0 |
+| wd:Q382121 | Zifeng Tower | People's Republic of China | Landmark | 5.00 | 4.2 / 5.8 | 0.60 | 0 |
+| wd:Q533157 | Tianshui | People's Republic of China | City | 5.00 | 4.1 / 5.9 | 0.60 | 0 |
+| wd:Q571033 | Hulunbuir | People's Republic of China | City | 5.00 | 4.1 / 5.9 | 0.60 | 0 |
+| wd:Q58560 | Qinhuangdao | People's Republic of China | City | 5.00 | 4.1 / 5.9 | 0.60 | 0 |
+| wd:Q59227 | Chaozhou | People's Republic of China | City | 5.00 | 4.1 / 5.9 | 0.60 | 0 |
+| wd:Q83640 | Dian Lake | People's Republic of China | Lake | 5.00 | 4.2 / 5.8 | 0.60 | 0 |
+| wd:Q894 | Samara | Russia | City | 5.00 | 4.2 / 5.8 | 0.60 | 1 |
+| wd:Q908 | Rostov-on-Don | Russia | City | 5.00 | 4.2 / 5.8 | 0.60 | 1 |
+| wd:Q278667 | Rajiv Gandhi International Airport | India | Airport | 5.00 | 4.7 / 5.3 | 1.00 | 0 |
+| wd:Q821557 | Nice Côte d'Azur Airport | France | Airport | 5.00 | 5.2 / 4.8 | 1.00 | 1 |
+| wd:Q1754183 | Skuleskogen National Park | Sweden | National park | 5.00 | 3.7 / 6.3 | 1.00 | 1 |
+| wd:Q7971803 | Washington Crossing State Park | United States | State or regional park | 5.00 | 3.1 / 6.1 | 0.80 | 0 |
+| wd:Q1142817 | Mount Narodnaya | Russia | Mountain | 5.00 | 4.3 / 5.7 | 0.60 | 0 |
+| wd:Q492760 | Movile Cave | Romania | Cave | 5.00 | 4.1 / 5.9 | 0.60 | 0 |
+| wd:Q6729649 | Magaluf Beach | Spain | Beach | 5.00 | 4.1 / 5.9 | 0.60 | 0 |
+| wd:Q713310 | Hualien City | Taiwan | City | 5.00 | 3.5 / 6.5 | 1.00 | 1 |
+| wd:Q1034435 | Cape Henlopen State Park | United States | State or regional park | 5.00 | 3.7 / 6.3 | 0.60 | 1 |
+| wd:Q1034453 | Cape Lookout State Park | United States | State or regional park | 5.00 | 3.7 / 6.3 | 0.60 | 0 |
+| wd:Q1050851 | Cathedral Caverns State Park | United States | State or regional park | 5.00 | 3.7 / 6.3 | 0.60 | 1 |
+| wd:Q1156679 | Saikai National Park | Japan | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q1350009 | H'Art Museum | Kingdom of the Netherlands | Museum | 5.00 | 3.5 / 6.5 | 0.60 | 0 |
+| wd:Q1577229 | Sør-Spitsbergen National Park | Norway | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q1681449 | Jamkaran Mosque | Iran | Landmark | 5.00 | 3.5 / 6.5 | 0.60 | 0 |
+| wd:Q1737898 | Keibul Lamjao National Park | India | National park | 5.00 | 3.3 / 6.7 | 1.00 | 1 |
+| wd:Q20095570 | Myōkō-Togakushi Renzan National Park | Japan | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q2568630 | Sint Eustatius National Marine Park | Kingdom of the Netherlands | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q271000 | Bouaké | Ivory Coast | City | 5.00 | 4.0 / 6.0 | 0.60 | 0 |
+| wd:Q3400914 | Gunung Merapi National Park | Indonesia | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q37934777 | Cape Blanco State Park | United States | State or regional park | 5.00 | 3.7 / 6.3 | 0.60 | 0 |
+| wd:Q5182899 | Crawford Notch State Park | United States | State or regional park | 5.00 | 3.7 / 6.3 | 0.60 | 0 |
+| wd:Q7446357 | Gunung Ledang National Park | Malaysia | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q1476823 | Tuzigoot National Monument | United States | Landmark | 5.00 | 3.3 / 6.7 | 1.00 | 1 |
+| wd:Q11025 | Semarang | Indonesia | City | 5.00 | 4.1 / 6.5 | 0.80 | 0 |
+| wd:Q41843 | Beersheba | Israel | City | 5.00 | 4.1 / 6.5 | 0.80 | 1 |
+| wd:Q5779 | Banda Aceh | Indonesia | City | 5.00 | 4.1 / 6.5 | 0.80 | 0 |
+| wd:Q671475 | Logan International Airport | United States | Airport | 5.00 | 4.2 / 5.8 | 1.00 | 1 |
+| wd:Q853886 | Harry Reid International Airport | United States | Airport | 5.00 | 4.2 / 5.8 | 1.00 | 1 |
+| wd:Q610955 | Valley of Narcissi | Ukraine | Nature reserve | 4.99 | 4.2 / 6.3 | 0.80 | 0 |
+| wd:Q877319 | Lake Itasca | United States | Lake | 4.99 | 4.2 / 6.3 | 0.80 | 0 |
+| wd:Q21933611 | Parramatta Park | Australia | State or regional park | 4.99 | 3.6 / 5.8 | 0.80 | 0 |
+| wd:Q171617 | Campinas | Brazil | City | 4.99 | 3.2 / 6.8 | 1.00 | 1 |
+| wd:Q26345 | Kalmar | Sweden | City | 4.99 | 3.9 / 6.1 | 1.00 | 1 |
+| wd:Q59095 | Zhuhai | People's Republic of China | City | 4.99 | 4.2 / 5.8 | 0.60 | 1 |
+| wd:Q157032 | Prilep | North Macedonia | City | 4.99 | 3.4 / 6.5 | 0.60 | 1 |
 
 ### 50 lowest-rated included places
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
+| wd:Q60527 | Episkopi Cantonment | United Kingdom | City | 0.83 | 1.7 / 0.0 | 1.00 | 1 |
+| wd:Q1635867 | Rothera Research Station | United Kingdom | City | 0.83 | 1.7 / 0.0 | 1.00 | 1 |
+| wd:Q810177 | Basiluzzo | Italy | Landmark | 2.00 | 2.0 / - | 0.50 | 1 |
+| wd:Q671263 | Inch Abbey | United Kingdom | Landmark | 2.48 | 2.5 / - | 0.30 | 1 |
+| wd:Q7606901 | Steinkjer | Norway | City | 2.59 | 1.7 / 3.5 | 0.60 | 1 |
+| wd:Q257014 | Olonkinbyen | Norway | City | 2.59 | 1.7 / 3.5 | 0.60 | 1 |
+| wd:Q8030602 | Wolvesey Castle | United Kingdom | Landmark | 2.75 | 2.7 / - | 0.50 | 1 |
+| wd:Q4918900 | Mentmore Towers | United Kingdom | Landmark | 2.75 | 2.7 / - | 0.50 | 1 |
+| wd:Q486587 | Findlater Castle | United Kingdom | Landmark | 2.75 | 2.7 / - | 0.50 | 1 |
+| wd:Q1643105 | Hôtel de Beauvais | France | Landmark | 2.75 | 2.7 / - | 0.30 | 1 |
+| wd:Q1534537 | Schnals Valley | Italy | Landmark | 2.75 | 2.7 / - | 0.30 | 1 |
+| wd:Q1323635 | Petit-Pont-Cardinal-Lustiger | France | Landmark | 2.75 | 2.7 / - | 0.50 | 1 |
+| wd:Q1143701 | Cumberland Lodge | United Kingdom | Landmark | 2.75 | 2.7 / - | 0.50 | 1 |
+| wd:Q1130666 | Lambeth Bridge | United Kingdom | Landmark | 2.77 | 2.5 / 3.2 | 0.80 | 1 |
+| wd:Q68155 | Schwyz | Switzerland | City | 2.84 | 2.4 / 3.6 | 0.80 | 1 |
+| wd:Q4081677 | Aq Qaya | Ukraine | Landmark | 2.93 | 2.9 / - | 0.30 | 1 |
+| wd:Q12375138 | Skien | Norway | City | 3.08 | 1.8 / 4.4 | 0.60 | 1 |
+| wd:Q108025 | Sarpsborg | Norway | City | 3.08 | 1.8 / 4.4 | 0.60 | 1 |
 | wd:Q1220518 | Diego Martin | Trinidad and Tobago | City | 3.16 | 2.2 / 4.1 | 0.60 | 0 |
+| wd:Q879819 | Moritzburg | Germany | Landmark | 3.20 | 3.2 / - | 0.30 | 1 |
+| wd:Q7969192 | Old Wardour Castle | United Kingdom | Landmark | 3.20 | 3.2 / - | 0.50 | 1 |
+| wd:Q513655 | Pont de la Tournelle | France | Landmark | 3.20 | 3.2 / - | 0.50 | 1 |
+| wd:Q3295796 | Lake Lanier | United States | Landmark | 3.20 | 3.2 / - | 0.50 | 1 |
+| wd:Q2628510 | Badminton House | United Kingdom | Landmark | 3.20 | 3.2 / - | 0.50 | 1 |
+| wd:Q1327827 | Pont au Change | France | Landmark | 3.20 | 3.2 / - | 0.50 | 1 |
 | wd:Q1100795 | Cleveland Hopkins International Airport | United States | Airport | 3.25 | 3.0 / 3.5 | 1.00 | 1 |
-| wd:Q216185 | Charing Cross | United Kingdom | Landmark | 3.68 | 3.2 / 4.5 | 0.80 | 1 |
-| wd:Q31683747 | Mount Sunday | New Zealand | Landmark | 4.02 | 4.0 / - | 0.50 | 1 |
-| wd:Q3267362 | Hillsborough | Grenada | City | 4.08 | 2.0 / 6.2 | 0.60 | 0 |
-| wd:Q676576 | Ronald Reagan Washington National Airport | United States | Airport | 4.22 | 3.7 / 4.7 | 1.00 | 1 |
-| wd:Q94895 | Baltimore/Washington International Thurgood Marshall Airport | United States | Airport | 4.34 | 3.9 / 4.7 | 1.00 | 1 |
-| wd:Q512128 | Philadelphia International Airport | United States | Airport | 4.34 | 3.9 / 4.7 | 1.00 | 1 |
-| wd:Q18013 | Sacramento | United States | City | 4.43 | 3.3 / 6.3 | 0.80 | 1 |
-| wd:Q615337 | Mount Mitchell | United States | Mountain | 4.45 | 3.4 / 6.3 | 0.80 | 1 |
-| wd:Q140877582 | Tynwald National Park and Arboretum | Isle of Man | National park | 4.55 | 2.8 / 4.5 | 0.30 | 1 |
-| wd:Q477677 | Boryspil International Airport | Ukraine | Airport | 4.58 | 4.5 / 4.7 | 1.00 | 1 |
-| wd:Q8703 | London Gatwick Airport | United Kingdom | Airport | 4.60 | 4.5 / 4.7 | 1.00 | 1 |
-| wd:Q319654 | LaGuardia Airport | United States | Airport | 4.63 | 4.5 / 4.7 | 1.00 | 1 |
-| wd:Q156711 | Uzhhorod | Ukraine | City | 4.84 | 4.0 / 6.3 | 0.80 | 1 |
-| wd:Q16682903 | Oleshky Sands National Nature Park | Ukraine | National park | 4.84 | 3.4 / 6.3 | 0.60 | 1 |
-| wd:Q289972 | Geneva International Airport | Switzerland | Airport | 4.86 | 4.9 / 4.9 | 1.00 | 1 |
-| wd:Q912916 | Phoenix Sky Harbor International Airport | United States | Airport | 4.87 | 3.9 / 5.8 | 1.00 | 1 |
-| wd:Q179431 | Road Town | United Kingdom | City | 4.97 | 2.7 / 7.2 | 1.00 | 1 |
-| wd:Q839630 | Koryaksky | Russia | Mountain | 4.97 | 4.2 / 5.7 | 0.60 | 0 |
-| wd:Q738716 | Kenozero National Park | Russia | National park | 4.97 | 4.2 / 5.7 | 0.60 | 1 |
-| wd:Q3888315 | Pribaikalsky National Park | Russia | National park | 4.97 | 4.2 / 5.7 | 0.60 | 1 |
-| wd:Q14711842 | Mount Timpanogos Wilderness | United States | Nature reserve | 4.97 | 2.6 / 6.4 | 0.80 | 1 |
-| wd:Q3043 | Belmopan | Belize | Capital | 4.97 | 3.0 / 7.0 | 1.00 | 1 |
-| wd:Q893407 | Border Ranges National Park | Australia | National park | 4.97 | 3.7 / 6.3 | 0.60 | 1 |
-| wd:Q85787055 | Five-country Biosphere Reserve Mura-Drava-Danube | Austria | Nature reserve | 4.97 | 3.9 / 6.0 | 0.60 | 1 |
-| wd:Q702726 | Jewish Museum | Kingdom of the Netherlands | Museum | 4.97 | 4.0 / 6.5 | 0.80 | 0 |
-| wd:Q1010032 | Bunya Mountains National Park | Australia | National park | 4.97 | 3.2 / 6.0 | 0.80 | 1 |
-| wd:Q1236908 | Gizo | Solomon Islands | City | 4.97 | 4.0 / 5.9 | 0.60 | 0 |
-| wd:Q7450805 | Senkelle Swayne's Hartebeest Sanctuary | Ethiopia | National park | 4.97 | 2.7 / 5.0 | 0.30 | 1 |
-| wd:Q828918 | El Palmar National Park | Argentina | National park | 4.97 | 4.1 / 5.8 | 0.60 | 1 |
-| wd:Q1190657 | Museo Poldi Pezzoli | Italy | Museum | 4.97 | 4.2 / 6.2 | 0.80 | 0 |
-| wd:Q2509245 | Giza Zoo | Egypt | Zoo or garden | 4.97 | 4.1 / 5.5 | 0.80 | 0 |
-| wd:Q466835 | Washington Dulles International Airport | United States | Airport | 4.97 | 4.2 / 5.8 | 1.00 | 1 |
-| wd:Q319104 | Röthbach Waterfall | Germany | Waterfall | 4.97 | 4.1 / 5.8 | 0.60 | 0 |
-| wd:Q42751 | Palikir | Federated States of Micronesia | Capital | 4.98 | 2.9 / 6.2 | 0.80 | 0 |
-| wd:Q24953272 | Dadia-Lefkimi-Soufli Forest National Park | Greece | National park | 4.98 | 3.8 / 6.2 | 0.60 | 1 |
-| wd:Q662173 | Mabira Forest | Uganda | Nature reserve | 4.98 | 3.7 / 6.3 | 0.60 | 0 |
-| wd:Q6399178 | Khakaborazi National Park | Myanmar | National park | 4.98 | 3.4 / 6.5 | 0.60 | 1 |
-| wd:Q5681288 | Hateg Country Dinosaur Geopark | Romania | State or regional park | 4.98 | 4.0 / 5.9 | 0.60 | 0 |
-| wd:Q5453179 | First Landing State Park | United States | State or regional park | 4.98 | 3.6 / 5.8 | 0.80 | 1 |
-| wd:Q44564 | Charleston | United States | City | 4.98 | 2.4 / 7.6 | 1.00 | 1 |
-| wd:Q2469996 | Domogled-Valea Cernei National Park | Romania | National park | 4.98 | 4.0 / 5.9 | 0.60 | 1 |
-| wd:Q223499 | Stockholm Arlanda Airport | Sweden | Airport | 4.98 | 5.0 / 5.0 | 1.00 | 0 |
-| wd:Q116341 | Korçë | Albania | City | 4.98 | 4.5 / 5.5 | 1.00 | 1 |
-| wd:Q691480 | Brière Regional Natural Park | France | State or regional park | 4.98 | 4.1 / 5.5 | 0.80 | 0 |
-| wd:Q583184 | Antsirabe | Madagascar | City | 4.98 | 3.4 / 6.5 | 0.60 | 1 |
-| wd:Q568666 | Arnold Arboretum | United States | Zoo or garden | 4.98 | 4.2 / 6.3 | 0.80 | 1 |
-| wd:Q7284715 | Rainbow Springs State Park | United States | State or regional park | 4.98 | 3.0 / 6.2 | 0.80 | 0 |
-| wd:Q771612 | Aulavik National Park | Canada | National park | 4.98 | 3.7 / 6.2 | 0.60 | 1 |
+| wd:Q694747 | Vienna Volksoper | Austria | Landmark | 3.27 | 3.3 / - | 0.50 | 1 |
+| wd:Q628375 | Château de Puivert | France | Landmark | 3.27 | 3.3 / - | 0.50 | 1 |
+| wd:Q7908355 | Vadsø | Norway | City | 3.27 | 2.2 / 4.4 | 0.60 | 1 |
+| wd:Q649329 | Ennerdale Water | United Kingdom | Landmark | 3.39 | 3.4 / - | 0.50 | 1 |
+| wd:Q2164413 | Veltrusy Mansion | Czech Republic | Landmark | 3.39 | 3.4 / - | 0.50 | 1 |
+| wd:Q1431801 | Fort Ricasoli | Malta | Landmark | 3.39 | 3.4 / - | 0.50 | 1 |
+| wd:Q3738335 | Hamar | Norway | City | 3.45 | 2.5 / 4.4 | 0.60 | 1 |
+| wd:Q2373648 | Santuario della Madonna del Divino Amore | Italy | Sacred place | 3.55 | 3.5 / - | 0.50 | 1 |
+| wd:Q7814422 | Tollymore Forest Park | United Kingdom | Landmark | 3.57 | 3.6 / - | 0.50 | 1 |
+| wd:Q2243801 | Tjolöholm Castle | Sweden | Landmark | 3.57 | 3.6 / - | 0.50 | 1 |
+| wd:Q779211 | New Slains Castle | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q691283 | St John's College | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.30 | 1 |
+| wd:Q587888 | Ghost Ranch | United States | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q571421 | Kunsthaus Tacheles | Germany | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2740733 | Cunda Island | Turkey | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2600886 | Oxford Castle | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2443707 | Kedleston Hall | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2351129 | Ashdown Forest | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2121329 | Syon House | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2106892 | Powderham Castle | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q2083316 | Bréhat | France | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q19841 | Knebworth House | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q1981760 | West Wycombe Park House | United Kingdom | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
+| wd:Q1643144 | Hôtel de Sully | France | Landmark | 3.66 | 3.7 / - | 0.50 | 1 |
 
 ### 50 places where the models differ most (claude-sonnet vs gpt-6.2 score)
 
@@ -3040,7 +3040,7 @@ Kind with zero featured (check manually, nothing is raised automatically): 0
 | wd:Q5646870 | Hanalei National Wildlife Refuge | United States | Nature reserve | 5.15 | 2.2 / 6.9 | 0.80 | 0 |
 | wd:Q203476 | Srivijayapuram | India | City | 5.32 | 2.4 / 7.1 | 0.80 | 1 |
 
-Needs review: 4019 places (examples below, highest rated first)
+Needs review: 4053 places (examples below, highest rated first)
 
 ### Needs review, 30 examples
 
@@ -3097,7 +3097,6 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q2583681 | Grand Egyptian Museum | Egypt | Museum | 9.37 | 9.0 / 9.7 | 1.00 | 0 |
 | wd:Q83425 | Saint Peter's Square | Vatican City | Landmark | 9.36 | 9.4 / - | 0.50 | 0 |
 | wd:Q819729 | Auschwitz-Birkenau State Museum | Poland | Museum | 9.35 | 9.2 / 9.5 | 1.00 | 0 |
-| wd:Q76122 | Salar de Uyuni | Bolivia | Landmark | 9.30 | 9.3 / - | 0.50 | 0 |
 | wd:Q2209873 | Paro Taktsang | Bhutan | Sacred place | 9.29 | 9.0 / 9.6 | 1.00 | 0 |
 | wd:Q1072342 | Moraine Lake | Canada | Lake | 9.27 | 9.0 / 9.5 | 1.00 | 0 |
 | wd:Q524249 | National Museum of Anthropology | Mexico | Museum | 9.18 | 8.9 / 9.5 | 1.00 | 0 |
@@ -3111,39 +3110,40 @@ Needs review: 4019 places (examples below, highest rated first)
 | wd:Q183562 | Umayyad Mosque | Syria | Sacred place | 8.98 | 8.7 / 9.2 | 1.00 | 0 |
 | wd:Q390275 | Bran Castle | Romania | Castle | 8.98 | 8.5 / 9.5 | 1.00 | 0 |
 | wd:Q1320475 | American Falls | United States | Waterfall | 8.97 | 8.6 / 9.3 | 1.00 | 0 |
+| wd:Q258348 | Jemaa el-Fnaa | Morocco | Landmark | 8.95 | 9.0 / - | 0.50 | 0 |
 
 ### 30 only-old (old feat, not featured now), highest rated
 
 | id | name | country | category | ai_rating | model scores (claude-sonnet/gpt-6.2) | ai_conf | old feat |
 |---|---|---|---|---|---|---|---|
-| wd:Q5523621 | Garner State Park | United States | State or regional park | 4.96 | 3.2 / 6.0 | 0.80 | 1 |
-| wd:Q4068420 | Araguaia National Park | Brazil | National park | 4.96 | 3.6 / 6.3 | 0.60 | 1 |
-| wd:Q1894197 | Mount Barney National Park | Australia | National park | 4.95 | 3.9 / 6.0 | 0.60 | 1 |
-| wd:Q6025863 | Karatepe-Aslantaş National Park | Turkey | National park | 4.95 | 3.6 / 6.3 | 0.60 | 1 |
-| wd:Q1810964 | Walpole-Nornalup National Park | Australia | National park | 4.95 | 4.4 / 5.5 | 1.00 | 1 |
-| wd:Q1979112 | Blue Mosque | Armenia | Sacred place | 4.95 | 4.3 / 5.6 | 1.00 | 1 |
-| wd:Q461190 | Padre Island National Seashore | United States | National park | 4.95 | 4.3 / 5.6 | 1.00 | 1 |
-| wd:Q787298 | Deux Balés National Park | Burkina Faso | National park | 4.95 | 3.4 / 6.5 | 0.60 | 1 |
-| wd:Q192680 | New York Times Building | United States | Landmark | 4.95 | 4.2 / 6.3 | 0.80 | 1 |
-| wd:Q546221 | Trump International Hotel and Tower | United States | Landmark | 4.95 | 4.2 / 6.3 | 0.80 | 1 |
-| wd:Q620407 | Wigry National Park | Poland | National park | 4.94 | 4.0 / 5.9 | 0.60 | 1 |
-| wd:Q1517567 | Taka Bone Rate National Park | Indonesia | National park | 4.94 | 3.3 / 6.5 | 0.60 | 1 |
-| wd:Q1702815 | Weerribben-Wieden National Park | Kingdom of the Netherlands | National park | 4.94 | 3.3 / 6.5 | 0.60 | 1 |
-| wd:Q6799898 | Sierra del Lacandón | Guatemala | National park | 4.94 | 3.7 / 6.2 | 0.60 | 1 |
-| wd:Q1121835 | Wouda pumping station | Kingdom of the Netherlands | Historic site | 4.94 | 4.0 / 6.5 | 0.80 | 1 |
-| wd:Q1134731 | Mount Gede-Pangrango National Park | Indonesia | National park | 4.94 | 4.0 / 6.5 | 0.80 | 1 |
-| wd:Q181737 | Baluran National Park | Indonesia | National park | 4.94 | 4.0 / 6.5 | 0.80 | 1 |
-| wd:Q3123431 | Shivapuri Nagarjun National Park | Nepal | National park | 4.94 | 4.0 / 6.5 | 0.80 | 1 |
-| wd:Q391162 | Walibi Holland | Kingdom of the Netherlands | Entertainment park | 4.94 | 4.0 / 6.5 | 0.80 | 1 |
-| wd:Q963098 | Way Kambas National Park | Indonesia | National park | 4.94 | 4.0 / 6.5 | 0.80 | 1 |
-| wd:Q1651467 | Carrasco National Park | Bolivia | National park | 4.94 | 3.2 / 6.6 | 0.60 | 1 |
-| wd:Q1024971 | Cabrillo National Monument | United States | Landmark | 4.94 | 4.1 / 6.3 | 0.80 | 1 |
-| wd:Q1105434 | Coconino National Forest | United States | Nature reserve | 4.94 | 4.1 / 6.3 | 0.80 | 1 |
-| wd:Q1671852 | Inyo National Forest | United States | Nature reserve | 4.94 | 4.1 / 6.3 | 0.80 | 1 |
-| wd:Q829102 | Kenai National Wildlife Refuge | United States | Nature reserve | 4.94 | 4.1 / 6.3 | 0.80 | 1 |
-| wd:Q134282525 | Pico La Bayamesa National Park | Cuba | National park | 4.94 | 2.2 / 4.9 | 0.30 | 1 |
-| wd:Q117623 | Takht-i-Bahi | Pakistan | Historic site | 4.93 | 4.0 / 6.5 | 0.80 | 1 |
-| wd:Q2142443 | Svínafellsjökull | Iceland | Landmark | 4.93 | 4.9 / - | 0.50 | 1 |
-| wd:Q28223075 | Chebera Churchura National Park | Ethiopia | National park | 4.93 | 3.3 / 4.9 | 0.30 | 1 |
-| wd:Q387292 | Mosul Museum | Iraq | Museum | 4.93 | 3.3 / 6.5 | 0.60 | 1 |
+| wd:Q1494110 | Gardens of Stone National Park | Australia | National park | 5.00 | 3.9 / 6.1 | 0.60 | 1 |
+| wd:Q2104482 | Porongurup National Park | Australia | National park | 5.00 | 3.8 / 6.2 | 0.60 | 1 |
+| wd:Q894 | Samara | Russia | City | 5.00 | 4.2 / 5.8 | 0.60 | 1 |
+| wd:Q908 | Rostov-on-Don | Russia | City | 5.00 | 4.2 / 5.8 | 0.60 | 1 |
+| wd:Q821557 | Nice Côte d'Azur Airport | France | Airport | 5.00 | 5.2 / 4.8 | 1.00 | 1 |
+| wd:Q1754183 | Skuleskogen National Park | Sweden | National park | 5.00 | 3.7 / 6.3 | 1.00 | 1 |
+| wd:Q713310 | Hualien City | Taiwan | City | 5.00 | 3.5 / 6.5 | 1.00 | 1 |
+| wd:Q1034435 | Cape Henlopen State Park | United States | State or regional park | 5.00 | 3.7 / 6.3 | 0.60 | 1 |
+| wd:Q1050851 | Cathedral Caverns State Park | United States | State or regional park | 5.00 | 3.7 / 6.3 | 0.60 | 1 |
+| wd:Q1156679 | Saikai National Park | Japan | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q1577229 | Sør-Spitsbergen National Park | Norway | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q1737898 | Keibul Lamjao National Park | India | National park | 5.00 | 3.3 / 6.7 | 1.00 | 1 |
+| wd:Q20095570 | Myōkō-Togakushi Renzan National Park | Japan | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q2568630 | Sint Eustatius National Marine Park | Kingdom of the Netherlands | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q3400914 | Gunung Merapi National Park | Indonesia | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q7446357 | Gunung Ledang National Park | Malaysia | National park | 5.00 | 3.5 / 6.5 | 0.60 | 1 |
+| wd:Q1476823 | Tuzigoot National Monument | United States | Landmark | 5.00 | 3.3 / 6.7 | 1.00 | 1 |
+| wd:Q41843 | Beersheba | Israel | City | 5.00 | 4.1 / 6.5 | 0.80 | 1 |
+| wd:Q671475 | Logan International Airport | United States | Airport | 5.00 | 4.2 / 5.8 | 1.00 | 1 |
+| wd:Q853886 | Harry Reid International Airport | United States | Airport | 5.00 | 4.2 / 5.8 | 1.00 | 1 |
+| wd:Q171617 | Campinas | Brazil | City | 4.99 | 3.2 / 6.8 | 1.00 | 1 |
+| wd:Q26345 | Kalmar | Sweden | City | 4.99 | 3.9 / 6.1 | 1.00 | 1 |
+| wd:Q59095 | Zhuhai | People's Republic of China | City | 4.99 | 4.2 / 5.8 | 0.60 | 1 |
+| wd:Q157032 | Prilep | North Macedonia | City | 4.99 | 3.4 / 6.5 | 0.60 | 1 |
+| wd:Q121409776 | Mangrove National Park | United Arab Emirates | National park | 4.99 | 3.7 / 6.3 | 0.60 | 1 |
+| wd:Q467501 | Khorugh | Tajikistan | City | 4.99 | 3.7 / 6.3 | 0.60 | 1 |
+| wd:Q692011 | Padjelanta National Park | Sweden | National park | 4.99 | 3.8 / 6.2 | 1.00 | 1 |
+| wd:Q5263981 | Desert National Wildlife Refuge | United States | Nature reserve | 4.99 | 2.7 / 6.3 | 0.80 | 1 |
+| wd:Q64735723 | Sardis and the Lydian Tumuli of Bin Tepe | Turkey | Historic site | 4.99 | 3.9 / 5.6 | 0.80 | 1 |
+| wd:Q1505447 | Stora Sjöfallet National Park | Sweden | National park | 4.99 | 3.7 / 6.3 | 1.00 | 1 |
 

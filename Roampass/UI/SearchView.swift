@@ -52,9 +52,9 @@ struct SearchView: View {
         let visitList = Array(visits.values)
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
         // A non-empty query searches every group of the selected country; the chips then filter those results by group.
-        // A typed query searches inside the selected category, or everything when none is selected.
+        // A typed query searches inside the selected category (every place of it, the same set the category list shows), or everything when none is selected.
         let request = PlaceQuery(scope: t.scope, home: t.home, group: selectedGroups.count == 1 ? selectedGroups.first : nil, interests: settings.interests,
-                                hiddenBase: settings.hiddenBase, text: text, featuredOnly: !selectedGroups.isEmpty)
+                                hiddenBase: settings.hiddenBase, text: text, featuredOnly: false)
         ZStack {
         NavigationStack(path: $path) {
             Group {
@@ -102,7 +102,7 @@ struct SearchView: View {
                     let merged = await Task.detached(priority: .userInitiated) { () -> [Place] in
                         var seen = Set<String>(), all: [Place] = []
                         for g in groups {
-                            for p in catalog.places(in: q.scope, homeCountry: q.home, group: g, query: q.text, featuredOnly: true,
+                            for p in catalog.places(in: q.scope, homeCountry: q.home, group: g, query: q.text, featuredOnly: false,
                                                     interests: q.interests, hiddenBase: q.hiddenBase) where seen.insert(p.id).inserted { all.append(p) }
                         }
                         return all.sorted { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
@@ -122,7 +122,9 @@ struct SearchView: View {
             .onChange(of: router.exploreRetapTick) { _, _ in if mapMode { mapMode = false } }
             .task(id: settings.enabledGroups.map(\.rawValue).sorted().joined(separator: ",")) { mapGroups = worldwideGroups() }
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: text.isEmpty)
-            .onDisappear { if summary != nil { suggestionsStale = true } }
+            // Only leaving the Explore root (another tab) marks the suggestions stale. Pushing a place page also disappears the root;
+            // refreshing then rebuilt the lists on return and the scroll position was lost.
+            .onDisappear { if summary != nil, path.isEmpty { suggestionsStale = true } }
             .onAppear { if suggestionsStale { refreshToken += 1 } }
             .task(id: "\(summaryID.hashValue)|\(refreshToken)") {
                 let catalog = catalog
@@ -138,7 +140,7 @@ struct SearchView: View {
                     let top = catalog.popular(in: summaryID.scope, homeCountry: summaryID.home, kind: nil, limit: Self.suggestionPool,
                                               excluding: Set(visitList.map(\.placeID)), interests: summaryID.interests,
                                               hiddenBase: summaryID.hiddenBase)
-                    return (value, top)
+                    return (value, ArtSpread.spread(top, key: BundledPlaceArt.genericGroup(for:)))
                 }.value
                 if !Task.isCancelled {
                     summary = (summaryID, value, keepSuggestions ? (previous?.suggestions ?? suggested) : suggested)
@@ -152,17 +154,14 @@ struct SearchView: View {
                 guard let key = filterKey(t) else { filtered = nil; return }
                 let catalog = catalog
                 let owned = Set(visitList.map(\.placeID))
-                // Every unvisited place of the category by popularity (pinned until the screen is refreshed); the list
-                // below is windowed, so thousands of places are never all built at once.
+                // Every unvisited place of the category: the featured ones first, then all the others (`Catalog.categoryPlaces`, cached
+                // order); pinned until the screen is refreshed. The list below is windowed, so thousands of places are never all built
+                // at once. Same-looking generic pictures are spread locally (`ArtSpread`), deterministic by the order.
                 let result = await Task.detached(priority: .userInitiated) { () -> [Place] in
-                    var seen = Set<String>(), all: [Place] = []
-                    for g in key.groups {
-                        for p in catalog.places(in: key.scope, homeCountry: key.home, group: g, query: "", featuredOnly: true,
-                                                interests: key.interests, hiddenBase: key.hiddenBase)
-                        where !owned.contains(p.id) && seen.insert(p.id).inserted { all.append(p) }
-                    }
-                    return all
-                        .sorted { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
+                    // The union overload also serves one group: popularity order, featured first (the order the list always had).
+                    let all = catalog.categoryPlaces(in: key.scope, homeCountry: key.home, groups: key.groups, interests: key.interests,
+                                                     hiddenBase: key.hiddenBase)
+                    return ArtSpread.spread(all.filter { !owned.contains($0.id) }, key: BundledPlaceArt.genericGroup(for:))
                 }.value
                 if !Task.isCancelled { filtered = (key, result) }
             }
@@ -223,6 +222,11 @@ struct SearchView: View {
         selectedGroups = [request.group]
     }
 
+    /// The same category list apart from the refresh token: the old list stays on screen until the new one arrives (no collapse).
+    private static func sameList(_ a: FilterKey, _ b: FilterKey) -> Bool {
+        a.groups == b.groups && a.scope == b.scope && a.home == b.home && a.interests == b.interests && a.hiddenBase == b.hiddenBase
+    }
+
     private func filterKey(_ t: (scope: Scope, home: String)) -> FilterKey? {
         selectedGroups.isEmpty ? nil : FilterKey(groups: selectedGroups, scope: t.scope, home: t.home, interests: settings.interests,
                                                  hiddenBase: settings.hiddenBase, refresh: refreshToken)
@@ -263,7 +267,7 @@ struct SearchView: View {
     private func placesSection(summary: (id: SummaryID, value: ProgressSummary, suggestions: [Place]),
                                visits: [String: Visit], t: (scope: Scope, home: String)) -> some View {
         let group: Bool? = selectedGroups.isEmpty ? nil : true
-        let ready = filtered.flatMap { f in filterKey(t) == f.key ? f : nil }
+        let ready = filtered.flatMap { f in filterKey(t).map { Self.sameList($0, f.key) } == true ? f : nil }
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Text("Popular places").font(.title3.bold()).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
@@ -403,6 +407,7 @@ private struct MorePlacesSection: View {
     /// Rows taken from Core so far (the paging offset), independent of any de-duplication of the shown list.
     @State private var consumed = 0
     @State private var started: Key?
+    @State private var replacing = false
     private static let pageSize = 40
 
     private var key: Key {
@@ -432,7 +437,8 @@ private struct MorePlacesSection: View {
     private func restart() async {
         let k = key
         // The whole Suggested pool, not only the visible rows: marking a suggestion pulls the next pool place into Suggested.
-        places = []; done = false; loading = false; consumed = 0
+        // The shown rows stay until the first new page arrives (replacing = true), so a refresh never collapses the list.
+        replacing = true; done = false; loading = false; consumed = 0
         excluded = Set(pool.map(\.id)).union(visits.keys)
         started = k
         await loadNext()
@@ -442,14 +448,18 @@ private struct MorePlacesSection: View {
         guard !loading, !done, let k = started else { return }
         loading = true
         let (catalog, excluded, offset) = (catalog, excluded, consumed)
+        // Same-looking generic pictures are spread inside the page; the first slot also avoids the last picture already shown.
+        let previous = replacing ? nil : places.last.flatMap(BundledPlaceArt.genericGroup(for:))
         let page = await Task.detached(priority: .userInitiated) {
             catalog.restOfPlaces(in: k.scope, homeCountry: k.home, kind: nil, interests: k.interests, hiddenBase: k.hiddenBase,
                                  excluding: excluded, offset: offset, limit: Self.pageSize)
         }.value
+        let spreadPage = ArtSpread.spread(page, after: previous, key: BundledPlaceArt.genericGroup(for:))
         guard started == k, !Task.isCancelled else { loading = false; return }
         consumed += page.count
+        if replacing { replacing = false; places = [] }
         let have = Set(places.map(\.id))
-        places += page.filter { !have.contains($0.id) }
+        places += spreadPage.filter { !have.contains($0.id) }
         if page.count < Self.pageSize { done = true }
         loading = false
     }

@@ -223,7 +223,7 @@ async function storiesCard(id) {
     const r = await api('/api/stories/' + encodeURIComponent(id), 'PUT', { stories: list });
     toast(r.built ? 'Stories saved and built' : 'Saved, see message'); msg.className = r.built ? 'ok' : 'bad'; msg.textContent = r.message;
   };
-  return h('div', { class: 'card' }, h('h3', {}, 'Travel stories (links to a blogger\'s review, opened in the app)'),
+  return h('div', { class: 'card' }, h('h3', {}, 'Travel stories (links to a blogger\'s review, opened in an in-app Safari sheet)'),
     h('p', { class: 'mut' }, 'We link out only; the text and pictures stay on the author\'s site. Keep the author\'s written permission.'),
     box, msg,
     h('div', { class: 'bar' }, h('button', { onclick: () => { if (list.length >= d.max) { toast('At most ' + d.max); return; } list.push({ title: '', author: '', url: 'https://', lang: 'en' }); draw(); } }, 'Add story'),

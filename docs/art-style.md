@@ -54,7 +54,7 @@ Journey begins with compact statistics and the shared Home / Global switcher; Ex
 ## Postcards and stickers
 
 - The full-bleed postcard and die-cut sticker first use optimized, bundled copies of our original AI-generated PNG artwork from `Art/places/wd_Q<id>.png`, matched by stable place ID (including known aliases). When no named illustration is present, use the generic painterly artwork collection by art category and climate (see below); `PlaceIllustration` is the native vector fallback.
-- The named master collection (see `Art/places`; 986 PNGs today: 982 numeric place ids plus 4 seasonal variants) consists of individually generated PNG compositions, including US and Canadian parks and worldwide landmarks. Named artwork is registered by stable place ID, including known aliases. Other places use deterministic generic illustrations or the native fallback. Generic and procedural artwork are stylized interpretations, not assertions of an actual vista.
+- The named master collection (see `Art/places` for the current files; it keeps growing: 1,275 PNGs when last counted, numeric place ids plus 4 seasonal variants) consists of individually generated PNG compositions, including US and Canadian parks and worldwide landmarks. Named artwork is registered by stable place ID, including known aliases. Other places use deterministic generic illustrations or the native fallback. Generic and procedural artwork are stylized interpretations, not assertions of an actual vista.
 - The native scene primitives are normalized paths and fills; composition includes sky, distant landscape, a recognizable focal element, foreground, and one accent (sun, moon, bird). Bundled illustrations are aspect-filled, downsampled and cached at display resolution, with the original PNGs retained for future printing. Both sources work without device networking.
 - Die-cut shapes: circle, rounded square, shield, arch-top, arrowhead-free pennant. No NPS arrowhead. A white border separates the sticker silhouette from the artwork. No text or visit badge is part of the illustration.
 - These assets can be reused for a future print service; no print export, print ordering, or purchases are offered today.
@@ -79,53 +79,64 @@ Aurora is reserved for a few polar variants only. All boreal and warmer generic 
 
 The offline selection order is named place-ID artwork (including known aliases), exact art-category and climate group, closest climate group in the same art category, and finally the existing native vector fallback when no usable generic group exists. Select among a group's variants deterministically by stable place ID, not random per render. Both postcards and die-cut stickers share the choice. The art-only skyscraper category is intended for selection by the catalog subtype, before the general biome category; its selector is part of the separate application integration work. The asset registry itself does not select artwork.
 
-The generic artwork registry comprises 443 distinct variants in 141 art-category/climate groups:
+The generic artwork registry comprises 507 distinct variants in 180 art-category/climate groups (53 art categories):
 
 | Art category | Polar | Boreal | Temperate | Subtropical | Tropical |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | airport | – | 2 | 3 | 2 | 2 |
+| basilica | – | – | 4 | – | – |
 | beach | – | 1 | 3 | 3 | 4 |
+| bridge | – | 2 | 3 | 2 | 2 |
 | canyon | – | – | 3 | 3 | 2 |
 | capital | – | 2 | 4 | 3 | 3 |
+| castle | – | 2 | 3 | 2 | – |
+| cathedral | – | 2 | 3 | 1 | – |
 | cave | – | – | 3 | 2 | 2 |
+| cavern | – | – | 2 | 2 | 1 |
 | city | – | – | 3 | 2 | – |
 | coast | – | 8 | 10 | 3 | 8 |
+| culturallandscape | – | 3 | 3 | 3 | – |
 | desert | – | – | 2 | 3 | – |
+| divesite | – | – | 1 | 2 | 3 |
 | forest | 2 | 10 | 14 | 11 | 11 |
-| glacier | 3 | – | – | – | – |
+| garden | – | – | 3 | 2 | 1 |
+| gate | – | – | 3 | 2 | – |
+| glacier | 3 | 1 | 1 | – | – |
 | historic | – | 3 | 9 | 5 | 3 |
+| historictown | – | 3 | 3 | 3 | – |
+| industrial | – | 3 | 3 | 3 | – |
 | lake | 3 | 6 | 10 | 6 | 6 |
+| lighthouse | – | 2 | 3 | 2 | 1 |
+| marineprotectedarea | – | – | 1 | 1 | 2 |
 | metropolis | – | 1 | 4 | 3 | 3 |
 | monument | – | 3 | 6 | 3 | 3 |
+| mosque | – | – | 2 | 2 | 1 |
 | mountain | 2 | 8 | 10 | 3 | 3 |
+| museum | 1 | 3 | 5 | 3 | 3 |
+| nationalforest | – | 1 | 2 | 1 | – |
+| nationalmonument | – | – | 2 | 2 | – |
+| nationalpreserve | – | 2 | 1 | 1 | – |
+| nationalrecreationarea | – | 1 | 2 | 1 | – |
+| nationalseashore | – | – | 2 | 2 | – |
+| naturepark | – | 2 | 2 | 2 | 2 |
+| naturereserve | 2 | 2 | 2 | 2 | 2 |
+| peak | 1 | 3 | 3 | 2 | 2 |
 | plains | – | – | 3 | – | 3 |
+| ruins | – | 1 | 2 | 3 | 2 |
 | sacred | – | 1 | 3 | 3 | 2 |
 | ski | 1 | 3 | 3 | 1 | – |
 | skyscraper | – | 2 | 3 | 3 | 3 |
-| volcano | – | – | – | – | 3 |
-| wetland | – | – | 3 | 3 | 3 |
-| themepark | – | – | 3 | 2 | 1 |
-| zoo | – | – | 3 | 2 | 2 |
-| garden | – | – | 3 | 2 | 1 |
-| divesite | – | – | 1 | 2 | 3 |
-| cavern | – | – | 2 | 2 | 1 |
-| peak | 1 | 3 | 3 | 2 | 2 |
 | statepark | – | 2 | 3 | 2 | – |
-| lighthouse | – | 2 | 3 | 2 | 1 |
-| castle | – | 2 | 3 | 2 | – |
-| bridge | – | 2 | 3 | 2 | 2 |
-| ruins | – | 1 | 2 | 3 | 2 |
 | temple | – | – | 2 | 2 | 2 |
+| themepark | – | – | 3 | 2 | 1 |
 | tower | – | 1 | 2 | 2 | – |
-| cathedral | – | 1 | 3 | – | – |
-| mosque | – | – | 1 | 2 | – |
-| gate | – | – | 2 | 1 | – |
-| museum | 1 | 3 | 5 | 3 | 3 |
+| volcano | – | – | 1 | 1 | 3 |
 | waterfall | 1 | 3 | 4 | 2 | 4 |
-| historictown | – | 3 | 3 | 3 | – |
-| culturallandscape | – | 3 | 3 | 3 | – |
-| industrial | – | 3 | 3 | 3 | – |
-| **Total** | **14** | **79** | **156** | **106** | **88** |
+| wetland | – | – | 3 | 3 | 3 |
+| wilderness | 1 | 1 | 1 | 1 | – |
+| wildliferefuge | – | – | 2 | 1 | 1 |
+| zoo | – | – | 3 | 2 | 2 |
+| **Total** | **17** | **90** | **181** | **123** | **96** |
 
 Fourteen waterfall variants cover five climate bands, with dedicated waterfall art pending the subtype selector integration. Coastal variants include both sandy and rocky shorelines; temperate canyon variants include a waterfall and a river valley. The 11 skyscraper variants cover boreal, temperate, subtropical and tropical settings. Neutral modern city scenes (tree-lined residential street, waterfront bridge and urban park) now occupy `city_temperate_01–03.png`; the former European-style city originals are preserved byte-for-byte as `historic_temperate_07–09.png`. The registry is the source of truth for actual asset counts.
 
@@ -150,7 +161,7 @@ Production queue metadata is kept separately in `Art/generic-plan.json`, `Art/la
 | umber | #6A5236 / #D8BE9C | historic, monument, castle, ruins, landmark, Giza, Pisa, Great Wall, Stonehenge, Petra, Sphinx |
 
   Protected areas and unrecognized subtypes use their biome engraving and therefore that symbol's accent (unknown biome falls back to plains, olive). A new symbol must be added to the `accent` switch (it is exhaustive).
-- Country pages show up to six stamps in two columns, sized at 160 pt (200 pt on larger pages) and proportionally fitted only when the available slot is smaller. Stamp lettering is not independently affected by Dynamic Type. Tapping an impression opens the place detail; the accessibility name retains the full place name and visit date or unknown-date state.
+- Country pages (the Stamps segment) show each country's stamps as a loose, overlapping scatter, after the welcome tour's "Collect stamps" page, not a tidy grid: two columns (one at accessibility sizes) of 160 pt stamps (200 pt on larger pages) whose neighbours overlap sideways by about 12% of the diameter, rows overlap vertically, the right column hangs lower, each stamp is nudged, scaled and rotated from a stable hash of its place id (nothing stored), and the newest stamp of a country lies on top. Stamp lettering is not independently affected by Dynamic Type. Tapping an impression opens the place detail; the accessibility name retains the full place name and visit date or unknown-date state.
 - Twelve example impressions in each theme are available as Xcode previews and in [the light proof](../Art/passport/visa-stamps-light.png) and [the dark proof](../Art/passport/visa-stamps-dark.png). The proof dates are illustrative.
 
 ## Postcard art
@@ -235,7 +246,7 @@ Use standard system typography with Dynamic Type for UI; artwork, including stam
 - **Code-drawn art** (biome kits, stamps, standalone passport papers and cover): written by us in SwiftUI / Python, fully ours.
 - **App icon:** original artwork generated with OpenAI image tools specifically for Roampass, with no logos, official emblems or copied designs. The bundled PNG is resized from the original square image. The same OpenAI output rights and caveats below apply.
 - **Tip jar illustrations** (`Art/tips/tip_1.png` through `tip_4.png`): original 2000 × 800 (2.5:1) painterly travel vignettes generated with OpenAI image tools specifically for Roampass, composed with subjects on the left, generous vertical crop-safe margins and calm, low-contrast natural painted details (not artificial blur or vignettes) on the bottom right for the app's text overlay, without logos, text, borders or copied designs. The same OpenAI output rights and caveats below apply.
-- **Place illustrations** (`Art/places/wd_Q<id>.png`, 986 files today including 4 seasonal variants; the same files ship in `Roampass/Resources/PlaceArt/places`) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 443 files): original illustrations generated with OpenAI image tools for Roampass, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
+- **Place illustrations** (`Art/places/wd_Q<id>.png`, the count changes with every art round (1,275 when last counted, 4 of them seasonal variants); the app bundle holds the same pictures as HEIC in `Roampass/Resources/PlaceArt/places`, produced by `Scripts/optimize_art.py`) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 443 files): original illustrations generated with OpenAI image tools for Roampass, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
 - **Caveats the owner accepted:** purely AI-generated images generally get no copyright protection of their own in the US, so competitors could copy them; human-made composition and collection design can be protected. Third-party rights still apply: never add logos, park-service emblems or copies of existing illustrations; never present products as official NPS souvenirs; a lawyer should check trademarks and product wording before mass-producing merchandise.
 - **Disclosure:** the About screen must say: "Roampass features original AI-generated travel illustrations created specifically for our collection. Roampass is an independent project and is not affiliated with the National Park Service." (UI task: add it to Settings > About.)
 - New named illustrations retain `wd_Q<id>.png` (or `.svg`); generic PNGs retain the biome/climate/variant naming and registry described above. Both collections follow the same visual grammar; record in the PR/commit message how each was produced.
@@ -303,10 +314,14 @@ Waterfalls (`waterfalls`, title "Waterfalls", off by default) reuse the existing
 
 Waterfalls glyph (owner feedback: the `cloud.rain` symbol did not read as a waterfall): no SF Symbol fits, so `Roampass/UI/SymbolIcon.swift` draws our own `WaterfallGlyph` in the SF Symbol style: one foreground colour (no new colour; the group token `groupMountains`), round-capped strokes at about 8.5% of the size (the semibold weight), a slanted cliff wall with its lip at the top left, three falling water lines of different length, and a small wave for the pool; no splash ticks (they clutter below 32 pt). It reads at 22, 32 and 56 pt. `PlaceGroup.waterfalls.symbol` returns `SymbolIcon.waterfall` ("glyph.waterfall"). API: `SymbolIcon(_ name: String)` draws a custom glyph for that name and `Image(systemName:)` for every other name; it is sized by the surrounding `.font(...)` and tinted by `.foregroundStyle`, so it replaces `Image(systemName: group.symbol)` one to one.
 
-Map markers (`Roampass/UI/MapMarkerArt.swift`): an unvisited place with a category symbol shows OUR category icon instead of a plain dot. The footprint is exactly that of the visited marker in `MarkerImages.pin`: a 22 pt disc (28 pt selected), a 1.5 pt black 35% outer ring and 6 pt transparent padding (image 37 pt, selected 43 pt), same anchor, hit area (the 44 pt `point(inside:)` stays with the annotation view) and no extra shadow. Visited: unchanged (`mapVisited` disc, white 2 pt ring, heavy white check). Unvisited with a symbol: paper-coloured disc (`Theme.canvas`, so it follows light and dark), 2 pt ring and the glyph (`SymbolIcon`, semibold, 52% of the disc) in the group tint `Theme.color(for: group)`, so no new colour; selected: the disc is filled with the tint, white 2 pt ring, glyph in the paper colour (stronger than unvisited). Unvisited without a symbol: the previous plain pin (8 pt slate dot, 14 pt slate disc with a white ring when selected). API: `MapMarkerArt.image(symbol: String?, visited: Bool, selected: Bool, scheme: ColorScheme, tint: Color) -> UIImage` (the caller caches it, key symbol + visited + selected + scheme) and `MapMarkerArt.view(symbol:visited:selected:tint:)` (the SwiftUI view behind it).
+Map markers (`Roampass/UI/MapMarkerArt.swift`): an unvisited place with a category symbol shows OUR category icon instead of a plain dot. The footprint is exactly that of the visited marker in `MarkerImages.pin`: a 22 pt disc (28 pt selected), a 1.5 pt black 35% outer ring and 6 pt transparent padding (image 37 pt, selected 43 pt), same anchor, hit area (the 44 pt `point(inside:)` stays with the annotation view) and no extra shadow. Visited: unchanged (`mapVisited` disc, white 2 pt ring, heavy white check). Unvisited with a symbol: paper-coloured disc (`Theme.canvas`, so it follows light and dark), 2 pt ring and the glyph (`SymbolIcon`, semibold, 52% of the disc) in the group tint `Theme.color(for: group)`, so no new colour; selected: the disc is filled with the tint, white 2 pt ring, glyph in the paper colour (stronger than unvisited). Unvisited without a symbol: the previous plain pin (8 pt slate dot, 14 pt slate disc with a white ring when selected). Which symbol an unvisited place shows is decided by the map (`PlaceMapView`): its first enabled interest's group icon, else its base category icon; places without an interest and without a base group (cities, airports) keep the plain dot. API: `MapMarkerArt.image(symbol: String?, visited: Bool, selected: Bool, scheme: ColorScheme, tint: Color) -> UIImage` (the caller caches it, key symbol + visited + selected + scheme) and `MapMarkerArt.view(symbol:visited:selected:tint:)` (the SwiftUI view behind it).
 
 Story spacing update (owner feedback, story only; the feed is byte-identical): the Interests card shows up to 12 rings in the story (`ShareCardInterestsView.storyCapacity = 12`, 4 columns x 3 rows; the feed keeps 8), rings 184 pt (were 220 with two rows; three rows of 220 do not fit between the header rule and the wordmark), row spacing 28 pt; the caller (Core ShareCards / ShareScreen) must pass up to 12 interests for the story. The story Regions cards (US, Canada, Australia, Europe) leave 28 pt of air between the header rule and the first row of circles and 28 pt between the last row and the wordmark: the grid area is 1064 pt high (1009 under a two-line headline), the grid is padded 28 pt top and bottom, so circles shrink a few percent (US and Europe stay one identical grid).
 
 Caves glyph (owner approved; replaces the `circle.dotted` placeholder): `CaveGlyph` in `Roampass/UI/SymbolIcon.swift`, name `SymbolIcon.cave` ("glyph.cave"), returned by `PlaceGroup.caves.symbol`. An arched cave mouth in the rock with a ground line, three stalactites hanging from the top of the arch and one stalagmite from the floor; one colour (the `groupCaves` token), round caps, stroke 8.5% of the size like `WaterfallGlyph`, readable at 22 to 56 pt. Drawn through `SymbolIcon` like every other symbol; no call site changes.
 
 Rank emblems (`Roampass/UI/RankEmblemArt.swift`): `RankEmblem(level: Int, size: CGFloat = 56, accessibilityLabel: String? = nil)`, levels 1 to 7 (Beginner, Wanderer, Explorer, Traveler, Pathfinder, Globetrotter, Legend; the level is clamped to 1...7), code-drawn, no raster. The frame is a softly rounded pointy-top HEXAGON (a trail marker), deliberately different from the round badge disc and the scalloped completion seal; fill = `surface` plus the tint at 14%. One tint, `Theme.ocean` (no red, coral, orange, amber or green), so light and dark both work. Rim follows the badge level language: 1 a thin single ring (75% tint), 2 a single ring, 3 to 4 a double ring (outer ring plus a thin inner one), 5 to 6 a thicker double ring, 7 the passport gold foil (`passportFoilLight` / `passportFoil` / `passportFoilShade`, the same gold as completion seals, used here for the top rank only) with a thin gold inner ring. Motifs grow with the level: 1 one footprint, 2 two footprints, 3 a compass (ring and needle), 4 a compass rose in a ring, 5 a map pin inside a ring with laurel leaves, 6 a globe with a tilted orbit ring, 7 the same globe with a crown of three gold stars. Sizes in use: 28 pt (Journey summary line, `DashboardView`), 56 pt (the rank levels sheet, `RankLevelsSheet`), the notice icon size (40 pt scaled with Dynamic Type, the "New rank" notice in `MarkMoment`); 120 pt is the design's large size (a possible share card or detail), not used yet. Strokes scale with the size (minimum 1.2 pt). Accessibility: with `accessibilityLabel` (the level name, passed by the caller) the emblem is one element with that label; with nil it is hidden from VoiceOver.
+
+Rank share card (card 5, `ShareCardRankView(data:style:format:)` in `Roampass/UI/ShareCardArt.swift`; data `ShareCardRank`, built with `ShareCardRank(_ rank: TravelerRank)`): the same paper, eyebrow "My travel passport" and wordmark footer as the other cards, both formats (feed 1080 x 1350, story 1080 x 1920 with the safe zones) and both styles (`.light` default, `.dark` optional). Content: the level name as the headline in Palatino 96 (no subtitle under it), the large `RankEmblem` (400 pt in the feed, 500 pt in the story), "N points" in Palatino (56 / 64), a 640 x 14 progress bar to the next level in `Theme.ocean` with one caption below it ("N points to <Next level>"), and one compact line "N places  ·  N countries  ·  N continents" (Avenir Next demi 30, singular forms at 1). At the top level (Legend) the bar is full in the passport gold foil and the caption reads "Top level". No picture (there is no place), no personal data, no dates, no green, red or orange; the only gold is the Legend emblem rim and bar, the same gold as completion seals. Offered for any level, including Beginner. Preview hooks (DEBUG): `ShareCardSamples.rank(level:)` and the previews "Rank" and "Rank story".
+
+Travel story card (`StoryCard` on the place page, UI-owned): it reuses `SectionCard` titled "Travel story" with one row per story: the title (semibold body, up to two lines), a footnote "by <author>" in `slate` when the author is known, and a small `arrow.up.right` at the trailing edge; there is no picture, and rows are at least 44 pt high with dividers between them. A tap opens the blogger's page in an in-app Safari sheet. The rank share card is described above (card 5, `ShareCardRankView`).

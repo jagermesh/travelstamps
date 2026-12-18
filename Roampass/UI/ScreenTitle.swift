@@ -62,6 +62,8 @@ struct PagedPlaceGrid: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var limit = Self.pageSize
 
+    // The window only ever grows while the list stays the same: a change of the count (a place marked or unmarked) must not shrink
+    // it, or the rows under the reader's finger disappear and the scroll jumps. It resets when the first place changes (a new list).
     private static let pageSize = 30
 
     private var columnCount: Int { (sizeClass == .regular && dynamicTypeSize < .accessibility1) ? 2 : 1 }
@@ -78,7 +80,6 @@ struct PagedPlaceGrid: View {
                 }
             }
             .onChange(of: places.first?.id) { _, _ in limit = Self.pageSize }
-            .onChange(of: places.count) { _, _ in limit = Self.pageSize }
         } else {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16, alignment: .top), count: columnCount),
                   alignment: .leading, spacing: 16) {
@@ -90,7 +91,6 @@ struct PagedPlaceGrid: View {
             }
         }
         .onChange(of: places.first?.id) { _, _ in limit = Self.pageSize }
-        .onChange(of: places.count) { _, _ in limit = Self.pageSize }
         }
     }
 }

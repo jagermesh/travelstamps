@@ -373,6 +373,12 @@ struct MilestoneBanners: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(AppRouter.self) private var router: AppRouter?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// How far the finger has pulled the notice up (never down): the card follows it, then leaves or springs back.
+    @State private var dragY: CGFloat = 0
+    @State private var dismissing = false
+    /// True while a finger is on a notice (pauses the dismiss timer); a GestureState, so a cancelled touch clears it by itself.
+    @GestureState private var pressing = false
+    @GestureState private var swiping = false
     /// Card height and icon circle follow Dynamic Type (60 and 40 pt at the default size).
     @ScaledMetric(relativeTo: .body) private var cardHeight: CGFloat = 60
     @ScaledMetric(relativeTo: .body) private var iconSize: CGFloat = 40
@@ -392,6 +398,20 @@ struct MilestoneBanners: View {
                         if let award = banner.award, let router { router.showAward(award) }
                         moment.dismissBanners()
                     }
+                    .offset(y: dragY)
+                    // Swipe up (the system notice feel): the card follows the finger and leaves past a short pull or a flick; a
+                    // shorter pull springs back. Tap still dismisses (a drag needs 8 pt first). One mechanism for every screen.
+                    .gesture(DragGesture(minimumDistance: 8)
+                        .updating($swiping) { _, state, _ in state = true }
+                        .onChanged { value in dragY = min(0, value.translation.height) }
+                        .onEnded { value in
+                            if value.translation.height < -24 || value.predictedEndTranslation.height < -80 {
+                                dismissing = true
+                                moment.dismissBanners()
+                            }
+                        })
+                    // Touch-down pauses the dismiss timer; this gesture never dismisses and never takes the tap or the swipe.
+                    .simultaneousGesture(DragGesture(minimumDistance: 0).updating($pressing) { _, state, _ in state = true })
                     .transition(reduceMotion ? .opacity : .move(edge: edge).combined(with: .opacity))
             }
         }
@@ -400,12 +420,18 @@ struct MilestoneBanners: View {
         .contentShape(Rectangle())
         .allowsHitTesting(!moment.banners.isEmpty)
         .onTapGesture { moment.dismissBanners() }
-        .simultaneousGesture(DragGesture(minimumDistance: 0)
-            .onChanged { _ in moment.setTouching(true) }
-            .onEnded { value in
-                moment.setTouching(false)
-                if value.translation.height < -8 { moment.dismissBanners() }
-            })
+        .onChange(of: moment.banners.isEmpty) { _, empty in
+            if empty { var t = Transaction(); t.disablesAnimations = true; withTransaction(t) { dragY = 0; dismissing = false } }
+        }
+        .onChange(of: pressing) { _, now in moment.setTouching(now) }
+        // A swipe that ended or was cancelled without leaving: the card springs back.
+        .onChange(of: swiping) { _, now in
+            guard !now else { return }
+            DispatchQueue.main.async {
+                if !dismissing { withAnimation(reduceMotion ? nil : .spring(duration: 0.25)) { dragY = 0 } }
+            }
+        }
+        .onDisappear { moment.setTouching(false) }
     }
 
     /// The one notice for every kind (a warm cream / raised surface card): a 40 pt circle at the left with a tinted fill holding the symbol (the

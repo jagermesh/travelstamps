@@ -283,12 +283,68 @@ struct RegionalCitiesTests {
         #expect(a == b, "the Cities switch must not change the suggestions")
     }
 
+    // MARK: The 460 big cities (rule B)
+
+    private struct SelectedCities: Decodable { struct Item: Decodable { let qid: String; let name: String }; let places: [Item] }
+
+    private static func selectedCities() throws -> [SelectedCities.Item] {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Scripts/cities_pop_selected.json")
+        return try JSONDecoder().decode(SelectedCities.self, from: Data(contentsOf: url)).places
+    }
+
+    /// Rule B (owner 2026-12-17): worldwide cities with population >= 300,000 and >= 20 sitelinks, frozen in Scripts/cities_pop_selected.json (460 ids).
+    /// Each is a live city tagged regionalCities with a Claude opinion; 38 of them are featured on merit.
+    @Test func allFourHundredSixtyBigCitiesAreInTheCatalogAsRegionalCities() throws {
+        let c = try CatalogDataTests.load()
+        let list = try Self.selectedCities()
+        #expect(list.count == 460 && Set(list.map(\.qid)).count == 460, "selected: \(list.count)")
+        var bad: [String] = []
+        for item in list {
+            let id = "wd:" + item.qid
+            guard let p = c.place(id: id) else { bad.append("\(id) \(item.name): missing"); continue }
+            if p.retired || p.subtype != "city" || !p.interests.contains(.regionalCities) || p.opinions.claude == nil || p.name != item.name {
+                bad.append("\(id) \(p.name) (list \(item.name)): subtype \(p.subtype) interests \(p.interests) retired \(p.retired)")
+            }
+        }
+        #expect(bad.isEmpty, "\(bad.count) big cities off: \(bad.prefix(3))")
+        #expect(list.filter { c.place(id: "wd:" + $0.qid)?.isFeatured == true }.count == 38, "big cities featured on merit")
+    }
+
+    @Test func buffaloRochesterAndSeattleAreThere() throws {
+        let c = try CatalogDataTests.load()
+        for (id, name, featured) in [("wd:Q40435", "Buffalo", false), ("wd:Q49218", "Rochester", false), ("wd:Q5083", "Seattle", true)] {
+            let p = try #require(c.place(id: id), "\(name) missing")
+            #expect(p.name == name && p.subtype == "city" && p.interests.contains(.regionalCities) && p.countryCodes == ["US"] && p.isFeatured == featured, "\(name): featured \(p.isFeatured) (want \(featured)) subtype \(p.subtype)")
+        }
+    }
+
+    @Test func sevastopolMakiivkaAndKryvyiRihAreUkrainianOnlyAndSixCitiesAreRussian() throws {
+        let c = try CatalogDataTests.load()
+        for (id, name) in [("wd:Q7525", "Sevastopol"), ("wd:Q157134", "Makiivka"), ("wd:Q157137", "Kryvyi Rih")] {
+            let p = try #require(c.place(id: id), "\(name) missing")
+            #expect(p.name == name && p.countryCodes == ["UA"] && !p.isCountryOnly, "\(name): \(p.countryCodes)")
+        }
+        let russian: [(String, String)] = [("wd:Q1341", "Tolyatti"), ("wd:Q95041", "Naberezhnye Chelny"), ("wd:Q95449", "Magnitogorsk"), ("wd:Q98967", "Nizhny Tagil"),
+                                           ("wd:Q98995", "Volzhsky"), ("wd:Q183002", "Surgut")]
+        for (id, name) in russian {
+            let p = try #require(c.place(id: id), "\(name) missing")
+            #expect(p.name == name && p.countryCodes == ["RU"] && p.isCountryOnly, "\(name): \(p.countryCodes) countryOnly \(p.isCountryOnly)")
+            // Hidden from Global by the existing Russia rule, found when Russia is the scope.
+            let global = c.places(in: .global, homeCountry: "US", kind: nil, query: name, interests: [.regionalCities]).map(\.id)
+            #expect(!global.contains(id), "\(name) must not appear in Global")
+            let home = c.places(in: .home, homeCountry: "RU", kind: nil, query: name, interests: [.regionalCities]).map(\.id)
+            #expect(home.contains(id), "\(name) is listed when Russia is the home scope")
+        }
+        // A Ukrainian one is visible in Global.
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Kryvyi Rih", interests: [.regionalCities]).contains { $0.id == "wd:Q157137" })
+    }
+
     /// Owner decision: living cities are retyped as subtype city (shown through the Cities / Capitals interests), ancient sites are
     /// archaeological sites; so the old rule "at least 5 regionalCities places of subtype world_heritage" is obsolete.
     @Test func realCatalogHasRegionalCities() throws {
         let c = try CatalogDataTests.load()
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.regionalCities) }
-        #expect((3_550...3_900).contains(tagged.count), "places tagged regionalCities: \(tagged.count)")
+        #expect((4_150...4_300).contains(tagged.count), "places tagged regionalCities: \(tagged.count)")   // measured 4,224 (3,764 + the 460 big cities)
         // The UNESCO-related places carry the tag whatever their subtype is. Cusco and Petra by id, the others by name.
         func find(_ name: String) throws -> Place {
             let hits = c.places.filter { !$0.retired && $0.name == name && ($0.countryCodes.contains("IT") || $0.countryCodes.contains("IN")

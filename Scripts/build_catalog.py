@@ -91,6 +91,8 @@ JOBS = [
     dict(kind="landmark", subtype="city", special="cities", minsl=0, limit=400),
     dict(kind="landmark", subtype="city", special="owner_added", minsl=0, limit=400),
     dict(kind="landmark", subtype="museum", special="museums", minsl=0, limit=10000),
+    dict(kind="landmark", subtype="museum", special="museumsExtra", minsl=0, limit=10000),
+    dict(kind="landmark", subtype="city", special="citiesPop", minsl=0, limit=10000),
     dict(kind="landmark", subtype="lake", special="lakes", minsl=0, limit=10000),
     dict(kind="landmark", subtype="waterfall", special="waterfalls", minsl=0, limit=10000),
     dict(kind="landmark", subtype="landmark", special="filmLocations", minsl=0, limit=10000),
@@ -344,6 +346,20 @@ def run_job(job, refresh):
         for q in museum_set.SELECTED | museum_set.EXTRA_TAG:
             NEW_TAGS.setdefault(q, set()).add("museums")
             NEW_SUBTYPE.setdefault(q, "museum")
+    elif job.get("special") == "museumsExtra":
+        import museum_extra
+        prev = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if OUT.exists() else {}
+        rows = museum_extra.collect(refresh, prev)
+        for q in museum_extra.SELECTED:
+            NEW_TAGS.setdefault(q, set()).add("museums")
+            NEW_SUBTYPE.setdefault(q, "museum")
+    elif job.get("special") == "citiesPop":
+        import cities_pop
+        prev = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if OUT.exists() else {}
+        rows = cities_pop.collect(refresh, prev)
+        for q in cities_pop.SELECTED:
+            NEW_TAGS.setdefault(q, set()).add("regionalCities")
+            NEW_SUBTYPE.setdefault(q, "city")
     elif job.get("special") == "lakes":
         import lake_set
         prev = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if OUT.exists() else {}
@@ -368,6 +384,12 @@ def run_job(job, refresh):
         import owner_landmarks
         prev = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]} if OUT.exists() else {}
         rows = owner_landmarks.collect(refresh, prev)
+        for q in owner_landmarks.SELECTED:   # optional per-entry subtype (NEW places only) and interest tags
+            e = owner_landmarks.ENTRIES[q]
+            if "wd:" + q not in prev:
+                NEW_SUBTYPE.setdefault(q, e.get("subtype", "landmark"))
+            if e.get("interests"):
+                NEW_TAGS.setdefault(q, set()).update(e["interests"])
     elif job.get("special") == "regional_cities":
         import regional_cities
         rows = []
@@ -821,7 +843,7 @@ def build(refresh, pin_existing=True):
     # A place that already exists in the catalog (stable ids: user visits refer to them) or is a selected film location keeps working: ask again
     # with the label service (en, then mul).
     import film_set as _film, owner_landmarks as _ol
-    lost = [q for q in found if q not in info and ("wd:" + q in OLD_IDS or q in _film.SELECTED or q in _ol.SELECTED)]
+    lost = [q for q in found if q not in info and ("wd:" + q in OLD_IDS or q in _film.SELECTED or q in _ol.SELECTED or q in __import__("cities_pop").SELECTED)]
     if lost:
         print(f"  {len(lost)} items without an English label: asking for en/mul labels: {lost[:12]}", file=sys.stderr)
         info.update(details_mul(lost, refresh))
@@ -829,7 +851,8 @@ def build(refresh, pin_existing=True):
     for q, it in found.items():
         d = info.get(q)
         if d is None or (d["dissolved"] and q not in OVERRIDES and q not in CAPITALS and q not in __import__("regional_cities").TOURISM_CITIES
-                                   and q not in __import__("film_set").SELECTED and q not in __import__("owner_landmarks").SELECTED):  # film locations may be ruins (abbeys, walls); P1366 on a capital (Monaco) is not a dissolution
+                                   and q not in __import__("film_set").SELECTED and q not in __import__("owner_landmarks").SELECTED and q not in __import__("cities_pop").SELECTED):  # cities_pop: P1366 "replaced by" on Japanese core cities is not a dissolution; the selection already excludes P576
+  # film locations may be ruins (abbeys, walls); P1366 on a capital (Monaco) is not a dissolution
             continue
         name = OVERRIDES.get(q, {}).get("name") or d["name"].strip()
         if not name or len(name) > 120 or re.fullmatch(r"Q\d+", name):
@@ -918,6 +941,8 @@ def build(refresh, pin_existing=True):
     for p in places:
         if p["id"][3:] in NAME_OVERRIDES:
             p["name"] = NAME_OVERRIDES[p["id"][3:]]
+        elif p["id"][3:] in __import__("museum_extra").SELECTED and p["name"][:1].islower():
+            p["name"] = p["name"][:1].upper() + p["name"][1:]   # imported museum labels such as "musée Marc-Chagall" (new places only; SELECTED holds only places new to the catalog)
     import reclass_subtypes  # cathedral / tower stamp subtypes by instance-of (existing places only, no additions)
     RECLASSIFIED.update(reclass_subtypes.apply(places, refresh))
     import region_choice  # deterministic region for places spanning several divisions (geoshape point-in-polygon)

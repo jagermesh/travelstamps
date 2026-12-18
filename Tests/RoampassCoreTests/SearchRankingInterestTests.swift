@@ -225,9 +225,16 @@ struct SearchRankingInterestTests {
         #expect(offFilm[..<split].allSatisfy(\.isFeatured) && offFilm[split...].allSatisfy { !$0.isFeatured }, "disabled: featured first")
         #expect(offFilm[..<split].map(\.popularity) == offFilm[..<split].map(\.popularity).sorted(by: >))
         #expect(offFilm[split...].map(\.popularity) == offFilm[split...].map(\.popularity).sorted(by: >))
-        #expect(split > 0 && split < offFilm.count, "the 23 places are a mix of featured and not featured: \(split) featured")
-        // The interest changes the order of the same set.
-        #expect(on.filter { expected.contains($0.id) }.map(\.id) != offFilm.map(\.id))
+        // With every one of the 23 featured (since the named-art overrides), "interest on" and "interest off" give the same order in the real data,
+        // so no real-catalog title can show the effect of the interest on ranking (checked: no film title in the catalog has featured and
+        // non-featured places in an order that differs from popularity). The effect itself is pinned by the synthetic tests above
+        // (a featured-first order that differs from popularity), and the real catalog is compared with the brute-force reference for the
+        // interest on and off in `theRealCatalogMatchesTheBruteForceReferenceForSeveralInterestSets`. Here the real-data facts that still bite:
+        let onIDs = on.filter { expected.contains($0.id) }.map(\.id)
+        let wantOn = CatalogPerformanceTests.referencePlaces(c, scope: .global, home: "US", kind: nil, query: "game of thrones", rankInterests: [.filmLocations]).filter { expected.contains($0.id) }.map(\.id)
+        let wantOff = CatalogPerformanceTests.referencePlaces(c, scope: .global, home: "US", kind: nil, query: "game of thrones").filter { expected.contains($0.id) }.map(\.id)
+        #expect(onIDs == wantOn && offFilm.map(\.id) == wantOff, "the 23 places in the reference order, interest on and off")
+        #expect(onIDs.count == 23 && Set(onIDs) == expected)
     }
 
     @Test(arguments: ["Paris", "york", "park", "lake", "san", "mount"])

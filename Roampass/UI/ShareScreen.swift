@@ -1,8 +1,33 @@
 import SwiftUI
 
 /// What the share carousel shows for one visited-places state, built from the Awards snapshot and the visits. Light cards only.
+/// One page of the share carousel: a card of the Core list, or the traveler rank (always offered, any level, nothing stored).
+enum ShareVariant: Hashable {
+    case card(ShareCardKind)
+    case rank
+}
+
+/// The traveler rank of the share models, computed on first use and then kept (the models are rebuilt on every redraw of the
+/// Progress screen, the rank is only needed once the share screen shows it).
+final class LazyTravelerRank {
+    private let make: () -> TravelerRank
+    private var value: TravelerRank?
+    init(_ make: @escaping () -> TravelerRank) { self.make = make }
+    var rank: TravelerRank {
+        if let value { return value }
+        let v = make()
+        value = v
+        return v
+    }
+}
+
 struct ShareCardModels {
     let kinds: [ShareCardKind]
+    private let lazyRank: LazyTravelerRank
+    var rank: ShareCardRank { ShareCardRank(lazyRank.rank) }
+    var rankCaption: String { Self.rankCaption(lazyRank.rank) }
+    /// Every page of the carousel: the cards of `kinds`, then the rank.
+    var variants: [ShareVariant] { kinds.map(ShareVariant.card) + [.rank] }
     let interests: ShareCardInterests?
     let medals: ShareCardMedals?
     let countries: ShareCardCountries
@@ -11,6 +36,8 @@ struct ShareCardModels {
     let regionCounts: [ShareRegion: (visited: Int, total: Int)]
 
     init(snapshot: AwardsSnapshot, visits: [String: Visit], catalog: Catalog, home: String) {
+        let list = Array(visits.values)
+        lazyRank = LazyTravelerRank { TravelerRank.compute(visits: list, catalog: catalog, homeCountry: home) }
         let g = OutlineGeometry.shared
         var places = 0
         var countryCodes = Set<String>()
@@ -99,6 +126,26 @@ struct ShareCardModels {
                                     interests: rings.filter { $0.visited > 0 }.count)
     }
 
+    /// "I am a <Level> on Roampass: N points. Roampass: Travel Passport", plus the App Store URL on its own line when there is one.
+    static func rankCaption(_ rank: TravelerRank, appStoreURL: URL? = AppInfo.appStoreURL) -> String {
+        let body = "My travel rank: \(rank.level.name), \(rank.points) \(rank.points == 1 ? "point" : "points"). Roampass: Travel Passport"
+        return appStoreURL.map { body + "\n" + $0.absoluteString } ?? body
+    }
+
+    func caption(_ variant: ShareVariant) -> String {
+        switch variant {
+        case .card(let kind): caption(kind)
+        case .rank: rankCaption
+        }
+    }
+
+    @ViewBuilder func card(_ variant: ShareVariant, format: ShareCardFormat = .feed4x5) -> some View {
+        switch variant {
+        case .card(let kind): card(kind, format: format)
+        case .rank: ShareCardRankView(data: rank, style: .light, format: format)
+        }
+    }
+
     func caption(_ kind: ShareCardKind) -> String {
         var c = counts
         if case .regions(let r) = kind, let rc = regionCounts[r] { c.regionVisited = rc.visited; c.regionTotal = rc.total }
@@ -156,7 +203,7 @@ struct ShareScreen: View {
     /// A render for the chosen card and format is running; the previous image stays until it is ready.
     @State private var rendering = false
 
-    private var kind: ShareCardKind? { models.kinds.indices.contains(page) ? models.kinds[page] : nil }
+    private var kind: ShareVariant? { models.variants.indices.contains(page) ? models.variants[page] : nil }
 
     var body: some View {
         NavigationStack {
@@ -168,7 +215,7 @@ struct ShareScreen: View {
                     VStack(spacing: 10) {
                         ScrollView(.horizontal) {
                             LazyHStack(spacing: 0) {
-                                ForEach(Array(models.kinds.enumerated()), id: \.offset) { i, k in
+                                ForEach(Array(models.variants.enumerated()), id: \.offset) { i, k in
                                     GeometryReader { box in
                                         let size = format.size
                                         let scale = min(box.size.width / size.width, box.size.height / size.height)
@@ -193,9 +240,9 @@ struct ShareScreen: View {
                         .scrollTargetBehavior(.paging)
                         .scrollPosition(id: $pageID)
                         .scrollIndicators(.hidden)
-                        if models.kinds.count > 1 {
+                        if models.variants.count > 1 {
                             HStack(spacing: 7) {
-                                ForEach(0..<models.kinds.count, id: \.self) { i in
+                                ForEach(0..<models.variants.count, id: \.self) { i in
                                     Circle().fill(i == page ? Theme.accent : Theme.line).frame(width: 7, height: 7)
                                 }
                             }
@@ -232,12 +279,14 @@ struct ShareScreen: View {
         }
     }
 
-    private static func label(_ kind: ShareCardKind) -> String {
-        switch kind {
-        case .interests: "Interests card"
-        case .medals: "Badges card"
-        case .countries: "Countries card"
-        case .regions(let r): r == .usStates ? "US states card" : r == .canada ? "Canada card" : r == .australia ? "Australia card" : "Europe card"
+    private static func label(_ variant: ShareVariant) -> String {
+        switch variant {
+        case .rank: return "Traveler rank card"
+        case .card(.interests): return "Interests card"
+        case .card(.medals): return "Badges card"
+        case .card(.countries): return "Countries card"
+        case .card(.regions(let r)):
+            return r == .usStates ? "US states card" : r == .canada ? "Canada card" : r == .australia ? "Australia card" : "Europe card"
         }
     }
 

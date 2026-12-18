@@ -124,7 +124,7 @@ struct AIOpinionTests {
         let live = c.places.filter { !$0.retired }
         #expect(withGPT == gptFile.count - dropped.count, "places with a GPT opinion: \(withGPT), file \(gptFile.count), dropped \(dropped.count)")
         #expect((20_000...21_500).contains(live.count), "live places: \(live.count)")   // measured 20,603
-        #expect((250...300).contains(live.count - withGPT), "live places without a GPT opinion: \(live.count - withGPT)")   // measured 268: film locations and owner landmarks
+        #expect(live.count - withGPT == 1_072, "live places with a Claude opinion only: \(live.count - withGPT)")   // exact: 268 film locations and owner landmarks + 54 blog places + 287 museums, zoo and cities of the last batch + 3 Richmond museums + 460 big cities (Claude only), all scored by Claude only; the GPT file was not regenerated
         // Every entry of `c.places` is checked here (retired ones included, if there were any); the counts above are of live places.
         for p in c.places {
             for o in [p.opinions.claude, p.opinions.gpt].compactMap({ $0 }) {

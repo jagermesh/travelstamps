@@ -107,6 +107,13 @@ enum BundledPlaceArt {
         return generic.urls["\(choice.biome)_\(choice.climate.rawValue)_\(choice.variant)"]
     }
 
+    /// The generic art group ("<biome>_<climate>") a place's picture comes from, for spreading same-looking pictures in lists (`ArtSpread`);
+    /// nil when the place has its own illustration or no generic art (nothing to conflict with).
+    static func genericGroup(for place: Place) -> String? {
+        if let e = entry(for: place), let c = choices(e, place, date: nil, gallery: false).first, resolve(c, e) != nil { return nil }
+        return GenericArtChoice.pick(for: place, available: generic.available).map { "\($0.biome)_\($0.climate.rawValue)" }
+    }
+
     /// Pixel bucket for an area: source postcards are landscape 16:9, so request enough to fill a cropped die-cut
     /// shape as well as a wide postcard; nearby sizes share decoded thumbnails.
     static func maxPixels(area: CGSize, displayScale: CGFloat) -> Int {

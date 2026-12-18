@@ -508,6 +508,7 @@ def main():
     open(os.path.join(a.out, "ai_featured-report.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
     R = results[rec]
     prev = {i: {"ai_rating": round(R["rating"][i], 3), "ai_confidence": round(R["conf"][i], 3), "ai_featured": i in R["featured"],
+                "score_featured": i in R["base"] or i in R["guaranteed"],   # the score result alone, before manual overrides
                 "needs_review": i in R["reviewAll"], "review_reason": R["reviewAll"].get(i)} for i in ids}
     with open(os.path.join(a.out, "ai_featured-preview.json"), "w", encoding="utf-8") as f:
         json.dump({"preset": rec, "places": prev}, f, ensure_ascii=False, sort_keys=True, separators=(",", ":"))

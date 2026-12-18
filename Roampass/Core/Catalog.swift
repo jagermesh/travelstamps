@@ -16,6 +16,8 @@ struct Catalog: Sendable {
     private let lookup: CatalogLookup
     /// Award totals derived from the whole catalog, computed once per catalog (shared by copies of the struct).
     private let totals = AwardTotalsCache()
+    /// Ordered category lists (see `categoryPlaces`), built once per key.
+    fileprivate let categoryLists = CategoryListCache()
 
     private struct Payload: Decodable {
         let places: [Place]
@@ -193,5 +195,96 @@ final class AwardTotalsCache: @unchecked Sendable {
         for p in places where !p.retired { if let c = p.primaryCountry(home: home) { codes.insert(c) } }
         countries[home] = codes.count
         return codes.count
+    }
+}
+
+// MARK: Category lists (featured first, then every other place)
+
+/// The ordered category lists, built once per (scope, home, groups, interests, hiddenBase) and shared by copies of the catalog.
+/// Bounded: the least recently used list is dropped beyond `capacity` entries (a list can hold thousands of places).
+final class CategoryListCache: @unchecked Sendable {
+    struct Key: Hashable {
+        let scope: Scope; let home: String; let groups: [String]; let interests: Set<Interest>; let hiddenBase: Set<PlaceGroup>
+    }
+    static let capacity = 8
+    private let lock = NSLock()
+    private var lists: [Key: [Place]] = [:]
+    /// Keys from the least to the most recently used.
+    private var order: [Key] = []
+
+    func list(_ key: Key, build: () -> [Place]) -> [Place] {
+        lock.lock()
+        if let hit = lists[key] {
+            if let i = order.firstIndex(of: key) { order.remove(at: i) }
+            order.append(key)
+            lock.unlock()
+            return hit
+        }
+        lock.unlock()
+        let built = build()
+        lock.lock()
+        lists[key] = built
+        if let i = order.firstIndex(of: key) { order.remove(at: i) }
+        order.append(key)
+        while order.count > Self.capacity { lists[order.removeFirst()] = nil }
+        lock.unlock()
+        return built
+    }
+}
+
+extension Catalog {
+    /// The home country only matters in the home scope: global lists share one cache entry whatever the home country.
+    private func listKey(_ scope: Scope, _ home: String, _ groups: [String], _ interests: Set<Interest>, _ hidden: Set<PlaceGroup>) -> CategoryListCache.Key {
+        CategoryListCache.Key(scope: scope, home: scope == .global ? "" : home, groups: groups, interests: interests, hiddenBase: hidden)
+    }
+
+    /// One group in scope. A base group switched off in `hiddenBase` gives []. A base group: the featured places in the order of
+    /// `places(group:featuredOnly: true)` (today's name order), then every other non-retired place in the order of the full list. An interest
+    /// group is the one-element union (featured first by popularity, then the rest by popularity). `offset` / `limit` page through it.
+    func categoryPlaces(in scope: Scope, homeCountry: String, group: PlaceGroup, interests: Set<Interest> = [],
+                        hiddenBase: Set<PlaceGroup> = [], offset: Int = 0, limit: Int = Int.max) -> [Place] {
+        let isBase = PlaceGroup.baseGroups.contains(group)
+        if isBase, hiddenBase.contains(group) { return [] }
+        if !isBase { return categoryPlaces(in: scope, homeCountry: homeCountry, groups: [group], interests: interests, hiddenBase: hiddenBase,
+                                           offset: offset, limit: limit) }
+        let key = listKey(scope, homeCountry, [group.rawValue], interests, hiddenBase)
+        let list = categoryLists.list(key) {
+            let featured = places(in: scope, homeCountry: homeCountry, group: group, query: "", featuredOnly: true,
+                                  interests: interests, hiddenBase: hiddenBase)
+            let all = places(in: scope, homeCountry: homeCountry, group: group, query: "", featuredOnly: false,
+                             interests: interests, hiddenBase: hiddenBase)
+            let have = Set(featured.map(\.id))
+            return featured + all.filter { !have.contains($0.id) }
+        }
+        return Self.page(list, offset: offset, limit: limit)
+    }
+
+    /// Several groups (multi-select): the union without duplicates, the featured places first, then all the others; each part by popularity
+    /// descending, then folded name, then id. A base group switched off in `hiddenBase` contributes nothing.
+    func categoryPlaces(in scope: Scope, homeCountry: String, groups: Set<PlaceGroup>, interests: Set<Interest> = [],
+                        hiddenBase: Set<PlaceGroup> = [], offset: Int = 0, limit: Int = Int.max) -> [Place] {
+        let shown = groups.filter { !(PlaceGroup.baseGroups.contains($0) && hiddenBase.contains($0)) }
+        let key = listKey(scope, homeCountry, shown.map(\.rawValue).sorted(), interests, hiddenBase)
+        let list = categoryLists.list(key) {
+            var seen = Set<String>(), union: [(place: Place, name: String)] = []
+            for g in PlaceGroup.allCases where shown.contains(g) {
+                for p in places(in: scope, homeCountry: homeCountry, group: g, query: "", featuredOnly: false,
+                                interests: interests, hiddenBase: hiddenBase) where seen.insert(p.id).inserted {
+                    union.append((p, Catalog.fold(p.name)))
+                }
+            }
+            union.sort {
+                if $0.place.popularity != $1.place.popularity { return $0.place.popularity > $1.place.popularity }
+                return $0.name != $1.name ? $0.name < $1.name : $0.place.id < $1.place.id
+            }
+            return union.filter { $0.place.isFeatured }.map(\.place) + union.filter { !$0.place.isFeatured }.map(\.place)
+        }
+        return Self.page(list, offset: offset, limit: limit)
+    }
+
+    private static func page(_ list: [Place], offset: Int, limit: Int) -> [Place] {
+        guard limit > 0, offset >= 0, offset < list.count else { return [] }
+        let end = limit >= list.count - offset ? list.count : offset + limit
+        return Array(list[offset..<end])
     }
 }

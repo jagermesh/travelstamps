@@ -193,7 +193,7 @@ struct LighthouseCatalogTests {
     @Test func taggedPlacesTotalAtLeast250AndCatalogStaysInBounds() throws {
         let c = try CatalogDataTests.load()
         // Measured 19,938 places (the catalog grew with the regional cities, museums, lakes and the UNESCO collection).
-        #expect((20_400...20_700).contains(c.places.count), "places: \(c.places.count)")
+        #expect((21_300...21_500).contains(c.places.count), "places: \(c.places.count)")
         let tagged = c.places.filter { !$0.retired && !$0.interests.isEmpty }
         #expect(tagged.count >= 250, "tagged places: \(tagged.count)")
     }
@@ -231,7 +231,7 @@ struct LighthouseCatalogTests {
         // Measured 13 of 27 tagged lighthouses featured (48%): fewer than 60% (the old flag gave 33%).
         #expect(lighthouses.filter(\.isFeatured).count * 5 < lighthouses.count * 3, "most tagged lighthouses are not featured")
         let featured = c.places.filter { !$0.retired && $0.isFeatured }.count
-        #expect((7_500...7_800).contains(featured), "base featured total: \(featured)")   // measured 7,667 (AI flag, Russia on merit)
+        #expect((7_500...8_000).contains(featured), "base featured total: \(featured)")   // measured 7,807 now (7 of the 54 blog places scored featured: the owner bound 7,000..8,000 is the limit, so the band top is 8,000); earlier 7,667 (AI flag, Russia on merit)
     }
 
     /// Replaces `featuredNonLighthousePlacesStayFeatured` (a 50-place sample of the OLD algorithm's featured set: 23 of them,

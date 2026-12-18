@@ -10,7 +10,7 @@ struct FeaturedDataTests {
 
     @Test func featuredCountIsAboutSevenAndAHalfThousand() throws {
         let n = active(try Self.load()).filter(\.isFeatured).count
-        #expect((7_500...7_800).contains(n), "featured count: \(n)")   // measured 7,667 (AI flag on merit, Russia scored like the rest; the owner bound is 7,000..8,000)
+        #expect((7_500...8_000).contains(n), "featured count: \(n)")   // measured 7,807 now (7 of the 54 blog places scored featured: the owner bound 7,000..8,000 is the limit, so the band top is 8,000); earlier 7,667 (AI flag on merit, Russia scored like the rest; the owner bound is 7,000..8,000)
     }
 
     /// Replaces `everyUnescoPlaceIsFeatured`: UNESCO is NOT forced featured under the AI flag (964 of 1,100 are featured).
@@ -23,9 +23,9 @@ struct FeaturedDataTests {
     }
 
     // The old per-country cap of 1,200 (Scripts/featured_lib.py) described the old algorithm; the AI flag gives 787 US places.
-    @Test func usFeaturedCountIsBetween720And860() throws {
+    @Test func usFeaturedCountIsBetween720And880() throws {
         let n = active(try Self.load()).filter { $0.countryCodes.contains("US") && $0.isFeatured }.count
-        #expect((720...860).contains(n), "US featured: \(n)")   // measured 787 with the AI flag
+        #expect((720...880).contains(n), "US featured: \(n)")   // measured 863 after the 460 big cities (787 before)
     }
 
     /// Looked up by stable Wikidata QID; the name is only for the failure message.

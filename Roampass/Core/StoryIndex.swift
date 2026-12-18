@@ -1,6 +1,6 @@
 import Foundation
 
-/// A travel story (a blogger's review of a place) that opens in the system browser. The URL is always https.
+/// A travel story (a blogger's review of a place) that opens in an in-app Safari sheet. The URL is always https.
 struct Story: Sendable, Equatable, Identifiable {
     let title: String
     let author: String?
@@ -82,7 +82,9 @@ struct StoryIndex: Sendable, Equatable {
     private static func story(from entry: [String: Any]) -> Story? {
         guard let title = trimmed(entry["title"]), let raw = trimmed(entry["url"]),
               let url = URL(string: raw), url.scheme?.lowercased() == "https",
-              let host = url.host, !host.isEmpty else { return nil }
+              let host = url.host, !host.isEmpty,
+              // A real host name is needed: not empty or whitespace-only once percent-decoded (https://%20/ ).
+              !(host.removingPercentEncoding ?? host).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         return Story(title: title, author: trimmed(entry["author"]), url: url, lang: trimmed(entry["lang"]))
     }
 }

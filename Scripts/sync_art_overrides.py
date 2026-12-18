@@ -57,9 +57,14 @@ def main():
         print("not in catalog:", i)
     if "--write" in sys.argv and missing:
         d = json.load(open(OVERRIDES, encoding="utf-8"))
+        raw = open(OVERRIDES, encoding="utf-8").read()
+        d.setdefault("places", {})
         for i, _ in missing:
             d["places"].setdefault(i, {"feat": True, "note": NOTE})
-        json.dump(d, open(OVERRIDES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        with open(OVERRIDES, "w", encoding="utf-8") as fh:   # same indent, and the file keeps its trailing newline if it had one
+            json.dump(d, fh, ensure_ascii=False, indent=1)
+            if raw.endswith("\n"):
+                fh.write("\n")
         print(f"added {len(missing)} overrides to Scripts/overrides.json; now run Scripts/apply_featured.py")
         return 0
     return 0 if not missing and not unknown else 1

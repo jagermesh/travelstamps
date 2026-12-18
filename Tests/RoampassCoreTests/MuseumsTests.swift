@@ -141,11 +141,21 @@ struct MuseumsTests {
         #expect(r.filter { $0.series == .interest }.count == 18)
     }
 
-    /// Final catalog: 730 tagged museums.
+    /// The three Richmond, Virginia museums added by hand (QIDs given by the owner): museums with the museums interest, in the US, no opinion-driven
+    /// featuring (not featured).
+    @Test func theThreeRichmondMuseumsAreThere() throws {
+        let c = try CatalogDataTests.load()
+        for (id, name) in [("wd:Q7911006", "The Valentine"), ("wd:Q7934315", "Virginia Museum of History & Culture"), ("wd:Q117072297", "Black History Museum and Cultural Center of Virginia")] {
+            let p = try #require(c.place(id: id), "\(name) \(id) missing")
+            #expect(p.name == name && !p.retired && p.subtype == "museum" && p.interests == [.museums] && p.countryCodes == ["US"] && !p.isFeatured && p.opinions.claude != nil, "\(id): \(p.name) subtype \(p.subtype) interests \(p.interests) featured \(p.isFeatured)")
+        }
+    }
+
+    /// Final catalog: 1,021 tagged museums.
     @Test func realCatalogHasMuseums() throws {
         let c = try CatalogDataTests.load()
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.museums) }
-        #expect((650...810).contains(tagged.count), "places tagged museums: \(tagged.count)")   // measured 730
+        #expect((950...1_100).contains(tagged.count), "places tagged museums: \(tagged.count)")   // measured 1,021 (1,018 before the three Richmond museums; was 730 before the US and Europe museum batch)
         let bySubtype = c.places.filter { !$0.retired && $0.subtype == "museum" }
         #expect(!bySubtype.isEmpty && bySubtype.allSatisfy { $0.interests.contains(.museums) }, "museum-subtype places: \(bySubtype.count)")
     }

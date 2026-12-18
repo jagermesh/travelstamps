@@ -493,6 +493,67 @@ extension ShareCardRegions {
     }
 }
 
+// MARK: Card 5: traveler rank
+
+/// Card 5 data: the traveler rank reduced to plain values (no name, no dates). `nextName` / `pointsToNext` are nil at the top level (Legend).
+struct ShareCardRank {
+    var level: Int              // 1...7, `TravelerLevel.index`
+    var name: String            // `TravelerLevel.name`
+    var points: Int
+    var progress: Double        // 0...1 towards the next level, 1 at the top level
+    var nextName: String?       // `TravelerRank.nextLevel?.name`
+    var pointsToNext: Int?      // `TravelerRank.pointsToNext`
+    var places: Int
+    var countries: Int
+    var continents: Int
+
+    init(level: Int, name: String, points: Int, progress: Double, nextName: String?, pointsToNext: Int?, places: Int, countries: Int, continents: Int) {
+        self.level = level; self.name = name; self.points = points; self.progress = progress; self.nextName = nextName
+        self.pointsToNext = pointsToNext; self.places = places; self.countries = countries; self.continents = continents
+    }
+
+    init(_ rank: TravelerRank) {
+        self.init(level: rank.level.index, name: rank.level.name, points: rank.points, progress: rank.progress, nextName: rank.nextLevel?.name,
+                  pointsToNext: rank.pointsToNext, places: rank.places, countries: rank.countries, continents: rank.continents)
+    }
+}
+
+/// The rank card: the level name as the headline (no subtitle), the large `RankEmblem`, "N points", a progress bar to the next level with
+/// "N points to <Next>" (Legend: a full gold bar and "Top level"), a compact "places · countries · continents" line, the shared wordmark footer.
+struct ShareCardRankView: View {
+    let data: ShareCardRank
+    var style: ShareCardStyle = .light
+    var format: ShareCardFormat = .feed4x5
+
+    var body: some View {
+        let ink = style == .dark ? PassportPaperTone.midnightBlue.ink : PassportPaperTone.cream.ink
+        let top = data.nextName == nil
+        ShareCardFrame(style: style, format: format, eyebrow: "My travel passport", headline: data.name, subline: nil, headlineSize: 96) {
+            VStack(spacing: format.isStory ? 40 : 28) {
+                RankEmblem(level: data.level, size: format.isStory ? 500 : 400)
+                Text("\(data.points) \(data.points == 1 ? "point" : "points")").font(headFont(format.isStory ? 64 : 56)).foregroundStyle(ink).monospacedDigit()
+                VStack(spacing: 14) {
+                    GeometryReader { g in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(ink.opacity(0.15))
+                            Capsule().fill(top ? AnyShapeStyle(LinearGradient(colors: [Theme.passportFoilLight, Theme.passportFoil, Theme.passportFoilShade], startPoint: .leading, endPoint: .trailing)) : AnyShapeStyle(Theme.ocean))
+                                .frame(width: max(14, g.size.width * min(1, max(0, data.progress))))
+                        }
+                    }
+                    .frame(width: 640, height: 14)
+                    Text(top ? "Top level" : "\(data.pointsToNext ?? 0) \(data.pointsToNext == 1 ? "point" : "points") to \(data.nextName ?? "")")
+                        .font(labelFont(28)).foregroundStyle(ink.opacity(0.7))
+                }
+                Text(statsLine).font(labelFont(30, medium: true)).foregroundStyle(ink.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.6)
+            }
+        }
+    }
+
+    private var statsLine: String {
+        "\(data.places) \(data.places == 1 ? "place" : "places")  \u{00B7}  \(data.countries) \(data.countries == 1 ? "country" : "countries")  \u{00B7}  \(data.continents) \(data.continents == 1 ? "continent" : "continents")"
+    }
+}
+
 #if DEBUG
 /// Sample data: made-up counts, no real user.
 enum ShareCardSamples {
@@ -507,6 +568,15 @@ enum ShareCardSamples {
             ring(.castles, 8, 150), ring(.museums, 6, 100), ring(.lighthouses, 4, 60), ring(.waterfalls, 3, 70),
             ring(.beaches, 3, 40), ring(.airports, 2, 30), ring(.caves, 2, 25), ring(.zoosAndGardens, 1, 50),
         ])
+    }
+
+    /// A rank card sample for a level (1...7): points at the middle of the level's span, Legend at 1500.
+    static func rank(level: Int) -> ShareCardRank {
+        let lv = TravelerLevel(rawValue: min(7, max(1, level))) ?? .beginner
+        let points = lv.next.map { (lv.minimumPoints + $0.minimumPoints) / 2 } ?? 1642
+        let r = TravelerRank(points: points)
+        return ShareCardRank(level: lv.index, name: lv.name, points: points, progress: r.progress, nextName: lv.next?.name, pointsToNext: r.pointsToNext,
+                             places: 128, countries: 23, continents: 4)
     }
 
     static var medals: ShareCardMedals {
@@ -570,5 +640,7 @@ enum ShareCardSamples {
 #Preview("Countries") { ShareCardCountriesView(data: ShareCardSamples.countries) }
 #Preview("US states") { ShareCardRegionsView(data: ShareCardSamples.states) }
 #Preview("Interests story") { ShareCardInterestsView(data: ShareCardSamples.interests, format: .story9x16) }
+#Preview("Rank") { ShareCardRankView(data: ShareCardSamples.rank(level: 4)) }
+#Preview("Rank story") { ShareCardRankView(data: ShareCardSamples.rank(level: 7), format: .story9x16) }
 #Preview("Interests dark") { ShareCardInterestsView(data: ShareCardSamples.interests, style: .dark) }
 #endif

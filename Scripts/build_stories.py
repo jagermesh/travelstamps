@@ -67,7 +67,7 @@ def validate(source, catalog):
                 errors.append(f"{tag}: empty title"); bad = True
             if not isinstance(author, str) or not author.strip():
                 errors.append(f"{tag}: empty author"); bad = True
-            if not isinstance(url, str) or urlsplit(url.strip()).scheme != "https" or not urlsplit(url.strip()).netloc:
+            if not isinstance(url, str) or urlsplit(url.strip()).scheme != "https" or not urlsplit(url.strip()).hostname:
                 errors.append(f"{tag}: the url must be an https link ({url!r})"); bad = True
             if not isinstance(lang, str) or not LANG_RE.match(lang):
                 errors.append(f"{tag}: lang must be a language code like en, de, fr ({lang!r})"); bad = True

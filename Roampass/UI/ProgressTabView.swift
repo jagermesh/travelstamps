@@ -176,12 +176,26 @@ struct ProgressTabView: View {
                             .padding(.top, 10)
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityLabel(section.name)
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: dynamicTypeSize >= .accessibility1 ? 1 : 2),
-                                  spacing: 8) {
-                            ForEach(section.places) { place in
-                                if let visit = visits[place.id] { stamp(place, visit: visit, code: section.code, name: section.name, side: side) }
+                        // A loose, overlapping scatter instead of a grid, after the welcome tour's "Collect stamps" page: the cells stay in a
+                        // lazy grid, but each stamp is pulled toward the middle (neighbours overlap about 12% of the diameter sideways),
+                        // nudged, scaled and rotated from a stable hash of its place id (nothing stored), rows overlap vertically, the right
+                        // column hangs lower and the newest stamp of a country lies on top. Grid order (newest first) is the VoiceOver order.
+                        let columns = dynamicTypeSize >= .accessibility1 ? 1 : 2
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: columns), spacing: -StampScatter.rowOverlap) {
+                            ForEach(Array(section.places.enumerated()), id: \.element.id) { index, place in
+                                if let visit = visits[place.id] {
+                                    let jitter = StampScatter.jitter(placeID: place.id, index: index, columns: columns)
+                                    stamp(place, visit: visit, code: section.code, name: section.name, side: side)
+                                        .scaleEffect(jitter.scale)
+                                        .visualEffect { content, proxy in
+                                            content.offset(x: jitter.dx + StampScatter.pull(cellWidth: proxy.size.width, side: side, index: index, columns: columns),
+                                                           y: jitter.dy)
+                                        }
+                                        .zIndex(Double(section.places.count - index))
+                                }
                             }
                         }
+                        .padding(.horizontal, 6).padding(.bottom, StampScatter.drop + 16)
                     }
                 }
             }
@@ -205,6 +219,34 @@ struct ProgressTabView: View {
         .accessibilityLabel(visit.visitedAt.map { "\(place.name), visited on \($0.formatted(date: .long, time: .omitted))" }
                             ?? "\(place.name), visited, date unknown")
         .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The deterministic scatter of a stamp on the passport sheet (the look of the welcome tour's "Collect stamps" page): a nudge, a scale and a
+/// vertical drop from a stable hash of the place id, so the layout is the same on every launch and nothing is stored.
+enum StampScatter {
+    /// How much each row overlaps the one above (pt).
+    static let rowOverlap: CGFloat = 22
+    /// How far the right column hangs below the left one (pt); in one column every second stamp leans sideways instead.
+    static let drop: CGFloat = 28
+    /// Centre distance of two neighbours as a share of the stamp side (the tour uses about 0.875: 12% overlap).
+    static let spacing: CGFloat = 0.875
+
+    static func jitter(placeID: String, index: Int, columns: Int) -> (dx: CGFloat, dy: CGFloat, scale: CGFloat) {
+        let h = stableHash(placeID, salt: 0x57A3)
+        let dx = CGFloat(Int(h % 29) - 14)
+        let hang: CGFloat = columns == 2 && index % 2 == 1 ? drop : 0
+        let dy = CGFloat(Int((h >> 8) % 17) - 8) + hang
+        let scale = 0.95 + CGFloat((h >> 16) % 12) / 100
+        return (dx, dy, scale)
+    }
+
+    /// The sideways pull toward the middle that brings neighbouring centres to `spacing` x side (never outward); in one column every
+    /// second stamp leans left or right.
+    static func pull(cellWidth: CGFloat, side: CGFloat, index: Int, columns: Int) -> CGFloat {
+        if columns == 1 { return index % 2 == 0 ? -20 : 20 }
+        let inward = max(0, (cellWidth - spacing * side) / 2)
+        return index % 2 == 0 ? inward : -inward
     }
 }
 

@@ -64,13 +64,15 @@ struct PlaceDetailView: View {
                         }
                         if let visit { dateCard }
                         locationCard
-                        // Order: Film locations, About, Facts, Travel story, Contact, then the visit Notes, then Sources.
-                        ForEach([PlaceDetailsSection.Piece.films, .about, .facts], id: \.self) {
+                        // Order: Film locations, Travel story, About, Facts, Contact, then the visit Notes, then Sources.
+                        let stories = storyLoader.index.stories(for: catalog.canonicalID(place.id))
+                        PlaceDetailsSection(piece: .films, place: place, details: details, accent: tint,
+                                            searchCountry: place.countryNames(in: catalog, home: home))
+                        if !stories.isEmpty { StoryCard(stories: stories, placeID: catalog.canonicalID(place.id)) }
+                        ForEach([PlaceDetailsSection.Piece.about, .facts], id: \.self) {
                             PlaceDetailsSection(piece: $0, place: place, details: details, accent: tint,
                                                 searchCountry: place.countryNames(in: catalog, home: home))
                         }
-                        let stories = storyLoader.index.stories(for: catalog.canonicalID(place.id))
-                        if !stories.isEmpty { StoryCard(stories: stories, placeID: catalog.canonicalID(place.id)) }
                         PlaceDetailsSection(piece: .contact, place: place, details: details, accent: tint,
                                             searchCountry: place.countryNames(in: catalog, home: home))
                         if visit != nil { noteCard }

@@ -79,6 +79,30 @@ struct StoryLinkTests {
         #expect(Self.pairs(twice).map(\.0) == ["ref", "pid"] && Self.pairs(twice).map(\.1) == ["roampass", "wd:Q7"])
     }
 
+    /// Percent-escaped existing values stay escaped byte for byte in the raw query string (the string a server sees), not only after decoding.
+    @Test func existingEscapedValuesKeepTheirRawForm() {
+        let u = Self.link("https://x.example/p?q=a%20b&x=%26%3D&utm=%E2%9C%93", "wd:Q7")
+        let raw = URLComponents(url: u, resolvingAgainstBaseURL: false)?.percentEncodedQuery ?? ""
+        #expect(raw.hasPrefix("q=a%20b&x=%26%3D&utm=%E2%9C%93&ref=roampass&pid="), "raw query: \(raw)")
+    }
+
+    /// A key written with escapes is still that key: `r%65f` is `ref`, so it is replaced like a plain one (no repeated key for a server that decodes).
+    @Test func aPercentEncodedRefOrPidKeyIsReplacedToo() {
+        let u = Self.link("https://x.example/p?a=1&r%65f=other&p%69d=old", "wd:Q7")
+        #expect(Self.pairs(u).map(\.0) == ["a", "ref", "pid"] && Self.pairs(u).map(\.1) == ["1", "roampass", "wd:Q7"], "\(u)")
+        #expect(Self.rawPairs(u).map(\.0) == ["a", "ref", "pid"], "a naive decoding parser sees each key once")
+    }
+
+    /// An input query with a bare `pid` (no value, no "=") or `ref=` (empty) is still removed and replaced.
+    @Test func aBarePidOrAnEmptyRefIsReplaced() {
+        for q in ["pid", "?pid", "ref=&pid", "pid&ref", "a=1&pid"] {
+            let u = Self.link("https://x.example/p?\(q.hasPrefix("?") ? String(q.dropFirst()) : q)", "wd:Q7")
+            #expect(Self.items(u).filter { $0.name == "pid" }.map(\.value) == ["wd:Q7"] && Self.items(u).filter { $0.name == "ref" }.map(\.value) == ["roampass"], "\(q) -> \(u)")
+        }
+        let onlyPid = Self.link("https://x.example/p?pid", "wd:Q7")
+        #expect(Self.pairs(onlyPid).map(\.0) == ["ref", "pid"])
+    }
+
     @Test func keysAreMatchedExactly() {
         let u = Self.link("https://x.example/p?REF=keep&Pid=keep2&reference=x", "wd:Q7")
         #expect(Self.pairs(u).map(\.0) == ["REF", "Pid", "reference", "ref", "pid"], "other spellings are other keys")

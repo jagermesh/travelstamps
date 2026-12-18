@@ -292,6 +292,11 @@ struct PlaceDetailsSection: View {
     @ViewBuilder private func sourcesCard(_ d: PlaceDetails) -> some View {
         let sources = d.requiredAttributions()
         if !sources.isEmpty {
+            // Each row keeps a 44 pt tap target (min height). The air that target adds above the first and below the last text line is
+            // pulled back out of the card's own padding, so the card looks like the others (same top and bottom space as Facts / About).
+            let line = UIFont.preferredFont(forTextStyle: .footnote).lineHeight
+            // Only up to the default-and-larger sizes where a source name still fits one line; beyond that a wrapped row would lose its air.
+            let trim = dynamicTypeSize <= .large ? max(0, (44 - line) / 2) : 0
             card("Sources") {
                 // Rows are 44 pt tall links already: no extra spacing between them.
                 VStack(alignment: .leading, spacing: 0) {
@@ -314,6 +319,7 @@ struct PlaceDetailsSection: View {
                     }
                 }
                 }
+                .padding(.vertical, -trim)
             }
         }
     }

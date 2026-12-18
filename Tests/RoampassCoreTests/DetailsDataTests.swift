@@ -56,10 +56,10 @@ struct DetailsDataTests {
 
     // MARK: coverage thresholds
 
-    /// 20,508 records after the duplicate cleanup (20,512 before the four aliased duplicates were dropped).
+    /// 21,312 records (+460 big cities; 20,852 with the three Richmond museums; 20,562 before the museum batch; 20,508 after the duplicate cleanup; 95 places still have no record).
     @Test func theDetailsDatabaseHasTheExpectedRecordCount() throws {
         let n = try Self.records().count
-        #expect(n == 20_508, "records = \(n)")
+        #expect(n == 21_312, "records = \(n)")
     }
 
     /// The four owner landmarks (Chichen Itza, Persepolis, Teotihuacan, Hagia Sophia) each have Wikidata (CC0 1.0) and Wikipedia

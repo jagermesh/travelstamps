@@ -63,7 +63,7 @@ Badges collects the badges you earn: for places and countries, for every contine
 
 Open a place.
 
-A place page shows its picture, the facts we have, an About text with a link to the article when there is one, and a link to open it in Maps. For places you have visited, add the date and your own notes.
+A place page shows its picture, the facts we have, an About text with a link to the article when there is one, a link to open it in Maps, and, for some places, a link to a travel story by a travel blogger that opens inside the app. For places you have visited, add the date and your own notes.
 
 Tips, if you like.
 
@@ -119,5 +119,5 @@ Data Not Collected
 App Review notes
 
 ```
-Roampass needs no account and no sign-in. Location is requested only when the user taps the locate or check-in button and is never stored or sent. The Settings screen has an optional tip jar: four consumable in-app purchases (com.jagermesh.roampass.tip.small, .medium, .large, .xlarge) that unlock no feature; any tip adds a cosmetic "Trail Companion" badge. The app makes no network requests of its own except Apple Maps tiles and the tip purchases processed by Apple.
+Roampass needs no account and no sign-in. Location is requested only when the user taps the locate or check-in button and is never stored or sent. The Settings screen has an optional tip jar: four consumable in-app purchases (com.jagermesh.roampass.tip.small, .medium, .large, .xlarge) that unlock no feature; any tip adds a cosmetic "Trail Companion" badge. The app makes no network requests of its own except Apple Maps tiles and the tip purchases processed by Apple. Links (Wikipedia, websites, Maps) are handed to the system and open in Safari or the relevant app. A travel story opens in the system's Safari view (SFSafariViewController) inside the app; the app itself makes no request, and the link carries only the place id (ref=roampass&pid=<place id>) and opens the blogger's own website.
 ```

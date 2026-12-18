@@ -131,7 +131,8 @@ function saveStories(st) {
   fs.writeFileSync(tmp, text);
   fs.renameSync(tmp, STORIES_PATH);
 }
-// Same rules as Scripts/build_stories.py (which stays the authority); returns a list of messages.
+// Same rules as Scripts/build_stories.py (which stays the authority: it also checks the place exists, aliases and duplicate urls after the alias merge; those messages
+// appear when the save is rejected); returns a list of messages.
 function storyProblems(list) {
   const errs = [];
   if (!Array.isArray(list)) return ['stories must be a list'];
@@ -468,9 +469,15 @@ app.put('/api/stories/:id', (req, res) => {
     const st = loadStories();
     if (list.length) st.stories[id] = list; else delete st.stories[id];
     st.stories = Object.fromEntries(Object.keys(st.stories).sort((a, b) => Number(a.slice(4)) - Number(b.slice(4))).map((k) => [k, st.stories[k]]));
+    const before = fs.existsSync(STORIES_PATH) ? fs.readFileSync(STORIES_PATH, 'utf8') : null;
     saveStories(st);
     runStoriesBuild((err, stdout, stderr) => {
-      if (err) return res.status(200).json({ ok: true, built: false, message: 'Saved Scripts/stories.json, but build_stories.py reported problems: ' + (stderr || err.message) });
+      if (err && err.killed !== true && typeof err.code === 'number') {
+        // build_stories.py rejected the source (it is the authority): put the previous file back so a rejected entry never stays
+        if (before != null) fs.writeFileSync(STORIES_PATH, before); else fs.unlinkSync(STORIES_PATH);
+        return res.status(400).json({ error: 'Rejected by build_stories.py, nothing was saved: ' + (stderr || stdout || err.message).trim() });
+      }
+      if (err) return res.status(200).json({ ok: true, built: false, message: 'Saved Scripts/stories.json, but build_stories.py did not run to the end: ' + (stderr || err.message) });
       res.json({ ok: true, built: true, message: (stdout || 'Saved.').trim() });
     });
   } catch (e) { console.error(e); res.status(500).json({ error: String(e.message || e) }); }

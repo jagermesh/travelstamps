@@ -208,7 +208,7 @@ struct SkyscraperArtTests {
 
     /// The nine categories delivered in round 4 and the number of images the real registry must hold for each (at least 3).
     static let round4Categories = ["lighthouse": 8, "castle": 7, "bridge": 9, "ruins": 8, "temple": 6, "tower": 5,
-                                   "cathedral": 4, "mosque": 3, "gate": 3]
+                                   "cathedral": 6, "mosque": 5, "gate": 5]   // delivered after round 4: +1 each cathedral_subtropical_01, mosque_temperate_02, gate_temperate_03, then +1 each cathedral_boreal_02, mosque_tropical_01, gate_subtropical_02
 
     private func avail(_ category: String, _ climates: [Climate], variants: [Int] = [1, 2, 3]) -> [String: [Int]] {
         Dictionary(uniqueKeysWithValues: climates.map { ("\(category)_\($0.rawValue)", variants) })

@@ -2,11 +2,9 @@
 
 Срез на 2026-12-16. Городами считаются активные записи `city` и `capital` с `ai_featured: true`. Именная иллюстрация — базовый или сезонный PNG по ID в `Art/places`.
 
-**На момент сверки без иллюстрации: 935 из 1192**. В списке **188 секций по странам**. Число в заголовке страны — размер исходной очереди. Галочка означает, что именной PNG уже появился в проекте.
+**На момент сверки без иллюстрации: 935 из 1192**. Полностью готовые группы удаляются из списка. Число в заголовке страны — размер очереди на момент её создания. Галочка означает, что именной PNG уже появился в проекте.
 
-**Прогресс по списку: 19 из 935**.
-
-Dakhla (wd:Q345204) относится к двум странам каталога (Morocco, Western Sahara) и указан в обеих секциях. В общем итоге он посчитан один раз.
+**Осталось нарисовать: 777 городов в 155 секциях по странам**.
 
 ## Afghanistan — 5
 
@@ -15,17 +13,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Herat (wd:Q45313)
 - [ ] Kandahar (wd:Q45604)
 - [ ] Mazar-i-Sharif (wd:Q130469)
-
-## Albania — 8
-
-- [ ] Berat (wd:Q170244)
-- [ ] Durrës (wd:Q83285)
-- [ ] Gjirokastër (wd:Q173690)
-- [ ] Korçë (wd:Q116341)
-- [ ] Krujë (wd:Q194164)
-- [ ] Sarandë (wd:Q193226)
-- [ ] Shkodër (wd:Q131638)
-- [ ] Vlorë (wd:Q159610)
 
 ## Algeria — 8
 
@@ -43,10 +30,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Benguela (wd:Q214248)
 - [ ] Lubango (wd:Q122044)
 - [ ] M'banza-Kongo (wd:Q500189)
-
-## Anguilla — 1
-
-- [x] The Valley (wd:Q30994)
 
 ## Antigua and Barbuda — 1
 
@@ -74,16 +57,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Darwin (wd:Q11568)
 - [ ] Hobart (wd:Q40191)
 
-## Austria — 7
-
-- [ ] Bregenz (wd:Q21882134)
-- [ ] Graz (wd:Q13298)
-- [ ] Hallstatt (wd:Q131633)
-- [ ] Innsbruck (wd:Q1735)
-- [ ] Klagenfurt am Wörthersee (wd:Q41753)
-- [ ] Linz (wd:Q41329)
-- [ ] Salzburg (wd:Q34713)
-
 ## Azerbaijan — 6
 
 - [ ] Guba (wd:Q647982)
@@ -108,17 +81,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 ## Barbados — 1
 
 - [ ] Bridgetown (wd:Q36168)
-
-## Belarus — 4
-
-- [ ] Brest (wd:Q140147)
-- [ ] Gomel (wd:Q2678)
-- [ ] Hrodna (wd:Q181376)
-- [ ] Vitebsk (wd:Q102217)
-
-## Belgium — 1
-
-- [ ] Namur (wd:Q134121)
 
 ## Belize — 4
 
@@ -156,10 +118,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Sucre (wd:Q2907)
 - [ ] Tarija (wd:Q35004)
 
-## Bosnia and Herzegovina — 1
-
-- [ ] Banja Luka (wd:Q131127)
-
 ## Botswana — 3
 
 - [ ] Gaborone (wd:Q3919)
@@ -191,28 +149,11 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Bandar Seri Begawan (wd:Q9279)
 - [ ] Kuala Belait (wd:Q588045)
 
-## Bulgaria — 10
-
-- [ ] Burgas (wd:Q6509)
-- [ ] Gabrovo (wd:Q180131)
-- [ ] Lovech (wd:Q189328)
-- [ ] Pleven (wd:Q165420)
-- [ ] Plovdiv (wd:Q459)
-- [ ] Ruse (wd:Q160173)
-- [ ] Stara Zagora (wd:Q170415)
-- [ ] Varna (wd:Q6506)
-- [ ] Veliko Tarnovo (wd:Q173474)
-- [ ] Vidin (wd:Q178531)
-
 ## Burkina Faso — 3
 
 - [ ] Banfora (wd:Q639674)
 - [ ] Bobo-Dioulasso (wd:Q223761)
 - [ ] Ouagadougou (wd:Q3777)
-
-## Burundi — 1
-
-- [x] Gitega (wd:Q167551)
 
 ## Cambodia — 10
 
@@ -236,18 +177,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Maroua (wd:Q818824)
 - [ ] Ngaoundéré (wd:Q745906)
 - [ ] Yaoundé (wd:Q3808)
-
-## Cape Verde — 1
-
-- [x] Praia (wd:Q3751)
-
-## Cayman Islands — 1
-
-- [x] George Town (wd:Q172996)
-
-## Central African Republic — 1
-
-- [ ] Bangui (wd:Q3832)
 
 ## Chad — 1
 
@@ -285,16 +214,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Puntarenas (wd:Q30687)
 - [ ] San José (wd:Q3070)
 
-## Croatia — 7
-
-- [ ] Osijek (wd:Q1640)
-- [ ] Rijeka (wd:Q1647)
-- [ ] Split (wd:Q1663)
-- [ ] Varaždin (wd:Q5420)
-- [ ] Vukovar (wd:Q5867)
-- [ ] Zadar (wd:Q3370)
-- [ ] Šibenik (wd:Q3549)
-
 ## Cuba — 10
 
 - [ ] Bayamo (wd:Q115382)
@@ -308,20 +227,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Santa Clara (wd:Q211590)
 - [ ] Santiago de Cuba (wd:Q117040)
 
-## Cyprus — 1
-
-- [ ] Larnaca (wd:Q171882)
-
-## Czech Republic — 7
-
-- [ ] Brno (wd:Q14960)
-- [ ] Karlovy Vary (wd:Q384544)
-- [ ] Liberec (wd:Q146351)
-- [ ] Olomouc (wd:Q81137)
-- [ ] Ostrava (wd:Q8385)
-- [ ] Plzeň (wd:Q43453)
-- [ ] České Budějovice (wd:Q16506)
-
 ## Democratic Republic of the Congo — 4
 
 - [ ] Bukavu (wd:Q222279)
@@ -329,18 +234,9 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Kisangani (wd:Q146723)
 - [ ] Lubumbashi (wd:Q187593)
 
-## Denmark — 2
-
-- [ ] Aalborg (wd:Q25410)
-- [ ] Hillerød (wd:Q27425)
-
 ## Djibouti — 1
 
 - [ ] Djibouti (wd:Q3604)
-
-## Dominica — 1
-
-- [x] Roseau (wd:Q36281)
 
 ## Dominican Republic — 6
 
@@ -390,15 +286,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Keren (wd:Q534409)
 - [ ] Massawa (wd:Q275635)
 
-## Estonia — 6
-
-- [ ] Haapsalu (wd:Q191106)
-- [ ] Kuressaare (wd:Q188179)
-- [ ] Pärnu (wd:Q102365)
-- [ ] Rakvere (wd:Q191889)
-- [ ] Tartu (wd:Q13972)
-- [ ] Viljandi (wd:Q44840)
-
 ## Eswatini — 3
 
 - [ ] Lobamba (wd:Q101418)
@@ -412,10 +299,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Hawaasa (wd:Q755765)
 - [ ] Mekele (wd:Q332319)
 
-## Falkland Islands — 1
-
-- [x] Stanley (wd:Q12245)
-
 ## Federated States of Micronesia — 2
 
 - [ ] Kolonia (wd:Q514165)
@@ -426,47 +309,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Lautoka (wd:Q856662)
 - [ ] Levuka (wd:Q26692)
 - [ ] Suva (wd:Q38807)
-
-## Finland — 10
-
-- [ ] Hämeenlinna (wd:Q202158)
-- [ ] Jyväskylä (wd:Q134620)
-- [ ] Kuopio (wd:Q162279)
-- [ ] Lahti (wd:Q28911)
-- [ ] Mariehamn (wd:Q48329)
-- [ ] Oulu (wd:Q47048)
-- [ ] Rovaniemi (wd:Q103717)
-- [ ] Tampere (wd:Q40840)
-- [ ] Turku (wd:Q38511)
-- [ ] Vaasa (wd:Q125080)
-
-## France — 25
-
-- [ ] Ajaccio (wd:Q40104)
-- [ ] Avignon (wd:Q6397)
-- [ ] Besançon (wd:Q37776)
-- [ ] Bordeaux (wd:Q1479)
-- [ ] Caen (wd:Q41185)
-- [ ] Cannes (wd:Q39984)
-- [ ] Cayenne (wd:Q44401)
-- [ ] Dijon (wd:Q7003)
-- [ ] Fort-de-France (wd:Q81621)
-- [ ] Gustavia (wd:Q34112)
-- [ ] Lille (wd:Q648)
-- [ ] Lourdes (wd:Q3327)
-- [ ] Metropolis of Lyon (wd:Q16665897)
-- [ ] Metz (wd:Q22690)
-- [ ] Nantes (wd:Q12191)
-- [ ] Nice (wd:Q33959)
-- [ ] Nouméa (wd:Q9733)
-- [ ] Orléans (wd:Q6548)
-- [ ] Papeete (wd:Q130800)
-- [ ] Rennes (wd:Q647)
-- [ ] Rouen (wd:Q30974)
-- [ ] Saint-Denis (wd:Q47045)
-- [ ] Saint-Pierre (wd:Q185678)
-- [ ] Toulouse (wd:Q7880)
-- [ ] Vaitape (wd:Q3498189)
 
 ## Gabon — 3
 
@@ -490,28 +332,12 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Kumasi (wd:Q182059)
 - [ ] Sekondi-Takoradi (wd:Q243293)
 
-## Greece — 9
-
-- [ ] Corfu (wd:Q205832)
-- [ ] Ermoupolis (wd:Q210087)
-- [ ] Heraklion (wd:Q160544)
-- [ ] Ioannina (wd:Q183199)
-- [ ] Nafpaktos (wd:Q782278)
-- [ ] Patras (wd:Q133123)
-- [ ] Piraeus (wd:Q58976)
-- [ ] Santorini (wd:Q129296)
-- [ ] Thessaloniki (wd:Q17151)
-
 ## Greenland — 4
 
 - [ ] Ilulissat (wd:Q191047)
 - [ ] Nuuk (wd:Q226)
 - [ ] Qaqortoq (wd:Q221203)
 - [ ] Sisimiut (wd:Q208098)
-
-## Grenada — 1
-
-- [x] St. George's (wd:Q41547)
 
 ## Guatemala — 4
 
@@ -523,10 +349,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 ## Guinea — 1
 
 - [ ] Conakry (wd:Q3733)
-
-## Guinea-Bissau — 1
-
-- [x] Bissau (wd:Q3739)
 
 ## Guyana — 1
 
@@ -546,23 +368,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] San Pedro Sula (wd:Q274584)
 - [ ] Tegucigalpa (wd:Q3238)
 - [ ] Trujillo (wd:Q992173)
-
-## Hungary — 9
-
-- [ ] Debrecen (wd:Q79880)
-- [ ] Eger (wd:Q167109)
-- [ ] Győr (wd:Q134494)
-- [ ] Kecskemét (wd:Q171357)
-- [ ] Miskolc (wd:Q102397)
-- [ ] Pécs (wd:Q45779)
-- [ ] Szeged (wd:Q81581)
-- [ ] Székesfehérvár (wd:Q130212)
-- [ ] Veszprém (wd:Q146317)
-
-## Iceland — 2
-
-- [ ] Akureyri (wd:Q29042)
-- [ ] Ísafjörður (wd:Q106896)
 
 ## India — 30
 
@@ -633,22 +438,23 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Beersheba (wd:Q41843)
 - [ ] Haifa (wd:Q41621)
 
-## Italy — 14
+## Italy — 15
 
-- [ ] Agrigento (wd:Q13678)
-- [ ] Bari (wd:Q3519)
-- [ ] Bologna (wd:Q1891)
-- [ ] Cagliari (wd:Q1897)
-- [ ] Catania (wd:Q1903)
-- [ ] Genoa (wd:Q1449)
-- [ ] Lecce (wd:Q13386)
-- [ ] Noto (wd:Q487174)
-- [ ] Palermo (wd:Q2656)
-- [ ] Perugia (wd:Q3437)
+- [x] Agrigento (wd:Q13678)
+- [x] Bari (wd:Q3519)
+- [x] Bologna (wd:Q1891)
+- [x] Cagliari (wd:Q1897)
+- [x] Catania (wd:Q1903)
+- [x] Genoa (wd:Q1449)
+- [x] Lecce (wd:Q13386)
+- [x] Noto (wd:Q487174)
+- [x] Palermo (wd:Q2656)
+- [x] Perugia (wd:Q3437)
 - [ ] Pisa (wd:Q13375)
 - [ ] Siena (wd:Q2751)
 - [ ] Trieste (wd:Q546)
 - [ ] Turin (wd:Q495)
+- [x] Bergamo (wd:Q628)
 
 ## Ivory Coast — 3
 
@@ -755,10 +561,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 ## Lesotho — 1
 
 - [ ] Maseru (wd:Q3909)
-
-## Liberia — 1
-
-- [x] Monrovia (wd:Q3748)
 
 ## Libya — 3
 
@@ -984,10 +786,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Rafah (wd:Q172343)
 - [ ] Ramallah (wd:Q158119)
 
-## Panama — 1
-
-- [x] Bocas del Toro (wd:Q888971)
-
 ## Papua New Guinea — 1
 
 - [ ] Port Moresby (wd:Q36526)
@@ -1161,10 +959,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Kigali (wd:Q3859)
 - [ ] Nyanza (wd:Q528679)
 
-## Saint Helena, Ascension and Tristan da Cunha — 1
-
-- [x] Jamestown (wd:Q30970)
-
 ## Saint Kitts and Nevis — 2
 
 - [ ] Basseterre (wd:Q41295)
@@ -1273,23 +1067,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 
 - [ ] Juba (wd:Q1947)
 
-## Spain — 14
-
-- [ ] Granada (wd:Q8810)
-- [ ] Las Palmas (wd:Q11974)
-- [ ] Logroño (wd:Q31917806)
-- [ ] Madrid city (wd:Q116170766)
-- [ ] Mérida (wd:Q14323)
-- [ ] Oviedo City (wd:Q21414421)
-- [ ] Palma de Mallorca (wd:Q8826)
-- [ ] Pamplona (wd:Q10282)
-- [ ] Santa Cruz de Tenerife (wd:Q14328)
-- [ ] Santander (wd:Q12233)
-- [ ] Santiago de Compostela (wd:Q14314)
-- [ ] Toledo (wd:Q5836)
-- [ ] Valencia (wd:Q8818)
-- [ ] Zaragoza (wd:Q10305)
-
 ## Sri Lanka — 6
 
 - [ ] Colombo (wd:Q35381)
@@ -1321,10 +1098,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Aleppo (wd:Q41183)
 - [ ] Hama (wd:Q173545)
 - [ ] Latakia (wd:Q200030)
-
-## São Tomé and Príncipe — 1
-
-- [x] São Tomé (wd:Q3932)
 
 ## Taiwan — 4
 
@@ -1430,23 +1203,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Ras al-Khaimah (wd:Q2126436)
 - [ ] Sharjah (wd:Q289693)
 
-## United Kingdom — 10
-
-- [x] Bath (wd:Q22889)
-- [ ] Belfast (wd:Q10686)
-- [x] Birmingham (wd:Q2256)
-- [x] Cambridge (wd:Q350)
-- [ ] Cardiff (wd:Q10690)
-- [ ] Georgetown (wd:Q695774)
-- [ ] Gibraltar (wd:Q1410)
-- [x] Oxford (wd:Q34217)
-- [x] Road Town (wd:Q179431)
-- [ ] York (wd:Q42462)
-
-## United States Virgin Islands — 1
-
-- [x] Charlotte Amalie (wd:Q51681)
-
 ## Uruguay — 4
 
 - [ ] Colonia del Sacramento (wd:Q56064)
@@ -1484,10 +1240,6 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Hội An (wd:Q36160)
 - [ ] Saigon (wd:Q135026770)
 
-## Western Sahara — 1
-
-- [x] Dakhla (wd:Q345204)
-
 ## Yemen — 6
 
 - [ ] Aden (wd:Q131694)
@@ -1507,3 +1259,458 @@ Dakhla (wd:Q345204) относится к двум странам каталог
 - [ ] Bulawayo (wd:Q193250)
 - [ ] Harare (wd:Q3921)
 - [ ] Mutare (wd:Q399322)
+
+---
+
+# Другие места и секции, которым нужен арт (добавлено Claude)
+
+Срез на 2026-12-16. Города выше не повторяются. Здесь избранные (`ai_featured`) места **без именной иллюстрации**, по подтипам каталога, в каждом подтипе самые высокие по нашей оценке (`ai_rating`) места. Это приоритетная очередь, а не полный список: всего избранных мест без именной картинки около 6 600 (почти все национальные парки, музеи и археологические места).
+
+Как читать: порядок внутри секции по убыванию оценки; галочка ставится, когда именной PNG `wd_Q….png` появился в `Art/places`. После очередной партии: `Scripts/sync_art_overrides.py --write`, `apply_featured.py`, `optimize_art.py`.
+
+## Достопримечательности (landmark) — 115 без арта из 366 (первые 25)
+
+- [ ] Hagia Sophia (TR, wd:Q12506)
+- [ ] Prophet's Mosque (SA, wd:Q486080)
+- [ ] Louvre Palace (FR, wd:Q1075988)
+- [ ] Winter Palace (RU, wd:Q182147)
+- [ ] Pena Palace (PT, wd:Q69513)
+- [ ] Umayyad Mosque (SY, wd:Q183562)
+- [ ] Hofburg Palace (AT, wd:Q46242)
+- [ ] Shah Mosque (IR, wd:Q643098)
+- [ ] Hawa Mahal (IN, wd:Q836531)
+- [ ] Doge's Palace (IT, wd:Q189883)
+- [ ] Gateway Arch (US, wd:Q2027162)
+- [ ] Belvedere (AT, wd:Q211818)
+- [ ] Sheikh Lotfollah Mosque (IR, wd:Q856356)
+- [ ] Basilica Cistern (TR, wd:Q216511)
+- [ ] El Escorial (ES, wd:Q28471)
+- [ ] Palace of the Parliament (RO, wd:Q164150)
+- [ ] Catherine Palace (RU, wd:Q2854543)
+- [ ] Prince's Palace of Monaco (MC, wd:Q1164788)
+- [ ] Imam Reza Shrine (IR, wd:Q1791841)
+- [ ] Amalienborg (DK, wd:Q211053)
+- [ ] Dolmabahçe Palace (TR, wd:Q274141)
+- [ ] Royal Palace of Madrid (ES, wd:Q171517)
+- [ ] Imam Husayn Mausoleum (IQ, wd:Q773704)
+- [ ] Imam Ali Mosque (IQ, wd:Q838359)
+- [ ] Kuwait Towers (KW, wd:Q1335640)
+
+## Национальные парки и заповедные территории (national_park) — 1298 без арта из 1397 (первые 30)
+
+- [ ] Galápagos National Park (EC, wd:Q112375)
+- [ ] Iguaçu National Park (BR, wd:Q742315)
+- [ ] Iguazú National Park (AR, wd:Q474205)
+- [ ] Canadian Rocky Mountain Parks (CA, wd:Q72895)
+- [ ] Vatnajökull National Park (IS, wd:Q1353292)
+- [ ] Tikal National Park (GT, wd:Q6063031)
+- [ ] Namib-Naukluft National Park (NA, wd:Q1773441)
+- [ ] Etosha National Park (NA, wd:Q675633)
+- [ ] Rapa Nui National Park (CL, wd:Q1763364)
+- [ ] Kilimanjaro National Park (TZ, wd:Q756790)
+- [ ] Canaima National Park (VE, wd:Q1244337)
+- [ ] Lençóis Maranhenses National Park (BR, wd:Q647777)
+- [ ] Blue Mountains National Park (AU, wd:Q885558)
+- [ ] Fernando de Noronha Marine National Park (BR, wd:Q1946032)
+- [ ] Gunung Mulu National Park (MY, wd:Q61535)
+- [ ] Kinabalu Park (MY, wd:Q834893)
+- [ ] Amboseli National Park (KE, wd:Q458423)
+- [ ] Daintree National Park (AU, wd:Q1157644)
+- [ ] Aoraki / Mount Cook National Park (NZ, wd:Q1950336)
+- [ ] Simien Mountains National Park (ET, wd:Q504315)
+- [ ] Gobi Gurvansaikhan National Park (MN, wd:Q1533528)
+- [ ] Manuel Antonio National Park (CR, wd:Q112854)
+- [ ] Chitwan National Park (NP, wd:Q1075023)
+- [ ] Cradle Mountain-Lake St Clair National Park (AU, wd:Q1138453)
+- [ ] Teide National Park (ES, wd:Q715124)
+- [ ] Corcovado National Park (CR, wd:Q869074)
+- [ ] Bromo Tengger Semeru National Park (ID, wd:Q1135025)
+- [ ] Chobe National Park (BW, wd:Q859389)
+- [ ] Puerto Princesa Subterranean River National Park (PH, wd:Q824602)
+- [ ] Durmitor National Park (ME, wd:Q3364446)
+
+## Музеи (museum) — 509 без арта из 537 (первые 20)
+
+- [ ] Hermitage Museum (RU, wd:Q132783)
+- [ ] National Museum of Anthropology (MX, wd:Q524249)
+- [ ] Museum of Modern Art (US, wd:Q188740)
+- [ ] Natural History Museum (GB, wd:Q309388)
+- [ ] Musée National d'Art Moderne (FR, wd:Q1895953)
+- [ ] National Palace Museum (TW, wd:Q540668)
+- [ ] National Air and Space Museum (US, wd:Q752669)
+- [ ] Vasa Museum (SE, wd:Q901371)
+- [ ] Kunsthistorisches Museum (AT, wd:Q95569)
+- [ ] Frida Kahlo Museum (MX, wd:Q2663377)
+- [ ] Louvre Abu Dhabi (AE, wd:Q3176133)
+- [ ] Acropolis Museum (GR, wd:Q421084)
+- [ ] Tate Modern (GB, wd:Q193375)
+- [ ] Museum Island (DE, wd:Q151963)
+- [ ] American Museum of Natural History (US, wd:Q217717)
+- [ ] National Archaeological Museum of Athens (GR, wd:Q637187)
+- [ ] National September 11 Memorial & Museum (US, wd:Q1136137)
+- [ ] Pergamon Museum (DE, wd:Q157298)
+- [ ] Musée Rodin (FR, wd:Q650519)
+- [ ] Israel Museum (IL, wd:Q46815)
+
+## Замки, дворцы, крепости (castle) — 152 без арта из 180 (первые 20)
+
+- [ ] Kremlin and Red Square (RU, wd:Q16961872)
+- [ ] Palace and gardens of Schönbrunn (AT, wd:Q64596229)
+- [ ] Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang (CN, wd:Q4920250)
+- [ ] Cité de Carcassonne (FR, wd:Q389269)
+- [ ] Red Fort (IN, wd:Q45957)
+- [ ] Agra Fort (IN, wd:Q171857)
+- [ ] Sigiriya (LK, wd:Q272153)
+- [ ] Mehrangarh Fort (IN, wd:Q1483099)
+- [ ] Elmina Castle (GH, wd:Q55264655)
+- [ ] Trakai Island Castle (LT, wd:Q1482013)
+- [ ] Kronborg (DK, wd:Q189358)
+- [ ] Port, Fortresses and Group of Monuments, Cartagena (CO, wd:Q6091925)
+- [ ] Malbork Castle (PL, wd:Q71279)
+- [ ] Palais des Papes (FR, wd:Q143463)
+- [ ] Bam Citadel (IR, wd:Q43277)
+- [ ] Wawel Castle (PL, wd:Q18820)
+- [ ] Predjama Castle (SI, wd:Q79217)
+- [ ] Suomenlinna (FI, wd:Q1292442)
+- [ ] Hohensalzburg Fortress (AT, wd:Q679292)
+- [ ] Heidelberg Castle (DE, wd:Q327265)
+
+## Озёра и реки (lake) — 252 без арта из 288 (первые 15)
+
+- [ ] Kerala backwaters (IN, wd:Q666519)
+- [ ] Lake Nicaragua (NI, wd:Q173862)
+- [ ] Sea of Galilee (IL, wd:Q126982)
+- [ ] Jellyfish Lake (PW, wd:Q263422)
+- [ ] Crater Lake (US, wd:Q329266)
+- [ ] West Lake (CN, wd:Q502371)
+- [ ] Lake Assal (DJ, wd:Q81239)
+- [ ] Lake Sevan (AM, wd:Q181932)
+- [ ] Lake Annecy (FR, wd:Q576704)
+- [ ] Etosha Pan (NA, wd:Q280231)
+- [ ] Lake Bohinj (SI, wd:Q831903)
+- [ ] Nahuel Huapi Lake (AR, wd:Q498371)
+- [ ] Laguna Colorada (BO, wd:Q1327873)
+- [ ] Lake Huron (CA, wd:Q1383)
+- [ ] Hoàn Kiếm Lake (VN, wd:Q1151254)
+
+## Водопады (waterfall) — 201 без арта из 218 (первые 15)
+
+- [ ] Horseshoe Falls (CA, wd:Q1373778)
+- [ ] Kuang Si Falls (LA, wd:Q2584261)
+- [ ] Goðafoss (IS, wd:Q1137629)
+- [ ] Veliki slap (HR, wd:Q53890063)
+- [ ] Svartifoss (IS, wd:Q1145786)
+- [ ] Huka Falls (NZ, wd:Q38477)
+- [ ] Havasu Falls (US, wd:Q5683183)
+- [ ] Blue Nile Falls (ET, wd:Q1266055)
+- [ ] Ouzoud Falls (MA, wd:Q38212)
+- [ ] Multnomah Falls (US, wd:Q37319)
+- [ ] Hierve el Agua (MX, wd:Q155246)
+- [ ] Agua Azul (MX, wd:Q577886)
+- [ ] Dynjandi (IS, wd:Q281535)
+- [ ] Gavarnie Falls (FR, wd:Q1496402)
+- [ ] Kravica (BA, wd:Q37472)
+
+## Пляжи (beach) — 132 без арта из 146 (первые 15)
+
+- [ ] Whitehaven Beach (AU, wd:Q2123432)
+- [ ] Anse Lazio (SC, wd:Q949218)
+- [ ] Eagle Beach (AW, wd:Q5325023)
+- [ ] Railay Beach (TH, wd:Q664877)
+- [ ] Hicacos Peninsula (CU, wd:Q1514907)
+- [ ] Palm Beach (AW, wd:Q6976737)
+- [ ] Porto de Galinhas beach (BR, wd:Q2334856)
+- [ ] Praia da Marinha (PT, wd:Q1626861)
+- [ ] Pantai Kuta (ID, wd:Q7475907)
+- [ ] Seven Mile Beach (GB, wd:Q7457330)
+- [ ] Benagil (PT, wd:Q2895643)
+- [ ] Utah Beach (FR, wd:Q757273)
+- [ ] Anakena (CL, wd:Q484376)
+- [ ] Balos Lagoon (GR, wd:Q805498)
+- [ ] Cable Beach (AU, wd:Q14205848)
+
+## Археологические места (archaeological_site) — 336 без арта из 367 (первые 15)
+
+- [ ] Angkor (KH, wd:Q163607)
+- [ ] Giza Necropolis (EG, wd:Q13217298)
+- [ ] Chichen Itza (MX, wd:Q5859)
+- [ ] Persepolis (IR, wd:Q129072)
+- [ ] Giza pyramid complex (EG, wd:Q12508)
+- [ ] Karnak Temple Complex (EG, wd:Q522862)
+- [ ] Ancient Thebes with its Necropolis (EG, wd:Q141298543)
+- [ ] Baalbek (LB, wd:Q178835)
+- [ ] Roman Forum (IT, wd:Q180212)
+- [ ] Teotihuacan (MX, wd:Q172613)
+- [ ] Copán (HN, wd:Q214827)
+- [ ] Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur (EG, wd:Q1175856)
+- [ ] Luxor Temple (EG, wd:Q319841)
+- [ ] Pyramid of Khafre (EG, wd:Q208358)
+- [ ] Angkor Thom (KH, wd:Q223665)
+
+## Святыни (sacred_site) — 132 без арта из 141 (первые 10)
+
+- [ ] Temple of Kukulcan (MX, wd:Q1128327)
+- [ ] Bayon (KH, wd:Q654024)
+- [ ] Paro Taktsang (BT, wd:Q2209873)
+- [ ] Jerónimos Monastery (PT, wd:Q272781)
+- [ ] Fushimi Inari-taisha (JP, wd:Q714828)
+- [ ] Hallgrímskirkja (IS, wd:Q271466)
+- [ ] Lumbini (NP, wd:Q9213)
+- [ ] Itsukushima Shrine (JP, wd:Q191763)
+- [ ] St. Stephen's Basilica (HU, wd:Q338665)
+- [ ] Tōdai-ji Temple (JP, wd:Q460367)
+
+## Соборы (cathedral) — 107 без арта из 124 (первые 10)
+
+- [ ] Church of the Holy Sepulchre (IL, wd:Q187702)
+- [ ] Mosque-Cathedral of Cordoba (ES, wd:Q33200)
+- [ ] Monolithic churches in Lalibela (ET, wd:Q642979)
+- [ ] Santiago de Compostela Cathedral (ES, wd:Q205136)
+- [ ] Florence Cathedral (IT, wd:Q191739)
+- [ ] St. Vitus Cathedral (CZ, wd:Q5949)
+- [ ] Sacré-Cœur (FR, wd:Q28785)
+- [ ] St Mark's Basilica (IT, wd:Q172988)
+- [ ] St. Stephen's Cathedral (AT, wd:Q5943)
+- [ ] Chartres Cathedral (FR, wd:Q180274)
+
+## Храмы (temple) — 77 без арта из 84 (первые 10)
+
+- [ ] Historic Monuments of Ancient Kyoto (JP, wd:Q874027)
+- [ ] Kiyomizu-dera (JP, wd:Q221716)
+- [ ] Prambanan (ID, wd:Q47721)
+- [ ] Borobudur Temple Compounds (ID, wd:Q29070)
+- [ ] Kathmandu Valley (NP, wd:Q970717)
+- [ ] Khajuraho Group of Monuments (IN, wd:Q167298)
+- [ ] Rila Monastery (BG, wd:Q207945)
+- [ ] Mahabodhi Temple (IN, wd:Q4513)
+- [ ] Konark Sun Temple (IN, wd:Q752091)
+- [ ] Shrines and Temples of Nikkō (JP, wd:Q1063133)
+
+## Мечети (mosque) — 22 без арта из 24 (первые 10)
+
+- [ ] Temple Mount (IL, wd:Q193163)
+- [ ] Sheikh Zayed Mosque (AE, wd:Q695604)
+- [ ] Hassan II Mosque (MA, wd:Q41346)
+- [ ] Great Mosque of Djenné (ML, wd:Q683632)
+- [ ] Al-Aqsa Mosque (PS, wd:Q12192963)
+- [ ] Süleymaniye Mosque (TR, wd:Q178643)
+- [ ] Badshahi Mosque (PK, wd:Q330872)
+- [ ] Jama Masjid, Delhi (IN, wd:Q233678)
+- [ ] Jameh Mosque of Isfahan (IR, wd:Q1256501)
+- [ ] Nasir-ol-Molk Mosque (IR, wd:Q1962312)
+
+## Памятники (monument) — 210 без арта из 224 (первые 10)
+
+- [ ] Al Khazneh (JO, wd:Q1259626)
+- [ ] Works of Antoni Gaudí (ES, wd:Q921745)
+- [ ] David (IT, wd:Q179900)
+- [ ] Anne Frank House (NL, wd:Q165366)
+- [ ] Tomb of Tutankhamun (EG, wd:Q835309)
+- [ ] Cambodian Memorial Sites: From centres of repression to places of peace and reflection (KH, wd:Q134721311)
+- [ ] Way of Saint James (ES, wd:Q41150)
+- [ ] Gateway of India (IN, wd:Q864862)
+- [ ] Qutb Minar complex (IN, wd:Q1074330)
+- [ ] Yad Vashem (IL, wd:Q156591)
+
+## Мосты (bridge) — 73 без арта из 93 (первые 10)
+
+- [ ] Széchenyi Chain Bridge (HU, wd:Q465534)
+- [ ] Rialto Bridge (IT, wd:Q52505)
+- [ ] Ponte Vecchio (IT, wd:Q208633)
+- [ ] Aqueduct of Segovia (ES, wd:Q244947)
+- [ ] Øresund Bridge (DK, wd:Q297871)
+- [ ] Golden Bridge (VN, wd:Q55954790)
+- [ ] Howrah Bridge (IN, wd:Q739641)
+- [ ] Pont Saint-Bénézet (FR, wd:Q284444)
+- [ ] Mehmed Paša Sokolović Bridge (BA, wd:Q210055)
+- [ ] Chapel Bridge (CH, wd:Q25225)
+
+## Башни (tower) — 50 без арта из 58 (первые 10)
+
+- [ ] Qutb Minar (IN, wd:Q187635)
+- [ ] Tokyo Tower (JP, wd:Q183536)
+- [ ] Galata Tower (TR, wd:Q91274)
+- [ ] Kyaiktiyo Pagoda (MM, wd:Q1192804)
+- [ ] Meenakshi Temple (IN, wd:Q1424358)
+- [ ] Giralda (ES, wd:Q834479)
+- [ ] Belfry of Bruges (BE, wd:Q2441211)
+- [ ] Maiden Tower (AZ, wd:Q842822)
+- [ ] Azadi Tower (IR, wd:Q1140026)
+- [ ] Sky Tower (NZ, wd:Q722125)
+
+## Небоскрёбы (skyscraper) — 32 без арта из 37 (первые 10)
+
+- [ ] One World Trade Center (US, wd:Q11245)
+- [ ] Chrysler Building (US, wd:Q11274)
+- [ ] Oriental Pearl Tower (CN, wd:Q223207)
+- [ ] Shanghai Tower (CN, wd:Q18547)
+- [ ] Abraj Al Bait (SA, wd:Q189476)
+- [ ] Ryugyong Hotel (KP, wd:Q29272)
+- [ ] The Shard (GB, wd:Q18536)
+- [ ] Kuala Lumpur Tower (MY, wd:Q745016)
+- [ ] Montparnasse Tower (FR, wd:Q323767)
+- [ ] Merdeka 118 (MY, wd:Q7969454)
+
+## Пещеры (cave) — 104 без арта из 111 (первые 10)
+
+- [ ] Waitomo Caves (NZ, wd:Q1071889)
+- [ ] Actun Tunichil Muknal (BZ, wd:Q344570)
+- [ ] Massabielle Grotto (FR, wd:Q1918916)
+- [ ] Seokguram (KR, wd:Q489820)
+- [ ] Caves of Aggtelek Karst and Slovak Karst (HU, wd:Q608090)
+- [ ] Blue Grotto (MT, wd:Q882491)
+- [ ] Laas Gaal (SO, wd:Q1799347)
+- [ ] Coves del Drach (ES, wd:Q429431)
+- [ ] Prometheus Cave (GE, wd:Q3647379)
+- [ ] Sof Omar Caves (ET, wd:Q3444339)
+
+## Парки аттракционов (theme_park) — 102 без арта из 114 (первые 8)
+
+- [ ] Tokyo DisneySea (JP, wd:Q1202341)
+- [ ] Legoland Billund (DK, wd:Q1063513)
+- [ ] Universal Studios Florida (US, wd:Q1880820)
+- [ ] Disneyland Park (FR, wd:Q2313567)
+- [ ] Universal's Islands of Adventure (US, wd:Q2583112)
+- [ ] Universal Studios Singapore (SG, wd:Q1186714)
+- [ ] Universal Studios Hollywood (US, wd:Q1337576)
+- [ ] Puy du Fou (FR, wd:Q3411109)
+
+## Зоопарки (zoo) — 86 без арта из 97 (первые 8)
+
+- [ ] Monterey Bay Aquarium (US, wd:Q1754233)
+- [ ] Night Safari (SG, wd:Q2234723)
+- [ ] Shedd Aquarium (US, wd:Q2166515)
+- [ ] Chengdu Research Base of Giant Panda Breeding (CN, wd:Q1067861)
+- [ ] SeaWorld Orlando (US, wd:Q2449490)
+- [ ] Okinawa Churaumi Aquarium (JP, wd:Q1445750)
+- [ ] Australia Zoo (AU, wd:Q781321)
+- [ ] San Diego Zoo Safari Park (US, wd:Q1368242)
+
+## Сады (garden) — 56 без арта из 60 (первые 8)
+
+- [ ] Inhotim (BR, wd:Q478245)
+- [ ] Kirstenbosch National Botanical Garden (ZA, wd:Q289277)
+- [ ] Rio de Janeiro Botanical Garden (BR, wd:Q45242)
+- [ ] Sir Seewoosagur Ramgoolam Botanical Garden (MU, wd:Q931430)
+- [ ] Montreal Botanical Garden (CA, wd:Q894652)
+- [ ] Jardin des plantes (FR, wd:Q730948)
+- [ ] The Huntington Library, Art Museum, and Botanical Gardens (US, wd:Q1400558)
+- [ ] Royal Botanic Gardens, Peradeniya (LK, wd:Q3119056)
+
+## Маяки (lighthouse) — 9 без арта из 23 (первые 9)
+
+- [ ] California Lighthouse (AW, wd:Q2279321)
+- [ ] Amédée lighthouse (FR, wd:Q2039568)
+- [ ] Galle Lighthouse (LK, wd:Q5518911)
+- [ ] Cape Hatteras Lighthouse (US, wd:Q2508238)
+- [ ] Port Said Lighthouse (EG, wd:Q3064168)
+- [ ] Pilsum Lighthouse (DE, wd:Q539709)
+- [ ] Sõrve Lighthouse (EE, wd:Q3376479)
+- [ ] Skagen Lighthouse (DK, wd:Q12000806)
+- [ ] Lizard Lighthouse (GB, wd:Q1866643)
+
+## Места для дайвинга (dive_site) — 6 без арта из 16 (первые 6)
+
+- [ ] Dean's Blue Hole (BS, wd:Q1181185)
+- [ ] SS Thistlegorm (EG, wd:Q32276)
+- [ ] Ik Kil (MX, wd:Q1818515)
+- [ ] U-352 (US, wd:Q32804)
+- [ ] Sea of Galilee Boat (IL, wd:Q7440096)
+- [ ] HMS Defender (EG, wd:Q499365)
+
+## Объекты Всемирного наследия (world_heritage) — 54 без арта из 58 (первые 10)
+
+- [ ] World Heritage Dolomites (IT, wd:Q2558177)
+- [ ] Beaches of the D-Day Landings, Normandy, 1944 (FR, wd:Q3390891)
+- [ ] Curonian Spit (LT, wd:Q5595)
+- [ ] Le Morne Brabant (MU, wd:Q1129992)
+- [ ] Pilot Plan of Brasília (BR, wd:Q3391360)
+- [ ] Ayutthaya Historical Park (TH, wd:Q1025100)
+- [ ] Ruins of St. Paul's (CN, wd:Q1551411)
+- [ ] Australian Convict Sites (AU, wd:Q391496)
+- [ ] Antigua Naval Dockyard and Related Archaeological Sites (AG, wd:Q124402010)
+- [ ] Jantar Mantar (IN, wd:Q2045115)
+
+## Культурные ландшафты (cultural_landscape) — 74 без арта из 77 (первые 10)
+
+- [ ] Rio de Janeiro: Carioca Landscapes between the Mountain and the Sea (BR, wd:Q3374972)
+- [ ] Rice Terraces of the Philippine Cordilleras (PH, wd:Q1503858)
+- [ ] Viñales Valley (CU, wd:Q48108)
+- [ ] Portovenere, Cinque Terre, and the Islands (Palmaria, Tino and Tinetto) (IT, wd:Q10351991)
+- [ ] Sukur Kingdom (NG, wd:Q130482220)
+- [ ] Bandiagara Escarpment (ML, wd:Q650546)
+- [ ] Quebrada de Humahuaca (AR, wd:Q28061)
+- [ ] Osun-Osogbo (NG, wd:Q621498)
+- [ ] Classical Gardens of Suzhou (CN, wd:Q1144337)
+- [ ] West Lake Cultural Landscape of Hangzhou (CN, wd:Q15660376)
+
+## Индустриальное наследие (industrial_heritage) — 37 без арта из 37 (первые 10)
+
+- [ ] Wieliczka and Bochnia Royal Salt Mines (PL, wd:Q15240748)
+- [ ] Windmills at Kinderdijk (NL, wd:Q12012965)
+- [ ] Zollverein Coal Mine Industrial Complex (DE, wd:Q122026)
+- [ ] Rideau Canal World Heritage Site (CA, wd:Q18087815)
+- [ ] Humberstone and Santa Laura Saltpeter Works (CL, wd:Q572895)
+- [ ] Røros Mining Town and the Circumference (NO, wd:Q19387263)
+- [ ] Fray Bentos Industrial Landscape (UY, wd:Q29905581)
+- [ ] Ironbridge Gorge (GB, wd:Q647958)
+- [ ] Grand Canal (CN, wd:Q31347)
+- [ ] Sewell (CL, wd:Q588417)
+
+## Исторические города (historic_town) — 169 без арта из 174 (первые 10)
+
+- [ ] Historic Centre of Prague (CZ, wd:Q64637410)
+- [ ] Budapest, including the Banks of the Danube, the Buda Castle Quarter and Andrássy Avenue (HU, wd:Q851122)
+- [ ] Historic Centre of Saint Petersburg and Related Groups of Monuments (RU, wd:Q616578)
+- [ ] Venice and its Lagoon (IT, wd:Q11352141)
+- [ ] Old Havana and its Fortification System (CU, wd:Q65121255)
+- [ ] Old city (Dubrovnik) (HR, wd:Q910661)
+- [ ] Banks of the Seine (FR, wd:Q2233532)
+- [ ] Old Quebec (CA, wd:Q2114279)
+- [ ] Natural and Culturo-Historical Region of Kotor (ME, wd:Q3511938)
+- [ ] Naqsh-e Jahan Square (IR, wd:Q4519)
+
+## Дикая природа (wilderness) — 51 без арта из 51 (первые 8)
+
+- [ ] Yosemite Wilderness (US, wd:Q3572639)
+- [ ] Havasu Wilderness (US, wd:Q5683178)
+- [ ] Paria Canyon-Vermilion Cliffs Wilderness (US, wd:Q12065307)
+- [ ] Mesa Verde Wilderness (US, wd:Q256933)
+- [ ] Zion Wilderness (US, wd:Q3575594)
+- [ ] Mount Baker Wilderness (US, wd:Q3326014)
+- [ ] Mount Evans Wilderness (US, wd:Q6920692)
+- [ ] Mount Adams Wilderness (US, wd:Q3326005)
+
+## Морские заповедники (marine_protected_area) — 60 без арта из 62 (первые 8)
+
+- [ ] National Marine Conservation Areas Kepulauan Raja Ampat (ID, wd:Q12518845)
+- [ ] Ningaloo Reef (AU, wd:Q1541665)
+- [ ] Great Barrier Reef Marine Park (AU, wd:Q938159)
+- [ ] New Caledonia Barrier Reef (FR, wd:Q1330981)
+- [ ] Shark Bay (AU, wd:Q38167074)
+- [ ] Wadden Sea (DE, wd:Q64590476)
+- [ ] Phoenix Islands Protected Area (KI, wd:Q863815)
+- [ ] Te Whanganui-o-Hei / Cathedral Cove Marine Reserve (NZ, wd:Q914581)
+
+## Парки штатов (state_park) — 267 без арта из 274 (первые 8)
+
+- [ ] Niagara Falls State Park (US, wd:Q1031716)
+- [ ] Waimea Canyon State Park (US, wd:Q7960119)
+- [ ] Hearst Castle (US, wd:Q378143)
+- [ ] Jalapão (BR, wd:Q10345079)
+- [ ] Cahokia (US, wd:Q333661)
+- [ ] Point Lobos State Natural Reserve (US, wd:Q146341)
+- [ ] Jedediah Smith Redwoods State Park (US, wd:Q2660872)
+- [ ] Custer State Park (US, wd:Q1803230)
+
+## Природные заповедники (nature_reserve) — 207 без арта из 230 (первые 8)
+
+- [ ] Galápagos Islands (EC, wd:Q117188122)
+- [ ] Valdés Peninsula (AR, wd:Q213237)
+- [ ] K'gari (AU, wd:Q134905)
+- [ ] Greater Blue Mountains Area (AU, wd:Q934627)
+- [ ] Aïr and Ténéré National Nature Reserve (NE, wd:Q794643)
+- [ ] Vallée de Mai (SC, wd:Q573558)
+- [ ] Tsingy de Bemaraha Strict Nature Reserve (MG, wd:Q1405154)
+- [ ] Tasmanian Wilderness (AU, wd:Q138170)
+

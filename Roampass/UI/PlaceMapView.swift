@@ -78,7 +78,8 @@ enum MarkerImages {
         let key = "cat-\(group.rawValue)-\(selected)-\(scheme == .dark)"
         if let hit = cache[key] { return hit }
         let result = MapMarkerArt.image(symbol: group.symbol, visited: false, selected: selected, scheme: scheme, tint: Theme.color(for: group))
-        cache[key] = result
+        // A failed render (an empty image) is never cached, so the next display draws the marker again.
+        if result.size != .zero { cache[key] = result }
         return result
     }
 
@@ -108,7 +109,7 @@ enum MarkerImages {
         let renderer = ImageRenderer(content: content().environment(\.colorScheme, scheme))
         renderer.scale = UIScreen.main.scale
         let result = renderer.uiImage ?? UIImage()
-        cache[key] = result
+        if result.size != .zero { cache[key] = result }  // an empty render is not remembered
         return result
     }
 }
@@ -292,7 +293,9 @@ struct PlaceMapView: UIViewRepresentable {
                 let mine = p.groups(enabled: parent.interests, hiddenBase: parent.hiddenBase)
                 return PlaceGroup.allCases.first { chosen.contains($0) && mine.contains($0) }
             }
-            return Interest.allCases.first(where: p.interests.contains)?.group
+            // Without an interest the place still shows its base category (national park, landmark, ...), so a plain dot only
+            // remains for places that belong to no category at all (a city or an airport without an interest).
+            return Interest.allCases.first(where: p.interests.contains)?.group ?? (p.hasBaseGroup ? p.group : nil)
         }
 
         private func makeAnnotation(_ p: Place, visited: Bool) -> PlaceAnnotation {

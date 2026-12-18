@@ -1,5 +1,5 @@
 {
- "comment": "Owner landmarks (2026-12-15): famous squares, plazas and streets (Wikidata, >= 35 sitelinks, not Russia) added as plain landmarks (no interest tag) by Scripts/owner_landmarks.py; ids are stable, names/subtypes of existing places stay pinned. Selection from the squares audit; ai_featured is decided by the opinion models like any other place.",
+ "comment": "Owner landmarks (2026-12-15): famous squares, plazas and streets (Wikidata, >= 35 sitelinks, not Russia) added as plain landmarks (no interest tag) by Scripts/owner_landmarks.py; ids are stable, names/subtypes of existing places stay pinned. Selection from the squares audit; ai_featured is decided by the opinion models like any other place. Entries may carry `subtype` and `interests` (blog towns 2026-12-16: towns = city + regionalCities, peaks = mountain + mountains). `subtype`/`interests` apply only to places NEW to the catalog (existing ids keep theirs, pinned); unknown values fail the build.",
  "places": [
   {
    "qid": "Q11259",
@@ -156,6 +156,486 @@
   {
    "qid": "Q12506",
    "name": "Hagia Sophia"
+  },
+  {
+   "qid": "Q69742",
+   "name": "Arth",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q64087",
+   "name": "Baar",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q628",
+   "name": "Bergamo",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q52274",
+   "name": "Bourg-en-Lavaux",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q2473493",
+   "name": "Buky",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q66024",
+   "name": "Cama",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q133551466",
+   "name": "Cantine di Gandria",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q76476",
+   "name": "Cavergno",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q244433",
+   "name": "Civenna",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q661664",
+   "name": "Cully",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q64575",
+   "name": "Dallenwil",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q209021",
+   "name": "Deauville",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q2100",
+   "name": "Duisburg",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q668869",
+   "name": "Epesses",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q610514",
+   "name": "Ferlach",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q59276047",
+   "name": "Foroglio",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q474619",
+   "name": "Goldau",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q22652232",
+   "name": "Guarda",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q662784",
+   "name": "Keutschach am See",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q662440",
+   "name": "Krumpendorf am Wörthersee",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q69627",
+   "name": "Lauerz",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q336250",
+   "name": "Lienz",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q24826",
+   "name": "Liverpool",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q7024",
+   "name": "Lugano",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q18125",
+   "name": "Manchester",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q3272338",
+   "name": "Marezige",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q69354",
+   "name": "Montreux",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q497179",
+   "name": "Nazaré",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q65017",
+   "name": "Oberägeri",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q688043",
+   "name": "Oberarth",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q271152",
+   "name": "Pietra Ligure",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q2737757",
+   "name": "Plitvički Ljeskovac",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q67161",
+   "name": "Realp",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q64614",
+   "name": "Sachseln",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q65465",
+   "name": "Sattel",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q13320",
+   "name": "Savona",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1020087",
+   "name": "Sviatohirsk",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q272320",
+   "name": "Trouville-sur-Mer",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q67842",
+   "name": "Trub",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q208499",
+   "name": "Uman",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q65658",
+   "name": "Unterägeri",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1098583",
+   "name": "Varigotti",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q660687",
+   "name": "Velden am Wörther See",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q483522",
+   "name": "Villach",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1734799",
+   "name": "Wirzweli",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q146524",
+   "name": "Yaremche",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q92779096",
+   "name": "Wildspitz",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q15299",
+   "name": "Napf",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q5875455",
+   "name": "Hochstuckli",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q511822",
+   "name": "Pyramidenkogel",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q2457740",
+   "name": "Tscheppaschlucht"
+  },
+  {
+   "qid": "Q4098663",
+   "name": "Buky Canyon"
+  },
+  {
+   "qid": "Q382301",
+   "name": "Affenberg Landskron",
+   "subtype": "zoo",
+   "interests": [
+    "zoosAndGardens"
+   ]
+  },
+  {
+   "qid": "Q14518",
+   "name": "Lake Lauerz",
+   "subtype": "lake",
+   "interests": [
+    "lakes"
+   ]
+  },
+  {
+   "qid": "Q40435",
+   "name": "Buffalo",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q49218",
+   "name": "Rochester",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q80041",
+   "name": "Sedona",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q124681398",
+   "name": "Bearizona",
+   "subtype": "zoo",
+   "interests": [
+    "zoosAndGardens"
+   ]
+  },
+  {
+   "qid": "Q7911006",
+   "name": "The Valentine",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q7934315",
+   "name": "Virginia Museum of History & Culture",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q117072297",
+   "name": "Black History Museum and Cultural Center of Virginia",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
   }
  ]
 }
