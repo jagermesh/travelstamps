@@ -53,11 +53,14 @@ struct GenericArtChoice: Equatable, Sendable {
         "beach": "beach", "ski_resort": "ski", "sacred_site": "sacred", "airport": "airport", "theme_park": "themepark",
         "zoo": "zoo", "garden": "garden", "dive_site": "divesite", "capital": "capital", "city": "metropolis",
         "cave": "cavern", "mountain": "peak", "state_park": "statepark", "provincial_park": "statepark",
-        "regional_park": "statepark", "national_recreation_area": "statepark", "skyscraper": "skyscraper",
+        "regional_park": "statepark", "national_recreation_area": "nationalrecreationarea", "skyscraper": "skyscraper",
         "lighthouse": "lighthouse", "castle": "castle", "bridge": "bridge", "archaeological_site": "ruins", "tower": "tower",
-        "temple": "temple", "cathedral": "cathedral", "basilica": "cathedral", "mosque": "mosque", "gate": "gate",
+        "temple": "temple", "cathedral": "cathedral", "basilica": "basilica", "mosque": "mosque", "gate": "gate",
         "museum": "museum", "historic_town": "historictown", "waterfall": "waterfall",
         "cultural_landscape": "culturallandscape", "industrial_heritage": "industrial",
+        "marine_protected_area": "marineprotectedarea", "national_forest": "nationalforest", "national_monument": "nationalmonument",
+        "national_preserve": "nationalpreserve", "national_seashore": "nationalseashore", "nature_park": "naturepark",
+        "nature_reserve": "naturereserve", "wilderness": "wilderness", "wildlife_refuge": "wildliferefuge",
     ]
 
     /// The art category a subtype selects, or nil when the subtype has none (the biome is used then).

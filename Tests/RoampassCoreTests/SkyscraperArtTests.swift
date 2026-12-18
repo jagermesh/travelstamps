@@ -192,10 +192,12 @@ struct SkyscraperArtTests {
         ("skyscraper", "skyscraper"),
         // Round 4: landmark subtypes with their own art.
         ("lighthouse", "lighthouse"), ("castle", "castle"), ("bridge", "bridge"), ("archaeological_site", "ruins"),
-        ("tower", "tower"), ("temple", "temple"), ("cathedral", "cathedral"), ("basilica", "cathedral"),
+        ("tower", "tower"), ("temple", "temple"), ("cathedral", "cathedral"), ("basilica", "basilica"),
         ("mosque", "mosque"), ("gate", "gate"),
-        // National recreation areas get park scenery whatever their biome.
-        ("national_recreation_area", "statepark"),
+        // Protected-area subtypes with their own art (the artist delivered one category per subtype): used whatever the biome.
+        ("national_recreation_area", "nationalrecreationarea"), ("marine_protected_area", "marineprotectedarea"), ("national_forest", "nationalforest"),
+        ("national_monument", "nationalmonument"), ("national_preserve", "nationalpreserve"), ("national_seashore", "nationalseashore"),
+        ("nature_park", "naturepark"), ("nature_reserve", "naturereserve"), ("wilderness", "wilderness"), ("wildlife_refuge", "wildliferefuge"),
         ("museum", "museum"),
         ("waterfall", "waterfall"),
         // Heritage art: historic_town used to map to the "historic" biome art; it has its own category now (HeritageArtTests).
@@ -203,8 +205,7 @@ struct SkyscraperArtTests {
     ]
 
     /// Subtypes without an art-only category (they keep the biome art).
-    static let unmappedSubtypes = ["monument", "national_park", "landmark", "world_heritage", "nature_reserve", "national_forest", "national_monument",
-                                    "national_preserve", "national_seashore", "nature_park", "", "x"]
+    static let unmappedSubtypes = ["monument", "national_park", "landmark", "world_heritage", "", "x"]
 
     /// The nine categories delivered in round 4 and the number of images the real registry must hold for each (at least 3).
     static let round4Categories = ["lighthouse": 8, "castle": 7, "bridge": 9, "ruins": 8, "temple": 6, "tower": 5,
@@ -412,15 +413,15 @@ struct SkyscraperArtTests {
     @Test(arguments: ["forest", "desert", "coast", "mountain", "canyon", "city", "cave", "wetland"], Climate.allCases)
     func aNationalRecreationAreaGetsParkSceneryInEveryBiomeAndClimate(biome: String, climate: Climate) throws {
         let p = try place("wd:Q1456206", subtype: "national_recreation_area", biome: biome, lat: Self.lat[climate]!)
-        var available = avail("statepark", Climate.allCases, variants: [1, 2])
+        var available = avail("nationalrecreationarea", Climate.allCases, variants: [1, 2])
         for b in ["forest", "desert", "coast", "mountain", "canyon", "city", "cave", "wetland"] {
             for c in Climate.allCases { available["\(b)_\(c.rawValue)"] = [7] }
         }
         let r = try #require(GenericArtChoice.pick(for: p, available: available))
-        #expect(r.biome == "statepark" && r.climate == climate, "\(biome) \(climate)")
+        #expect(r.biome == "nationalrecreationarea" && r.climate == climate, "\(biome) \(climate)")
     }
 
-    @Test(arguments: ["national_forest", "national_monument", "national_preserve", "national_seashore", "nature_park"])
+    @Test(arguments: ["national_park", "monument", "world_heritage"])
     func otherNationalSubtypesStillFallBackToTheBiome(_ subtype: String) throws {
         var available = avail("statepark", Climate.allCases)
         for c in Climate.allCases { available["forest_\(c.rawValue)"] = [3] }
@@ -431,22 +432,23 @@ struct SkyscraperArtTests {
     }
 
     @Test func recreationAreaMappingIsAKnownGenericCategory() throws {
-        #expect(GenericArtChoice.category(forSubtype: "national_recreation_area") == "statepark")
-        #expect(GenericArtChoice.knownCategories.contains("statepark"))
+        #expect(GenericArtChoice.category(forSubtype: "national_recreation_area") == "nationalrecreationarea")
+        #expect(GenericArtChoice.knownCategories.contains("nationalrecreationarea"))
     }
 
-    @Test func stateparkArtForRecreationAreasResolvesInTheRealRegistry() throws {
+    @Test func ownArtForRecreationAreasResolvesInTheRealRegistry() throws {
         let available = try registry()
         let p = try place("wd:Q1456206", subtype: "national_recreation_area", biome: "forest", lat: 37.8)
         let r = try #require(GenericArtChoice.pick(for: p, available: available))
-        #expect(r.biome == "statepark")
-        #expect(available["statepark_\(r.climate.rawValue)"]?.contains(r.variant) == true)
+        #expect(r.biome == "nationalrecreationarea")
+        #expect(available["nationalrecreationarea_\(r.climate.rawValue)"]?.contains(r.variant) == true)
     }
 
-    @Test func nationalForestStaysOnTheBiomeInTheRealRegistry() throws {
+    @Test func nationalForestUsesItsOwnArtInTheRealRegistry() throws {
         let available = try registry()
         let p = try place("wd:Q5", subtype: "national_forest", biome: "forest", lat: 45)
-        #expect(try #require(GenericArtChoice.pick(for: p, available: available)).biome == "forest")
+        let r = try #require(GenericArtChoice.pick(for: p, available: available))
+        #expect(r.biome == "nationalforest" && available["nationalforest_\(r.climate.rawValue)"]?.contains(r.variant) == true)
     }
 
     @Test func everyRealRecreationAreaGetsParkArt() throws {
@@ -454,9 +456,92 @@ struct SkyscraperArtTests {
         let available = try registry()
         let places = catalog.places.filter { !$0.retired && $0.subtype == "national_recreation_area" }
         #expect(places.count >= 40)
-        let bad = places.filter { GenericArtChoice.pick(for: $0, available: available)?.biome != "statepark" }.map(\.id)
+        let bad = places.filter { GenericArtChoice.pick(for: $0, available: available)?.biome != "nationalrecreationarea" }.map(\.id)
         #expect(bad.isEmpty, "\(bad.prefix(5)) (\(bad.count) of \(places.count))")
         let golden = try #require(catalog.place(id: "wd:Q1456206"))
-        #expect(GenericArtChoice.pick(for: golden, available: available)?.biome == "statepark")
+        #expect(GenericArtChoice.pick(for: golden, available: available)?.biome == "nationalrecreationarea")
+    }
+
+    // MARK: The eleven protected-area and basilica categories
+
+    /// The artist's categories and what the real registry holds for each (verified against Art/generic/generic.json): climate groups present.
+    /// basilica has only temperate and nationalseashore only subtropical + temperate; marineprotectedarea, naturepark and naturereserve have all five climates (553 images).
+    private static let elevenCategories: [(subtype: String, category: String, climates: Set<Climate>)] = [
+        ("basilica", "basilica", [.temperate]),
+        ("marine_protected_area", "marineprotectedarea", [.polar, .boreal, .subtropical, .temperate, .tropical]),
+        ("national_forest", "nationalforest", [.boreal, .subtropical, .temperate]),
+        ("national_monument", "nationalmonument", [.boreal, .subtropical, .temperate, .tropical]),
+        ("national_preserve", "nationalpreserve", [.boreal, .subtropical, .temperate]),
+        ("national_recreation_area", "nationalrecreationarea", [.boreal, .subtropical, .temperate]),
+        ("national_seashore", "nationalseashore", [.subtropical, .temperate]),
+        ("nature_park", "naturepark", [.polar, .boreal, .subtropical, .temperate, .tropical]),
+        ("nature_reserve", "naturereserve", [.polar, .boreal, .subtropical, .temperate, .tropical]),
+        ("wilderness", "wilderness", [.polar, .boreal, .subtropical, .temperate]),
+        ("wildlife_refuge", "wildliferefuge", [.boreal, .subtropical, .temperate, .tropical]),
+    ]
+
+    @Test(arguments: elevenCategories.map(\.subtype))
+    func theMappingAndTheKnownCategoriesIncludeTheEleven(_ subtype: String) throws {
+        let row = try #require(Self.elevenCategories.first { $0.subtype == subtype })
+        #expect(GenericArtChoice.category(forSubtype: subtype) == row.category)
+        #expect(GenericArtChoice.knownCategories.contains(row.category))
+        #expect(GenericArtChoice.category(forSubtype: subtype.uppercased()) == nil, "exact, case-sensitive")
+    }
+
+    @Test func theRealRegistryHoldsTheDocumentedClimateGroupsOfTheEleven() throws {
+        let available = try registry()
+        for row in Self.elevenCategories {
+            let present = Set(Climate.allCases.filter { !(available["\(row.category)_\($0.rawValue)"] ?? []).isEmpty })
+            #expect(present == row.climates, "\(row.category): registry groups \(present.map(\.rawValue).sorted()), documented \(row.climates.map(\.rawValue).sorted())")
+        }
+    }
+
+    /// Every real place of each of the eleven subtypes gets art of ITS category: the place's own climate group when it exists, otherwise the nearest
+    /// existing group of that category (nearest climate; a tie goes to the one closer to temperate, then the colder one), never the biome art, because
+    /// every one of the eleven categories has at least one group. The variant is one that exists in that group.
+    @Test(arguments: elevenCategories.map(\.subtype))
+    func everyRealPlaceOfTheSubtypeResolvesToAnExistingImageOfItsCategory(_ subtype: String) throws {
+        let row = try #require(Self.elevenCategories.first { $0.subtype == subtype })
+        let catalog = try CatalogDataTests.load()
+        let available = try registry()
+        let places = catalog.places.filter { !$0.retired && $0.subtype == subtype }
+        #expect(!places.isEmpty, "no real place of subtype \(subtype)")
+        let order = { (c: Climate) in Climate.allCases.firstIndex(of: c) ?? 2 }
+        let temperate = order(.temperate)
+        var bad: [String] = []
+        for p in places {
+            guard let r = GenericArtChoice.pick(for: p, available: available) else { bad.append("\(p.id): no art"); continue }
+            // Independent nearest-group rule.
+            let want = row.climates.sorted { a, b in
+                let (da, db) = (abs(order(a) - order(p.climate)), abs(order(b) - order(p.climate)))
+                if da != db { return da < db }
+                let (ta, tb) = (abs(order(a) - temperate), abs(order(b) - temperate))
+                return ta != tb ? ta < tb : order(a) < order(b)
+            }[0]
+            if r.biome != row.category || r.climate != want || available["\(row.category)_\(r.climate.rawValue)"]?.contains(r.variant) != true {
+                bad.append("\(p.id) (\(p.climate.rawValue)): got \(r.biome)_\(r.climate.rawValue)_\(r.variant), want \(row.category)_\(want.rawValue)")
+            }
+            if row.climates.contains(p.climate) && r.climate != p.climate { bad.append("\(p.id): own climate group exists but \(r.climate.rawValue) was used") }
+        }
+        #expect(bad.isEmpty, "\(subtype): \(bad.count) of \(places.count): \(bad.prefix(4))")
+    }
+
+    /// When a (category, climate) group is missing the picker moves to the nearest group of the same category; when the whole category has no art the
+    /// biome art decides, as for any unmapped subtype.
+    @Test(arguments: Self.elevenCategories.map(\.subtype))
+    func aCategoryWithoutAnyArtFallsBackToTheBiome(_ subtype: String) throws {
+        var available: [String: [Int]] = [:]
+        for c in Climate.allCases { available["forest_\(c.rawValue)"] = [3] }
+        let p = try place("wd:Q9", subtype: subtype, biome: "forest")
+        #expect(try #require(GenericArtChoice.pick(for: p, available: available)).biome == "forest")
+    }
+
+    @Test func basilicaFarFromTemperateStillUsesTheOnlyBasilicaGroup() throws {
+        let available = try registry()
+        for lat in [0.0, 28, 40, 60, 80] {
+            let p = try place("wd:Q9", subtype: "basilica", biome: "city", lat: lat)
+            let r = try #require(GenericArtChoice.pick(for: p, available: available))
+            #expect(r.biome == "basilica" && r.climate == .temperate, "lat \(lat): \(r)")
+        }
     }
 }

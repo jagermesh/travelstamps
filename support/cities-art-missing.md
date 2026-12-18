@@ -4,7 +4,7 @@
 
 **На момент сверки без иллюстрации: 935 из 1192**. Полностью готовые группы удаляются из списка. Число в заголовке страны — размер очереди на момент её создания. Галочка означает, что именной PNG уже появился в проекте.
 
-**Осталось нарисовать: 777 городов в 155 секциях по странам**.
+**Осталось нарисовать: 663 городов в 138 секциях по странам**.
 
 ## Afghanistan — 5
 
@@ -438,24 +438,6 @@
 - [ ] Beersheba (wd:Q41843)
 - [ ] Haifa (wd:Q41621)
 
-## Italy — 15
-
-- [x] Agrigento (wd:Q13678)
-- [x] Bari (wd:Q3519)
-- [x] Bologna (wd:Q1891)
-- [x] Cagliari (wd:Q1897)
-- [x] Catania (wd:Q1903)
-- [x] Genoa (wd:Q1449)
-- [x] Lecce (wd:Q13386)
-- [x] Noto (wd:Q487174)
-- [x] Palermo (wd:Q2656)
-- [x] Perugia (wd:Q3437)
-- [ ] Pisa (wd:Q13375)
-- [ ] Siena (wd:Q2751)
-- [ ] Trieste (wd:Q546)
-- [ ] Turin (wd:Q495)
-- [x] Bergamo (wd:Q628)
-
 ## Ivory Coast — 3
 
 - [ ] Abidjan (wd:Q1515)
@@ -508,24 +490,10 @@
 - [ ] Lamu (wd:Q272799)
 - [ ] Mombasa (wd:Q225641)
 
-## Kingdom of the Netherlands — 6
-
-- [ ] Delft (wd:Q690)
-- [ ] Groningen (wd:Q749)
-- [ ] Haarlem (wd:Q9920)
-- [ ] Maastricht (wd:Q1309)
-- [ ] The Hague (wd:Q36600)
-- [ ] Utrecht (wd:Q803)
-
 ## Kiribati — 2
 
 - [ ] Kanton Island (wd:Q30895)
 - [ ] South Tarawa (wd:Q131233)
-
-## Kosovo — 2
-
-- [ ] Pristina (wd:Q25270)
-- [ ] Prizren (wd:Q200061)
 
 ## Kuwait — 1
 
@@ -543,14 +511,6 @@
 - [ ] Pāksē (wd:Q383622)
 - [ ] Vientiane (wd:Q9326)
 
-## Latvia — 5
-
-- [ ] Cēsis (wd:Q107582)
-- [ ] Daugavpils (wd:Q80021)
-- [ ] Kuldīga (wd:Q155281)
-- [ ] Sigulda (wd:Q465698)
-- [ ] Ventspils (wd:Q104036)
-
 ## Lebanon — 4
 
 - [ ] Jounieh (wd:Q26155)
@@ -567,22 +527,6 @@
 - [ ] Benghazi (wd:Q40816)
 - [ ] Ghat (wd:Q209393)
 - [ ] Tobruk (wd:Q182092)
-
-## Lithuania — 6
-
-- [ ] Druskininkai (wd:Q1261509)
-- [ ] Kaunas (wd:Q4115712)
-- [ ] Klaipėda (wd:Q776965)
-- [ ] Neringa (wd:Q27892)
-- [ ] Palanga (wd:Q2047414)
-- [ ] Trakai (wd:Q191015)
-
-## Luxembourg — 4
-
-- [ ] Clervaux (wd:Q836075)
-- [ ] Echternach (wd:Q204317)
-- [ ] Esch-sur-Alzette (wd:Q16010)
-- [ ] Vianden (wd:Q20969217)
 
 ## Madagascar — 7
 
@@ -623,12 +567,6 @@
 - [ ] Ségou (wd:Q333476)
 - [ ] Timbuktu (wd:Q9427)
 
-## Malta — 3
-
-- [ ] Rabat (wd:Q44381)
-- [ ] Rabat (wd:Q752348)
-- [ ] Tarxien (wd:Q744001)
-
 ## Marshall Islands — 1
 
 - [ ] Majuro (wd:Q12919)
@@ -662,12 +600,6 @@
 - [ ] Tulum (wd:Q277408)
 - [ ] Veracruz (wd:Q173270)
 - [ ] Zacatecas (wd:Q139242)
-
-## Moldova — 3
-
-- [ ] Orhei (wd:Q423258)
-- [ ] Soroca (wd:Q853785)
-- [ ] Tiraspol (wd:Q132572)
 
 ## Montserrat — 1
 
@@ -743,15 +675,6 @@
 ## North Korea — 1
 
 - [ ] Wonsan (wd:Q109374)
-
-## North Macedonia — 6
-
-- [ ] Bitola (wd:Q157246)
-- [ ] Kruševo (wd:Q157034)
-- [ ] Ohrid (wd:Q1223508)
-- [ ] Prilep (wd:Q157032)
-- [ ] Struga (wd:Q156858)
-- [ ] Tetovo (wd:Q157024)
 
 ## Oman — 4
 
@@ -887,71 +810,10 @@
 - [ ] Tacloban (wd:Q40626)
 - [ ] Zamboanga (wd:Q1629)
 
-## Poland — 9
-
-- [ ] Częstochowa (wd:Q103217)
-- [ ] Gdańsk (wd:Q1792)
-- [ ] Katowice (wd:Q588)
-- [ ] Lublin (wd:Q37333)
-- [ ] Poznań (wd:Q268)
-- [ ] Szczecin (wd:Q393)
-- [ ] Toruń (wd:Q47554)
-- [ ] Wrocław (wd:Q1799)
-- [ ] Łódź (wd:Q580)
-
-## Portugal — 11
-
-- [ ] Angra do Heroísmo (wd:Q193677)
-- [ ] Aveiro (wd:Q134913949)
-- [ ] Braga (wd:Q3344946)
-- [ ] Coimbra (wd:Q3348861)
-- [ ] Faro (city) (wd:Q3344655)
-- [ ] Funchal (wd:Q25444)
-- [ ] Ponta Delgada (wd:Q208149)
-- [ ] Porto (wd:Q36433)
-- [ ] Setúbal (wd:Q3344648)
-- [ ] Sintra (wd:Q190187)
-- [ ] Évora (wd:Q3349362)
-
 ## Republic of the Congo — 2
 
 - [ ] Brazzaville (wd:Q3844)
 - [ ] Pointe-Noire (wd:Q223920)
-
-## Romania — 10
-
-- [ ] Alba Iulia (wd:Q174665)
-- [ ] Brașov (wd:Q82174)
-- [ ] Cluj-Napoca (wd:Q100188)
-- [ ] Constanța (wd:Q79808)
-- [ ] Iași (wd:Q46852)
-- [ ] Oradea (wd:Q93358)
-- [ ] Sibiu (wd:Q83324)
-- [ ] Suceava (wd:Q46400)
-- [ ] Timișoara (wd:Q83404)
-- [ ] Tulcea (wd:Q11585)
-
-## Russia — 19
-
-- [ ] Gatchina (wd:Q7436)
-- [ ] Irkutsk (wd:Q6576)
-- [ ] Kaliningrad (wd:Q1829)
-- [ ] Kazan (wd:Q900)
-- [ ] Kostroma (wd:Q2592)
-- [ ] Krasnoyarsk (wd:Q919)
-- [ ] Murmansk (wd:Q1763)
-- [ ] Nizhny Novgorod (wd:Q891)
-- [ ] Novosibirsk (wd:Q883)
-- [ ] Petropavlovsk-Kamchatsky (wd:Q7951)
-- [ ] Pskov (wd:Q2214)
-- [ ] Rostov-on-Don (wd:Q908)
-- [ ] Samara (wd:Q894)
-- [ ] Veliky Novgorod (wd:Q2235)
-- [ ] Vladimir (wd:Q2684)
-- [ ] Vladivostok (wd:Q959)
-- [ ] Volgograd (wd:Q914)
-- [ ] Yaroslavl (wd:Q2423)
-- [ ] Yekaterinburg (wd:Q887)
 
 ## Rwanda — 3
 
@@ -996,12 +858,6 @@
 - [ ] Dakar (wd:Q3718)
 - [ ] Saint-Louis (wd:Q273779)
 
-## Serbia — 3
-
-- [ ] Niš (wd:Q129259)
-- [ ] Novi Sad (wd:Q55630)
-- [ ] Subotica (wd:Q170287)
-
 ## Seychelles — 1
 
 - [ ] Victoria (wd:Q3940)
@@ -1009,30 +865,6 @@
 ## Sierra Leone — 1
 
 - [ ] Freetown (wd:Q3780)
-
-## Slovakia — 5
-
-- [ ] Banská Bystrica (wd:Q144983)
-- [ ] Košice (wd:Q25409)
-- [ ] Nitra (wd:Q26397)
-- [ ] Trenčín (wd:Q145002)
-- [ ] Žilina (wd:Q25797)
-
-## Slovenia — 13
-
-- [ ] Bled (wd:Q202852)
-- [ ] Bovec (wd:Q15855)
-- [ ] Idrija (wd:Q15875)
-- [ ] Kobarid (wd:Q3618115)
-- [ ] Koper (wd:Q1015)
-- [ ] Maribor (wd:Q1010)
-- [ ] Piran (wd:Q1382)
-- [ ] Postojna (wd:Q15901)
-- [ ] Ptuj (wd:Q15906)
-- [ ] Radovljica (wd:Q604194)
-- [ ] Tolmin (wd:Q8011223)
-- [ ] Vipava (wd:Q2527695)
-- [ ] Škofja Loka (wd:Q15922)
 
 ## Solomon Islands — 2
 
@@ -1084,14 +916,6 @@
 ## Suriname — 1
 
 - [ ] Paramaribo (wd:Q3001)
-
-## Sweden — 5
-
-- [ ] Gothenburg (wd:Q25287)
-- [ ] Kalmar (wd:Q26345)
-- [ ] Malmö (wd:Q2211)
-- [ ] Uppsala (wd:Q25286)
-- [ ] Visby (wd:Q54757)
 
 ## Syria — 3
 
@@ -1268,34 +1092,6 @@
 
 Как читать: порядок внутри секции по убыванию оценки; галочка ставится, когда именной PNG `wd_Q….png` появился в `Art/places`. После очередной партии: `Scripts/sync_art_overrides.py --write`, `apply_featured.py`, `optimize_art.py`.
 
-## Достопримечательности (landmark) — 115 без арта из 366 (первые 25)
-
-- [ ] Hagia Sophia (TR, wd:Q12506)
-- [ ] Prophet's Mosque (SA, wd:Q486080)
-- [ ] Louvre Palace (FR, wd:Q1075988)
-- [ ] Winter Palace (RU, wd:Q182147)
-- [ ] Pena Palace (PT, wd:Q69513)
-- [ ] Umayyad Mosque (SY, wd:Q183562)
-- [ ] Hofburg Palace (AT, wd:Q46242)
-- [ ] Shah Mosque (IR, wd:Q643098)
-- [ ] Hawa Mahal (IN, wd:Q836531)
-- [ ] Doge's Palace (IT, wd:Q189883)
-- [ ] Gateway Arch (US, wd:Q2027162)
-- [ ] Belvedere (AT, wd:Q211818)
-- [ ] Sheikh Lotfollah Mosque (IR, wd:Q856356)
-- [ ] Basilica Cistern (TR, wd:Q216511)
-- [ ] El Escorial (ES, wd:Q28471)
-- [ ] Palace of the Parliament (RO, wd:Q164150)
-- [ ] Catherine Palace (RU, wd:Q2854543)
-- [ ] Prince's Palace of Monaco (MC, wd:Q1164788)
-- [ ] Imam Reza Shrine (IR, wd:Q1791841)
-- [ ] Amalienborg (DK, wd:Q211053)
-- [ ] Dolmabahçe Palace (TR, wd:Q274141)
-- [ ] Royal Palace of Madrid (ES, wd:Q171517)
-- [ ] Imam Husayn Mausoleum (IQ, wd:Q773704)
-- [ ] Imam Ali Mosque (IQ, wd:Q838359)
-- [ ] Kuwait Towers (KW, wd:Q1335640)
-
 ## Национальные парки и заповедные территории (national_park) — 1298 без арта из 1397 (первые 30)
 
 - [ ] Galápagos National Park (EC, wd:Q112375)
@@ -1374,24 +1170,6 @@
 - [ ] Suomenlinna (FI, wd:Q1292442)
 - [ ] Hohensalzburg Fortress (AT, wd:Q679292)
 - [ ] Heidelberg Castle (DE, wd:Q327265)
-
-## Озёра и реки (lake) — 252 без арта из 288 (первые 15)
-
-- [ ] Kerala backwaters (IN, wd:Q666519)
-- [ ] Lake Nicaragua (NI, wd:Q173862)
-- [ ] Sea of Galilee (IL, wd:Q126982)
-- [ ] Jellyfish Lake (PW, wd:Q263422)
-- [ ] Crater Lake (US, wd:Q329266)
-- [ ] West Lake (CN, wd:Q502371)
-- [ ] Lake Assal (DJ, wd:Q81239)
-- [ ] Lake Sevan (AM, wd:Q181932)
-- [ ] Lake Annecy (FR, wd:Q576704)
-- [ ] Etosha Pan (NA, wd:Q280231)
-- [ ] Lake Bohinj (SI, wd:Q831903)
-- [ ] Nahuel Huapi Lake (AR, wd:Q498371)
-- [ ] Laguna Colorada (BO, wd:Q1327873)
-- [ ] Lake Huron (CA, wd:Q1383)
-- [ ] Hoàn Kiếm Lake (VN, wd:Q1151254)
 
 ## Водопады (waterfall) — 201 без арта из 218 (первые 15)
 
@@ -1714,3 +1492,97 @@
 - [ ] Tsingy de Bemaraha Strict Nature Reserve (MG, wd:Q1405154)
 - [ ] Tasmanian Wilderness (AU, wd:Q138170)
 
+
+
+
+
+## Новые общие картинки: тонкие категории (срез по `Art/generic/generic.json`, 553 файла, 53 категории, 186 групп)
+
+Общие картинки подбираются по категории и климату; если для климата нет файлов, берётся ближайший климат. «Тонко» = в климате есть 1–2 картинки (хочется минимум 3, чтобы соседние места не повторялись). Климат с нулём картинок не считается проблемой, если категория там редка (например, замки в тропиках): в списке только климаты, где картинки уже есть, но их меньше трёх. Полярный климат не учитывается.
+
+Нужно дорисовать (по 1–2 картинки до трёх; количество сейчас):
+
+- airport: бореальный 2, субтропики 2, тропики 2
+- beach: бореальный 1
+- bridge: бореальный 2, субтропики 2, тропики 2
+- canyon: тропики 2
+- capital: бореальный 2
+- castle: бореальный 2, субтропики 2
+- cathedral: бореальный 2, субтропики 1
+- cave: субтропики 2, тропики 2
+- cavern: умеренный 2, субтропики 2, тропики 1
+- city: субтропики 2
+- desert: умеренный 2
+- divesite: умеренный 1, субтропики 2
+- garden: субтропики 2, тропики 1
+- gate: субтропики 2
+- glacier: бореальный 1, умеренный 1
+- lighthouse: бореальный 2, субтропики 2, тропики 1
+- marineprotectedarea: бореальный 1, тропики 2
+- metropolis: бореальный 1
+- mosque: умеренный 2, субтропики 2, тропики 1
+- nationalforest: бореальный 2, субтропики 2
+- nationalmonument: бореальный 1, субтропики 2, тропики 1
+- nationalpreserve: бореальный 2, умеренный 1, субтропики 1
+- nationalrecreationarea: бореальный 2, субтропики 2
+- nationalseashore: умеренный 2, субтропики 2
+- naturereserve: субтропики 2
+- peak: субтропики 2, тропики 2
+- ruins: бореальный 1, умеренный 2, тропики 2
+- sacred: бореальный 1, тропики 2
+- ski: субтропики 1
+- skyscraper: бореальный 2
+- statepark: бореальный 2, субтропики 2
+- temple: умеренный 2, субтропики 2, тропики 2
+- themepark: субтропики 2, тропики 1
+- tower: бореальный 1, умеренный 2, субтропики 2
+- volcano: умеренный 1, субтропики 1
+- waterfall: субтропики 2
+- wilderness: субтропики 2
+- wildliferefuge: бореальный 1, умеренный 2
+- zoo: субтропики 2, тропики 2
+
+Готово (во всех имеющихся климатах не меньше 3): basilica, coast, culturallandscape, forest, historic, historictown, industrial, lake, monument, mountain, museum, naturepark, plains, wetland.
+
+## Новые города (правило B, 2026-12-17): избранные без именной картинки
+
+460 новых городов (от 300 тыс. жителей и от 20 языков Википедии) получили общую городскую картинку. Эти 38 попали в избранное, для них имеет смысл нарисовать именные картинки (по убыванию популярности):
+
+- [ ] Seattle (US, wd:Q5083)
+- [ ] Vancouver (CA, wd:Q24639)
+- [ ] Glasgow (GB, wd:Q4093)
+- [ ] Detroit (US, wd:Q12439)
+- [ ] Rotterdam (NL, wd:Q34370)
+- [ ] Leipzig (DE, wd:Q2079)
+- [ ] Antwerp (BE, wd:Q12892)
+- [ ] Baltimore (US, wd:Q5092)
+- [ ] Nuremberg (DE, wd:Q2090)
+- [ ] Bujumbura (BI, wd:Q3854)
+- [ ] Dortmund (DE, wd:Q1295)
+- [ ] Sevastopol (UA, wd:Q7525)
+- [ ] Pittsburgh (US, wd:Q1342)
+- [ ] Málaga (ES, wd:Q8851)
+- [ ] Portland (US, wd:Q6106)
+- [ ] Memphis (US, wd:Q16563)
+- [ ] Milwaukee (US, wd:Q37836)
+- [ ] St. Louis (US, wd:Q38022)
+- [ ] Jacksonville (US, wd:Q16568)
+- [ ] Cleveland (US, wd:Q37320)
+- [ ] Albuquerque (US, wd:Q34804)
+- [ ] Durban (ZA, wd:Q5468)
+- [ ] Cincinnati (US, wd:Q43196)
+- [ ] Kochi (IN, wd:Q1800)
+- [ ] Acapulco (MX, wd:Q81398)
+- [ ] Ganja (AZ, wd:Q131290)
+- [ ] Mysore (IN, wd:Q10086)
+- [ ] Santos (BR, wd:Q81882)
+- [ ] Kashgar (CN, wd:Q170521)
+- [ ] Kitakyūshū (JP, wd:Q188806)
+- [ ] Kanazawa (JP, wd:Q191130)
+- [ ] Sumgait (AZ, wd:Q179833)
+- [ ] Mar del Plata (AR, wd:Q52607)
+- [ ] Kisumu (KE, wd:Q214485)
+- [ ] Nampo (KP, wd:Q109386)
+- [ ] Lalitpur (NP, wd:Q6647)
+- [ ] Kitwe (ZM, wd:Q239580)
+- [ ] Muhanga (RW, wd:Q668180)

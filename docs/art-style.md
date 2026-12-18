@@ -79,7 +79,7 @@ Aurora is reserved for a few polar variants only. All boreal and warmer generic 
 
 The offline selection order is named place-ID artwork (including known aliases), exact art-category and climate group, closest climate group in the same art category, and finally the existing native vector fallback when no usable generic group exists. Select among a group's variants deterministically by stable place ID, not random per render. Both postcards and die-cut stickers share the choice. The art-only skyscraper category is intended for selection by the catalog subtype, before the general biome category; its selector is part of the separate application integration work. The asset registry itself does not select artwork.
 
-The generic artwork registry comprises 507 distinct variants in 180 art-category/climate groups (53 art categories):
+The generic artwork registry comprises 553 distinct variants in 186 art-category/climate groups (53 art categories):
 
 | Art category | Polar | Boreal | Temperate | Subtropical | Tropical |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -107,19 +107,19 @@ The generic artwork registry comprises 507 distinct variants in 180 art-category
 | industrial | – | 3 | 3 | 3 | – |
 | lake | 3 | 6 | 10 | 6 | 6 |
 | lighthouse | – | 2 | 3 | 2 | 1 |
-| marineprotectedarea | – | – | 1 | 1 | 2 |
+| marineprotectedarea | 1 | 1 | 3 | 3 | 2 |
 | metropolis | – | 1 | 4 | 3 | 3 |
 | monument | – | 3 | 6 | 3 | 3 |
 | mosque | – | – | 2 | 2 | 1 |
 | mountain | 2 | 8 | 10 | 3 | 3 |
 | museum | 1 | 3 | 5 | 3 | 3 |
-| nationalforest | – | 1 | 2 | 1 | – |
-| nationalmonument | – | – | 2 | 2 | – |
+| nationalforest | – | 2 | 4 | 2 | – |
+| nationalmonument | – | 1 | 4 | 2 | 1 |
 | nationalpreserve | – | 2 | 1 | 1 | – |
-| nationalrecreationarea | – | 1 | 2 | 1 | – |
+| nationalrecreationarea | – | 2 | 3 | 2 | – |
 | nationalseashore | – | – | 2 | 2 | – |
-| naturepark | – | 2 | 2 | 2 | 2 |
-| naturereserve | 2 | 2 | 2 | 2 | 2 |
+| naturepark | 2 | 4 | 5 | 5 | 4 |
+| naturereserve | 2 | 4 | 4 | 2 | 4 |
 | peak | 1 | 3 | 3 | 2 | 2 |
 | plains | – | – | 3 | – | 3 |
 | ruins | – | 1 | 2 | 3 | 2 |
@@ -133,10 +133,10 @@ The generic artwork registry comprises 507 distinct variants in 180 art-category
 | volcano | – | – | 1 | 1 | 3 |
 | waterfall | 1 | 3 | 4 | 2 | 4 |
 | wetland | – | – | 3 | 3 | 3 |
-| wilderness | 1 | 1 | 1 | 1 | – |
-| wildliferefuge | – | – | 2 | 1 | 1 |
+| wilderness | 2 | 3 | 3 | 2 | – |
+| wildliferefuge | – | 1 | 2 | 3 | 3 |
 | zoo | – | – | 3 | 2 | 2 |
-| **Total** | **17** | **90** | **181** | **123** | **96** |
+| **Total** | **21** | **101** | **195** | **133** | **103** |
 
 Fourteen waterfall variants cover five climate bands, with dedicated waterfall art pending the subtype selector integration. Coastal variants include both sandy and rocky shorelines; temperate canyon variants include a waterfall and a river valley. The 11 skyscraper variants cover boreal, temperate, subtropical and tropical settings. Neutral modern city scenes (tree-lined residential street, waterfront bridge and urban park) now occupy `city_temperate_01–03.png`; the former European-style city originals are preserved byte-for-byte as `historic_temperate_07–09.png`. The registry is the source of truth for actual asset counts.
 
@@ -246,7 +246,7 @@ Use standard system typography with Dynamic Type for UI; artwork, including stam
 - **Code-drawn art** (biome kits, stamps, standalone passport papers and cover): written by us in SwiftUI / Python, fully ours.
 - **App icon:** original artwork generated with OpenAI image tools specifically for Roampass, with no logos, official emblems or copied designs. The bundled PNG is resized from the original square image. The same OpenAI output rights and caveats below apply.
 - **Tip jar illustrations** (`Art/tips/tip_1.png` through `tip_4.png`): original 2000 × 800 (2.5:1) painterly travel vignettes generated with OpenAI image tools specifically for Roampass, composed with subjects on the left, generous vertical crop-safe margins and calm, low-contrast natural painted details (not artificial blur or vignettes) on the bottom right for the app's text overlay, without logos, text, borders or copied designs. The same OpenAI output rights and caveats below apply.
-- **Place illustrations** (`Art/places/wd_Q<id>.png`, the count changes with every art round (1,275 when last counted, 4 of them seasonal variants); the app bundle holds the same pictures as HEIC in `Roampass/Resources/PlaceArt/places`, produced by `Scripts/optimize_art.py`) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 443 files): original illustrations generated with OpenAI image tools for Roampass, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
+- **Place illustrations** (`Art/places/wd_Q<id>.png`, the count changes with every art round (1,275 when last counted, 4 of them seasonal variants); the app bundle holds the same pictures as HEIC in `Roampass/Resources/PlaceArt/places`, produced by `Scripts/optimize_art.py`) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 553 files): original illustrations generated with OpenAI image tools for Roampass, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
 - **Caveats the owner accepted:** purely AI-generated images generally get no copyright protection of their own in the US, so competitors could copy them; human-made composition and collection design can be protected. Third-party rights still apply: never add logos, park-service emblems or copies of existing illustrations; never present products as official NPS souvenirs; a lawyer should check trademarks and product wording before mass-producing merchandise.
 - **Disclosure:** the About screen must say: "Roampass features original AI-generated travel illustrations created specifically for our collection. Roampass is an independent project and is not affiliated with the National Park Service." (UI task: add it to Settings > About.)
 - New named illustrations retain `wd_Q<id>.png` (or `.svg`); generic PNGs retain the biome/climate/variant naming and registry described above. Both collections follow the same visual grammar; record in the PR/commit message how each was produced.
@@ -285,7 +285,7 @@ Place plate (map card, compact row, Check-in match): the top third of the art st
 
 Place page buttons: every action button on the place page (and "Suggest this place" in the Check-in sheet) uses one look, `.placeAction(_:)` in `UI/PlaceActionButton.swift`: minimum height 52 pt, corner radius 14, headline semibold rounded font (Dynamic Type aware), 16 pt horizontal padding, icon before the title via `Label`, 10 pt between buttons. Variants differ only by fill: primary (`actionFill`, white text: Mark as visited, the Visited bar), secondary (`surface` with a `line` hairline, `accent` text: Check in here, Official website, Search on Google, Report error), destructive (`dangerFill`, white: the removal confirmation only). Official website and Search on Google sit side by side with equal widths and heights, and stack at accessibility text sizes. The Visited bar keeps its blue fill, the checked-in marker and the 44 pt remove X, with the same height, radius and font. Table rows inside cards (Visited on, contact rows) are not action buttons and keep their row style.
 
-Generic art categories by subtype: besides the biome categories (forest, mountain, desert, glacier, volcano, city, cave, historic, monument, lake, wetland, canyon, plains, coast), `GenericArtChoice.category(forSubtype:)` maps exact catalog subtypes to art-only categories: beach to `beach`, ski_resort `ski`, sacred_site `sacred`, airport `airport`, theme_park `themepark`, zoo `zoo`, garden `garden`, dive_site `divesite`, capital `capital`, city `metropolis`, cave `cavern`, mountain `peak`, state_park / provincial_park / regional_park / national_recreation_area `statepark`, skyscraper `skyscraper`, lighthouse `lighthouse`, castle `castle`, bridge `bridge`, archaeological_site `ruins`, tower `tower`, temple `temple`, cathedral and basilica `cathedral`, mosque `mosque`, gate `gate`, museum `museum`. `pick(for:available:)` uses that category (with the place's climate and the nearest-climate fallback) only when the bundle has at least one file for it; otherwise, and for every unmapped subtype (national_park, ...), the biome decides. A named illustration still wins over any generic art. `GenericArtChoice.knownCategories` lists every selectable category; files are named `<category>_<climate>_<NN>`, so a new category needs no code or script change beyond this table.
+Generic art categories by subtype: besides the biome categories (forest, mountain, desert, glacier, volcano, city, cave, historic, monument, lake, wetland, canyon, plains, coast), `GenericArtChoice.category(forSubtype:)` maps exact catalog subtypes to art-only categories: beach to `beach`, ski_resort `ski`, sacred_site `sacred`, airport `airport`, theme_park `themepark`, zoo `zoo`, garden `garden`, dive_site `divesite`, capital `capital`, city `metropolis`, cave `cavern`, mountain `peak`, state_park / provincial_park / regional_park `statepark`, national_recreation_area `nationalrecreationarea`, skyscraper `skyscraper`, lighthouse `lighthouse`, castle `castle`, bridge `bridge`, archaeological_site `ruins`, tower `tower`, temple `temple`, cathedral `cathedral`, basilica `basilica`, mosque `mosque`, gate `gate`, museum `museum`, historic_town `historictown`, waterfall `waterfall`, cultural_landscape `culturallandscape`, industrial_heritage `industrial`, marine_protected_area `marineprotectedarea`, national_forest `nationalforest`, national_monument `nationalmonument`, national_preserve `nationalpreserve`, national_seashore `nationalseashore`, nature_park `naturepark`, nature_reserve `naturereserve`, wilderness `wilderness`, wildlife_refuge `wildliferefuge`. Climate coverage of the protected-area and sacred categories today (from `generic.json`): basilica only temperate (4); nationalseashore only subtropical and temperate; nationalmonument boreal, temperate, subtropical and tropical; marineprotectedarea, naturepark and naturereserve all five bands; wildliferefuge boreal to tropical (no polar); wilderness polar, boreal, temperate and subtropical; nationalforest, nationalpreserve and nationalrecreationarea boreal, temperate and subtropical. A band without files falls back to the nearest climate that has variants (ties go to the climate nearer temperate, a full tie to the colder one), and a category with no file at all falls back to the biome category. `pick(for:available:)` uses that category (with the place's climate and the nearest-climate fallback) only when the bundle has at least one file for it; otherwise, and for every unmapped subtype (national_park, ...), the biome decides. A named illustration still wins over any generic art. `GenericArtChoice.knownCategories` lists every selectable category; files are named `<category>_<climate>_<NN>`, so a new category needs no code or script change beyond this table.
 
 Support Roampass screen (Settings, a heart row at the very top, above Home country, system `heart` symbol in the default tint): the short explanation, then four full-width tip cards with the tier name and localized price over the right side, 10 pt apart. States: loading row, "Tips are not available right now" with a Retry button, buttons dimmed and disabled while a purchase runs, and a single "Thank you!" state (`checkmark.seal.fill` in `accent`, one bounce unless Reduce Motion) after success. Cancel is silent; Ask to Buy shows a short note. VoiceOver reads "Trail snack, $0.99".
 
