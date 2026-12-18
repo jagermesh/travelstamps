@@ -99,6 +99,18 @@ Changes since build 3:
 - Named-art places: 28 more places are featured (catalog).
 - Journey card: Rank is its own first page; headings removed, constant height.
 - Prominent buttons are readable in dark mode.
+- (added 2026-12-18) Share your rank as a card from Progress.
+- Travel stories: a "Travel story" row on the place page opens a blogger's review in an in-app Safari sheet.
+- Passport stamps are laid out like a real passport page: overlapping, slightly tilted, newest on top.
+- Catalog is 21,407 places (was 20,600): 460 more big cities (rule B: 300k+ people and 20+ Wikipedia languages), more museums (New York, Europe, Richmond, Corning Museum of Glass), Sedona, Bearizona, Buffalo, Rochester.
+- Many more places have their own illustration (2,783), and 11 new nature categories have their own art (nature parks, reserves, wilderness, national forests, monuments, seashores and more); 553 generic pictures by category and climate.
+- Category lists continue after the featured places (no cut-off).
+- Opening a place and going back keeps the position in the list; the list no longer jumps up when a place is marked visited.
+- Neighbouring places in a list rarely share the same picture.
+- The "badge earned" notice can be swiped away.
+- Map pins show the category icon for places without a specific interest.
+- TO check on a phone: stamps on a narrow screen (SE) and in light mode, map pin icons, picture spread in lists, Travel story sheet.
+- Draft "What to test" text (English) for the next upload is in the chat of 2026-12-18; the app was installed on the owner's phone as rel25 and rel26 (not uploaded to TestFlight).
 
 Archive (shipped versions):
 - (none yet)
