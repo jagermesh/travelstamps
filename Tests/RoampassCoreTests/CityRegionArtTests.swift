@@ -220,12 +220,12 @@ struct CityRegionArtTests {
         return available
     }
 
-    /// The region files the artist delivered (verified against Art/generic/generic.json, 651 entries): images per climate for each category.
+    /// The region files the artist delivered (verified against Art/generic/generic.json, 721 entries): images per climate for each category.
     private static let deliveredRegionFiles: [String: [Climate: Int]] = [
-        "cityafrica": [.tropical: 3], "cityeastasia": [.subtropical: 1, .temperate: 2], "cityeasteurope": [.boreal: 1, .temperate: 2],
-        "citylatam": [.subtropical: 1, .tropical: 2], "citymena": [.subtropical: 3], "citynamerica": [.temperate: 3],
-        "cityoceania": [.temperate: 2, .tropical: 1], "citysouthasia": [.subtropical: 2, .tropical: 1], "citysoutheastasia": [.tropical: 3],
-        "citywesteurope": [.temperate: 3],
+        "cityafrica": [.subtropical: 2, .tropical: 6], "cityeastasia": [.subtropical: 3, .temperate: 5], "cityeasteurope": [.boreal: 3, .temperate: 5],
+        "citylatam": [.subtropical: 2, .temperate: 2, .tropical: 4], "citymena": [.subtropical: 6, .temperate: 2], "citynamerica": [.temperate: 3],
+        "cityoceania": [.temperate: 2, .tropical: 1], "citysouthasia": [.subtropical: 3, .tropical: 2], "citysoutheastasia": [.tropical: 6],
+        "citywesteurope": [.boreal: 1, .subtropical: 1, .temperate: 6],
     ]
 
     @Test func theRegistryHoldsTheDeliveredRegionFilesAndTheFallbackCategory() throws {

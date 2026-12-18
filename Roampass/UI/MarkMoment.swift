@@ -393,6 +393,7 @@ struct MilestoneBanners: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityHint(banner.award != nil && router != nil ? "Opens Progress" : "Double tap to dismiss")
                     .accessibilityAddTraits(.isButton)
+                    .accessibilityAction(named: "Dismiss") { moment.dismissBanners() }
                     // A badge notice opens Awards on that badge; every other notice just dismisses. A swipe up never navigates.
                     .onTapGesture {
                         if let award = banner.award, let router { router.showAward(award) }
@@ -401,7 +402,9 @@ struct MilestoneBanners: View {
                     .offset(y: dragY)
                     // Swipe up (the system notice feel): the card follows the finger and leaves past a short pull or a flick; a
                     // shorter pull springs back. Tap still dismisses (a drag needs 8 pt first). One mechanism for every screen.
-                    .gesture(DragGesture(minimumDistance: 8)
+                    // The global space matters: the card itself moves with the finger (`offset` above), so a local translation
+                    // would shrink back toward zero while dragging and the swipe would never reach the dismiss threshold.
+                    .gesture(DragGesture(minimumDistance: 8, coordinateSpace: .global)
                         .updating($swiping) { _, state, _ in state = true }
                         .onChanged { value in dragY = min(0, value.translation.height) }
                         .onEnded { value in
@@ -411,7 +414,7 @@ struct MilestoneBanners: View {
                             }
                         })
                     // Touch-down pauses the dismiss timer; this gesture never dismisses and never takes the tap or the swipe.
-                    .simultaneousGesture(DragGesture(minimumDistance: 0).updating($pressing) { _, state, _ in state = true })
+                    .simultaneousGesture(DragGesture(minimumDistance: 0, coordinateSpace: .global).updating($pressing) { _, state, _ in state = true })
                     .transition(reduceMotion ? .opacity : .move(edge: edge).combined(with: .opacity))
             }
         }

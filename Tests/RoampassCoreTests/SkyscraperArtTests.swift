@@ -483,14 +483,14 @@ struct SkyscraperArtTests {
         ("nature_reserve", "naturereserve", [.polar, .boreal, .subtropical, .temperate, .tropical]),
         ("wilderness", "wilderness", [.polar, .boreal, .subtropical, .temperate]),
         ("wildlife_refuge", "wildliferefuge", [.boreal, .subtropical, .temperate, .tropical]),
-        // National parks have their own art as well (651-image registry): the twelfth row of the table.
+        // National parks have their own art as well (721-image registry): the twelfth row of the table.
         ("national_park", "nationalpark", [.polar, .boreal, .subtropical, .temperate, .tropical]),
     ]
 
-    /// Images per climate delivered for the national park, state park and museum categories (verified against Art/generic/generic.json, 651 entries).
+    /// Images per climate delivered for the national park, state park and museum categories (verified against Art/generic/generic.json, 721 entries).
     private static let parkAndMuseumFiles: [String: [Climate: Int]] = [
-        "nationalpark": [.boreal: 5, .polar: 3, .subtropical: 5, .temperate: 8, .tropical: 4],
-        "statepark": [.boreal: 6, .subtropical: 5, .temperate: 9, .tropical: 2],
+        "nationalpark": [.boreal: 8, .polar: 5, .subtropical: 8, .temperate: 13, .tropical: 6],
+        "statepark": [.boreal: 12, .subtropical: 9, .temperate: 17, .tropical: 4],
         "museum": [.boreal: 5, .polar: 1, .subtropical: 5, .temperate: 8, .tropical: 5],
     ]
 
@@ -500,14 +500,14 @@ struct SkyscraperArtTests {
             let got = Dictionary(uniqueKeysWithValues: Climate.allCases.compactMap { c in (available["\(category)_\(c.rawValue)"]?.count).map { (c, $0) } })
             #expect(got == expected, "\(category): \(got.map { "\($0.key.rawValue)=\($0.value)" }.sorted())")
         }
-        #expect(available.values.reduce(0) { $0 + $1.count } == 651, "registry images")
+        #expect(available.values.reduce(0) { $0 + $1.count } == 721, "registry images")
     }
 
     @Test func theBundledGenericFolderHoldsEveryRegistryImage() throws {
         let bundled = GenericArtNameTests.genericDir.deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Roampass/Resources/PlaceArt/generic")
         let names = try FileManager.default.contentsOfDirectory(atPath: bundled.path).filter { $0.hasSuffix(".heic") }
-        #expect(names.count == 651, "bundled generic HEIC files: \(names.count)")
+        #expect(names.count == 721, "bundled generic HEIC files: \(names.count)")
     }
 
     @Test(arguments: elevenCategories.map(\.subtype))

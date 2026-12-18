@@ -92,17 +92,19 @@ struct ProgressCollectionsContent: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// The collection outlines, decoded once off the main thread when the content first appears.
     @State private var geometry: OutlineGeometry?
-    /// The user's own open/close choices of the collection sections in this session only (not saved): a section with no choice is
-    /// closed by default (see `isOpen`).
-    @State private var choicesCollections: [String: Bool] = [:]
-    /// Same for the interest sections (`Interest` raw values).
-    @State private var choicesInterests: [String: Bool] = [:]
+    /// The user's own open/close choices, kept on this device only (UserDefaults.standard, never iCloud or the key-value mirror).
+    /// Stored as the list of open section ids ("collection.<raw>", "interest.<raw>"); a section not in the list is closed.
+    static let expandedKey = "progress.expanded.v1"
+    @State private var openIDs: Set<String> = Set(UserDefaults.standard.stringArray(forKey: ProgressCollectionsContent.expandedKey) ?? [])
 
     /// Sections a "Badge earned" notice opened in this session only: a notice must never be saved as the user's own choice.
     @State private var noticeOpened: Set<String> = []
 
-    /// The user's choice in this session if there is one, else closed.
-    private static func isOpen(_ id: String, choices: [String: Bool]) -> Bool { choices[id] ?? false }
+    private func setOpen(_ id: String, _ open: Bool) {
+        noticeOpened.remove(id)
+        if open { openIDs.insert(id) } else { openIDs.remove(id) }
+        UserDefaults.standard.set(openIDs.sorted(), forKey: Self.expandedKey)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
@@ -139,7 +141,6 @@ struct ProgressCollectionsContent: View {
     /// groups switched on in Settings; an interest without places in the catalog has no series and is not listed.
     private func interestsCard(_ snap: AwardsSnapshot) -> some View {
         let totals = catalog.interestTotals()
-        let choices = choicesInterests
         let rows: [(series: AwardSeriesResult, interest: Interest, visited: Int, total: Int)] = snap.awards.compactMap { r in
             guard r.series == .interest, let i = r.interest, let total = totals[i], total > 0 else { return nil }
             let done = r.earned.contains { $0.isCompletion }
@@ -151,9 +152,8 @@ struct ProgressCollectionsContent: View {
             ForEach(Array(rows.enumerated()), id: \.element.interest) { index, row in
                 if index > 0 { Divider().padding(.horizontal, 16) }
                 InterestSection(series: row.series, interest: row.interest, visited: row.visited, total: row.total, columns: columns,
-                                isExpanded: noticeOpened.contains("interest.\(row.interest.rawValue)") || Self.isOpen(row.interest.rawValue, choices: choices)) { open in
-                    noticeOpened.remove("interest.\(row.interest.rawValue)")
-                    choicesInterests[row.interest.rawValue] = open
+                                isExpanded: noticeOpened.contains("interest.\(row.interest.rawValue)") || openIDs.contains("interest.\(row.interest.rawValue)")) { open in
+                    setOpen("interest.\(row.interest.rawValue)", open)
                 }
             }
         }
@@ -162,14 +162,12 @@ struct ProgressCollectionsContent: View {
     }
 
     private func collectionsCard(_ snap: AwardsSnapshot, afterEmpty: Bool = false) -> some View {
-        let choices = choicesCollections
-        return VStack(spacing: 0) {
+        VStack(spacing: 0) {
             ForEach(Array(snap.collections.enumerated()), id: \.element.collection) { index, col in
                 if index > 0 { Divider().padding(.horizontal, 16) }
                 CollectionSection(collection: col, geometry: geometry, columns: columns,
-                                  isExpanded: noticeOpened.contains("collection.\(col.collection.rawValue)") || Self.isOpen(col.collection.rawValue, choices: choices)) { open in
-                    noticeOpened.remove("collection.\(col.collection.rawValue)")
-                    choicesCollections[col.collection.rawValue] = open
+                                  isExpanded: noticeOpened.contains("collection.\(col.collection.rawValue)") || openIDs.contains("collection.\(col.collection.rawValue)")) { open in
+                    setOpen("collection.\(col.collection.rawValue)", open)
                 }
             }
         }
@@ -362,29 +360,7 @@ extension Award {
         return prefix == "checkins" ? .checkIns : (AwardSeries(rawValue: prefix) ?? .places)
     }
 
-    /// Position of the medal in its series' thresholds, starting at 1; 1 for medals without thresholds.
-    var level: Int {
-        let thresholds: [Int]
-        switch series {
-        case .places: thresholds = Awards.placeThresholds
-        case .checkIns: thresholds = Awards.checkInThresholds
-        case .countries: thresholds = Awards.countryThresholds
-        case .interest: thresholds = Awards.interestThresholds
-        case .continents, .firsts, .curiosity, .collection, .supporter: return 1
-        }
-        let n = series == .interest ? interestParts?.count : Int(suffix)
-        return n.flatMap { thresholds.firstIndex(of: $0) }.map { $0 + 1 } ?? 1
-    }
-
     private var suffix: String { String(id.drop(while: { $0 != "." }).dropFirst()) }
-    /// For "interest.<name>.<n>" and "interest.<name>.all": the interest and the threshold (nil for "all").
-    var interestParts: (interest: Interest, count: Int?)? {
-        let parts = id.split(separator: ".")
-        guard series == .interest, parts.count == 3, let i = Interest(rawValue: String(parts[1])) else { return nil }
-        if parts[2] == "all" { return (i, nil) }
-        return Int(parts[2]).map { (i, $0) }
-    }
-
     /// For "collection.<collection>.<key>": the collection and the item key ("all" for the completion).
     var collectionParts: (collection: CollectionID, key: String)? {
         let parts = id.split(separator: ".")

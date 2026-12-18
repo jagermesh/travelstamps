@@ -86,19 +86,25 @@ struct SettingsView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
-                        SectionCard(singleRow: !tipLedger.isSupporter) {
+                        // Always a single-row card: the row's own height is the card height. The thank-you line sits inside the row
+                        // under the title (tight, like a list row subtitle) instead of below a 44 pt row, which doubled the top padding.
+                        SectionCard(singleRow: true) {
                             CardLinkRow { TipJarView() } label: {
-                                // Outline in the accent colour until the first tip; a filled violet heart for good afterwards.
-                                Label {
-                                    Text("Support Roampass")
-                                } icon: {
-                                    Image(systemName: tipLedger.isSupporter ? "heart.fill" : "heart")
-                                        .foregroundStyle(tipLedger.isSupporter ? Theme.violet : Theme.accent)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    // Outline in the accent colour until the first tip; a filled violet heart for good afterwards.
+                                    Label {
+                                        Text("Support Roampass")
+                                    } icon: {
+                                        Image(systemName: tipLedger.isSupporter ? "heart.fill" : "heart")
+                                            .foregroundStyle(tipLedger.isSupporter ? Theme.violet : Theme.accent)
+                                    }
+                                    if tipLedger.isSupporter {
+                                        Text("Thank you for your support. It means a lot.")
+                                            .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
+                                            .multilineTextAlignment(.leading)
+                                    }
                                 }
-                            }
-                            if tipLedger.isSupporter {
-                                Text("Thank you for your support. It means a lot.")
-                                    .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
+                                .padding(.vertical, tipLedger.isSupporter ? 6 : 0)
                             }
                         }
                         SectionCard(title: "Appearance") {

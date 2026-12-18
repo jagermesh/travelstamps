@@ -79,7 +79,7 @@ Aurora is reserved for a few polar variants only. All boreal and warmer generic 
 
 The offline selection order is named place-ID artwork (including known aliases), exact art-category and climate group, closest climate group in the same art category, and finally the existing native vector fallback when no usable generic group exists. Select among a group's variants deterministically by stable place ID, not random per render. Both postcards and die-cut stickers share the choice. The art-only skyscraper category is intended for selection by the catalog subtype, before the general biome category; its selector is part of the separate application integration work. The asset registry itself does not select artwork.
 
-The generic artwork registry comprises 651 distinct variants in 208 art-category/climate groups (64 art categories):
+The generic artwork registry comprises 721 distinct variants in 213 art-category/climate groups (64 art categories):
 
 | Art category | Polar | Boreal | Temperate | Subtropical | Tropical |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -94,16 +94,16 @@ The generic artwork registry comprises 651 distinct variants in 208 art-category
 | cave | – | – | 3 | 2 | 2 |
 | cavern | – | – | 2 | 2 | 1 |
 | city | – | – | 3 | 2 | – |
-| cityafrica | – | – | – | – | 3 |
-| cityeastasia | – | – | 2 | 1 | – |
-| cityeasteurope | – | 1 | 2 | – | – |
-| citylatam | – | – | – | 1 | 2 |
-| citymena | – | – | – | 3 | – |
+| cityafrica | – | – | – | 2 | 6 |
+| cityeastasia | – | – | 5 | 3 | – |
+| cityeasteurope | – | 3 | 5 | – | – |
+| citylatam | – | – | 2 | 2 | 4 |
+| citymena | – | – | 2 | 6 | – |
 | citynamerica | – | – | 3 | – | – |
 | cityoceania | – | – | 2 | – | 1 |
-| citysouthasia | – | – | – | 2 | 1 |
-| citysoutheastasia | – | – | – | – | 3 |
-| citywesteurope | – | – | 3 | – | – |
+| citysouthasia | – | – | – | 3 | 2 |
+| citysoutheastasia | – | – | – | – | 6 |
+| citywesteurope | – | 1 | 6 | 1 | – |
 | coast | – | 8 | 10 | 3 | 8 |
 | culturallandscape | – | 3 | 3 | 3 | – |
 | desert | – | – | 2 | 3 | – |
@@ -125,7 +125,7 @@ The generic artwork registry comprises 651 distinct variants in 208 art-category
 | museum | 1 | 5 | 8 | 5 | 5 |
 | nationalforest | – | 2 | 4 | 2 | – |
 | nationalmonument | – | 1 | 4 | 2 | 1 |
-| nationalpark | 3 | 5 | 8 | 5 | 4 |
+| nationalpark | 5 | 8 | 13 | 8 | 6 |
 | nationalpreserve | – | 2 | 1 | 1 | – |
 | nationalrecreationarea | – | 2 | 3 | 2 | – |
 | nationalseashore | – | – | 2 | 2 | – |
@@ -137,7 +137,7 @@ The generic artwork registry comprises 651 distinct variants in 208 art-category
 | sacred | – | 1 | 3 | 3 | 2 |
 | ski | 1 | 3 | 3 | 1 | – |
 | skyscraper | – | 2 | 3 | 3 | 3 |
-| statepark | – | 6 | 9 | 5 | 2 |
+| statepark | – | 12 | 17 | 9 | 4 |
 | temple | – | – | 2 | 2 | 2 |
 | themepark | – | – | 3 | 2 | 1 |
 | tower | – | 1 | 2 | 2 | – |
@@ -147,9 +147,9 @@ The generic artwork registry comprises 651 distinct variants in 208 art-category
 | wilderness | 2 | 3 | 3 | 2 | – |
 | wildliferefuge | – | 1 | 2 | 3 | 3 |
 | zoo | – | – | 3 | 2 | 2 |
-| **Total** | **26** | **116** | **229** | **155** | **125** |
+| **Total** | **28** | **128** | **255** | **172** | **138** |
 
-Fourteen waterfall variants cover five climate bands, with dedicated waterfall art pending the subtype selector integration. Coastal variants include both sandy and rocky shorelines; temperate canyon variants include a waterfall and a river valley. The 11 skyscraper variants cover boreal, temperate, subtropical and tropical settings. Neutral modern city scenes (tree-lined residential street, waterfront bridge and urban park) now occupy `city_temperate_01–03.png`; the former European-style city originals are preserved byte-for-byte as `historic_temperate_07–09.png`. The `metropolis` collection includes anonymous regional townscapes and urban districts in all five climate bands (30 variants), covering old centers, downtowns, ports, mountain towns, and different regional building traditions. Ten additional style-region categories (`citywesteurope`, `cityeasteurope`, `citynamerica`, `citylatam`, `cityeastasia`, `citysoutheastasia`, `citysouthasia`, `citymena`, `cityafrica`, `cityoceania`) contain three original anonymous regional townscapes each. The 30 masters cover the specified regional climate bands and are registered for the separate country-to-style-region selection integration; `metropolis` supplies the existing city fallback. The `statepark` collection now contains 22 variations of modest regional parks with trails, campsites, docks and overlooks. The new `nationalpark` collection contains 25 expansive fictional protected landscapes across all five climate bands, registered for separate subtype-selector integration. The `museum` collection contains 24 anonymous exteriors, courtyards and galleries with invented displays. The registry is the source of truth for actual asset counts.
+Fourteen waterfall variants cover five climate bands, with dedicated waterfall art pending the subtype selector integration. Coastal variants include both sandy and rocky shorelines; temperate canyon variants include a waterfall and a river valley. The 11 skyscraper variants cover boreal, temperate, subtropical and tropical settings. Neutral modern city scenes (tree-lined residential street, waterfront bridge and urban park) now occupy `city_temperate_01–03.png`; the former European-style city originals are preserved byte-for-byte as `historic_temperate_07–09.png`. The `metropolis` collection includes anonymous regional townscapes and urban districts in all five climate bands (30 variants), covering old centers, downtowns, ports, mountain towns, and different regional building traditions. Ten additional style-region categories (`citywesteurope`, `cityeasteurope`, `citynamerica`, `citylatam`, `cityeastasia`, `citysoutheastasia`, `citysouthasia`, `citymena`, `cityafrica`, `cityoceania`) contain the original anonymous regional townscapes. The expanded 65 masters cover the specified regional climate bands and are registered for the separate country-to-style-region selection integration; `metropolis` supplies the existing city fallback. The `statepark` collection now contains 42 variations of modest regional parks with trails, campsites, docks and overlooks. The new `nationalpark` collection contains 40 expansive fictional protected landscapes across all five climate bands, registered for separate subtype-selector integration. The `museum` collection contains 24 anonymous exteriors, courtyards and galleries with invented displays. The registry is the source of truth for actual asset counts.
 
 Production queue metadata is kept separately in `Art/generic-plan.json`, `Art/landmarks-plan.json`, `Art/canada-parks-plan.json`, `Art/art-round-3-plan.json`, `Art/art-round-4-plan.json`, `Art/art-round-5-plan.json`, `Art/art-us-cities-plan.json`, `Art/art-top-places-plan.json`, `Art/art-mountains-plan.json`, `Art/art-audit-priority-plan.json`, `Art/art-museums-lakes-plan.json`, `Art/art-natural-world-plan.json` and `Art/art-us-airports-followup-plan.json`; only actual verified PNG masters belong in the generic registry.
 
@@ -259,7 +259,7 @@ The project-local evidence archive is `Art/provenance/` (see its `README.md`). I
 - **Code-drawn art** (biome kits, stamps, standalone passport papers and cover): written by us in SwiftUI / Python, fully ours.
 - **App icon:** original artwork generated with OpenAI image tools specifically for Roampass, with no logos, official emblems or copied designs. The bundled PNG is resized from the original square image. The same OpenAI output rights and caveats below apply.
 - **Tip jar illustrations** (`Art/tips/tip_1.png` through `tip_4.png`): original 2000 × 800 (2.5:1) painterly travel vignettes generated with OpenAI image tools specifically for Roampass, composed with subjects on the left, generous vertical crop-safe margins and calm, low-contrast natural painted details (not artificial blur or vignettes) on the bottom right for the app's text overlay, without logos, text, borders or copied designs. The same OpenAI output rights and caveats below apply.
-- **Place illustrations** (`Art/places/wd_Q<id>.png`, the count changes with every art round (1,275 when last counted, 4 of them seasonal variants); the app bundle holds the same pictures as HEIC in `Roampass/Resources/PlaceArt/places`, produced by `Scripts/optimize_art.py`) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 651 files): original illustrations generated with OpenAI image tools for Roampass, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
+- **Place illustrations** (`Art/places/wd_Q<id>.png`, the count changes with every art round (1,275 when last counted, 4 of them seasonal variants); the app bundle holds the same pictures as HEIC in `Roampass/Resources/PlaceArt/places`, produced by `Scripts/optimize_art.py`) and **generic art-category/climate illustrations** (`Art/generic/<biome>_<climate>_<NN>.png`, 721 files): original illustrations generated with OpenAI image tools for Roampass, commissioned by the project owner, no logos, no copies of existing posters or stickers. Per OpenAI's terms of use the owner holds the rights OpenAI has in the output and may use it commercially (app, printed stickers, postcards, books), no royalty. The project owner confirmed this on 2026-12-13 (statement pasted into the session; the terms themselves should be re-checked before the paid launch).
 - **Caveats the owner accepted:** purely AI-generated images generally get no copyright protection of their own in the US, so competitors could copy them; human-made composition and collection design can be protected. Third-party rights still apply: never add logos, park-service emblems or copies of existing illustrations; never present products as official NPS souvenirs; a lawyer should check trademarks and product wording before mass-producing merchandise.
 - **Disclosure:** the About screen must say: "Roampass features original AI-generated travel illustrations created specifically for our collection. Roampass is an independent project and is not affiliated with the National Park Service." (UI task: add it to Settings > About.)
 - New named illustrations retain `wd_Q<id>.png` (or `.svg`); generic PNGs retain the biome/climate/variant naming and registry described above. Both collections follow the same visual grammar; record in the PR/commit message how each was produced.
@@ -312,6 +312,8 @@ The tip screen intro uses the secondary line style of the empty states (rounded 
 Supporter heart: before any tip the Settings "Support Roampass" row shows the outline `heart` in `accent`; after the first tip, permanently, a `heart.fill` in `violet` (never coral or red, those stay for errors), with the footnote "Thank you for your support. It means a lot." under the row (footnote, `slate`). In Progress > Activity a tip is a row with a `heart.fill` in `violet`, "You left a tip: <tier name>" (just "You left a tip" for an unknown tier), and the date.
 
 Badge detail: every badge cell in the Badges segment is a button that opens a compact sheet (medium detent, grabber): the same `MedalArt` drawing at up to 180 pt (earned tinted ring, or dashed ring when locked), the title, a status line, and a one-or-two-sentence meaning. VoiceOver reads the cell as "<title> badge, <status>" with the hint "Double tap for details". Rims show progress: a medal's level is its position in the series' thresholds; levels 1 to 2 have a thin single ring in the series colour, 3 to 4 a double ring (outer ring plus a thin inner one), 5 and up a thicker outer ring with the inner one. Every completion medal (all countries, all continents, Curiosity, all of an interest, and the collection completions: All US States, All Canada, All Australia, All Europe / Asia / Africa / North America / South America / Oceania Countries) is drawn as one identical `CompletionSeal` (`Roampass/UI/CompletionSeal.swift`, code-drawn, no raster): a scalloped, stamp-like rim of 24 notches in gold foil (`passportFoilLight` to `passportFoil` to `passportFoilShade` gradient, fixed in both appearances), a pressed `passportFoilShade` ring, a lighter inner field, and the Roampass emblem embossed in the centre. The emblem is our own mark derived from the app identity (globe-and-stamp icon): an eight-point compass rose (four long points, four short) around a waypoint ring with a hollow hub; no text and no series symbol, so the title under the medal says which completion it is. Locked: the standard dashed `line` ring with the same emblem in `slate` at 32 percent. It reads at 44 pt and at 180 pt (detail sheet). No red, orange or green. Notices still show no medal art. API: `CompletionSeal(earned: Bool, size: CGFloat)`; `MedalArt` draws it instead of the tinted ring for `award.isCompletion`. New symbols: check-ins `location.fill` in `accent`, Curiosity `sparkle.magnifyingglass` in `ocean` (no coral, red, orange or green; not violet, which belongs to Trail Companion and continents). Trail Companion is a `heart.fill` in `violet` on the same ring, shown only once earned. The tip screen intro reads "Tips do not unlock any features. As a thank-you you get a Trail Companion badge."
+
+Alternate badge artwork kits (prepared for future Settings integration): Classic retains the native medal renderers; Enamel, Postcard and Field Patch have matching original illustrated medal faces in `Art/badges/`. The artwork hand-off, exact ID mapping, threshold rims, numeric plaques and collection outline treatment are documented in `Art/badges/README.md`. All four styles are intended to be selectable without changing award rules or earned state. Gold is reserved for existing completion medals.
 
 Outline medals (collection grid): each US state, Canadian province or territory, Australian state or territory and UN country has its own medal showing its outline (`OutlineMedal`, `Roampass/UI/OutlineArt.swift`; geometry from `outlines.json` via `OutlineGeometry.shared`). Earned: 16% tint disc, a ring in the collection tint and the outline filled with the tint at 42% plus a thin tint stroke. Unvisited: the same outline in pale neutral (`slate` at 14% fill, 45% hairline) on a pale `line` disc and hairline ring, no dashed ring, so the atlas stays readable. Tiny shapes (islands, microstates) show an enlarged dot with a ring instead of a contour. Missing outline: neutral disc with the `map` symbol. Collection headers use `CollectionHeaderOutline` (about 44 pt, outline in the tint at 25 to 100 percent by progress): the continent outline for country collections, the country outline for US, Canada and Australia. Collection tints (light / dark; calm, no red, orange or green): `collectionUS` #4F73A6 / #9DB9DE (faded denim), `collectionCanada` #8C5E6E / #E0B9C6 (dusty rose), `collectionAustralia` #8A7440 / #DCC98F (sand gold), `collectionEurope` #3F4F94 / #B0BAEA (indigo), `collectionAsia` #7A4F8C / #D6B6E4 (plum), `collectionAfrica` #7C6445 / #DBC3A0 (umber), `collectionNorthAmerica` #2F6F7E / #8FCAD6 (teal), `collectionSouthAmerica` #756F5E / #D0CBB8 (stone), `collectionOceania` #6C5BA8 / #C4BBF0 (periwinkle). A fully completed collection uses the gold `CompletionSeal` instead.
 

@@ -35,6 +35,9 @@ final class AppSettings {
     private static let recentKey = "recentCountries"
 
     private(set) var storedHome: String?
+    /// The look of the badges (Classic by default). Same pattern as the Home country: iCloud key-value storage with a local
+    /// fallback; a plain string, not part of the SwiftData / CloudKit schema. An unknown stored value means Classic.
+    private(set) var badgeStyle: BadgeStyle = .default
     /// Groups the user wants in lists, rings and awards (any of the 22 groups; first launch: national parks, landmarks and iconic cities only).
     /// Kept like the home country in iCloud key-value storage with a local fallback, as a comma-separated
     /// string (an empty string means all off): not part of the SwiftData / CloudKit schema.
@@ -59,6 +62,7 @@ final class AppSettings {
     init() {
         storedHome = KeyValueMirror.string(forKey: Self.homeKey) ?? UserDefaults.standard.string(forKey: Self.homeKey)
         if let raw = KeyValueMirror.string(forKey: Self.groupsKey) ?? UserDefaults.standard.string(forKey: Self.groupsKey) { enabledGroups = Self.parse(raw) }
+        badgeStyle = BadgeStyle(stored: KeyValueMirror.string(forKey: BadgeStyle.storageKey) ?? UserDefaults.standard.string(forKey: BadgeStyle.storageKey))
         let defaults = UserDefaults.standard
         scopeChoice = ScopeChoice(stored: defaults.string(forKey: Self.scopeChoiceKey) ?? defaults.string(forKey: "scope"))
         recentCountries = (defaults.string(forKey: Self.recentKey) ?? "").split(separator: ",").map(String.init)
@@ -69,6 +73,7 @@ final class AppSettings {
             MainActor.assumeIsolated {
                 if let value = KeyValueMirror.string(forKey: Self.homeKey) { self?.storedHome = value }
                 if let value = KeyValueMirror.string(forKey: Self.groupsKey) { self?.enabledGroups = Self.parse(value) }
+                if let value = KeyValueMirror.string(forKey: BadgeStyle.storageKey) { self?.badgeStyle = BadgeStyle(stored: value) }
             }
         }
     }
@@ -76,6 +81,13 @@ final class AppSettings {
     private static func parse(_ raw: String) -> Set<PlaceGroup> {
         // The retired "worldHeritage" base group became the `unesco` interest: an old stored value keeps it switched on.
         Set(raw.split(separator: ",").compactMap { PlaceGroup(rawValue: $0 == "worldHeritage" ? "unesco" : String($0)) })
+    }
+
+    /// Picks the badge look; it applies at once everywhere. Nothing else is touched (award ids, visits and iCloud data stay).
+    func setBadgeStyle(_ style: BadgeStyle) {
+        badgeStyle = style
+        UserDefaults.standard.set(style.rawValue, forKey: BadgeStyle.storageKey)
+        KeyValueMirror.set(style.rawValue, forKey: BadgeStyle.storageKey)
     }
 
     /// Switches one group on or off. Visits are never touched; only what the lists and awards show changes.

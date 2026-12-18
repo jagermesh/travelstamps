@@ -41,11 +41,16 @@ struct RankLevelsSheet: View {
             Spacer(minLength: 8)
             if current {
                 Text("You are here").font(.caption.weight(.semibold)).foregroundStyle(Theme.accent)
+                    .multilineTextAlignment(.trailing).fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.vertical, 4)
         .frame(minHeight: 64)
+        // The highlight reaches 10 pt past the content on both sides (into the card's own padding), so the emblem and the label clear
+        // its rounded edge while every row keeps the same alignment.
+        .padding(.horizontal, 10)
         .background(current ? Theme.accent.opacity(0.08) : Color.clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(.horizontal, -10)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(level.name), \(level.minimumPoints == 0 ? "from the start" : "\(level.minimumPoints) points")\(current ? ", your level" : "")")
     }
