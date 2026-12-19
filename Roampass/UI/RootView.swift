@@ -129,7 +129,7 @@ struct MainTabs: View {
         .onAppear {
             if Onboarding.shouldAutoShow() { router.showsOnboarding = true }
             bannerCenter.add(listingMoment)
-            BannerWindowHost.install(center: bannerCenter, router: router)
+            BannerWindowHost.install(center: bannerCenter, router: router, settings: settings)
         }
         #if DEBUG
         // `-RoampassNoticeDemo YES`: a notice every 6 s on whatever screen is open (also shown once by each screen's own host).

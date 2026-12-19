@@ -1,0 +1,38 @@
+{
+  "style": "postcard",
+  "prompt": "Edit the supplied original Roampass blank paper postcard style visit-collection medallion into the matching unvisited collection face. A single perfectly circular front-facing flat paper medallion, same size, position, silhouette and orientation as supplied. Keep subtle fine paper grain, but remove the strong dark-blue ring and replace it with a single extremely thin muted warm-gray printed rim, low contrast. Interior perfectly blank pale neutral warm ivory or light gray paper; opaque, pale and mostly uniform, just a whisper of subtle paper texture, suitable for a dark-slate country outline that will be drawn later. Quiet low-weight empty placeholder, no color accent, gold, dark edge, rich saturation, central decoration, stamps, symbols, writing, text, numerals, lock, map outlines, illustrations, badges within the badge, drop shadows, background, extra objects. Preserve genuine transparent alpha all around, including corners. Balanced margin. Circle occupies about 92% of square. Modern Explorer, original clean material rendering for app UI at 44\u201380 pt.",
+  "reference": "/Users/jagermesh/projects/iphone-apps/trailstamp/Art/badges/postcard/collectionBase.png",
+  "source": "/Users/jagermesh/projects/iphone-apps/trailstamp/generated_images/exec-c41deb11-4be2-479b-94e3-a83febd06bb4.png",
+  "output_hint": "Generated images are saved to /Users/jagermesh/projects/iphone-apps/trailstamp/generated_images as /Users/jagermesh/projects/iphone-apps/trailstamp/generated_images/exec-c41deb11-4be2-479b-94e3-a83febd06bb4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "image_url": "[image data omitted]",
+  "source_dimensions": [
+    1254,
+    1254
+  ],
+  "source_sha256": "7acade472eede7bffaae906686dc31a90001859b6838c7fb8552bd2f4d853b6c",
+  "master_dimensions": [
+    540,
+    540
+  ],
+  "master_png_color_type": 6,
+  "transparency": {
+    "corner_alpha_max": 0,
+    "central_region_alpha_min": 252,
+    "opaque_fraction": 0.68845,
+    "bbox": [
+      9,
+      16,
+      519,
+      522
+    ]
+  },
+  "master_sha256": "ffe9c45602bf0aff44f5afb38c82c78a3ee814b29003d1893fbebc2b08e6c12a",
+  "normalization": "sips -s format png -z 540 540 SOURCE --out TEMP",
+  "master": "Art/badges/postcard/collectionBaseLocked.png",
+  "reference_sha256": "6d8081ad23147f0a38fb9885757bf38cac56eeec66893dbf3a7706216fe211c6",
+  "png_crc": "verified signature and CRC of all chunks including IEND",
+  "visual_review": "blank light neutral solid circle; subtle material texture, thin neutral rim; no text or symbols; matching style",
+  "status": "superseded",
+  "reason": "Initial die-cut silhouette had stray edge specks; replaced by cleaner generated art",
+  "superseded_master": "/tmp/roampass-rank-kits-20261218/prov-collection-locked/postcard-resized.png"
+}

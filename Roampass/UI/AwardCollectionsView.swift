@@ -85,7 +85,7 @@ struct CollectionSection: View {
                         Text("\(collection.visited) of \(collection.total)").font(.caption).foregroundStyle(Theme.slate).monospacedDigit()
                         ProgressView(value: progress).tint(id.tint).scaleEffect(x: 1, y: 0.6, anchor: .center)
                     }
-                    if done { CompletionSeal(earned: true, size: 28) }
+                    if done { BadgeSeal(earned: true, size: 28) }
                     Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate)
                         .rotationEffect(.degrees(isExpanded ? 90 : 0))
                 }
@@ -120,7 +120,7 @@ private struct CollectionItemCell: View {
         let shape = collection.itemShape(item, geometry)
         Button { showingDetail = true } label: {
             VStack(spacing: 6) {
-                OutlineMedal(shape: shape, earned: earned, tint: collection.tint, size: size)
+                StyledOutlineMedal(shape: shape, earned: earned, tint: collection.tint, size: size)
                 Text(item.name).font(.footnote.weight(.medium)).foregroundStyle(earned ? Theme.ink : Theme.slate)
                     .multilineTextAlignment(.center).lineLimit(nil).fixedSize(horizontal: false, vertical: true)
             }
@@ -135,7 +135,7 @@ private struct CollectionItemCell: View {
             BadgeDetailContent(title: item.name,
                                status: earned ? "Visited \(item.earnedAt!.formatted(date: .long, time: .omitted))" : "Not visited yet",
                                meaning: "Visit a place in \(item.name).") {
-                OutlineMedal(shape: shape, earned: earned, tint: collection.tint, size: $0)
+                StyledOutlineMedal(shape: shape, earned: earned, tint: collection.tint, size: $0)
             }
             .presentationDetents([.medium]).presentationDragIndicator(.visible)
         }

@@ -207,6 +207,12 @@
           "file": "enamel/collectionBase.png",
           "sha256": "54d5d3ad493293ca2a51fb61e119215485b8575d2147563d372afbb096bfa8b4",
           "bytes": 278435
+        },
+        {
+          "key": "collectionBaseLocked",
+          "file": "enamel/collectionBaseLocked.png",
+          "sha256": "1c3ccc15bd1ec040e1cd4fc0c06bdac64296901dc3912cf5ebad3b635e3cc448",
+          "bytes": 226114
         }
       ]
     },
@@ -400,6 +406,12 @@
           "file": "postcard/collectionBase.png",
           "sha256": "6d8081ad23147f0a38fb9885757bf38cac56eeec66893dbf3a7706216fe211c6",
           "bytes": 350696
+        },
+        {
+          "key": "collectionBaseLocked",
+          "file": "postcard/collectionBaseLocked.png",
+          "sha256": "1127acd4c780ca1229d90ae8374e52a8a45710fa4c2ea72120e6078db3cfaae8",
+          "bytes": 246721
         }
       ]
     },
@@ -593,6 +605,12 @@
           "file": "fieldpatch/collectionBase.png",
           "sha256": "88b7cd7299c10fad816362bd9796a1b6e0e28aea9027905672a25ab928ae055d",
           "bytes": 488176
+        },
+        {
+          "key": "collectionBaseLocked",
+          "file": "fieldpatch/collectionBaseLocked.png",
+          "sha256": "c675898bb087d630de178e6df2675da8beca5ac2350c0172fb408d7355a09274",
+          "bytes": 361155
         }
       ]
     }
@@ -601,7 +619,8 @@
     "completion": "completion",
     "collection": "collectionBase",
     "checkIns": "checkins",
-    "firsts.worldHeritage": "unesco"
+    "firsts.worldHeritage": "unesco",
+    "collectionLocked": "collectionBaseLocked"
   },
   "thresholdArtwork": {
     "source": "Award.level and Award.progress.target",

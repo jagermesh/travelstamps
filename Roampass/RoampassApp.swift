@@ -43,6 +43,7 @@ struct RoampassApp: App {
                 .environment(tipLedger)
                 .environment(completions)
                 .environment(settings)
+                .environment(\.badgeStyle, settings.badgeStyle)
                 .environment(store)
                 .tint(Theme.accent)
                 .appearanceChoice()

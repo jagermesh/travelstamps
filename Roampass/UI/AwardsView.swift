@@ -190,13 +190,19 @@ func dateText(_ date: Date) -> String {
 
 /// The badge drawing shared by the grid, the detail sheet and the notices. Earned: the series colour in a ring whose rim shows the
 /// level within the series (levels 1-2 a thin single ring, 3-4 a double ring, 5 and up a thicker double ring). Locked: a dashed
-/// ring. A completion medal is drawn by `CompletionSeal` instead.
+/// ring. A completion medal is drawn by `CompletionSeal` instead. In an illustrated badge style (Settings) every medal is drawn by
+/// `IllustratedBadge` with the Classic drawing below as the fallback.
 struct MedalArt: View {
     let award: Award
     let size: CGFloat
+    @Environment(\.badgeStyle) private var badgeStyle
 
     var body: some View {
-        if award.isCompletion {
+        if let face = BadgeFaces.face(for: award, style: badgeStyle) {
+            // An illustrated style: the face picture with the rim, the series tint and the threshold plaque drawn on top.
+            IllustratedBadge(key: face, style: badgeStyle, earned: award.earnedAt != nil, tint: award.tint, rim: BadgeArt.rim(for: award),
+                             plaque: BadgeArt.plaque(for: award), size: size)
+        } else if award.isCompletion {
             CompletionSeal(earned: award.earnedAt != nil, size: size)
         } else {
             ring

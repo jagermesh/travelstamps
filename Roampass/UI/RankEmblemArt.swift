@@ -14,6 +14,7 @@ struct RankEmblem: View {
     let level: Int
     var size: CGFloat = 56
     var accessibilityLabel: String? = nil
+    @Environment(\.badgeStyle) private var badgeStyle
 
     init(level: Int, size: CGFloat = 56, accessibilityLabel: String? = nil) {
         self.level = min(7, max(1, level)); self.size = size; self.accessibilityLabel = accessibilityLabel
@@ -22,12 +23,19 @@ struct RankEmblem: View {
     private var tint: Color { Theme.ocean }
 
     var body: some View {
-        let art = ZStack {
-            hexagon(inset: 0).fill(Theme.surface)
-            hexagon(inset: 0).fill(tint.opacity(0.14))
-            rim
-            Canvas { ctx, sz in RankGlyph.draw(level: level, in: &ctx, size: sz, tint: tint, foil: level == 7) }
-                .padding(size * 0.2)
+        let art = Group {
+            if let image = RankFaces.image(level: level, style: badgeStyle) {
+                // An illustrated badge style (Settings): the finished artwork, never tinted; same frame as the native hexagon.
+                Image(uiImage: image).resizable().interpolation(.high).aspectRatio(1, contentMode: .fit)
+            } else {
+                ZStack {
+                    hexagon(inset: 0).fill(Theme.surface)
+                    hexagon(inset: 0).fill(tint.opacity(0.14))
+                    rim
+                    Canvas { ctx, sz in RankGlyph.draw(level: level, in: &ctx, size: sz, tint: tint, foil: level == 7) }
+                        .padding(size * 0.2)
+                }
+            }
         }
         .frame(width: size, height: size)
         if let accessibilityLabel {

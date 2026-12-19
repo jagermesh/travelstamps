@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "defaultStyle": "classic",
+  "assetDimensions": [
+    540,
+    540
+  ],
+  "assetFormat": "PNG RGBA",
+  "styles": [
+    {
+      "id": "classic",
+      "label": "Classic",
+      "renderer": "native",
+      "component": "RankEmblem"
+    },
+    {
+      "id": "enamel",
+      "label": "Enamel",
+      "renderer": "illustrated",
+      "assets": [
+        {
+          "level": 1,
+          "name": "Beginner",
+          "key": "rank_01",
+          "file": "enamel/rank_01.png",
+          "sha256": "6fa976d12c2d08edee9baab3a3f48fc36939b5ce7286548c9c9e4cb921bce6e9",
+          "bytes": 233847
+        },
+        {
+          "level": 2,
+          "name": "Wanderer",
+          "key": "rank_02",
+          "file": "enamel/rank_02.png",
+          "sha256": "fd4efb4fc37122ac6683f2491aa0371d18a7ca061d1e71a4d1a495628e6234a1",
+          "bytes": 261229
+        },
+        {
+          "level": 3,
+          "name": "Explorer",
+          "key": "rank_03",
+          "file": "enamel/rank_03.png",
+          "sha256": "bc3411e27e35791e94bc720b7729c84d16b0f4249cb419fe99be1765305c4771",
+          "bytes": 290702
+        },
+        {
+          "level": 4,
+          "name": "Traveler",
+          "key": "rank_04",
+          "file": "enamel/rank_04.png",
+          "sha256": "6112d6637c7a1dc25659f26f51dc2d3537ecd4ce7faf79de49903fe1c8efdaa7",
+          "bytes": 275709
+        },
+        {
+          "level": 5,
+          "name": "Pathfinder",
+          "key": "rank_05",
+          "file": "enamel/rank_05.png",
+          "sha256": "383217be3f7c16d7632a78faf469269e2a64682cac3dcc1b66d46d8b9776cf5b",
+          "bytes": 280353
+        },
+        {
+          "level": 6,
+          "name": "Globetrotter",
+          "key": "rank_06",
+          "file": "enamel/rank_06.png",
+          "sha256": "6aecb510f8353eadcaa9e01ca2b479d057e2ccac13ec5aa1c9a1303b723b2ba7",
+          "bytes": 296188
+        },
+        {
+          "level": 7,
+          "name": "Legend",
+          "key": "rank_07",
+          "file": "enamel/rank_07.png",
+          "sha256": "b675cfdd94641038b8169b0d10d259f1788fb869f2be399e197c1762b2fb6b2f",
+          "bytes": 347602
+        }
+      ]
+    },
+    {
+      "id": "postcard",
+      "label": "Postcard",
+      "renderer": "illustrated",
+      "assets": [
+        {
+          "level": 1,
+          "name": "Beginner",
+          "key": "rank_01",
+          "file": "postcard/rank_01.png",
+          "sha256": "bf1f8265b79a5ca7c9c012fdc785085d1a1ca19f9a98301879c2a5cac6e21c7e",
+          "bytes": 361122
+        },
+        {
+          "level": 2,
+          "name": "Wanderer",
+          "key": "rank_02",
+          "file": "postcard/rank_02.png",
+          "sha256": "22e780ce06e4f459fd4e8d0ed4758ce27beba3c762ab4313a9a46a95f05ddbe6",
+          "bytes": 377054
+        },
+        {
+          "level": 3,
+          "name": "Explorer",
+          "key": "rank_03",
+          "file": "postcard/rank_03.png",
+          "sha256": "b89f6036f938aceef8398d2f6dffcea2c5b243325767e69095a1303a017bf44a",
+          "bytes": 374192
+        },
+        {
+          "level": 4,
+          "name": "Traveler",
+          "key": "rank_04",
+          "file": "postcard/rank_04.png",
+          "sha256": "528dbc5cf7c2ea492e9e88209c7040b652d40c338ef11c544a14310fcabdc7bf",
+          "bytes": 364581
+        },
+        {
+          "level": 5,
+          "name": "Pathfinder",
+          "key": "rank_05",
+          "file": "postcard/rank_05.png",
+          "sha256": "4ec7c4c0d84f3983b1dbd64689b4d2d9d42d1b9a84dbe7c93076574d3678a45f",
+          "bytes": 385152
+        },
+        {
+          "level": 6,
+          "name": "Globetrotter",
+          "key": "rank_06",
+          "file": "postcard/rank_06.png",
+          "sha256": "0ea438d6c5759272f7cec813807bcdba9057f05c53931ded9b66171307ef71bc",
+          "bytes": 373252
+        },
+        {
+          "level": 7,
+          "name": "Legend",
+          "key": "rank_07",
+          "file": "postcard/rank_07.png",
+          "sha256": "4925b1857b7b74adb94e7539d00235b2f53c9a47c53c746d82f931495dbc7ac2",
+          "bytes": 423392
+        }
+      ]
+    },
+    {
+      "id": "fieldpatch",
+      "label": "Field Patch",
+      "renderer": "illustrated",
+      "assets": [
+        {
+          "level": 1,
+          "name": "Beginner",
+          "key": "rank_01",
+          "file": "fieldpatch/rank_01.png",
+          "sha256": "cddee69ba6e0217d4c4831a971b13f82cf4f8d1df431575bcff81303ffabcf37",
+          "bytes": 419917
+        },
+        {
+          "level": 2,
+          "name": "Wanderer",
+          "key": "rank_02",
+          "file": "fieldpatch/rank_02.png",
+          "sha256": "a3d1bf2942ccaf879d917f4cd435a56802515c16c2baad7f75b0e60a0014a8a5",
+          "bytes": 430234
+        },
+        {
+          "level": 3,
+          "name": "Explorer",
+          "key": "rank_03",
+          "file": "fieldpatch/rank_03.png",
+          "sha256": "ce54b5a199b07657d4a331e206733ad543ba5fb3f182d367bcdab70b8dfd5e97",
+          "bytes": 425790
+        },
+        {
+          "level": 4,
+          "name": "Traveler",
+          "key": "rank_04",
+          "file": "fieldpatch/rank_04.png",
+          "sha256": "1a84a8f18fb20bccb356b44d276f2a8e99c5d5ace3b255ba0c4dba664bf81c4b",
+          "bytes": 427681
+        },
+        {
+          "level": 5,
+          "name": "Pathfinder",
+          "key": "rank_05",
+          "file": "fieldpatch/rank_05.png",
+          "sha256": "fbba0edb2eaee02b95740dbfdc26a28ee8f2f315d97f80b634b553dbc42aa251",
+          "bytes": 455934
+        },
+        {
+          "level": 6,
+          "name": "Globetrotter",
+          "key": "rank_06",
+          "file": "fieldpatch/rank_06.png",
+          "sha256": "c42e8514d8fb5eab7f369d6d7ca31195983079141c2709968243b286b179896b",
+          "bytes": 435525
+        },
+        {
+          "level": 7,
+          "name": "Legend",
+          "key": "rank_07",
+          "file": "fieldpatch/rank_07.png",
+          "sha256": "5dc61f677730ab3269035b51c16b9b4702541ad1600577aaeae7a16a29991e62",
+          "bytes": 470635
+        }
+      ]
+    }
+  ],
+  "goldLevel": 7
+}

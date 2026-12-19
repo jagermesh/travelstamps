@@ -66,7 +66,7 @@ struct OutlineShapeView: Shape {
     }
 }
 
-private struct OutlineFigure: View {
+struct OutlineFigure: View {
     let shape: OutlineShape
     let fill: Color
     let stroke: Color
@@ -81,7 +81,7 @@ private struct OutlineFigure: View {
     }
 }
 
-private struct OutlinePlaceholder: View {
+struct OutlinePlaceholder: View {
     let size: CGFloat
     var body: some View {
         Image(systemName: "map").font(.system(size: size, weight: .regular)).foregroundStyle(Theme.slate.opacity(0.7))

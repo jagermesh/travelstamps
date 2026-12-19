@@ -6,6 +6,7 @@ import Testing
 /// no CloudKit schema); the parsing and the registry live in Core. AppSettings itself is not part of the Core package, so only `BadgeStyle(stored:)`
 /// is tested here.
 ///
+/// (32 faces per illustrated style since collectionBaseLocked.)
 /// Core API these tests assume:
 /// - `enum BadgeStyle: String, CaseIterable, Sendable { case classic, enamel, postcard, fieldpatch }` with `static let default: BadgeStyle`,
 ///   `var label: String`, `init(stored: String?)`, `static let storageKey: String` ("badgeStyle").
@@ -58,7 +59,7 @@ import Testing
         #expect(r.styles == BadgeStyle.allCases)
         #expect(r.defaultStyle == .classic)
         #expect(r.assetKeys(for: .classic).isEmpty, "classic is the native renderer: no assets")
-        for style in [BadgeStyle.enamel, .postcard, .fieldpatch] { #expect(r.assetKeys(for: style).count == 31, "\(style.rawValue)") }
+        for style in [BadgeStyle.enamel, .postcard, .fieldpatch] { #expect(r.assetKeys(for: style).count == 32, "\(style.rawValue)") }
     }
 
     @Test func anAssetCarriesItsFileHashAndSize() throws {

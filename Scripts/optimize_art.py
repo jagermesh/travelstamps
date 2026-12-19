@@ -6,6 +6,7 @@ Art/places/*.png, Art/generic/**/*.png and Art/tips/*.png (masters, never edited
 Idempotent: outputs newer than their source are skipped; orphaned outputs are removed.
 Art/badges/<style>/<key>.png (540 x 540 RGBA badge faces, masters) are written as HEIC with alpha (quality 85, same size) to
 Roampass/Resources/BadgeArt/<style>/<key>.heic, and Art/badges/styles.json is copied verbatim to Roampass/Resources/BadgeArt/styles.json.
+Art/ranks is handled the same way into Roampass/Resources/RankArt (rank_NN.heic and the styles.json copy).
 Uses only the stdlib and macOS `sips`.
 """
 import re
@@ -21,6 +22,8 @@ BADGE_SRC = ROOT / 'Art/badges'
 BADGE_OUT = ROOT / 'Roampass/Resources/BadgeArt'
 BADGE_QUALITY = 85
 BADGE_STYLES = ('enamel', 'postcard', 'fieldpatch')
+RANK_SRC = ROOT / 'Art/ranks'
+RANK_OUT = ROOT / 'Roampass/Resources/RankArt'
 
 
 def max_width_for(src):
@@ -37,12 +40,13 @@ def width(path):
     return int(match.group(1)) if result.returncode == 0 and match else None
 
 
-def optimize_badges():
+def optimize_badges(src_root=None, out_root=None, label='badge faces'):
     """Badge faces keep their size and their alpha channel (HEIC with alpha decodes on iOS 17). Returns the failures."""
+    src_root, out_root = src_root or BADGE_SRC, out_root or BADGE_OUT
     pairs = {}
     for style in BADGE_STYLES:
-        for src in sorted((BADGE_SRC / style).glob('*.png')):
-            pairs[BADGE_OUT / style / (src.stem + '.heic')] = src
+        for src in sorted((src_root / style).glob('*.png')):
+            pairs[out_root / style / (src.stem + '.heic')] = src
     failures, converted = [], 0
     for dst, src in pairs.items():
         if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
@@ -56,20 +60,20 @@ def optimize_badges():
             continue
         tmp.replace(dst)
         converted += 1
-    registry = BADGE_SRC / 'styles.json'
+    registry = src_root / 'styles.json'
     if registry.is_file():
-        BADGE_OUT.mkdir(parents=True, exist_ok=True)
-        copy = BADGE_OUT / 'styles.json'
+        out_root.mkdir(parents=True, exist_ok=True)
+        copy = out_root / 'styles.json'
         if not copy.exists() or copy.read_bytes() != registry.read_bytes():
             copy.write_bytes(registry.read_bytes())
         keep = set(pairs) | {copy}
     else:
         keep = set(pairs)
-    if BADGE_OUT.exists():
-        for stale in sorted(BADGE_OUT.rglob('*')):
+    if out_root.exists():
+        for stale in sorted(out_root.rglob('*')):
             if stale.is_file() and stale not in keep:
                 stale.unlink()
-        for directory in sorted((p for p in BADGE_OUT.rglob('*') if p.is_dir()), reverse=True):
+        for directory in sorted((p for p in out_root.rglob('*') if p.is_dir()), reverse=True):
             if not any(directory.iterdir()):
                 directory.rmdir()
     for dst in pairs:
@@ -77,7 +81,7 @@ def optimize_badges():
             failures.append(f'{dst}: output does not decode')
     before = sum(s.stat().st_size for s in pairs.values())
     after = sum(d.stat().st_size for d in pairs if d.exists())
-    print(f'optimize_art: {len(pairs)} badge faces ({converted} converted); {before / 1e6:.1f} MB -> {after / 1e6:.1f} MB')
+    print(f'optimize_art: {len(pairs)} {label} ({converted} converted); {before / 1e6:.1f} MB -> {after / 1e6:.1f} MB')
     return failures
 
 
@@ -124,6 +128,7 @@ def main():
     print(f'optimize_art: {len(pairs)} images ({converted} converted, {skipped} up to date, {removed} removed); '
           f'{before / 1e6:.1f} MB -> {after / 1e6:.1f} MB')
     failures += optimize_badges()
+    failures += optimize_badges(RANK_SRC, RANK_OUT, 'rank emblems')
     for failure in failures:
         print('FAILED', failure, file=sys.stderr)
     return 1 if failures else 0

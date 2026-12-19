@@ -117,6 +117,7 @@ struct SettingsView: View {
                             .accessibilityLabel("Appearance")
                             .accessibilityHint("Auto follows the system setting")
                         }
+                        SectionCard(title: "Badge style") { BadgeStylePicker() }
                         SectionCard(title: "Home country", singleRow: true) {
                             // The section title says what it is; the row shows only the value (flag and country name).
                             Picker("Home country", selection: Binding(
@@ -207,6 +208,36 @@ struct SettingsView: View {
                         withAnimation { proxy.scrollTo("interests", anchor: .top) }
                     }
                 }
+            }
+        }
+    }
+}
+
+/// The badge style choice: one sample medal per style (a 25-places badge), so the difference is visible before choosing. Applies at once.
+struct BadgeStylePicker: View {
+    @Environment(AppSettings.self) private var settings
+    @ScaledMetric(relativeTo: .body) private var medalSize: CGFloat = 56
+    private static let sample = Award(id: "places.25", series: .places, earnedAt: Date(timeIntervalSince1970: 0),
+                                      progress: .init(current: 25, target: 25))
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 4) {
+            ForEach(BadgeStyle.allCases, id: \.self) { style in
+                let selected = settings.badgeStyle == style
+                Button { settings.setBadgeStyle(style) } label: {
+                    VStack(spacing: 6) {
+                        MedalArt(award: Self.sample, size: min(medalSize, 72)).environment(\.badgeStyle, style)
+                            .padding(4)
+                            .background(Circle().strokeBorder(selected ? Theme.accent : Color.clear, lineWidth: 2).padding(-2))
+                        Text(style.label).font(.caption.weight(selected ? .bold : .regular))
+                            .foregroundStyle(selected ? Theme.ink : Theme.slate)
+                            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(style.label) badge style")
+                .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
             }
         }
     }

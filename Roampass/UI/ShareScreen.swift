@@ -81,7 +81,7 @@ struct ShareCardModels {
                     outline = c.itemShape(item, g)
                 }
                 return ShareCardMedal(id: a.id, title: a.title, symbol: a.symbol, tint: a.tint, level: a.level,
-                                      isCompletion: a.isCompletion, outline: outline)
+                                      isCompletion: a.isCompletion, outline: outline, award: a)
             })
         }
 
@@ -195,6 +195,7 @@ struct ShareFormatPicker: View {
 struct ShareScreen: View {
     let models: ShareCardModels
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.badgeStyle) private var badgeStyle
     @State private var pageID: Int? = 0
     private var page: Int { pageID ?? 0 }
     @State private var storedFormat = ShareCardFormat.feed4x5.storedValue
@@ -297,7 +298,8 @@ struct ShareScreen: View {
         defer { rendering = false }
         let renderer = ImageRenderer(content: models.card(kind, format: format)
             .frame(width: format.size.width, height: format.size.height)
-            .environment(\.colorScheme, .light))
+            .environment(\.colorScheme, .light)
+            .environment(\.badgeStyle, badgeStyle))
         renderer.scale = 1
         renderer.proposedSize = ProposedViewSize(format.size)
         guard let data = renderer.uiImage?.pngData() else { return }

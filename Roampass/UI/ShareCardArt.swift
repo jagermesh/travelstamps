@@ -53,6 +53,8 @@ struct ShareCardMedal: Identifiable {
     var level: Int              // `Award.level`
     var isCompletion: Bool      // `Award.isCompletion`: drawn as the gold `CompletionSeal`
     var outline: OutlineShape?  // collection medals: drawn as an `OutlineMedal`
+    /// The award itself, so an illustrated badge style draws the same face, rim and plaque as the Awards screen (nil: Classic drawing only).
+    var award: Award? = nil
 }
 
 /// Card 2. Up to 9 earned medals (the view shows the first 9: completions first, then highest level, then newest).
@@ -235,8 +237,15 @@ private struct ShareSymbolMedal: View {
 private struct ShareMedalView: View {
     let medal: ShareCardMedal
     let size: CGFloat
+    @Environment(\.badgeStyle) private var badgeStyle
     var body: some View {
-        if medal.isCompletion {
+        if let award = medal.award, BadgeFaces.face(for: award, style: badgeStyle) != nil {
+            if let outline = medal.outline {
+                StyledOutlineMedal(shape: outline, earned: true, tint: medal.tint, size: size)
+            } else {
+                MedalArt(award: award, size: size)
+            }
+        } else if medal.isCompletion {
             CompletionSeal(earned: true, size: size)
         } else if let outline = medal.outline {
             OutlineMedal(shape: outline, earned: true, tint: medal.tint, size: size)

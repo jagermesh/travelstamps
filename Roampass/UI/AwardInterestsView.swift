@@ -28,7 +28,7 @@ struct InterestSection: View {
                         Text("\(visited) of \(total) places visited").font(.caption).foregroundStyle(Theme.slate).monospacedDigit()
                         ProgressView(value: progress).tint(tint).scaleEffect(x: 1, y: 0.6, anchor: .center)
                     }
-                    if done { CompletionSeal(earned: true, size: 28) }
+                    if done { BadgeSeal(earned: true, size: 28) }
                     Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate)
                         .rotationEffect(.degrees(isExpanded ? 90 : 0))
                 }

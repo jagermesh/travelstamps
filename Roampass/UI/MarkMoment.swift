@@ -297,12 +297,12 @@ enum BannerWindowHost {
     }
 
     /// Installs the window, or rebinds it when the center or router changed, or when its scene went away (a reconnected scene).
-    static func install(center: BannerCenter, router: AppRouter) {
+    static func install(center: BannerCenter, router: AppRouter, settings: AppSettings) {
         if let w = window, w.windowScene != nil,
            boundCenter == ObjectIdentifier(center), boundRouter == ObjectIdentifier(router) { return }
         guard let scene = targetScene() else { return }
         window?.isHidden = true
-        let host = UIHostingController(rootView: BannerCenterOverlay(center: center).environment(router).environment(center).appearanceChoice())
+        let host = UIHostingController(rootView: BannerCenterOverlay(center: center).environment(router).environment(center).environment(settings).appearanceChoice())
         host.view.backgroundColor = .clear
         let w = PassthroughWindow(windowScene: scene)
         w.windowLevel = .normal + 10
@@ -318,6 +318,8 @@ enum BannerWindowHost {
 /// The notices of every registered `MarkMoment`, stacked at the top.
 struct BannerCenterOverlay: View {
     let center: BannerCenter
+    /// The notices live in their own window, outside the app's view tree, so the badge style (the "New rank" emblem) is passed on here.
+    @Environment(AppSettings.self) private var settings: AppSettings?
     var body: some View {
         ZStack(alignment: .top) {
             ForEach(Array(center.moments.enumerated()), id: \.offset) { _, moment in
@@ -325,6 +327,7 @@ struct BannerCenterOverlay: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .environment(\.badgeStyle, settings?.badgeStyle ?? .classic)
         .zIndex(1000)
     }
 }

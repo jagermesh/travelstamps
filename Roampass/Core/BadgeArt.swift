@@ -78,7 +78,8 @@ enum BadgeRim: Equatable, Sendable { case single, double, strongDouble, accented
 /// Which face, plaque and rim an award gets in the illustrated styles (Art/badges/README.md). Pure selection; the drawing is in the UI.
 enum BadgeArt {
     /// The asset key: `completion` first (the flag decides, not the id), then the series table of the README.
-    static func faceKey(for award: Award) -> String {
+    /// `locked` means an unvisited collection item, which has its own quieter face (`collectionBaseLocked`); it changes nothing else.
+    static func faceKey(for award: Award, locked: Bool = false) -> String {
         if award.isCompletion { return "completion" }
         switch award.series {
         case .places: return "places"
@@ -91,15 +92,18 @@ enum BadgeArt {
         case .firsts:
             let suffix = String(award.id.drop(while: { $0 != "." }).dropFirst())
             return suffix == "worldHeritage" ? "unesco" : suffix
-        case .collection: return "collectionBase"
+        case .collection: return locked ? "collectionBaseLocked" : "collectionBase"
         }
     }
 
     /// The face to draw, or nil for the native Classic renderer (Classic itself, or a key the style does not list).
-    static func face(for award: Award, style: BadgeStyle, registry: BadgeStyleRegistry) -> String? {
+    /// A style without `collectionBaseLocked` uses `collectionBase` for an unvisited item, then Classic.
+    static func face(for award: Award, style: BadgeStyle, registry: BadgeStyleRegistry, locked: Bool = false) -> String? {
         guard style != .classic else { return nil }
-        let key = faceKey(for: award)
-        return registry.asset(key, style: style) != nil ? key : nil
+        let key = faceKey(for: award, locked: locked)
+        if registry.asset(key, style: style) != nil { return key }
+        if key == "collectionBaseLocked", registry.asset("collectionBase", style: style) != nil { return "collectionBase" }
+        return nil
     }
 
     /// The exact threshold shown on the bottom plaque: numeric series only (places, check-ins, countries, interests), never a completion.
@@ -140,5 +144,68 @@ extension Award {
         guard series == .interest, parts.count == 3, let i = Interest(rawValue: String(parts[1])) else { return nil }
         if parts[2] == "all" { return (i, nil) }
         return Int(parts[2]).map { (i, $0) }
+    }
+}
+
+/// One illustrated Traveler rank emblem as `Art/ranks/styles.json` lists it.
+struct RankAsset: Equatable, Sendable {
+    let level: Int
+    let name: String
+    let key: String
+    let file: String
+    let sha256: String
+    let bytes: Int
+}
+
+/// The inventory of `Art/ranks/styles.json`, read as leniently as `BadgeStyleRegistry` (bad parts dropped, nothing usable gives Classic only).
+struct RankStyleRegistry: Sendable {
+    static let classicOnly = RankStyleRegistry(styles: [.classic], defaultStyle: .classic, assets: [:])
+
+    let styles: [BadgeStyle]
+    let defaultStyle: BadgeStyle
+    private let assets: [BadgeStyle: [String: RankAsset]]
+
+    private init(styles: [BadgeStyle], defaultStyle: BadgeStyle, assets: [BadgeStyle: [String: RankAsset]]) {
+        self.styles = styles
+        self.defaultStyle = defaultStyle
+        self.assets = assets
+    }
+
+    init(data: Data) {
+        guard let root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+              let version = root["schemaVersion"] as? Int, version == BadgeStyleRegistry.supportedSchemaVersion,
+              let entries = root["styles"] as? [Any] else { self = .classicOnly; return }
+        var listed: Set<BadgeStyle> = [.classic]
+        var found: [BadgeStyle: [String: RankAsset]] = [:]
+        for case let entry as [String: Any] in entries {
+            guard let id = entry["id"] as? String, let style = BadgeStyle(rawValue: id) else { continue }
+            listed.insert(style)
+            guard style != .classic, let raw = entry["assets"] as? [Any] else { continue }
+            for case let a as [String: Any] in raw {
+                guard let key = a["key"] as? String, !key.isEmpty, let file = a["file"] as? String, !file.isEmpty else { continue }
+                if found[style]?[key] != nil { continue }
+                found[style, default: [:]][key] = RankAsset(level: a["level"] as? Int ?? 0, name: a["name"] as? String ?? "", key: key, file: file,
+                                                           sha256: a["sha256"] as? String ?? "", bytes: a["bytes"] as? Int ?? 0)
+            }
+        }
+        let ordered = BadgeStyle.allCases.filter(listed.contains)
+        let wanted = (root["defaultStyle"] as? String).flatMap(BadgeStyle.init(rawValue:)) ?? .classic
+        self.init(styles: ordered, defaultStyle: ordered.contains(wanted) ? wanted : .classic, assets: found)
+    }
+
+    func assetKeys(for style: BadgeStyle) -> Set<String> { Set(assets[style]?.keys.map { $0 } ?? []) }
+    func asset(_ key: String, style: BadgeStyle) -> RankAsset? { assets[style]?[key] }
+}
+
+/// Which illustrated emblem a Traveler level gets (`rank_01` ... `rank_07`).
+enum RankArt {
+    static func key(forLevel level: Int) -> String { String(format: "rank_%02d", min(max(level, 1), 7)) }
+    static func key(for level: TravelerLevel) -> String { key(forLevel: level.index) }
+
+    /// The emblem to draw, or nil for the native `RankEmblem` (Classic, or a key the style does not list).
+    static func face(level: Int, style: BadgeStyle, registry: RankStyleRegistry) -> String? {
+        guard style != .classic else { return nil }
+        let key = key(forLevel: level)
+        return registry.asset(key, style: style) != nil ? key : nil
     }
 }

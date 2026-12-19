@@ -4,6 +4,9 @@ import Testing
 
 /// Face, plaque and rim selection for the illustrated badge styles (Art/badges/README.md), as pure Core logic.
 ///
+/// Locked collection faces: `BadgeArt.faceKey(for:locked:)` and `BadgeArt.face(for:style:registry:locked:)` take a `locked: Bool = false` (the default keeps
+/// every earlier call site); `locked` means an unvisited collection item. Only a non-completion `.collection` award changes: `collectionBaseLocked`.
+/// A style whose inventory lacks `collectionBaseLocked` falls back to `collectionBase`, then to classic (nil).
 /// Core API these tests assume (internal, Roampass/Core):
 /// - `extension Award { var level: Int; var interestParts: (interest: Interest, count: Int?)? }` MOVED from Roampass/UI/AwardsView.swift into Core
 ///   (same behaviour; the UI keeps using them). The UI's private `suffix` may stay private.
@@ -90,6 +93,55 @@ import Testing
         let unresolved = Self.realAwards().filter { !keys.contains(BadgeArt.faceKey(for: $0)) }.map { "\($0.id) -> \(BadgeArt.faceKey(for: $0))" }
         #expect(unresolved.isEmpty, "\(style.rawValue): \(unresolved.count) awards without a face: \(unresolved.prefix(8))")
         for a in Self.realAwards() { #expect(BadgeArt.face(for: a, style: style, registry: r) == BadgeArt.faceKey(for: a), "\(style.rawValue) \(a.id)") }
+        // Locked renditions resolve as well, and the locked collection face is in the inventory.
+        #expect(keys.contains("collectionBaseLocked") && keys.contains("collectionBase"), "\(style.rawValue)")
+        for a in Self.realAwards() {
+            #expect(keys.contains(BadgeArt.faceKey(for: a, locked: true)), "\(style.rawValue) locked \(a.id)")
+            #expect(BadgeArt.face(for: a, style: style, registry: r, locked: true) == BadgeArt.faceKey(for: a, locked: true), "\(style.rawValue) locked \(a.id)")
+        }
+    }
+
+    // MARK: locked collection faces
+
+    @Test func anUnvisitedCollectionItemUsesTheLockedBase() {
+        let item = Self.award("collection.us.texas", .collection)
+        #expect(BadgeArt.faceKey(for: item) == "collectionBase", "the default is the earned face")
+        #expect(BadgeArt.faceKey(for: item, locked: false) == "collectionBase")
+        #expect(BadgeArt.faceKey(for: item, locked: true) == "collectionBaseLocked")
+        #expect(BadgeArt.faceKey(for: Self.award("collection.europe.fr", .collection), locked: true) == "collectionBaseLocked")
+    }
+
+    @Test func aLockedCompletionMedalKeepsTheCompletionFace() {
+        let all = Self.award("collection.us.all", .collection, target: 50, completion: true)
+        #expect(BadgeArt.faceKey(for: all, locked: true) == "completion")
+        #expect(BadgeArt.faceKey(for: all, locked: false) == "completion")
+        for (id, series) in [("countries.all", AwardSeries.countries), ("continents.all", .continents), ("curiosity.next", .curiosity), ("interest.castles.all", .interest)] {
+            #expect(BadgeArt.faceKey(for: Self.award(id, series, target: 9, completion: true), locked: true) == "completion", "\(id)")
+        }
+    }
+
+    @Test func everyOtherLockedAwardKeepsItsNormalKey() {
+        for a in Self.realAwards() where a.series != .collection || a.isCompletion {
+            #expect(BadgeArt.faceKey(for: a, locked: true) == BadgeArt.faceKey(for: a), "\(a.id)")
+        }
+        #expect(BadgeArt.faceKey(for: Self.award("places.25", .places, target: 25), locked: true) == "places")
+        #expect(BadgeArt.faceKey(for: Self.award("firsts.worldHeritage", .firsts), locked: true) == "unesco")
+    }
+
+    @Test func aStyleWithoutTheLockedBaseFallsBackToTheEarnedBaseThenToClassic() {
+        func registry(_ keys: [String]) -> BadgeStyleRegistry {
+            let assets = keys.map { "{\"key\":\"\($0)\",\"file\":\"enamel/\($0).png\",\"sha256\":\"a\",\"bytes\":1}" }.joined(separator: ",")
+            return BadgeStyleRegistry(data: Data("{\"schemaVersion\":1,\"defaultStyle\":\"classic\",\"styles\":[{\"id\":\"enamel\",\"assets\":[\(assets)]}]}".utf8))
+        }
+        let item = Self.award("collection.us.texas", .collection)
+        #expect(BadgeArt.face(for: item, style: .enamel, registry: registry(["collectionBase", "collectionBaseLocked"]), locked: true) == "collectionBaseLocked")
+        #expect(BadgeArt.face(for: item, style: .enamel, registry: registry(["collectionBase"]), locked: true) == "collectionBase")
+        #expect(BadgeArt.face(for: item, style: .enamel, registry: registry(["places"]), locked: true) == nil)
+        #expect(BadgeArt.face(for: item, style: .enamel, registry: registry(["collectionBaseLocked"]), locked: false) == nil, "an earned item never uses the locked face")
+        #expect(BadgeArt.face(for: item, style: .classic, registry: registry(["collectionBase", "collectionBaseLocked"]), locked: true) == nil)
+        // Other awards do not care about the locked base.
+        let place = Self.award("places.5", .places, target: 5)
+        #expect(BadgeArt.face(for: place, style: .enamel, registry: registry(["places"]), locked: true) == "places")
     }
 
     @Test func theRealCatalogCoversAllInterestsAndFirstsAndCollections() {
@@ -99,14 +151,15 @@ import Testing
         #expect(Set(all.map(\.id)).count == all.count, "award ids are unique")
     }
 
-    /// The artist's 31 faces are 6 series faces + 18 interests + 5 base firsts + completion + collectionBase (unesco is both an interest and the mapped
-    /// world heritage first). Every one is reachable from the award model except `curiosity`: both Curiosity medals (curiosity.all and curiosity.next)
-    /// have `isCompletion` true and the README says completion is checked first, so they get the gold `completion` face. Known README / model overlap.
+    /// The artist's 32 faces are 6 series faces + 18 interests + 5 base firsts + completion + collectionBase + collectionBaseLocked (unesco is both an
+    /// interest and the mapped world heritage first). Every one is reachable from the award model (earned and locked) except `curiosity`: both Curiosity
+    /// medals (curiosity.all and curiosity.next) have `isCompletion` true and the README says completion is checked first, so they get the gold
+    /// `completion` face. Known README / model overlap.
     @Test func theFacesAreExactlyTheKeysTheAwardModelCanProduceExceptCuriosity() throws {
         let r = try registry()
-        let used = Set(Self.realAwards().map { BadgeArt.faceKey(for: $0) })
+        let used = Set(Self.realAwards().flatMap { [BadgeArt.faceKey(for: $0), BadgeArt.faceKey(for: $0, locked: true)] })
         let keys = r.assetKeys(for: .enamel)
-        #expect(keys.count == 31)
+        #expect(keys.count == 32)
         #expect(used == keys.subtracting(["curiosity"]), "unused keys \(keys.subtracting(used).sorted()), missing \(used.subtracting(keys).sorted())")
         #expect(BadgeArt.faceKey(for: Self.award("curiosity.all", .curiosity, target: 21, completion: true)) == "completion")
         #expect(BadgeArt.faceKey(for: Self.award("curiosity.x", .curiosity)) == "curiosity", "a non-completion curiosity award would use the curiosity face")
@@ -217,6 +270,13 @@ import Testing
         let stems = Set(names.map { ($0 as NSString).deletingPathExtension })
         let missing = r.assetKeys(for: style).filter { !stems.contains($0) }.sorted()
         #expect(missing.isEmpty, "\(style.rawValue): \(missing.count) of \(r.assetKeys(for: style).count) keys have no file in \(dir.path): \(missing.prefix(6))")
+    }
+
+    @Test func theBundledBadgeRegistryIsByteIdenticalToTheArtistsFile() throws {
+        let bundled = DetailsDataTests.packageRoot.appendingPathComponent("Roampass/Resources/BadgeArt/styles.json")
+        let original = try Data(contentsOf: Self.stylesURL)
+        let copy = try #require(try? Data(contentsOf: bundled), "Roampass/Resources/BadgeArt/styles.json is missing")
+        #expect(copy == original, "bundled BadgeArt/styles.json differs from Art/badges/styles.json (\(copy.count) vs \(original.count) bytes)")
     }
 
     @Test func theBundleFolderHoldsNoStrayFiles() throws {

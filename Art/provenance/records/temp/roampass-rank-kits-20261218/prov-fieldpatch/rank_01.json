@@ -1,0 +1,59 @@
+{
+  "level": 1,
+  "name": "Beginner",
+  "key": "rank_01",
+  "motif": "one large simple cream boot sole footprint, heel and sole clearly separated",
+  "rim": "thin single rim",
+  "style": "fieldpatch",
+  "prompt": "Use case: stylized-concept. Asset: single standalone original collectible travel rank emblem for Roampass, part of its Field Patch set. A realistic but refined embroidered travel patch with a fixed geometrical silhouette: a vertically oriented regular pointy-top HEXAGON, six rounded vertices at clock positions 12, 2, 4, 6, 8, 10; straight left and right vertical sides, symmetric pointed top and pointed bottom, softly rounded corners. Width about 80% of square canvas, height about 92%; perfectly centered, fully inside image with equal clear padding. Exactly one patch, flat straight-on orthographic top view, crisp and clear at 28 pixels; simple central embroidery, subtle woven texture. Opaque face, genuinely transparent exterior including corners, no exterior drop shadow or background. Deep ocean blue-slate fabric #286A7B and warm ivory cream thread, with no gold, orange or yellow accents. Same deep ocean color for all rank levels 1 through 6. Central large motif: one large simple cream boot sole footprint, heel and sole clearly separated. Edge: thin single rim; create visibly appropriate thickness and rim count using ivory or matching blue embroidery, except gold thread reserved for Legend. Match the original supplied circular patch reference only in tactile embroidery material, use the new pointy-top hexagonal silhouette specified here and new symbol. No additional decorative motif, no scenic background, no text, numbers, lettering, initials, logos, official emblems, flags, signatures, watermarks, copied work, mockup, mounting hardware or display board. Original design only.",
+  "reference": "/Users/jagermesh/projects/iphone-apps/trailstamp/Art/badges/fieldpatch/places.png",
+  "source": "/Users/jagermesh/projects/iphone-apps/trailstamp/generated_images/exec-b642e123-4c49-479b-8853-870bec68c639.png",
+  "hint": "Generated images are saved to /Users/jagermesh/projects/iphone-apps/trailstamp/generated_images as /Users/jagermesh/projects/iphone-apps/trailstamp/generated_images/exec-b642e123-4c49-479b-8853-870bec68c639.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "generatedAt": "2026-12-18T22:52:27.957Z",
+  "source_validation": {
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "1cc4cd4fddbb9910cf48860d651e6a020dacbea0917268823dddd78e2e3fdfbd",
+    "max_corner_block_alpha": 0,
+    "alpha_bbox": [
+      160,
+      49,
+      1094,
+      1206
+    ],
+    "mode": "RGBA",
+    "crc": "all chunks and IEND verified"
+  },
+  "master_validation": {
+    "dimensions": [
+      540,
+      540
+    ],
+    "sha256": "cddee69ba6e0217d4c4831a971b13f82cf4f8d1df431575bcff81303ffabcf37",
+    "max_corner_block_alpha": 0,
+    "alpha_bbox": [
+      69,
+      22,
+      471,
+      519
+    ],
+    "mode": "RGBA",
+    "crc": "all chunks and IEND verified"
+  },
+  "master": "Art/ranks/fieldpatch/rank_01.png",
+  "status": "installed",
+  "visual_review": "passed individual motif, color, silhouette, transparent padding, readable and original",
+  "source_sha256": "1cc4cd4fddbb9910cf48860d651e6a020dacbea0917268823dddd78e2e3fdfbd",
+  "master_sha256": "cddee69ba6e0217d4c4831a971b13f82cf4f8d1df431575bcff81303ffabcf37",
+  "source_dimensions": [
+    1254,
+    1254
+  ],
+  "master_dimensions": [
+    540,
+    540
+  ],
+  "normalization": "sips -z 540 540 SOURCE --out TEMP"
+}
