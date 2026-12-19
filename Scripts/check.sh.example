@@ -1,0 +1,21 @@
+#!/bin/bash
+# The one check command every role runs. Copy to scripts/check.sh, make it executable, fill the stack parts.
+#   ./scripts/check.sh            quick check: lint / parse / the whole test suite
+#   ./scripts/check.sh --build    also a debug build (and the self-test, if the project has one)
+# Rules: exit non-zero on any failure; print one clear line per stage; never sign, notarize, upload,
+# bump versions or write release output (that is the release script's job and only on request);
+# build into a temp dir so a running app is never overwritten.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+BUILD=0; [ "${1:-}" = "--build" ] && BUILD=1
+
+echo "== lint / parse"
+# e.g. npx eslint ...; swiftc -parse Sources/*.swift; php -l ...; plutil -lint Resources/*.plist; json lint
+echo "== tests"
+# e.g. npm test; swift test --disable-xctest; vendor/bin/phpunit
+if [ "$BUILD" = 1 ]; then
+  echo "== build"
+  # e.g. xcodebuild -scheme ... -destination 'generic/platform=iOS Simulator' build
+  # echo "== self-test"
+fi
+echo "OK"

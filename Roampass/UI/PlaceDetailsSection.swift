@@ -226,11 +226,11 @@ struct PlaceDetailsSection: View {
         if site != nil || search != nil || others {
             VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
                 let buttons = webButtons(site: site, search: search)
-                if dynamicTypeSize.isAccessibilitySize {
-                    VStack(spacing: PlaceActionMetrics.spacing) { buttons }
-                } else {
-                    // Side by side, equal widths and heights; a single button takes the full width.
+                // Side by side (equal widths and heights, one-line labels) when both fit; otherwise one under the other at full width.
+                // The labels never wrap: `ViewThatFits` takes the first layout whose one-line ideal width fits.
+                ViewThatFits(in: .horizontal) {
                     HStack(alignment: .top, spacing: PlaceActionMetrics.spacing) { buttons }.fixedSize(horizontal: false, vertical: true)
+                    VStack(spacing: PlaceActionMetrics.spacing) { buttons }
                 }
                 if others, let d { contactCard(d) }
             }
@@ -250,7 +250,7 @@ struct PlaceDetailsSection: View {
 
     private func websiteButton(_ destination: URL, title: String, symbol: String, label: String, hint: String) -> some View {
         Link(destination: destination) {
-            Label(title, systemImage: symbol).placeAction(.secondary).frame(maxHeight: .infinity)
+            Label(title, systemImage: symbol).lineLimit(1).minimumScaleFactor(0.85).placeAction(.secondary).frame(maxHeight: .infinity)
         }
         .accessibilityLabel(label)
         .accessibilityHint(hint)

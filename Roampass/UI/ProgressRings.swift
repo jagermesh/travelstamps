@@ -37,11 +37,14 @@ struct RingGrid: Layout {
     }
 }
 
-/// One category: a 56 pt progress ring with the group symbol, its title and "N of M".
+/// One category: an 88 pt progress ring (the size of the badge medals) with the group symbol, its title and "N of M".
 struct RingCell: View {
     let progress: GroupProgress
-    @ScaledMetric(relativeTo: .body) private var scaledSize: CGFloat = 56
-    private var size: CGFloat { min(scaledSize, 80) }
+    @ScaledMetric(relativeTo: .body) private var scaledSize: CGFloat = 88
+    @ScaledMetric(relativeTo: .body) private var scaledSmall: CGFloat = 56
+    /// The welcome tour sample keeps the small ring.
+    var small = false
+    private var size: CGFloat { small ? min(scaledSmall, 80) : min(scaledSize, 104) }
 
     /// visited / total, but at least 4% once anything is visited so the arc is visible.
     private var fraction: Double {
@@ -53,12 +56,12 @@ struct RingCell: View {
         let tint = Theme.color(for: progress.group)
         VStack(spacing: 6) {
             ZStack {
-                Circle().stroke(Theme.line, lineWidth: 5)
+                Circle().stroke(Theme.line, lineWidth: 6)
                 Circle().trim(from: 0, to: fraction)
-                    .stroke(tint, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                    .stroke(tint, style: StrokeStyle(lineWidth: 6, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                 SymbolIcon(progress.group.symbol)
-                    .font(.system(size: size * 0.32, weight: .semibold)).foregroundStyle(tint)
+                    .font(.system(size: size * 0.34, weight: .semibold)).foregroundStyle(tint)
             }
             .frame(width: size, height: size)
             Text(progress.group.title)

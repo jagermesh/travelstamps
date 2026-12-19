@@ -75,7 +75,7 @@ struct PagedPlaceGrid: View {
                 ForEach(shown) { place in
                     CompactPlaceRow(place: place, visit: visits[place.id], catalog: catalog)
                         .onAppear {
-                            if place.id == shown.last?.id, limit < places.count { limit += Self.pageSize }
+                            if place.id == shown.last?.id, limit < places.count { limit += Self.pageSize; ExploreLog.note("list window grew: \(min(limit, places.count)) of \(places.count) rows") }
                         }
                 }
             }
@@ -86,7 +86,7 @@ struct PagedPlaceGrid: View {
             ForEach(shown) { place in
                 ListedPlaceCard(place: place, visits: visits, catalog: catalog)
                     .onAppear {
-                        if place.id == shown.last?.id, limit < places.count { limit += Self.pageSize }
+                        if place.id == shown.last?.id, limit < places.count { limit += Self.pageSize; ExploreLog.note("list window grew: \(min(limit, places.count)) of \(places.count) rows") }
                     }
             }
         }

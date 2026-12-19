@@ -4,6 +4,8 @@ import SwiftUI
 struct RankLevelsSheet: View {
     let rank: TravelerRank
     @Environment(\.dismiss) private var dismiss
+    /// The same emblem size as the Journey header (`DashboardView.emblemSize`).
+    @ScaledMetric(relativeTo: .title3) private var emblemSize: CGFloat = 92
 
     var body: some View {
         NavigationStack {
@@ -32,7 +34,7 @@ struct RankLevelsSheet: View {
     private func row(_ level: TravelerLevel) -> some View {
         let current = level == rank.level
         return HStack(spacing: 14) {
-            RankEmblem(level: level.index, size: 56)
+            RankEmblem(level: level.index, size: emblemSize)
             VStack(alignment: .leading, spacing: 2) {
                 Text(level.name).font(Theme.rounded(.body, weight: current ? .bold : .semibold)).foregroundStyle(Theme.ink)
                 Text(level.minimumPoints == 0 ? "From the start" : "\(level.minimumPoints.formatted()) points")
@@ -45,7 +47,6 @@ struct RankLevelsSheet: View {
             }
         }
         .padding(.vertical, 4)
-        .frame(minHeight: 64)
         // The highlight reaches 10 pt past the content on both sides (into the card's own padding), so the emblem and the label clear
         // its rounded edge while every row keeps the same alignment.
         .padding(.horizontal, 10)

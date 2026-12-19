@@ -116,4 +116,17 @@ struct CatalogDataTests {
         }
         #expect(hit != nil)
     }
+
+    /// RED until the catalog agent rebuilds the data with the optional `city` field.
+    @Test func someBundledPlacesCarryACityAndNoneIsBlank() throws {
+        let c = try Self.load()
+        let withCity = c.places.compactMap(\.city)
+        #expect(!withCity.isEmpty, "no bundled place has a city yet")
+        let bad = c.places.filter { $0.city != nil && $0.city!.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.map(\.id)
+        #expect(bad.isEmpty, "blank city: \(bad.prefix(5))")
+        let raw = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: Self.fileURL)) as? [String: Any])
+        let rawPlaces = try #require(raw["places"] as? [[String: Any]])
+        let blankRaw = rawPlaces.filter { ($0["city"] as? String).map { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } ?? false }
+        #expect(blankRaw.isEmpty, "empty city strings in the file: \(blankRaw.count)")
+    }
 }

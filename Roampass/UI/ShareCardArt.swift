@@ -563,6 +563,21 @@ struct ShareCardRankView: View {
     }
 }
 
+/// The badge card: the badge medal large on the passport paper, the badge title as the headline and the earned date. Only our own art; no
+/// place names, counts or personal data. Feed format.
+struct ShareCardBadgeView<Art: View>: View {
+    let title: String
+    let status: String
+    @ViewBuilder let art: (CGFloat) -> Art
+    var format: ShareCardFormat = .feed4x5
+
+    var body: some View {
+        ShareCardFrame(style: .light, format: format, eyebrow: "I earned a badge", headline: title, subline: status) {
+            art(format.isStory ? 720 : 640)
+        }
+    }
+}
+
 #if DEBUG
 /// Sample data: made-up counts, no real user.
 enum ShareCardSamples {

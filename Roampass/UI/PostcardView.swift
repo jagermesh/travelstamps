@@ -36,6 +36,8 @@ struct PlaceShareScreen: View {
     @State private var previewPicture: UIImage?
     @State private var plate = PostcardArtPlateStyle.paperDefault
     @State private var darkWatermark = false
+    /// The corner of the panorama picture the title plate sits in; this screen's own state, not remembered.
+    @State private var corner = PostcardCorner.topRight
     @State private var pictureIndex = 0
     @State private var cardImages: [ShareCardFormat: UIImage] = [:]
 
@@ -60,7 +62,7 @@ struct PlaceShareScreen: View {
         PostcardArtContent(style: style == .panorama ? .panorama : .gallery, title: place.name,
                            typeLine: PostcardText.typeLine(placeName: place.name, typeName: place.typeLabel), location: location,
                            picture: exporting ? picture : (previewPicture ?? picture), fallbackTint: Theme.color(for: place.group),
-                           plate: plate, darkWatermark: darkWatermark, date: includeDate ? dateText : nil)
+                           plate: plate, corner: corner, darkWatermark: darkWatermark, date: includeDate ? dateText : nil)
     }
 
     var body: some View {
@@ -83,12 +85,17 @@ struct PlaceShareScreen: View {
                 ShareInviteLine()
                 // Only on the postcard pages, and only for a visited place with a known date. The row keeps its space on the place-card pages
                 // (hidden, disabled, out of the accessibility tree) so nothing moves when swiping; the value is kept between pages.
-                if dateText != nil {
-                    let onPostcard = current.postcardStyle != nil
-                    Toggle("Include date", isOn: $includeDate).padding(.horizontal, ScreenTitle.horizontalPadding)
-                        .opacity(onPostcard ? 1 : 0).disabled(!onPostcard).accessibilityHidden(!onPostcard)
-                        .animation(.easeInOut(duration: 0.2), value: onPostcard)
+                let onPostcard = current.postcardStyle != nil
+                let onPanorama = current == .postcardPanorama
+                // One row for both postcard options: the date toggle (a visited place with a date) and, on the panorama page only, the corner
+                // the title plate sits in (it can cover the subject). The row keeps its height on every page so nothing moves when swiping.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 16) { dateToggle(onPostcard); cornerChoice(onPanorama) }
+                    VStack(spacing: 8) { dateToggle(onPostcard); cornerChoice(onPanorama) }
                 }
+                .frame(minHeight: 36)
+                .padding(.horizontal, ScreenTitle.horizontalPadding)
+                .animation(.easeInOut(duration: 0.2), value: current)
                 Button { shareCurrent() } label: {
                     Label("Share", systemImage: "square.and.arrow.up").placeAction(.primary)
                 }
@@ -106,8 +113,32 @@ struct PlaceShareScreen: View {
             }
             .onChange(of: pageID) { _, new in if let new { storedPage = new } }
             .task(id: pictureIndex) { await loadPicture() }
+            .task(id: corner) { await updatePlate() }
             .task(id: "\(pictureIndex)") { await renderCards() }
         }
+    }
+
+    @ViewBuilder private func dateToggle(_ onPostcard: Bool) -> some View {
+        if dateText != nil {
+            Toggle("Include date", isOn: $includeDate)
+                .opacity(onPostcard ? 1 : 0).disabled(!onPostcard).accessibilityHidden(!onPostcard)
+        }
+    }
+
+    @ViewBuilder private func cornerChoice(_ onPanorama: Bool) -> some View {
+        cornerPicker.opacity(onPanorama ? 1 : 0).disabled(!onPanorama).accessibilityHidden(!onPanorama)
+    }
+
+    /// Four corner choices as icons (the system "inset" rectangles), compact; the date toggle shares the row.
+    private var cornerPicker: some View {
+        Picker("Title corner", selection: $corner) {
+            ForEach(PostcardCorner.allCases, id: \.self) { c in
+                Image(systemName: c.symbol).accessibilityLabel(c.title).tag(c)
+            }
+        }
+        .pickerStyle(.segmented)
+        .frame(width: 150)
+        .accessibilityLabel("Title corner")
     }
 
     private var canShare: Bool {
@@ -207,10 +238,19 @@ struct PlaceShareScreen: View {
                                                                        kCGImageSourceCreateThumbnailWithTransform: true] as CFDictionary)
             else { return nil }
             let small = Self.downscaled(cg, maxPixel: 1100)
-            return (UIImage(cgImage: cg), UIImage(cgImage: small), PostcardPlateSampler.style(PostcardPlateSampler.palette(for: url, image: cg)),
+            return (UIImage(cgImage: cg), UIImage(cgImage: small), PostcardPlateSampler.style(PostcardPlateSampler.palette(for: url, image: cg, corner: corner)),
                     PostcardPlateSampler.bottomRightIsBright(cg))
         }.value
         if let (image, small, style, dark) = result { picture = image; previewPicture = small; plate = style; darkWatermark = dark }
+    }
+
+    /// Samples the plate style under the chosen corner (cached per picture and corner).
+    private func updatePlate() async {
+        guard let url = pictureURL, let cg = picture?.cgImage else { return }
+        let corner = corner
+        plate = await Task.detached(priority: .userInitiated) {
+            PostcardPlateSampler.style(PostcardPlateSampler.palette(for: url, image: cg, corner: corner))
+        }.value
     }
 
     /// A smaller copy of `image` (long side `maxPixel`), made off the main thread; the original when it is already small.

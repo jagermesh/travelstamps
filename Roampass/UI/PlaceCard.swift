@@ -15,6 +15,7 @@ struct PlaceCard: View {
 
     /// Set the moment the button is tapped: swallows a quick second tap in the corner so it can neither navigate nor toggle.
     @State private var swallowTaps = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
@@ -33,6 +34,7 @@ struct PlaceCard: View {
                     .accessibilityHidden(true)
             }
         }
+        .overlay(alignment: .topLeading) { GenericPictureIndicator(place: place) }
     }
 
     private var link: some View {
@@ -40,36 +42,40 @@ struct PlaceCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 PlaceArtwork(place: place, visit: visit, style: .card)
                     .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                    .overlay(alignment: .bottomLeading) { if !place.films.isEmpty { filmTitles } }
                 HStack(alignment: .bottom, spacing: 8) {
                     VStack(alignment: .leading, spacing: 5) {
                         Text(place.typeLabel.uppercased())
                             .font(.caption2.weight(.bold)).tracking(0.8)
                             .foregroundStyle(place.typeColor)
+                            .lineLimit(1)   // a wrapped label would make the card taller than its neighbours (and after a mark, when the stamp narrows it)
                             .fixedSize(horizontal: false, vertical: true)
+                        // One line each (the title shrinks a little before it truncates), so every card has the same height
+                        // at a given text size; the lazy list's height estimates are then exact. Accessibility sizes wrap instead.
                         Text(place.name)
                             .font(.title2.bold())
                             .foregroundStyle(Theme.ink)
+                            .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1).minimumScaleFactor(0.7).truncationMode(.tail)
                             .fixedSize(horizontal: false, vertical: true)
                         Text(country)
                             .font(.caption).foregroundStyle(Theme.slate)
                             .lineLimit(1).truncationMode(.tail)
                             .fixedSize(horizontal: false, vertical: true)
-                        if !place.films.isEmpty { filmTitles }
-                        if let visit {
-                            Text(visit.visitedAt.map { $0.formatted(.dateTime.month(.abbreviated).year()) } ?? "Date unknown")
-                                .font(.caption2).foregroundStyle(Theme.slate)
-                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    visitStamp
+                    // Keep the text clear of the stamp, which hangs over the corner (see `visitStamp`).
+                    .padding(.trailing, visit != nil && stampCountry != nil ? Self.stampSize - 10 : 0)
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
+            // The stamp hangs over the bottom right corner (over the caption padding and the picture's lower edge): it adds no height.
+            .overlay(alignment: .bottomTrailing) { visitStamp.padding(.trailing, 6).padding(.bottom, 4) }
             .clipShape(RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
             .overlay { RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius).strokeBorder(Theme.line, lineWidth: 0.7) }
             .contentShape(RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
+            .rowHeightProbe(dynamicTypeSize.isAccessibilitySize ? nil : "card")
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
@@ -77,11 +83,16 @@ struct PlaceCard: View {
         .accessibilityAddTraits(.isButton)
     }
 
-    /// The film titles shot here as ONE quiet line (two at most) behind a small video-camera icon: "Title, Title, Title +N more".
-    /// Large cards only; absent without films. Each title carries its release year when known (`Place.filmLabels()`).
+    /// The film titles shot here as ONE line (a capsule over the picture's bottom left, never in the caption, so films do not change
+    /// the card height) behind a small video-camera icon: "Title, Title, Title +N more". Absent without films. Each title carries
+    /// its release year when known (`Place.filmLabels()`).
     private var filmTitles: some View {
         Text("\(Image(systemName: PlaceGroup.filmLocations.symbol)) \(filmLine)")
-            .font(.caption).foregroundStyle(Theme.slate).lineLimit(2).truncationMode(.tail)
+            .font(.caption2.weight(.semibold)).foregroundStyle(Theme.ink).lineLimit(1).truncationMode(.tail)
+            .padding(.horizontal, 8).padding(.vertical, 4)
+            .background(Theme.cardScrim.opacity(0.85), in: Capsule())
+            .padding(.leading, 10).padding(.bottom, 8)
+            .padding(.trailing, 60)
             .accessibilityHidden(true)
     }
 
@@ -96,7 +107,11 @@ struct PlaceCard: View {
     /// before it (it is a sibling of the text, never over it). It takes no taps and is hidden from VoiceOver (the card
     /// announces the visit).
     @ViewBuilder private var visitStamp: some View {
-        if let visit, let stampCountry {
+        if let visit, stampCountry == nil, let date = visit.visitedAt {
+            // No stamp is drawn (the place has no primary country): the date takes the stamp's corner instead.
+            Text(date.formatted(.dateTime.month(.abbreviated).year()))
+                .font(.caption2).foregroundStyle(Theme.slate).lineLimit(1).accessibilityHidden(true)
+        } else if let visit, let stampCountry {
             VisaStamp(placeName: place.name, region: place.countryCodes.count == 1 ? place.allRegions.first : nil,
                       country: stampCountry.name, date: visit.visitedAt, symbol: .forPlace(place),
                       ink: .forCountry(stampCountry.code),
@@ -107,7 +122,8 @@ struct PlaceCard: View {
         }
     }
 
-    private static let stampSize: CGFloat = 84
+    /// 96 pt, hung over the card's bottom right corner (an overlay, 6 pt from the right edge, 4 pt from the bottom): about as tall as the caption area, so marking adds no height.
+    private static let stampSize: CGFloat = 112
 
     private var accessibilityText: String {
         let location = country
@@ -143,7 +159,10 @@ struct ListedPlaceCard: View {
             let now = Date()
             guard now.timeIntervalSince(lastMark) > 0.8 else { return }
             lastMark = now
+            ExploreLog.note("mark started via inline yes; \(ExploreLog.rowsLine())")
             ListMarking.mark(place, catalog: catalog, home: settings.homeCountry(in: catalog), store: store, moment: moment)
+            ExploreLog.note("mark finished; \(ExploreLog.rowsLine())")
+            Task { try? await Task.sleep(for: .seconds(1)); ExploreLog.note("1 s after mark; \(ExploreLog.rowsLine())") }
         } onRemove: {
             store.unmark(placeID: place.id)
         }
@@ -454,6 +473,7 @@ enum ListMarking {
     @MainActor
     static func mark(_ place: Place, catalog: Catalog, home: String, store: VisitStore, moment: MarkMoment?, checkedIn: Bool = false) {
         let before = store.visitedPlaceIDs()  // lists such as Suggested places carry no visits of their own
+        ExploreLog.noteMark()
         let spoken = checkedIn ? "Checked in at \(place.name)" : "Marked as visited"
         if let moment {
             // The moment speaks once: this text, then any notices.

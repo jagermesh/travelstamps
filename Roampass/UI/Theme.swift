@@ -402,24 +402,6 @@ enum Flag {
     }
 }
 
-extension Place {
-    /// "Region, Country" for one-line display, from the Home country's point of view: one country, at most one region.
-    func locationLine(in catalog: Catalog, home: String) -> String {
-        let country = countryNames(in: catalog, home: home)
-        guard let region = displayRegion(home: home), region != country else { return country }
-        return "\(region), \(country)"
-    }
-
-    /// The primary country's name only (Home when the place lists it, else the first code).
-    func countryNames(in catalog: Catalog, home: String) -> String {
-        guard let code = primaryCountry(home: home) else { return "" }
-        return catalog.profile(for: code)?.name ?? code
-    }
-
-    /// The one region shown for the place: the region of its primary country.
-    func displayRegion(home: String) -> String? { primaryRegion(home: home) }
-}
-
 /// Shared empty state: icon (no frame), bold title, secondary text and an optional plain button.
 struct EmptyStateView: View {
     let title: String

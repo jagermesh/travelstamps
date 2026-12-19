@@ -45,6 +45,35 @@ enum BundledPlaceArt {
         return visitDates[id]
     }
 
+    /// Generic picks fixed for the places of the lists on screen (`assignListPicks`), by place id. A place in no list keeps its own
+    /// `GenericArtChoice.pick`. Never cleared on a visited mark, so a list does not reshuffle while it is shown.
+    private static let listPickLock = NSLock()
+    nonisolated(unsafe) private static var listPicks: [String: GenericArtChoice] = [:]
+
+    private static func listPick(_ id: String) -> GenericArtChoice? {
+        listPickLock.lock(); defer { listPickLock.unlock() }
+        return listPicks[id]
+    }
+
+    /// Chooses the generic pictures of a list over its final display order so neighbours never show the same file
+    /// (`GenericArtChoice.pickSequence`), and remembers them for `url(for:)`. `previous` is the last place already shown (next page).
+    static func assignListPicks(_ places: [Place], after previous: Place? = nil) {
+        let before = previous.flatMap { genericChoice(for: $0) }
+        let picks = GenericArtChoice.pickSequence(for: places, after: before, hasOwnArt: { hasOwnArt($0) }, available: generic.available)
+        listPickLock.lock(); defer { listPickLock.unlock() }
+        for (place, pick) in zip(places, picks) { listPicks[place.id] = pick }
+    }
+
+    private static func hasOwnArt(_ place: Place) -> Bool {
+        guard let e = entry(for: place), let c = choices(e, place, date: nil, gallery: false).first else { return false }
+        return resolve(c, e) != nil
+    }
+
+    private static func genericChoice(for place: Place) -> GenericArtChoice? {
+        guard !hasOwnArt(place) else { return nil }
+        return listPick(place.id) ?? GenericArtChoice.pick(for: place, available: generic.available)
+    }
+
     private static func entry(for place: Place) -> Entry? {
         let candidates = relatedIDs.first(where: { $0.contains(place.id) }) ?? [place.id]
         for id in candidates {
@@ -103,15 +132,21 @@ enum BundledPlaceArt {
     /// art for biome and climate, else nil (code-drawn art).
     static func url(for place: Place, date: Date? = nil) -> URL? {
         if let e = entry(for: place), let c = choices(e, place, date: date, gallery: false).first, let url = resolve(c, e) { return url }
-        guard let choice = GenericArtChoice.pick(for: place, available: generic.available) else { return nil }
+        guard let choice = listPick(place.id) ?? GenericArtChoice.pick(for: place, available: generic.available) else { return nil }
         return generic.urls["\(choice.biome)_\(choice.climate.rawValue)_\(choice.variant)"]
+    }
+
+    /// True when the place shows a stand-in picture (an illustration chosen by kind, climate or city region) and not its own named one;
+    /// false for a place with its own illustration and for a place drawn in code (no picture file at all).
+    static func showsGenericPicture(_ place: Place) -> Bool {
+        !hasOwnArt(place) && url(for: place) != nil
     }
 
     /// The exact generic picture ("<category>_<climate>_<variant>") a place shows, for spreading identical pictures in lists (`ArtSpread`);
     /// nil when the place has its own illustration or no generic art (nothing to conflict with).
     static func genericGroup(for place: Place) -> String? {
         if let e = entry(for: place), let c = choices(e, place, date: nil, gallery: false).first, resolve(c, e) != nil { return nil }
-        return GenericArtChoice.pick(for: place, available: generic.available).map { "\($0.biome)_\($0.climate.rawValue)_\($0.variant)" }
+        return (listPick(place.id) ?? GenericArtChoice.pick(for: place, available: generic.available)).map { "\($0.biome)_\($0.climate.rawValue)_\($0.variant)" }
     }
 
     /// Pixel bucket for an area: source postcards are landscape 16:9, so request enough to fill a cropped die-cut

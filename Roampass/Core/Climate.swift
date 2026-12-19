@@ -140,6 +140,38 @@ struct GenericArtChoice: Equatable, Sendable {
         return GenericArtChoice(biome: category, climate: chosen, variant: list[index])
     }
 
+    /// The picks for a whole list, in display order: the same category and climate as `pick(for:available:)` for every place, but a
+    /// place whose pick equals the one before it takes another variant of its category/climate (deterministic, from the place id), so
+    /// neighbours never show the same file when there are two or more variants. A place without generic art (`hasOwnArt`, or no
+    /// files) is nil and separates its neighbours. `after` is the choice shown just before the first place (previous page).
+    static func pickSequence(for places: [Place], after: GenericArtChoice? = nil, hasOwnArt: (Place) -> Bool = { _ in false },
+                             available: [String: [Int]]) -> [GenericArtChoice?] {
+        var out: [GenericArtChoice?] = []
+        out.reserveCapacity(places.count)
+        var previous = after
+        for place in places {
+            guard !hasOwnArt(place), var choice = pick(for: place, available: available) else {
+                out.append(nil)
+                previous = nil
+                continue
+            }
+            if choice == previous,
+               let list = available["\(choice.biome)_\(choice.climate.rawValue)"], list.count > 1 {
+                let start = Int(fnv1a(place.id) % UInt64(list.count))
+                for offset in 0..<list.count {
+                    let variant = list[(start + offset) % list.count]
+                    if variant != choice.variant {
+                        choice = GenericArtChoice(biome: choice.biome, climate: choice.climate, variant: variant)
+                        break
+                    }
+                }
+            }
+            out.append(choice)
+            previous = choice
+        }
+        return out
+    }
+
     /// FNV-1a 64-bit over UTF-8 bytes. Stable across launches (never Swift's `Hasher`).
     static func fnv1a(_ s: String) -> UInt64 {
         var h: UInt64 = 14695981039346656037

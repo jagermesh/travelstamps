@@ -1,5 +1,96 @@
 import SwiftUI
 import SwiftData
+import os
+
+/// Local-only diagnostics of the Explore lists (Console.app / `log stream`, subsystem com.jagermesh.roampass, category explore).
+/// Says which rebuild point fired and why; never place names or visits, only counts and the names of the changed inputs.
+///
+/// Every line is `.notice`: visible and persisted on a device without enabling Info/Debug logging. Lines are event based (a task or
+/// change firing, a mark, a row-count change); there is no per-frame logging (the scroll-jump line is rate limited).
+enum ExploreLog {
+    static let logger = Logger(subsystem: "com.jagermesh.roampass", category: "explore")
+    /// Row counts of the lists on screen, kept by the list views: "popular" (visible set), "category", "more".
+    nonisolated(unsafe) static var rows: [String: Int] = [:]
+    nonisolated(unsafe) private static var lastJump = Date.distantPast
+    nonisolated(unsafe) private static var lastMark = Date.distantPast
+
+    /// The last event line and when it was written: a jump line says what happened just before it.
+    nonisolated(unsafe) private static var lastEvent = ""
+    nonisolated(unsafe) private static var lastEventAt = Date.distantPast
+    /// The height of the scrolled content at the last report (a change right before a jump says the rows were re-measured).
+    nonisolated(unsafe) static var contentHeight: CGFloat = 0
+
+    static func note(_ text: String) {
+        if !text.hasPrefix("scroll offset") { lastEvent = text; lastEventAt = Date() }
+        logger.notice("\(text, privacy: .public)")
+    }
+
+    private static func context() -> String {
+        let age = Int(Date().timeIntervalSince(lastEventAt) * 1000)
+        return "last event \"\(lastEvent)\" \(age) ms ago; content height \(Int(contentHeight)); \(rowsLine())"
+    }
+
+    static func rowsLine() -> String {
+        "rows popular=\(rows["popular"] ?? -1) category=\(rows["category"] ?? -1) more=\(rows["more"] ?? -1)"
+    }
+
+    /// The offset the list shows now, and the offset at the last mark (nil outside the 1 s that follow a mark).
+    nonisolated(unsafe) static var currentOffset: CGFloat = 0
+    nonisolated(unsafe) static var markOffset: CGFloat?
+
+    /// Called when a place is marked from a list: remembers where the list was.
+    static func noteMark() { lastMark = Date(); markOffset = currentOffset }
+
+    /// Reports an offset change. Returns the offset to restore when the list jumped right after a mark (the card that was marked
+    /// grew by its stamp and SwiftUI re-estimated the lazy rows: the owner saw the list move by about 1500 pt), else nil.
+    /// A fling moves the offset by several hundred points between two reports, so away from a mark only a very large step is logged.
+    static func offsetChanged(from old: CGFloat, to new: CGFloat, contentHeight height: CGFloat) -> CGFloat? {
+        let heightBefore = contentHeight
+        contentHeight = height
+        currentOffset = new
+        let sinceMark = Date().timeIntervalSince(lastMark)
+        if sinceMark < 1, let base = markOffset, abs(new - old) > 400, abs(new - base) > 400 {
+            note("scroll offset jumped \(Int(old)) -> \(Int(new)) after a mark; restored to \(Int(base)); content height \(Int(heightBefore)) -> \(Int(height)); \(context())")
+            return base
+        }
+        if sinceMark >= 1 { markOffset = nil }
+        // One report is one frame: a fling moves the offset by well under 150 pt between two, so a step over 400 pt is a jump.
+        guard old >= 0, new >= 0, abs(new - old) > 400, Date().timeIntervalSince(lastJump) > 0.3 else { return nil }
+        lastJump = Date()
+        note("scroll offset jumped \(Int(old)) -> \(Int(new)) (no mark); content height \(Int(heightBefore)) -> \(Int(height)); \(context())")
+        return nil
+    }
+}
+
+/// Watches the scroll offset of the Explore list and puts it back when a mark makes it jump (iOS 18 and later; earlier systems
+/// only lose the restore).
+private struct ScrollJumpLog: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) { content.modifier(ScrollAnchor()) } else { content }
+    }
+}
+
+private struct ScrollReport: Equatable { let offset: CGFloat; let height: CGFloat }
+
+@available(iOS 18.0, *)
+private struct ScrollAnchor: ViewModifier {
+    @State private var position = ScrollPosition()
+
+    func body(content: Content) -> some View {
+        content
+            .scrollPosition($position)
+            .onScrollGeometryChange(for: ScrollReport.self, of: {
+                ScrollReport(offset: $0.contentOffset.y + $0.contentInsets.top, height: $0.contentSize.height)
+            }) { old, new in
+                if let base = ExploreLog.offsetChanged(from: old.offset, to: new.offset, contentHeight: new.height) {
+                    var transaction = Transaction(); transaction.disablesAnimations = true
+                    withTransaction(transaction) { position.scrollTo(y: base) }
+                    // Forget the target afterwards, so it is never applied a second time by a later layout pass.
+                    Task { @MainActor in try? await Task.sleep(for: .milliseconds(400)); position = ScrollPosition() }
+                }
+            }
+    }
+}
 
 struct SearchView: View {
     let catalog: Catalog
@@ -88,12 +179,18 @@ struct SearchView: View {
                 .screenContentPadding()
             }
             .scrollDismissesKeyboard(.immediately)
+            .modifier(ScrollJumpLog())
+            .onAppear { ExploreLog.note("explore root appeared; \(ExploreLog.rowsLine())") }
+            .onDisappear { ExploreLog.note("explore root disappeared") }
+            .onChange(of: visits.count) { old, new in ExploreLog.note("visits count \(old) -> \(new); \(ExploreLog.rowsLine())") }
             .background(Theme.canvas)
             .screenHeader("Explore", trailing: AnyView(HStack(spacing: 12) { checkInButton; mapToggle }))
             .toolbar(.hidden, for: .navigationBar)
             .task(id: request) {
                 guard !text.isEmpty else { return }
+                ExploreLog.note("search task fired (query length \(text.count))")
                 let groups = selectedGroups
+                if let found, found.request == request, found.groups == groups { ExploreLog.note("search task skipped: unchanged"); return }  // back from a place page: same results
                 if groups.count > 1 {
                     // The union of the selected categories: per-group results merged and deduplicated, most popular first.
                     try? await Task.sleep(for: .milliseconds(250))
@@ -107,13 +204,17 @@ struct SearchView: View {
                         }
                         return all.sorted { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
                     }.value
-                    if !Task.isCancelled { found = (request, groups, merged) }
-                } else if let result = await PlaceQuery.run(request, catalog: catalog) { found = (request, groups, result) }
+                    if !Task.isCancelled { BundledPlaceArt.assignListPicks(merged); found = (request, groups, merged) }
+                } else if let result = await PlaceQuery.run(request, catalog: catalog) {
+                    BundledPlaceArt.assignListPicks(result)   // neighbouring generic pictures differ (final order, fixed while shown)
+                    found = (request, groups, result)
+                }
             }
             .onChange(of: text) { _, _ in queryKind = nil }
             // A ring asks for a category: back to the Explore root, clear the search, select that category.
             .onChange(of: router.pendingGroup?.group) { _, _ in openPendingGroup() }
             .onChange(of: selectedGroups) { _, now in
+                ExploreLog.note("category selection changed (\(now.count))")
                 let text = now.isEmpty ? "No category selected" : now.count == 1 ? "1 category selected" : "\(now.count) categories selected"
                 UIAccessibility.post(notification: .announcement, argument: text)
             }
@@ -122,17 +223,34 @@ struct SearchView: View {
             .onChange(of: router.exploreRetapTick) { _, _ in if mapMode { mapMode = false } }
             .task(id: settings.enabledGroups.map(\.rawValue).sorted().joined(separator: ",")) { mapGroups = worldwideGroups() }
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: text.isEmpty)
-            // Only leaving the Explore root (another tab) marks the suggestions stale. Pushing a place page also disappears the root;
-            // refreshing then rebuilt the lists on return and the scroll position was lost.
-            .onDisappear { if summary != nil, path.isEmpty { suggestionsStale = true } }
-            .onAppear { if suggestionsStale { refreshToken += 1 } }
+            // The lists are a snapshot: visited places stay in their rows (the mark updates in place) and nothing is rebuilt when a place
+            // page is opened and closed or the tab is left and re-entered. The snapshot is rebuilt by pull-to-refresh, a change of
+            // category / country / interests, or the search (which replaces the lists while it is used).
+            .refreshable {
+                suggestionsStale = true
+                refreshToken += 1
+                try? await Task.sleep(for: .milliseconds(700))
+            }
             .task(id: "\(summaryID.hashValue)|\(refreshToken)") {
+                ExploreLog.note("summary task fired (visits \(visitList.count), refresh \(refreshToken))")
                 let catalog = catalog
                 let previous = summary
                 let keepSuggestions = !suggestionsStale && previous.map {
                     $0.id.scope == summaryID.scope && $0.id.home == summaryID.home && $0.id.interests == summaryID.interests
                         && $0.id.hiddenBase == summaryID.hiddenBase
                 } == true
+                if keepSuggestions { ExploreLog.note("suggestions kept") } else {
+                    var why: [String] = []
+                    if suggestionsStale { why.append("refresh") }
+                    if let p = previous {
+                        if p.id.scope != summaryID.scope { why.append("scope") }
+                        if p.id.home != summaryID.home { why.append("home") }
+                        if p.id.interests != summaryID.interests { why.append("interests") }
+                        if p.id.hiddenBase != summaryID.hiddenBase { why.append("hiddenBase") }
+                    } else { why.append("first") }
+                    let reasons = why.joined(separator: ",")
+                    ExploreLog.logger.notice("suggestions rebuilt: \(reasons, privacy: .public)")
+                }
                 let (value, suggested) = await Task.detached(priority: .userInitiated) { () -> (ProgressSummary, [Place]) in
                     let value = Progress.summary(catalog: catalog, visits: visitList, scope: summaryID.scope, homeCountry: summaryID.home,
                                               interests: summaryID.interests, hiddenBase: summaryID.hiddenBase)
@@ -140,7 +258,9 @@ struct SearchView: View {
                     let top = catalog.popular(in: summaryID.scope, homeCountry: summaryID.home, kind: nil, limit: Self.suggestionPool,
                                               excluding: Set(visitList.map(\.placeID)), interests: summaryID.interests,
                                               hiddenBase: summaryID.hiddenBase)
-                    return (value, ArtSpread.spread(top, key: BundledPlaceArt.genericGroup(for:)))
+                    let spread = ArtSpread.spread(top, key: BundledPlaceArt.genericGroup(for:))
+                    BundledPlaceArt.assignListPicks(spread)
+                    return (value, spread)
                 }.value
                 if !Task.isCancelled {
                     summary = (summaryID, value, keepSuggestions ? (previous?.suggestions ?? suggested) : suggested)
@@ -152,6 +272,20 @@ struct SearchView: View {
             // The places of the selected category: the pinned suggestions and the whole category by popularity.
             .task(id: filterKey(t)) {
                 guard let key = filterKey(t) else { filtered = nil; return }
+                ExploreLog.note("category task fired")
+                // Back from a place page the task runs again; the list for this key is already pinned (see `refreshToken`), keep it.
+                if filtered?.key == key { ExploreLog.note("category task skipped: unchanged"); return }
+                if let old = filtered?.key {
+                    var why: [String] = []
+                    if old.groups != key.groups { why.append("groups") }
+                    if old.scope != key.scope { why.append("scope") }
+                    if old.home != key.home { why.append("home") }
+                    if old.interests != key.interests { why.append("interests") }
+                    if old.hiddenBase != key.hiddenBase { why.append("hiddenBase") }
+                    if old.refresh != key.refresh { why.append("refresh") }
+                    let reasons = why.joined(separator: ",")
+                    ExploreLog.logger.notice("category list rebuilt: \(reasons, privacy: .public)")
+                }
                 let catalog = catalog
                 let owned = Set(visitList.map(\.placeID))
                 // Every unvisited place of the category: the featured ones first, then all the others (`Catalog.categoryPlaces`, cached
@@ -161,7 +295,9 @@ struct SearchView: View {
                     // The union overload also serves one group: popularity order, featured first (the order the list always had).
                     let all = catalog.categoryPlaces(in: key.scope, homeCountry: key.home, groups: key.groups, interests: key.interests,
                                                      hiddenBase: key.hiddenBase)
-                    return ArtSpread.spread(all.filter { !owned.contains($0.id) }, key: BundledPlaceArt.genericGroup(for:))
+                    let spread = ArtSpread.spread(all.filter { !owned.contains($0.id) }, key: BundledPlaceArt.genericGroup(for:))
+                    BundledPlaceArt.assignListPicks(spread)
+                    return spread
                 }.value
                 if !Task.isCancelled { filtered = (key, result) }
             }
@@ -284,6 +420,7 @@ struct SearchView: View {
                 LoadingRow()
             } else if group != nil {
                 let places = ready?.suggestions ?? []
+                let _ = { ExploreLog.rows["category"] = places.count }()
                 if places.isEmpty {
                     EmptyStateView(title: "You have visited every place here", message: "Pick another category or country for more.",
                                    systemImage: "checkmark.seal")
@@ -291,7 +428,9 @@ struct SearchView: View {
             } else if summary.suggestions.isEmpty {
                 Text("Nothing to suggest here yet. Switch to Worldwide or search for a place.").font(.subheadline).foregroundStyle(Theme.slate)
             } else {
-                suggestedList(Self.visibleSuggestions(summary.suggestions, visited: Set(visits.keys)), visits: visits)
+                let shownSuggestions = Self.visibleSuggestions(summary.suggestions, visited: Set(visits.keys))
+                let _ = { ExploreLog.rows["popular"] = shownSuggestions.count }()
+                suggestedList(shownSuggestions, visits: visits)
             }
             if group == nil {
                 MorePlacesSection(catalog: catalog, scope: t.scope, home: t.home, interests: summary.id.interests,
@@ -431,13 +570,33 @@ private struct MorePlacesSection: View {
                 if loading { ProgressView().frame(maxWidth: .infinity).accessibilityLabel("Loading") }
             }
         }
-        .task(id: key) { await restart() }
+        // `.task` starts again every time the screen reappears (coming back from a place page). The same key means the same list: keep it
+        // as it is (visited places stay in their rows, loaded pages stay loaded) instead of rebuilding it from the first page.
+        .task(id: key) {
+            ExploreLog.note("more places task fired")
+            if started == key, !replacing { ExploreLog.note("more places task skipped: unchanged"); return }
+            await restart()
+        }
+        .onChange(of: places.count) { _, n in ExploreLog.rows["more"] = n }
+        .onAppear { ExploreLog.note("more places appeared") }
+        .onDisappear { ExploreLog.note("more places disappeared") }
     }
 
     private func restart() async {
         let k = key
         // The whole Suggested pool, not only the visible rows: marking a suggestion pulls the next pool place into Suggested.
         // The shown rows stay until the first new page arrives (replacing = true), so a refresh never collapses the list.
+        if let old = started {
+            var why: [String] = []
+            if old.scope != k.scope { why.append("scope") }
+            if old.home != k.home { why.append("home") }
+            if old.interests != k.interests { why.append("interests") }
+            if old.hiddenBase != k.hiddenBase { why.append("hiddenBase") }
+            if old.refresh != k.refresh { why.append("refresh") }
+            if old.pool != k.pool { why.append("pool") }
+            let reasons = why.joined(separator: ",")
+            ExploreLog.logger.notice("more places rebuilt: \(reasons, privacy: .public) rows=\(places.count, privacy: .public)")
+        }
         replacing = true; done = false; loading = false; consumed = 0
         excluded = Set(pool.map(\.id)).union(visits.keys)
         started = k
@@ -450,16 +609,19 @@ private struct MorePlacesSection: View {
         let (catalog, excluded, offset) = (catalog, excluded, consumed)
         // Same-looking generic pictures are spread inside the page; the first slot also avoids the last picture already shown.
         let previous = replacing ? nil : places.last.flatMap(BundledPlaceArt.genericGroup(for:))
+        let previousPlace = replacing ? nil : places.last
         let page = await Task.detached(priority: .userInitiated) {
             catalog.restOfPlaces(in: k.scope, homeCountry: k.home, kind: nil, interests: k.interests, hiddenBase: k.hiddenBase,
                                  excluding: excluded, offset: offset, limit: Self.pageSize)
         }.value
         let spreadPage = ArtSpread.spread(page, after: previous, key: BundledPlaceArt.genericGroup(for:))
+        BundledPlaceArt.assignListPicks(spreadPage, after: previousPlace)
         guard started == k, !Task.isCancelled else { loading = false; return }
         consumed += page.count
         if replacing { replacing = false; places = [] }
         let have = Set(places.map(\.id))
         places += spreadPage.filter { !have.contains($0.id) }
+        ExploreLog.note("more places page appended: rows \(places.count), page \(page.count)")
         if page.count < Self.pageSize { done = true }
         loading = false
     }

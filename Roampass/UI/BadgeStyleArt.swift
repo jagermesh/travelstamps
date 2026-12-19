@@ -46,6 +46,39 @@ enum BadgeFaces {
         return key
     }
 
+    /// Where the picture's disc really sits: the faces are hand-made, so the disc is not exactly centred in its square (up to about 1.5% off)
+    /// and its diameter varies from 83% to 99% of the square. Measured once per face from the alpha channel (the bounding box of the
+    /// opaque pixels, on a 135 px copy), so the medal can draw every face centred and at one common disc size.
+    struct Fit { let dx: CGFloat; let dy: CGFloat; let diameter: CGFloat }
+    nonisolated(unsafe) private static var fits: [String: Fit] = [:]
+
+    static func fit(_ key: String, style: BadgeStyle) -> Fit {
+        let name = "\(style.rawValue)/\(key)"
+        if let hit = fits[name] { return hit }
+        var result = Fit(dx: 0, dy: 0, diameter: 1)
+        if let cg = image(key, style: style)?.cgImage {
+            let n = 135
+            var data = [UInt8](repeating: 0, count: n * n * 4)
+            if let ctx = CGContext(data: &data, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) {
+                ctx.interpolationQuality = .high
+                ctx.draw(cg, in: CGRect(x: 0, y: 0, width: n, height: n))
+                var minX = n, maxX = -1, minY = n, maxY = -1
+                for y in 0..<n { for x in 0..<n where data[(y * n + x) * 4 + 3] > 128 {
+                    minX = min(minX, x); maxX = max(maxX, x); minY = min(minY, y); maxY = max(maxY, y)
+                } }
+                if maxX > minX, maxY > minY {
+                    let f = CGFloat(n)
+                    // Bitmap memory is top-down like the picture: a positive dy means the disc sits below the middle.
+                    result = Fit(dx: (CGFloat(minX + maxX + 1) / 2 - f / 2) / f, dy: (CGFloat(minY + maxY + 1) / 2 - f / 2) / f,
+                                 diameter: CGFloat(max(maxX - minX, maxY - minY) + 1) / f)
+                }
+            }
+        }
+        fits[name] = result
+        return result
+    }
+
     static func hasFace(_ key: String, style: BadgeStyle) -> Bool {
         style != .classic && registry.asset(key, style: style) != nil && image(key, style: style) != nil
     }
@@ -88,6 +121,13 @@ enum BadgeTone {
         return Color(hue: Double(h), saturation: Double(min(1, s * 1.1 + 0.05)), brightness: Double(min(b, 1) * 0.55))
     }
 
+    /// A clear mid-tone of the tint (lighter and cleaner than `deep`), the fill of an outline on an ivory face.
+    static func mid(_ c: Color) -> Color {
+        var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        light(c).getHue(&h, saturation: &s, brightness: &b, alpha: &a)
+        return Color(hue: Double(h), saturation: Double(min(0.85, max(s, 0.35))), brightness: 0.8)
+    }
+
     /// A pale cream version of the tint, for contours on the dark slate face (Field Patch).
     static func pale(_ c: Color) -> Color {
         var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
@@ -121,8 +161,14 @@ struct IllustratedBadge: View {
         let scale = faceScale ?? (isSeal ? 1 : 0.9)
         ZStack {
             if let image = BadgeFaces.image(key, style: style) {
+                // Centred and normalised: the disc of every face lands exactly in the middle of the rim, at the average disc size (93%).
+                let fit = BadgeFaces.fit(key, style: style)
+                let side = size * scale
+                let k = 0.93 / max(0.5, fit.diameter)
                 Image(uiImage: image).resizable().interpolation(.high).aspectRatio(1, contentMode: .fit)
-                    .frame(width: size * scale, height: size * scale)
+                    .frame(width: side, height: side)
+                    .scaleEffect(k)
+                    .offset(x: -fit.dx * side * k, y: -fit.dy * side * k)
                     .saturation(earned ? 1 : 0).opacity(earned ? 1 : 0.42)
             }
             if let inlay { inlay }
@@ -243,12 +289,14 @@ struct StyledOutlineMedal: View {
             // centre in every kit, so a restrained fixed dark-neutral outline (no tint, no extra rim, no dashed ring).
             let onDark = earned && style == .fieldpatch
             let c = earned ? (onDark ? BadgeTone.pale(tint) : BadgeTone.deep(tint)) : BadgeTone.neutralDark
-            let fill = earned ? c.opacity(onDark ? 0.34 : 0.4) : c.opacity(0.12)
-            let stroke = earned ? c : c.opacity(0.55)
+            // Legibility: a clear mid-tone fill (cream-tinted on the dark patch) against the face, and a strong, slightly thicker contour.
+            let fill = earned ? (onDark ? c.opacity(0.6) : BadgeTone.mid(tint).opacity(0.85)) : c.opacity(0.18)
+            let stroke = earned ? c : c.opacity(0.8)
             let inner = size * 0.58
             IllustratedBadge(key: faceKey, style: style, earned: true, tint: tint, rim: earned ? .single : .goldSeal,
                              plaque: nil, size: size, inlay: AnyView(figure(shape: shape, fill: fill, stroke: stroke, inner: inner)),
-                             faceScale: 0.9)
+                             // An unvisited item has no rim: its face takes the rim's place, so it is about as wide as a visited one.
+                             faceScale: earned ? 0.9 : 1.07)
         } else {
             OutlineMedal(shape: shape, earned: earned, tint: tint, size: size)
         }
@@ -264,7 +312,7 @@ struct StyledOutlineMedal: View {
                     Circle().fill(stroke).frame(width: d * 0.28, height: d * 0.28)
                 }
             } else {
-                OutlineFigure(shape: shape, fill: fill, stroke: stroke, hairline: max(0.5, size / 80)).frame(width: inner, height: inner)
+                OutlineFigure(shape: shape, fill: fill, stroke: stroke, hairline: max(1, size / 45)).frame(width: inner, height: inner)
             }
         } else {
             OutlinePlaceholder(size: size * 0.36)

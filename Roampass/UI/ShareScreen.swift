@@ -5,6 +5,8 @@ import SwiftUI
 enum ShareVariant: Hashable {
     case card(ShareCardKind)
     case rank
+    /// One earned badge, offered first when the share window is opened from a badge sheet (payload: `ShareScreen.badge`).
+    case badge
 }
 
 /// The traveler rank of the share models, computed on first use and then kept (the models are rebuilt on every redraw of the
@@ -136,6 +138,7 @@ struct ShareCardModels {
         switch variant {
         case .card(let kind): caption(kind)
         case .rank: rankCaption
+        case .badge: ""
         }
     }
 
@@ -143,6 +146,7 @@ struct ShareCardModels {
         switch variant {
         case .card(let kind): card(kind, format: format)
         case .rank: ShareCardRankView(data: rank, style: .light, format: format)
+        case .badge: EmptyView()
         }
     }
 
@@ -194,6 +198,8 @@ struct ShareFormatPicker: View {
 /// at 1080 x 1350 px (scale 1) and shares it with its caption. Local only: no network, no analytics.
 struct ShareScreen: View {
     let models: ShareCardModels
+    /// A badge to offer as the first card (opened from its badge sheet); nil = the usual carousel.
+    var badge: BadgeShareRequest? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.badgeStyle) private var badgeStyle
     @State private var pageID: Int? = 0
@@ -204,7 +210,21 @@ struct ShareScreen: View {
     /// A render for the chosen card and format is running; the previous image stays until it is ready.
     @State private var rendering = false
 
-    private var kind: ShareVariant? { models.variants.indices.contains(page) ? models.variants[page] : nil }
+    private var variants: [ShareVariant] { (badge == nil ? [] : [.badge]) + models.variants }
+    private var kind: ShareVariant? { variants.indices.contains(page) ? variants[page] : nil }
+
+    @ViewBuilder private func card(_ k: ShareVariant, format: ShareCardFormat) -> some View {
+        if k == .badge, let badge {
+            ShareCardBadgeView(title: badge.title, status: badge.status, art: badge.art, format: format)
+        } else {
+            models.card(k, format: format)
+        }
+    }
+
+    private func caption(_ k: ShareVariant) -> String {
+        if k == .badge, let badge { return "I earned the \(badge.title) badge on Roampass." }
+        return models.caption(k)
+    }
 
     var body: some View {
         NavigationStack {
@@ -216,11 +236,11 @@ struct ShareScreen: View {
                     VStack(spacing: 10) {
                         ScrollView(.horizontal) {
                             LazyHStack(spacing: 0) {
-                                ForEach(Array(models.variants.enumerated()), id: \.offset) { i, k in
+                                ForEach(Array(variants.enumerated()), id: \.offset) { i, k in
                                     GeometryReader { box in
                                         let size = format.size
                                         let scale = min(box.size.width / size.width, box.size.height / size.height)
-                                        models.card(k, format: format)
+                                        card(k, format: format)
                                             .frame(width: size.width, height: size.height)
                                             .scaleEffect(scale, anchor: .topLeading)
                                             .frame(width: size.width * scale, height: size.height * scale, alignment: .topLeading)
@@ -241,9 +261,9 @@ struct ShareScreen: View {
                         .scrollTargetBehavior(.paging)
                         .scrollPosition(id: $pageID)
                         .scrollIndicators(.hidden)
-                        if models.variants.count > 1 {
+                        if variants.count > 1 {
                             HStack(spacing: 7) {
-                                ForEach(0..<models.variants.count, id: \.self) { i in
+                                ForEach(0..<variants.count, id: \.self) { i in
                                     Circle().fill(i == page ? Theme.accent : Theme.line).frame(width: 7, height: 7)
                                 }
                             }
@@ -257,7 +277,7 @@ struct ShareScreen: View {
                 ShareInviteLine()
                 ShareFormatPicker(storedFormat: $storedFormat).padding(.horizontal, ScreenTitle.horizontalPadding)
                 if let kind, let image {
-                    Button { SharePresenter.present(PlaceShareItems(image: image, caption: models.caption(kind), title: "Roampass")) } label: {
+                    Button { SharePresenter.present(PlaceShareItems(image: image, caption: caption(kind), title: "Roampass")) } label: {
                         Label("Share", systemImage: "square.and.arrow.up").placeAction(.primary)
                     }
                     .buttonStyle(.plain)
@@ -283,6 +303,7 @@ struct ShareScreen: View {
     private static func label(_ variant: ShareVariant) -> String {
         switch variant {
         case .rank: return "Traveler rank card"
+        case .badge: return "Badge card"
         case .card(.interests): return "Interests card"
         case .card(.medals): return "Badges card"
         case .card(.countries): return "Countries card"
@@ -296,7 +317,7 @@ struct ShareScreen: View {
         guard let kind else { image = nil; return }
         rendering = true
         defer { rendering = false }
-        let renderer = ImageRenderer(content: models.card(kind, format: format)
+        let renderer = ImageRenderer(content: card(kind, format: format)
             .frame(width: format.size.width, height: format.size.height)
             .environment(\.colorScheme, .light)
             .environment(\.badgeStyle, badgeStyle))

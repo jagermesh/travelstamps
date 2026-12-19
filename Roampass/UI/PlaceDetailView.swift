@@ -54,6 +54,7 @@ struct PlaceDetailView: View {
                         .accessibilityAddTraits(.isButton)
                         .accessibilityHint("Opens the picture full screen")
                         .overlay(alignment: .bottom) { markMomentOverlay }
+                        .overlay(alignment: .bottomLeading) { GenericPictureIndicator(place: place).padding(.leading, 6).padding(.bottom, 6) }
                     VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
                         header
                         // The two action buttons stack at the action-button gap (10 pt), not at the 18 pt between blocks.
@@ -240,7 +241,7 @@ struct PlaceDetailView: View {
     private var reportErrorSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Link(destination: ReportErrorMail.url(placeName: place.name, placeID: place.id)) {
-                Label("Report a mistake", systemImage: "exclamationmark.bubble").placeAction(.secondary)
+                Label("Report a mistake", systemImage: "exclamationmark.bubble").lineLimit(1).minimumScaleFactor(0.85).placeAction(.secondary)
             }
             .accessibilityHint("Opens a mail you can edit before sending")
             Text("Tell us if the picture, the description or anything else about this place is wrong.")

@@ -38,6 +38,43 @@ struct PostcardArtPlateStyle: Sendable {
         ink: Color(red: 0.055, green: 0.106, blue: 0.2), accent: Color(red: 0.490, green: 0.353, blue: 0.102), lightInk: false)
 }
 
+/// The corner of the Panorama picture the title plate sits in (top-right by default).
+enum PostcardCorner: Int, CaseIterable, Sendable {
+    case topLeft, topRight, bottomLeft, bottomRight
+
+    var isLeft: Bool { self == .topLeft || self == .bottomLeft }
+    var isTop: Bool { self == .topLeft || self == .topRight }
+    var alignment: Alignment {
+        switch self {
+        case .topLeft: .topLeading
+        case .topRight: .topTrailing
+        case .bottomLeft: .bottomLeading
+        case .bottomRight: .bottomTrailing
+        }
+    }
+    /// An SF Symbol showing a rectangle with the corner filled.
+    var symbol: String {
+        switch self {
+        case .topLeft: "rectangle.inset.topleft.filled"
+        case .topRight: "rectangle.inset.topright.filled"
+        case .bottomLeft: "rectangle.inset.bottomleft.filled"
+        case .bottomRight: "rectangle.inset.bottomright.filled"
+        }
+    }
+    var title: String {
+        switch self {
+        case .topLeft: "Top left"
+        case .topRight: "Top right"
+        case .bottomLeft: "Bottom left"
+        case .bottomRight: "Bottom right"
+        }
+    }
+    /// The picture region under the plate, as fractions of the 3:2 crop: x, y (the plate samples 44% by 30%).
+    var sampleOrigin: (x: Double, y: Double) {
+        (isLeft ? 0 : 0.56, isTop ? 0 : 0.70)
+    }
+}
+
 /// Everything the front of a postcard shows.
 struct PostcardArtContent {
     var style: PostcardArtStyle
@@ -50,6 +87,8 @@ struct PostcardArtContent {
     var fallbackTint: Color
     /// Panorama only; `.paperDefault` when the region was not sampled.
     var plate: PostcardArtPlateStyle = .paperDefault
+    /// Panorama: the corner of the picture the plate sits in. `plate` must be sampled from that corner.
+    var corner: PostcardCorner = .topRight
     /// Gallery: use the dark wordmark for the watermark on the picture (a light picture in its bottom-right corner); default cream.
     var darkWatermark: Bool = false
     /// The visit date ("Dec 14, 2026") when "Include date" is on; nil: no date line.
@@ -111,7 +150,7 @@ struct PostcardArtFront: View {
             case .panorama:
                 picture.frame(width: size.width, height: size.height).clipped()
                 PanoramaPlate(content: content, picture: picture, cardSize: size)
-                    .frame(width: size.width, height: size.height, alignment: .topTrailing)
+                    .frame(width: size.width, height: size.height, alignment: content.corner.alignment)
             case .gallery:
                 Color.white
                 picture.frame(width: size.width - 2 * Self.matWidth, height: Self.galleryPictureHeight).clipped()
@@ -184,21 +223,21 @@ private struct PanoramaPlate<Picture: View>: View {
         let k = self.k
         let titleSize = 30 * k
         let shadow = style.lightInk ? Color.black.opacity(0.35) : Color.white.opacity(0.5)
-        HuggingStack(maxWidth: maxWidth - 56 * k) {
+        HuggingStack(maxWidth: maxWidth - 56 * k, leading: content.corner.isLeft) {
             wordmark(dark: !style.lightInk, width: 130 * k).padding(.bottom, 10 * k)
             Text(content.title.uppercased()).font(serif(titleSize)).tracking(titleSize * 0.14).foregroundStyle(ink)
                 .lineLimit(1).minimumScaleFactor(0.6).truncationMode(.tail).frame(height: titleSize * 1.18)
-                .padding(.trailing, -titleSize * 0.14)
+                .padding(content.corner.isLeft ? .leading : .trailing, -titleSize * 0.14)
             if let type = content.typeLine {
                 Text(type.uppercased()).font(serif(17 * k)).tracking(17 * k * 0.3).foregroundStyle(ink.opacity(0.92))
-                    .lineLimit(1).minimumScaleFactor(0.5).frame(height: 22 * k).padding(.top, 8 * k).padding(.trailing, -17 * k * 0.3)
+                    .lineLimit(1).minimumScaleFactor(0.5).frame(height: 22 * k).padding(.top, 8 * k).padding(content.corner.isLeft ? .leading : .trailing, -17 * k * 0.3)
             }
             Text(content.location.uppercased()).font(serif(17 * k, bold: true)).tracking(17 * k * 0.18).foregroundStyle(accent)
-                .lineLimit(2).multilineTextAlignment(.trailing).fixedSize(horizontal: false, vertical: true).padding(.top, 8 * k)
-                .padding(.trailing, -17 * k * 0.18)
+                .lineLimit(2).multilineTextAlignment(content.corner.isLeft ? .leading : .trailing).fixedSize(horizontal: false, vertical: true).padding(.top, 8 * k)
+                .padding(content.corner.isLeft ? .leading : .trailing, -17 * k * 0.18)
             if let date = content.date {
                 Text(date.uppercased()).font(serif(15 * k)).tracking(15 * k * 0.2).foregroundStyle(ink.opacity(0.75))
-                    .lineLimit(1).frame(height: 22 * k).padding(.top, 6 * k).padding(.trailing, -15 * k * 0.2)
+                    .lineLimit(1).frame(height: 22 * k).padding(.top, 6 * k).padding(content.corner.isLeft ? .leading : .trailing, -15 * k * 0.2)
             }
         }
         .shadow(color: shadow, radius: 3, y: 0.5)
@@ -222,10 +261,12 @@ private struct PanoramaPlate<Picture: View>: View {
     }
 }
 
-/// A vertical stack that is as wide as its widest child (at most `maxWidth`) and right-aligns every child, so a plate hugs its text.
+/// A vertical stack that is as wide as its widest child (at most `maxWidth`) and right-aligns (or left-aligns) every child, so a plate hugs its text.
 /// Children wider than the limit are proposed the limit (single-line texts then shrink).
 private struct HuggingStack: Layout {
     var maxWidth: CGFloat
+    /// Left-align the children (a plate in a left corner); default right-aligned.
+    var leading = false
 
     private func width(_ subviews: Subviews) -> CGFloat {
         min(maxWidth, subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0)
@@ -242,7 +283,7 @@ private struct HuggingStack: Layout {
         var y = bounds.minY
         for sub in subviews {
             let size = sub.sizeThatFits(ProposedViewSize(width: w, height: nil))
-            sub.place(at: CGPoint(x: bounds.maxX - size.width, y: y), anchor: .topLeading, proposal: ProposedViewSize(width: w, height: size.height))
+            sub.place(at: CGPoint(x: leading ? bounds.minX : bounds.maxX - size.width, y: y), anchor: .topLeading, proposal: ProposedViewSize(width: w, height: size.height))
             y += size.height
         }
     }

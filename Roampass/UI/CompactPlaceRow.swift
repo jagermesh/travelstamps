@@ -82,15 +82,21 @@ struct PlaceMapCard: View {
     let home: String
     /// True while the just-marked stamp is shown instead of the chip (map only).
     var stamped = false
+    /// A row of a long lazy list: one fixed height (scaled with the text size) whatever the name and location lengths, so the
+    /// lazy stack's height estimates are exact and the list cannot shift when rows are built, marked or measured.
+    var listRow = false
     let onMark: () -> Void
     let onRemove: () -> Void
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.colorScheme) private var scheme
+    @ScaledMetric(relativeTo: .headline) private var listRowHeight: CGFloat = 138
 
-    private var subtitle: String {
-        let location = place.locationLine(in: catalog, home: home)
-        guard let visit else { return location }
-        let when = visit.visitedAt.map { $0.formatted(date: .abbreviated, time: .omitted) } ?? "date unknown"
-        return "\(location)\nVisited \u{00B7} \(when)"
+    private var subtitle: String { place.locationLine(in: catalog, home: home) }
+
+    /// The visit date, shown in the bottom-right corner while no stamp is drawn (the stamp carries the date itself).
+    private var dateText: String? {
+        guard let visit, !stamped else { return nil }
+        return visit.visitedAt.map { $0.formatted(.dateTime.month(.abbreviated).year()) } ?? "Date unknown"
     }
 
     var body: some View {
@@ -98,6 +104,8 @@ struct PlaceMapCard: View {
             NavigationLink(value: place) {
                 PlateText(place: place, subtitle: subtitle, nameLines: dynamicTypeSize.isAccessibilitySize ? 3 : (stamped ? 3 : 2),
                           subtitleLines: 2)
+                    // The visit date sits in the bottom-right corner (see the overlay below): keep the last line clear of it.
+                    .padding(.trailing, visit != nil && !stamped ? 64 : 0)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
@@ -111,6 +119,8 @@ struct PlaceMapCard: View {
         .padding(.trailing, stamped ? 80 : 0)  // keep text clear of the fresh stamp
         .padding(14)
         .frame(maxWidth: .infinity, minHeight: 132, alignment: .bottomLeading)
+        .frame(height: listRow && !dynamicTypeSize.isAccessibilitySize ? listRowHeight : nil, alignment: .bottomLeading)
+        .rowHeightProbe(listRow ? "compact" : nil)
         // A cap only at accessibility sizes; nil keeps the card at its content height.
         .frame(maxHeight: dynamicTypeSize.isAccessibilitySize ? 250 : nil, alignment: .bottomLeading)
         .background { PlateBackground(place: place) }
@@ -124,12 +134,22 @@ struct PlaceMapCard: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
         }
+        .overlay(alignment: .bottomTrailing) {
+            if let dateText {
+                Text(dateText).font(.footnote).lineLimit(1).minimumScaleFactor(0.8)
+                    .foregroundStyle(scheme == .dark ? Theme.slate : Color.white.opacity(0.92))
+                    .shadow(color: scheme == .dark ? Theme.cardScrim.opacity(0.9) : Theme.ink.opacity(0.6), radius: 3)
+                    .padding(.trailing, 14).padding(.bottom, 14)
+                    .accessibilityHidden(true)
+            }
+        }
         .overlay(alignment: .topTrailing) {
             if !stamped {
                 VisitChip(placeName: place.name, visited: visit != nil, checkedIn: visit?.checkedInAt != nil, onMark: onMark, onRemove: onRemove)
                     .id(place.id)
             }
         }
+        .overlay(alignment: .topLeading) { GenericPictureIndicator(place: place) }
         .clipShape(RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius, style: .continuous))
         .shadow(color: .black.opacity(0.25), radius: 8, y: 3)
     }
@@ -148,7 +168,7 @@ struct CompactPlaceRow: View {
     @State private var lastMark = Date.distantPast
 
     var body: some View {
-        PlaceMapCard(place: place, visit: visit, catalog: catalog, home: settings.homeCountry(in: catalog),
+        PlaceMapCard(place: place, visit: visit, catalog: catalog, home: settings.homeCountry(in: catalog), listRow: true,
                      onMark: {
                         let now = Date()
                         guard now.timeIntervalSince(lastMark) > 0.8 else { return }
@@ -170,3 +190,28 @@ struct CompactPlaceRow: View {
             }
     }
 }
+
+extension View {
+    /// DEBUG only: logs when two rows of the same kind in a lazy list measure differently (the lazy stack's estimate would be wrong).
+    @ViewBuilder func rowHeightProbe(_ kind: String?) -> some View {
+        #if DEBUG
+        if let kind {
+            background(GeometryReader { geo in
+                Color.clear.onAppear { RowHeightProbe.report(kind, geo.size.height) }
+            })
+        } else { self }
+        #else
+        self
+        #endif
+    }
+}
+
+#if DEBUG
+enum RowHeightProbe {
+    nonisolated(unsafe) private static var first: [String: CGFloat] = [:]
+    static func report(_ kind: String, _ height: CGFloat) {
+        guard let base = first[kind] else { first[kind] = height; ExploreLog.note("row height \(kind) = \(Int(height))"); return }
+        if abs(base - height) > 0.5 { ExploreLog.note("ROW HEIGHT MISMATCH \(kind): \(height) vs \(base)") }
+    }
+}
+#endif

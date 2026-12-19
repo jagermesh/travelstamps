@@ -220,7 +220,7 @@ struct CityRegionArtTests {
         return available
     }
 
-    /// The region files the artist delivered (verified against Art/generic/generic.json, 721 entries): images per climate for each category.
+    /// The region files the artist delivered (verified against Art/generic/generic.json): images per climate for each category.
     private static let deliveredRegionFiles: [String: [Climate: Int]] = [
         "cityafrica": [.subtropical: 2, .tropical: 6], "cityeastasia": [.subtropical: 3, .temperate: 5], "cityeasteurope": [.boreal: 3, .temperate: 5],
         "citylatam": [.subtropical: 2, .temperate: 2, .tropical: 4], "citymena": [.subtropical: 6, .temperate: 2], "citynamerica": [.temperate: 3],

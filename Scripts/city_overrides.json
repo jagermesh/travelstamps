@@ -1,0 +1,10 @@
+{
+ "comment": "Display-name overrides for city_for_places.py (2026-12-19): a borough or district label that people do not use as the city is replaced by the city it belongs to. Key = English label found in the located-in chain.",
+ "labels": {
+  "Manhattan": "New York City", "Brooklyn": "New York City", "Queens": "New York City", "The Bronx": "New York City", "Bronx": "New York City",
+  "Staten Island": "New York City", "Borough of Queens": "New York City", "Borough of Brooklyn": "New York City",
+  "City of Westminster": "London", "City of London": "London", "Westminster": "London", "City of Cape Town": "Cape Town", "City of Johannesburg": "Johannesburg", "City of Tshwane": "Pretoria",
+  "Eyüpsultan": "Istanbul", "Fatih": "Istanbul", "Beyoğlu": "Istanbul", "Üsküdar": "Istanbul", "Sarıyer": "Istanbul", "Beşiktaş": "Istanbul",
+  "Kadıköy": "Istanbul", "Arnavutköy": "Istanbul", "Şişli": "Istanbul", "Bakırköy": "Istanbul", "Zeytinburnu": "Istanbul"
+ }
+}

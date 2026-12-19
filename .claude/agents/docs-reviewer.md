@@ -1,7 +1,7 @@
 ---
 name: docs-reviewer
 description: >-
-  Independent read-only review of README, App Store text and in-app copy for a user-visible change. Give it the task text and diff base, never the developer's explanations.
+  Independent read-only review of README, store text, in-app copy, What's New and user docs for a user-visible change. Give it the task text and diff base, never the developer's explanations.
 tools: Read, Grep, Glob, Bash
 ---
 

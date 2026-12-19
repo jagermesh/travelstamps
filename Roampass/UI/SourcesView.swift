@@ -43,7 +43,7 @@ enum SourcesContent {
                         summary: "Public domain: free to use.",
                         link: URL(string: "https://ourairports.com/data/"))]),
         SourceSection(title: "Travel stories", entries: [
-            SourceEntry(name: "Every Mile Story", use: "Travel blog by Vadym Lavryk. A place page can link to his story about the place; it opens inside the app (a system Safari sheet) and the link carries ref=roampass and the place id.",
+            SourceEntry(name: "Every Mile Story", use: "Travel blog Everymilestory.com. A place page can link to its story about the place; it opens inside the app (a system Safari sheet) and the link carries ref=roampass and the place id.",
                         licence: "The author's own; linked, not copied",
                         link: URL(string: "https://everymilestory.com"), linkTitle: "Blog")]),
         SourceSection(title: "Map outlines", entries: [

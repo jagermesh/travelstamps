@@ -304,6 +304,12 @@ struct SkyscraperArtTests {
 
     private struct RegistryEntry: Decodable { let biome: String; let climate: String; let file: String }
 
+    /// File names of every entry in Art/generic/generic.json.
+    private func registryFiles() throws -> [String] {
+        let data = try Data(contentsOf: GenericArtNameTests.genericDir.appendingPathComponent("generic.json"))
+        return try JSONDecoder().decode([RegistryEntry].self, from: data).map(\.file)
+    }
+
     private func registry() throws -> [String: [Int]] {
         let data = try Data(contentsOf: GenericArtNameTests.genericDir.appendingPathComponent("generic.json"))
         var available: [String: [Int]] = [:]
@@ -483,11 +489,11 @@ struct SkyscraperArtTests {
         ("nature_reserve", "naturereserve", [.polar, .boreal, .subtropical, .temperate, .tropical]),
         ("wilderness", "wilderness", [.polar, .boreal, .subtropical, .temperate]),
         ("wildlife_refuge", "wildliferefuge", [.boreal, .subtropical, .temperate, .tropical]),
-        // National parks have their own art as well (721-image registry): the twelfth row of the table.
+        // National parks have their own art as well (whole generic registry): the twelfth row of the table.
         ("national_park", "nationalpark", [.polar, .boreal, .subtropical, .temperate, .tropical]),
     ]
 
-    /// Images per climate delivered for the national park, state park and museum categories (verified against Art/generic/generic.json, 721 entries).
+    /// Images per climate delivered for the national park, state park and museum categories (verified against Art/generic/generic.json).
     private static let parkAndMuseumFiles: [String: [Climate: Int]] = [
         "nationalpark": [.boreal: 8, .polar: 5, .subtropical: 8, .temperate: 13, .tropical: 6],
         "statepark": [.boreal: 12, .subtropical: 9, .temperate: 17, .tropical: 4],
@@ -500,14 +506,19 @@ struct SkyscraperArtTests {
             let got = Dictionary(uniqueKeysWithValues: Climate.allCases.compactMap { c in (available["\(category)_\(c.rawValue)"]?.count).map { (c, $0) } })
             #expect(got == expected, "\(category): \(got.map { "\($0.key.rawValue)=\($0.value)" }.sorted())")
         }
-        #expect(available.values.reduce(0) { $0 + $1.count } == 721, "registry images")
+        let entries = try registryFiles()
+        #expect(available.values.reduce(0) { $0 + $1.count } == entries.count, "every registry entry is counted once")
+        #expect(Set(entries).count == entries.count, "no duplicate registry files")
     }
 
     @Test func theBundledGenericFolderHoldsEveryRegistryImage() throws {
         let bundled = GenericArtNameTests.genericDir.deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Roampass/Resources/PlaceArt/generic")
         let names = try FileManager.default.contentsOfDirectory(atPath: bundled.path).filter { $0.hasSuffix(".heic") }
-        #expect(names.count == 721, "bundled generic HEIC files: \(names.count)")
+        let expected = Set(try registryFiles().map { ($0 as NSString).deletingPathExtension })
+        let got = Set(names.map { ($0 as NSString).deletingPathExtension })
+        #expect(names.count == expected.count, "bundled generic HEIC files: \(names.count), registry: \(expected.count)")
+        #expect(expected.subtracting(got).isEmpty, "registry images without a bundled file: \(expected.subtracting(got).sorted())")
     }
 
     @Test(arguments: elevenCategories.map(\.subtype))

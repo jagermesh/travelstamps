@@ -784,6 +784,8 @@ def pin_from_previous(places):
                 p[key] = o[key]
             else:
                 p.pop(key, None)
+        if o.get("city"):
+            p["city"] = o["city"]  # filled by city_for_places.py; kept so rebuilds only add
         pinned += before != (p["name"], p.get("region"), p.get("regions"), p["kind"], p["subtype"], p["biome"])
     print(f"pinned name/region of {pinned} existing places to the previous catalog", file=sys.stderr)
 

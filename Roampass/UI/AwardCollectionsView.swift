@@ -100,7 +100,7 @@ struct CollectionSection: View {
                     MedalCell(award: collection.completion)
                     ForEach(collection.items, id: \.key) { CollectionItemCell(item: $0, collection: id, geometry: geometry) }
                 }
-                .padding(.horizontal, 16).padding(.bottom, 16)
+                .padding(.horizontal, 10).padding(.bottom, 16)
             }
         }
     }
@@ -110,15 +110,25 @@ private struct CollectionItemCell: View {
     let item: CollectionItem
     let collection: CollectionID
     let geometry: OutlineGeometry?
+    @Environment(BadgeDetailPresenter.self) private var presenter: BadgeDetailPresenter?
     @State private var showingDetail = false
-    @ScaledMetric(relativeTo: .body) private var scaledSize: CGFloat = 56
-    private var size: CGFloat { min(scaledSize, 80) }
+    @ScaledMetric(relativeTo: .body) private var scaledSize: CGFloat = 88
+    /// The same size as the main badge medals (`MedalCell`), so the "All ..." medal and the items match.
+    private var size: CGFloat { min(scaledSize, 104) }
+
+    private func detail(shape: OutlineShape?, earned: Bool) -> some View {
+        BadgeDetailContent(title: item.name,
+                           status: earned ? "Visited \(item.earnedAt!.formatted(date: .long, time: .omitted))" : "Not visited yet",
+                           meaning: "Visit a place in \(item.name).", shareable: earned) {
+            StyledOutlineMedal(shape: shape, earned: earned, tint: collection.tint, size: $0)
+        }
+    }
 
     var body: some View {
         let earned = item.earnedAt != nil
         let status = item.earnedAt.map { "Visited \(dateText($0))" } ?? "Not visited yet"
         let shape = collection.itemShape(item, geometry)
-        Button { showingDetail = true } label: {
+        Button { if let presenter { presenter.show(id: "\(collection.rawValue).\(item.key)") { detail(shape: shape, earned: earned) } } else { showingDetail = true } } label: {
             VStack(spacing: 6) {
                 StyledOutlineMedal(shape: shape, earned: earned, tint: collection.tint, size: size)
                 Text(item.name).font(.footnote.weight(.medium)).foregroundStyle(earned ? Theme.ink : Theme.slate)
@@ -132,12 +142,8 @@ private struct CollectionItemCell: View {
         .accessibilityHint("Double tap for details")
         .accessibilityAddTraits(.isButton)
         .sheet(isPresented: $showingDetail) {
-            BadgeDetailContent(title: item.name,
-                               status: earned ? "Visited \(item.earnedAt!.formatted(date: .long, time: .omitted))" : "Not visited yet",
-                               meaning: "Visit a place in \(item.name).") {
-                StyledOutlineMedal(shape: shape, earned: earned, tint: collection.tint, size: $0)
-            }
-            .presentationDetents([.medium]).presentationDragIndicator(.visible)
+            detail(shape: shape, earned: earned)
+            .presentationDetents([.fraction(0.8), .large]).presentationDragIndicator(.visible)
         }
     }
 }

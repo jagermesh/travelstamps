@@ -6,7 +6,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-AUTHOR = "Vadym Lavryk"
+AUTHOR = "Everymilestory.com"
 BY_SLUG = {  # slug -> catalog place ids (most specific places the story is about)
     "civenna-a-peaceful-corner-of-italys-lake-como": ["Q244433"],
     "on-the-road-to-edinburgh-whisky-castles-and-one-day-in-scotland": ["Q23436"],

@@ -4,6 +4,8 @@ import SwiftData
 /// The Progress tab (screen title "Progress"): segments Badges (the badges and collections; the default), Places (scope switcher and category rings), Stamps (the visa stamps of every
 /// visited place) and Activity (the journal).
 struct ProgressTabView: View {
+    /// The one sheet for every badge detail on this screen (see `BadgeDetailPresenter`).
+    @State private var badgeDetails = BadgeDetailPresenter()
     let catalog: Catalog
     let openExplore: () -> Void
     @Environment(AppSettings.self) private var settings
@@ -17,6 +19,8 @@ struct ProgressTabView: View {
     @State private var snapshot: AwardsSnapshot?
     @State private var stamps: [StampSection]?
     @State private var shareModels: ShareCardModels?
+    /// A badge offered first in the share window (opened from a badge sheet).
+    @State private var shareBadgeRequest: BadgeShareRequest?
     private enum Segment: String, CaseIterable { case awards = "Badges", progress = "Places", stamps = "Stamps", activity = "Activity" }
     @State private var segment: Segment = .awards
 
@@ -70,8 +74,20 @@ struct ProgressTabView: View {
             }
             }
         }
-        .sheet(item: Binding(get: { shareModels.map { ShareSheetItem(models: $0) } }, set: { if $0 == nil { shareModels = nil } })) {
-            ShareScreen(models: $0.models).appearanceChoice()
+        .badgeDetailHost(badgeDetails)
+        .environment(\.shareBadge) { request in
+            // The badge sheet closes first; the share window (the one of the share button, with the badge card first) opens after it left.
+            guard let snapshot else { return }
+            let models = ShareCardModels(snapshot: snapshot, visits: visits, catalog: catalog, home: home)
+            badgeDetails.current = nil
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(600))
+                shareBadgeRequest = request
+                shareModels = models
+            }
+        }
+        .sheet(item: Binding(get: { shareModels.map { ShareSheetItem(models: $0) } }, set: { if $0 == nil { shareModels = nil; shareBadgeRequest = nil } })) {
+            ShareScreen(models: $0.models, badge: shareBadgeRequest).appearanceChoice()
         }
         .task(id: input) {
             let catalog = catalog

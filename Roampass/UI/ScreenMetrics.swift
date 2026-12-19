@@ -14,6 +14,10 @@ enum ScreenMetrics {
     static let titleGap: CGFloat = 8
     /// Inner padding of a surface card.
     static let cardPadding: CGFloat = 16
+    /// Top and bottom inner padding of every surface card (a card of one row included): the one number for the air above the first and
+    /// below the last line of a card. Rows inside a card are as tall as their content; their 44 pt touch target is added with
+    /// `cardRowHitArea()` without growing the card.
+    static let cardVerticalPadding: CGFloat = cardPadding
     /// Corner radius of inline notices (check-in result card).
     static let noticeRadius: CGFloat = 14
     /// Corner radius of input controls (search field, scope button background).
@@ -34,10 +38,7 @@ extension View {
 struct SectionCard<Content: View>: View {
     var title: String? = nil
     /// Overrides the bottom padding when the last row carries its own air.
-    var bottomPadding: CGFloat = ScreenMetrics.cardPadding
-    /// True when the card holds exactly one 44 pt row (a link row or a picker row): the row's own height is the card height, with no
-    /// extra vertical padding (the card hugs a normal list row).
-    var singleRow = false
+    var bottomPadding: CGFloat = ScreenMetrics.cardVerticalPadding
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -51,14 +52,23 @@ struct SectionCard<Content: View>: View {
                 content
             }
             .foregroundStyle(Theme.ink)
-            .padding(.horizontal, ScreenMetrics.cardPadding).padding(.top, singleRow ? 0 : ScreenMetrics.cardPadding).padding(.bottom, singleRow ? 0 : bottomPadding)
+            .padding(.horizontal, ScreenMetrics.cardPadding).padding(.top, ScreenMetrics.cardVerticalPadding).padding(.bottom, bottomPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius, style: .continuous))
         }
     }
 }
 
-/// A navigation row inside a `SectionCard`: the label, a chevron, at least 44 pt tall.
+extension View {
+    /// Makes a row at least 44 pt tall for touches without making it, or the card around it, taller: the hit area reaches into the card's
+    /// vertical padding (a card row is as tall as its content; see `ScreenMetrics.cardVerticalPadding`).
+    func cardRowHitArea(contentHeight: CGFloat = 22) -> some View {
+        let extra = max(0, (44 - contentHeight) / 2)
+        return padding(.vertical, extra).contentShape(Rectangle()).padding(.vertical, -extra)
+    }
+}
+
+/// A navigation row inside a `SectionCard`: the label, a chevron; as tall as its content, with a 44 pt touch target.
 struct CardLinkRow<Label: View, Destination: View>: View {
     @ViewBuilder let destination: Destination
     @ViewBuilder let label: Label
@@ -69,7 +79,7 @@ struct CardLinkRow<Label: View, Destination: View>: View {
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate).accessibilityHidden(true)
             }
-            .frame(minHeight: 44).contentShape(Rectangle())
+            .cardRowHitArea()
         }
         .buttonStyle(.plain)
     }

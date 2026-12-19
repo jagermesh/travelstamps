@@ -340,9 +340,9 @@ private struct OnboardingBadgesPicture: View {
         FitScaled(nominal: CGSize(width: 330, height: 480), margin: 18) {
             VStack(spacing: 18) {
                 LazyVGrid(columns: columns, spacing: 8) {
-                    RingCell(progress: GroupProgress(group: .lighthouses, visited: 4, total: 10))
-                    RingCell(progress: GroupProgress(group: .castles, visited: 7, total: 10))
-                    RingCell(progress: GroupProgress(group: .mountains, visited: 2, total: 10))
+                    RingCell(progress: GroupProgress(group: .lighthouses, visited: 4, total: 10), small: true)
+                    RingCell(progress: GroupProgress(group: .castles, visited: 7, total: 10), small: true)
+                    RingCell(progress: GroupProgress(group: .mountains, visited: 2, total: 10), small: true)
                 }
                 Divider()
                 LazyVGrid(columns: columns, spacing: 16) {

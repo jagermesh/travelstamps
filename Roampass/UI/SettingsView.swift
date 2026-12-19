@@ -86,9 +86,8 @@ struct SettingsView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: ScreenMetrics.sectionSpacing) {
-                        // Always a single-row card: the row's own height is the card height. The thank-you line sits inside the row
-                        // under the title (tight, like a list row subtitle) instead of below a 44 pt row, which doubled the top padding.
-                        SectionCard(singleRow: true) {
+                        // The thank-you line sits inside the row under the title (tight, like a list row subtitle).
+                        SectionCard {
                             CardLinkRow { TipJarView() } label: {
                                 VStack(alignment: .leading, spacing: 2) {
                                     // Outline in the accent colour until the first tip; a filled violet heart for good afterwards.
@@ -104,7 +103,6 @@ struct SettingsView: View {
                                             .multilineTextAlignment(.leading)
                                     }
                                 }
-                                .padding(.vertical, tipLedger.isSupporter ? 6 : 0)
                             }
                         }
                         SectionCard(title: "Appearance") {
@@ -118,7 +116,7 @@ struct SettingsView: View {
                             .accessibilityHint("Auto follows the system setting")
                         }
                         SectionCard(title: "Badge style") { BadgeStylePicker() }
-                        SectionCard(title: "Home country", singleRow: true) {
+                        SectionCard(title: "Home country") {
                             // The section title says what it is; the row shows only the value (flag and country name).
                             Picker("Home country", selection: Binding(
                                 get: { settings.homeCountry(in: catalog) },
@@ -127,7 +125,7 @@ struct SettingsView: View {
                                     Text("\(Flag.emoji(c.countryCode)) \(c.name)").tag(c.countryCode)
                                 }
                             }
-                            .pickerStyle(.menu).labelsHidden().frame(minHeight: 44, alignment: .leading)
+                            .pickerStyle(.menu).labelsHidden()
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .accessibilityLabel("Home country")
                         }
@@ -164,17 +162,17 @@ struct SettingsView: View {
                         }
                         .id("interests")
                         SectionCard(title: "iCloud") { iCloudRows }
-                        SectionCard(title: "Roampass Pro", singleRow: true) {
+                        SectionCard(title: "Roampass Pro") {
                             CardLinkRow { ProPreviewView() } label: { Text("About Roampass Pro") }
                         }
-                        SectionCard(singleRow: true) {
+                        SectionCard {
                             Button { router.showsOnboarding = true } label: {
                                 HStack {
                                     Text("Welcome tour")
                                     Spacer(minLength: 8)
                                     Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.slate).accessibilityHidden(true)
                                 }
-                                .frame(minHeight: 44).contentShape(Rectangle())
+                                .cardRowHitArea()
                             }
                             .buttonStyle(.plain)
                         }
@@ -186,7 +184,7 @@ struct SettingsView: View {
                                 .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
                         }
                         // The last card: keep it at the bottom.
-                        SectionCard(singleRow: true) {
+                        SectionCard {
                             CardLinkRow { SourcesView() } label: { Text("Sources and licenses") }
                         }
                     }
@@ -220,8 +218,12 @@ struct BadgeStylePicker: View {
     private static let sample = Award(id: "places.25", series: .places, earnedAt: Date(timeIntervalSince1970: 0),
                                       progress: .init(current: 25, target: 25))
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        HStack(alignment: .top, spacing: 4) {
+        // Accessibility sizes: two per row so a label never breaks inside a word.
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 4, alignment: .top), count: dynamicTypeSize >= .accessibility1 ? 2 : 4)
+        LazyVGrid(columns: columns, alignment: .center, spacing: 12) {
             ForEach(BadgeStyle.allCases, id: \.self) { style in
                 let selected = settings.badgeStyle == style
                 Button { settings.setBadgeStyle(style) } label: {
@@ -231,7 +233,7 @@ struct BadgeStylePicker: View {
                             .background(Circle().strokeBorder(selected ? Theme.accent : Color.clear, lineWidth: 2).padding(-2))
                         Text(style.label).font(.caption.weight(selected ? .bold : .regular))
                             .foregroundStyle(selected ? Theme.ink : Theme.slate)
-                            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                            .multilineTextAlignment(.center).lineLimit(1).minimumScaleFactor(0.7)
                     }
                     .frame(maxWidth: .infinity).contentShape(Rectangle())
                 }

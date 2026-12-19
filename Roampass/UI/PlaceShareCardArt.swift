@@ -28,6 +28,9 @@ struct PlaceShareCard {
     /// Optional quiet facts such as "National Park" or "UNESCO World Heritage"; only fields that exist.
     var facts: [String] = []
     var picture: UIImage?
+    /// The part of the picture that matters (unit coordinates, origin top-left), from `PictureFocus`; the card's picture crop keeps it in view
+    /// when the card's frame is wider or narrower than the picture. Nil: centre crop.
+    var pictureFocus: CGRect? = nil
     var fallbackTint: Color
     /// Optional, for example "Visited June 2022". Default nil: the card carries no date.
     var visitedLine: String? = nil
@@ -83,7 +86,7 @@ struct PlaceShareCardView: View {
     private var picture: some View {
         ZStack {
             if let img = card.picture {
-                Image(uiImage: img).resizable().aspectRatio(contentMode: .fill)
+                focusedPicture(img)
             } else {
                 card.fallbackTint.opacity(0.35)
             }
@@ -93,6 +96,17 @@ struct PlaceShareCardView: View {
         .frame(width: Self.size.width, height: pictureHeight)
         .clipped()
         .overlay(alignment: .bottom) { Rectangle().fill(ink.opacity(0.35)).frame(height: 2) }
+    }
+
+    /// The picture filling the picture frame; the crop window is placed over the picture's focus rectangle instead of always the centre, so a
+    /// tall subject (a summit near the top edge) is not cut off.
+    private func focusedPicture(_ img: UIImage) -> some View {
+        let frame = CGSize(width: Self.size.width, height: pictureHeight)
+        let crop = PictureFocus.crop(imageSize: img.size, frame: frame, focus: card.pictureFocus)
+        return Image(uiImage: img).resizable()
+            .frame(width: crop.size.width, height: crop.size.height)
+            .offset(x: -crop.origin.x, y: -crop.origin.y)
+            .frame(width: frame.width, height: frame.height, alignment: .topLeading)
     }
 
     private var sash: some View {

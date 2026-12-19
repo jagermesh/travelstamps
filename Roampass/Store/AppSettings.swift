@@ -71,9 +71,23 @@ final class AppSettings {
             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
-                if let value = KeyValueMirror.string(forKey: Self.homeKey) { self?.storedHome = value }
-                if let value = KeyValueMirror.string(forKey: Self.groupsKey) { self?.enabledGroups = Self.parse(value) }
-                if let value = KeyValueMirror.string(forKey: BadgeStyle.storageKey) { self?.badgeStyle = BadgeStyle(stored: value) }
+                // Assign only a value that really differs: an equal re-assignment still invalidates every observer.
+                guard let self else { return }
+                if let value = KeyValueMirror.string(forKey: Self.homeKey), value != self.storedHome {
+                    ExploreLog.logger.notice("settings changed externally: home")
+                    self.storedHome = value
+                }
+                if let value = KeyValueMirror.string(forKey: Self.groupsKey) {
+                    let groups = Self.parse(value)
+                    if groups != self.enabledGroups {
+                        ExploreLog.logger.notice("settings changed externally: groups")
+                        self.enabledGroups = groups
+                    }
+                }
+                if let value = KeyValueMirror.string(forKey: BadgeStyle.storageKey) {
+                    let style = BadgeStyle(stored: value)
+                    if style != self.badgeStyle { self.badgeStyle = style }
+                }
             }
         }
     }

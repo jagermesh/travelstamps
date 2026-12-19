@@ -130,6 +130,8 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
     let region: String?
     /// All first-level regions of a place spanning several; empty when absent (JSON key `regions`).
     let regions: [String]
+    /// The city the place lies in (JSON key `city`, trimmed; nil when absent, null, blank or not a string).
+    let city: String?
     /// Region name -> uppercased ISO country code (JSON `regionCountries`); empty when absent, partial or malformed.
     let regionCountries: [String: String]
     /// The old featured flag (JSON `feat`; absent = true). Kept for reference and legacy catalogs.
@@ -167,7 +169,8 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
          regions: [String] = [], isFeatured: Bool = true, interest: Interest? = nil, interests: [Interest] = [],
          regionCountries: [String: String] = [:], opinions: PlaceOpinions = PlaceOpinions(),
          aiFeatured: Bool? = nil, aiRating: Double? = nil, aiConfidence: Double? = nil, needsReview: Bool = false,
-         countryOnly: Bool = false, films: [String] = [], filmYears: [Int] = []) {
+         countryOnly: Bool = false, films: [String] = [], filmYears: [Int] = [], city: String? = nil) {
+        self.city = Place.cleanCity(city)
         self.countryOnly = countryOnly
         let cleaned = Place.cleanFilms(films.map { Optional($0) }, years: filmYears)
         self.films = cleaned.titles
@@ -195,7 +198,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, countryCodes, kind, subtype, biome, latitude, longitude, retired, region, regions, regionCountries
+        case id, name, countryCodes, kind, subtype, biome, latitude, longitude, retired, region, regions, regionCountries, city
         case oldFeatured = "feat"
         case aiFeatured = "ai_featured", aiRating = "ai_rating", aiConfidence = "ai_confidence", needsReview = "ai_review"
         case interest, interests, countryOnly, films, filmYears
@@ -216,6 +219,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         retired = try c.decodeIfPresent(Bool.self, forKey: .retired) ?? false
         region = try c.decodeIfPresent(String.self, forKey: .region)
         regions = try c.decodeIfPresent([String].self, forKey: .regions) ?? []
+        city = Place.cleanCity((try? c.decodeIfPresent(String.self, forKey: .city)) ?? nil)
         regionCountries = (((try? c.decodeIfPresent([String: String].self, forKey: .regionCountries)) ?? nil) ?? [:])
             .mapValues { $0.uppercased() }
         oldFeatured = try c.decodeIfPresent(Bool.self, forKey: .oldFeatured) ?? true
@@ -291,6 +295,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         try c.encode(retired, forKey: .retired)
         try c.encodeIfPresent(region, forKey: .region)
         if !regions.isEmpty { try c.encode(regions, forKey: .regions) }
+        try c.encodeIfPresent(city, forKey: .city)
         if !regionCountries.isEmpty { try c.encode(regionCountries, forKey: .regionCountries) }
         try c.encode(popularity, forKey: .popularity)
         if !oldFeatured { try c.encode(false, forKey: .oldFeatured) }
@@ -303,6 +308,11 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         if countryOnly { try c.encode(true, forKey: .countryOnly) }
         if !films.isEmpty { try c.encode(films, forKey: .films) }
         if filmYears.contains(where: { $0 > 0 }) { try c.encode(filmYears, forKey: .filmYears) }
+    }
+
+    private static func cleanCity(_ raw: String?) -> String? {
+        guard let t = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty else { return nil }
+        return t
     }
 
     /// A string array element that decodes to nil for anything that is not a string.

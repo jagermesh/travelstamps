@@ -9,11 +9,12 @@ enum PostcardPlateSampler {
     nonisolated(unsafe) private static var cache: [String: PostcardPalette] = [:]
 
     /// The palette for a picture file; cached per file, computed on the caller's thread (call it off the main thread).
-    static func palette(for url: URL, image: CGImage) -> PostcardPalette {
-        let key = url.path
+    static func palette(for url: URL, image: CGImage, corner: PostcardCorner = .topRight) -> PostcardPalette {
+        let key = "\(url.path)#\(corner.rawValue)"
         lock.lock(); let hit = cache[key]; lock.unlock()
         if let hit { return hit }
-        let p = PostcardPalette.choose(stats(of: image))
+        let origin = corner.sampleOrigin
+        let p = PostcardPalette.choose(stats(of: image, x: origin.x, y: origin.y))
         lock.lock(); cache[key] = p; lock.unlock()
         return p
     }

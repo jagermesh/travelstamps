@@ -44,7 +44,7 @@ struct AwardsContent: View {
     }
 
     private var columns: [GridItem] {
-        Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: dynamicTypeSize >= .accessibility1 ? 2 : 3)
+        Array(repeating: GridItem(.flexible(), spacing: 6, alignment: .top), count: dynamicTypeSize >= .accessibility1 ? 2 : 3)
     }
 
     /// One flat grid: earned medals first (series order, date order within a series), the dashed next medals last.
@@ -64,7 +64,7 @@ struct AwardsContent: View {
                         ForEach(medals) { MedalCell(award: $0).id($0.id) }
                     }
                 }
-                .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 10).padding(.vertical, 16).frame(maxWidth: .infinity, alignment: .leading)
                 .background(Theme.surface, in: RoundedRectangle(cornerRadius: ScreenMetrics.cardRadius))
                 if !archived.isEmpty {
                     // Medals superseded by a higher one of the same series, newest first. Nothing is removed: the Activity
@@ -176,7 +176,7 @@ struct ProgressCollectionsContent: View {
     }
 
     private var columns: [GridItem] {
-        Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: dynamicTypeSize >= .accessibility1 ? 2 : 3)
+        Array(repeating: GridItem(.flexible(), spacing: 6, alignment: .top), count: dynamicTypeSize >= .accessibility1 ? 2 : 3)
     }
 
 }
@@ -235,17 +235,57 @@ struct MedalArt: View {
     }
 }
 
+/// Shows every badge detail (a ladder badge, a collection item) in ONE sheet owned by the Progress screen, one at a time. Each cell used to
+/// own its own sheet; opening the next badge while the previous sheet was still dismissing (a tap on the dimmed area, then a badge) presented
+/// the new sheet without its medium detent, so it covered the whole screen. A request that arrives while a sheet is up or leaving waits for
+/// `onDismiss` and is presented right after.
+@MainActor @Observable
+final class BadgeDetailPresenter {
+    struct Request: Identifiable {
+        let id: String
+        let content: AnyView
+    }
+    var current: Request?
+    private var pending: Request?
+    private var busy = false
+
+    func show(id: String, @ViewBuilder _ content: () -> some View) {
+        let request = Request(id: id, content: AnyView(content()))
+        if busy { pending = request } else { busy = true; current = request }
+    }
+
+    func didDismiss() {
+        busy = false
+        guard let next = pending else { return }
+        pending = nil
+        // One run-loop turn after the dismissal finished.
+        DispatchQueue.main.async { [self] in busy = true; current = next }
+    }
+}
+
+extension View {
+    /// The one badge-detail sheet of a screen; `MedalCell` and the collection items present through it (see `BadgeDetailPresenter`).
+    func badgeDetailHost(_ presenter: BadgeDetailPresenter) -> some View {
+        @Bindable var presenter = presenter
+        return environment(presenter)
+            .sheet(item: $presenter.current, onDismiss: { presenter.didDismiss() }) { request in
+                request.content.presentationDetents([.fraction(0.8), .large]).presentationDragIndicator(.visible)
+            }
+    }
+}
+
 struct MedalCell: View {
     let award: Award
+    @Environment(BadgeDetailPresenter.self) private var presenter: BadgeDetailPresenter?
     @State private var showingDetail = false
-    @ScaledMetric(relativeTo: .body) private var scaledSize: CGFloat = 56
-    /// The ring grows with Dynamic Type only up to 80 pt so the grid stays compact.
-    private var size: CGFloat { min(scaledSize, 80) }
+    @ScaledMetric(relativeTo: .body) private var scaledSize: CGFloat = 88
+    /// The medal fills most of its 3-column cell (about 105 pt); it grows with Dynamic Type only up to 104 pt (2 columns from accessibility sizes).
+    private var size: CGFloat { min(scaledSize, 104) }
 
     var body: some View {
         let earned = award.earnedAt != nil
         let detail = award.earnedAt.map(dateText) ?? "\(award.progress.current) of \(award.progress.target)"
-        Button { showingDetail = true } label: {
+        Button { if let presenter { presenter.show(id: award.id) { AwardDetailSheet(award: award) } } else { showingDetail = true } } label: {
             VStack(spacing: 6) {
                 MedalArt(award: award, size: size)
                 Text(award.title).font(.footnote.weight(.medium)).foregroundStyle(earned ? Theme.ink : Theme.slate)
@@ -259,7 +299,7 @@ struct MedalCell: View {
         .accessibilityLabel(earned ? "\(award.title) badge, earned \(detail)" : "\(award.title) badge, \(detail)")
         .accessibilityHint("Double tap for details")
         .accessibilityAddTraits(.isButton)
-        .sheet(isPresented: $showingDetail) { AwardDetailSheet(award: award).presentationDetents([.medium]).presentationDragIndicator(.visible) }
+        .sheet(isPresented: $showingDetail) { AwardDetailSheet(award: award).presentationDetents([.fraction(0.8), .large]).presentationDragIndicator(.visible) }
     }
 }
 
@@ -270,30 +310,57 @@ struct AwardDetailSheet: View {
     var body: some View {
         let status = award.earnedAt.map { "Earned \($0.formatted(date: .long, time: .omitted))" }
             ?? "\(award.progress.current) of \(award.progress.target)"
-        BadgeDetailContent(title: award.title, status: status, meaning: award.meaning) { MedalArt(award: award, size: $0) }
+        BadgeDetailContent(title: award.title, status: status, meaning: award.meaning, shareable: award.earnedAt != nil) { MedalArt(award: award, size: $0) }
     }
 }
 
-/// The layout shared by every badge detail sheet; `art` draws the medal at the given size (up to 180 pt).
+/// One earned badge to offer first in the Progress share window (title, status line and a medal drawer).
+struct BadgeShareRequest {
+    let title: String
+    let status: String
+    let art: (CGFloat) -> AnyView
+}
+
+private struct ShareBadgeKey: EnvironmentKey { static let defaultValue: ((BadgeShareRequest) -> Void)? = nil }
+
+extension EnvironmentValues {
+    /// Set by the Progress screen: opens its share window with the badge as the first card (it closes the badge sheet first).
+    var shareBadge: ((BadgeShareRequest) -> Void)? {
+        get { self[ShareBadgeKey.self] }
+        set { self[ShareBadgeKey.self] = newValue }
+    }
+}
+
+/// The layout shared by every badge detail sheet; `art` draws the medal at the given size (up to 270 pt). An earned badge can be shared.
 struct BadgeDetailContent<Art: View>: View {
     let title: String
     let status: String
     let meaning: String
+    var shareable = false
     @ViewBuilder let art: (CGFloat) -> Art
-    @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 120
+    @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 180
+    @Environment(\.shareBadge) private var shareBadge
 
     var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                art(min(size, 180)).accessibilityHidden(true).padding(.top, 8)
+                art(min(size, 270)).accessibilityHidden(true).padding(.top, 8)
                 Text(title).font(Theme.rounded(.title2, weight: .bold)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                 Text(status).font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(Theme.slate).monospacedDigit()
                 Text(meaning).font(Theme.rounded(.body)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
+                if shareable, shareBadge != nil {
+                    Button { shareBadge?(BadgeShareRequest(title: title, status: status, art: { AnyView(art($0)) })) } label: {
+                        Label("Share", systemImage: "square.and.arrow.up").font(Theme.rounded(.body, weight: .semibold))
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.bordered).tint(Theme.accent).padding(.top, 8)
+                    .accessibilityHint("Shares an image of this badge")
+                }
             }
             .frame(maxWidth: .infinity).padding(ScreenTitle.horizontalPadding).padding(.top, 8)
-            .accessibilityElement(children: .combine)
+            .accessibilityElement(children: shareable ? .contain : .combine)
         }
         .background(Theme.canvas)
     }
