@@ -6,6 +6,7 @@ Text is the article intro (CC BY-SA 4.0, attributed with the article URL) cut by
 Existing records are never modified. Usage: python3 Scripts/fill_details.py [--dry]"""
 import json, math, sys, urllib.parse
 import build_details as bd
+import details_blocklist
 import details_store
 
 CAT = json.load(open(bd.CATALOG, encoding="utf-8"))["places"]
@@ -91,6 +92,7 @@ def main():
     if dry:
         return
     DET["details"].update(new)
+    details_blocklist.apply(DET["details"])
     details_store.save(DET["details"])
 
 if __name__ == "__main__":

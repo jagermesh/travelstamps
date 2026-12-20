@@ -124,6 +124,8 @@ private struct ShareCardFrame<Content: View>: View {
     var headline2: String? = nil
     /// Story only: header moved up into the top 250 pt zone (eyebrow centre y = 170, headline from y = 210) to give the content more room.
     var compactHeader: Bool = false
+    /// Feed badge card: the content is centred on the card itself (the paper's watermark globe and rosette are centred there), not in the free space between header and footer.
+    var centreOnCard: Bool = false
     @ViewBuilder let content: Content
 
     private var tone: PassportPaperTone { style == .dark ? .midnightBlue : .cream }
@@ -132,6 +134,7 @@ private struct ShareCardFrame<Content: View>: View {
     var body: some View {
         ZStack {
             PassportPaper(tone: tone)
+            if centreOnCard { content }
             // Feed: ON the top band (mid-line y = 102.6). Story: inside the safe area, centre at y = 302 (the band stays empty).
             ShareCardBandText(text: eyebrow.uppercased(), dark: style == .dark, size: format.isStory ? 30 : 26, tracking: 0.3, demiBold: true)
                 .frame(maxHeight: .infinity, alignment: .top).padding(.top, format.isStory ? (compactHeader ? 150 : 282) : ShareCardBandText.midInset - 20)
@@ -147,7 +150,7 @@ private struct ShareCardFrame<Content: View>: View {
                 }
                 .padding(.top, format.isStory ? (compactHeader ? 210 : 352) : 140)
                 Rectangle().fill(ink.opacity(0.25)).frame(width: 120, height: 2).padding(.top, 30)
-                content.frame(maxWidth: .infinity, maxHeight: .infinity)
+                if centreOnCard { Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity) } else { content.frame(maxWidth: .infinity, maxHeight: .infinity) }
                 ShareCardFooter(dark: style == .dark, format: format)
             }
             .padding(.horizontal, format.isStory && compactHeader ? 90 : ShareCardLayout.margin)
@@ -572,7 +575,7 @@ struct ShareCardBadgeView<Art: View>: View {
     var format: ShareCardFormat = .feed4x5
 
     var body: some View {
-        ShareCardFrame(style: .light, format: format, eyebrow: "I earned a badge", headline: title, subline: status) {
+        ShareCardFrame(style: .light, format: format, eyebrow: "I earned a badge", headline: title, subline: status, centreOnCard: !format.isStory) {
             art(format.isStory ? 720 : 640)
         }
     }

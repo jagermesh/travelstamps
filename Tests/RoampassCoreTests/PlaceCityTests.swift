@@ -2,11 +2,6 @@ import Testing
 import Foundation
 @testable import RoampassCore
 
-// Expected new Core API (does not exist yet):
-//   Place.city: String?                                   (JSON key `city`; trimmed, nil when absent/blank/non-string)
-//   Place.init(..., city: String? = nil, ...)             (new defaulted parameter)
-//   Place.locationLine(in catalog: Catalog, home: String) -> String   (moved from UI/Theme.swift into Core)
-
 /// The optional `city` field and the one-line location "City, Region, Country".
 struct PlaceCityTests {
     private func json(name: String = "Art Institute of Chicago", subtype: String = "museum", codes: [String] = ["US"],
@@ -158,5 +153,51 @@ struct PlaceCityTests {
         let j = "{\"id\":\"wd:9\",\"name\":\"Kremlin Museum\",\"countryCodes\":[\"US\"],\"kind\":\"landmark\",\"subtype\":\"museum\","
             + "\"biome\":\"city\",\"latitude\":1,\"longitude\":1,\"countryOnly\":true,\"region\":\"Illinois\"}"
         #expect(try line(j) == "Illinois, United States")
+    }
+
+    // MARK: Further cases
+
+    @Test func countryOnlyPlaceWithACityShowsTheCity() throws {
+        let j = "{\"id\":\"wd:9\",\"name\":\"Kremlin Museum\",\"countryCodes\":[\"US\"],\"kind\":\"landmark\",\"subtype\":\"museum\","
+            + "\"biome\":\"city\",\"latitude\":1,\"longitude\":1,\"countryOnly\":true,\"region\":\"Illinois\",\"city\":\"Chicago\"}"
+        #expect(try line(j) == "Chicago, Illinois, United States")
+    }
+
+    @Test func cityEqualToCountryIgnoresDiacritics() throws {
+        // Country name "Switzerland" has no accent; use a place whose city differs from the country only by case/diacritics.
+        #expect(try line(json(name: "Gardens", codes: ["SG"], region: nil, city: .some("Síngapore"))) == "Singapore")
+        #expect(try line(json(name: "Gardens", codes: ["SG"], region: nil, city: .some("SINGAPORE"))) == "Singapore")
+    }
+
+    @Test func homeOutsideThePlaceCountriesUsesThePrimaryCountryWithTheCity() throws {
+        // Home SG is not among the place's countries: primary country (first code) is used, with its region and the city.
+        #expect(try line(json(), home: "SG") == "Chicago, Illinois, United States")
+        #expect(try line(json(name: "Louvre", codes: ["FR"], region: nil, city: .some("Paris")), home: "SG") == "Paris, France")
+    }
+
+    @Test func innerWhitespaceInTheCityIsKept() throws {
+        #expect(try place(json(city: .some("New  York"))).city == "New  York")
+        #expect(try line(json(city: .some("  Salt Lake City "))) == "Salt Lake City, Illinois, United States")
+    }
+
+    @Test func aTrailingCommaInTheCityIsNotStripped() throws {
+        // Implementation: only whitespace is trimmed; punctuation is data and is shown as it is.
+        #expect(try place(json(city: .some("Chicago,"))).city == "Chicago,")
+        #expect(try line(json(city: .some("Chicago,"))) == "Chicago,, Illinois, United States")
+    }
+
+    @Test func multiRegionPlaceWithHomeCanadaShowsTheCanadianRegionWithTheCity() throws {
+        let j = json(name: "Falls View", subtype: "waterfall", codes: ["US", "CA"], region: "New York",
+                     city: .some("Niagara Falls"), regions: ["New York", "Ontario"],
+                     mapping: "{\"New York\":\"US\",\"Ontario\":\"CA\"}")
+        let profiles = self.profiles + ["{\"countryCode\":\"CA\",\"name\":\"Canada\",\"regionalLabel\":\"Parks\",\"hasNationalParks\":true}"]
+        let cat = try TestFixtures.catalog(places: [j], profiles: profiles)
+        let p = try #require(cat.places.first)
+        #expect(p.locationLine(in: cat, home: "CA") == "Niagara Falls, Ontario, Canada")
+    }
+
+    @Test func aCityThatIsOnlyASubstringOfTheNameStaysShown() throws {
+        #expect(try line(json(name: "Chicago Art Institute", city: .some("Chicago"))) == "Chicago, Illinois, United States")
+        #expect(try line(json(name: "Art Institute of Chicago", city: .some("Chicago"))) == "Chicago, Illinois, United States")
     }
 }

@@ -23,9 +23,26 @@ import Testing
         #expect(BadgeStyle.allCases.map(\.label) == ["Classic", "Enamel", "Postcard", "Field Patch"])
     }
 
-    @Test func theDefaultIsClassic() {
-        #expect(BadgeStyle.default == .classic)
-        #expect(BadgeStyle(stored: nil) == .classic)
+    // Owner decision 2026-12-19: no stored choice means Enamel; a stored choice (even "classic") is kept.
+    @Test func theDefaultIsEnamel() {
+        #expect(BadgeStyle.default == .enamel)
+        #expect(BadgeStyle(stored: nil) == .enamel)
+    }
+
+    @Test func theDefaultStyleHasACompleteFaceSetInTheBundledRegistry() throws {
+        let r = BadgeStyleRegistry(data: try realData())
+        #expect(BadgeStyle.default != .classic)
+        #expect(r.styles.contains(BadgeStyle.default))
+        #expect(r.assetKeys(for: BadgeStyle.default).count == 32)
+    }
+
+    @Test func anExplicitClassicChoiceStaysClassic() {
+        #expect(BadgeStyle(stored: "classic") == .classic)
+    }
+
+    @Test(arguments: [("enamel", BadgeStyle.enamel), ("postcard", .postcard), ("fieldpatch", .fieldpatch), ("classic", .classic)])
+    func aStoredChoiceIsKeptAsStored(_ pair: (String, BadgeStyle)) {
+        #expect(BadgeStyle(stored: pair.0) == pair.1)
     }
 
     @Test(arguments: BadgeStyle.allCases)
@@ -34,8 +51,8 @@ import Testing
     }
 
     @Test(arguments: ["", " ", "Enamel", "ENAMEL", "enamel ", " enamel", "field patch", "field_patch", "fieldPatch", "vintage", "0", "1", "classic\n", "null"])
-    func anUnknownStoredValueGivesClassic(_ raw: String) {
-        #expect(BadgeStyle(stored: raw) == .classic, "stored '\(raw)'")
+    func anUnknownStoredValueGivesTheDefaultEnamel(_ raw: String) {
+        #expect(BadgeStyle(stored: raw) == .enamel, "stored '\(raw)'")
     }
 
     @Test func theStorageKeyIsStableAndDoesNotCollideWithTheOtherSettings() {
@@ -65,8 +82,10 @@ import Testing
     @Test func anAssetCarriesItsFileHashAndSize() throws {
         let r = BadgeStyleRegistry(data: try realData())
         let a = try #require(r.asset("places", style: .enamel))
-        #expect(a == BadgeAsset(key: "places", file: "enamel/places.png",
-                                sha256: "c0ef19b4c0c4bdea42394b97c0b7d4a32e0f519a7625def248ffdafdfe3aad52", bytes: 332_083))
+        // Shape only: the hash and size change whenever the artwork is redrawn.
+        #expect(a.key == "places" && a.file == "enamel/places.png")
+        #expect(a.sha256.count == 64 && a.sha256.allSatisfy { $0.isHexDigit && !$0.isUppercase }, "sha256: \(a.sha256)")
+        #expect(a.bytes > 0)
         #expect(r.asset("places", style: .classic) == nil)
         #expect(r.asset("nope", style: .enamel) == nil)
     }

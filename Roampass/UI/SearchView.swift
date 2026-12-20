@@ -5,22 +5,26 @@ import os
 /// Local-only diagnostics of the Explore lists (Console.app / `log stream`, subsystem com.jagermesh.roampass, category explore).
 /// Says which rebuild point fired and why; never place names or visits, only counts and the names of the changed inputs.
 ///
-/// Every line is `.notice`: visible and persisted on a device without enabling Info/Debug logging. Lines are event based (a task or
-/// change firing, a mark, a row-count change); there is no per-frame logging (the scroll-jump line is rate limited).
+/// Temporary: it stays in Release builds only until the Explore list jump is confirmed fixed; then default the switch off or remove it
+/// (docs/architecture.md). Switch: UserDefaults / launch argument `-exploreLog NO` (default on). All state is main-actor; events are
+/// logged as `.notice` (visible on a device without enabling Info logging); there is no per-frame logging.
+@MainActor
 enum ExploreLog {
-    static let logger = Logger(subsystem: "com.jagermesh.roampass", category: "explore")
-    /// Row counts of the lists on screen, kept by the list views: "popular" (visible set), "category", "more".
-    nonisolated(unsafe) static var rows: [String: Int] = [:]
-    nonisolated(unsafe) private static var lastJump = Date.distantPast
-    nonisolated(unsafe) private static var lastMark = Date.distantPast
+    nonisolated static let logger = Logger(subsystem: "com.jagermesh.roampass", category: "explore")
+    static let enabled: Bool = UserDefaults.standard.object(forKey: "exploreLog") as? Bool ?? true
+    /// Row counts of the lists on screen, kept by the list views from `onChange`: "popular" (visible set), "category", "more".
+    static var rows: [String: Int] = [:]
+    private static var lastJump = Date.distantPast
+    private static var lastMark = Date.distantPast
 
     /// The last event line and when it was written: a jump line says what happened just before it.
-    nonisolated(unsafe) private static var lastEvent = ""
-    nonisolated(unsafe) private static var lastEventAt = Date.distantPast
+    private static var lastEvent = ""
+    private static var lastEventAt = Date.distantPast
     /// The height of the scrolled content at the last report (a change right before a jump says the rows were re-measured).
-    nonisolated(unsafe) static var contentHeight: CGFloat = 0
+    static var contentHeight: CGFloat = 0
 
     static func note(_ text: String) {
+        guard enabled else { return }
         if !text.hasPrefix("scroll offset") { lastEvent = text; lastEventAt = Date() }
         logger.notice("\(text, privacy: .public)")
     }
@@ -35,21 +39,25 @@ enum ExploreLog {
     }
 
     /// The offset the list shows now, and the offset at the last mark (nil outside the 1 s that follow a mark).
-    nonisolated(unsafe) static var currentOffset: CGFloat = 0
-    nonisolated(unsafe) static var markOffset: CGFloat?
+    static var currentOffset: CGFloat = 0
+    static var markOffset: CGFloat?
 
     /// Called when a place is marked from a list: remembers where the list was.
     static func noteMark() { lastMark = Date(); markOffset = currentOffset }
 
-    /// Reports an offset change. Returns the offset to restore when the list jumped right after a mark (the card that was marked
-    /// grew by its stamp and SwiftUI re-estimated the lazy rows: the owner saw the list move by about 1500 pt), else nil.
-    /// A fling moves the offset by several hundred points between two reports, so away from a mark only a very large step is logged.
+    /// True within one second after a mark.
+    static var justMarked: Bool { Date().timeIntervalSince(lastMark) < 1 }
+
+    /// Reports an offset change. Returns the offset to restore when the list jumped right after a mark and the content height changed
+    /// too (the card that was marked changed size and SwiftUI re-estimated the lazy rows: the owner saw the list move by about 1500 pt),
+    /// else nil. A fling moves the offset by several hundred points between two reports and leaves the content height alone, so a fast
+    /// scroll right after a mark is not undone. Away from a mark only a very large step is logged.
     static func offsetChanged(from old: CGFloat, to new: CGFloat, contentHeight height: CGFloat) -> CGFloat? {
         let heightBefore = contentHeight
         contentHeight = height
         currentOffset = new
         let sinceMark = Date().timeIntervalSince(lastMark)
-        if sinceMark < 1, let base = markOffset, abs(new - old) > 400, abs(new - base) > 400 {
+        if sinceMark < 1, let base = markOffset, abs(new - old) > 400, abs(new - base) > 400, abs(height - heightBefore) > 1 {
             note("scroll offset jumped \(Int(old)) -> \(Int(new)) after a mark; restored to \(Int(base)); content height \(Int(heightBefore)) -> \(Int(height)); \(context())")
             return base
         }
@@ -75,6 +83,7 @@ private struct ScrollReport: Equatable { let offset: CGFloat; let height: CGFloa
 @available(iOS 18.0, *)
 private struct ScrollAnchor: ViewModifier {
     @State private var position = ScrollPosition()
+    @State private var resetTask: Task<Void, Never>?
 
     func body(content: Content) -> some View {
         content
@@ -86,7 +95,11 @@ private struct ScrollAnchor: ViewModifier {
                     var transaction = Transaction(); transaction.disablesAnimations = true
                     withTransaction(transaction) { position.scrollTo(y: base) }
                     // Forget the target afterwards, so it is never applied a second time by a later layout pass.
-                    Task { @MainActor in try? await Task.sleep(for: .milliseconds(400)); position = ScrollPosition() }
+                    resetTask?.cancel()
+                    resetTask = Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(400))
+                        if !Task.isCancelled { position = ScrollPosition() }
+                    }
                 }
             }
     }
@@ -196,18 +209,23 @@ struct SearchView: View {
                     try? await Task.sleep(for: .milliseconds(250))
                     if Task.isCancelled { return }
                     let (catalog, q) = (catalog, request)
-                    let merged = await Task.detached(priority: .userInitiated) { () -> [Place] in
+                    let (merged, mergedPicks) = await Task.detached(priority: .userInitiated) { () -> ([Place], [String: GenericArtChoice]) in
                         var seen = Set<String>(), all: [Place] = []
                         for g in groups {
                             for p in catalog.places(in: q.scope, homeCountry: q.home, group: g, query: q.text, featuredOnly: false,
                                                     interests: q.interests, hiddenBase: q.hiddenBase) where seen.insert(p.id).inserted { all.append(p) }
                         }
-                        return all.sorted { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
+                        let sorted = all.sorted { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
+                        return (sorted, BundledPlaceArt.computeListPicks(sorted))
                     }.value
-                    if !Task.isCancelled { BundledPlaceArt.assignListPicks(merged); found = (request, groups, merged) }
-                } else if let result = await PlaceQuery.run(request, catalog: catalog) {
-                    BundledPlaceArt.assignListPicks(result)   // neighbouring generic pictures differ (final order, fixed while shown)
-                    found = (request, groups, result)
+                    if !Task.isCancelled { BundledPlaceArt.publishListPicks(mergedPicks, owner: "search"); found = (request, groups, merged) }
+                } else if let result = await PlaceQuery.run(request, catalog: catalog), !Task.isCancelled {
+                    // Neighbouring generic pictures differ (final order); published only now that the result is really shown.
+                    let picks = await Task.detached(priority: .userInitiated) { BundledPlaceArt.computeListPicks(result) }.value
+                    if !Task.isCancelled {
+                        BundledPlaceArt.publishListPicks(picks, owner: "search")
+                        found = (request, groups, result)
+                    }
                 }
             }
             .onChange(of: text) { _, _ in queryKind = nil }
@@ -249,9 +267,9 @@ struct SearchView: View {
                         if p.id.hiddenBase != summaryID.hiddenBase { why.append("hiddenBase") }
                     } else { why.append("first") }
                     let reasons = why.joined(separator: ",")
-                    ExploreLog.logger.notice("suggestions rebuilt: \(reasons, privacy: .public)")
+                    ExploreLog.note("suggestions rebuilt: \(reasons)")
                 }
-                let (value, suggested) = await Task.detached(priority: .userInitiated) { () -> (ProgressSummary, [Place]) in
+                let (value, suggested, suggestedPicks) = await Task.detached(priority: .userInitiated) { () -> (ProgressSummary, [Place], [String: GenericArtChoice]) in
                     let value = Progress.summary(catalog: catalog, visits: visitList, scope: summaryID.scope, homeCountry: summaryID.home,
                                               interests: summaryID.interests, hiddenBase: summaryID.hiddenBase)
                     // Popular (featured) places not yet visited, for the selected country.
@@ -259,10 +277,10 @@ struct SearchView: View {
                                               excluding: Set(visitList.map(\.placeID)), interests: summaryID.interests,
                                               hiddenBase: summaryID.hiddenBase)
                     let spread = ArtSpread.spread(top, key: BundledPlaceArt.genericGroup(for:))
-                    BundledPlaceArt.assignListPicks(spread)
-                    return (value, spread)
+                    return (value, spread, BundledPlaceArt.computeListPicks(spread))
                 }.value
                 if !Task.isCancelled {
+                    if !keepSuggestions { BundledPlaceArt.publishListPicks(suggestedPicks, owner: "popular") }
                     summary = (summaryID, value, keepSuggestions ? (previous?.suggestions ?? suggested) : suggested)
                     suggestionsStale = false
                     let listed = Set(value.groups.filter { $0.isListed && settings.enabledGroups.contains($0.group) }.map(\.group))
@@ -284,22 +302,21 @@ struct SearchView: View {
                     if old.hiddenBase != key.hiddenBase { why.append("hiddenBase") }
                     if old.refresh != key.refresh { why.append("refresh") }
                     let reasons = why.joined(separator: ",")
-                    ExploreLog.logger.notice("category list rebuilt: \(reasons, privacy: .public)")
+                    ExploreLog.note("category list rebuilt: \(reasons)")
                 }
                 let catalog = catalog
                 let owned = Set(visitList.map(\.placeID))
                 // Every unvisited place of the category: the featured ones first, then all the others (`Catalog.categoryPlaces`, cached
                 // order); pinned until the screen is refreshed. The list below is windowed, so thousands of places are never all built
                 // at once. Same-looking generic pictures are spread locally (`ArtSpread`), deterministic by the order.
-                let result = await Task.detached(priority: .userInitiated) { () -> [Place] in
+                let (result, resultPicks) = await Task.detached(priority: .userInitiated) { () -> ([Place], [String: GenericArtChoice]) in
                     // The union overload also serves one group: popularity order, featured first (the order the list always had).
                     let all = catalog.categoryPlaces(in: key.scope, homeCountry: key.home, groups: key.groups, interests: key.interests,
                                                      hiddenBase: key.hiddenBase)
                     let spread = ArtSpread.spread(all.filter { !owned.contains($0.id) }, key: BundledPlaceArt.genericGroup(for:))
-                    BundledPlaceArt.assignListPicks(spread)
-                    return spread
+                    return (spread, BundledPlaceArt.computeListPicks(spread))
                 }.value
-                if !Task.isCancelled { filtered = (key, result) }
+                if !Task.isCancelled { BundledPlaceArt.publishListPicks(resultPicks, owner: "category"); filtered = (key, result) }
             }
             }
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0, catalog: catalog) }
@@ -420,7 +437,6 @@ struct SearchView: View {
                 LoadingRow()
             } else if group != nil {
                 let places = ready?.suggestions ?? []
-                let _ = { ExploreLog.rows["category"] = places.count }()
                 if places.isEmpty {
                     EmptyStateView(title: "You have visited every place here", message: "Pick another category or country for more.",
                                    systemImage: "checkmark.seal")
@@ -429,7 +445,6 @@ struct SearchView: View {
                 Text("Nothing to suggest here yet. Switch to Worldwide or search for a place.").font(.subheadline).foregroundStyle(Theme.slate)
             } else {
                 let shownSuggestions = Self.visibleSuggestions(summary.suggestions, visited: Set(visits.keys))
-                let _ = { ExploreLog.rows["popular"] = shownSuggestions.count }()
                 suggestedList(shownSuggestions, visits: visits)
             }
             if group == nil {
@@ -437,6 +452,11 @@ struct SearchView: View {
                                   hiddenBase: summary.id.hiddenBase, pool: summary.suggestions, refresh: refreshToken,
                                   visits: visits, compact: listCompact)
             }
+        }
+        // Row counts for the diagnostics log, recorded here and not while the body is evaluated.
+        .onChange(of: ready?.suggestions.count, initial: true) { _, n in ExploreLog.rows["category"] = n ?? -1 }
+        .onChange(of: visits.count, initial: true) { _, _ in
+            ExploreLog.rows["popular"] = Self.visibleSuggestions(summary.suggestions, visited: Set(visits.keys)).count
         }
     }
 
@@ -577,7 +597,7 @@ private struct MorePlacesSection: View {
             if started == key, !replacing { ExploreLog.note("more places task skipped: unchanged"); return }
             await restart()
         }
-        .onChange(of: places.count) { _, n in ExploreLog.rows["more"] = n }
+        .onChange(of: places.count, initial: true) { _, n in ExploreLog.rows["more"] = n }
         .onAppear { ExploreLog.note("more places appeared") }
         .onDisappear { ExploreLog.note("more places disappeared") }
     }
@@ -595,7 +615,7 @@ private struct MorePlacesSection: View {
             if old.refresh != k.refresh { why.append("refresh") }
             if old.pool != k.pool { why.append("pool") }
             let reasons = why.joined(separator: ",")
-            ExploreLog.logger.notice("more places rebuilt: \(reasons, privacy: .public) rows=\(places.count, privacy: .public)")
+            ExploreLog.note("more places rebuilt: \(reasons) rows=\(places.count)")
         }
         replacing = true; done = false; loading = false; consumed = 0
         excluded = Set(pool.map(\.id)).union(visits.keys)
@@ -615,8 +635,9 @@ private struct MorePlacesSection: View {
                                  excluding: excluded, offset: offset, limit: Self.pageSize)
         }.value
         let spreadPage = ArtSpread.spread(page, after: previous, key: BundledPlaceArt.genericGroup(for:))
-        BundledPlaceArt.assignListPicks(spreadPage, after: previousPlace)
+        let pagePicks = await Task.detached(priority: .userInitiated) { BundledPlaceArt.computeListPicks(spreadPage, after: previousPlace) }.value
         guard started == k, !Task.isCancelled else { loading = false; return }
+        BundledPlaceArt.publishListPicks(pagePicks, owner: "more")
         consumed += page.count
         if replacing { replacing = false; places = [] }
         let have = Set(places.map(\.id))

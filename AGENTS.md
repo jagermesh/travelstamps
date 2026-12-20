@@ -90,5 +90,3 @@ Do **not** guess long checklists from memory. Open `docs/agent-protocols/README.
 | Check the PR for problems / open review threads / close threads | `docs/agent-protocols/pr-review-threads.md` |
 | Skip a review finding but keep it: "skip this and create an issue" | `docs/agent-protocols/skipped-pr-items.md` |
 | Comment on my changes / what I fixed after the developer | `docs/agent-protocols/change-comment.md` |
-| QA change list / what changed for QA | `docs/agent-protocols/qa-change-list.md` (optional) |
-| Build, sign, notarize, publish a release | `docs/agent-protocols/release.md` (optional) |

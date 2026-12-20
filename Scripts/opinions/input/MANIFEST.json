@@ -1,5 +1,5 @@
 {
- "addenda": 8,
+ "addenda": 9,
  "batches": [
   {
    "catalogSha256": "379d9e5fd5ab5db7d952a061f03ed84d12e91b4aa903cfc7b46176c6fb4a56f8",
@@ -22333,11 +22333,27 @@
     "wd:Q379509",
     "wd:Q239580"
    ]
+  },
+  {
+   "catalogSha256": "cd35bbb58757725180a93a5c1f24703d598ae3e4c366e8448bbcf4cb05a066dc",
+   "count": 6,
+   "countries": [
+    "Ukraine"
+   ],
+   "file": "batch-0080.tsv",
+   "ids": [
+    "wd:Q33342",
+    "wd:Q157260",
+    "wd:Q156719",
+    "wd:Q157065",
+    "wd:Q156724",
+    "wd:Q37133"
+   ]
   }
  ],
  "catalog": "Roampass/Resources/catalog.json",
- "catalogPlaceCount": 21407,
- "catalogSha256": "8d9f973aec06a6d940cb2b14311c186dea36764c2b1dfee15291f46e843e17d0",
+ "catalogPlaceCount": 21413,
+ "catalogSha256": "cd35bbb58757725180a93a5c1f24703d598ae3e4c366e8448bbcf4cb05a066dc",
  "columns": [
   "id",
   "name",
@@ -22347,5 +22363,5 @@
   "subtype",
   "category"
  ],
- "placeCount": 21411
+ "placeCount": 21417
 }

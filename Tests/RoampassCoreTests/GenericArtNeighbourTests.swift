@@ -43,6 +43,22 @@ struct GenericArtNeighbourTests {
         }
     }
 
+    @Test func aRunOfPlacesWhoseSinglePickIsTheSameVariantHasNoAdjacentDuplicate() throws {
+        // Ids proven to collide under the plain rule (every plain pick is variant 3), in several run lengths.
+        var same: [Place] = []
+        var i = 60_000
+        while same.count < 12 {
+            let p = try place("wd:Q\(i)")
+            if GenericArtChoice.pick(for: p, available: three)?.variant == 3 { same.append(p) }
+            i += 1
+        }
+        for n in [2, 3, 5, 12] {
+            let r = GenericArtChoice.pickSequence(for: Array(same.prefix(n)), available: three)
+            #expect(clashes(r).isEmpty, "n=\(n) clashes at \(clashes(r))")
+            #expect(r.allSatisfy { $0 != nil })
+        }
+    }
+
     @Test func twoVariantsAlternate() throws {
         let r = GenericArtChoice.pickSequence(for: try places(9), available: ["historic_boreal": [1, 2]])
         #expect(clashes(r).isEmpty)
@@ -111,13 +127,77 @@ struct GenericArtNeighbourTests {
         #expect(none.allSatisfy { $0 == nil })
     }
 
+    /// First id (searching upwards) whose plain pick in `available` has the given variant.
+    private func placeWithPlainPick(_ variant: Int, available: [String: [Int]], startingAt: Int = 20_000) throws -> Place {
+        var i = startingAt
+        while true {
+            let p = try place("wd:Q\(i)")
+            if GenericArtChoice.pick(for: p, available: available)?.variant == variant { return p }
+            i += 1
+        }
+    }
+
     @Test func theFirstPlaceAvoidsTheLastPictureOfThePreviousPage() throws {
-        let ps = try places(8)
-        let first = GenericArtChoice.pickSequence(for: ps, available: three)
-        let last = try #require(first.last ?? nil)
-        let next = GenericArtChoice.pickSequence(for: try places(8, start: 5000), after: last, available: three)
-        #expect(next.first != last)
+        // The first place's plain pick IS `after`, so only the sequence rule can move it.
+        let after = GenericArtChoice(biome: "historic", climate: .boreal, variant: 2)
+        let colliding = try placeWithPlainPick(2, available: three)
+        #expect(GenericArtChoice.pick(for: colliding, available: three) == after)
+        let rest = try places(7, start: 5000)
+        let next = GenericArtChoice.pickSequence(for: [colliding] + rest, after: after, available: three)
+        #expect(next.first != after)
+        #expect(next.first??.biome == "historic" && next.first??.climate == .boreal)
         #expect(clashes(next).isEmpty)
+        // Without `after` the same place keeps its plain pick.
+        #expect(GenericArtChoice.pickSequence(for: [colliding], after: nil, available: three).first == after)
+    }
+
+    @Test func aOneVariantListCannotAvoidThePreviousPage() throws {
+        let one = ["historic_boreal": [7]]
+        let after = GenericArtChoice(biome: "historic", climate: .boreal, variant: 7)
+        let r = GenericArtChoice.pickSequence(for: try places(3), after: after, available: one)
+        #expect(r.allSatisfy { $0 == after })
+    }
+
+    @Test func aNilPreviousPageChoiceChangesNothing() throws {
+        let ps = try places(10)
+        #expect(GenericArtChoice.pickSequence(for: ps, after: nil, available: three) == GenericArtChoice.pickSequence(for: ps, available: three))
+    }
+
+    @Test func aPreviousChoiceOfAnotherGroupChangesNothing() throws {
+        let ps = try places(10)
+        let other = GenericArtChoice(biome: "forest", climate: .boreal, variant: 1)
+        #expect(GenericArtChoice.pickSequence(for: ps, after: other, available: three) == GenericArtChoice.pickSequence(for: ps, available: three))
+    }
+
+    @Test func aNilEntryResetsThePreviousPick() throws {
+        // [A, own, A'] where A and A' have the same plain pick: the own-art place in between separates them, both keep it.
+        let a = try placeWithPlainPick(1, available: three)
+        let a2 = try placeWithPlainPick(1, available: three, startingAt: 40_000)
+        let mid = try place("wd:Q777")
+        let r = GenericArtChoice.pickSequence(for: [a, mid, a2], hasOwnArt: { $0.id == mid.id }, available: three)
+        let plain = GenericArtChoice.pick(for: a, available: three)
+        #expect(r[0] == plain)
+        #expect(r[1] == nil)
+        #expect(r[2] == plain, "the nil entry reset the previous pick, so the third place keeps its plain pick")
+    }
+
+    @Test func aPlaceWithAnEmptyVariantListGetsNilAndResetsThePreviousPick() throws {
+        let a = try placeWithPlainPick(1, available: three)
+        let a2 = try placeWithPlainPick(1, available: three, startingAt: 40_000)
+        let noArt = try place("wd:Q888", biome: "forest")   // category forest_boreal has no files at all
+        let avail = ["historic_boreal": [1, 2, 3], "forest_boreal": []]
+        let r = GenericArtChoice.pickSequence(for: [a, noArt, a2], available: avail)
+        #expect(r[1] == nil)
+        #expect(r[0] == GenericArtChoice.pick(for: a, available: avail))
+        #expect(r[2] == GenericArtChoice.pick(for: a2, available: avail))
+    }
+
+    @Test func aDuplicateVariantListCannotSeparateNeighbours() throws {
+        // [1, 1] has two entries but one picture: the intended behaviour is that the same file repeats (no other file exists).
+        let dup = ["historic_boreal": [1, 1]]
+        let r = GenericArtChoice.pickSequence(for: try places(5), available: dup)
+        #expect(r.count == 5)
+        #expect(r.allSatisfy { $0?.variant == 1 })
     }
 
     @Test func differentGroupsMixedInOneListNeverClash() throws {

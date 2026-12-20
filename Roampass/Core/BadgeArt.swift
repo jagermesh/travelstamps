@@ -6,7 +6,7 @@ import Foundation
 enum BadgeStyle: String, CaseIterable, Sendable {
     case classic, enamel, postcard, fieldpatch
 
-    static let `default`: BadgeStyle = .classic
+    static let `default`: BadgeStyle = .enamel
     /// The settings key (UserDefaults and iCloud key-value storage).
     static let storageKey = "badgeStyle"
 
@@ -19,7 +19,7 @@ enum BadgeStyle: String, CaseIterable, Sendable {
         }
     }
 
-    /// An exact stored id, else Classic (unknown, empty, differently cased or padded values all give Classic).
+    /// An exact stored id, else the default, Enamel (unknown, empty, differently cased or padded values all give it).
     init(stored: String?) { self = stored.flatMap(BadgeStyle.init(rawValue:)) ?? .default }
 }
 

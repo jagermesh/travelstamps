@@ -15,6 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OVERRIDES = os.path.join(ROOT, "Scripts", "overrides.json")
 CATALOG = os.path.join(ROOT, "Roampass", "Resources", "catalog.json")
 ART = os.path.join(ROOT, "Art", "places")
+EXCEPTIONS = os.path.join(ROOT, "Scripts", "art_not_featured.json")   # owner exceptions: art but not featured
 NOTE = "named art (owner's artist, %s): places with named art are featured" % datetime.date.today().isoformat()
 
 
@@ -22,6 +23,7 @@ def find():
     """(missing overrides [(id, name)], ids with art but not in the catalog)"""
     cat = {p["id"]: p for p in json.load(open(CATALOG, encoding="utf-8"))["places"]}
     ov = json.load(open(OVERRIDES, encoding="utf-8")).get("places", {})
+    skip = set(json.load(open(EXCEPTIONS, encoding="utf-8"))["ids"]) if os.path.exists(EXCEPTIONS) else set()
     missing, unknown = [], []
     for f in sorted(os.listdir(ART)):
         m = re.fullmatch(r"wd_(Q\d+)\.png", f)
@@ -31,6 +33,8 @@ def find():
         p = cat.get(i)
         if p is None:
             unknown.append(i)
+        elif i in skip:
+            continue
         elif not p.get("ai_featured") and not (i in ov and ov[i].get("feat") is True):
             missing.append((i, p["name"]))
     return missing, unknown

@@ -23,7 +23,7 @@ struct SourceSection: Identifiable {
 enum SourcesContent {
     static let sections: [SourceSection] = [
         SourceSection(title: "Place data", entries: [
-            SourceEntry(name: "Wikidata", use: "Names, coordinates, countries, areas, film locations and release years, and other facts about places.",
+            SourceEntry(name: "Wikidata", use: "Names, coordinates, countries, cities, areas, film locations and release years, and other facts about places.",
                         licence: "CC0 1.0",
                         summary: "No rights reserved: free to use and redistribute.",
                         link: URL(string: "https://www.wikidata.org/wiki/Wikidata:Licensing"))]),
@@ -43,7 +43,7 @@ enum SourcesContent {
                         summary: "Public domain: free to use.",
                         link: URL(string: "https://ourairports.com/data/"))]),
         SourceSection(title: "Travel stories", entries: [
-            SourceEntry(name: "Every Mile Story", use: "Travel blog Everymilestory.com. A place page can link to its story about the place; it opens inside the app (a system Safari sheet) and the link carries ref=roampass and the place id.",
+            SourceEntry(name: "Everymilestory.com", use: "Travel blog. A place page can link to its story about the place; it opens inside the app (a system Safari sheet) and the link carries ref=roampass and the place id.",
                         licence: "The author's own; linked, not copied",
                         link: URL(string: "https://everymilestory.com"), linkTitle: "Blog")]),
         SourceSection(title: "Map outlines", entries: [

@@ -179,9 +179,11 @@ Owner rule: worldwide cities with population (P1082) of at least 300,000 and at 
 ## Named art stays featured (`Scripts/sync_art_overrides.py`)
 Owner rule: a place with named art (`Art/places/wd_Q<digits>.png`, seasonal variants ignored) is featured. When the score leaves such a place out it needs a `feat: true` entry in `Scripts/overrides.json` (the single include mechanism). `python3 Scripts/sync_art_overrides.py` (offline) lists every numeric named-art place that is not `ai_featured` and has no override, and ids with art that are not catalog places (aliases: rename the file, never add an override); `--write` adds the missing overrides (note "named art (owner's artist, <date>)"), then run `python3 Scripts/apply_featured.py`. `apply_featured.py` ends by running the same check and exits 1 with the list when a new art batch is not covered, so a new batch cannot silently leave the catalog out of sync. Workflow after the artist adds pictures: `sync_art_overrides.py --write`, `apply_featured.py`, `optimize_art.py`.
 
+Exceptions: `Scripts/art_not_featured.json` lists places that keep their named art (shown when found by search) but are deliberately not featured and get no override; `sync_art_overrides.py` skips them. Entry: `wd:Q134279` Luhansk (owner, 2026-12-19).
+
 ## Travel stories (`Scripts/stories.json` -> `Roampass/Resources/stories.json`)
 Links to a travel blogger's review of a place, opened in an in-app Safari sheet from the place page. Data: `Scripts/stories.json` = `{"version": 1, "stories": {"wd:Q123": [{"title", "author", "url", "lang"}]}}` (ordered, at most 5 per place, https only, no duplicate URL per place, non-empty title and author). `python3 Scripts/build_stories.py` (offline) validates it against `catalog.json` (the place must exist and not be retired; an alias id is mapped to its canonical id and reported as a warning) and writes the id-sorted `Roampass/Resources/stories.json`, or lists every problem and exits 1 without writing.
-How to add a story: open the admin tool (`node Scripts/admin/server.js`), find the place, use the "Travel stories" card (Add story, fill title, author, https URL, language, Save stories), or edit `Scripts/stories.json` by hand and run `python3 Scripts/build_stories.py`. The first entry is Schwyz (`wd:Q68155`) by Everymilestory.com, blog "Every Mile Story" (https://everymilestory.com).
+How to add a story: open the admin tool (`node Scripts/admin/server.js`), find the place, use the "Travel stories" card (Add story, fill title, author, https URL, language, Save stories), or edit `Scripts/stories.json` by hand and run `python3 Scripts/build_stories.py`. The first entry is Schwyz (`wd:Q68155`) by Everymilestory.com, blog "Everymilestory.com" (https://everymilestory.com).
 Licence note: we link out only; no text or images of the linked pages are copied or stored. The blogger's written permission is kept by the owner. If it is withdrawn, delete the entries and run the build script.
 
 ## City of a landmark (`city`)
@@ -194,3 +196,12 @@ preference: a city/town class ancestor that is also a catalog city/capital, then
 city lies more than 50 km from the place; when the chain has no city, the nearest catalog city of the same country within 5 km is used. Rebuilds only add:
 `build_catalog.pin_from_previous` keeps an existing `city`. Run it after `apply_featured.py` (it needs `ai_featured`): `python3 Scripts/city_for_places.py --report`.
 Run on 2026-12-19: 2,395 of 3,247 targets.
+
+`Scripts/optimize_art.py` writes the bundled HEIC copies at max width 1280 px, quality 75 (owner decision 2026-12-19; `Roampass/Resources/PlaceArt` is about 0.93 GB, it was 1.3 GB at 1600 / 80). The mirror is git-ignored; changing the numbers needs the old mirror moved away, because outputs newer than their source are skipped.
+
+## Details blocklist (`Scripts/details_blocklist.json`)
+Fields that must never be bundled for a place (owner decisions), as `{"drop": {"<place id>": ["<field>", ...]}}`. `Scripts/details_blocklist.py` applies it just before
+every `details.sqlite` save (`build_details.py`, `details_for_new.py`, `fill_details.py`), so a rebuild cannot bring the field back. Entry so far: `wd:Q157065` (Kerch)
+`website` (kerch.rk.gov.ru, occupation authority), removed 2026-12-19.
+
+Details blocklist, part 2 (2026-12-19): the blocklist now also lists the occupation-authority or pro-occupation websites of Horlivka, Feodosiia, Bilohirsk, Simferopol, Yevpatoriya, Meotyda National Nature Park, Crimean Nature Reserve, Donetsk, the Balaklava naval museum complex, Chersonesus, Khan's Palace and Sevastopol. A general safeguard in `details_blocklist.py` drops a `website` under `rk.gov.ru`, `sevastopol.gov.ru`, `crimea.ru`, `dnronline.su`, `gov-lnr.ru`, `lnr.gov.ru`, `dnr.gov.ru`, `donetsk.ru`, `zaporizhzhia.gov.ru` or `kherson.gov.ru` for places with countryCodes exactly `["UA"]` in Crimea, Sevastopol, Donetsk, Luhansk, Zaporizhzhia or Kherson regions; Ukrainian `.gov.ua`/`.ua` sites are never touched.

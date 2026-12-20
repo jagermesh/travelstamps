@@ -25,6 +25,7 @@ import urllib.parse
 import urllib.request
 from collections import Counter
 
+import details_blocklist
 import details_store
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -755,6 +756,7 @@ def main_build():
         live = {p["id"] for p in places}
         merged = {i: r for i, r in old.items() if i in live}
         merged.update(records)
+        details_blocklist.apply(merged)
         _, changed = details_store.save(merged)
         size = os.path.getsize(details_store.PATH)
         print("  details.sqlite: %d records (%d fresh), %.2f MB, %s" % (len(merged), len(records), size / 1048576,

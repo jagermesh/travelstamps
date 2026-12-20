@@ -408,7 +408,7 @@ struct RussiaScopeTests {
         let live = c.places.filter { !$0.retired }
         // The one exact owner pin of the featured total (everything below is derived from the data).
         let featuredTotal = live.filter(\.isFeatured).count
-        #expect(featuredTotal == 7_888, "featured total")   // 7,848 + 38 of the 460 big cities scored featured + Buffalo and Rochester (own art, feat:true overrides)
+        #expect(featuredTotal == 7_911, "featured total")   // 7,911 = 7,912 minus Luhansk (named art, owner exception, not featured); 7,912 = 7,888 + the 6 Ukrainian cities featured on merit; 7,888 = 7,848 + 38 of the 460 big cities scored featured + Buffalo and Rochester (own art, feat:true overrides)
         let hidden = live.filter(\.isCountryOnly)
         let russianCount = live.filter { $0.countryCodes.contains("RU") }.count
         #expect(hidden.count == russianCount + 8, "country-only places: every RU place + 8 Saudi sites: \(hidden.count)")

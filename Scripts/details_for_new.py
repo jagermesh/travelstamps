@@ -45,5 +45,7 @@ for p in new:
         continue
     D[i] = rec
     add += 1
+import details_blocklist
+details_blocklist.apply(D)
 _, changed = details_store.save(D)
 print("added", add, "records; total", len(D), "details.sqlite", "written" if changed else "unchanged", "missing", len(ids_cat - set(D)))

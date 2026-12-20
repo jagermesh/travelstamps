@@ -38,6 +38,7 @@ struct RoampassApp: App {
                 .environment(detailsLoader)
                 .environment(storyLoader)
                 .task { await storyLoader.load() }
+                .task { settings.externalChangeLog = { ExploreLog.note("settings changed externally: \($0)") } }
                 .environment(checkIn)
                 .environment(tipJar)
                 .environment(tipLedger)

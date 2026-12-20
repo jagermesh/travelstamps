@@ -207,8 +207,8 @@ extension View {
 }
 
 #if DEBUG
-enum RowHeightProbe {
-    nonisolated(unsafe) private static var first: [String: CGFloat] = [:]
+@MainActor enum RowHeightProbe {
+    private static var first: [String: CGFloat] = [:]
     static func report(_ kind: String, _ height: CGFloat) {
         guard let base = first[kind] else { first[kind] = height; ExploreLog.note("row height \(kind) = \(Int(height))"); return }
         if abs(base - height) > 0.5 { ExploreLog.note("ROW HEIGHT MISMATCH \(kind): \(height) vs \(base)") }

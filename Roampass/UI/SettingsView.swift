@@ -230,7 +230,13 @@ struct BadgeStylePicker: View {
                     VStack(spacing: 6) {
                         MedalArt(award: Self.sample, size: min(medalSize, 72)).environment(\.badgeStyle, style)
                             .padding(4)
-                            .background(Circle().strokeBorder(selected ? Theme.accent : Color.clear, lineWidth: 2).padding(-2))
+                            .background(Circle().strokeBorder(selected ? Theme.accent : Color.clear, lineWidth: 3).padding(-3))
+                            .overlay(alignment: .topTrailing) {
+                                if selected {
+                                    Image(systemName: "checkmark.circle.fill").font(.system(size: 20)).symbolRenderingMode(.palette)
+                                        .foregroundStyle(.white, Theme.accent).offset(x: 4, y: -4)
+                                }
+                            }
                         Text(style.label).font(.caption.weight(selected ? .bold : .regular))
                             .foregroundStyle(selected ? Theme.ink : Theme.slate)
                             .multilineTextAlignment(.center).lineLimit(1).minimumScaleFactor(0.7)

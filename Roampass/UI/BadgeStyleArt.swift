@@ -6,7 +6,7 @@ import UIKit
 // code on top of it, the rim (weight from the award level), the series tint, the material of the kit and the exact threshold plaque.
 // Every place that shows award art asks `BadgeFaces` for a face and falls back to the Classic renderer when there is none.
 
-private struct BadgeStyleKey: EnvironmentKey { static let defaultValue = BadgeStyle.classic }
+private struct BadgeStyleKey: EnvironmentKey { static let defaultValue = BadgeStyle.default }
 
 extension EnvironmentValues {
     /// The user's badge style. Set once at the app root from `AppSettings`; sheets inherit it, an `ImageRenderer` needs it set explicitly.
@@ -279,6 +279,7 @@ struct StyledOutlineMedal: View {
     let tint: Color
     let size: CGFloat
     @Environment(\.badgeStyle) private var style
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         // A visited item: `collectionBase` with a single rim. An unvisited one: `collectionBaseLocked` (a fine muted edge of its own, so no
@@ -297,6 +298,10 @@ struct StyledOutlineMedal: View {
                              plaque: nil, size: size, inlay: AnyView(figure(shape: shape, fill: fill, stroke: stroke, inner: inner)),
                              // An unvisited item has no rim: its face takes the rim's place, so it is about as wide as a visited one.
                              faceScale: earned ? 0.9 : 1.07)
+            // An unvisited item must read as inactive at a glance: desaturated, darkened on a dark page, and see-through.
+            .saturation(earned ? 1 : 0)
+            .brightness(earned ? 0 : (scheme == .dark ? -0.42 : 0.04))
+            .opacity(earned ? 1 : (scheme == .dark ? 0.6 : 0.5))
         } else {
             OutlineMedal(shape: shape, earned: earned, tint: tint, size: size)
         }

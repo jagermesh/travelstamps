@@ -255,11 +255,12 @@ final class BadgeDetailPresenter {
     }
 
     func didDismiss() {
-        busy = false
-        guard let next = pending else { return }
-        pending = nil
-        // One run-loop turn after the dismissal finished.
-        DispatchQueue.main.async { [self] in busy = true; current = next }
+        guard pending != nil else { busy = false; return }
+        // `busy` stays true across the run-loop turn, so a `show` arriving meanwhile only replaces `pending` (the latest request wins)
+        // and is presented by this same turn.
+        DispatchQueue.main.async { [self] in
+            if let next = pending { pending = nil; current = next } else { busy = false }
+        }
     }
 }
 

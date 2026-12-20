@@ -103,8 +103,8 @@ struct PlaceCard: View {
         return shown.joined(separator: ", ") + (more > 0 ? " +\(more) more" : "")
     }
 
-    /// The visit stamp (the one of the Stamps tab) at the bottom right of the caption area under the picture. Long names wrap
-    /// before it (it is a sibling of the text, never over it). It takes no taps and is hidden from VoiceOver (the card
+    /// The visit stamp (the one of the Stamps tab), an overlay hung over the bottom right corner of the card (it adds no height). The
+    /// caption text is padded clear of it (`stampSize - 10` on the right). It takes no taps and is hidden from VoiceOver (the card
     /// announces the visit).
     @ViewBuilder private var visitStamp: some View {
         if let visit, stampCountry == nil, let date = visit.visitedAt {
@@ -122,7 +122,7 @@ struct PlaceCard: View {
         }
     }
 
-    /// 96 pt, hung over the card's bottom right corner (an overlay, 6 pt from the right edge, 4 pt from the bottom): about as tall as the caption area, so marking adds no height.
+    /// 112 pt, hung over the card's bottom right corner (an overlay, 6 pt from the right edge, 4 pt from the bottom): about as tall as the caption area, so marking adds no height.
     private static let stampSize: CGFloat = 112
 
     private var accessibilityText: String {
@@ -162,7 +162,7 @@ struct ListedPlaceCard: View {
             ExploreLog.note("mark started via inline yes; \(ExploreLog.rowsLine())")
             ListMarking.mark(place, catalog: catalog, home: settings.homeCountry(in: catalog), store: store, moment: moment)
             ExploreLog.note("mark finished; \(ExploreLog.rowsLine())")
-            Task { try? await Task.sleep(for: .seconds(1)); ExploreLog.note("1 s after mark; \(ExploreLog.rowsLine())") }
+            if ExploreLog.enabled { Task { try? await Task.sleep(for: .seconds(1)); ExploreLog.note("1 s after mark; \(ExploreLog.rowsLine())") } }
         } onRemove: {
             store.unmark(placeID: place.id)
         }

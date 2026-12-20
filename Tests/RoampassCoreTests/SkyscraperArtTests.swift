@@ -207,9 +207,8 @@ struct SkyscraperArtTests {
     /// Subtypes without an art-only category (they keep the biome art).
     static let unmappedSubtypes = ["monument", "landmark", "world_heritage", "", "x"]
 
-    /// The nine categories delivered in round 4 and the number of images the real registry must hold for each (at least 3).
-    static let round4Categories = ["lighthouse": 8, "castle": 7, "bridge": 9, "ruins": 8, "temple": 6, "tower": 5,
-                                   "cathedral": 6, "mosque": 5, "gate": 5]   // delivered after round 4: +1 each cathedral_subtropical_01, mosque_temperate_02, gate_temperate_03, then +1 each cathedral_boreal_02, mosque_tropical_01, gate_subtropical_02
+    /// The nine categories delivered in round 4. The real registry must hold at least 3 images for each (no fixed totals: art is added over time).
+    static let round4Categories = ["lighthouse", "castle", "bridge", "ruins", "temple", "tower", "cathedral", "mosque", "gate"]
 
     private func avail(_ category: String, _ climates: [Climate], variants: [Int] = [1, 2, 3]) -> [String: [Int]] {
         Dictionary(uniqueKeysWithValues: climates.map { ("\(category)_\($0.rawValue)", variants) })
@@ -367,13 +366,12 @@ struct SkyscraperArtTests {
 
     @Test func theNineRound4CategoriesHaveTheirImagesInTheRealRegistry() throws {
         let available = try registry()
-        for (category, expected) in Self.round4Categories {
+        for category in Self.round4Categories {
             let count = available.filter { $0.key.hasPrefix("\(category)_") }.values.reduce(0) { $0 + $1.count }
             #expect(count >= 3, "\(category): \(count) images")
-            #expect(count == expected, "\(category): registry holds \(count), delivered \(expected)")
             #expect(GenericArtChoice.knownCategories.contains(category))
         }
-        #expect(Set(Self.subtypeCategories.map(\.1)).isSuperset(of: Set(Self.round4Categories.keys)))
+        #expect(Set(Self.subtypeCategories.map(\.1)).isSuperset(of: Set(Self.round4Categories)))
     }
 
     @Test func everyNewSubtypeHasRealCatalogPlacesAndTheyAllPickTheirCategory() throws {
@@ -493,22 +491,39 @@ struct SkyscraperArtTests {
         ("national_park", "nationalpark", [.polar, .boreal, .subtropical, .temperate, .tropical]),
     ]
 
-    /// Images per climate delivered for the national park, state park and museum categories (verified against Art/generic/generic.json).
-    private static let parkAndMuseumFiles: [String: [Climate: Int]] = [
-        "nationalpark": [.boreal: 8, .polar: 5, .subtropical: 8, .temperate: 13, .tropical: 6],
-        "statepark": [.boreal: 12, .subtropical: 9, .temperate: 17, .tropical: 4],
-        "museum": [.boreal: 5, .polar: 1, .subtropical: 5, .temperate: 8, .tropical: 5],
+    /// Climates for which the national park, state park and museum categories must have art (verified against Art/generic/generic.json).
+    /// No per-climate counts: images are added over time, only the presence of each delivered group is pinned.
+    private static let parkAndMuseumClimates: [String: Set<Climate>] = [
+        "nationalpark": [.boreal, .polar, .subtropical, .temperate, .tropical],
+        "statepark": [.boreal, .subtropical, .temperate, .tropical],
+        "museum": [.boreal, .polar, .subtropical, .temperate, .tropical],
     ]
 
-    @Test func theRegistryHoldsTheDeliveredNationalParkStateParkAndMuseumFiles() throws {
+    @Test func theRegistryHoldsTheDeliveredNationalParkStateParkAndMuseumGroups() throws {
         let available = try registry()
-        for (category, expected) in Self.parkAndMuseumFiles {
-            let got = Dictionary(uniqueKeysWithValues: Climate.allCases.compactMap { c in (available["\(category)_\(c.rawValue)"]?.count).map { (c, $0) } })
-            #expect(got == expected, "\(category): \(got.map { "\($0.key.rawValue)=\($0.value)" }.sorted())")
+        for (category, climates) in Self.parkAndMuseumClimates {
+            let present = Set(Climate.allCases.filter { !(available["\(category)_\($0.rawValue)"] ?? []).isEmpty })
+            #expect(present.isSuperset(of: climates), "\(category): missing \(climates.subtracting(present).map(\.rawValue).sorted())")
         }
+    }
+
+    @Test func theRegistryIsStructurallySound() throws {
         let entries = try registryFiles()
-        #expect(available.values.reduce(0) { $0 + $1.count } == entries.count, "every registry entry is counted once")
+        #expect(!entries.isEmpty)
         #expect(Set(entries).count == entries.count, "no duplicate registry files")
+        for file in entries { #expect(GenericArtName.parse(file) != nil, "unparseable registry file \(file)") }
+        let data = try Data(contentsOf: GenericArtNameTests.genericDir.appendingPathComponent("generic.json"))
+        for e in try JSONDecoder().decode([RegistryEntry].self, from: data) {
+            let n = try #require(GenericArtName.parse(e.file))
+            #expect(n.biome == e.biome && n.climate.rawValue == e.climate, "entry \(e.file) disagrees with its biome/climate fields")
+        }
+        let available = try registry()
+        #expect(available.values.reduce(0) { $0 + $1.count } == entries.count, "every entry lands in exactly one group")
+        for (key, variants) in available {
+            #expect(Set(variants).count == variants.count, "\(key): duplicate variants \(variants.sorted())")
+            #expect(variants == variants.sorted(), "\(key): variants not in ascending order \(variants)")
+            #expect(variants.allSatisfy { (1...99).contains($0) }, "\(key): variant out of range")
+        }
     }
 
     @Test func theBundledGenericFolderHoldsEveryRegistryImage() throws {
@@ -519,6 +534,7 @@ struct SkyscraperArtTests {
         let got = Set(names.map { ($0 as NSString).deletingPathExtension })
         #expect(names.count == expected.count, "bundled generic HEIC files: \(names.count), registry: \(expected.count)")
         #expect(expected.subtracting(got).isEmpty, "registry images without a bundled file: \(expected.subtracting(got).sorted())")
+        #expect(got.subtracting(expected).isEmpty, "bundled files missing from the registry: \(got.subtracting(expected).sorted())")
     }
 
     @Test(arguments: elevenCategories.map(\.subtype))

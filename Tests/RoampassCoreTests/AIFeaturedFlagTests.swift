@@ -222,13 +222,24 @@ struct AIFeaturedFlagTests {
         // 1. Every named-art place is in the catalog and featured.
         let missing = named.filter { c.place(id: $0) == nil }.sorted()
         #expect(missing.isEmpty, "named art without a catalog place: \(missing.prefix(5))")
-        let notFeatured = named.filter { c.place(id: $0)?.isFeatured != true }.sorted()
+        // Owner exceptions (Scripts/art_not_featured.json): named art that is deliberately NOT featured. The list is pinned.
+        struct Exceptions: Decodable { let ids: [String: String] }
+        let exceptionList = try JSONDecoder().decode(Exceptions.self, from: Data(contentsOf: Self.repoRoot.appendingPathComponent("Scripts/art_not_featured.json")))
+        let exceptions = Set(exceptionList.ids.keys)
+        #expect(exceptions == ["wd:Q134279"], "art_not_featured.json must list exactly Luhansk: \(exceptions.sorted())")
+        for id in exceptions {
+            #expect(named.contains(id), "exception \(id) has no named art")
+            #expect(c.place(id: id) != nil && c.place(id: id)?.isFeatured == false, "exception \(id) must exist and not be featured")
+            #expect((o[id]?["feat"] as? Bool) != true, "exception \(id) must have no feat:true override")
+        }
+        let notFeatured = named.subtracting(exceptions).filter { c.place(id: $0)?.isFeatured != true }.sorted()
         #expect(notFeatured.isEmpty, "named-art places not featured: \(notFeatured.prefix(5)) (\(notFeatured.count))")
 
         // 2. The ones the score leaves out are overridden to featured.
         // The preview's ai_featured includes the overrides; score_featured is the score alone (before overrides).
-        let scoreLeavesOut = named.filter { preview.places[$0]?.score_featured != true }
-        #expect((140...160).contains(scoreLeavesOut.count), "named art left out by the score alone: \(scoreLeavesOut.count)")   // measured 149 of 1,133 named-art places
+        let scoreLeavesOut = named.subtracting(exceptions).filter { preview.places[$0]?.score_featured != true }
+        // A wide sanity band, not a pin: each art batch adds cities the score leaves out (149 at 1,133 named art, 169 at 1,151 after the Ukrainian cities).
+        #expect((100...400).contains(scoreLeavesOut.count) && scoreLeavesOut.count < named.count, "named art left out by the score alone: \(scoreLeavesOut.count) of \(named.count)")
         let unrescued = scoreLeavesOut.filter { (o[$0]?["feat"] as? Bool) != true }.sorted()
         #expect(unrescued.isEmpty, "named-art places the score does not feature and no override rescues: \(unrescued.prefix(5)) (\(unrescued.count))")
 
@@ -261,7 +272,7 @@ struct AIFeaturedFlagTests {
             if let wantSubtype = item.subtype {
                 // The blog towns, peaks and similar entries added later carry their own subtype and interest tags in the list; they are scored like any place (featured or not).
                 let wantInterests = item.interests ?? []
-                // The list carries only qid, name, subtype and interests (no country, no coordinates). Featured on merit: exactly the 8 ids of `blogPlacesFeaturedOnMerit` (the 7 blog places and Sedona), no other entry.
+                // The list carries only qid, name, subtype and interests (no country, no coordinates). Featured on merit: exactly the ids of `blogPlacesFeaturedOnMerit` (the 7 blog places and Sedona), no other entry.
                 let mustBeFeatured = Self.blogPlacesFeaturedOnMerit.contains(id)
                 if p.retired || p.name != item.name || p.kind != .landmark || p.subtype != wantSubtype || p.interests.map(\.rawValue).sorted() != wantInterests.sorted()
                     || p.opinions == PlaceOpinions() || p.isFeatured != mustBeFeatured {
@@ -299,8 +310,10 @@ struct AIFeaturedFlagTests {
     /// Tscheppaschlucht and Buky Canyon (blog entries without subtype or interest keys): scored by the model, below the featured line.
     static let scoredNotFeatured: Set<String> = ["wd:Q2457740", "wd:Q4098663"]
     /// The only blog places (of the 52 with their own subtype and interests) that the model features on merit: Bergamo, Deauville, Liverpool, Lugano,
-    /// Manchester, Montreux, Nazare, Sedona (wd:Q80041, museum batch), and Buffalo (wd:Q40435) and Rochester (wd:Q49218), which are featured by feat:true overrides since the artist drew their own art (not on merit). All the other entries (and the two canyons above) are scored and not featured.
-    static let blogPlacesFeaturedOnMerit: Set<String> = ["wd:Q628", "wd:Q209021", "wd:Q24826", "wd:Q7024", "wd:Q18125", "wd:Q69354", "wd:Q497179", "wd:Q80041", "wd:Q40435", "wd:Q49218"]
+    /// Manchester, Montreux, Nazare, Sedona (wd:Q80041, museum batch), and Buffalo (wd:Q40435), Rochester (wd:Q49218) and Yaremche (wd:Q146524), which are featured by feat:true overrides since the artist drew their own art (not on merit). All the other entries (and the two canyons above) are scored and not featured.
+    static let blogPlacesFeaturedOnMerit: Set<String> = ["wd:Q628", "wd:Q209021", "wd:Q24826", "wd:Q7024", "wd:Q18125", "wd:Q69354", "wd:Q497179", "wd:Q80041", "wd:Q40435", "wd:Q49218", "wd:Q146524",
+        // The six Ukrainian cities added at the artist's request (Mariupol, Horlivka, Kamianske, Kremenchuk, Bila Tserkva, Kerch): featured on merit, ratings 5.47-6.48.
+        "wd:Q37133", "wd:Q157260", "wd:Q156719", "wd:Q156724", "wd:Q33342", "wd:Q157065"]
 
     @Test func theFourNewOwnerLandmarksAreFeaturedLandmarks() throws {
         let c = try CatalogDataTests.load()

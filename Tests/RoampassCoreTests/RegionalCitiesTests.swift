@@ -293,7 +293,7 @@ struct RegionalCitiesTests {
     }
 
     /// Rule B (owner 2026-12-17): worldwide cities with population >= 300,000 and >= 20 sitelinks, frozen in Scripts/cities_pop_selected.json (460 ids).
-    /// Each is a live city tagged regionalCities with a Claude opinion; 38 of them are featured on merit.
+    /// Each is a live city tagged regionalCities with a Claude opinion; 40 of them are featured (38 on merit, Makiivka and Kryvyi Rih with the Ukrainian city art).
     @Test func allFourHundredSixtyBigCitiesAreInTheCatalogAsRegionalCities() throws {
         let c = try CatalogDataTests.load()
         let list = try Self.selectedCities()
@@ -307,7 +307,8 @@ struct RegionalCitiesTests {
             }
         }
         #expect(bad.isEmpty, "\(bad.count) big cities off: \(bad.prefix(3))")
-        #expect(list.filter { c.place(id: "wd:" + $0.qid)?.isFeatured == true }.count == 38, "big cities featured on merit")
+        #expect(list.filter { c.place(id: "wd:" + $0.qid)?.isFeatured == true }.count == 40, "big cities featured")   // 38 on merit + Makiivka (wd:Q157134) and Kryvyi Rih (wd:Q157137), which the Ukrainian city art batch made featured
+        #expect(["wd:Q157134", "wd:Q157137"].allSatisfy { c.place(id: $0)?.isFeatured == true }, "Makiivka and Kryvyi Rih are featured")
     }
 
     @Test func buffaloRochesterAndSeattleAreThere() throws {

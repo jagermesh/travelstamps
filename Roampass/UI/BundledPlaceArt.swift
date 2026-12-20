@@ -45,28 +45,38 @@ enum BundledPlaceArt {
         return visitDates[id]
     }
 
-    /// Generic picks fixed for the places of the lists on screen (`assignListPicks`), by place id. A place in no list keeps its own
-    /// `GenericArtChoice.pick`. Never cleared on a visited mark, so a list does not reshuffle while it is shown.
+    /// Generic picks fixed for the places of the lists on screen, by place id. A place in no list keeps its own `GenericArtChoice.pick`.
+    /// A pick is published only by a list that is really going to show it (after its staleness check, `publishListPicks`) and is
+    /// set-once per owner: another list can never change the picture of a card that is displayed, and a visited mark never clears it.
+    /// Only the owning list may replace its own pick (its own rebuild).
     private static let listPickLock = NSLock()
-    nonisolated(unsafe) private static var listPicks: [String: GenericArtChoice] = [:]
+    nonisolated(unsafe) private static var listPicks: [String: (owner: String, choice: GenericArtChoice)] = [:]
 
     private static func listPick(_ id: String) -> GenericArtChoice? {
         listPickLock.lock(); defer { listPickLock.unlock() }
-        return listPicks[id]
+        return listPicks[id]?.choice
     }
 
     /// Chooses the generic pictures of a list over its final display order so neighbours never show the same file
-    /// (`GenericArtChoice.pickSequence`), and remembers them for `url(for:)`. `previous` is the last place already shown (next page).
-    static func assignListPicks(_ places: [Place], after previous: Place? = nil) {
+    /// (`GenericArtChoice.pickSequence`). Pure: nothing is stored until `publishListPicks`. Safe off the main actor.
+    /// `previous` is the last place already shown (next page).
+    static func computeListPicks(_ places: [Place], after previous: Place? = nil) -> [String: GenericArtChoice] {
         let before = previous.flatMap { genericChoice(for: $0) }
         let picks = GenericArtChoice.pickSequence(for: places, after: before, hasOwnArt: { hasOwnArt($0) }, available: generic.available)
+        var out: [String: GenericArtChoice] = [:]
+        for (place, pick) in zip(places, picks) { if let pick { out[place.id] = pick } }
+        return out
+    }
+
+    /// Makes the picks of one list the pictures its cards show. `owner` names the list ("popular", "category", "more", "search"); a place
+    /// already pinned by another list keeps that picture.
+    static func publishListPicks(_ picks: [String: GenericArtChoice], owner: String) {
         listPickLock.lock(); defer { listPickLock.unlock() }
-        for (place, pick) in zip(places, picks) { listPicks[place.id] = pick }
+        for (id, choice) in picks where listPicks[id] == nil || listPicks[id]?.owner == owner { listPicks[id] = (owner, choice) }
     }
 
     private static func hasOwnArt(_ place: Place) -> Bool {
-        guard let e = entry(for: place), let c = choices(e, place, date: nil, gallery: false).first else { return false }
-        return resolve(c, e) != nil
+        entry(for: place) != nil   // every entry has a base or a seasonal file, so it always resolves to a picture
     }
 
     private static func genericChoice(for place: Place) -> GenericArtChoice? {
@@ -74,13 +84,22 @@ enum BundledPlaceArt {
         return listPick(place.id) ?? GenericArtChoice.pick(for: place, available: generic.available)
     }
 
-    private static func entry(for place: Place) -> Entry? {
-        let candidates = relatedIDs.first(where: { $0.contains(place.id) }) ?? [place.id]
-        for id in candidates {
-            if let e = entries[id.replacingOccurrences(of: ":", with: "_")] { return e }
+    /// Entry by place id, built once (no per-call scans): "wd_Q1" -> "wd:Q1", and every id of a related group resolves to the first
+    /// entry the group has.
+    private static let entryByID: [String: Entry] = {
+        var out: [String: Entry] = [:]
+        for (key, e) in entries {
+            if let i = key.firstIndex(of: "_") { out[key.replacingCharacters(in: i...i, with: ":")] = e }
+            out[key] = out[key] ?? e
         }
-        return nil
-    }
+        for group in relatedIDs {
+            guard let e = group.lazy.compactMap({ out[$0] }).first else { continue }
+            for id in group { out[id] = e }
+        }
+        return out
+    }()
+
+    private static func entry(for place: Place) -> Entry? { entryByID[place.id] }
 
     private static func choices(_ e: Entry, _ place: Place, date: Date?, gallery: Bool) -> [SeasonalArtChoice.Choice] {
         let day = SeasonalArtDate.resolve(visitDate: date ?? registeredVisitDate(place.id), today: Date())

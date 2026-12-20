@@ -1,0 +1,44 @@
+{
+ "comment": "Details fields that must never be bundled (owner decisions). Key = place id, value = list of record fields to drop. Applied by details_blocklist.apply() before every details.sqlite save (build_details, details_for_new, fill_details).",
+ "drop": {
+  "wd:Q157065": [
+   "website"
+  ],
+  "wd:Q157260": [
+   "website"
+  ],
+  "wd:Q158491": [
+   "website"
+  ],
+  "wd:Q863330": [
+   "website"
+  ],
+  "wd:Q19566": [
+   "website"
+  ],
+  "wd:Q33345": [
+   "website"
+  ],
+  "wd:Q4290708": [
+   "website"
+  ],
+  "wd:Q4242947": [
+   "website"
+  ],
+  "wd:Q43070": [
+   "website"
+  ],
+  "wd:Q476462": [
+   "website"
+  ],
+  "wd:Q638445": [
+   "website"
+  ],
+  "wd:Q743881": [
+   "website"
+  ],
+  "wd:Q7525": [
+   "website"
+  ]
+ }
+}

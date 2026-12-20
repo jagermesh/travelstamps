@@ -327,7 +327,7 @@ struct BannerCenterOverlay: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .environment(\.badgeStyle, settings?.badgeStyle ?? .classic)
+        .environment(\.badgeStyle, settings?.badgeStyle ?? BadgeStyle.default)
         .zIndex(1000)
     }
 }

@@ -26,3 +26,5 @@ Do not capture any frame with a "Badge earned" notice. Old shots (02-search, 05-
 Also update `AppStore/texts.md` after the shots: the numbers (places count, countries) and the tab names (Explore, Journey, Progress, Settings; no "Passport tab", no 12,800) must match the app and the catalog at the time of the run.
 
 - The small paintbrush note over a stand-in picture (`GenericPictureIndicator`, top left of a card, bottom left of the place page hero) appears wherever a place has no illustration of its own. Store shots must stay clean: choose places with their own illustration (the demo Popular lists of cities and landmarks do), and re-shoot any existing shot that shows the note.
+
+Badge style: Enamel is the default style (owner decision 2026-12-19), so store screenshots taken on a fresh install show Enamel medals and rank emblems. Screenshots taken before that date show Classic; re-shoot any that show badges, collections or the rank emblem.

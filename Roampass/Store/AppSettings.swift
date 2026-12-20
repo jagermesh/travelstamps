@@ -58,6 +58,8 @@ final class AppSettings {
     /// The user's iCloud account state for the Settings message; nil until `refreshAccountStatus()` finishes.
     var accountStatus: String?
     @ObservationIgnored private var observer: NSObjectProtocol?
+    /// Told which setting changed through iCloud (the app wires it to the Explore diagnostics log; the store knows nothing of the UI).
+    @ObservationIgnored var externalChangeLog: ((String) -> Void)?
 
     init() {
         storedHome = KeyValueMirror.string(forKey: Self.homeKey) ?? UserDefaults.standard.string(forKey: Self.homeKey)
@@ -74,13 +76,13 @@ final class AppSettings {
                 // Assign only a value that really differs: an equal re-assignment still invalidates every observer.
                 guard let self else { return }
                 if let value = KeyValueMirror.string(forKey: Self.homeKey), value != self.storedHome {
-                    ExploreLog.logger.notice("settings changed externally: home")
+                    self.externalChangeLog?("home")
                     self.storedHome = value
                 }
                 if let value = KeyValueMirror.string(forKey: Self.groupsKey) {
                     let groups = Self.parse(value)
                     if groups != self.enabledGroups {
-                        ExploreLog.logger.notice("settings changed externally: groups")
+                        self.externalChangeLog?("groups")
                         self.enabledGroups = groups
                     }
                 }

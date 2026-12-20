@@ -15,8 +15,6 @@ Long checklists for multi-step work. **This folder is the source of truth**: do 
 | **Check the PR for problems**: open review threads, then close them | [pr-review-threads.md](pr-review-threads.md) |
 | **Skip a finding and create an issue** (`pr:skipped`) | [skipped-pr-items.md](skipped-pr-items.md) |
 | **Comment on my changes**: what the user fixed after the developer | [change-comment.md](change-comment.md) |
-| **QA change list** (optional) | [qa-change-list.md](qa-change-list.md) |
-| **Release** (optional) | [release.md](release.md) |
 
 ## Layout (what lives where)
 
