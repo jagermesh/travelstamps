@@ -1,4 +1,8 @@
 Open questions for the owner (collected 2026-12-17; answer here or in the chat)
+- [x] DONE 2026-12-19 (rel39, owner decisions in the chat): six Ukrainian cities added by hand (Mariupol Q37133, Horlivka Q157260, Kamianske Q156719, Kremenchuk Q156724, Bila Tserkva Q33342, Kerch Q157065), countryCodes UA only, featured on merit (ratings 5.47-6.48; older Ukrainian cities featured only by art have 3.8-4.2: lower the new ones if wanted); name 'Kamianske' (Wikipedia/artist spelling; 'Kamyanske' is no longer searchable, aliases map ids only); no facts/population yet (facts job needs network, not run). Luhansk (Q134279) has art but stays NOT featured by owner decision: `Scripts/art_not_featured.json`, the sync skips it. Websites of occupation authorities removed for 13 places via `Scripts/details_blocklist.json` + an automatic rule (rk.gov.ru etc. for UA-only places in occupied regions). Art compression 1280/75 is now in the real `Scripts/optimize_art.py` (bundled resources about 933 MB). Enamel is the default badge style (owner, 2026-12-19). Pro for extra badge styles: owner leaning to paid; my advice was free in 1.0 and a paid pack of NEW things in 1.1 (decision still open; needs AGENTS.md edit + StoreKit unlock if paid).
+  - [ ] TO check on the phone (rel39): Enamel everywhere (dark/light, collections, badge sheet, Share, rank sheet, notices, onboarding); city lines; the six new Ukrainian cities in search; Kerch page has no website; the stand-in picture note and the mail request; Explore deep scroll with marks.
+  - [ ] Still open: 'Pro' decision; facts for the six new cities; occupied-territory Ukrainian places still featured only by art (Makiivka, Melitopol, Kherson...): fine unless the owner wants a rule like Luhansk's.
+- [ ] (2026-12-19) Store screenshots: re-shoot requested after Enamel became the default and the stand-in note appeared (screenshots agent run 2026-12-19; result to be checked by the owner before the next upload; the previous shots showed Classic badges).
 - [ ] (2026-12-19) Open from the review: city values that are correct but odd as a subtitle (Vatican City, El Prat de Llobregat, Vers-Pont-du-Gard); trailing comma in a city string is shown as is (no such data today); two places in two lists keep the picture of the first list (rare neighbour repeat); Art Institute of Chicago missing from the catalog; AppStore text updated in the repo, App Store Connect copy to be updated by the owner on the next upload.
 - [ ] (2026-12-19) Stand-in picture note (rel37): "Send a request" builds a mailto: to the existing contact address; only the simulator fallback (no Mail) was seen. TO check on the phone with a mail account. Store screenshots: the note shows on every place with a stand-in picture; existing shots were NOT re-checked (rule added in docs/screenshots.md): look at them before the next upload.
 - [x] DONE 2026-12-19 (rel38): session review of commit 9e96bb4 (base e372c36) by code-reviewer, docs-reviewer, test-reviewer; one round. Fixed: stale/cross-list picture picks (published only after the staleness check, set once per list), id-indexed own-art lookup, ExploreLog safe (@MainActor, switch `-exploreLog NO`, still on in Release), ScrollAnchor guard, BadgeDetailPresenter race, stale comments, Sources copy (cities, "Everymilestory.com"), App Store text "about 21,400 places", tests strengthened (1,716 pass; the timing test `aPageCostScalesRoughlyLinearlyWithTheCatalogSize` fails only under heavy machine load and passes on rerun: never loosen).
@@ -135,12 +139,15 @@ Changes since build 3:
 - Link buttons on the place page stack when they do not fit on one line.
 - Three more pictures for historic places in the north.
 - (rel38) Pictures of visible cards no longer change when you move between lists; faster picture lookup; settings and sources text mention cities.
+- (added 2026-12-19, rel39) Enamel is the default badge style for new installs (anyone who already chose a style keeps it); locked collection medals are clearly dimmer than earned ones; the badge style picker marks the chosen style with a ring and a check.
+- Six more Ukrainian cities (Mariupol, Horlivka, Kamianske, Kremenchuk, Bila Tserkva, Kerch) and new illustrations for 18 Ukrainian cities.
+- Websites of occupation authorities are no longer shown on place pages (13 places).
 - Travel stories are credited to Everymilestory.com (no personal name).
 - Cities have their own art by region (city regions), fun facts for more places, nationalpark art.
 - TO check on a phone: stamps on a narrow screen (SE) and in light mode, map pin icons, picture spread in lists, Travel story sheet.
-- Draft "What to test" text (English) for the next upload is in the chat of 2026-12-18; the app was installed on the owner's phone up to rel38 (2026-12-19; not uploaded to TestFlight). rel38 = everything above; the app is about 938 MB with art compressed to 1280 px / quality 75 (see open questions).
+- Draft "What to test" text (English) for the next upload is in the chat of 2026-12-18; the app was installed on the owner's phone up to rel39 (2026-12-19; not uploaded to TestFlight). rel39 = everything above; the app is about 944 MB with art compressed to 1280 px / quality 75 (see open questions).
 
-Draft "What to test" text for the next TestFlight upload (written 2026-12-19, English, covers everything up to rel38):
+Draft "What to test" text for the next TestFlight upload (written 2026-12-19, English, covers everything up to rel39):
 - Badges: open Progress > Badges. Badges are bigger now. Tap one to see it large; share it with the new Share button. Try the four badge styles in Settings.
 - Ranks: tap your rank on Journey to see the levels sheet with the new emblems.
 - Cities: museums, towers, bridges and castles now show their city under the name (for example "Chicago, Illinois, United States").
@@ -148,6 +155,7 @@ Draft "What to test" text for the next TestFlight upload (written 2026-12-19, En
 - Pictures: scroll Explore and search; neighbouring places should not show the same picture.
 - Stamps and cards: visited places show a bigger stamp; all cards have the same height.
 - Close-match pictures: on a state park or reserve with a small paintbrush on its picture, tap it and try "Send a request" (it opens your mail app with a prepared message).
+- Badges again: Enamel is the default style now; in Settings > Badge style the chosen style has a ring and a check. In the collections (states, provinces, countries) the places you have not visited are clearly dimmer.
 - Please tell us about: anything that jumps, cut-off text in large text sizes or light mode, and badge rings that look off-centre.
 
 Archive (shipped versions):
