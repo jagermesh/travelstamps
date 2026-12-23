@@ -107,12 +107,25 @@ struct Catalog: Sendable {
         code.utf8.count == 2 && code.utf8.allSatisfy { $0 >= 65 && $0 <= 90 }
     }
 
-    /// Non-retired places per interest (any featured flag). Computed once.
-    /// Umbrellas count only when visited (`visitedIDs`).
+    /// Places per interest for the award denominators: the non-retired, non-umbrella FEATURED places (`Place.isFeatured`, best RPS
+    /// >= 7; computed once) plus, for every place `visitedIDs` resolve to (raw visit ids, aliases allowed, each place once), the
+    /// ones that are not in that base: a visited non-featured place and a visited umbrella, in each of their interests. A visit
+    /// therefore never drops out of a total, and an unvisited non-featured place never counts.
     func interestTotals(visitedIDs: Set<String> = []) -> [Interest: Int] {
         var t = totals.interestTotals(places)
-        for p in visibleUmbrellas(visitedIDs: visitedIDs) where !p.retired { for i in p.interests { t[i, default: 0] += 1 } }
+        guard !visitedIDs.isEmpty else { return t }
+        var seen = Set<String>()
+        for id in visitedIDs {
+            guard let p = place(id: id), !p.retired, seen.insert(p.id).inserted, p.umbrella || !p.isFeatured else { continue }
+            for i in p.interests { t[i, default: 0] += 1 }
+        }
         return t
+    }
+
+    /// The unvisited side of `Progress.summary`: the featured places of the scope per kind and per group (cached per scope / home /
+    /// Cities layer; see `ProgressTotals`).
+    func progressTotals(in scope: Scope, homeCountry: String, citiesLayer: Bool) -> ProgressTotals {
+        totals.progress(places, scope: scope, home: homeCountry, citiesLayer: citiesLayer)
     }
 
     /// Distinct `primaryCountry(home:)` codes of the non-retired places. Computed once per `home`.
@@ -249,17 +262,44 @@ enum HomeCountry {
     }
 }
 
+/// Featured places per kind and per group for one scope (the cached, visit-independent side of `Progress.summary`).
+struct ProgressTotals: Sendable {
+    var kinds: [PlaceKind: Int] = [:]
+    var groups: [PlaceGroup: Int] = [:]
+}
+
 /// Lock-protected memo of the catalog-wide award totals (the catalog never changes after decoding).
 final class AwardTotalsCache: @unchecked Sendable {
     private let lock = NSLock()
     private var interests: [Interest: Int]?
     private var countries: [String: Set<String>] = [:]
+    private var progressByKey: [ProgressKey: ProgressTotals] = [:]
+
+    private struct ProgressKey: Hashable { let home: String?; let citiesLayer: Bool }
+
+    /// Featured, non-retired, non-umbrella places of the scope (country-only ones are left out of Global) per kind and per
+    /// category: the base group (when the place has one) and every award interest (plus the Cities layer when `citiesLayer`).
+    func progress(_ places: [Place], scope: Scope, home: String, citiesLayer: Bool) -> ProgressTotals {
+        lock.lock(); defer { lock.unlock() }
+        let key = ProgressKey(home: scope == .home ? home : nil, citiesLayer: citiesLayer)
+        if let hit = progressByKey[key] { return hit }
+        var result = ProgressTotals()
+        for p in places where !p.retired && !p.umbrella && p.isFeatured {
+            if scope == .home ? !p.countryCodes.contains(home) : p.isHidden(in: scope) { continue }
+            let groups = p.progressGroups(citiesLayer: citiesLayer)
+            guard !groups.isEmpty else { continue }
+            result.kinds[p.kind, default: 0] += 1
+            for g in groups { result.groups[g, default: 0] += 1 }
+        }
+        progressByKey[key] = result
+        return result
+    }
 
     func interestTotals(_ places: [Place]) -> [Interest: Int] {
         lock.lock(); defer { lock.unlock() }
         if let interests { return interests }
         var t: [Interest: Int] = [:]
-        for p in places where !p.retired && !p.umbrella { for i in p.interests { t[i, default: 0] += 1 } }
+        for p in places where !p.retired && !p.umbrella && p.isFeatured { for i in p.interests { t[i, default: 0] += 1 } }
         interests = t
         return t
     }

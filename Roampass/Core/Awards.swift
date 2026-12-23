@@ -204,9 +204,10 @@ enum Awards {
         }
         checkInDates.sort()
 
-        // An umbrella counts only when visited: the visits are the only input, so the totals derive from them.
+        // An umbrella counts only when visited (countries) and an unvisited non-featured place never counts: the visits are the input.
         let seenUmbrellas = Set(dated.filter(\.place.umbrella).map(\.place.id))
-        let interestTotals = catalog.interestTotals(visitedIDs: seenUmbrellas)
+        // Every visited place goes in: a visited non-featured place joins the denominators of its interests (a visit never drops out).
+        let interestTotals = catalog.interestTotals(visitedIDs: Set(dated.map(\.place.id)))
         let countryTotal = catalog.countryTotal(home: homeCountry, visitedIDs: seenUmbrellas)
 
         let memory = remembered.isEmpty ? [:] : RememberedCompletion.merged(remembered, []).reduce(into: [String: Date]()) { $0[$1.id] = $1.date }
