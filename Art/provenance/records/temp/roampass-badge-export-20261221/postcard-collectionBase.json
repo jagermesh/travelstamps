@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/collectionBase.png",
+  "master_sha256": "d2a39f6092eff00be2927fbe3d311c61963b8a4f64d79473e5b3c1c146cd97f7",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/collectionBase.png",
+  "source_sha256": "6d8081ad23147f0a38fb9885757bf38cac56eeec66893dbf3a7706216fe211c6",
+  "prior_master_archive": "Art/provenance/originals/6d8081ad23147f0a38fb9885757bf38cac56eeec66893dbf3a7706216fe211c6.png",
+  "prompt": "Create ONE original empty circle medallion base for a premium miniature postcard achievement badge set. Square 1:1; centered perfectly, diameter 90% canvas; entire exterior fully transparent, clean circular edge, absolutely no shadows outside badge. Thin fine cream paper-like embossed rim and a muted cool slate-blue-gray (#586B82) accent ring. Inside completely blank, smooth, very pale warm ivory blank circular field, intentionally spacious and even; faint subtle paper brush texture, no landscape, no scene, no focal subject, no color blobs or gradients in center, no symbol, no icons, no map, no text, numbers, logos, watermark or signature. Designed for programmatic overlay of a dark colored geographic outline.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Create ONE original empty circle medallion base for a premium miniature postcard achievement badge set. Square 1:1; centered perfectly, diameter 90% canvas; entire exterior fully transparent, clean circular edge, absolutely no shadows outside badge. Thin fine cream paper-like embossed rim and a muted cool slate-blue-gray (#586B82) accent ring. Inside completely blank, smooth, very pale warm ivory blank circular field, intentionally spacious and even; faint subtle paper brush texture, no landscape, no scene, no focal subject, no color blobs or gradients in center, no symbol, no icons, no map, no text, numbers, logos, watermark or signature. Designed for programmatic overlay of a dark colored geographic outline."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/collectionBase.json",
+      "record_index": 1540,
+      "recorded_hashes": {
+        "master_sha256": "6d8081ad23147f0a38fb9885757bf38cac56eeec66893dbf3a7706216fe211c6",
+        "source_sha256": "19fdfe8c5991d2630703933997879aab7428244f039264aaee0c6e1c9d1fc6fa"
+      },
+      "source_hashes": {
+        "generated_images/exec-b283c536-e946-43d0-8efb-972b282e348f.png": "19fdfe8c5991d2630703933997879aab7428244f039264aaee0c6e1c9d1fc6fa"
+      },
+      "source_paths": [
+        "generated_images/exec-b283c536-e946-43d0-8efb-972b282e348f.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Create ONE original empty circle medallion base for a premium miniature postcard achievement badge set. Square 1:1; centered perfectly, diameter 90% canvas; entire exterior fully transparent, clean circular edge, absolutely no shadows outside badge. Thin fine cream paper-like embossed rim and a muted cool slate-blue-gray (#586B82) accent ring. Inside completely blank, smooth, very pale warm ivory blank circular field, intentionally spacious and even; faint subtle paper brush texture, no landscape, no scene, no focal subject, no color blobs or gradients in center, no symbol, no icons, no map, no text, numbers, logos, watermark or signature. Designed for programmatic overlay of a dark colored geographic outline."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/manifest.json",
+      "record_index": 1582,
+      "recorded_hashes": {
+        "master_sha256": "6d8081ad23147f0a38fb9885757bf38cac56eeec66893dbf3a7706216fe211c6",
+        "source_sha256": "19fdfe8c5991d2630703933997879aab7428244f039264aaee0c6e1c9d1fc6fa"
+      },
+      "source_hashes": {
+        "generated_images/exec-b283c536-e946-43d0-8efb-972b282e348f.png": "19fdfe8c5991d2630703933997879aab7428244f039264aaee0c6e1c9d1fc6fa"
+      },
+      "source_paths": [
+        "generated_images/exec-b283c536-e946-43d0-8efb-972b282e348f.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/collectionBase.png",
+    "sha256": "6d8081ad23147f0a38fb9885757bf38cac56eeec66893dbf3a7706216fe211c6",
+    "bytes": 350696,
+    "opaque_bbox": [
+      9,
+      16,
+      520,
+      522
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      3,
+      525,
+      527
+    ],
+    "center_offset": [
+      -5.0,
+      -0.5
+    ],
+    "shift": [
+      5,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  },
+  "after": {
+    "path": "Art/badges/postcard/collectionBase.png",
+    "sha256": "d2a39f6092eff00be2927fbe3d311c61963b8a4f64d79473e5b3c1c146cd97f7",
+    "bytes": 298541,
+    "opaque_bbox": [
+      14,
+      16,
+      525,
+      522
+    ],
+    "nonzero_alpha_bbox": [
+      5,
+      3,
+      530,
+      527
+    ],
+    "center_offset": [
+      0.0,
+      -0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

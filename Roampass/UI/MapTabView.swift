@@ -144,7 +144,7 @@ struct MapTabView: View {
 
     private func card(_ place: Place, visit: Visit?) -> some View {
         let justMarked = moment.stampedPlaceID == place.id && visit != nil
-        return PlaceMapCard(place: place, visit: visit, catalog: catalog, home: settings.homeCountry(in: catalog),
+        return PlaceMapCard(place: place, visit: visit, catalog: catalog, home: settings.displayHome(for: place, in: catalog),
                             stamped: justMarked, onMark: {
             moment.mark(place, visitedBefore: Set(resolvedVisits(entities, catalog: catalog).keys), catalog: catalog, home: settings.homeCountry(in: catalog), store: store)
         }, onRemove: {

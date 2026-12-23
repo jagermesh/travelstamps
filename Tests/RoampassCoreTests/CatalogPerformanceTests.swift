@@ -17,7 +17,8 @@ struct CatalogPerformanceTests {
     /// Reference: filter, then sort by folded name, then id.
     static func referencePlaces(_ catalog: Catalog, scope: Scope, home: String, kind: PlaceKind?, query: String,
                                 featuredOnly: Bool = false, includingCountryOnly: Bool = false,
-                                rankInterests: Set<Interest> = [], rankHiddenBase: Set<PlaceGroup> = []) -> [Place] {
+                                rankInterests: Set<Interest> = [], rankHiddenBase: Set<PlaceGroup> = [],
+                                visited: Set<String> = [], hideUmbrellas: Bool = true) -> [Place] {
         let needle = fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
         // Rank of a text match: 1 whole-name prefix, 2 prefix of a later word, 3 inside a word, 4 region only, 5 film title only
         // (a place matched by a film title but by neither its name nor its region; listed once, after every other match).
@@ -40,6 +41,8 @@ struct CatalogPerformanceTests {
             // A landmark of subtype city / capital has no base group: it is listed only through an enabled interest.
             let noBase = p.kind == .landmark && NoBaseGroupSubtypeTests.noBaseSubtypes.contains(p.subtype)
             if p.retired || (featuredOnly && (!p.isFeatured || noBase)) { return nil }
+            // Series umbrellas (owner decision 2026-12-20): hidden unless visited. `hideUmbrellas: false` is the old, rule-free reference.
+            if hideUmbrellas && p.umbrella && !visited.contains(p.id) { return nil }
             if scope == .home && !p.countryCodes.contains(home) { return nil }
             // Country-only places (any RU code, or the countryOnly flag) are hidden in Global (RussiaScopeTests).
             if scope == .global && p.isCountryOnly && !includingCountryOnly { return nil }
@@ -68,8 +71,10 @@ struct CatalogPerformanceTests {
     /// Reference for `popular`: popularity desc, then folded name, then id.
     static func referencePopular(_ catalog: Catalog, scope: Scope, home: String, kind: PlaceKind?,
                                  limit: Int, excluding: Set<String>, interests: Set<Interest> = [],
-                                 hiddenBase: Set<PlaceGroup> = []) -> [Place] {
+                                 hiddenBase: Set<PlaceGroup> = [], visited: Set<String> = [],
+                                 hideUmbrellas: Bool = true) -> [Place] {
         let rows: [(Place, String)] = catalog.places.compactMap { p in
+            if hideUmbrellas && p.umbrella && !visited.contains(p.id) { return nil }
             // Documented rule: the Cities layer never widens suggestions (only the featured flag decides for it).
             let shownBy = interests.subtracting([.regionalCities])
             if p.retired || !p.isShown(enabled: shownBy, hiddenBase: hiddenBase) || excluding.contains(p.id) { return nil }
@@ -91,9 +96,11 @@ struct CatalogPerformanceTests {
         return PlaceKind.allCases.filter { present.contains($0) }
     }
 
-    static func referenceSummary(_ catalog: Catalog, visits: [Visit], scope: Scope, home: String) -> ProgressSummary {
+    static func referenceSummary(_ catalog: Catalog, visits: [Visit], scope: Scope, home: String,
+                                 hideUmbrellas: Bool = true) -> ProgressSummary {
         let visited = Set(visits.map(\.placeID))
-        let shownPlaces = referencePlaces(catalog, scope: scope, home: home, kind: nil, query: "")
+        let shownPlaces = referencePlaces(catalog, scope: scope, home: home, kind: nil, query: "", visited: visited,
+                                         hideUmbrellas: hideUmbrellas)
         // Global: visited country-only places count in visited and in total (they are added back), unvisited ones stay out.
         let hiddenVisited = scope == .global ? catalog.places.filter { !$0.retired && $0.isCountryOnly && visited.contains($0.id) } : []
         let all = shownPlaces + hiddenVisited

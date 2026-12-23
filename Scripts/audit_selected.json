@@ -1,0 +1,4799 @@
+{
+ "comment": "Frozen by Scripts/audit_resolve.py (external audit phase 2, 2026-12-22): unambiguous Wikidata matches for the audit's missing candidates (name+country+coordinates, sitelinks >= 8, no catalog duplicate, no occupied region). Same entry shape as owner_landmarks.json; read by owner_landmarks.collect().",
+ "places": [
+  {
+   "qid": "Q288",
+   "name": "Tours",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q311",
+   "name": "Père Lachaise Cemetery",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3896",
+   "name": "Goslar",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q3992",
+   "name": "Liège",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q4069",
+   "name": "North Cape",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q4077",
+   "name": "Görlitz",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q4085",
+   "name": "Cape Agulhas",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q4092",
+   "name": "Cape of Good Hope",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q4656",
+   "name": "Pula",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q5316",
+   "name": "Rovinj",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q5460",
+   "name": "Stellenbosch",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q7350",
+   "name": "Panama Canal",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q8356",
+   "name": "Valladolid",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q9888",
+   "name": "Ooty",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q10313",
+   "name": "San Sebastián",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q10923",
+   "name": "Winterberg",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q11290",
+   "name": "Grand Central Terminal",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q12996",
+   "name": "Ostend",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q13153",
+   "name": "Ronda",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q13369",
+   "name": "Rimini",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q13373",
+   "name": "Lucca",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q14632",
+   "name": "Tana Toraja",
+   "subtype": "cultural_landscape",
+   "interests": []
+  },
+  {
+   "qid": "Q14657",
+   "name": "Vyborg",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q15291",
+   "name": "Rigi",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q15682",
+   "name": "Cádiz",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q15757",
+   "name": "Suzdal",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q15758",
+   "name": "Anapa",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q15775",
+   "name": "Gelendzhik",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q17541",
+   "name": "Victoria Peak",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q19491",
+   "name": "Nha Trang",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q24061",
+   "name": "Mnemba Island",
+   "subtype": "dive_site",
+   "interests": [
+    "diveSites"
+   ]
+  },
+  {
+   "qid": "Q25172",
+   "name": "Pila",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q25304",
+   "name": "Pichilemu",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q25331",
+   "name": "Odense",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q30958",
+   "name": "Philipsburg",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q49131",
+   "name": "Freedom Trail",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q50189",
+   "name": "Annecy",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q54126",
+   "name": "Puente del Inca",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q54747",
+   "name": "Tropea",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q57200",
+   "name": "St. Pete Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q64011",
+   "name": "Lauterbrunnen",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q64108",
+   "name": "Engelberg",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q68103",
+   "name": "Interlaken",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q69693",
+   "name": "Saas-Fee",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q79603",
+   "name": "Orange Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q80563",
+   "name": "Amalfi",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q81345",
+   "name": "Positano",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q81427",
+   "name": "Ravello",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q93347",
+   "name": "Mostar",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q108247",
+   "name": "Dinant",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q111414",
+   "name": "Coron",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q112019",
+   "name": "Sirmione",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q113826",
+   "name": "Charles Darwin Research Station",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q119498",
+   "name": "Valle de la Luna",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q122225",
+   "name": "Seongsan Ilchulbong",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q127963",
+   "name": "Eram Garden",
+   "subtype": "garden",
+   "interests": [
+    "zoosAndGardens"
+   ]
+  },
+  {
+   "qid": "Q127968",
+   "name": "Sani Pass",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q129610",
+   "name": "Galway",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q130994",
+   "name": "Colmar",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q132220",
+   "name": "Kylemore Abbey",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q132790",
+   "name": "Biarritz",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q133315",
+   "name": "Limerick",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q136769",
+   "name": "Yasawa Islands",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q141983",
+   "name": "Bromont",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q146219",
+   "name": "Erg Chebbi",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q147557",
+   "name": "Snaefell",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q148998",
+   "name": "Ještěd",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q152294",
+   "name": "Mount Nyangani",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q153494",
+   "name": "Rothenburg ob der Tauber",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q155174",
+   "name": "Maracanã Stadium",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q155495",
+   "name": "Golden Mountains of Altai",
+   "subtype": "world_heritage",
+   "interests": [
+    "unesco"
+   ]
+  },
+  {
+   "qid": "Q155921",
+   "name": "Bletchley Park",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q160493",
+   "name": "Inverness",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q162022",
+   "name": "Mechelen",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q163108",
+   "name": "Saint-Malo",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q164216",
+   "name": "Monastery of Saint Naum",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q167668",
+   "name": "Liepāja",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q169175",
+   "name": "Cabo da Roca",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q169997",
+   "name": "Darjeeling",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q171332",
+   "name": "Bahrain International Circuit",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q171810",
+   "name": "Alanya",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q172267",
+   "name": "Bodrum",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q177477",
+   "name": "Baikonur Cosmodrome",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q178188",
+   "name": "Pereslavl-Zalessky",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q178382",
+   "name": "Jūrmala",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q178813",
+   "name": "Herculaneum",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q181523",
+   "name": "Cerro San Cristóbal",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q182299",
+   "name": "Chania",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q182945",
+   "name": "Queen Emma Bridge",
+   "subtype": "bridge",
+   "interests": []
+  },
+  {
+   "qid": "Q183551",
+   "name": "Waterford",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q185632",
+   "name": "Limassol",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q187352",
+   "name": "Kavala",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q187572",
+   "name": "Zell am See",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q187893",
+   "name": "San Pedro de Atacama",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q187944",
+   "name": "Jahorina",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q189288",
+   "name": "Stratford-upon-Avon",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q192522",
+   "name": "Çatalhöyük",
+   "subtype": "archaeological_site",
+   "interests": [
+    "unesco"
+   ]
+  },
+  {
+   "qid": "Q193215",
+   "name": "Château de Chenonceau",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q193331",
+   "name": "Kiritimati",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q193367",
+   "name": "Porvoo",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q193722",
+   "name": "Sergiyev Posad",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q193965",
+   "name": "Kamianets-Podilskyi",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q193989",
+   "name": "Geirangerfjord",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q196786",
+   "name": "Uglich",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q199952",
+   "name": "Taormina",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q200908",
+   "name": "Rethymno",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q201631",
+   "name": "Orchha",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q202337",
+   "name": "Nafplio",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q204658",
+   "name": "Aletsch Glacier",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q205367",
+   "name": "Château de Chambord",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q206194",
+   "name": "Citadelle Laferrière",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q207143",
+   "name": "Zlatibor",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q207277",
+   "name": "Mdina",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q207736",
+   "name": "St Andrews",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q207870",
+   "name": "Casa Milà",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q208352",
+   "name": "Borjomi",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q211970",
+   "name": "Entebbe",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q212205",
+   "name": "Nærøyfjord",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q212214",
+   "name": "Amalfi Coast",
+   "subtype": "cultural_landscape",
+   "interests": []
+  },
+  {
+   "qid": "Q212248",
+   "name": "Ibirapuera Park",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q213296",
+   "name": "Sinaia",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q213372",
+   "name": "Mykines",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q214944",
+   "name": "Göbekli Tepe",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q217043",
+   "name": "Olduvai Gorge",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q218768",
+   "name": "Rabaul",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q219417",
+   "name": "Húsavík",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q221883",
+   "name": "Kish Island",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q223726",
+   "name": "Hill of Crosses",
+   "subtype": "monument",
+   "interests": []
+  },
+  {
+   "qid": "Q229624",
+   "name": "Zuma Rock",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q231720",
+   "name": "Honfleur",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q237614",
+   "name": "Nimrud",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q239935",
+   "name": "City of Arts and Sciences",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q240247",
+   "name": "San Juan del Sur",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q240719",
+   "name": "Qeshm Island",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q244095",
+   "name": "Bellagio",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q251137",
+   "name": "Knysna",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q253375",
+   "name": "Tindhólmur",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q258363",
+   "name": "Moucha Island",
+   "subtype": "dive_site",
+   "interests": [
+    "diveSites"
+   ]
+  },
+  {
+   "qid": "Q258429",
+   "name": "Jajce",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q264862",
+   "name": "Tavurvur",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q266230",
+   "name": "Oberstdorf",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q269273",
+   "name": "Spanish Riding School",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q270328",
+   "name": "Vernazza",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q273030",
+   "name": "Haridwar",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q275862",
+   "name": "Óbidos",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q282536",
+   "name": "Jasná",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q292217",
+   "name": "Île aux Cerfs",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q308926",
+   "name": "Antelope Canyon",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q309104",
+   "name": "Tibesti Mountains",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q313632",
+   "name": "Cerro Bayo",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q319172",
+   "name": "Externsteine",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q319296",
+   "name": "Madara Rider",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q322361",
+   "name": "Ribe",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q334331",
+   "name": "Tihany Abbey",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q338512",
+   "name": "Matmata",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q339535",
+   "name": "Hammamet",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q342168",
+   "name": "Đurđevića Tara Bridge",
+   "subtype": "bridge",
+   "interests": []
+  },
+  {
+   "qid": "Q345279",
+   "name": "Łazienki Park",
+   "subtype": "garden",
+   "interests": [
+    "zoosAndGardens"
+   ]
+  },
+  {
+   "qid": "Q367943",
+   "name": "Perito Moreno Glacier",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q370495",
+   "name": "Dahab",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q371908",
+   "name": "Albertina",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q377792",
+   "name": "Casapueblo",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q378109",
+   "name": "Cape Point",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q384463",
+   "name": "Voroneț Monastery",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q384885",
+   "name": "Val Gardena",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q385206",
+   "name": "Yungas Road",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q388667",
+   "name": "Universeum",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q388977",
+   "name": "Old Orchard Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q389908",
+   "name": "Château d'Amboise",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q390587",
+   "name": "Samobor",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q391215",
+   "name": "Volubilis",
+   "subtype": "archaeological_site",
+   "interests": [
+    "unesco"
+   ]
+  },
+  {
+   "qid": "Q392285",
+   "name": "Špindlerův Mlýn",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q392766",
+   "name": "Mount Yasur",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q402937",
+   "name": "Ahsan Manzil",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q416098",
+   "name": "Akaroa",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q421232",
+   "name": "Akrotiri",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q423525",
+   "name": "ʻIolani Palace",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q426904",
+   "name": "Kimbe Bay",
+   "subtype": "dive_site",
+   "interests": [
+    "diveSites"
+   ]
+  },
+  {
+   "qid": "Q446176",
+   "name": "Altun Ha",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q447952",
+   "name": "Jameos del Agua",
+   "subtype": "cave",
+   "interests": [
+    "caves"
+   ]
+  },
+  {
+   "qid": "Q453805",
+   "name": "Partnach Gorge",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q461371",
+   "name": "Casa Batlló",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q464266",
+   "name": "Dura-Europos",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q466614",
+   "name": "Hatra",
+   "subtype": "archaeological_site",
+   "interests": [
+    "unesco"
+   ]
+  },
+  {
+   "qid": "Q473467",
+   "name": "Carrick-a-Rede Rope Bridge",
+   "subtype": "bridge",
+   "interests": []
+  },
+  {
+   "qid": "Q474998",
+   "name": "Pula Arena",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q478181",
+   "name": "Fort Santiago",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q478926",
+   "name": "Casa Rosada",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q483388",
+   "name": "Shamanka Rock",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q486202",
+   "name": "Råbjerg Mile",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q489417",
+   "name": "Eastern State Penitentiary",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q490595",
+   "name": "Daytona Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q490898",
+   "name": "Larabanga Mosque",
+   "subtype": "mosque",
+   "interests": []
+  },
+  {
+   "qid": "Q490981",
+   "name": "Bukchon Hanok Village",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q492781",
+   "name": "Mount Myohyang",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q493030",
+   "name": "Soufrière",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q493117",
+   "name": "Fisherman's Bastion",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q495547",
+   "name": "Mindelo",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q496543",
+   "name": "Wat Rong Khun",
+   "subtype": "temple",
+   "interests": []
+  },
+  {
+   "qid": "Q501851",
+   "name": "Bibliotheca Alexandrina",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q502141",
+   "name": "Rishikesh",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q506465",
+   "name": "Reichsburg Cochem",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q515253",
+   "name": "Tanah Lot",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q517081",
+   "name": "Westerplatte",
+   "subtype": "monument",
+   "interests": []
+  },
+  {
+   "qid": "Q517783",
+   "name": "Pinamar",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q519756",
+   "name": "El Tatio",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q521811",
+   "name": "Cerro Castor",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q527548",
+   "name": "Mount Karthala",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q529807",
+   "name": "Máncora",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q533861",
+   "name": "Tatacoa Desert",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q537641",
+   "name": "Qasr Kharana",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q541750",
+   "name": "Timmendorfer Strand",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q546010",
+   "name": "Ani",
+   "subtype": "archaeological_site",
+   "interests": [
+    "unesco"
+   ]
+  },
+  {
+   "qid": "Q546234",
+   "name": "Anibare Bay",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q548679",
+   "name": "Marina Bay Sands",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q554480",
+   "name": "Látrabjarg",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q567525",
+   "name": "Bouillon Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q570287",
+   "name": "Pismo Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q574475",
+   "name": "Poiana Brașov",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q578060",
+   "name": "Longwood House",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q584366",
+   "name": "Mnajdra",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q584849",
+   "name": "Deerfield Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q590742",
+   "name": "Dallol",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q593597",
+   "name": "Reine",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q595165",
+   "name": "Carretera Austral",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q600282",
+   "name": "Isla del Sol",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q604953",
+   "name": "Festetics Palace",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q605455",
+   "name": "Bonampak",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q608580",
+   "name": "Ulugh Beg Observatory",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q616509",
+   "name": "Sherkala",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q617248",
+   "name": "Donovaly",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q617699",
+   "name": "Mount Snow",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q618753",
+   "name": "Apo Island",
+   "subtype": "dive_site",
+   "interests": [
+    "diveSites"
+   ]
+  },
+  {
+   "qid": "Q624641",
+   "name": "Arachova",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q627886",
+   "name": "Bells Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q629641",
+   "name": "Baščaršija",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q630135",
+   "name": "Gardens by the Bay",
+   "subtype": "garden",
+   "interests": [
+    "zoosAndGardens"
+   ]
+  },
+  {
+   "qid": "Q638272",
+   "name": "Oklahoma City National Memorial",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q646974",
+   "name": "Seaplane Harbour",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q650517",
+   "name": "Bob Marley Museum",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q656587",
+   "name": "Fort Zeelandia",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q661856",
+   "name": "Schynige Platte",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q665000",
+   "name": "Grauspitz",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q665676",
+   "name": "Jungfraujoch",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q666796",
+   "name": "Gornergrat",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q667615",
+   "name": "Admont Abbey",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q668600",
+   "name": "Dürnstein",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q671486",
+   "name": "Bastei",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q671860",
+   "name": "Vintgar Gorge",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q671935",
+   "name": "Shah-i-Zinda",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q672368",
+   "name": "Castillo de San Felipe de Lara",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q673418",
+   "name": "Bondi Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q675184",
+   "name": "Saharna Monastery",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q676778",
+   "name": "Chefchaouen",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q680813",
+   "name": "Cristo Rei of Dili",
+   "subtype": "monument",
+   "interests": []
+  },
+  {
+   "qid": "Q681802",
+   "name": "Bolama",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q682684",
+   "name": "Schafberg",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q685369",
+   "name": "Vík í Mýrdal",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q685524",
+   "name": "Miniatur Wunderland",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q690372",
+   "name": "Tazumal",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q691153",
+   "name": "Glendalough",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q694057",
+   "name": "Arno Atoll",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q694270",
+   "name": "Grossglockner High Alpine Road",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q695265",
+   "name": "Hormuz Island",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q701647",
+   "name": "Orchid Island",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q701689",
+   "name": "Green Island",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q717351",
+   "name": "Pitch Lake",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q727560",
+   "name": "Cap Skirring",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q731947",
+   "name": "Fongafale",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q732548",
+   "name": "Lagos",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q739411",
+   "name": "Banda Islands",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q739802",
+   "name": "Sarmizegetusa Regia",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q740648",
+   "name": "Pylypets",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q744591",
+   "name": "Richat Structure",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q748028",
+   "name": "Puerto Madryn",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q751987",
+   "name": "Masmak Fort",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q754397",
+   "name": "Dohány Street Synagogue",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q755106",
+   "name": "Rehoboth Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q756774",
+   "name": "Olkhon Island",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q766455",
+   "name": "Sevanavank",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q766490",
+   "name": "Mount Bachelor",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q771059",
+   "name": "Al-Ukhaidir Fortress",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q771765",
+   "name": "Tioman Island",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q772211",
+   "name": "Intramuros",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q772656",
+   "name": "Magellan’s Cross",
+   "subtype": "monument",
+   "interests": []
+  },
+  {
+   "qid": "Q774021",
+   "name": "Templo Mayor",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q774941",
+   "name": "Chacaltaya",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q780905",
+   "name": "Tottori Sand Dunes",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q781553",
+   "name": "Puerto Madero",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q781921",
+   "name": "Marsaxlokk",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q783742",
+   "name": "Pico Duarte",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q785544",
+   "name": "Olesko Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q785665",
+   "name": "Mount Tamalpais",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q787095",
+   "name": "Dahlak Kebir",
+   "subtype": "dive_site",
+   "interests": [
+    "diveSites"
+   ]
+  },
+  {
+   "qid": "Q788084",
+   "name": "Avenue of the Baobabs",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q789104",
+   "name": "Bakuriani",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q790099",
+   "name": "Banteay Srei",
+   "subtype": "temple",
+   "interests": []
+  },
+  {
+   "qid": "Q797624",
+   "name": "Babele",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q798672",
+   "name": "Brattahlíð",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q804144",
+   "name": "Boquete",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q806076",
+   "name": "Banana Islands",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q814899",
+   "name": "Beiteddine Palace",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q816437",
+   "name": "Skara Brae",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q819123",
+   "name": "Kolmanskop",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q831322",
+   "name": "Recoleta Cemetery",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q837547",
+   "name": "Repulse Bay",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q839805",
+   "name": "Myrtle Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q841700",
+   "name": "Colonial Williamsburg",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q843138",
+   "name": "Bhaktapur",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q843869",
+   "name": "High Line",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q844192",
+   "name": "Sveti Stefan",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q848909",
+   "name": "Fort William",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q851077",
+   "name": "Parga",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q852653",
+   "name": "Cocoa Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q856866",
+   "name": "Cabo Girão",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q857763",
+   "name": "Caminito del Rey",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q864796",
+   "name": "Medeu",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q870844",
+   "name": "Sentosa",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q880046",
+   "name": "Saltos del Monday",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q881739",
+   "name": "Blarney Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q886946",
+   "name": "Blue Lagoon",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q889530",
+   "name": "Chornomorsk",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q891027",
+   "name": "Boiling Lake",
+   "subtype": "lake",
+   "interests": [
+    "lakes"
+   ]
+  },
+  {
+   "qid": "Q891266",
+   "name": "Bolaven Plateau",
+   "subtype": "cultural_landscape",
+   "interests": []
+  },
+  {
+   "qid": "Q909059",
+   "name": "Ramla Bay",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q911049",
+   "name": "Bretton Woods",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q913060",
+   "name": "Gubałówka",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q916382",
+   "name": "Ollantaytambo",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q917489",
+   "name": "Yanar Dag",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q917970",
+   "name": "Manarola",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q918623",
+   "name": "Setenil de las Bodegas",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q922360",
+   "name": "Plettenberg Bay",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q924254",
+   "name": "Titanic Belfast",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q924537",
+   "name": "Sheregesh",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q924568",
+   "name": "Nzulezo",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q926100",
+   "name": "Brokopondo Reservoir",
+   "subtype": "lake",
+   "interests": [
+    "lakes"
+   ]
+  },
+  {
+   "qid": "Q930795",
+   "name": "Sans-Souci Palace",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q934803",
+   "name": "Transfăgărășan",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q937130",
+   "name": "Trou au Natron",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q937167",
+   "name": "Rano Raraku",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q938536",
+   "name": "Trancoso",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q943794",
+   "name": "Pidhirtsi Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q943946",
+   "name": "Nyhavn",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q944137",
+   "name": "Frigiliana",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q945061",
+   "name": "Ilhabela",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q946143",
+   "name": "Sighnaghi",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q947870",
+   "name": "Torre Latinoamericana",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q949750",
+   "name": "Kuthodaw Pagoda",
+   "subtype": "temple",
+   "interests": []
+  },
+  {
+   "qid": "Q950503",
+   "name": "Montañita",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q952929",
+   "name": "Madonna di Campiglio",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q953449",
+   "name": "Porlamar",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q953935",
+   "name": "Lulworth Cove",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q956911",
+   "name": "Otrar",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q963472",
+   "name": "Voortrekker Monument",
+   "subtype": "monument",
+   "interests": []
+  },
+  {
+   "qid": "Q965491",
+   "name": "Merry Cemetery",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q968463",
+   "name": "Cahal Pech",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q968562",
+   "name": "Lamanai",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q971736",
+   "name": "Maragogi",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q974239",
+   "name": "Negril",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q976955",
+   "name": "Skardu",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q977422",
+   "name": "Chocolate Hills",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q977738",
+   "name": "Uaxactún",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q982881",
+   "name": "South Padre Island",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q988747",
+   "name": "Cannon Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q991574",
+   "name": "Villa Gesell",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q997407",
+   "name": "Bubaque",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q998510",
+   "name": "Furnas",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q998826",
+   "name": "Motovun",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q1001134",
+   "name": "Hilton Head Island",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q1001901",
+   "name": "Marsa Alam",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1004205",
+   "name": "Bulla Regia",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1004438",
+   "name": "Kaş",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1004939",
+   "name": "Bunce Island",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q1009268",
+   "name": "Douz",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1010933",
+   "name": "Beaufort Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1010998",
+   "name": "Portree",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1011039",
+   "name": "Sunny Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q1011162",
+   "name": "Bourscheid Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1011739",
+   "name": "Sälen",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q1012141",
+   "name": "Gutenberg Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1012374",
+   "name": "Hikone Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1013472",
+   "name": "Palanok Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1014747",
+   "name": "Český Šternberk Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1015958",
+   "name": "Praia do Forte",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q1018597",
+   "name": "Byron Bay",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1025086",
+   "name": "Franschhoek",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q1025124",
+   "name": "Munnar",
+   "subtype": "cultural_landscape",
+   "interests": []
+  },
+  {
+   "qid": "Q1025405",
+   "name": "Purmamarca",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1025465",
+   "name": "Muktinath Temple",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q1025501",
+   "name": "Cafayate",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1032248",
+   "name": "Habitat 67",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1044789",
+   "name": "West Edmonton Mall",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1046548",
+   "name": "Casa de la Vall",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1047206",
+   "name": "Lake Kariba",
+   "subtype": "lake",
+   "interests": [
+    "lakes"
+   ]
+  },
+  {
+   "qid": "Q1049644",
+   "name": "Piton de la Fournaise",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1055804",
+   "name": "Cerro Catedral",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q1055970",
+   "name": "Cerro Rico",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1056078",
+   "name": "Cerro de los Siete Colores",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1058965",
+   "name": "Erdene Zuu Monastery",
+   "subtype": "temple",
+   "interests": []
+  },
+  {
+   "qid": "Q1059720",
+   "name": "Pha That Luang",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q1059910",
+   "name": "Wat Pho",
+   "subtype": "temple",
+   "interests": []
+  },
+  {
+   "qid": "Q1061621",
+   "name": "Khan el-Khalili",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q1068812",
+   "name": "Cheddar Gorge",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1071520",
+   "name": "Ritsurin Garden",
+   "subtype": "garden",
+   "interests": [
+    "zoosAndGardens"
+   ]
+  },
+  {
+   "qid": "Q1072510",
+   "name": "Chapultepec Castle",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1076285",
+   "name": "Choquequirao",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1089225",
+   "name": "Vršič Pass",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1095484",
+   "name": "Piotrkowska Street",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1104936",
+   "name": "Coba",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1113602",
+   "name": "Bodrum Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1126258",
+   "name": "Stanley Park",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1133188",
+   "name": "Moszna Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1139689",
+   "name": "Wai-O-Tapu",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1140416",
+   "name": "Mergui Archipelago",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1141846",
+   "name": "Château de Cheverny",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1142015",
+   "name": "Salar de Atacama",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1142334",
+   "name": "Crystal Bridges Museum of American Art",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q1142395",
+   "name": "Heraclea Lyncestis",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1143382",
+   "name": "Red Rock Canyon National Conservation Area",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1146881",
+   "name": "Palacio de La Moneda",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1166159",
+   "name": "Rugova Canyon",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1180957",
+   "name": "Deadvlei",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1186358",
+   "name": "Nara Park",
+   "subtype": "garden",
+   "interests": [
+    "zoosAndGardens"
+   ]
+  },
+  {
+   "qid": "Q1186716",
+   "name": "Demänovská Ice Cave",
+   "subtype": "cave",
+   "interests": [
+    "caves"
+   ]
+  },
+  {
+   "qid": "Q1192713",
+   "name": "Livingston",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1196145",
+   "name": "Hunza Valley",
+   "subtype": "cultural_landscape",
+   "interests": []
+  },
+  {
+   "qid": "Q1205254",
+   "name": "Grand Ducal Palace",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1235610",
+   "name": "Valley of Geysers",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1236689",
+   "name": "Lund Cathedral",
+   "subtype": "cathedral",
+   "interests": []
+  },
+  {
+   "qid": "Q1243401",
+   "name": "Temple of Kom Ombo",
+   "subtype": "temple",
+   "interests": []
+  },
+  {
+   "qid": "Q1247039",
+   "name": "Baltit Fort",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1247496",
+   "name": "Rievaulx Abbey",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q1254826",
+   "name": "Cape Coast Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1257207",
+   "name": "Tre Cime di Lavaredo",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q1261915",
+   "name": "Jebel Shams",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q1269774",
+   "name": "Mount Liamuiga",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q1318670",
+   "name": "Chinatown",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q1319369",
+   "name": "Si Phan Don",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1321240",
+   "name": "Old North Church",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1328025",
+   "name": "Yu Garden",
+   "subtype": "garden",
+   "interests": [
+    "zoosAndGardens"
+   ]
+  },
+  {
+   "qid": "Q1328348",
+   "name": "Elevador Lacerda",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1330400",
+   "name": "Topes de Collantes",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1330558",
+   "name": "Nosy Be",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1338588",
+   "name": "Al-Hamidiyah Souq",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1339113",
+   "name": "Saona Island",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q1340624",
+   "name": "Rano Kau",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1348507",
+   "name": "Zócalo",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1348719",
+   "name": "Notre-Dame Cathedral",
+   "subtype": "cathedral",
+   "interests": []
+  },
+  {
+   "qid": "Q1351318",
+   "name": "Uplistsikhe",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1351868",
+   "name": "Ericeira",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1352908",
+   "name": "El Capitolio",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1360456",
+   "name": "Tambomachay",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1366027",
+   "name": "Mitla",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1367609",
+   "name": "Kariba Dam",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1368885",
+   "name": "Grandmaster's Palace",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1370650",
+   "name": "Nkhata Bay",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1371109",
+   "name": "Palácio da Bolsa",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1371343",
+   "name": "Wuzhen",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q1373583",
+   "name": "Registan",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1392962",
+   "name": "Failaka Island",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1394700",
+   "name": "Falls Creek",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q1395892",
+   "name": "La Hougue Bie",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1408988",
+   "name": "Fortress of São Miguel",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1409503",
+   "name": "Villa de Leyva",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1413595",
+   "name": "Potemkin Stairs",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1417475",
+   "name": "Great Pyramid of Cholula",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1419813",
+   "name": "Roatán",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1420196",
+   "name": "Fish River Canyon",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1424748",
+   "name": "Kokoda Track",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1424835",
+   "name": "Roque Nublo",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1431121",
+   "name": "St Michael's Mount",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1433794",
+   "name": "Katse Dam",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1435159",
+   "name": "Fogo Island",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1438427",
+   "name": "Altit Fort",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1442518",
+   "name": "Patuxai",
+   "subtype": "monument",
+   "interests": []
+  },
+  {
+   "qid": "Q1454313",
+   "name": "The Remarkables",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q1460797",
+   "name": "Tiger Leaping Gorge",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1469493",
+   "name": "Whitby Abbey",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q1478056",
+   "name": "Ingapirca",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1478212",
+   "name": "Mihintale",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q1500472",
+   "name": "Pointe du Raz",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1511206",
+   "name": "Gergeti Trinity Church",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q1512593",
+   "name": "Trolltunga",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1516096",
+   "name": "Tochal",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q1517500",
+   "name": "Ocmulgee Mounds National Historical Park",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1524363",
+   "name": "Gili Trawangan",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1525384",
+   "name": "Filandia",
+   "subtype": "cultural_landscape",
+   "interests": []
+  },
+  {
+   "qid": "Q1537592",
+   "name": "Grenen",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1538617",
+   "name": "Our Lady of the Rocks",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q1542275",
+   "name": "Tree of Life",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1542451",
+   "name": "Ylläs",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q1543972",
+   "name": "Gravensteen",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1548443",
+   "name": "Sultan Qaboos Grand Mosque",
+   "subtype": "mosque",
+   "interests": []
+  },
+  {
+   "qid": "Q1551834",
+   "name": "Orongo",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1553203",
+   "name": "Guelta d'Archei",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1576707",
+   "name": "Salento",
+   "subtype": "cultural_landscape",
+   "interests": []
+  },
+  {
+   "qid": "Q1576773",
+   "name": "Barichara",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1577833",
+   "name": "Nuquí",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q1578769",
+   "name": "Guatapé",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1589289",
+   "name": "Parliament Hill",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1613480",
+   "name": "Hermanus",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1634223",
+   "name": "Panajachel",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1639699",
+   "name": "Koh Rong",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1641742",
+   "name": "Pec pod Sněžkou",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q1646630",
+   "name": "Xunantunich",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1655349",
+   "name": "Oia",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q1661327",
+   "name": "Seven Rila Lakes",
+   "subtype": "lake",
+   "interests": [
+    "lakes"
+   ]
+  },
+  {
+   "qid": "Q1670879",
+   "name": "San Blas Islands",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q1705125",
+   "name": "Palazzo Pubblico",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1718867",
+   "name": "Lion's Head",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q1728331",
+   "name": "Cape Kolka",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1735189",
+   "name": "Kasprowy Wierch",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q1741629",
+   "name": "Kimbell Art Museum",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q1749889",
+   "name": "Vuokatti",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q1753509",
+   "name": "Mount Agou",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q1754342",
+   "name": "Mamanuca Islands",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1754627",
+   "name": "Wave Rock",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1775811",
+   "name": "Pažaislis Monastery",
+   "subtype": "cathedral",
+   "interests": []
+  },
+  {
+   "qid": "Q1779905",
+   "name": "Monte Carlo Casino",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1781066",
+   "name": "Milne Bay",
+   "subtype": "dive_site",
+   "interests": [
+    "diveSites"
+   ]
+  },
+  {
+   "qid": "Q1785592",
+   "name": "Kourion",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1786400",
+   "name": "The Breakers",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1789790",
+   "name": "Malham Cove",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1796353",
+   "name": "Tombs of the Kings",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1815690",
+   "name": "Saariselkä",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q1816368",
+   "name": "Dhigurah",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1816972",
+   "name": "Momine Khatun Mausoleum",
+   "subtype": "monument",
+   "interests": []
+  },
+  {
+   "qid": "Q1849491",
+   "name": "Promenade des Anglais",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1852361",
+   "name": "Mount Hotham",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q1855800",
+   "name": "Salina Turda",
+   "subtype": "industrial_heritage",
+   "interests": []
+  },
+  {
+   "qid": "Q1867505",
+   "name": "National Museum of Mali",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q1897123",
+   "name": "Redang Island",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1928594",
+   "name": "Pelourinho",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1932730",
+   "name": "Sossusvlei",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1946569",
+   "name": "Che Guevara Mausoleum",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1948586",
+   "name": "Morro de São Paulo",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q1951490",
+   "name": "Mrauk U",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1955098",
+   "name": "A Famosa",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q1973845",
+   "name": "Tash Rabat",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1982346",
+   "name": "Nevis Peak",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q1983620",
+   "name": "Folly Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q2003616",
+   "name": "Sete Cidades",
+   "subtype": "lake",
+   "interests": [
+    "lakes"
+   ]
+  },
+  {
+   "qid": "Q2004108",
+   "name": "Nubra Valley",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2004707",
+   "name": "Puente Nuevo",
+   "subtype": "bridge",
+   "interests": []
+  },
+  {
+   "qid": "Q2006546",
+   "name": "Vilankulo",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q2008735",
+   "name": "Siwa Oasis",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2025155",
+   "name": "Wrightsville Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q2061165",
+   "name": "Petra tou Romiou",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2075107",
+   "name": "Turaida Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2082148",
+   "name": "Pico Cão Grande",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q2086076",
+   "name": "Al Fateh Grand Mosque",
+   "subtype": "mosque",
+   "interests": []
+  },
+  {
+   "qid": "Q2105159",
+   "name": "Portland Head Light",
+   "subtype": "lighthouse",
+   "interests": [
+    "lighthouses"
+   ]
+  },
+  {
+   "qid": "Q2124779",
+   "name": "Spitzkoppe",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q2142160",
+   "name": "Trakošćan Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2142483",
+   "name": "Hluboká Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2147028",
+   "name": "Niedzica Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2157246",
+   "name": "U Bein Bridge",
+   "subtype": "bridge",
+   "interests": []
+  },
+  {
+   "qid": "Q2166310",
+   "name": "Vemdalen",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q2200939",
+   "name": "Escadaria Selarón",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2244727",
+   "name": "El Peñón de Guatapé",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2264091",
+   "name": "Union Buildings",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2272243",
+   "name": "Vyborg Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2278990",
+   "name": "Matka Canyon",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2303940",
+   "name": "Isla de la Luna",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2306339",
+   "name": "Rizal Park",
+   "subtype": "monument",
+   "interests": []
+  },
+  {
+   "qid": "Q2330391",
+   "name": "Palácio da Alvorada",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2408243",
+   "name": "Thaba Bosiu",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q2439886",
+   "name": "Nevados de Chillán",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q2453267",
+   "name": "Kilkenny Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2456319",
+   "name": "Hisham's Palace",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q2465115",
+   "name": "Bahia Palace",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2474542",
+   "name": "Derawar Fort",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2487545",
+   "name": "Gwalior Fort",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2494268",
+   "name": "Haedong Yonggungsa",
+   "subtype": "temple",
+   "interests": []
+  },
+  {
+   "qid": "Q2500961",
+   "name": "Elizabeth Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2504719",
+   "name": "Khewra Salt Mine",
+   "subtype": "industrial_heritage",
+   "interests": []
+  },
+  {
+   "qid": "Q2565308",
+   "name": "Gosaikunda",
+   "subtype": "lake",
+   "interests": [
+    "lakes"
+   ]
+  },
+  {
+   "qid": "Q2565876",
+   "name": "Salt Cathedral of Zipaquirá",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2574575",
+   "name": "Tara River Canyon",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2586088",
+   "name": "Petrovaradin Fortress",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2593345",
+   "name": "Takht-e Rostam",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q2593920",
+   "name": "Amarbayasgalant Monastery",
+   "subtype": "temple",
+   "interests": []
+  },
+  {
+   "qid": "Q2603964",
+   "name": "Lo Manthang",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q2624957",
+   "name": "Caño Cristales",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2626562",
+   "name": "Arkhyz",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q2627029",
+   "name": "Sanctuary of Fátima",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q2630165",
+   "name": "Quinta da Regaleira",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2634748",
+   "name": "Lida Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2654598",
+   "name": "Kabira Bay",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q2654892",
+   "name": "Saly",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q2660524",
+   "name": "Peel Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2667931",
+   "name": "Command Ridge",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q2671118",
+   "name": "Wat Xieng Thong",
+   "subtype": "temple",
+   "interests": []
+  },
+  {
+   "qid": "Q2687278",
+   "name": "Alberta iela",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2711604",
+   "name": "Guaita",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2739939",
+   "name": "Taos Ski Valley",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q2746043",
+   "name": "Tamerza",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2749172",
+   "name": "Space Center Houston",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q2779092",
+   "name": "Church of Santo Domingo de Guzmán",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2786026",
+   "name": "Kreva Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2796994",
+   "name": "Paoay Church",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q2915622",
+   "name": "Larnaca Salt Lake",
+   "subtype": "lake",
+   "interests": [
+    "lakes"
+   ]
+  },
+  {
+   "qid": "Q2967821",
+   "name": "Castle Rushen",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2997639",
+   "name": "Coronet Peak",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q3025692",
+   "name": "Dar al-Hajar",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3045995",
+   "name": "Avaiki Cave",
+   "subtype": "cave",
+   "interests": [
+    "caves"
+   ]
+  },
+  {
+   "qid": "Q3047234",
+   "name": "Wasaga Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q3085127",
+   "name": "Mahasthangarh",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q3110595",
+   "name": "Gonur Depe",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q3111026",
+   "name": "Todgha Gorge",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3112317",
+   "name": "Velika Planina",
+   "subtype": "cultural_landscape",
+   "interests": []
+  },
+  {
+   "qid": "Q3114987",
+   "name": "Great Mosque of Touba",
+   "subtype": "mosque",
+   "interests": []
+  },
+  {
+   "qid": "Q3123382",
+   "name": "Transalpina",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3137477",
+   "name": "Kusatsu Onsen",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3215332",
+   "name": "Lake Engolasters",
+   "subtype": "lake",
+   "interests": [
+    "lakes"
+   ]
+  },
+  {
+   "qid": "Q3234894",
+   "name": "Tartini Square",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3285419",
+   "name": "Mandalay Hill",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3315350",
+   "name": "Pachacamac",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q3321939",
+   "name": "Mount Mangengenge",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q3330754",
+   "name": "Museum of the World Ocean",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q3409476",
+   "name": "Wadi Shab",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3414570",
+   "name": "Quinta de San Pedro Alejandrino",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q3434515",
+   "name": "Whiteface Mountain",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q3448354",
+   "name": "Ahu Tongariki",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q3500546",
+   "name": "National Pantheon of the Heroes",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3500817",
+   "name": "Aso Rock",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3593555",
+   "name": "Chuuk Lagoon",
+   "subtype": "dive_site",
+   "interests": [
+    "diveSites"
+   ]
+  },
+  {
+   "qid": "Q3621785",
+   "name": "Arch of Marcus Aurelius",
+   "subtype": "monument",
+   "interests": []
+  },
+  {
+   "qid": "Q3634368",
+   "name": "Jaisalmer Fort",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q3750807",
+   "name": "Cregneash",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q3815738",
+   "name": "Țipova Monastery",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q3846204",
+   "name": "Emir Abdelkader Mosque",
+   "subtype": "mosque",
+   "interests": []
+  },
+  {
+   "qid": "Q3861073",
+   "name": "Tianmen Mountain",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q3951389",
+   "name": "Scala dei Turchi",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3954148",
+   "name": "Sedeinga",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q4069358",
+   "name": "Ark of Bukhara",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q4113712",
+   "name": "National Gallery of Zimbabwe",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q4117959",
+   "name": "Souq Waqif",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q4120763",
+   "name": "Dabous Giraffes",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q4208698",
+   "name": "Cayo Levantado",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q4251481",
+   "name": "Kampong Glam",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q4280389",
+   "name": "Manzherok",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q4294004",
+   "name": "Kalta Minor",
+   "subtype": "tower",
+   "interests": []
+  },
+  {
+   "qid": "Q4383728",
+   "name": "Punakha Dzong",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q4389973",
+   "name": "Ranua Wildlife Park",
+   "subtype": "zoo",
+   "interests": [
+    "zoosAndGardens"
+   ]
+  },
+  {
+   "qid": "Q4400354",
+   "name": "Ruskeala Mountain Park",
+   "subtype": "industrial_heritage",
+   "interests": []
+  },
+  {
+   "qid": "Q4706020",
+   "name": "Alamut Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q4840502",
+   "name": "Badab-e Surt",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q5122310",
+   "name": "Cisterns of Tawila",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q5681711",
+   "name": "Hato Caves",
+   "subtype": "cave",
+   "interests": [
+    "caves"
+   ]
+  },
+  {
+   "qid": "Q6375126",
+   "name": "Katara Cultural Village",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q6405906",
+   "name": "Kigali Genocide Memorial",
+   "subtype": "monument",
+   "interests": []
+  },
+  {
+   "qid": "Q6419456",
+   "name": "Kjeragbolten",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q6425988",
+   "name": "Tateyama Kurobe Alpine Route",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q6429226",
+   "name": "Kongou Falls",
+   "subtype": "waterfall",
+   "interests": [
+    "waterfalls"
+   ]
+  },
+  {
+   "qid": "Q6772429",
+   "name": "Marovo Lagoon",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q6819812",
+   "name": "Merlion Park",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q7075581",
+   "name": "Obudu Mountain Resort",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q7108014",
+   "name": "Osum Canyon",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q7164674",
+   "name": "Pensacola Beach",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q7193314",
+   "name": "Pigeon Point Lighthouse",
+   "subtype": "lighthouse",
+   "interests": [
+    "lighthouses"
+   ]
+  },
+  {
+   "qid": "Q7230673",
+   "name": "Port Hercules",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q7262743",
+   "name": "Puʻuhonua o Hōnaunau National Historical Park",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q7699760",
+   "name": "Tengboche Monastery",
+   "subtype": "temple",
+   "interests": []
+  },
+  {
+   "qid": "Q7877613",
+   "name": "Uganda Museum",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q8047513",
+   "name": "Yalong Bay",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q8054822",
+   "name": "Yolyn Am",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q8352506",
+   "name": "Ogbunike Caves",
+   "subtype": "cave",
+   "interests": [
+    "caves"
+   ]
+  },
+  {
+   "qid": "Q10333874",
+   "name": "Museum of Tomorrow",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q10769129",
+   "name": "Imperial City of Hue",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q10856113",
+   "name": "Natural Bridge Caverns",
+   "subtype": "cave",
+   "interests": [
+    "caves"
+   ]
+  },
+  {
+   "qid": "Q12069422",
+   "name": "Solang Valley",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q12905663",
+   "name": "Vrelo Cave",
+   "subtype": "cave",
+   "interests": [
+    "caves"
+   ]
+  },
+  {
+   "qid": "Q12946982",
+   "name": "Swayambhunath",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q14213070",
+   "name": "Danakil Depression",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q14565670",
+   "name": "Ramanathaswamy Temple",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q15061872",
+   "name": "Vikos Gorge",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q15262467",
+   "name": "Norias of Hama",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q18088449",
+   "name": "Nosy Iranja",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q18641306",
+   "name": "Gamcheon Culture Village",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q21036724",
+   "name": "Dubai Miracle Garden",
+   "subtype": "garden",
+   "interests": [
+    "zoosAndGardens"
+   ]
+  },
+  {
+   "qid": "Q21601149",
+   "name": "Lighthouse Reef",
+   "subtype": "dive_site",
+   "interests": [
+    "diveSites"
+   ]
+  },
+  {
+   "qid": "Q21787576",
+   "name": "Royal Regalia Museum",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q22981909",
+   "name": "Puyuhuapi",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q24937778",
+   "name": "Gamsutl",
+   "subtype": "historic_town",
+   "interests": []
+  },
+  {
+   "qid": "Q25043923",
+   "name": "Ancient Kano City Walls",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q25047802",
+   "name": "Khongoryn Els",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q48945066",
+   "name": "Sulak Canyon",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q139678762",
+   "name": "Colca Canyon",
+   "subtype": "landmark",
+   "interests": []
+  }
+ ]
+}

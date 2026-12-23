@@ -10,7 +10,8 @@ struct PlaceGroupDataTests {
     @Test func everyPlaceHasExactlyOneGroupAndGroupsPartitionTheFeaturedSet() throws {
         let c = try CatalogDataTests.load()
         // Country-only places (Russian, Saudi holy sites) are not listed in Global, so they are outside these Global comparisons.
-        let live = c.places.filter { !$0.retired && !$0.isCountryOnly }
+        // Unvisited series umbrellas are hidden from every list and count too (owner decision 2026-12-20), so they are outside as well.
+        let live = c.places.filter { !$0.retired && !$0.isCountryOnly && !$0.umbrella }
         let all = Set(Interest.allCases)
         // No interests: the five base groups partition the base-featured set.
         var perGroup: [PlaceGroup: Int] = [:]

@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/fieldpatch/beaches.png",
+  "master_sha256": "a88f08734ae1b5b5700483b311d26929026caa5ac8ee021091e600f9210ecdc2",
+  "source": "/tmp/roampass-badge-export-20261221/old/fieldpatch/beaches.png",
+  "source_sha256": "8512e9601e1676edceffd4cf863218b62ba8f6afa61912d24fc1eed2afda452d",
+  "prior_master_archive": "Art/provenance/originals/8512e9601e1676edceffd4cf863218b62ba8f6afa61912d24fc1eed2afda452d.png",
+  "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: sand #978455, warm ivory accents with muted contrasting embroidery. Motif: large simple beach umbrella above one rolling wave and a low shoreline, no orange or gold rim. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: sand #978455, warm ivory accents with muted contrasting embroidery. Motif: large simple beach umbrella above one rolling wave and a low shoreline, no orange or gold rim. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/beaches.json",
+      "record_index": 1306,
+      "recorded_hashes": {
+        "master_sha256": "8512e9601e1676edceffd4cf863218b62ba8f6afa61912d24fc1eed2afda452d",
+        "source_sha256": "b96a3358da6c40c0c582192bc3aa8f738e250234ece9299d6111aa11c01e1225"
+      },
+      "source_hashes": {
+        "generated_images/exec-abc3cfae-166b-4526-8ca6-028bff201956.png": "b96a3358da6c40c0c582192bc3aa8f738e250234ece9299d6111aa11c01e1225"
+      },
+      "source_paths": [
+        "generated_images/exec-abc3cfae-166b-4526-8ca6-028bff201956.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: sand #978455, warm ivory accents with muted contrasting embroidery. Motif: large simple beach umbrella above one rolling wave and a low shoreline, no orange or gold rim. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/manifest.json",
+      "record_index": 1399,
+      "recorded_hashes": {
+        "master_sha256": "8512e9601e1676edceffd4cf863218b62ba8f6afa61912d24fc1eed2afda452d",
+        "source_sha256": "b96a3358da6c40c0c582192bc3aa8f738e250234ece9299d6111aa11c01e1225"
+      },
+      "source_hashes": {
+        "generated_images/exec-abc3cfae-166b-4526-8ca6-028bff201956.png": "b96a3358da6c40c0c582192bc3aa8f738e250234ece9299d6111aa11c01e1225"
+      },
+      "source_paths": [
+        "generated_images/exec-abc3cfae-166b-4526-8ca6-028bff201956.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/fieldpatch/beaches.png",
+    "sha256": "8512e9601e1676edceffd4cf863218b62ba8f6afa61912d24fc1eed2afda452d",
+    "bytes": 556250,
+    "opaque_bbox": [
+      11,
+      17,
+      519,
+      528
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      525,
+      539
+    ],
+    "center_offset": [
+      -4.5,
+      3.0
+    ],
+    "shift": [
+      4,
+      -3
+    ],
+    "clipped_alpha_count": 44,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/fieldpatch/beaches.png",
+    "sha256": "a88f08734ae1b5b5700483b311d26929026caa5ac8ee021091e600f9210ecdc2",
+    "bytes": 539792,
+    "opaque_bbox": [
+      15,
+      14,
+      523,
+      525
+    ],
+    "nonzero_alpha_bbox": [
+      4,
+      0,
+      529,
+      536
+    ],
+    "center_offset": [
+      -0.5,
+      0.0
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

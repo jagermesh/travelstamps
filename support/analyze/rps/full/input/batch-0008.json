@@ -1,0 +1,803 @@
+[
+  {
+    "id": "wd:Q5376135",
+    "name": "Endicott Rock",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "New Hampshire",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1381505",
+    "name": "Royal Natal National Park",
+    "countries": [
+      {
+        "code": "ZA",
+        "name": "South Africa"
+      }
+    ],
+    "region": "KwaZulu-Natal",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q195311",
+    "name": "National Museum in Kraków",
+    "countries": [
+      {
+        "code": "PL",
+        "name": "Poland"
+      }
+    ],
+    "region": "Lesser Poland Voivodeship",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q990764",
+    "name": "San Fernando de Apure",
+    "countries": [
+      {
+        "code": "VE",
+        "name": "Venezuela"
+      }
+    ],
+    "region": "Apure",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1647",
+    "name": "Rijeka",
+    "countries": [
+      {
+        "code": "HR",
+        "name": "Croatia"
+      }
+    ],
+    "region": "Adriatic Croatia",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q3895756",
+    "name": "Parco regionale storico di Monte Sole",
+    "countries": [
+      {
+        "code": "IT",
+        "name": "Italy"
+      }
+    ],
+    "region": "Emilia-Romagna",
+    "kind": "regional",
+    "subtype": "regional_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q231140",
+    "name": "Hiroshima Peace Memorial",
+    "countries": [
+      {
+        "code": "JP",
+        "name": "Japan"
+      }
+    ],
+    "region": "Hiroshima Prefecture",
+    "kind": "landmark",
+    "subtype": "monument",
+    "base_group": "landmarks",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q3921",
+    "name": "Harare",
+    "countries": [
+      {
+        "code": "ZW",
+        "name": "Zimbabwe"
+      }
+    ],
+    "region": "Harare Province",
+    "kind": "landmark",
+    "subtype": "capital",
+    "base_group": null,
+    "interests": [
+      "capitals"
+    ]
+  },
+  {
+    "id": "wd:Q641130",
+    "name": "Triolet",
+    "countries": [
+      {
+        "code": "MU",
+        "name": "Mauritius"
+      }
+    ],
+    "region": "Pamplemousses District",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q969624",
+    "name": "Rambynas Regional Park",
+    "countries": [
+      {
+        "code": "LT",
+        "name": "Lithuania"
+      }
+    ],
+    "region": "Pagėgiai Municipality",
+    "kind": "regional",
+    "subtype": "regional_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q81523",
+    "name": "Galata Bridge",
+    "countries": [
+      {
+        "code": "TR",
+        "name": "Turkey"
+      }
+    ],
+    "region": "Istanbul Province",
+    "kind": "landmark",
+    "subtype": "bridge",
+    "base_group": "landmarks",
+    "interests": [
+      "filmLocations"
+    ],
+    "films": [
+      "From Russia with Love"
+    ]
+  },
+  {
+    "id": "wd:Q156308",
+    "name": "Muskau Park",
+    "countries": [
+      {
+        "code": "DE",
+        "name": "Germany"
+      },
+      {
+        "code": "PL",
+        "name": "Poland"
+      }
+    ],
+    "region": "Lubusz Voivodeship",
+    "kind": "landmark",
+    "subtype": "cultural_landscape",
+    "base_group": "landmarks",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q1410617",
+    "name": "Louisiana Museum of Modern Art",
+    "countries": [
+      {
+        "code": "DK",
+        "name": "Denmark"
+      }
+    ],
+    "region": "Capital Region of Denmark",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q10298267",
+    "name": "Campos do Jordão State Park",
+    "countries": [
+      {
+        "code": "BR",
+        "name": "Brazil"
+      }
+    ],
+    "region": "São Paulo",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1994806",
+    "name": "Zoo Aquarium de Madrid",
+    "countries": [
+      {
+        "code": "ES",
+        "name": "Spain"
+      }
+    ],
+    "region": "Community of Madrid",
+    "kind": "landmark",
+    "subtype": "zoo",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5088818",
+    "name": "Cheaha State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Alabama",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1294648",
+    "name": "Etchmiadzin Cathedral",
+    "countries": [
+      {
+        "code": "AM",
+        "name": "Armenia"
+      }
+    ],
+    "region": "Armavir Province",
+    "kind": "landmark",
+    "subtype": "cathedral",
+    "base_group": "historicSites",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7539979",
+    "name": "Sleepy Hollow State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Michigan",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5683178",
+    "name": "Havasu Wilderness",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Arizona",
+    "kind": "protected",
+    "subtype": "wilderness",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q49513690",
+    "name": "Lake Somerville State Park and Trailway",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Texas",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1154220",
+    "name": "Menhirs de Clendy",
+    "countries": [
+      {
+        "code": "CH",
+        "name": "Switzerland"
+      }
+    ],
+    "region": "Canton of Vaud",
+    "kind": "landmark",
+    "subtype": "archaeological_site",
+    "base_group": "historicSites",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q38477",
+    "name": "Huka Falls",
+    "countries": [
+      {
+        "code": "NZ",
+        "name": "New Zealand"
+      }
+    ],
+    "region": "Waikato Region",
+    "kind": "landmark",
+    "subtype": "waterfall",
+    "base_group": "landmarks",
+    "interests": [
+      "waterfalls"
+    ]
+  },
+  {
+    "id": "wd:Q1453927",
+    "name": "Ninety Mile Beach",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Victoria",
+    "kind": "landmark",
+    "subtype": "beach",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1787284",
+    "name": "Siesta Key",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Florida",
+    "kind": "landmark",
+    "subtype": "beach",
+    "base_group": "landmarks",
+    "interests": [
+      "beaches"
+    ]
+  },
+  {
+    "id": "wd:Q7430595",
+    "name": "Scatter River Old Growth Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "British Columbia",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q575249",
+    "name": "Alalakh",
+    "countries": [
+      {
+        "code": "TR",
+        "name": "Turkey"
+      }
+    ],
+    "region": "Hatay Province",
+    "kind": "landmark",
+    "subtype": "monument",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7128271",
+    "name": "Palmer State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Maryland",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6063067",
+    "name": "Parnassos National Park",
+    "countries": [
+      {
+        "code": "GR",
+        "name": "Greece"
+      }
+    ],
+    "region": "",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2985390",
+    "name": "Mukurthi National Park",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "Tamil Nadu",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1970569",
+    "name": "Upper Palatine Forest Nature Park",
+    "countries": [
+      {
+        "code": "DE",
+        "name": "Germany"
+      }
+    ],
+    "region": "Bavaria",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2184059",
+    "name": "Praia dos Ingleses",
+    "countries": [
+      {
+        "code": "BR",
+        "name": "Brazil"
+      }
+    ],
+    "region": "Santa Catarina",
+    "kind": "landmark",
+    "subtype": "beach",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q853364",
+    "name": "South China Karst",
+    "countries": [
+      {
+        "code": "CN",
+        "name": "People's Republic of China"
+      }
+    ],
+    "region": "",
+    "kind": "protected",
+    "subtype": "nature_reserve",
+    "base_group": "natureReserves",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q4878071",
+    "name": "Beaver Dunes State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Oklahoma",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q844430",
+    "name": "Phuket",
+    "countries": [
+      {
+        "code": "TH",
+        "name": "Thailand"
+      }
+    ],
+    "region": "Phuket",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q2620702",
+    "name": "Musée Bonnat-Helleu",
+    "countries": [
+      {
+        "code": "FR",
+        "name": "France"
+      }
+    ],
+    "region": "Nouvelle-Aquitaine",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q4469149",
+    "name": "Ugra National Park",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Kaluga Oblast",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q220232",
+    "name": "Bratislava Zoo",
+    "countries": [
+      {
+        "code": "SK",
+        "name": "Slovakia"
+      }
+    ],
+    "region": "Bratislava Region",
+    "kind": "landmark",
+    "subtype": "zoo",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5096208",
+    "name": "Chickasaw State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Alabama",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6684224",
+    "name": "Lost River State Forest",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Minnesota",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q47611",
+    "name": "Ephesus",
+    "countries": [
+      {
+        "code": "TR",
+        "name": "Turkey"
+      }
+    ],
+    "region": "İzmir Province",
+    "kind": "landmark",
+    "subtype": "archaeological_site",
+    "base_group": "historicSites",
+    "interests": []
+  },
+  {
+    "id": "wd:Q324638",
+    "name": "Sacred Island of Okinoshima and Associated Sites in the Munakata Region",
+    "countries": [
+      {
+        "code": "JP",
+        "name": "Japan"
+      }
+    ],
+    "region": "Fukuoka Prefecture",
+    "kind": "landmark",
+    "subtype": "temple",
+    "base_group": "historicSites",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q1101379",
+    "name": "Ruacana Falls",
+    "countries": [
+      {
+        "code": "AO",
+        "name": "Angola"
+      },
+      {
+        "code": "NA",
+        "name": "Namibia"
+      }
+    ],
+    "region": "",
+    "kind": "landmark",
+    "subtype": "waterfall",
+    "base_group": "landmarks",
+    "interests": [
+      "waterfalls"
+    ]
+  },
+  {
+    "id": "wd:Q1103359",
+    "name": "Clump Mountain National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Queensland",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q36378",
+    "name": "Fribourg",
+    "countries": [
+      {
+        "code": "CH",
+        "name": "Switzerland"
+      }
+    ],
+    "region": "Canton of Fribourg",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1673711",
+    "name": "Isangano National Park",
+    "countries": [
+      {
+        "code": "ZM",
+        "name": "Zambia"
+      }
+    ],
+    "region": "Northern Province",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q859319",
+    "name": "Ghanzi",
+    "countries": [
+      {
+        "code": "BW",
+        "name": "Botswana"
+      }
+    ],
+    "region": "Ghanzi District",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1818515",
+    "name": "Ik Kil",
+    "countries": [
+      {
+        "code": "MX",
+        "name": "Mexico"
+      }
+    ],
+    "region": "Yucatán",
+    "kind": "landmark",
+    "subtype": "dive_site",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7972742",
+    "name": "Wassama Round House State Historic Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "California",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q28587",
+    "name": "Hamadan",
+    "countries": [
+      {
+        "code": "IR",
+        "name": "Iran"
+      }
+    ],
+    "region": "Hamadan Province",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q6062956",
+    "name": "Camino de Cruces National Park",
+    "countries": [
+      {
+        "code": "PA",
+        "name": "Panama"
+      }
+    ],
+    "region": "Panamá Province",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  }
+]

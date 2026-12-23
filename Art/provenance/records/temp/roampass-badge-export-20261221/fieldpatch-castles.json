@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/fieldpatch/castles.png",
+  "master_sha256": "86bec0778dfeb88b4f2b0ecb6992f6feb66839190b6e40f73c533f7003d51272",
+  "source": "/tmp/roampass-badge-export-20261221/old/fieldpatch/castles.png",
+  "source_sha256": "3792c0d40041a495a27f2e323bc3acdd2b0802fb69a562e97374d407068331f6",
+  "prior_master_archive": "Art/provenance/originals/3792c0d40041a495a27f2e323bc3acdd2b0802fb69a562e97374d407068331f6.png",
+  "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #6B4F9A, warm ivory accents with muted contrasting embroidery. Motif: large generic crenellated fortress keep with two turrets on a hill, no named castle. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #6B4F9A, warm ivory accents with muted contrasting embroidery. Motif: large generic crenellated fortress keep with two turrets on a hill, no named castle. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/castles.json",
+      "record_index": 1312,
+      "recorded_hashes": {
+        "master_sha256": "3792c0d40041a495a27f2e323bc3acdd2b0802fb69a562e97374d407068331f6",
+        "source_sha256": "0749d4e544d579c7d7abdbe9a19f2caad307562c63aefa349ecf4afdee692665"
+      },
+      "source_hashes": {
+        "generated_images/exec-22df4dc0-bc5e-49ce-9c6b-31e97ad630f5.png": "0749d4e544d579c7d7abdbe9a19f2caad307562c63aefa349ecf4afdee692665"
+      },
+      "source_paths": [
+        "generated_images/exec-22df4dc0-bc5e-49ce-9c6b-31e97ad630f5.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #6B4F9A, warm ivory accents with muted contrasting embroidery. Motif: large generic crenellated fortress keep with two turrets on a hill, no named castle. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/manifest.json",
+      "record_index": 1387,
+      "recorded_hashes": {
+        "master_sha256": "3792c0d40041a495a27f2e323bc3acdd2b0802fb69a562e97374d407068331f6",
+        "source_sha256": "0749d4e544d579c7d7abdbe9a19f2caad307562c63aefa349ecf4afdee692665"
+      },
+      "source_hashes": {
+        "generated_images/exec-22df4dc0-bc5e-49ce-9c6b-31e97ad630f5.png": "0749d4e544d579c7d7abdbe9a19f2caad307562c63aefa349ecf4afdee692665"
+      },
+      "source_paths": [
+        "generated_images/exec-22df4dc0-bc5e-49ce-9c6b-31e97ad630f5.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/fieldpatch/castles.png",
+    "sha256": "3792c0d40041a495a27f2e323bc3acdd2b0802fb69a562e97374d407068331f6",
+    "bytes": 622239,
+    "opaque_bbox": [
+      2,
+      3,
+      536,
+      533
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      539,
+      539
+    ],
+    "center_offset": [
+      -0.5,
+      -1.5
+    ],
+    "shift": [
+      0,
+      2
+    ],
+    "clipped_alpha_count": 40,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/fieldpatch/castles.png",
+    "sha256": "86bec0778dfeb88b4f2b0ecb6992f6feb66839190b6e40f73c533f7003d51272",
+    "bytes": 607592,
+    "opaque_bbox": [
+      2,
+      5,
+      536,
+      535
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      2,
+      539,
+      539
+    ],
+    "center_offset": [
+      -0.5,
+      0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

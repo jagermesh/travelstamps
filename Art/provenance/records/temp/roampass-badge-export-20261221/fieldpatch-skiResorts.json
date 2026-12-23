@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/fieldpatch/skiResorts.png",
+  "master_sha256": "73743c60a72f50db9a9cd5e9a843312a0f5d39937b23ce01212f7374a5e417b0",
+  "source": "/tmp/roampass-badge-export-20261221/old/fieldpatch/skiResorts.png",
+  "source_sha256": "25332624eb549644447c1cb9d0965772f13889d5741f3c0e71a6ba26be354fe1",
+  "prior_master_archive": "Art/provenance/originals/25332624eb549644447c1cb9d0965772f13889d5741f3c0e71a6ba26be354fe1.png",
+  "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: blue #5B7FA6, warm ivory accents with muted contrasting embroidery. Motif: simple large downhill skier pictogram on a clean snowy slope with a distant mountain. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: blue #5B7FA6, warm ivory accents with muted contrasting embroidery. Motif: simple large downhill skier pictogram on a clean snowy slope with a distant mountain. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/manifest.json",
+      "record_index": 1401,
+      "recorded_hashes": {
+        "master_sha256": "25332624eb549644447c1cb9d0965772f13889d5741f3c0e71a6ba26be354fe1",
+        "source_sha256": "eb8a9789e27c35471d265b75137cd09971c9d80fda21f09d5c9a81b809ee6e2e"
+      },
+      "source_hashes": {
+        "generated_images/exec-ff3cb104-7045-40f3-aeb9-a674076d0fe1.png": "eb8a9789e27c35471d265b75137cd09971c9d80fda21f09d5c9a81b809ee6e2e"
+      },
+      "source_paths": [
+        "generated_images/exec-ff3cb104-7045-40f3-aeb9-a674076d0fe1.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: blue #5B7FA6, warm ivory accents with muted contrasting embroidery. Motif: simple large downhill skier pictogram on a clean snowy slope with a distant mountain. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/skiResorts.json",
+      "record_index": 1515,
+      "recorded_hashes": {
+        "master_sha256": "25332624eb549644447c1cb9d0965772f13889d5741f3c0e71a6ba26be354fe1",
+        "source_sha256": "eb8a9789e27c35471d265b75137cd09971c9d80fda21f09d5c9a81b809ee6e2e"
+      },
+      "source_hashes": {
+        "generated_images/exec-ff3cb104-7045-40f3-aeb9-a674076d0fe1.png": "eb8a9789e27c35471d265b75137cd09971c9d80fda21f09d5c9a81b809ee6e2e"
+      },
+      "source_paths": [
+        "generated_images/exec-ff3cb104-7045-40f3-aeb9-a674076d0fe1.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/fieldpatch/skiResorts.png",
+    "sha256": "25332624eb549644447c1cb9d0965772f13889d5741f3c0e71a6ba26be354fe1",
+    "bytes": 572594,
+    "opaque_bbox": [
+      8,
+      15,
+      521,
+      530
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      525,
+      539
+    ],
+    "center_offset": [
+      -5.0,
+      3.0
+    ],
+    "shift": [
+      5,
+      -3
+    ],
+    "clipped_alpha_count": 4,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/fieldpatch/skiResorts.png",
+    "sha256": "73743c60a72f50db9a9cd5e9a843312a0f5d39937b23ce01212f7374a5e417b0",
+    "bytes": 555227,
+    "opaque_bbox": [
+      13,
+      12,
+      526,
+      527
+    ],
+    "nonzero_alpha_bbox": [
+      5,
+      5,
+      530,
+      536
+    ],
+    "center_offset": [
+      0.0,
+      0.0
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

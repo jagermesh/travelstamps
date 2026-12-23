@@ -1,0 +1,44 @@
+{
+  "master": "Art/badges/level-preview.png",
+  "master_sha256": "80de1bbffe2efeb307ce1a040ef14d1b15522b678be18fe15b0785d04a1f09e4",
+  "reference": "/tmp/roampass-badge-export-20261221/preview-old/level-preview.png",
+  "reference_sha256": "50fc3bdeb5c3303aee29c91240b4f6f4d05b16911fdfb589953fc110eacb1ff4",
+  "prior_preview_archive": "Art/provenance/originals/50fc3bdeb5c3303aee29c91240b4f6f4d05b16911fdfb589953fc110eacb1ff4.png",
+  "technical_transform": "Existing Swift AppKit composition script re-rendered using current centered badge masters; no image generation and no layout changes.",
+  "composition_script": {
+    "path": "/tmp/roampass-badge-kits-20261218/preview.swift",
+    "sha256": "047850294bf0379abf4757626cca9dc7a8455a3a6dd81a25192949196a554be8",
+    "exact_source": "import AppKit\nimport CoreImage\n\nlet root = URL(fileURLWithPath: \"Art/badges\", isDirectory: true)\nlet width = 1440, height = 840\nlet canvas = NSImage(size: NSSize(width: width, height: height), flipped: true) { _ in\n    func color(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat) -> NSColor {\n        NSColor(red: r, green: g, blue: b, alpha: 1)\n    }\n    let ink = color(0.13, 0.18, 0.27)\n    let muted = color(0.41, 0.46, 0.54)\n    let paper = color(0.94, 0.95, 0.96)\n    let white = color(0.99, 0.99, 1)\n    paper.setFill()\n    NSBezierPath(rect: NSRect(x: 0, y: 0, width: width, height: height)).fill()\n\n    func text(_ value: String, x: CGFloat, y: CGFloat, w: CGFloat, size: CGFloat, weight: NSFont.Weight, tint: NSColor, center: Bool = false) {\n        let p = NSMutableParagraphStyle()\n        p.alignment = center ? .center : .left\n        let attributes: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: size, weight: weight), .foregroundColor: tint, .paragraphStyle: p]\n        (value as NSString).draw(in: NSRect(x: x, y: y, width: w, height: size * 1.4), withAttributes: attributes)\n    }\n    func ring(_ x: CGFloat, _ y: CGFloat, _ d: CGFloat, color: NSColor, thickness: CGFloat, dash: Bool = false) {\n        let path = NSBezierPath(ovalIn: NSRect(x: x, y: y, width: d, height: d))\n        color.setStroke()\n        path.lineWidth = thickness\n        if dash { path.setLineDash([4, 4], count: 2, phase: 0) }\n        path.stroke()\n    }\n    func image(_ style: String, _ key: String, x: CGFloat, y: CGFloat, side: CGFloat, opacity: CGFloat = 1) {\n        let url = root.appendingPathComponent(style).appendingPathComponent(key + \".png\")\n        guard let asset = NSImage(contentsOf: url) else { fatalError(\"Missing \" + url.path) }\n        asset.draw(in: NSRect(x: x, y: y, width: side, height: side), from: .zero, operation: .sourceOver, fraction: opacity, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])\n    }\n    text(\"Roampass\", x: 44, y: 28, w: 320, size: 34, weight: .heavy, tint: ink)\n    text(\"Badge progression\", x: 44, y: 80, w: 900, size: 28, weight: .semibold, tint: ink)\n    text(\"A consistent motif, increasingly substantial rims, and the exact milestone.\", x: 45, y: 119, w: 1300, size: 17, weight: .regular, tint: muted)\n\n    let styles: [(String, String, NSColor)] = [\n        (\"enamel\", \"Enamel\", color(0.35, 0.47, 0.62)),\n        (\"postcard\", \"Postcard\", color(0.36, 0.45, 0.59)),\n        (\"fieldpatch\", \"Field Patch\", color(0.28, 0.38, 0.52))\n    ]\n    let levels = [(5,2), (10,3), (25,4), (50,5), (100,6), (1000,9)]\n    for (r, (style, label, tint)) in styles.enumerated() {\n        let y = CGFloat(170 + r * 207)\n        white.setFill()\n        NSBezierPath(roundedRect: NSRect(x: 36, y: y, width: 1368, height: 188), xRadius: 22, yRadius: 22).fill()\n        text(label, x: 58, y: y + 26, w: 172, size: 22, weight: .semibold, tint: ink)\n        let faceSize: CGFloat = 110\n        for (i, (target, level)) in levels.enumerated() {\n            let x = CGFloat(245 + i * 146)\n            let top = y + 22\n            let ringWidth: CGFloat = level >= 7 ? 5 : level >= 5 ? 4 : level >= 3 ? 2.5 : 1.8\n            image(style, \"places\", x: x, y: top, side: faceSize)\n            ring(x + 4, top + 4, faceSize - 8, color: tint, thickness: ringWidth)\n            if level >= 3 {\n                ring(x + 10, top + 10, faceSize - 20, color: tint.withAlphaComponent(0.85), thickness: 1.3)\n            }\n            if level >= 7 {\n                for angle in [CGFloat.pi/4, 3*CGFloat.pi/4, 5*CGFloat.pi/4, 7*CGFloat.pi/4] {\n                    let cx = x + faceSize/2 + cos(angle)*(faceSize/2-4)\n                    let cy = top + faceSize/2 + sin(angle)*(faceSize/2-4)\n                    white.setFill()\n                    NSBezierPath(ovalIn: NSRect(x: cx-2, y: cy-2, width: 4, height: 4)).fill()\n                }\n            }\n            let plaque = NSRect(x: x + 24, y: top + 87, width: 62, height: 25)\n            ink.setFill()\n            NSBezierPath(roundedRect: plaque, xRadius: 8, yRadius: 8).fill()\n            text(String(target), x: plaque.minX, y: plaque.minY + 2, w: plaque.width, size: 15, weight: .bold, tint: white, center: true)\n            text(\"\\(target) places\", x: x-15, y: top + 123, w: 140, size: 14, weight: .medium, tint: ink, center: true)\n        }\n        let x: CGFloat = 1121\n        image(style, \"completion\", x: x+3, y: y+24, side: 104)\n        text(\"Completion\", x: x-15, y: y+145, w: 140, size: 14, weight: .medium, tint: ink, center: true)\n    }\n    text(\"Illustrated faces with proposed programmatic rims and number plaques\", x: 45, y: 804, w: 1300, size: 15, weight: .regular, tint: muted)\n    return true\n}\nlet png = NSBitmapImageRep(data: canvas.tiffRepresentation!)!.representation(using: .png, properties: [:])!\ntry png.write(to: root.appendingPathComponent(\"level-preview.png\"))\n"
+  },
+  "input_assets": [
+    {
+      "path": "Art/badges/enamel/places.png",
+      "sha256": "a0ed0589dd88ce70e4377dc171b812cb25cc8e68ffc5453fabb9941d40b6669e"
+    },
+    {
+      "path": "Art/badges/enamel/completion.png",
+      "sha256": "198c64ad4130aa7239d6ca70c54d3eeb4d45093419fa703cbbc9afc1232e3f07"
+    },
+    {
+      "path": "Art/badges/postcard/places.png",
+      "sha256": "64487760a443f0d3b64c2829577aba9dd7ca929c61073c99faf673d333133055"
+    },
+    {
+      "path": "Art/badges/postcard/completion.png",
+      "sha256": "3cc06fd1543991ff19699f7694f6f7059b19ee97d5c241cae5d2933d08bbe220"
+    },
+    {
+      "path": "Art/badges/fieldpatch/places.png",
+      "sha256": "f7ba56bea4d511c9130e2d4d57a4884b80089c45e26be6ff27e05811bd256fc3"
+    },
+    {
+      "path": "Art/badges/fieldpatch/completion.png",
+      "sha256": "6ec3dacee24877ac973383abb16db15728f5d596e54ace2ee5f8149c7b62c703"
+    }
+  ],
+  "dimensions": [
+    1440,
+    840
+  ],
+  "bytes": 266232
+}

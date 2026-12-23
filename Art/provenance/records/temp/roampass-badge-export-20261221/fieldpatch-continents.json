@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/fieldpatch/continents.png",
+  "master_sha256": "4e8ba1b4afc4ea8a26a0bc71994a923cbc0a0a9eb8cb425dbc76df29e46b2950",
+  "source": "/tmp/roampass-badge-export-20261221/old/fieldpatch/continents.png",
+  "source_sha256": "8d3b71c851013ad66854033db4a20732d545feae47e992bb1f6e9de8f03eda2f",
+  "prior_master_archive": "Art/provenance/originals/8d3b71c851013ad66854033db4a20732d545feae47e992bb1f6e9de8f03eda2f.png",
+  "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #62568A, warm ivory accents with muted contrasting embroidery. Motif: simple globe with recognizable abstract continental silhouettes and subtle orbital route, no flag. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #62568A, warm ivory accents with muted contrasting embroidery. Motif: simple globe with recognizable abstract continental silhouettes and subtle orbital route, no flag. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/continents.json",
+      "record_index": 1330,
+      "recorded_hashes": {
+        "master_sha256": "8d3b71c851013ad66854033db4a20732d545feae47e992bb1f6e9de8f03eda2f",
+        "source_sha256": "a6087ed25f38ddcdb50eab302f972d8d059fc4036b55f5172015cdd5eb3fc053"
+      },
+      "source_hashes": {
+        "generated_images/exec-d4758f8d-aaf5-409d-9409-aaeefc017d25.png": "a6087ed25f38ddcdb50eab302f972d8d059fc4036b55f5172015cdd5eb3fc053"
+      },
+      "source_paths": [
+        "generated_images/exec-d4758f8d-aaf5-409d-9409-aaeefc017d25.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #62568A, warm ivory accents with muted contrasting embroidery. Motif: simple globe with recognizable abstract continental silhouettes and subtle orbital route, no flag. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/manifest.json",
+      "record_index": 1368,
+      "recorded_hashes": {
+        "master_sha256": "8d3b71c851013ad66854033db4a20732d545feae47e992bb1f6e9de8f03eda2f",
+        "source_sha256": "a6087ed25f38ddcdb50eab302f972d8d059fc4036b55f5172015cdd5eb3fc053"
+      },
+      "source_hashes": {
+        "generated_images/exec-d4758f8d-aaf5-409d-9409-aaeefc017d25.png": "a6087ed25f38ddcdb50eab302f972d8d059fc4036b55f5172015cdd5eb3fc053"
+      },
+      "source_paths": [
+        "generated_images/exec-d4758f8d-aaf5-409d-9409-aaeefc017d25.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/fieldpatch/continents.png",
+    "sha256": "8d3b71c851013ad66854033db4a20732d545feae47e992bb1f6e9de8f03eda2f",
+    "bytes": 594447,
+    "opaque_bbox": [
+      7,
+      10,
+      527,
+      531
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      8,
+      528,
+      533
+    ],
+    "center_offset": [
+      -2.5,
+      1.0
+    ],
+    "shift": [
+      2,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  },
+  "after": {
+    "path": "Art/badges/fieldpatch/continents.png",
+    "sha256": "4e8ba1b4afc4ea8a26a0bc71994a923cbc0a0a9eb8cb425dbc76df29e46b2950",
+    "bytes": 579602,
+    "opaque_bbox": [
+      9,
+      10,
+      529,
+      531
+    ],
+    "nonzero_alpha_bbox": [
+      2,
+      8,
+      530,
+      533
+    ],
+    "center_offset": [
+      -0.5,
+      1.0
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

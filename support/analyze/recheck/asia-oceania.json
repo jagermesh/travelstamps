@@ -1,0 +1,4038 @@
+[
+  {
+    "cc": "AF",
+    "assessment": "Активных мест 45 → 46, featured 12 → 12, собственный мастер у featured 9 → 10. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 1/1. Добавлен Такхт-е Ростам, но ещё не featured. Сад Бабура и цитадель Герата остаются ключевыми пропусками. Горное и буддийское наследие заслуживает самостоятельных карточек.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Bagh-e Babur",
+        "place_id": "",
+        "category": "garden",
+        "reason": "В активных записях страны точное имя не найдено. Исторический сад и усыпальница основателя династии Великих Моголов. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную. Ранее подготовлен draft af-bagh-e-babur.png; после подтверждения ID привязать его.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/tentativelists/5469/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Herat Citadel",
+        "place_id": "",
+        "category": "castle",
+        "reason": "Отклонена как соседняя с городом Herat. Цитадель — самостоятельный памятник; город нельзя считать точным дублем. Ранее подготовлен draft af-herat-citadel.png; после подтверждения ID привязать его.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/tentativelists/1927/"
+      },
+      {
+        "action": "data_issue",
+        "priority": "P1",
+        "name": "Noshaq",
+        "place_id": "wd:Q271700",
+        "category": "mountain",
+        "reason": "Пограничный Noshaq: для выбранной стороны AF регион Khyber Pakhtunkhwa относится к Пакистану. Проверить региональное отображение, сохраняя обе страны.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Panjshir Valley",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Характерный горный ландшафт и исторически важная долина; проверить конкретную точку и допустимый режим посещения. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Nuristan National Park",
+        "place_id": "wd:Q108101590",
+        "category": "national_park",
+        "reason": "Национальный парк Нуристан дополняет горные заповедные районы, которые сейчас почти не видны",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Takht-e Rostam",
+        "place_id": "wd:Q2593345",
+        "category": "archaeological_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2593345, ai_rating 3.54) и сейчас не featured. Буддийская ступа, высеченная в скале; мало домусульманского наследия.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "AM",
+    "assessment": "Активных мест 48 → 49, featured 26 → 28, собственный мастер у featured 10 → 13. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 3/3. Картина по монастырям стала сильнее, однако добавленный Севанаванк не featured. Амберд, Нораванк и Звартноц — следующие наиболее заметные пробелы.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Sevanavank",
+        "place_id": "wd:Q766455",
+        "category": "sacred_site",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Монастырский полуостров — самостоятельная цель путешествия.",
+        "origin": "previous",
+        "source_url": "https://armenia.travel/places-to-go/top-churches-monasteries/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Amberd Fortress",
+        "place_id": "",
+        "category": "castle",
+        "reason": "В активных записях страны точное имя не найдено. Высокогорная крепость и церковь. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://armenia.travel/things-to-do/armenian-architecture/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Noravank Monastery",
+        "place_id": "",
+        "category": "sacred_site",
+        "reason": "В активных записях страны точное имя не найдено. Монастырь в красном каньоне — один из ключевых образов страны. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://armenia.travel/destination/noravank-monastery/"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Sevanavank",
+        "place_id": "wd:Q766455",
+        "category": "sacred_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q766455, ai_rating 3.7) и сейчас не featured. Монастырский полуостров — самостоятельная цель путешествия.",
+        "origin": "previous",
+        "source_url": "https://armenia.travel/places-to-go/top-churches-monasteries/"
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Zvartnots Cathedral ruins",
+        "place_id": "",
+        "category": "archaeological_site",
+        "reason": "В активных записях страны точное имя не найдено. Руины в составе существующего объекта ЮНЕСКО; отдельная точка у аэропорта. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "AU",
+    "assessment": "Активных мест 1161 → 1167, featured 223 → 229, собственный мастер у featured 48 → 56. Пляжи 12 (7 featured), ski resorts 5 (2), dive sites 8 (0). Мастер-файлы предыдущей очереди 8/8. Уже есть Bondi, Bells, Falls Creek и Hotham, однако все четыре скрыты из featured. При огромном количестве парков слабо видны городские и прибрежные места. Queensland Pinnacles подтверждён официальным реестром как самостоятельный парк, его прежнее подозрение снимается.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Bondi Beach",
+        "place_id": "wd:Q673418",
+        "category": "beach",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Ключевой образ Сиднея.",
+        "origin": "previous",
+        "source_url": "https://www.australia.com/en-us/places/sydney-and-surrounds/guide-to-bondi.html"
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Falls Creek",
+        "place_id": "wd:Q1394700",
+        "category": "ski_resort",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Крупный курорт.",
+        "origin": "previous",
+        "source_url": "https://www.australia.com/en-us/things-to-do/seasonal-travel/best-ski-resorts-in-australia.html"
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Mount Hotham",
+        "place_id": "wd:Q1852361",
+        "category": "ski_resort",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Крупный курорт.",
+        "origin": "previous",
+        "source_url": "https://www.australia.com/en-us/things-to-do/seasonal-travel/best-ski-resorts-in-australia.html"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Australian War Memorial",
+        "place_id": "",
+        "category": "monument",
+        "reason": "В активных записях страны точное имя не найдено. Национальный мемориал в столице. Предыдущий resolver: no accepted hit (not a place class x1, other country x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://www.awm.gov.au/visit"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Mount Buller",
+        "place_id": "",
+        "category": "ski_resort",
+        "reason": "Q962462 — гора, Q984117 — поселение, а нужный курорт Q6919901; Wikidata подтверждает ski resort и координаты, несмотря на всего 2 sitelinks. Ручное добавление.",
+        "origin": "previous",
+        "source_url": "https://www.wikidata.org/wiki/Q6919901"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Surfers Paradise Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Ключевой городской пляж Gold Coast. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Bondi Beach",
+        "place_id": "wd:Q673418",
+        "category": "beach",
+        "reason": "Прежняя рекомендация добавлена (wd:Q673418, ai_rating 4.05) и сейчас не featured. Ключевой образ Сиднея.",
+        "origin": "previous",
+        "source_url": "https://www.australia.com/en-us/places/sydney-and-surrounds/guide-to-bondi.html"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Falls Creek",
+        "place_id": "wd:Q1394700",
+        "category": "ski_resort",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1394700, ai_rating 3.27) и сейчас не featured. Крупный курорт.",
+        "origin": "previous",
+        "source_url": "https://www.australia.com/en-us/things-to-do/seasonal-travel/best-ski-resorts-in-australia.html"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Mount Hotham",
+        "place_id": "wd:Q1852361",
+        "category": "ski_resort",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1852361, ai_rating 3.32) и сейчас не featured. Крупный курорт.",
+        "origin": "previous",
+        "source_url": "https://www.australia.com/en-us/things-to-do/seasonal-travel/best-ski-resorts-in-australia.html"
+      },
+      {
+        "action": "verify_alias",
+        "priority": "P0",
+        "name": "Port Arthur Historic Site",
+        "place_id": "",
+        "category": "historic_town",
+        "reason": "Australian Convict Sites охватывает несколько территорий; конкретное место Порт-Артур отсутствует под отдельным названием. Проверить координаты и связь с серией.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "verify_alias",
+        "priority": "P0",
+        "name": "Twelve Apostles",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Существует Twelve Apostles Marine National Park Q7857580. Уточнить самостоятельную точку скальных останцев/смотровой: не создавать повторную карточку того же места.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Cottesloe Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Знаковый пляж Перта. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x2). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Mindil Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Дарвин и тропический пляж. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Museum of Old and New Art",
+        "place_id": "",
+        "category": "museum",
+        "reason": "В журнале отказа два одинаковых Q2353030, нужно перепроверить единственный ID.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Bells Beach",
+        "place_id": "wd:Q627886",
+        "category": "beach",
+        "reason": "Прежняя рекомендация добавлена (wd:Q627886, ai_rating 3.27) и сейчас не featured. Легендарный сёрфинг отдельно от Torquay.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Byron Bay",
+        "place_id": "wd:Q1018597",
+        "category": "city",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1018597, ai_rating 3.65) и сейчас не featured. Курортный город и мыс с маяком.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Wave Rock",
+        "place_id": "wd:Q1754627",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1754627, ai_rating 3.49) и сейчас не featured. Характерная гранитная волна.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "AZ",
+    "assessment": "Активных мест 111 → 113, featured 28 → 29, собственный мастер у featured 14 → 18. Пляжи 0 (0 featured), ski resorts 1 (1), dive sites 0 (0). Мастер-файлы предыдущей очереди 3/3. Добавлены два важных памятника, но оба не featured. В карточках преобладают города. Апшерон, Шеки и Нахичевань требуют точечных исторических объектов.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Yanar Dag",
+        "place_id": "wd:Q917489",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Необычный природный горящий склон.",
+        "origin": "previous",
+        "source_url": "https://azerbaijan.travel/sites-of-ancient-fire-leave-a-burning-legacy"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Ateshgah Fire Temple",
+        "place_id": "",
+        "category": "sacred_site",
+        "reason": "В активных записях страны точное имя не найдено. Исторический храм огня. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://azerbaijan.travel/sites-of-ancient-fire-leave-a-burning-legacy"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Shaki Khan's Palace",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Дворец хана, компонент ЮНЕСКО, отличается от общей записи города. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://azerbaijan.travel/take-tour-khans-palace-sheki"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Yanar Dag",
+        "place_id": "wd:Q917489",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q917489, ai_rating 3.65) и сейчас не featured. Необычный природный горящий склон.",
+        "origin": "previous",
+        "source_url": "https://azerbaijan.travel/sites-of-ancient-fire-leave-a-burning-legacy"
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Momine Khatun Mausoleum",
+        "place_id": "wd:Q1816972",
+        "category": "monument",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1816972, ai_rating 3.54) и сейчас не featured. Символ Нахичевани, важный средневековый мавзолей.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "BD",
+    "assessment": "Активных мест 55 → 57, featured 19 → 21, собственный мастер у featured 6 → 9. Пляжи 1 (1 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 3/3. Махастхангарх и Ахсан Манзил появились в каталоге, однако обе карточки не featured, ЮНЕСКО Пахарпур и Сундарбан всё ещё отсутствуют. Главные направления страны должны иметь приоритет над очередными городами.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Cox's Bazar Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Основной образ пляжного отдыха, отдельно от Himchari. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Ruins of the Buddhist Vihara at Paharpur",
+        "place_id": "",
+        "category": "archaeological_site",
+        "reason": "В активных записях страны точное имя не найдено. Ключевой объект всемирного наследия. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/322/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "The Sundarbans",
+        "place_id": "",
+        "category": "nature_reserve",
+        "reason": "UNESCO подтверждает отдельную территорию Бангладеш (№798), индийский Sundarbans National Park Q532440 охватывает другую часть; нужна отдельная запись BD.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/798/"
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Ahsan Manzil",
+        "place_id": "wd:Q402937",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Розовый дворец и музей столицы.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "data_issue",
+        "priority": "P1",
+        "name": "Marine Protected Area (Bangladesh)",
+        "place_id": "wd:Q135176666",
+        "category": "marine_protected_area",
+        "reason": "Текущее имя Marine Protected Area (Bangladesh) не позволяет идентифицировать конкретную территорию. Проверить координаты и официальное название.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Saint Martin's Island",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Отдых на острове; проверить необходимость отдельной записи от Marine Protected Area. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Ahsan Manzil",
+        "place_id": "wd:Q402937",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q402937, ai_rating 3.18) и сейчас не featured. Розовый дворец и музей столицы.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Mahasthangarh",
+        "place_id": "wd:Q3085127",
+        "category": "archaeological_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q3085127, ai_rating 3.34) и сейчас не featured. Древнее укреплённое поселение.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "BN",
+    "assessment": "Активных мест 7 → 8, featured 5 → 5, собственный мастер у featured 3 → 4. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 1/1. Royal Regalia Museum добавлен, но не featured. Kampong Ayer важнее нового административного населённого пункта.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Kampong Ayer",
+        "place_id": "",
+        "category": "historic_town",
+        "reason": "В активных записях страны точное имя не найдено. Традиционная деревня на сваях — ключевой образ страны. Предыдущий resolver: no accepted hit (not a place class x1, small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Royal Regalia Museum",
+        "place_id": "wd:Q21787576",
+        "category": "museum",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Отдельная коллекция истории монархии.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Tasek Merimbun",
+        "place_id": "",
+        "category": "nature_reserve",
+        "reason": "Крупное естественное озеро и природное наследие Брунея; существенно расширяет выбор за пределами города. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Royal Regalia Museum",
+        "place_id": "wd:Q21787576",
+        "category": "museum",
+        "reason": "Прежняя рекомендация добавлена (wd:Q21787576, ai_rating 3.32) и сейчас не featured. Отдельная коллекция истории монархии.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "BT",
+    "assessment": "Активных мест 28 → 29, featured 14 → 14, собственный мастер у featured 7 → 8. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 1/1. Ключевой Punakha Dzong уже добавлен, однако остаётся не featured. Долина Пхобджикха и отдельные дзонги дадут гораздо более узнаваемое покрытие.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Punakha Dzong",
+        "place_id": "wd:Q4383728",
+        "category": "castle",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Крепость-монастырь у слияния рек, культовое место Бутана.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Punakha Dzong",
+        "place_id": "wd:Q4383728",
+        "category": "castle",
+        "reason": "Прежняя рекомендация добавлена (wd:Q4383728, ai_rating 3.7) и сейчас не featured. Крепость-монастырь у слияния рек, культовое место Бутана.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "data_issue",
+        "priority": "P1",
+        "name": "Gasa Dzong",
+        "place_id": "wd:Q4134036",
+        "category": "city",
+        "reason": "Gasa Dzong назван city. Официальный реестр фиксирует крепость; сверить, соответствует ли ID самой крепости или поселению, затем выбрать подтип.",
+        "origin": "previous",
+        "source_url": "https://heritagesites.systems.gov.bt/application/viewheritage/316"
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Chimi Lhakhang",
+        "place_id": "",
+        "category": "temple",
+        "reason": "Самостоятельный исторический монастырь в долине Пунакхи, дополнит поездку отдельным посещением. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Dochula Pass",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Горный перевал с архитектурным ансамблем. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Phobjikha Valley",
+        "place_id": "",
+        "category": "nature_reserve",
+        "reason": "В активных записях страны точное имя не найдено. Высокогорная долина, места зимовки журавлей. Предыдущий resolver: category 'nature_reserve' is built by another mechanism (protected-area kinds). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "CK",
+    "assessment": "Активных мест 2 → 2, featured 2 → 2, собственный мастер у featured 1 → 1. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 0/0. Изменений по местам нет. Главный остров не представляет весь архипелаг: приоритет Аитутаки, затем локальные пляжи.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Aitutaki Lagoon",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Бирюзовая лагуна, одна из наиболее узнаваемых достопримечательностей островов. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную. Ранее подготовлен draft ck-aitutaki-lagoon.png; после подтверждения ID привязать его.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Muri Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Главная зона купания и лагуна. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "CN",
+    "assessment": "Активных мест 623 → 630, featured 241 → 247, собственный мастер у featured 112 → 124. Пляжи 3 (0 featured), ski resorts 2 (2), dive sites 0 (0). Мастер-файлы предыдущей очереди 9/9. Семь новых достопримечательностей, в том числе Victoria Peak, Tianmen, Tiger Leaping Gorge и Yalong Bay; ни одна из них не featured. Нужна редакционная проверка отдельных туристических объектов, а не очередное расширение списка городов.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Tianmen Mountain",
+        "place_id": "wd:Q3861073",
+        "category": "mountain",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Знаковые ворота в скале, отдельный объект от парка Zhangjiajie.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Tiger Leaping Gorge",
+        "place_id": "wd:Q1460797",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Великий каньон Янцзы.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Victoria Peak",
+        "place_id": "wd:Q17541",
+        "category": "mountain",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Панорама гавани.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Yalong Bay",
+        "place_id": "wd:Q8047513",
+        "category": "beach",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Главный курортный берег Санья.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Jiayuguan Fort",
+        "place_id": "",
+        "category": "castle",
+        "reason": "Jiayuguan City Q532560 — город, а пропуск относится к крепости. Проверить QID памятника.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Longji Rice Terraces",
+        "place_id": "",
+        "category": "cultural_landscape",
+        "reason": "В активных записях страны точное имя не найдено. Террасы Лунцзи и деревни. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Tianmen Mountain",
+        "place_id": "wd:Q3861073",
+        "category": "mountain",
+        "reason": "Прежняя рекомендация добавлена (wd:Q3861073, ai_rating 3.63) и сейчас не featured. Знаковые ворота в скале, отдельный объект от парка Zhangjiajie.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Tiger Leaping Gorge",
+        "place_id": "wd:Q1460797",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1460797, ai_rating 3.23) и сейчас не featured. Великий каньон Янцзы.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Victoria Peak",
+        "place_id": "wd:Q17541",
+        "category": "mountain",
+        "reason": "Прежняя рекомендация добавлена (wd:Q17541, ai_rating 3.63) и сейчас не featured. Панорама гавани.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Yalong Bay",
+        "place_id": "wd:Q8047513",
+        "category": "beach",
+        "reason": "Прежняя рекомендация добавлена (wd:Q8047513, ai_rating 2.9) и сейчас не featured. Главный курортный берег Санья.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Beidahu Ski Resort",
+        "place_id": "",
+        "category": "ski_resort",
+        "reason": "В активных записях страны точное имя не найдено. Один из крупных северо-восточных курортов. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Fenghuang Ancient Town",
+        "place_id": "",
+        "category": "historic_town",
+        "reason": "В активных записях страны точное имя не найдено. Старый город на сваях. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Furong Ancient Town",
+        "place_id": "",
+        "category": "historic_town",
+        "reason": "Город на уступах над водопадом в Хунани; выразительная самостоятельная точка, отличная от близлежащего Zhangjiajie. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Repulse Bay",
+        "place_id": "wd:Q837547",
+        "category": "beach",
+        "reason": "Прежняя рекомендация добавлена (wd:Q837547, ai_rating 2.9) и сейчас не featured. Знаковый городской пляж.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Wuzhen",
+        "place_id": "wd:Q1371343",
+        "category": "historic_town",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1371343, ai_rating 3.29) и сейчас не featured. Водный город.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Yu Garden",
+        "place_id": "wd:Q1328025",
+        "category": "garden",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1328025, ai_rating 3.29) и сейчас не featured. Классический сад.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "FJ",
+    "assessment": "Активных мест 8 → 10, featured 6 → 6, собственный мастер у featured 5 → 6. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 1/1. Маманука и Ясава добавлены, но featured по-прежнему шесть. Архипелаг теперь формально представлен лучше, но путешественник не увидит основные островные направления в избранном. Добавить конкретный пляж или риф.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Mamanuca Islands",
+        "place_id": "wd:Q1754342",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Классический архипелаг Фиджи; возможна единая запись с выбором самостоятельных пляжей.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Yasawa Islands",
+        "place_id": "wd:Q136769",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Региональный островной маршрут.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Mamanuca Islands",
+        "place_id": "wd:Q1754342",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1754342, ai_rating 3.6) и сейчас не featured. Классический архипелаг Фиджи; возможна единая запись с выбором самостоятельных пляжей.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Yasawa Islands",
+        "place_id": "wd:Q136769",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q136769, ai_rating 3.54) и сейчас не featured. Региональный островной маршрут.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Natadola Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Популярное самостоятельное пляжное направление. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Sigatoka Sand Dunes National Park",
+        "place_id": "",
+        "category": "national_park",
+        "reason": "В активных записях страны точное имя не найдено. Дюнный национальный парк, природный и археологический объект. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "FM",
+    "assessment": "Активных мест 6 → 7, featured 3 → 3, собственный мастер у featured 3 → 3. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 1 (0). Мастер-файлы предыдущей очереди 0/0. Чуукский лагунный дайвинг добавлен, но не featured. В списке остаются Нан-Мадол и города; для Япа и Косраэ конкретных памятников мало.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Chuuk Lagoon",
+        "place_id": "wd:Q3593555",
+        "category": "dive_site",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Мировое направление дайвинга на затонувших судах. Точная география лагуны; при изображении кораблекрушения сначала уточнить конкретный объект, избегать вымышленных боевых сцен.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Yap Stone Money Banks",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Исторические каменные деньги в культурном ландшафте. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Chuuk Lagoon",
+        "place_id": "wd:Q3593555",
+        "category": "dive_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q3593555, ai_rating 3.78) и сейчас не featured. Мировое направление дайвинга на затонувших судах.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Lelu Ruins",
+        "place_id": "",
+        "category": "archaeological_site",
+        "reason": "В активных записях страны точное имя не найдено. Самостоятельный исторический комплекс острова. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Weno",
+        "place_id": "wd:Q1009384",
+        "category": "city",
+        "reason": "Вено — отправная точка знакомства с архипелагом Чуук",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "GE",
+    "assessment": "Активных мест 64 → 69, featured 41 → 44, собственный мастер у featured 18 → 21. Пляжи 0 (0 featured), ski resorts 2 (1), dive sites 0 (0). Мастер-файлы предыдущей очереди 3/3. Боржоми и Сигнахи уже featured, Бакуриани и Гергетская церковь нет. Сванетия и побережье требуют отдельного покрытия, а не повышения всех городов.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Gergeti Trinity Church",
+        "place_id": "wd:Q1511206",
+        "category": "sacred_site",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Культовый храм на фоне Казбека, отдельно от национального парка.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Mestia",
+        "place_id": "",
+        "category": "city",
+        "reason": "В активных записях страны точное имя не найдено. Основной город и центр Сванетии. Предыдущий resolver: no accepted hit (not a place class x1, small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Ushguli",
+        "place_id": "",
+        "category": "historic_town",
+        "reason": "В активных записях страны точное имя не найдено. Сванские каменные башни, наследие ЮНЕСКО. Предыдущий resolver: no accepted hit (not a place class x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Gergeti Trinity Church",
+        "place_id": "wd:Q1511206",
+        "category": "sacred_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1511206, ai_rating 3.76) и сейчас не featured. Культовый храм на фоне Казбека, отдельно от национального парка.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Bakuriani",
+        "place_id": "wd:Q789104",
+        "category": "ski_resort",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Крупный горнолыжный центр.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Ananuri Fortress",
+        "place_id": "",
+        "category": "castle",
+        "reason": "Крепость на Военно-Грузинской дороге со своим видом на Жинвальское водохранилище. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Martvili Canyon",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Популярный природный маршрут. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Ureki Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Известный черноморский пляж с тёмным песком. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Bakuriani",
+        "place_id": "wd:Q789104",
+        "category": "ski_resort",
+        "reason": "Прежняя рекомендация добавлена (wd:Q789104, ai_rating 3.83) и сейчас не featured. Крупный горнолыжный центр.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Uplistsikhe",
+        "place_id": "wd:Q1351318",
+        "category": "archaeological_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1351318, ai_rating 3.87) и сейчас не featured. Пещерный город.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "ID",
+    "assessment": "Активных мест 187 → 191, featured 65 → 73, собственный мастер у featured 24 → 30. Пляжи 8 (5 featured), ski resorts 0 (0), dive sites 1 (0). Мастер-файлы предыдущей очереди 6/6. Танах-Лот и три других направления добавлены, но остаются без featured. Проверить, что Tana Toraja описывает реальные культурные точки, а не административный округ. Дайвинг и скалы Бали — следующие приоритеты.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Tanah Lot",
+        "place_id": "wd:Q515253",
+        "category": "sacred_site",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Морской храм на скале.",
+        "origin": "previous",
+        "source_url": "https://www.indonesia.travel/us/en/destination/bali-nusa-tenggara/bali/tanah-lot"
+      },
+      {
+        "action": "data_issue",
+        "priority": "P0",
+        "name": "Tana Toraja",
+        "place_id": "wd:Q14632",
+        "category": "cultural_landscape",
+        "reason": "Новый Q14632 — административный округ Tana Toraja Regency, а не точный культурный ландшафт. Не повышать эту запись до уточнения; предложены самостоятельные традиционные поселения, без переназначения существующего ID.",
+        "origin": "new",
+        "source_url": "https://www.wikidata.org/wiki/Q14632"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Ijen Crater",
+        "place_id": "",
+        "category": "mountain",
+        "reason": "В активных записях страны точное имя не найдено. Кислотное озеро и вулканический ландшафт. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Kelingking Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Знаменитый утёс и пляж. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную. Ранее подготовлен draft id-kelingking-beach.png; после подтверждения ID привязать его.",
+        "origin": "previous",
+        "source_url": "https://www.indonesia.travel/us/en/destination/bali-nusa-tenggara/bali"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Ke’te’ Kesu’ Traditional Settlement",
+        "place_id": "",
+        "category": "cultural_landscape",
+        "reason": "Конкретное традиционное поселение Тораджа, указанное в предварительном списке UNESCO; исправляет слишком широкий административный Q14632. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": "https://whc.unesco.org/en/tentativelists/5462/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Ubud",
+        "place_id": "",
+        "category": "city",
+        "reason": "В активных записях страны точное имя не найдено. Культурный центр Бали. Предыдущий resolver: ambiguous: Q210654 (47 sitelinks), Q3274172 (11 sitelinks). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Uluwatu Temple",
+        "place_id": "",
+        "category": "sacred_site",
+        "reason": "В активных записях страны точное имя не найдено. Храм на утёсе. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://www.indonesia.travel/us/en/destination/bali-nusa-tenggara/bali"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Tanah Lot",
+        "place_id": "wd:Q515253",
+        "category": "sacred_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q515253, ai_rating 3.45) и сейчас не featured. Морской храм на скале.",
+        "origin": "previous",
+        "source_url": "https://www.indonesia.travel/us/en/destination/bali-nusa-tenggara/bali/tanah-lot"
+      },
+      {
+        "action": "data_issue",
+        "priority": "P1",
+        "name": "Komodo National Park",
+        "place_id": "wd:Q4520",
+        "category": "national_park",
+        "reason": "Komodo National Park и Taman Nasional Komodo Q26754619 оба featured. Сверить точную эквивалентность и иллюстрации, при тождестве алиас вместо второго визита.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Jatiluwih Rice Terraces",
+        "place_id": "",
+        "category": "cultural_landscape",
+        "reason": "В активных записях страны точное имя не найдено. Самостоятельная часть Subak. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "USAT Liberty wreck",
+        "place_id": "",
+        "category": "dive_site",
+        "reason": "В активных записях страны точное имя не найдено. Один из культовых дайв-сайтов Бали. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Gili Trawangan",
+        "place_id": "wd:Q1524363",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1524363, ai_rating 3.07) и сейчас не featured. Популярный островной отдых.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "IN",
+    "assessment": "Активных мест 480 → 491, featured 221 → 229, собственный мастер у featured 90 → 99. Пляжи 26 (12 featured), ski resorts 2 (1), dive sites 0 (0). Мастер-файлы предыдущей очереди 9/9. Добавлены 11 объектов, только Дарджилинг и Харидвар видны как featured. Джайсалмер, Ришикеш и Муннар нуждаются в редакционной оценке. Туристическое покрытие по регионам пока неравномерно.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Darjeeling",
+        "place_id": "wd:Q169997",
+        "category": "city",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Чайный регион и горная железная дорога.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Jaisalmer Fort",
+        "place_id": "wd:Q3634368",
+        "category": "castle",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Живая крепость, компонент ЮНЕСКО.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Rishikesh",
+        "place_id": "wd:Q502141",
+        "category": "city",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Йога, Ганг и паломничество.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Auli",
+        "place_id": "",
+        "category": "ski_resort",
+        "reason": "В активных записях страны точное имя не найдено. Крупный гималайский курорт. Предыдущий resolver: no accepted hit (not a place class x1, other country x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://www.incredibleindia.gov.in/en/uttarakhand/badrinath/auli"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Mysore Palace",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Отклонён как близкий к городу Mysore Q10086. Дворец — самостоятельный памятник, нужен точный отдельный QID.",
+        "origin": "previous",
+        "source_url": "https://www.incredibleindia.gov.in/en/trips/trip-listing/discover-mysuru-in-a-royal-adventure"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Jaisalmer Fort",
+        "place_id": "wd:Q3634368",
+        "category": "castle",
+        "reason": "Прежняя рекомендация добавлена (wd:Q3634368, ai_rating 3.4) и сейчас не featured. Живая крепость, компонент ЮНЕСКО.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Rishikesh",
+        "place_id": "wd:Q502141",
+        "category": "city",
+        "reason": "Прежняя рекомендация добавлена (wd:Q502141, ai_rating 4.29) и сейчас не featured. Йога, Ганг и паломничество.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Munnar",
+        "place_id": "wd:Q1025124",
+        "category": "cultural_landscape",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Чайные холмы.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Calangute Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Пляжный курорт. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Kodaikanal",
+        "place_id": "",
+        "category": "city",
+        "reason": "Важный горный курорт Тамилнада, дополняет Ooty и низкогорный туристический профиль Южной Индии. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Radhanagar Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Знаковый островной пляж. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Gwalior Fort",
+        "place_id": "wd:Q2487545",
+        "category": "castle",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2487545, ai_rating 3.34) и сейчас не featured. Знаковый дворцово-крепостной ансамбль.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Munnar",
+        "place_id": "wd:Q1025124",
+        "category": "cultural_landscape",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1025124, ai_rating 3.61) и сейчас не featured. Чайные холмы.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Ooty",
+        "place_id": "wd:Q9888",
+        "category": "city",
+        "reason": "Прежняя рекомендация добавлена (wd:Q9888, ai_rating 3.85) и сейчас не featured. Холмистый курорт Udhagamandalam.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Ramanathaswamy Temple",
+        "place_id": "wd:Q14565670",
+        "category": "sacred_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q14565670, ai_rating 3.29) и сейчас не featured. Исторический храм Rameswaram.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Solang Valley",
+        "place_id": "wd:Q12069422",
+        "category": "ski_resort",
+        "reason": "Прежняя рекомендация добавлена (wd:Q12069422, ai_rating 2.8) и сейчас не featured. Горный туризм рядом с Манали.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "JP",
+    "assessment": "Активных мест 390 → 396, featured 170 → 177, собственный мастер у featured 62 → 70. Пляжи 6 (3 featured), ski resorts 3 (3), dive sites 0 (0). Мастер-файлы предыдущей очереди 8/8. Семь новых объектов, среди которых Nara Park, Ritsurin и Kurobe, но они ещё не featured. Пляжные и лыжные направления явно слабее парков. Kyoto Prefecture ошибочно занимает запись world_heritage.",
+    "recommendations": [
+      {
+        "action": "data_issue",
+        "priority": "P0",
+        "name": "Kyoto Prefecture",
+        "place_id": "wd:Q120730",
+        "category": "world_heritage",
+        "reason": "Wikidata подтверждает административную префектуру Японии; world_heritage здесь ошибочен. Рассмотреть retirement с сохранением старого ID, как для других административных регионов.",
+        "origin": "previous",
+        "source_url": "https://www.wikidata.org/wiki/Q120730"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Kenrokuen",
+        "place_id": "",
+        "category": "garden",
+        "reason": "В активных записях страны точное имя не найдено. Один из трёх великих японских садов. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Korakuen",
+        "place_id": "",
+        "category": "garden",
+        "reason": "В активных записях страны точное имя не найдено. Один из трёх великих садов. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Kumamoto Castle",
+        "place_id": "",
+        "category": "castle",
+        "reason": "Отклонён как близкий к городу Kumamoto Q199889. Замок — отдельное посещение, ручная сверка.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Nozawa Onsen Ski Resort",
+        "place_id": "",
+        "category": "ski_resort",
+        "reason": "В активных записях страны точное имя не найдено. Классический курорт. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://www.japan.travel/en/sports/snow/top-recommendations/nozawa-onsen/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Shiga Kogen",
+        "place_id": "",
+        "category": "ski_resort",
+        "reason": "В активных записях страны точное имя не найдено. Огромный горнолыжный район. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://www.japan.travel/en/spot/2241/"
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Nara Park",
+        "place_id": "wd:Q1186358",
+        "category": "garden",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Известный парк с оленями.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Tottori Sand Dunes",
+        "place_id": "wd:Q780905",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Уникальные прибрежные дюны.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Beppu",
+        "place_id": "",
+        "category": "city",
+        "reason": "В журнале отказа два одинаковых Q273880, нужно перепроверить единственный ID.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Furano Ski Resort",
+        "place_id": "",
+        "category": "ski_resort",
+        "reason": "В активных записях страны точное имя не найдено. Крупный снежный курорт. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Kumano Nachi Taisha",
+        "place_id": "",
+        "category": "sacred_site",
+        "reason": "Самостоятельная святыня на паломническом маршруте Кумано; Nachi Falls уже учтён, а храмовый объект отдельный. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Naoshima",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Остров художественных музеев и культурной индустрии во Внутреннем Японском море; значим для местного туризма. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Hikone Castle",
+        "place_id": "wd:Q1012374",
+        "category": "castle",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1012374, ai_rating 3.4) и сейчас не featured. Исторический замок.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Kabira Bay",
+        "place_id": "wd:Q2654598",
+        "category": "beach",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2654598, ai_rating 2.9) и сейчас не featured. Бирюзовая бухта Ishigaki.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Nara Park",
+        "place_id": "wd:Q1186358",
+        "category": "garden",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1186358, ai_rating 3.12) и сейчас не featured. Известный парк с оленями.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Ritsurin Garden",
+        "place_id": "wd:Q1071520",
+        "category": "garden",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1071520, ai_rating 3.07) и сейчас не featured. Выдающийся сад Сикоку.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Tateyama Kurobe Alpine Route",
+        "place_id": "wd:Q6425988",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q6425988, ai_rating 3.01) и сейчас не featured. Горный маршрут со снежными стенами.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Tottori Sand Dunes",
+        "place_id": "wd:Q780905",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q780905, ai_rating 3.12) и сейчас не featured. Уникальные прибрежные дюны.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "KG",
+    "assessment": "Активных мест 31 → 32, featured 16 → 17, собственный мастер у featured 4 → 8. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 4/4. Таш-Рабат добавлен, но не featured. Горнолыжный отдых и локальные треккинговые места всё ещё не покрыты; города не главный дефицит.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Tash Rabat",
+        "place_id": "wd:Q1973845",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Средневековый каменный караван-сарай.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Karakol Ski Base",
+        "place_id": "",
+        "category": "ski_resort",
+        "reason": "В активных записях страны точное имя не найдено. Крупный горнолыжный центр. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Tash Rabat",
+        "place_id": "wd:Q1973845",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1973845, ai_rating 3.49) и сейчас не featured. Средневековый каменный караван-сарай.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Ala-Kul Lake",
+        "place_id": "",
+        "category": "lake",
+        "reason": "В активных записях страны точное имя не найдено. Знаменитое высокогорное озеро. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Naryn",
+        "place_id": "wd:Q311946",
+        "category": "city",
+        "reason": "Нарын — самостоятельный региональный центр путешествий",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "KH",
+    "assessment": "Активных мест 44 → 46, featured 29 → 29, собственный мастер у featured 21 → 23. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 2/2. Banteay Srei и Koh Rong добавлены без featured. Заметно не хватает островных направлений и памятников Пномпеня. Составные записи мемориалов стоит проверить на отдельные реальные места.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Koh Rong",
+        "place_id": "wd:Q1639699",
+        "category": "landmark",
+        "reason": "Готовый ранее утверждённый по стилю draft kh-koh-rong.png; сверить географию и привязать к стабильному wd:Q1639699.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Royal Palace Phnom Penh",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Самостоятельный дворцовый комплекс. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Koh Rong",
+        "place_id": "wd:Q1639699",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1639699, ai_rating 3.49) и сейчас не featured. Главный курортный остров.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Koh Rong Sanloem",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В журнале отказа два одинаковых Q4930285, нужно перепроверить единственный ID.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Banteay Srei",
+        "place_id": "wd:Q790099",
+        "category": "temple",
+        "reason": "Прежняя рекомендация добавлена (wd:Q790099, ai_rating 3.81) и сейчас не featured. Известный храм с красным песчаником.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "KI",
+    "assessment": "Активных мест 4 → 5, featured 3 → 4, собственный мастер у featured 3 → 3. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 0/0. Киритимати добавлен и featured. Kanton Island имеет неверный городской подтип; отдельные островные или исторические точки полезнее повышения деревни Banana.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Kiritimati",
+        "place_id": "wd:Q193331",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Один из крупнейших коралловых атоллов, птицы и лагуны.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "data_issue",
+        "priority": "P1",
+        "name": "Kanton Island",
+        "place_id": "wd:Q30895",
+        "category": "city",
+        "reason": "Kanton Island представлен как city, но Wikidata определяет атолл/известняковый остров. Переотнести тип к природной географии, сохранить featured.",
+        "origin": "previous",
+        "source_url": "https://www.wikidata.org/wiki/Q30895"
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Abaiang Atoll",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Лагуна и традиционная островная жизнь. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "KP",
+    "assessment": "Активных мест 33 → 34, featured 16 → 16, собственный мастер у featured 6 → 9. Пляжи 0 (0 featured), ski resorts 1 (1), dive sites 0 (0). Мастер-файлы предыдущей очереди 3/3. Добавлен Mount Myohyang без featured. Местные исторические и природные места стоит сохранять независимо от сложности поездок.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Pohyon Temple",
+        "place_id": "",
+        "category": "temple",
+        "reason": "В активных записях страны точное имя не найдено. Исторический буддийский монастырь. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Hamhung",
+        "place_id": "wd:Q109356",
+        "category": "city",
+        "reason": "Hamhung — крупный исторический и портовый город",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Mount Myohyang",
+        "place_id": "wd:Q492781",
+        "category": "mountain",
+        "reason": "Прежняя рекомендация добавлена (wd:Q492781, ai_rating 3.6) и сейчас не featured. Исторический горный ландшафт.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "KR",
+    "assessment": "Активных мест 121 → 125, featured 61 → 63, собственный мастер у featured 26 → 32. Пляжи 2 (2 featured), ski resorts 6 (4), dive sites 0 (0). Мастер-файлы предыдущей очереди 6/6. Четыре знаковых новых объекта без featured. Нужны точечные исключения для вулканического конуса Чеджу, деревень и приморского храма. Понижение Pyeongchang County обосновано: область не отдельный курорт.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Bukchon Hanok Village",
+        "place_id": "wd:Q490981",
+        "category": "historic_town",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Традиционный городской квартал.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Haedong Yonggungsa",
+        "place_id": "wd:Q2494268",
+        "category": "temple",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Исторический буддийский храм у моря.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Seongsan Ilchulbong",
+        "place_id": "wd:Q122225",
+        "category": "mountain",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Вулканический конус у моря, компонент UNESCO.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/1264/"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Bukchon Hanok Village",
+        "place_id": "wd:Q490981",
+        "category": "historic_town",
+        "reason": "Прежняя рекомендация добавлена (wd:Q490981, ai_rating 3.18) и сейчас не featured. Традиционный городской квартал.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Haedong Yonggungsa",
+        "place_id": "wd:Q2494268",
+        "category": "temple",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2494268, ai_rating 3.12) и сейчас не featured. Исторический буддийский храм у моря.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Seongsan Ilchulbong",
+        "place_id": "wd:Q122225",
+        "category": "mountain",
+        "reason": "Прежняя рекомендация добавлена (wd:Q122225, ai_rating 3.18) и сейчас не featured. Вулканический конус у моря, компонент UNESCO.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/1264/"
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Hyeopjae Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Популярный пляж. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Manjanggul Lava Tube",
+        "place_id": "",
+        "category": "cave",
+        "reason": "Вулканическая пещера, часть системы Geomunoreum UNESCO. Проверить актуальную доступность и географию отдельно от общего объекта Jeju Volcanic Island. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111165"
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Suncheon Bay Wetland Reserve",
+        "place_id": "",
+        "category": "nature_reserve",
+        "reason": "В активных записях страны точное имя не найдено. Приливные болота и птицы. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Gamcheon Culture Village",
+        "place_id": "wd:Q18641306",
+        "category": "historic_town",
+        "reason": "Прежняя рекомендация добавлена (wd:Q18641306, ai_rating 3.12) и сейчас не featured. Городской культурный ландшафт.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "KZ",
+    "assessment": "Активных мест 54 → 58, featured 23 → 27, собственный мастер у featured 8 → 13. Пляжи 0 (0 featured), ski resorts 1 (1), dive sites 0 (0). Мастер-файлы предыдущей очереди 5/5. Байконур, Медеу, Шеркала и Отрар добавлены, из них Байконур featured. Археологическое наследие и пустынные объекты западного Казахстана остаются слабо представлены.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Bozzhyra",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Ослепительно белые меловые останцы. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Tamgaly Petroglyphs",
+        "place_id": "",
+        "category": "archaeological_site",
+        "reason": "Искать также Tanbaly, официальное название UNESCO Petroglyphs of the Archaeological Landscape of Tanbaly.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/1145/"
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Medeu",
+        "place_id": "wd:Q864796",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Известный высокогорный каток.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Medeu",
+        "place_id": "wd:Q864796",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q864796, ai_rating 3.49) и сейчас не featured. Известный высокогорный каток.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Otrar",
+        "place_id": "wd:Q956911",
+        "category": "archaeological_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q956911, ai_rating 4.21) и сейчас не featured. Древний город Шёлкового пути.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Sherkala",
+        "place_id": "wd:Q616509",
+        "category": "mountain",
+        "reason": "Прежняя рекомендация добавлена (wd:Q616509, ai_rating 3.43) и сейчас не featured. Характерная известняковая гора.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Taraz",
+        "place_id": "wd:Q486545",
+        "category": "city",
+        "reason": "Taraz — древний центр Шёлкового пути",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "LA",
+    "assessment": "Активных мест 25 → 30, featured 12 → 12, собственный мастер у featured 9 → 10. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 1/1. Пять знаковых объектов добавлены, все ещё не featured. Пха Тхат Луанг, Ват Сиенгтхонг и Патусай должны быть заметны уже сейчас.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Pha That Luang",
+        "place_id": "wd:Q1059720",
+        "category": "sacred_site",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Национальный символ.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Kong Lor Cave",
+        "place_id": "",
+        "category": "cave",
+        "reason": "В активных записях страны точное имя не найдено. Длинная подземная река. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Vang Vieng",
+        "place_id": "",
+        "category": "city",
+        "reason": "В активных записях страны точное имя не найдено. Карстовый регион и река Nam Song. Предыдущий resolver: no accepted hit (not a place class x1, small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Pha That Luang",
+        "place_id": "wd:Q1059720",
+        "category": "sacred_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1059720, ai_rating 4.1) и сейчас не featured. Национальный символ.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Patuxai",
+        "place_id": "wd:Q1442518",
+        "category": "monument",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Исторический памятник столицы.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Patuxai",
+        "place_id": "wd:Q1442518",
+        "category": "monument",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1442518, ai_rating 3.6) и сейчас не featured. Исторический памятник столицы.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Si Phan Don",
+        "place_id": "wd:Q1319369",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1319369, ai_rating 3.54) и сейчас не featured. Четыре тысячи островов Меконга.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Wat Xieng Thong",
+        "place_id": "wd:Q2671118",
+        "category": "temple",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2671118, ai_rating 3.6) и сейчас не featured. Исторический монастырь.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "LK",
+    "assessment": "Активных мест 58 → 59, featured 42 → 43, собственный мастер у featured 17 → 22. Пляжи 1 (1 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 5/5. Добавлен Михинтале (без featured). Среди главных пробелов продолжают выделяться храм Зуба Будды, мост Nine Arch и отдельные пляжи.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Arugam Bay",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Знаменитый сёрфинг. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Mirissa Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Известный южный пляж. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Nine Arch Bridge",
+        "place_id": "",
+        "category": "bridge",
+        "reason": "В активных записях страны точное имя не найдено. Исторический железнодорожный виадук. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Temple of the Sacred Tooth Relic",
+        "place_id": "",
+        "category": "sacred_site",
+        "reason": "Наличие Kandy как города не заменяет собственную карточку священного храма; UNESCO подтверждает самостоятельный объект посещения.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/450/"
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Mihintale",
+        "place_id": "wd:Q1478212",
+        "category": "sacred_site",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Историческая колыбель буддизма на острове.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Nuwara Eliya",
+        "place_id": "",
+        "category": "city",
+        "reason": "В журнале отказа два одинаковых Q1340579, нужно перепроверить единственный ID.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Unawatuna Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Популярный пляж близ Галле. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Mihintale",
+        "place_id": "wd:Q1478212",
+        "category": "sacred_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1478212, ai_rating 3.54) и сейчас не featured. Историческая колыбель буддизма на острове.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "MH",
+    "assessment": "Активных мест 1 → 2, featured 1 → 1, собственный мастер у featured 1 → 1. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 0/0. Появился Арно, но featured остаётся один (Маджуро). Приоритет — реальное историческое наследие Бикини, с точным позиционированием и без обещания доступности для обычного туриста.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Bikini Atoll Nuclear Test Site",
+        "place_id": "",
+        "category": "world_heritage",
+        "reason": "Объект UNESCO, однако не обещать обычный свободный туристический доступ; использовать точное географическое/историческое содержание.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/1339/"
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Arno Atoll",
+        "place_id": "wd:Q694057",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q694057, ai_rating 3.54) и сейчас не featured. Коралловые лагуны рядом со столицей.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "MM",
+    "assessment": "Активных мест 34 → 39, featured 18 → 18, собственный мастер у featured 12 → 15. Пляжи 1 (1 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 3/3. Пять новых достопримечательностей ни одна не featured; У-Бейн, Мраук-У и Кутодо имеют высокую туристическую ценность. ЮНЕСКО Пью требует отдельных корректных точек.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Mergui Archipelago",
+        "place_id": "wd:Q1140416",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Островная и дайвинговая география.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "U Bein Bridge",
+        "place_id": "wd:Q2157246",
+        "category": "bridge",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Исторический деревянный мост.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Pyu Ancient Cities",
+        "place_id": "",
+        "category": "archaeological_site",
+        "reason": "UNESCO подтверждает три отдельных в древности города — Halin, Beikthano и Sri Ksetra; проверить отдельные компоненты и сохранить логику серий.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/1444/"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Mergui Archipelago",
+        "place_id": "wd:Q1140416",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1140416, ai_rating 3.7) и сейчас не featured. Островная и дайвинговая география.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "U Bein Bridge",
+        "place_id": "wd:Q2157246",
+        "category": "bridge",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2157246, ai_rating 3.43) и сейчас не featured. Исторический деревянный мост.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Kuthodaw Pagoda",
+        "place_id": "wd:Q949750",
+        "category": "temple",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Исторический храмовый ансамбль.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Kuthodaw Pagoda",
+        "place_id": "wd:Q949750",
+        "category": "temple",
+        "reason": "Прежняя рекомендация добавлена (wd:Q949750, ai_rating 3.49) и сейчас не featured. Исторический храмовый ансамбль.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Mandalay Hill",
+        "place_id": "wd:Q3285419",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q3285419, ai_rating 3.32) и сейчас не featured. Обзорный холм и святыни.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Mrauk U",
+        "place_id": "wd:Q1951490",
+        "category": "archaeological_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1951490, ai_rating 3.87) и сейчас не featured. Исторический храмовый город.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "MN",
+    "assessment": "Активных мест 58 → 61, featured 21 → 21, собственный мастер у featured 8 → 11. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 3/3. Четыре знаковых памятника добавлены, все не featured. Арт вырос, но Гоби и монастыри всё ещё плохо видны. Дубликат Har Us Nuur уже сводится к одной записи, её не нужно понижать.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Erdene Zuu Monastery",
+        "place_id": "wd:Q1058965",
+        "category": "temple",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Главный исторический монастырь, отдельно от Karakorum.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Bayanzag Flaming Cliffs",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Красные скалы и палеонтология. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Orkhon Valley Cultural Landscape",
+        "place_id": "",
+        "category": "cultural_landscape",
+        "reason": "Orkhon inscriptions Q334704 — отдельный памятник, не весь культурный ландшафт UNESCO.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/1081/"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Erdene Zuu Monastery",
+        "place_id": "wd:Q1058965",
+        "category": "temple",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1058965, ai_rating 3.7) и сейчас не featured. Главный исторический монастырь, отдельно от Karakorum.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Khongoryn Els",
+        "place_id": "wd:Q25047802",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Песчаные дюны Гоби, отдельная точка от национального парка.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Dalanzadgad",
+        "place_id": "wd:Q822808",
+        "category": "city",
+        "reason": "Dalanzadgad — ворота к Гоби",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Khongoryn Els",
+        "place_id": "wd:Q25047802",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q25047802, ai_rating 3.32) и сейчас не featured. Песчаные дюны Гоби, отдельная точка от национального парка.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Yolyn Am",
+        "place_id": "wd:Q8054822",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q8054822, ai_rating 3.32) и сейчас не featured. Ущелье Гоби, отдельно от парка.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "MV",
+    "assessment": "Активных мест 22 → 23, featured 3 → 3, собственный мастер у featured 2 → 2. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 0/0. Добавлен Dhigurah, но featured — три, морской составляющей в избранном всё ещё нет. Рифы, атоллы и пляжи — срочный приоритет.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Hanifaru Bay",
+        "place_id": "",
+        "category": "marine_protected_area",
+        "reason": "В активных записях страны точное имя не найдено. Скопления мант, снорклинг, а не scuba. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://visitmaldives.com/en/experience/diving-in-the-maldives-a-guide-to-sharks-mantas-reefs-and-underwater-adventures-1"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "South Ari Atoll Marine Protected Area",
+        "place_id": "",
+        "category": "marine_protected_area",
+        "reason": "В активных записях страны точное имя не найдено. Встречи с китовыми акулами. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://visitmaldives.com/index.php/en/experience/why-the-maldives-belongs-on-every-divers-bucket-list"
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Dhigurah",
+        "place_id": "wd:Q1816368",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Длинная песчаная коса.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Baa Atoll",
+        "place_id": "",
+        "category": "nature_reserve",
+        "reason": "Знаковое атолловое направление с биосферным резерватом; проверить точную границу и отличие от отдельного Hanifaru Bay. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Banana Reef",
+        "place_id": "",
+        "category": "dive_site",
+        "reason": "В активных записях страны точное имя не найдено. Известный риф. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Maafushi",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В журнале отказа два одинаковых Q1875719, нужно перепроверить единственный ID.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Dhigurah",
+        "place_id": "wd:Q1816368",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1816368, ai_rating 3.27) и сейчас не featured. Длинная песчаная коса.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Rasdhoo",
+        "place_id": "wd:Q2053471",
+        "category": "city",
+        "reason": "Rasdhoo — база наблюдения за морской фауной",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "MY",
+    "assessment": "Активных мест 69 → 72, featured 40 → 42, собственный мастер у featured 15 → 20. Пляжи 1 (1 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 5/5. Добавлены Tioman, Redang и A Famosa без featured. Лангкави отклонён как неоднозначный, хотя оба результата — один и тот же QID; требуется исправить дедупликацию кандидатов. Морские туристические направления недопредставлены.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Cameron Highlands",
+        "place_id": "",
+        "category": "cultural_landscape",
+        "reason": "В активных записях страны точное имя не найдено. Знаковые чайные холмы. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://www.malaysia.travel/index.php/explore/cameron-highlands"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Langkawi",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Ложная неоднозначность — оба ответа Q273303 (58 sitelinks). Wikidata подтверждает архипелаг Малайзии; удалить повтор одного QID в поиске.",
+        "origin": "previous",
+        "source_url": "https://www.wikidata.org/wiki/Q273303"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Sipadan Island",
+        "place_id": "",
+        "category": "dive_site",
+        "reason": "В активных записях страны точное имя не найдено. Всемирно известный дайвинг. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://ebrochures.malaysia.travel/en/dive-in-paradise/pulau-sipadan/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Taman Negara",
+        "place_id": "",
+        "category": "national_park",
+        "reason": "В активных записях страны точное имя не найдено. Главный тропический национальный парк. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://www.malaysia.travel/explore/taman-negara"
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Perhentian Islands",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В журнале отказа два одинаковых Q2070782, реальной неоднозначности между ID нет; перепроверить это соответствие вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "A Famosa",
+        "place_id": "wd:Q1955098",
+        "category": "castle",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1955098, ai_rating 3.65) и сейчас не featured. Исторические укрепления.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Redang Island",
+        "place_id": "wd:Q1897123",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1897123, ai_rating 3.6) и сейчас не featured. Рифы восточного побережья.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Tioman Island",
+        "place_id": "wd:Q771765",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q771765, ai_rating 3.7) и сейчас не featured. Популярный островной отдых.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "NP",
+    "assessment": "Активных мест 41 → 47, featured 31 → 34, собственный мастер у featured 18 → 23. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 5/5. Бхактапур уже featured, остальные пять новых мест ещё нет. Долина Катманду и реальные пункты треккинговых маршрутов требуют внимания при сильном горном покрытии.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Bhaktapur",
+        "place_id": "wd:Q843138",
+        "category": "historic_town",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Исторический город долины Катманду.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Swayambhunath",
+        "place_id": "wd:Q12946982",
+        "category": "sacred_site",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Храмовый холм, компонент Kathmandu Valley.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Swayambhunath",
+        "place_id": "wd:Q12946982",
+        "category": "sacred_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q12946982, ai_rating 3.81) и сейчас не featured. Храмовый холм, компонент Kathmandu Valley.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "verify_alias",
+        "priority": "P0",
+        "name": "Boudhanath Stupa",
+        "place_id": "",
+        "category": "sacred_site",
+        "reason": "В активных записях страны точное имя не найдено. Самостоятельная святыня, компонент Kathmandu Valley. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Kathmandu Durbar Square",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Историческая площадь, компонент UNESCO. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Namche Bazaar",
+        "place_id": "",
+        "category": "historic_town",
+        "reason": "В активных записях страны точное имя не найдено. Основной пункт маршрута Эвереста. Предыдущий resolver: no accepted hit (not a place class x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Muktinath Temple",
+        "place_id": "wd:Q1025465",
+        "category": "sacred_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1025465, ai_rating 3.54) и сейчас не featured. Высокогорное паломничество.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Tengboche Monastery",
+        "place_id": "wd:Q7699760",
+        "category": "temple",
+        "reason": "Прежняя рекомендация добавлена (wd:Q7699760, ai_rating 3.43) и сейчас не featured. Знаменитый монастырь на треккинговой тропе.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "NR",
+    "assessment": "Активных мест 5 → 7, featured 2 → 2, собственный мастер у featured 1 → 2. Пляжи 1 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 1/1. Anibare Bay и Command Ridge появились без featured. У страны есть столица Yaren и Buada Lagoon в featured; пляж и историческая возвышенность дадут баланс.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Anibare Bay",
+        "place_id": "wd:Q546234",
+        "category": "beach",
+        "reason": "Готовый ранее утверждённый по стилю draft nr-anibare-bay.png; сверить географию и привязать к стабильному wd:Q546234.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Anibare Bay",
+        "place_id": "wd:Q546234",
+        "category": "beach",
+        "reason": "Прежняя рекомендация добавлена (wd:Q546234, ai_rating 3.43) и сейчас не featured. Самый выразительный берег острова.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Command Ridge",
+        "place_id": "wd:Q2667931",
+        "category": "mountain",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2667931, ai_rating 3.65) и сейчас не featured. Высшая точка и исторические военные следы.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "NU",
+    "assessment": "Активных мест 1 → 2, featured 1 → 1, собственный мастер у featured 0 → 0. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 0/0. Добавлена Avaiki Cave, но единственным featured остаётся морской парк. Нужны обычные посещаемые точки и первый индивидуальный пейзаж.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Limu Pools",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Прозрачные прибрежные естественные бассейны. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную. Ранее подготовлен draft nu-limu-pools.png; после подтверждения ID привязать его.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Avaiki Cave",
+        "place_id": "wd:Q3045995",
+        "category": "cave",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Морская пещера и бассейн.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Alofi",
+        "place_id": "",
+        "category": "capital",
+        "reason": "В активных записях страны точное имя не найдено. Главный населённый пункт. Предыдущий resolver: category 'capital' is built by another mechanism (protected-area kinds). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Avaiki Cave",
+        "place_id": "wd:Q3045995",
+        "category": "cave",
+        "reason": "Прежняя рекомендация добавлена (wd:Q3045995, ai_rating 3.32) и сейчас не featured. Морская пещера и бассейн.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "NZ",
+    "assessment": "Активных мест 130 → 134, featured 66 → 69, собственный мастер у featured 36 → 44. Пляжи 4 (4 featured), ski resorts 4 (2), dive sites 0 (0). Мастер-файлы предыдущей очереди 8/8. Добавлены два лыжных курорта, Wai-O-Tapu и Akaroa, все не featured. Важные новые пробелы — самостоятельные Milford Sound/Piopiotahi и Franz Josef Glacier, хотя соответствующие большие парки имеются.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Coronet Peak",
+        "place_id": "wd:Q2997639",
+        "category": "ski_resort",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Крупный курорт.",
+        "origin": "previous",
+        "source_url": "https://www.newzealand.com/us/plan/business/coronet-peak-ski-area/"
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "The Remarkables",
+        "place_id": "wd:Q1454313",
+        "category": "ski_resort",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Крупный горнолыжный район.",
+        "origin": "previous",
+        "source_url": "https://www.newzealand.com/us/feature/queenstown-ski-itinerary/"
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Wai-O-Tapu",
+        "place_id": "wd:Q1139689",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Геотермальные бассейны.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Franz Josef Glacier / Kā Roimata o Hine Hukatere",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Самостоятельный известный ледник и тропа West Coast, не найден даже по маорийскому имени; родительский национальный парк не заменяет эту карточку. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/westland-tai-poutini-national-park/things-to-do/tracks/franz-josef-glacierka--roimata-o-hine-hukatere-walk/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Milford Sound / Piopiotahi",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Один из главных фьордов страны. Fiordland National Park и водопады Bowen/Stirling уже есть, но конкретного фьорда нет; DOC подтверждает самостоятельную зону посещения. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/places-to-go/milford-sound-piopiotahi-area/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Mt Hutt Ski Area",
+        "place_id": "",
+        "category": "ski_resort",
+        "reason": "В активных записях страны точное имя не найдено. Ведущий курорт Кентербери. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://www.newzealand.com/us/plan/business/mt-hutt-ski-area/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Piha Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Чёрный песок и Lion Rock. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Waitangi Treaty Grounds",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Национально значимое историческое место. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Coronet Peak",
+        "place_id": "wd:Q2997639",
+        "category": "ski_resort",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2997639, ai_rating 3.16) и сейчас не featured. Крупный курорт.",
+        "origin": "previous",
+        "source_url": "https://www.newzealand.com/us/plan/business/coronet-peak-ski-area/"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "The Remarkables",
+        "place_id": "wd:Q1454313",
+        "category": "ski_resort",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1454313, ai_rating 3.21) и сейчас не featured. Крупный горнолыжный район.",
+        "origin": "previous",
+        "source_url": "https://www.newzealand.com/us/feature/queenstown-ski-itinerary/"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Wai-O-Tapu",
+        "place_id": "wd:Q1139689",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1139689, ai_rating 3.38) и сейчас не featured. Геотермальные бассейны.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Cape Reinga",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Крайний мыс и маяк. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Marlborough Sounds",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В журнале отказа два одинаковых Q25455, нужно перепроверить единственный ID.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Punakaiki Pancake Rocks",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Природные слоистые скалы, внутри существующего парка. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Akaroa Marine Reserve",
+        "place_id": "wd:Q15178693",
+        "category": "marine_protected_area",
+        "reason": "Akaroa — морская природа полуострова",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "PG",
+    "assessment": "Активных мест 23 → 28, featured 3 → 4, собственный мастер у featured 1 → 3. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 2 (0). Мастер-файлы предыдущей очереди 2/2. Пять новых объектов, только Рабаул featured. Кокода и бухты должны быть заметны; из 28 мест лишь четыре featured, поэтому ещё нужны конкретные объекты природы и военной истории.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Kokoda Track",
+        "place_id": "wd:Q1424748",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Международно значимый исторический и природный маршрут. Историческая тропа и горный лес; без эмблем, реконструкций боевых сцен и надписей.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Kokoda Track",
+        "place_id": "wd:Q1424748",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1424748, ai_rating 3.32) и сейчас не featured. Международно значимый исторический и природный маршрут.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Tavurvur",
+        "place_id": "wd:Q264862",
+        "category": "mountain",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Характерный действующий вулкан.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Varirata National Park",
+        "place_id": "",
+        "category": "national_park",
+        "reason": "В активных записях страны точное имя не найдено. Природная территория рядом со столицей. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Kimbe Bay",
+        "place_id": "wd:Q426904",
+        "category": "dive_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q426904, ai_rating 3.16) и сейчас не featured. Мировой дайвинг и морская природа.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Madang",
+        "place_id": "wd:Q586673",
+        "category": "city",
+        "reason": "Madang — центр островов и дайвинга",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Mount Hagen",
+        "place_id": "wd:Q1017362",
+        "category": "city",
+        "reason": "Mount Hagen — культурный центр Западного нагорья",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Tavurvur",
+        "place_id": "wd:Q264862",
+        "category": "mountain",
+        "reason": "Прежняя рекомендация добавлена (wd:Q264862, ai_rating 3.7) и сейчас не featured. Характерный действующий вулкан.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "PH",
+    "assessment": "Активных мест 183 → 191, featured 45 → 47, собственный мастер у featured 18 → 26. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 1 (0). Мастер-файлы предыдущей очереди 8/8. Восемь новых объектов, ни один не featured; в числе них Chocolate Hills, Intramuros и Coron. В морской стране по-прежнему нет featured-пляжей. Coron Q111414 описывает муниципалитет, а островные точки нужны отдельно.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Chocolate Hills",
+        "place_id": "wd:Q977422",
+        "category": "landmark",
+        "reason": "Готовый ранее утверждённый по стилю draft ph-chocolate-hills.png; сверить географию и привязать к стабильному wd:Q977422.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Intramuros",
+        "place_id": "wd:Q772211",
+        "category": "historic_town",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Исторический укреплённый город.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "El Nido",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Карстовые лагуны, включая Big Lagoon. Предыдущий resolver: no accepted hit (other country x3). Уточнить QID/варианты названия и географию вручную. Ранее подготовлен draft ph-el-nido.png; после подтверждения ID привязать его.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "White Beach Boracay",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Знаковый пляж страны. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Chocolate Hills",
+        "place_id": "wd:Q977422",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q977422, ai_rating 3.69) и сейчас не featured. Один из национальных символов.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Intramuros",
+        "place_id": "wd:Q772211",
+        "category": "historic_town",
+        "reason": "Прежняя рекомендация добавлена (wd:Q772211, ai_rating 3.5) и сейчас не featured. Исторический укреплённый город.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "data_issue",
+        "priority": "P1",
+        "name": "Coron",
+        "place_id": "wd:Q111414",
+        "category": "landmark",
+        "reason": "Новый Coron Q111414 — муниципалитет Палавана, а не остров или точка дайвинга. Уточнить, применять ли городской подтип или отдельный реальный островной объект.",
+        "origin": "new",
+        "source_url": "https://www.wikidata.org/wiki/Q111414"
+      },
+      {
+        "action": "data_issue",
+        "priority": "P1",
+        "name": "Tubbataha Reef",
+        "place_id": "wd:Q927108",
+        "category": "nature_park",
+        "reason": "Tubbataha Reef имеет морской природоохранный статус; проверить согласованность subtype, сохраняя UNESCO и featured.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Hinatuan Enchanted River",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Узнаваемая природная точка на Минданао; важна для покрытия южных островов. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Kawasan Falls",
+        "place_id": "",
+        "category": "waterfall",
+        "reason": "В активных записях страны точное имя не найдено. Популярные бирюзовые каскады. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Apo Island",
+        "place_id": "wd:Q618753",
+        "category": "dive_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q618753, ai_rating 2.96) и сейчас не featured. Рифовый дайвинг.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Fort Santiago",
+        "place_id": "wd:Q478181",
+        "category": "castle",
+        "reason": "Прежняя рекомендация добавлена (wd:Q478181, ai_rating 3.18) и сейчас не featured. Исторический форт внутри Intramuros.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Paoay Church",
+        "place_id": "wd:Q2796994",
+        "category": "sacred_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2796994, ai_rating 3.34) и сейчас не featured. Самостоятельный компонент Baroque Churches.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Rizal Park",
+        "place_id": "wd:Q2306339",
+        "category": "monument",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2306339, ai_rating 3.18) и сейчас не featured. Национально значимый городской парк.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "PK",
+    "assessment": "Активных мест 110 → 115, featured 43 → 44, собственный мастер у featured 18 → 26. Пляжи 2 (1 featured), ski resorts 1 (1), dive sites 0 (0). Мастер-файлы предыдущей очереди 8/8. Добавлено шесть северных и исторических мест, ни одно не featured. Сдвиг от гор к долинам и крепостям правильный, но без редакционного продвижения результат слаб. Алиас Takht-i-Bahi сохраняет каноническую featured-запись.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Derawar Fort",
+        "place_id": "wd:Q2474542",
+        "category": "castle",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Монументальная пустынная крепость.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Hunza Valley",
+        "place_id": "wd:Q1196145",
+        "category": "cultural_landscape",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Знаменитая долина с террасами и горами.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Khewra Salt Mine",
+        "place_id": "wd:Q2504719",
+        "category": "industrial_heritage",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Знаменитая соляная шахта. Соляные породы и реальные горнопромышленные пространства, без копирования чужого туристического изображения.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Derawar Fort",
+        "place_id": "wd:Q2474542",
+        "category": "castle",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2474542, ai_rating 3.4) и сейчас не featured. Монументальная пустынная крепость.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Hunza Valley",
+        "place_id": "wd:Q1196145",
+        "category": "cultural_landscape",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1196145, ai_rating 3.85) и сейчас не featured. Знаменитая долина с террасами и горами.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Khewra Salt Mine",
+        "place_id": "wd:Q2504719",
+        "category": "industrial_heritage",
+        "reason": "Прежняя рекомендация добавлена (wd:Q2504719, ai_rating 3.12) и сейчас не featured. Знаменитая соляная шахта.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "data_issue",
+        "priority": "P1",
+        "name": "Deva Vatala National Park",
+        "place_id": "wd:Q64855114",
+        "category": "national_park",
+        "reason": "Проверить возможный дубль Deva Vatala National Park Q108582041; обе записи по имени совпадают или передают одно название.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Ranikot Fort",
+        "place_id": "",
+        "category": "castle",
+        "reason": "Масштабное укрепление Синда, поможет сбалансировать долины и крепости севера. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Shandur Pass",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В журнале отказа два одинаковых Q610935, нужно перепроверить единственный ID.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Baltit Fort",
+        "place_id": "wd:Q1247039",
+        "category": "castle",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1247039, ai_rating 3.18) и сейчас не featured. Историческая крепость Hunza.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Chitral Gol National Park",
+        "place_id": "wd:Q1074949",
+        "category": "national_park",
+        "reason": "Chitral Gol — региональный горный парк",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Skardu",
+        "place_id": "wd:Q976955",
+        "category": "city",
+        "reason": "Прежняя рекомендация добавлена (wd:Q976955, ai_rating 3.69) и сейчас не featured. Главный горный центр.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "PN",
+    "assessment": "Активных мест 1 → 2, featured 1 → 1, собственный мастер у featured 1 → 1. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 1 (1). Мастер-файлы предыдущей очереди 0/0. Adamstown теперь правильно в PN, но не featured. Единственным featured остаётся дайв-сайт HMS Bounty. Хендерсон как объект мирового наследия отсутствует.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Henderson Island",
+        "place_id": "",
+        "category": "world_heritage",
+        "reason": "UNESCO подтверждает остров в составе Pitcairn Islands; код PN, а не GB, несмотря на указание страны-участницы UK. Ранее подготовлен draft pn-henderson-island.png; после подтверждения ID привязать его.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/487/"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Adamstown",
+        "place_id": "wd:Q48273",
+        "category": "city",
+        "reason": "Единственный административный центр территории, нужен базовый видимый выбор помимо кораблекрушения.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Adamstown",
+        "place_id": "wd:Q48273",
+        "category": "city",
+        "reason": "У страны крайне мало индивидуальных изображений; собственный мастер для столицы/поселения отсутствует.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Bounty Bay",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Историческая бухта; проверить самостоятельность визита относительно wreck. Предыдущий resolver: probable duplicate/component of wd:Q900379 HMS Bounty. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "PW",
+    "assessment": "Активных мест 14 → 14, featured 2 → 2, собственный мастер у featured 2 → 2. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 0/0. Два featured, ни одного новой записи. Столица Ngerulmud не featured, главное природное наследие и рифы отсутствуют. Приоритет — морские и культурные точки, не дополнительные города.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Blue Corner",
+        "place_id": "",
+        "category": "dive_site",
+        "reason": "В активных записях страны точное имя не найдено. Один из самых известных дайв-сайтов мира. Предыдущий resolver: no accepted hit (other country x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Rock Islands Southern Lagoon",
+        "place_id": "",
+        "category": "world_heritage",
+        "reason": "В активных записях страны точное имя не найдено. Ключевой объект ЮНЕСКО. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную. Ранее подготовлен draft pw-rock-islands-southern-lagoon.png; после подтверждения ID привязать его.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/1386/"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Ngerulmud",
+        "place_id": "wd:Q515229",
+        "category": "capital",
+        "reason": "Столица Палау — самостоятельное государственное и региональное место",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Ngerulmud",
+        "place_id": "wd:Q515229",
+        "category": "capital",
+        "reason": "У страны крайне мало индивидуальных изображений; собственный мастер для столицы/поселения отсутствует.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "German Channel",
+        "place_id": "",
+        "category": "dive_site",
+        "reason": "В активных записях страны точное имя не найдено. Дайвинг и манты. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Peleliu Battlefield",
+        "place_id": "",
+        "category": "monument",
+        "reason": "В активных записях страны точное имя не найдено. Важное место истории Тихоокеанской войны. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "SB",
+    "assessment": "Активных мест 11 → 12, featured 3 → 3, собственный мастер у featured 2 → 3. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 1/1. Marovo Lagoon появился без featured. East Rennell имеет и охраняемую морскую зону, и крупное озеро, поэтому текущий подтип не однозначная ошибка. Морские и исторические точки нужны отдельно.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Marovo Lagoon",
+        "place_id": "wd:Q6772429",
+        "category": "landmark",
+        "reason": "Готовый ранее утверждённый по стилю draft sb-marovo-lagoon.png; сверить географию и привязать к стабильному wd:Q6772429.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Marovo Lagoon",
+        "place_id": "wd:Q6772429",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q6772429, ai_rating 3.38) и сейчас не featured. Крупная лагуна, острова и рифы.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Bonegi I and II wrecks",
+        "place_id": "",
+        "category": "dive_site",
+        "reason": "В активных записях страны точное имя не найдено. Дайвинг на затонувших судах, отдельные записи после проверки. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "SG",
+    "assessment": "Активных мест 18 → 24, featured 16 → 16, собственный мастер у featured 7 → 9. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 2/2. Шесть очень известных объектов добавлены, все не featured. Gardens by the Bay, Marina Bay Sands, Sentosa и Merlion особенно важно повысить. Сохранять отдельные реальные места с иллюстрациями, учитывающими права на архитектуру и скульптуру.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Gardens by the Bay",
+        "place_id": "wd:Q630135",
+        "category": "garden",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Один из главных символов города; открытку строить на растениях и городском пейзаже без копирования современного дизайна. Рисовать садовую растительность и вид на залив; уникальные современные Supertrees и скульптуры — только после отдельной проверки прав.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Merlion Park",
+        "place_id": "wd:Q6819812",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Популярная точка набережной, рисунок без воспроизведения защищённой скульптуры. Вид природной и городской набережной; не воспроизводить охраняемую скульптуру/символ Merlion.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Gardens by the Bay",
+        "place_id": "wd:Q630135",
+        "category": "garden",
+        "reason": "Прежняя рекомендация добавлена (wd:Q630135, ai_rating 4.0) и сейчас не featured. Один из главных символов города; открытку строить на растениях и городском пейзаже без копирования современного дизайна.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Merlion Park",
+        "place_id": "wd:Q6819812",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q6819812, ai_rating 3.49) и сейчас не featured. Популярная точка набережной, рисунок без воспроизведения защищённой скульптуры.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Pulau Ubin",
+        "place_id": "",
+        "category": "nature_park",
+        "reason": "В журнале protected-area job два одинаковых Q1928550; перепроверить единственный ID и тип острова/парка.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Southern Ridges",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Зелёный городской маршрут с узнаваемыми мостами и парками; проверить представление как конкретной достопримечательности или компонентного маршрута. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Chinatown",
+        "place_id": "wd:Q1318670",
+        "category": "historic_town",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1318670, ai_rating 3.76) и сейчас не featured. Исторический квартал.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Marina Bay Sands",
+        "place_id": "wd:Q548679",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q548679, ai_rating 4.05) и сейчас не featured. Знаковая городская точка, art после правовой оценки.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Sentosa",
+        "place_id": "wd:Q870844",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q870844, ai_rating 4.16) и сейчас не featured. Самостоятельный островной район, не дублировать отдельные парки.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "SH",
+    "assessment": "Активных мест 1 → 5, featured 1 → 2, собственный мастер у featured 1 → 2. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 0/0. Три географических переноса из GB исправили охват островов, Longwood House добавлен. Два featured при пяти местах. Gough — удалённая природная территория, её наличие ценно, но представлять её как обычный доступный курорт нельзя.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Longwood House",
+        "place_id": "wd:Q578060",
+        "category": "museum",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. История изгнания Наполеона.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Longwood House",
+        "place_id": "wd:Q578060",
+        "category": "museum",
+        "reason": "Прежняя рекомендация добавлена (wd:Q578060, ai_rating 3.54) и сейчас не featured. История изгнания Наполеона.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Diana’s Peak National Park",
+        "place_id": "",
+        "category": "national_park",
+        "reason": "В активных записях страны точное имя не найдено. Эндемичная флора и горный ландшафт. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Gough and Inaccessible Islands",
+        "place_id": "wd:Q16891784",
+        "category": "nature_reserve",
+        "reason": "Значимая отдельная страна/региональная точка; в текущем featured отсутствует, пересмотреть редакционно.",
+        "origin": "new",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "TH",
+    "assessment": "Активных мест 263 → 265, featured 75 → 79, собственный мастер у featured 28 → 36. Пляжи 6 (6 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 8/8. Wat Rong Khun и Wat Pho добавлены без featured. Парки сильны, тогда как известные острова, дайвинг и храмы всё ещё слабые. Повышение двух храмов и пополнение водной географии — главные следующие шаги.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Wat Rong Khun",
+        "place_id": "wd:Q496543",
+        "category": "temple",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Белый храм, art требует оценки современного авторского дизайна. Современное авторское храмовое сооружение; выбрать реальный окружающий ландшафт и озеленение, без точного воспроизведения авторской архитектуры или скульптур.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Ko Samui",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Знаковый остров Сиамского залива без самостоятельной записи под вариантами Ko/Koh Samui; нужны остров и отдельные пляжные места. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Koh Tao",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Известный остров дайвинга. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Wat Rong Khun",
+        "place_id": "wd:Q496543",
+        "category": "temple",
+        "reason": "Прежняя рекомендация добавлена (wd:Q496543, ai_rating 3.7) и сейчас не featured. Белый храм, art требует оценки современного авторского дизайна.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Wat Pho",
+        "place_id": "wd:Q1059910",
+        "category": "temple",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Крупный исторический храм.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Chaweng Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Основной курортный пляж. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Richelieu Rock",
+        "place_id": "",
+        "category": "dive_site",
+        "reason": "В активных записях страны точное имя не найдено. Мировой дайвинг. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Wat Phra That Doi Suthep",
+        "place_id": "",
+        "category": "temple",
+        "reason": "В активных записях страны точное имя не найдено. Исторический храм отдельно от парка. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Wat Pho",
+        "place_id": "wd:Q1059910",
+        "category": "temple",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1059910, ai_rating 3.7) и сейчас не featured. Крупный исторический храм.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "TJ",
+    "assessment": "Активных мест 22 → 22, featured 14 → 14, собственный мастер у featured 3 → 7. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 4/4. Новые места не добавлены, зато индивидуальный арт вырос. Горы покрыты, недостаёт отдельных исторических крепостей, долин и точек Памирского тракта.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Hisor Fortress",
+        "place_id": "",
+        "category": "castle",
+        "reason": "В активных записях страны точное имя не найдено. Историческая крепость у Душанбе. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Seven Lakes Haft Kul",
+        "place_id": "",
+        "category": "lake",
+        "reason": "В активных записях страны точное имя не найдено. Популярная цепь горных озёр. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Yamchun Fortress",
+        "place_id": "",
+        "category": "castle",
+        "reason": "В активных записях страны точное имя не найдено. Характерная крепость над Ваханом. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Yaghnob National Nature Park",
+        "place_id": "wd:Q126726903",
+        "category": "national_park",
+        "reason": "Yaghnob — долина и уникальный традиционный культурный ландшафт",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "TL",
+    "assessment": "Активных мест 15 → 16, featured 3 → 3, собственный мастер у featured 2 → 3. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 1/1. Cristo Rei добавлен, но не featured. Реальная география островов, коралловых рифов и высочайшей горы всё ещё отсутствует.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Atauro Island",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Островной дайвинг и береговые деревни. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Jaco Island",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Природный остров в национальном парке, отдельный пункт. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Mount Ramelau",
+        "place_id": "",
+        "category": "mountain",
+        "reason": "В активных записях страны точное имя не найдено. Высочайшая вершина и паломнический маршрут. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную. Ранее подготовлен draft tl-mount-ramelau.png; после подтверждения ID привязать его.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Cristo Rei of Dili",
+        "place_id": "wd:Q680813",
+        "category": "monument",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Характерный обзорный мыс; art — окружающий берег при сомнениях в правах.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Cristo Rei of Dili",
+        "place_id": "wd:Q680813",
+        "category": "monument",
+        "reason": "Прежняя рекомендация добавлена (wd:Q680813, ai_rating 3.43) и сейчас не featured. Характерный обзорный мыс; art — окружающий берег при сомнениях в правах.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Kay Rala Xanana Gusmão National Park",
+        "place_id": "wd:Q21539804",
+        "category": "national_park",
+        "reason": "Национальный парк Kay Rala Xanana Gusmão — важное региональное природно-историческое место",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "TM",
+    "assessment": "Активных мест 20 → 21, featured 9 → 10, собственный мастер у featured 3 → 6. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 3/3. Gonur Depe добавлен, но не featured. Darvaza и Yangykala остаются ключевыми пропусками. Ограниченность доступа отдельно учитывать при выборе фактического сюжета.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Darvaza Gas Crater",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Знаменитый горящий кратер; проверить актуальное состояние. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Yangykala Canyon",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Разноцветные известняковые каньоны. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x2). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Gonur Depe",
+        "place_id": "wd:Q3110595",
+        "category": "archaeological_site",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Древний археологический комплекс Маргианы.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Gonur Depe",
+        "place_id": "wd:Q3110595",
+        "category": "archaeological_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q3110595, ai_rating 3.76) и сейчас не featured. Древний археологический комплекс Маргианы.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "TO",
+    "assessment": "Активных мест 7 → 7, featured 4 → 4, собственный мастер у featured 2 → 3. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 1/1. Мест столько же. Главные древние и береговые достопримечательности отсутствуют. Городов больше не нужно, нужны конкретные точки на Тонгатапу и Вавау.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Haʻamonga ʻa Maui",
+        "place_id": "",
+        "category": "monument",
+        "reason": "В активных записях страны точное имя не найдено. Историческая мегалитическая арка. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Mapu’a ʻa Vaea Blowholes",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Характерные морские гейзеры. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "TV",
+    "assessment": "Активных мест 3 → 4, featured 2 → 2, собственный мастер у featured 1 → 2. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 1/1. Fongafale добавлен без featured. Проверка Q7813539 подтверждает, что Tokelau — местная деревня на Nanumaga, ошибку страны из прошлого отчёта снимаю.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Nanumea Atoll",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Лагуна и культурный ландшафт северного атолла. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "TW",
+    "assessment": "Активных мест 44 → 46, featured 23 → 25, собственный мастер у featured 11 → 16. Пляжи 1 (1 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 5/5. Green Island и Orchid Island добавлены без featured. Слабые пляжное и историческое покрытие всё ещё требуют внимания, особенно Цзюфэнь и Алишань.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Alishan National Scenic Area",
+        "place_id": "",
+        "category": "nature_park",
+        "reason": "В активных записях страны точное имя не найдено. Горный лес, облака и историческая железная дорога. Предыдущий resolver: category 'nature_park' is built by another mechanism (protected-area kinds). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Jiufen",
+        "place_id": "",
+        "category": "historic_town",
+        "reason": "В активных записях страны точное имя не найдено. Исторический горный город. Предыдущий resolver: no accepted hit (not a place class x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Green Island",
+        "place_id": "wd:Q701689",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Островная природа и дайвинг; одноимённый Green Island National Park в Австралии — отдельный объект..",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Longshan Temple, Taipei",
+        "place_id": "",
+        "category": "temple",
+        "reason": "Исторический городской храм, отдельное посещение в Тайбэе; проверить варианты Lungshan / Longshan. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Sanxiantai",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Характерные скалы и прибрежный маршрут. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Green Island",
+        "place_id": "wd:Q701689",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q701689, ai_rating 3.6) и сейчас не featured. Островная природа и дайвинг; одноимённый Green Island National Park в Австралии — отдельный объект..",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Orchid Island",
+        "place_id": "wd:Q701647",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q701647, ai_rating 3.94) и сейчас не featured. Традиционная культура и островной берег.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Taitung City",
+        "place_id": "wd:Q713381",
+        "category": "city",
+        "reason": "Taitung — центр природных маршрутов востока",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "UZ",
+    "assessment": "Активных мест 41 → 46, featured 23 → 24, собственный мастер у featured 11 → 15. Пляжи 0 (0 featured), ski resorts 1 (1), dive sites 0 (0). Мастер-файлы предыдущей очереди 4/4. Пять главных туристических объектов добавлены, однако все не featured. Регистан, Шахи-Зинда и Арк должны быть видны в первую очередь. Хива и Шахрисабз остаются отсутствующими отдельными целями.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Registan",
+        "place_id": "wd:Q1373583",
+        "category": "landmark",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Ключевой архитектурный ансамбль.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Historic Centre of Shahrisyabz",
+        "place_id": "",
+        "category": "historic_town",
+        "reason": "Искать официальное написание Shakhrisyabz, подтверждено UNESCO.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/885/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Itchan Kala",
+        "place_id": "",
+        "category": "historic_town",
+        "reason": "В активных записях страны точное имя не найдено. Исторический центр Хивы, ЮНЕСКО. Предыдущий resolver: no accepted hit (not a place class x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://whc.unesco.org/en/list/543/"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Registan",
+        "place_id": "wd:Q1373583",
+        "category": "landmark",
+        "reason": "Прежняя рекомендация добавлена (wd:Q1373583, ai_rating 4.27) и сейчас не featured. Ключевой архитектурный ансамбль.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P1",
+        "name": "Shah-i-Zinda",
+        "place_id": "wd:Q671935",
+        "category": "sacred_site",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Исторический некрополь.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Ark of Bukhara",
+        "place_id": "wd:Q4069358",
+        "category": "castle",
+        "reason": "Прежняя рекомендация добавлена (wd:Q4069358, ai_rating 3.7) и сейчас не featured. Крепость исторического центра.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Shah-i-Zinda",
+        "place_id": "wd:Q671935",
+        "category": "sacred_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q671935, ai_rating 3.76) и сейчас не featured. Исторический некрополь.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P1",
+        "name": "Ulugh Beg Observatory",
+        "place_id": "wd:Q608580",
+        "category": "archaeological_site",
+        "reason": "Прежняя рекомендация добавлена (wd:Q608580, ai_rating 4.16) и сейчас не featured. Историческая астрономия.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "VN",
+    "assessment": "Активных мест 82 → 82, featured 53 → 55, собственный мастер у featured 22 → 27. Пляжи 3 (2 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 7/7. Добавлены Nha Trang (featured) и Imperial City of Hue (не featured); число мест не выросло из-за коррекции других записей. Туристическое побережье и горные города ещё требуют пополнения, дубликаты городов с артом остаются предметом отдельного решения.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Imperial City of Hue",
+        "place_id": "wd:Q10769129",
+        "category": "castle",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Главный исторический ансамбль, отдельный от города.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Nha Trang",
+        "place_id": "wd:Q19491",
+        "category": "city",
+        "reason": "Индивидуальная открытка для узнаваемого самостоятельного объекта; мастер этого ID и алиасов не найден. Один из главных пляжных городов.",
+        "origin": "previous",
+        "source_url": "https://vietnam.travel/place-to-go/south-central-coast-central-highlands/nha-trang/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Da Lat",
+        "place_id": "",
+        "category": "city",
+        "reason": "В активных записях страны точное имя не найдено. Курорт Центрального нагорья. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Mui Ne Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Известный сёрфинг, дюны и берег. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://vietnam.travel/things-to-do/5-best-places-surfing-experience-in-vietnam/"
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Sa Pa",
+        "place_id": "",
+        "category": "city",
+        "reason": "В активных записях страны точное имя не найдено. Главный горный курорт. Предыдущий resolver: ambiguous: Q1000140 (8 sitelinks), Q7395483 (38 sitelinks). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Tran Phu Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Главный пляж Nha Trang. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://vietnam.travel/things-to-do/nha-trang-best-beaches-sustainable-vacation/"
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Imperial City of Hue",
+        "place_id": "wd:Q10769129",
+        "category": "castle",
+        "reason": "Прежняя рекомендация добавлена (wd:Q10769129, ai_rating 3.65) и сейчас не featured. Главный исторический ансамбль, отдельный от города.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Cham Islands",
+        "place_id": "",
+        "category": "marine_protected_area",
+        "reason": "В активных записях страны точное имя не найдено. Морские острова и рифы. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": "https://vietnam.travel/things-to-do/7-incredible-islands-vietnam/"
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Cu Chi Tunnels",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Исторический комплекс. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Ha Giang Loop",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Известный горный маршрут; выбрать конкретные перевалы и виды. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Phu Quoc Island",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Phu Quoc National Park уже есть, но островной туризм шире заповедника; проверить отдельную сущность острова и пляжи. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "VU",
+    "assessment": "Активных мест 7 → 8, featured 3 → 3, собственный мастер у featured 2 → 3. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 1/1. Знаковый Mount Yasur добавлен без featured. Приоритет — повысить вулкан, затем добавить кораблекрушение и известные береговые точки.",
+    "recommendations": [
+      {
+        "action": "art",
+        "priority": "P0",
+        "name": "Mount Yasur",
+        "place_id": "wd:Q392766",
+        "category": "mountain",
+        "reason": "Готовый ранее утверждённый по стилю draft vu-mount-yasur.png; сверить географию и привязать к стабильному wd:Q392766.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "SS President Coolidge",
+        "place_id": "",
+        "category": "dive_site",
+        "reason": "В активных записях страны точное имя не найдено. Всемирно известный затонувший лайнер. Предыдущий resolver: no accepted hit (other country x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "promote",
+        "priority": "P0",
+        "name": "Mount Yasur",
+        "place_id": "wd:Q392766",
+        "category": "mountain",
+        "reason": "Прежняя рекомендация добавлена (wd:Q392766, ai_rating 3.76) и сейчас не featured. Один из самых узнаваемых вулканов, проверить режим доступа.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Champagne Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Знаменитый белопесчаный пляж. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1, other country x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Mele Cascades",
+        "place_id": "",
+        "category": "waterfall",
+        "reason": "В активных записях страны точное имя не найдено. Известный каскад. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  },
+  {
+    "cc": "WS",
+    "assessment": "Активных мест 7 → 7, featured 3 → 3, собственный мастер у featured 1 → 3. Пляжи 0 (0 featured), ski resorts 0 (0), dive sites 0 (0). Мастер-файлы предыдущей очереди 2/2. Пополнения нет. Всё ещё нет To Sua и Alofaaga, хотя именно эти природные объекты образуют узнаваемую часть поездки по Самоа.",
+    "recommendations": [
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "Alofaaga Blowholes",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Морские гейзеры в лавовом берегу. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P0",
+        "name": "To Sua Ocean Trench",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "В активных записях страны точное имя не найдено. Знаменитый природный морской бассейн. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную. Ранее подготовлен draft ws-to-sua-ocean-trench.png; после подтверждения ID привязать его.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Lalomanu Beach",
+        "place_id": "",
+        "category": "beach",
+        "reason": "В активных записях страны точное имя не найдено. Известный берег. Предыдущий resolver: no search hit. Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Piula Cave Pool",
+        "place_id": "",
+        "category": "landmark",
+        "reason": "Самостоятельный пресноводный бассейн/пещера на Уполу, расширит выбор за пределами двух парков и столицы. Точное имя в активных записях страны не найдено; перед добавлением проверить алиасы и QID.",
+        "origin": "new",
+        "source_url": ""
+      },
+      {
+        "action": "missing",
+        "priority": "P1",
+        "name": "Robert Louis Stevenson Museum",
+        "place_id": "",
+        "category": "museum",
+        "reason": "В активных записях страны точное имя не найдено. Исторический дом писателя. Предыдущий resolver: no accepted hit (small (<8 sitelinks) x1). Уточнить QID/варианты названия и географию вручную.",
+        "origin": "previous",
+        "source_url": ""
+      }
+    ]
+  }
+]

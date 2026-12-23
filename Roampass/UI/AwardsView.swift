@@ -140,7 +140,7 @@ struct ProgressCollectionsContent: View {
     /// The 16 award interests as collapsible sections: most visited first, then by title. Like the ladders, they ignore the
     /// groups switched on in Settings; an interest without places in the catalog has no series and is not listed.
     private func interestsCard(_ snap: AwardsSnapshot) -> some View {
-        let totals = catalog.interestTotals()
+        let totals = snap.interestTotals
         let rows: [(series: AwardSeriesResult, interest: Interest, visited: Int, total: Int)] = snap.awards.compactMap { r in
             guard r.series == .interest, let i = r.interest, let total = totals[i], total > 0 else { return nil }
             let done = r.earned.contains { $0.isCompletion }

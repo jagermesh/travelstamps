@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/lakes.png",
+  "master_sha256": "76a434ca9f2af3062684beb90cdd1016ef7aa2154893722d87101d4de11a1269",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/lakes.png",
+  "source_sha256": "b7bdceb19cbc12386206bc48f47b5339aeb7da5b5afe5b826a325b6f1173f3f5",
+  "prior_master_archive": "Art/provenance/originals/b7bdceb19cbc12386206bc48f47b5339aeb7da5b5afe5b826a325b6f1173f3f5.png",
+  "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: deep blue #2C5F9E. Motif: large teardrop emblem with quiet lake waves and low surrounding hills. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: deep blue #2C5F9E. Motif: large teardrop emblem with quiet lake waves and low surrounding hills. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/lakes.json",
+      "record_index": 1549,
+      "recorded_hashes": {
+        "master_sha256": "b7bdceb19cbc12386206bc48f47b5339aeb7da5b5afe5b826a325b6f1173f3f5",
+        "source_sha256": "d8729539cc695b9ac28e62d6f45bdfcf1b001f7b9e58c9e06e55c51551f639be"
+      },
+      "source_hashes": {
+        "generated_images/exec-cf0695a5-2cf3-41b9-ac67-03ea72b1302d.png": "d8729539cc695b9ac28e62d6f45bdfcf1b001f7b9e58c9e06e55c51551f639be"
+      },
+      "source_paths": [
+        "generated_images/exec-cf0695a5-2cf3-41b9-ac67-03ea72b1302d.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: deep blue #2C5F9E. Motif: large teardrop emblem with quiet lake waves and low surrounding hills. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/manifest.json",
+      "record_index": 1577,
+      "recorded_hashes": {
+        "master_sha256": "b7bdceb19cbc12386206bc48f47b5339aeb7da5b5afe5b826a325b6f1173f3f5",
+        "source_sha256": "d8729539cc695b9ac28e62d6f45bdfcf1b001f7b9e58c9e06e55c51551f639be"
+      },
+      "source_hashes": {
+        "generated_images/exec-cf0695a5-2cf3-41b9-ac67-03ea72b1302d.png": "d8729539cc695b9ac28e62d6f45bdfcf1b001f7b9e58c9e06e55c51551f639be"
+      },
+      "source_paths": [
+        "generated_images/exec-cf0695a5-2cf3-41b9-ac67-03ea72b1302d.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/lakes.png",
+    "sha256": "b7bdceb19cbc12386206bc48f47b5339aeb7da5b5afe5b826a325b6f1173f3f5",
+    "bytes": 466628,
+    "opaque_bbox": [
+      14,
+      21,
+      517,
+      521
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      539,
+      539
+    ],
+    "center_offset": [
+      -4.0,
+      1.5
+    ],
+    "shift": [
+      4,
+      -2
+    ],
+    "clipped_alpha_count": 925,
+    "clipped_alpha_max": 2
+  },
+  "after": {
+    "path": "Art/badges/postcard/lakes.png",
+    "sha256": "76a434ca9f2af3062684beb90cdd1016ef7aa2154893722d87101d4de11a1269",
+    "bytes": 427658,
+    "opaque_bbox": [
+      18,
+      19,
+      521,
+      519
+    ],
+    "nonzero_alpha_bbox": [
+      4,
+      0,
+      539,
+      537
+    ],
+    "center_offset": [
+      0.0,
+      -0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

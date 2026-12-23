@@ -1,0 +1,797 @@
+[
+  {
+    "id": "wd:Q1692316",
+    "name": "John Wayne Airport",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "California",
+    "kind": "landmark",
+    "subtype": "airport",
+    "base_group": null,
+    "interests": [
+      "airports"
+    ]
+  },
+  {
+    "id": "wd:Q4370842",
+    "name": "Poltava Art Museum",
+    "countries": [
+      {
+        "code": "UA",
+        "name": "Ukraine"
+      }
+    ],
+    "region": "Poltava Oblast",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q6477924",
+    "name": "Lake Sylvia State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Washington",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5131930",
+    "name": "Clermont State Historic Site",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "New York",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q464695",
+    "name": "Fasil Ghebbi",
+    "countries": [
+      {
+        "code": "ET",
+        "name": "Ethiopia"
+      }
+    ],
+    "region": "Amhara Region",
+    "kind": "landmark",
+    "subtype": "castle",
+    "base_group": "historicSites",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q456842",
+    "name": "Ambrolauri",
+    "countries": [
+      {
+        "code": "GE",
+        "name": "Georgia"
+      }
+    ],
+    "region": "Racha-Lechkhumi and Kvemo Svaneti",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q3323",
+    "name": "Belgorod",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Belgorod Oblast",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q12981899",
+    "name": "Štrbački buk",
+    "countries": [
+      {
+        "code": "BA",
+        "name": "Bosnia and Herzegovina"
+      },
+      {
+        "code": "HR",
+        "name": "Croatia"
+      }
+    ],
+    "region": "Federation of Bosnia and Herzegovina",
+    "kind": "landmark",
+    "subtype": "waterfall",
+    "base_group": "landmarks",
+    "interests": [
+      "waterfalls"
+    ]
+  },
+  {
+    "id": "wd:Q4906052",
+    "name": "Big Muddy National Fish and Wildlife Refuge",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Missouri",
+    "kind": "protected",
+    "subtype": "wildlife_refuge",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6063132",
+    "name": "Sierra Norte de Sevilla Natural Park",
+    "countries": [
+      {
+        "code": "ES",
+        "name": "Spain"
+      }
+    ],
+    "region": "Andalusia",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6868088",
+    "name": "Minnekhada Regional Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "British Columbia",
+    "kind": "regional",
+    "subtype": "regional_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q626232",
+    "name": "Castle of Almodóvar del Río",
+    "countries": [
+      {
+        "code": "ES",
+        "name": "Spain"
+      }
+    ],
+    "region": "Andalusia",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": [
+      "filmLocations"
+    ],
+    "films": [
+      "Game of Thrones"
+    ]
+  },
+  {
+    "id": "wd:Q1129577",
+    "name": "Cook Island Aquatic Reserve",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "New South Wales",
+    "kind": "protected",
+    "subtype": "marine_protected_area",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q16903813",
+    "name": "Yabelo Wildlife Sanctuary",
+    "countries": [
+      {
+        "code": "ET",
+        "name": "Ethiopia"
+      }
+    ],
+    "region": "Oromia Region",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q321200",
+    "name": "Abijatta-Shalla National Park",
+    "countries": [
+      {
+        "code": "ET",
+        "name": "Ethiopia"
+      }
+    ],
+    "region": "",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q827505",
+    "name": "Volga–Don Canal",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Volgograd Oblast",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5471761",
+    "name": "Fort Niobrara National Wildlife Refuge",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Nebraska",
+    "kind": "protected",
+    "subtype": "wildlife_refuge",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q64617320",
+    "name": "Ancient City of Nessebar",
+    "countries": [
+      {
+        "code": "BG",
+        "name": "Bulgaria"
+      }
+    ],
+    "region": "Burgas Province",
+    "kind": "landmark",
+    "subtype": "historic_town",
+    "base_group": "historicSites",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q180470",
+    "name": "Huangshan",
+    "countries": [
+      {
+        "code": "CN",
+        "name": "People's Republic of China"
+      }
+    ],
+    "region": "Anhui",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q748910",
+    "name": "Dormition Cathedral",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Moscow",
+    "kind": "landmark",
+    "subtype": "cathedral",
+    "base_group": "historicSites",
+    "interests": []
+  },
+  {
+    "id": "wd:Q126124",
+    "name": "Atakpamé",
+    "countries": [
+      {
+        "code": "TG",
+        "name": "Togo"
+      }
+    ],
+    "region": "Plateaux Region",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q459360",
+    "name": "Cabinda",
+    "countries": [
+      {
+        "code": "AO",
+        "name": "Angola"
+      }
+    ],
+    "region": "Cabinda Province",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q2060085",
+    "name": "Garagol State Nature Reserve",
+    "countries": [
+      {
+        "code": "AZ",
+        "name": "Azerbaijan"
+      }
+    ],
+    "region": "",
+    "kind": "protected",
+    "subtype": "nature_reserve",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5187744",
+    "name": "Cronulla Beach",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "New South Wales",
+    "kind": "landmark",
+    "subtype": "beach",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q670250",
+    "name": "Art Gallery of Ontario",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Ontario",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q14300376",
+    "name": "Gilf Kebir National Park",
+    "countries": [
+      {
+        "code": "EG",
+        "name": "Egypt"
+      }
+    ],
+    "region": "New Valley Governorate",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2828303",
+    "name": "Hells Canyon National Recreation Area",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Oregon",
+    "kind": "protected",
+    "subtype": "national_recreation_area",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7419520",
+    "name": "Santa Fe Dam Recreation Area",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "California",
+    "kind": "regional",
+    "subtype": "regional_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q34863",
+    "name": "Oklahoma City",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Oklahoma",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q26590",
+    "name": "Ciudad Juárez",
+    "countries": [
+      {
+        "code": "MX",
+        "name": "Mexico"
+      }
+    ],
+    "region": "Chihuahua",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q4499886",
+    "name": "Khorgo-Terkhiin Tsagaan Nuur National Park",
+    "countries": [
+      {
+        "code": "MN",
+        "name": "Mongolia"
+      }
+    ],
+    "region": "",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1051967",
+    "name": "Caye Caulker",
+    "countries": [
+      {
+        "code": "BZ",
+        "name": "Belize"
+      }
+    ],
+    "region": "Belize District",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q918066",
+    "name": "Britannia Bridge",
+    "countries": [
+      {
+        "code": "GB",
+        "name": "United Kingdom"
+      }
+    ],
+    "region": "Wales",
+    "kind": "landmark",
+    "subtype": "bridge",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q3078936",
+    "name": "Forest of Retz",
+    "countries": [
+      {
+        "code": "FR",
+        "name": "France"
+      }
+    ],
+    "region": "Hauts-de-France",
+    "kind": "protected",
+    "subtype": "national_forest",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5598413",
+    "name": "Grayson Lake State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Kentucky",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q931881",
+    "name": "Olympic National Forest",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Washington",
+    "kind": "protected",
+    "subtype": "national_forest",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q10345032",
+    "name": "Quarta Colônia State Park",
+    "countries": [
+      {
+        "code": "BR",
+        "name": "Brazil"
+      }
+    ],
+    "region": "Rio Grande do Sul",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2087800",
+    "name": "Neftçala",
+    "countries": [
+      {
+        "code": "AZ",
+        "name": "Azerbaijan"
+      }
+    ],
+    "region": "Neftchala District",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1842",
+    "name": "Luxembourg",
+    "countries": [
+      {
+        "code": "LU",
+        "name": "Luxembourg"
+      }
+    ],
+    "region": "Canton of Luxembourg",
+    "kind": "landmark",
+    "subtype": "capital",
+    "base_group": null,
+    "interests": [
+      "capitals"
+    ]
+  },
+  {
+    "id": "wd:Q2751011",
+    "name": "Viveros de Coyoacán",
+    "countries": [
+      {
+        "code": "MX",
+        "name": "Mexico"
+      }
+    ],
+    "region": "Mexico City",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q178741",
+    "name": "Great Salt Lake",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Utah",
+    "kind": "landmark",
+    "subtype": "lake",
+    "base_group": "landmarks",
+    "interests": [
+      "lakes"
+    ]
+  },
+  {
+    "id": "wd:Q5654811",
+    "name": "Harbour Dudgeon Lakes Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "British Columbia",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q37683",
+    "name": "Maletsunyane Falls",
+    "countries": [
+      {
+        "code": "LS",
+        "name": "Lesotho"
+      }
+    ],
+    "region": "",
+    "kind": "landmark",
+    "subtype": "waterfall",
+    "base_group": "landmarks",
+    "interests": [
+      "waterfalls"
+    ]
+  },
+  {
+    "id": "wd:Q5883552",
+    "name": "Holmes County State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Mississippi",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q880520",
+    "name": "Black Rock State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Connecticut",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q4754112",
+    "name": "Anderson Lake State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Washington",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1138519",
+    "name": "Sword Beach",
+    "countries": [
+      {
+        "code": "FR",
+        "name": "France"
+      }
+    ],
+    "region": "Normandy",
+    "kind": "landmark",
+    "subtype": "beach",
+    "base_group": "landmarks",
+    "interests": [
+      "beaches"
+    ]
+  },
+  {
+    "id": "wd:Q6015964",
+    "name": "Independence Dam State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Ohio",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6727157",
+    "name": "Volcán Maderas",
+    "countries": [
+      {
+        "code": "NI",
+        "name": "Nicaragua"
+      }
+    ],
+    "region": "Rivas Department",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1474446",
+    "name": "Grand Staircase–Escalante National Monument",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Utah",
+    "kind": "protected",
+    "subtype": "national_monument",
+    "base_group": "natureReserves",
+    "interests": []
+  }
+]

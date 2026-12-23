@@ -1,0 +1,805 @@
+[
+  {
+    "id": "wd:Q754194",
+    "name": "St Mark's Campanile",
+    "countries": [
+      {
+        "code": "IT",
+        "name": "Italy"
+      }
+    ],
+    "region": "Veneto",
+    "kind": "landmark",
+    "subtype": "tower",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1026167",
+    "name": "Cala Vadella",
+    "countries": [
+      {
+        "code": "ES",
+        "name": "Spain"
+      }
+    ],
+    "region": "Balearic Islands",
+    "kind": "landmark",
+    "subtype": "beach",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6923934",
+    "name": "Mount Sugarloaf State Reservation",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Massachusetts",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q3078851",
+    "name": "Forêt de Châteauneuf-en-Thymerais",
+    "countries": [
+      {
+        "code": "FR",
+        "name": "France"
+      }
+    ],
+    "region": "Centre-Val de Loire",
+    "kind": "protected",
+    "subtype": "national_forest",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q4121",
+    "name": "IJsselmeer",
+    "countries": [
+      {
+        "code": "NL",
+        "name": "Kingdom of the Netherlands"
+      }
+    ],
+    "region": "",
+    "kind": "landmark",
+    "subtype": "lake",
+    "base_group": "landmarks",
+    "interests": [
+      "lakes"
+    ]
+  },
+  {
+    "id": "wd:Q477503",
+    "name": "Kunstgewerbemuseum Berlin",
+    "countries": [
+      {
+        "code": "DE",
+        "name": "Germany"
+      }
+    ],
+    "region": "Berlin",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q147402",
+    "name": "Zapopan",
+    "countries": [
+      {
+        "code": "MX",
+        "name": "Mexico"
+      }
+    ],
+    "region": "Jalisco",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q37282",
+    "name": "Grey Mare's Tail",
+    "countries": [
+      {
+        "code": "GB",
+        "name": "United Kingdom"
+      }
+    ],
+    "region": "Scotland",
+    "kind": "landmark",
+    "subtype": "waterfall",
+    "base_group": "landmarks",
+    "interests": [
+      "waterfalls"
+    ]
+  },
+  {
+    "id": "wd:Q1602749",
+    "name": "Mount Bauple National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Queensland",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5471180",
+    "name": "Fort Frederick",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Maryland",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6923714",
+    "name": "Mount Skokomish Wilderness",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Washington",
+    "kind": "protected",
+    "subtype": "wilderness",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q866831",
+    "name": "Memphis International Airport",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Tennessee",
+    "kind": "landmark",
+    "subtype": "airport",
+    "base_group": null,
+    "interests": [
+      "airports"
+    ]
+  },
+  {
+    "id": "wd:Q4876407",
+    "name": "Bear Creek Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "British Columbia",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q898",
+    "name": "Omsk",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Omsk Oblast",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q266230",
+    "name": "Oberstdorf",
+    "countries": [
+      {
+        "code": "DE",
+        "name": "Germany"
+      }
+    ],
+    "region": "Bavaria",
+    "kind": "landmark",
+    "subtype": "ski_resort",
+    "base_group": "landmarks",
+    "interests": [
+      "skiResorts"
+    ]
+  },
+  {
+    "id": "wd:Q154372",
+    "name": "Monte Cassino",
+    "countries": [
+      {
+        "code": "IT",
+        "name": "Italy"
+      }
+    ],
+    "region": "Lazio",
+    "kind": "landmark",
+    "subtype": "mountain",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1435790",
+    "name": "Fontainebleau Miami Beach",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Florida",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": [
+      "filmLocations"
+    ],
+    "films": [
+      "Goldfinger"
+    ]
+  },
+  {
+    "id": "wd:Q426339",
+    "name": "Royal Palace of Naples",
+    "countries": [
+      {
+        "code": "IT",
+        "name": "Italy"
+      }
+    ],
+    "region": "Campania",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7617301",
+    "name": "Stillwater Pond State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Connecticut",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1051928",
+    "name": "Kröller-Müller Museum",
+    "countries": [
+      {
+        "code": "NL",
+        "name": "Kingdom of the Netherlands"
+      }
+    ],
+    "region": "Gelderland",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q432042",
+    "name": "Kurskaya",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Moscow",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q157144",
+    "name": "Vinnytsia",
+    "countries": [
+      {
+        "code": "UA",
+        "name": "Ukraine"
+      }
+    ],
+    "region": "Vinnytsia Oblast",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q466027",
+    "name": "Yanbu",
+    "countries": [
+      {
+        "code": "SA",
+        "name": "Saudi Arabia"
+      }
+    ],
+    "region": "Medina Province",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q24901898",
+    "name": "Fidler-Greywillow Wildland Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Alberta",
+    "kind": "regional",
+    "subtype": "provincial_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q15732525",
+    "name": "Durham Castle and Cathedral",
+    "countries": [
+      {
+        "code": "GB",
+        "name": "United Kingdom"
+      }
+    ],
+    "region": "England",
+    "kind": "landmark",
+    "subtype": "cathedral",
+    "base_group": "historicSites",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q33409205",
+    "name": "Two Inlets State Forest",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Minnesota",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2641899",
+    "name": "Vembanad",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "",
+    "kind": "landmark",
+    "subtype": "lake",
+    "base_group": "landmarks",
+    "interests": [
+      "lakes"
+    ]
+  },
+  {
+    "id": "wd:Q9390606",
+    "name": "Medieval Town of Toruń",
+    "countries": [
+      {
+        "code": "PL",
+        "name": "Poland"
+      }
+    ],
+    "region": "Kuyavian–Pomeranian Voivodeship",
+    "kind": "landmark",
+    "subtype": "historic_town",
+    "base_group": "historicSites",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q1378379",
+    "name": "Tanjung Puting",
+    "countries": [
+      {
+        "code": "ID",
+        "name": "Indonesia"
+      }
+    ],
+    "region": "Central Kalimantan",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q37400",
+    "name": "Naypyidaw",
+    "countries": [
+      {
+        "code": "MM",
+        "name": "Myanmar"
+      }
+    ],
+    "region": "Naypyidaw Union Territory",
+    "kind": "landmark",
+    "subtype": "capital",
+    "base_group": null,
+    "interests": [
+      "capitals"
+    ]
+  },
+  {
+    "id": "wd:Q26770940",
+    "name": "Apollonia National Park",
+    "countries": [
+      {
+        "code": "IL",
+        "name": "Israel"
+      }
+    ],
+    "region": "Central District",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q3162430",
+    "name": "Saigon Zoo and Botanical Gardens",
+    "countries": [
+      {
+        "code": "VN",
+        "name": "Vietnam"
+      }
+    ],
+    "region": "Ho Chi Minh City",
+    "kind": "landmark",
+    "subtype": "zoo",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q170495",
+    "name": "Topkapı Palace",
+    "countries": [
+      {
+        "code": "TR",
+        "name": "Turkey"
+      }
+    ],
+    "region": "Istanbul Province",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": [
+      "filmLocations"
+    ],
+    "films": [
+      "From Russia with Love",
+      "Topkapi"
+    ]
+  },
+  {
+    "id": "wd:Q2606063",
+    "name": "Selenge",
+    "countries": [
+      {
+        "code": "MN",
+        "name": "Mongolia"
+      }
+    ],
+    "region": "Bulgan Province",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q528924",
+    "name": "Rago National Park",
+    "countries": [
+      {
+        "code": "NO",
+        "name": "Norway"
+      }
+    ],
+    "region": "Nordland",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q139743356",
+    "name": "The Nut State Reserve",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Tasmania",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q239304",
+    "name": "Crater Lake National Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Oregon",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q591598",
+    "name": "Gombe",
+    "countries": [
+      {
+        "code": "NG",
+        "name": "Nigeria"
+      }
+    ],
+    "region": "Gombe State",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q22571926",
+    "name": "Lochiel Lake Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Nova Scotia",
+    "kind": "regional",
+    "subtype": "provincial_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q21933731",
+    "name": "Nalbaugh National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "New South Wales",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1258822",
+    "name": "HMS Goliath",
+    "countries": [
+      {
+        "code": "TR",
+        "name": "Turkey"
+      }
+    ],
+    "region": "Çanakkale Province",
+    "kind": "landmark",
+    "subtype": "dive_site",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1009199",
+    "name": "Kilifi",
+    "countries": [
+      {
+        "code": "KE",
+        "name": "Kenya"
+      }
+    ],
+    "region": "Kilifi County",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q2494268",
+    "name": "Haedong Yonggungsa",
+    "countries": [
+      {
+        "code": "KR",
+        "name": "South Korea"
+      }
+    ],
+    "region": "Busan",
+    "kind": "landmark",
+    "subtype": "temple",
+    "base_group": "historicSites",
+    "interests": []
+  },
+  {
+    "id": "wd:Q49231",
+    "name": "Norfolk",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Virginia",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q16478710",
+    "name": "Žagarė Regional Park",
+    "countries": [
+      {
+        "code": "LT",
+        "name": "Lithuania"
+      }
+    ],
+    "region": "Joniškis District Municipality",
+    "kind": "regional",
+    "subtype": "regional_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6475200",
+    "name": "Lake Cascade State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Idaho",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2358526",
+    "name": "Douentza",
+    "countries": [
+      {
+        "code": "ML",
+        "name": "Mali"
+      }
+    ],
+    "region": "Mopti Region",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q49478042",
+    "name": "Chilkat State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Alaska",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q130441949",
+    "name": "Alta rock art: Bergbukten 4B",
+    "countries": [
+      {
+        "code": "NO",
+        "name": "Norway"
+      }
+    ],
+    "region": "Finnmark",
+    "kind": "landmark",
+    "subtype": "world_heritage",
+    "base_group": "landmarks",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q1970945",
+    "name": "Buffalo AKG Art Museum",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "New York",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  }
+]

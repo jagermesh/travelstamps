@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/lighthouses.png",
+  "master_sha256": "8c30d3fda4e99384ae6822db654dbf2a746979e4b9c6f44649358fd3983e5ccb",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/lighthouses.png",
+  "source_sha256": "a89ce63c222109a00a0c569bbb37625d39c05cf360233b5abda59ca01bf8ff62",
+  "prior_master_archive": "Art/provenance/originals/a89ce63c222109a00a0c569bbb37625d39c05cf360233b5abda59ca01bf8ff62.png",
+  "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: deep blue #2C5F9E. Motif: large anonymous lighthouse silhouette on a rocky headland, one simple beam and calm wave. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: deep blue #2C5F9E. Motif: large anonymous lighthouse silhouette on a rocky headland, one simple beam and calm wave. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/lighthouses.json",
+      "record_index": 1551,
+      "recorded_hashes": {
+        "master_sha256": "a89ce63c222109a00a0c569bbb37625d39c05cf360233b5abda59ca01bf8ff62",
+        "source_sha256": "9e65bebf0bda4b3f6d59be0d68e64d87f1a8bd9bd00d9d1fd540217512756e72"
+      },
+      "source_hashes": {
+        "generated_images/exec-1036043e-7e4b-432e-8cea-279193363d89.png": "9e65bebf0bda4b3f6d59be0d68e64d87f1a8bd9bd00d9d1fd540217512756e72"
+      },
+      "source_paths": [
+        "generated_images/exec-1036043e-7e4b-432e-8cea-279193363d89.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: deep blue #2C5F9E. Motif: large anonymous lighthouse silhouette on a rocky headland, one simple beam and calm wave. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/manifest.json",
+      "record_index": 1563,
+      "recorded_hashes": {
+        "master_sha256": "a89ce63c222109a00a0c569bbb37625d39c05cf360233b5abda59ca01bf8ff62",
+        "source_sha256": "9e65bebf0bda4b3f6d59be0d68e64d87f1a8bd9bd00d9d1fd540217512756e72"
+      },
+      "source_hashes": {
+        "generated_images/exec-1036043e-7e4b-432e-8cea-279193363d89.png": "9e65bebf0bda4b3f6d59be0d68e64d87f1a8bd9bd00d9d1fd540217512756e72"
+      },
+      "source_paths": [
+        "generated_images/exec-1036043e-7e4b-432e-8cea-279193363d89.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/lighthouses.png",
+    "sha256": "a89ce63c222109a00a0c569bbb37625d39c05cf360233b5abda59ca01bf8ff62",
+    "bytes": 456901,
+    "opaque_bbox": [
+      10,
+      19,
+      520,
+      528
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      538,
+      539
+    ],
+    "center_offset": [
+      -4.5,
+      4.0
+    ],
+    "shift": [
+      4,
+      -4
+    ],
+    "clipped_alpha_count": 63,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/postcard/lighthouses.png",
+    "sha256": "8c30d3fda4e99384ae6822db654dbf2a746979e4b9c6f44649358fd3983e5ccb",
+    "bytes": 422572,
+    "opaque_bbox": [
+      14,
+      15,
+      524,
+      524
+    ],
+    "nonzero_alpha_bbox": [
+      4,
+      0,
+      536,
+      535
+    ],
+    "center_offset": [
+      -0.5,
+      0.0
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

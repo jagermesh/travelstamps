@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/nationalParks.png",
+  "master_sha256": "0d08a5ca52e9c3a3ff17cd1574cae8e085c740bb39db89747b2442e324f024d7",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/nationalParks.png",
+  "source_sha256": "b9e9419094bb9b95396d60b5e83fac829d2b19e5bc7d33fc23cdb792a34dad8c",
+  "prior_master_archive": "Art/provenance/originals/b9e9419094bb9b95396d60b5e83fac829d2b19e5bc7d33fc23cdb792a34dad8c.png",
+  "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: slate blue #355C8C. Motif: bold mountain peak, two pine silhouettes and a simple ribbon of lake. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: slate blue #355C8C. Motif: bold mountain peak, two pine silhouettes and a simple ribbon of lake. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/manifest.json",
+      "record_index": 1558,
+      "recorded_hashes": {
+        "master_sha256": "b9e9419094bb9b95396d60b5e83fac829d2b19e5bc7d33fc23cdb792a34dad8c",
+        "source_sha256": "d6f20f5eadd00fd7f437bd302dc4076bc9c54e8b1390e0c085d47d9e0a5922b1"
+      },
+      "source_hashes": {
+        "generated_images/exec-9966dc89-a6e8-47a0-a799-01ab950f1877.png": "d6f20f5eadd00fd7f437bd302dc4076bc9c54e8b1390e0c085d47d9e0a5922b1"
+      },
+      "source_paths": [
+        "generated_images/exec-9966dc89-a6e8-47a0-a799-01ab950f1877.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: slate blue #355C8C. Motif: bold mountain peak, two pine silhouettes and a simple ribbon of lake. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/nationalParks.json",
+      "record_index": 1585,
+      "recorded_hashes": {
+        "master_sha256": "b9e9419094bb9b95396d60b5e83fac829d2b19e5bc7d33fc23cdb792a34dad8c",
+        "source_sha256": "d6f20f5eadd00fd7f437bd302dc4076bc9c54e8b1390e0c085d47d9e0a5922b1"
+      },
+      "source_hashes": {
+        "generated_images/exec-9966dc89-a6e8-47a0-a799-01ab950f1877.png": "d6f20f5eadd00fd7f437bd302dc4076bc9c54e8b1390e0c085d47d9e0a5922b1"
+      },
+      "source_paths": [
+        "generated_images/exec-9966dc89-a6e8-47a0-a799-01ab950f1877.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/nationalParks.png",
+    "sha256": "b9e9419094bb9b95396d60b5e83fac829d2b19e5bc7d33fc23cdb792a34dad8c",
+    "bytes": 422099,
+    "opaque_bbox": [
+      29,
+      39,
+      498,
+      514
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      535,
+      539
+    ],
+    "center_offset": [
+      -6.0,
+      7.0
+    ],
+    "shift": [
+      6,
+      -7
+    ],
+    "clipped_alpha_count": 29,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/postcard/nationalParks.png",
+    "sha256": "0d08a5ca52e9c3a3ff17cd1574cae8e085c740bb39db89747b2442e324f024d7",
+    "bytes": 394268,
+    "opaque_bbox": [
+      35,
+      32,
+      504,
+      507
+    ],
+    "nonzero_alpha_bbox": [
+      6,
+      0,
+      539,
+      532
+    ],
+    "center_offset": [
+      0.0,
+      0.0
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

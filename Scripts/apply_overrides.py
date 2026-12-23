@@ -55,7 +55,9 @@ def apply(places, aliases):
         if o.get("region"):
             p["region"] = o["region"]; n["fields"] += 1
             r = p.get("regions")
-            if r:
+            if r and o["region"] not in r:
+                p.pop("regions", None)  # the old list described a different place (a wrong Wikidata chain): drop it
+            elif r:
                 p["regions"] = [o["region"]] + sorted((x for x in r if x != o["region"]), key=lambda x: (x.lower(), x))
         if o.get("retired"):
             p["retired"] = True; n["retired"] += 1

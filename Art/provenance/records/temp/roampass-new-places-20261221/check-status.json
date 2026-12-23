@@ -1,0 +1,6 @@
+{
+  "attempted": "sips -s format heic -s formatOptions 75 --resampleWidth 1280 Art/places/wd_Q37133.png --out /tmp/roampass-new-places-20261221/test-mariupol.heic",
+  "exit_code": 13,
+  "message": "sysctlbyname for kern.hv_vmm_present failed with status -1; Unable to write image to file in /var/folders/.../T/; Error 13: an unknown error occurred",
+  "full_check": "Blocked in mandatory first optimize_art.py stage; avoided repeated traversal per orchestrator instructions. No new HEIC; tests and simulator build not run."
+}

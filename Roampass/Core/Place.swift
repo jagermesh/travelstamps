@@ -151,6 +151,9 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
     let popularity: Int
     /// Optional catalog flag `countryOnly` (absent or malformed = false): the place is listed only in its own country's scope.
     let countryOnly: Bool
+    /// Optional catalog flag `umbrella` (absent or malformed = false): the one item of a UNESCO serial nomination whose parts are
+    /// their own places. Hidden everywhere unless the user has a visit on it (see `Catalog.visibleUmbrellas`).
+    let umbrella: Bool
     /// Titles of well-known films and series shot here (JSON `films`, popularity order, up to 6); blank titles are dropped.
     let films: [String]
     /// Release years aligned with `films` (same length; 0 = unknown). Display data only: search and ranking never see them.
@@ -169,9 +172,10 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
          regions: [String] = [], isFeatured: Bool = true, interest: Interest? = nil, interests: [Interest] = [],
          regionCountries: [String: String] = [:], opinions: PlaceOpinions = PlaceOpinions(),
          aiFeatured: Bool? = nil, aiRating: Double? = nil, aiConfidence: Double? = nil, needsReview: Bool = false,
-         countryOnly: Bool = false, films: [String] = [], filmYears: [Int] = [], city: String? = nil) {
+         countryOnly: Bool = false, umbrella: Bool = false, films: [String] = [], filmYears: [Int] = [], city: String? = nil) {
         self.city = Place.cleanCity(city)
         self.countryOnly = countryOnly
+        self.umbrella = umbrella
         let cleaned = Place.cleanFilms(films.map { Optional($0) }, years: filmYears)
         self.films = cleaned.titles
         self.filmYears = cleaned.years
@@ -201,7 +205,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         case id, name, countryCodes, kind, subtype, biome, latitude, longitude, retired, region, regions, regionCountries, city
         case oldFeatured = "feat"
         case aiFeatured = "ai_featured", aiRating = "ai_rating", aiConfidence = "ai_confidence", needsReview = "ai_review"
-        case interest, interests, countryOnly, films, filmYears
+        case interest, interests, countryOnly, umbrella, films, filmYears
         case opinions = "ai"
         case popularity = "pop"
     }
@@ -229,6 +233,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         needsReview = ((try? c.decodeIfPresent(Bool.self, forKey: .needsReview)) ?? nil) ?? false
         popularity = try c.decodeIfPresent(Int.self, forKey: .popularity) ?? 0
         countryOnly = ((try? c.decodeIfPresent(Bool.self, forKey: .countryOnly)) ?? nil) ?? false
+        umbrella = ((try? c.decodeIfPresent(Bool.self, forKey: .umbrella)) ?? nil) ?? false
         let rawFilms = ((try? c.decode([LenientString].self, forKey: .films)) ?? []).map(\.value)
         let rawYears = (try? c.decode([LenientInt].self, forKey: .filmYears)) ?? []
         let cleaned = Place.cleanFilms(rawFilms, years: rawYears.count == rawFilms.count ? rawYears.map(\.value) : [])
@@ -306,6 +311,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         if !interests.isEmpty { try c.encode(interests.map(\.rawValue), forKey: .interests) }
         if !opinions.isEmpty { try c.encode(opinions, forKey: .opinions) }
         if countryOnly { try c.encode(true, forKey: .countryOnly) }
+        if umbrella { try c.encode(true, forKey: .umbrella) }
         if !films.isEmpty { try c.encode(films, forKey: .films) }
         if filmYears.contains(where: { $0 > 0 }) { try c.encode(filmYears, forKey: .filmYears) }
     }

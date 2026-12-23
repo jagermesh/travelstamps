@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/fieldpatch/zoosAndGardens.png",
+  "master_sha256": "cf29414c0897df0536257f437b408f58b4d08aa66b98b608a6d87cd287ec8b4f",
+  "source": "/tmp/roampass-badge-export-20261221/old/fieldpatch/zoosAndGardens.png",
+  "source_sha256": "e8844704b4c03fe34b54978302744f9d2eb6f994a096850dd8bf1b3efbcf5622",
+  "prior_master_archive": "Art/provenance/originals/e8844704b4c03fe34b54978302744f9d2eb6f994a096850dd8bf1b3efbcf5622.png",
+  "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: warm stone #7E6A5A, warm ivory accents with muted contrasting embroidery. Motif: large simple rabbit/hare silhouette and one leaf sprig, no recognizable character. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: warm stone #7E6A5A, warm ivory accents with muted contrasting embroidery. Motif: large simple rabbit/hare silhouette and one leaf sprig, no recognizable character. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/manifest.json",
+      "record_index": 1409,
+      "recorded_hashes": {
+        "master_sha256": "e8844704b4c03fe34b54978302744f9d2eb6f994a096850dd8bf1b3efbcf5622",
+        "source_sha256": "ddfcb15b7f85e0af29c5f16927075cfa637426b0d31c4ab34ef0960f363aa19d"
+      },
+      "source_hashes": {
+        "generated_images/exec-4f743ff1-271a-42fe-a4dd-eda3ba32f560.png": "ddfcb15b7f85e0af29c5f16927075cfa637426b0d31c4ab34ef0960f363aa19d"
+      },
+      "source_paths": [
+        "generated_images/exec-4f743ff1-271a-42fe-a4dd-eda3ba32f560.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: warm stone #7E6A5A, warm ivory accents with muted contrasting embroidery. Motif: large simple rabbit/hare silhouette and one leaf sprig, no recognizable character. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/zoosAndGardens.json",
+      "record_index": 1530,
+      "recorded_hashes": {
+        "master_sha256": "e8844704b4c03fe34b54978302744f9d2eb6f994a096850dd8bf1b3efbcf5622",
+        "source_sha256": "ddfcb15b7f85e0af29c5f16927075cfa637426b0d31c4ab34ef0960f363aa19d"
+      },
+      "source_hashes": {
+        "generated_images/exec-4f743ff1-271a-42fe-a4dd-eda3ba32f560.png": "ddfcb15b7f85e0af29c5f16927075cfa637426b0d31c4ab34ef0960f363aa19d"
+      },
+      "source_paths": [
+        "generated_images/exec-4f743ff1-271a-42fe-a4dd-eda3ba32f560.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/fieldpatch/zoosAndGardens.png",
+    "sha256": "e8844704b4c03fe34b54978302744f9d2eb6f994a096850dd8bf1b3efbcf5622",
+    "bytes": 544095,
+    "opaque_bbox": [
+      12,
+      17,
+      519,
+      523
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      525,
+      526
+    ],
+    "center_offset": [
+      -4.0,
+      0.5
+    ],
+    "shift": [
+      4,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  },
+  "after": {
+    "path": "Art/badges/fieldpatch/zoosAndGardens.png",
+    "sha256": "cf29414c0897df0536257f437b408f58b4d08aa66b98b608a6d87cd287ec8b4f",
+    "bytes": 531278,
+    "opaque_bbox": [
+      16,
+      17,
+      523,
+      523
+    ],
+    "nonzero_alpha_bbox": [
+      4,
+      0,
+      529,
+      526
+    ],
+    "center_offset": [
+      0.0,
+      0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

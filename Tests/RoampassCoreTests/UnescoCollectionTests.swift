@@ -219,7 +219,7 @@ struct UnescoCollectionTests {
     @Test func realCatalogHasUnescoCollection() throws {
         let c = try CatalogDataTests.load()
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.unesco) }
-        #expect((1_050...1_150).contains(tagged.count), "places tagged unesco: \(tagged.count)")   // measured 1,100
+        #expect((1_150...1_250).contains(tagged.count), "places tagged unesco: \(tagged.count)")   // measured 1,203 (was 1,100; +97 serial parts of the 14 umbrellas, and the earlier batches)
         // Under the AI flag the UNESCO places are not forced featured (964 of 1,100 are); see FeaturedDataTests.
     }
 }

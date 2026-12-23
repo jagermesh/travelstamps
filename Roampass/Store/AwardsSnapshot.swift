@@ -28,6 +28,8 @@ struct AwardsSnapshot: Sendable {
     var groups: [GroupProgress]
     var months: [Month]
     var hasVisits: Bool
+    /// Places per interest, with the series umbrellas the visits reveal (the denominators of the interest sections).
+    var interestTotals: [Interest: Int]
 
     static func compute(_ input: Input, visits: [Visit], catalog: Catalog) -> AwardsSnapshot {
         let awards = Awards.compute(visits: visits, catalog: catalog, homeCountry: input.home, interests: input.interests,
@@ -52,6 +54,7 @@ struct AwardsSnapshot: Sendable {
             current?.events.append(e)
         }
         if let done = current { months.append(Month(id: done.key, title: done.title, events: done.events)) }
-        return AwardsSnapshot(input: input, awards: awards, collections: collections, groups: summary.groups, months: months, hasVisits: !events.isEmpty)
+        return AwardsSnapshot(input: input, awards: awards, collections: collections, groups: summary.groups, months: months, hasVisits: !events.isEmpty,
+                              interestTotals: catalog.interestTotals(visitedIDs: Set(visits.map(\.placeID))))
     }
 }

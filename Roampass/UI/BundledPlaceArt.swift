@@ -10,7 +10,8 @@ enum BundledPlaceArt {
         ["wd:Q609097", "wd:Q49495619"], // Great Sand Dunes
         ["wd:Q712296", "wd:Q14221931"], // Lake Clark
         ["wd:Q1163799", "wd:Q7054706"], // North Cascades
-        ["wd:Q7011245", "wd:Q31818549"] // New River Gorge
+        ["wd:Q7011245", "wd:Q31818549"], // New River Gorge
+        ["wd:Q10589778", "wd:Q1273335"] // Mount Elgon (the picture is filed under the merged duplicate id)
     ]
 
     /// One place's pictures: the unseasonal base and the `_spring/_summer/_fall/_winter` variants (`PlaceArtName.parse`).

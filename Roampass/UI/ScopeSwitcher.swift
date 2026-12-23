@@ -68,7 +68,7 @@ struct ScopeSwitcher: View {
             guard showPicker, countries.isEmpty else { return }
             let catalog = catalog
             let codes = await Task.detached(priority: .utility) {
-                Set(catalog.places.filter { !$0.retired }.flatMap(\.countryCodes))
+                Set(catalog.places.filter { !$0.retired && !$0.umbrella }.flatMap(\.countryCodes))
             }.value
             countries = catalog.countries.filter { codes.contains($0.countryCode) }.sorted { $0.name < $1.name }
         }

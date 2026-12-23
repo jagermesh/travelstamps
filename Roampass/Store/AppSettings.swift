@@ -35,8 +35,8 @@ final class AppSettings {
     private static let recentKey = "recentCountries"
 
     private(set) var storedHome: String?
-    /// The look of the badges (Classic by default). Same pattern as the Home country: iCloud key-value storage with a local
-    /// fallback; a plain string, not part of the SwiftData / CloudKit schema. An unknown stored value means Classic.
+    /// The look of the badges (Enamel by default). Same pattern as the Home country: iCloud key-value storage with a local
+    /// fallback; a plain string, not part of the SwiftData / CloudKit schema. An unknown stored value means the default.
     private(set) var badgeStyle: BadgeStyle = .default
     /// Groups the user wants in lists, rings and awards (any of the 22 groups; first launch: national parks, landmarks and iconic cities only).
     /// Kept like the home country in iCloud key-value storage with a local fallback, as a comma-separated
@@ -144,6 +144,14 @@ final class AppSettings {
         case .worldwide: return (.global, home)
         case .country(let code): return catalog.profile(for: code) != nil ? (.home, code) : (.home, home)
         }
+    }
+
+    /// The country a list card or row names under a place: the country picked in the scope switcher when the place lists
+    /// it (a place of several countries shows the filtered one), else Home as before. Display only; filtering is unchanged.
+    func displayHome(for place: Place, in catalog: Catalog) -> String {
+        let home = homeCountry(in: catalog)
+        if case .country(let code) = scopeChoice, catalog.profile(for: code) != nil, place.countryCodes.contains(code) { return code }
+        return home
     }
 
     /// Recent countries that still exist in the catalog and are not Home.

@@ -1,0 +1,346 @@
+{
+ "comment": "Frozen by Scripts/audit_resolve.py --recheck (third audit round, 2026-12-22): unambiguous Wikidata matches for the open missing / verify_alias rows of support/analyze/recheck (exact name, ISO country, coordinates, sitelinks >= 8, same-name and region guards, no catalog duplicate, no occupied region). Protected-area entries carry `kind`; same shape as owner_landmarks.json otherwise; read by owner_landmarks.collect().",
+ "places": [
+  {
+   "qid": "Q644",
+   "name": "Sharm el-Sheikh",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q5680",
+   "name": "Nineveh",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q25455",
+   "name": "Marlborough Sounds",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q187197",
+   "name": "Milford Sound / Piopiotahi",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q208664",
+   "name": "Pemba Island",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q253851",
+   "name": "Kodaikanal",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q270375",
+   "name": "Ko Samui",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q273303",
+   "name": "Langkawi",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q273880",
+   "name": "Beppu",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q301191",
+   "name": "Aare Gorge",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q595329",
+   "name": "Phaselis",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q719815",
+   "name": "Perge",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q756561",
+   "name": "Atlantic Ocean Road",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q806561",
+   "name": "Bangweulu Wetlands",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q949513",
+   "name": "Baa Atoll",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q956845",
+   "name": "Fjaðrárgljúfur",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q965776",
+   "name": "Cocora Valley",
+   "subtype": "cultural_landscape",
+   "interests": []
+  },
+  {
+   "qid": "Q974525",
+   "name": "Panjshir Valley",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q986213",
+   "name": "Tabarka",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1006155",
+   "name": "Piriápolis",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1010056",
+   "name": "Lake Bunyonyi",
+   "subtype": "lake",
+   "interests": [
+    "lakes"
+   ]
+  },
+  {
+   "qid": "Q1034760",
+   "name": "Capo Vaticano",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1051967",
+   "name": "Caye Caulker",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1127558",
+   "name": "Dingle Peninsula",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1132809",
+   "name": "Temppeliaukio Church",
+   "subtype": "sacred_site",
+   "interests": [
+    "sacredPlaces"
+   ]
+  },
+  {
+   "qid": "Q1231824",
+   "name": "Viminacium",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1261892",
+   "name": "Jabal Sawda",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q1340579",
+   "name": "Nuwara Eliya",
+   "subtype": "city",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1350060",
+   "name": "Naoshima",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1371168",
+   "name": "Stobi",
+   "subtype": "archaeological_site",
+   "interests": []
+  },
+  {
+   "qid": "Q1419635",
+   "name": "Petros",
+   "subtype": "mountain",
+   "interests": [
+    "mountains"
+   ]
+  },
+  {
+   "qid": "Q1476610",
+   "name": "Luray Caverns",
+   "subtype": "cave",
+   "interests": [
+    "caves"
+   ]
+  },
+  {
+   "qid": "Q1552720",
+   "name": "Guanaja",
+   "subtype": "landmark",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1572113",
+   "name": "Utila",
+   "subtype": "landmark",
+   "interests": [
+    "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1799011",
+   "name": "La Pedrera",
+   "subtype": "beach",
+   "interests": [
+    "beaches"
+   ]
+  },
+  {
+   "qid": "Q1875719",
+   "name": "Maafushi",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q1928550",
+   "name": "Pulau Ubin",
+   "kind": "regional",
+   "subtype": "nature_park",
+   "interests": []
+  },
+  {
+   "qid": "Q2049047",
+   "name": "Bled Castle",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2070782",
+   "name": "Perhentian Islands",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q2131024",
+   "name": "Ranikot Fort",
+   "subtype": "castle",
+   "interests": [
+    "castles"
+   ]
+  },
+  {
+   "qid": "Q2353030",
+   "name": "Museum of Old and New Art",
+   "subtype": "museum",
+   "interests": [
+    "museums"
+   ]
+  },
+  {
+   "qid": "Q2909131",
+   "name": "Nabi Musa",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q3301092",
+   "name": "Chapelco",
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
+   ]
+  },
+  {
+   "qid": "Q4076051",
+   "name": "Bakota",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q4930285",
+   "name": "Koh Rong Sanloem",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q7570434",
+   "name": "Southern Ridges",
+   "subtype": "landmark",
+   "interests": []
+  },
+  {
+   "qid": "Q7687127",
+   "name": "Tasek Merimbun",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q13365510",
+   "name": "Taras Hill",
+   "subtype": "monument",
+   "interests": []
+  },
+  {
+   "qid": "Q59282938",
+   "name": "Alutaguse National Park",
+   "kind": "national",
+   "subtype": "national_park",
+   "interests": []
+  },
+  {
+   "qid": "Q117160786",
+   "name": "Diksam Plateau",
+   "subtype": "landmark",
+   "interests": []
+  }
+ ]
+}

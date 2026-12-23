@@ -1,0 +1,785 @@
+[
+  {
+    "id": "wd:Q1734287",
+    "name": "Karoo National Park",
+    "countries": [
+      {
+        "code": "ZA",
+        "name": "South Africa"
+      }
+    ],
+    "region": "Western Cape",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q13064270",
+    "name": "Ngapali Beach",
+    "countries": [
+      {
+        "code": "MM",
+        "name": "Myanmar"
+      }
+    ],
+    "region": "Rakhine State",
+    "kind": "landmark",
+    "subtype": "beach",
+    "base_group": "landmarks",
+    "interests": [
+      "beaches"
+    ]
+  },
+  {
+    "id": "wd:Q735609",
+    "name": "Iringa",
+    "countries": [
+      {
+        "code": "TZ",
+        "name": "Tanzania"
+      }
+    ],
+    "region": "Iringa Region",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q3132083",
+    "name": "Al Hoceima National Park",
+    "countries": [
+      {
+        "code": "MA",
+        "name": "Morocco"
+      }
+    ],
+    "region": "Tangier-Tetouan-Al Hoceima",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q156732",
+    "name": "Kherson",
+    "countries": [
+      {
+        "code": "UA",
+        "name": "Ukraine"
+      }
+    ],
+    "region": "Kherson Oblast",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q17198628",
+    "name": "Munsu Water Park",
+    "countries": [
+      {
+        "code": "KP",
+        "name": "North Korea"
+      }
+    ],
+    "region": "Pyongyang",
+    "kind": "landmark",
+    "subtype": "theme_park",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q32804",
+    "name": "U-352",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "North Carolina",
+    "kind": "landmark",
+    "subtype": "dive_site",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2982230",
+    "name": "Puracé National Natural Park",
+    "countries": [
+      {
+        "code": "CO",
+        "name": "Colombia"
+      }
+    ],
+    "region": "Cauca Department",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1469140",
+    "name": "HMS Basilisk",
+    "countries": [
+      {
+        "code": "BE",
+        "name": "Belgium"
+      }
+    ],
+    "region": "",
+    "kind": "landmark",
+    "subtype": "dive_site",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q4858101",
+    "name": "Barachois Pond Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Newfoundland and Labrador",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1151131",
+    "name": "Jeddah Light",
+    "countries": [
+      {
+        "code": "SA",
+        "name": "Saudi Arabia"
+      }
+    ],
+    "region": "Mecca Province",
+    "kind": "landmark",
+    "subtype": "lighthouse",
+    "base_group": "landmarks",
+    "interests": [
+      "lighthouses"
+    ]
+  },
+  {
+    "id": "wd:Q4975807",
+    "name": "Broughton Archipelago Marine Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "British Columbia",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6672434",
+    "name": "Long Branch State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Missouri",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5686608",
+    "name": "Hayes Lake State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Minnesota",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1247287",
+    "name": "Column of Constantine",
+    "countries": [
+      {
+        "code": "TR",
+        "name": "Turkey"
+      }
+    ],
+    "region": "Istanbul Province",
+    "kind": "landmark",
+    "subtype": "monument",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q28966829",
+    "name": "Mara Meadows Provincial park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "British Columbia",
+    "kind": "regional",
+    "subtype": "provincial_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q20473484",
+    "name": "Kula-Salihli Geopark",
+    "countries": [
+      {
+        "code": "TR",
+        "name": "Turkey"
+      }
+    ],
+    "region": "Manisa Province",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6127973",
+    "name": "James \"Pate\" Philip State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Illinois",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q162677",
+    "name": "Murom",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Vladimir Oblast",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q183536",
+    "name": "Tokyo Tower",
+    "countries": [
+      {
+        "code": "JP",
+        "name": "Japan"
+      }
+    ],
+    "region": "Tokyo",
+    "kind": "landmark",
+    "subtype": "tower",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1072799",
+    "name": "Muroto-Anan Kaigan Quasi-National Park",
+    "countries": [
+      {
+        "code": "JP",
+        "name": "Japan"
+      }
+    ],
+    "region": "Tokushima Prefecture",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q3125051",
+    "name": "Meteora",
+    "countries": [
+      {
+        "code": "GR",
+        "name": "Greece"
+      }
+    ],
+    "region": "Decentralized Administration of Thessaly and Central Greece",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": [
+      "filmLocations"
+    ],
+    "films": [
+      "For Your Eyes Only"
+    ]
+  },
+  {
+    "id": "wd:Q536955",
+    "name": "Monument to the People's Heroes",
+    "countries": [
+      {
+        "code": "CN",
+        "name": "People's Republic of China"
+      }
+    ],
+    "region": "Beijing",
+    "kind": "landmark",
+    "subtype": "monument",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q4356937",
+    "name": "Kaldoaivi Wilderness Area",
+    "countries": [
+      {
+        "code": "FI",
+        "name": "Finland"
+      }
+    ],
+    "region": "Lapland",
+    "kind": "protected",
+    "subtype": "wilderness",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q311204",
+    "name": "Al-Fashir",
+    "countries": [
+      {
+        "code": "SD",
+        "name": "Sudan"
+      }
+    ],
+    "region": "Darfur",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q203797",
+    "name": "Eggenberg Castle, Graz",
+    "countries": [
+      {
+        "code": "AT",
+        "name": "Austria"
+      }
+    ],
+    "region": "Styria",
+    "kind": "landmark",
+    "subtype": "castle",
+    "base_group": "historicSites",
+    "interests": [
+      "castles"
+    ]
+  },
+  {
+    "id": "wd:Q5435881",
+    "name": "Farmington Canal State Park Trail",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Connecticut",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6106162",
+    "name": "Nonguén National Park",
+    "countries": [
+      {
+        "code": "CL",
+        "name": "Chile"
+      }
+    ],
+    "region": "Biobío Region",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q14705181",
+    "name": "Lahontan State Recreation Area",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Nevada",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q3364418",
+    "name": "Iztaccíhuatl–Popocatépetl National Park",
+    "countries": [
+      {
+        "code": "MX",
+        "name": "Mexico"
+      }
+    ],
+    "region": "State of Mexico",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q956659",
+    "name": "Masaka",
+    "countries": [
+      {
+        "code": "UG",
+        "name": "Uganda"
+      }
+    ],
+    "region": "Central Region",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q3329986",
+    "name": "Национальный парк \"Смоленское Поозерье\"",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Smolensk Oblast",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q212019",
+    "name": "Mount O'Connell National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Queensland",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1016942",
+    "name": "Burrum Coast National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Queensland",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6898519",
+    "name": "Monck Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "British Columbia",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q894636",
+    "name": "Madeira Botanical Garden",
+    "countries": [
+      {
+        "code": "PT",
+        "name": "Portugal"
+      }
+    ],
+    "region": "Madeira",
+    "kind": "landmark",
+    "subtype": "garden",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q22415737",
+    "name": "Oak Lake Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Manitoba",
+    "kind": "regional",
+    "subtype": "provincial_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6889555",
+    "name": "Modoc National Forest",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "California",
+    "kind": "protected",
+    "subtype": "national_forest",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q242681",
+    "name": "Mammoth Cave National Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Kentucky",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6475782",
+    "name": "Lake Erie Metropark",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Michigan",
+    "kind": "regional",
+    "subtype": "regional_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5461615",
+    "name": "Lake Jackson Archaeological State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Florida",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1144914",
+    "name": "Curry Hammock State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Florida",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q221051",
+    "name": "Xalapa",
+    "countries": [
+      {
+        "code": "MX",
+        "name": "Mexico"
+      }
+    ],
+    "region": "Veracruz",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q215080",
+    "name": "Machala",
+    "countries": [
+      {
+        "code": "EC",
+        "name": "Ecuador"
+      }
+    ],
+    "region": "El Oro Province",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q152872",
+    "name": "Ball's Pyramid",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "New South Wales",
+    "kind": "landmark",
+    "subtype": "mountain",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q4702264",
+    "name": "Al-Balad, Jeddah",
+    "countries": [
+      {
+        "code": "SA",
+        "name": "Saudi Arabia"
+      }
+    ],
+    "region": "Mecca Province",
+    "kind": "landmark",
+    "subtype": "historic_town",
+    "base_group": "historicSites",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q6282807",
+    "name": "Joseph E. Ibberson Conservation Area",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Pennsylvania",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q504382",
+    "name": "İzmir Adnan Menderes Airport",
+    "countries": [
+      {
+        "code": "TR",
+        "name": "Turkey"
+      }
+    ],
+    "region": "İzmir Province",
+    "kind": "landmark",
+    "subtype": "airport",
+    "base_group": null,
+    "interests": [
+      "airports"
+    ]
+  },
+  {
+    "id": "wd:Q593311",
+    "name": "Bratislava Castle",
+    "countries": [
+      {
+        "code": "SK",
+        "name": "Slovakia"
+      }
+    ],
+    "region": "Bratislava Region",
+    "kind": "landmark",
+    "subtype": "castle",
+    "base_group": "historicSites",
+    "interests": [
+      "castles"
+    ]
+  },
+  {
+    "id": "wd:Q1024669",
+    "name": "Moanda",
+    "countries": [
+      {
+        "code": "CD",
+        "name": "Democratic Republic of the Congo"
+      }
+    ],
+    "region": "Kongo Central",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  }
+]

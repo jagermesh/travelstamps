@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/cities.png",
+  "master_sha256": "35247360ea8eefe0b58dc0581bc9c0a6d2435cc518341570f2eaa753727a7394",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/cities.png",
+  "source_sha256": "f533be6d39bed9aede5bfb6ec36aac2d01238dae30c5d6478333f61ad61ea19f",
+  "prior_master_archive": "Art/provenance/originals/f533be6d39bed9aede5bfb6ec36aac2d01238dae30c5d6478333f61ad61ea19f.png",
+  "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: blue slate #3F5F8F. Motif: large compact city skyline of three anonymous architecture shapes with a tiny street motif, no named skyline. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: blue slate #3F5F8F. Motif: large compact city skyline of three anonymous architecture shapes with a tiny street motif, no named skyline. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/cities.json",
+      "record_index": 1539,
+      "recorded_hashes": {
+        "master_sha256": "f533be6d39bed9aede5bfb6ec36aac2d01238dae30c5d6478333f61ad61ea19f",
+        "source_sha256": "5dea487d95219b7a2ee6386ee38d5a24a850377c888879be0a236e010047a401"
+      },
+      "source_hashes": {
+        "generated_images/exec-a1aad2fb-72cf-4c6b-9c26-4cb008887191.png": "5dea487d95219b7a2ee6386ee38d5a24a850377c888879be0a236e010047a401"
+      },
+      "source_paths": [
+        "generated_images/exec-a1aad2fb-72cf-4c6b-9c26-4cb008887191.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: blue slate #3F5F8F. Motif: large compact city skyline of three anonymous architecture shapes with a tiny street motif, no named skyline. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/manifest.json",
+      "record_index": 1569,
+      "recorded_hashes": {
+        "master_sha256": "f533be6d39bed9aede5bfb6ec36aac2d01238dae30c5d6478333f61ad61ea19f",
+        "source_sha256": "5dea487d95219b7a2ee6386ee38d5a24a850377c888879be0a236e010047a401"
+      },
+      "source_hashes": {
+        "generated_images/exec-a1aad2fb-72cf-4c6b-9c26-4cb008887191.png": "5dea487d95219b7a2ee6386ee38d5a24a850377c888879be0a236e010047a401"
+      },
+      "source_paths": [
+        "generated_images/exec-a1aad2fb-72cf-4c6b-9c26-4cb008887191.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/cities.png",
+    "sha256": "f533be6d39bed9aede5bfb6ec36aac2d01238dae30c5d6478333f61ad61ea19f",
+    "bytes": 442505,
+    "opaque_bbox": [
+      10,
+      19,
+      522,
+      526
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      526,
+      539
+    ],
+    "center_offset": [
+      -3.5,
+      3.0
+    ],
+    "shift": [
+      3,
+      -3
+    ],
+    "clipped_alpha_count": 14,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/postcard/cities.png",
+    "sha256": "35247360ea8eefe0b58dc0581bc9c0a6d2435cc518341570f2eaa753727a7394",
+    "bytes": 405815,
+    "opaque_bbox": [
+      13,
+      16,
+      525,
+      523
+    ],
+    "nonzero_alpha_bbox": [
+      3,
+      0,
+      529,
+      536
+    ],
+    "center_offset": [
+      -0.5,
+      0.0
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

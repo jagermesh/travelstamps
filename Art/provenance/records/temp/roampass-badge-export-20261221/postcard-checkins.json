@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/checkins.png",
+  "master_sha256": "b6ebd61c1a8abea0d5f043d00b0cf80675c272f84d4c53222c0d2f1477818e2f",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/checkins.png",
+  "source_sha256": "371713606842dd9e4d50565a6380f55a5123741095a45925534627a8bda6f154",
+  "prior_master_archive": "Art/provenance/originals/371713606842dd9e4d50565a6380f55a5123741095a45925534627a8bda6f154.png",
+  "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: blue #2B6CB0. Motif: large crisp navigation arrow as a raised compass needle with minimal four cardinal marks. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: blue #2B6CB0. Motif: large crisp navigation arrow as a raised compass needle with minimal four cardinal marks. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/checkins.json",
+      "record_index": 1538,
+      "recorded_hashes": {
+        "master_sha256": "371713606842dd9e4d50565a6380f55a5123741095a45925534627a8bda6f154",
+        "source_sha256": "0bbb80e134717c65d18a6547c346697b6d92bdff7a7842005affc0cfb8a29d5b"
+      },
+      "source_hashes": {
+        "generated_images/exec-43432770-384f-4af4-9a5e-9b9ce33fc689.png": "0bbb80e134717c65d18a6547c346697b6d92bdff7a7842005affc0cfb8a29d5b"
+      },
+      "source_paths": [
+        "generated_images/exec-43432770-384f-4af4-9a5e-9b9ce33fc689.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: blue #2B6CB0. Motif: large crisp navigation arrow as a raised compass needle with minimal four cardinal marks. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/manifest.json",
+      "record_index": 1553,
+      "recorded_hashes": {
+        "master_sha256": "371713606842dd9e4d50565a6380f55a5123741095a45925534627a8bda6f154",
+        "source_sha256": "0bbb80e134717c65d18a6547c346697b6d92bdff7a7842005affc0cfb8a29d5b"
+      },
+      "source_hashes": {
+        "generated_images/exec-43432770-384f-4af4-9a5e-9b9ce33fc689.png": "0bbb80e134717c65d18a6547c346697b6d92bdff7a7842005affc0cfb8a29d5b"
+      },
+      "source_paths": [
+        "generated_images/exec-43432770-384f-4af4-9a5e-9b9ce33fc689.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/checkins.png",
+    "sha256": "371713606842dd9e4d50565a6380f55a5123741095a45925534627a8bda6f154",
+    "bytes": 432937,
+    "opaque_bbox": [
+      20,
+      28,
+      510,
+      518
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      535,
+      539
+    ],
+    "center_offset": [
+      -4.5,
+      3.5
+    ],
+    "shift": [
+      4,
+      -4
+    ],
+    "clipped_alpha_count": 75,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/postcard/checkins.png",
+    "sha256": "b6ebd61c1a8abea0d5f043d00b0cf80675c272f84d4c53222c0d2f1477818e2f",
+    "bytes": 399796,
+    "opaque_bbox": [
+      24,
+      24,
+      514,
+      514
+    ],
+    "nonzero_alpha_bbox": [
+      4,
+      0,
+      539,
+      535
+    ],
+    "center_offset": [
+      -0.5,
+      -0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

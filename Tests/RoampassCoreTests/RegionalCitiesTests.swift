@@ -296,8 +296,11 @@ struct RegionalCitiesTests {
     /// Each is a live city tagged regionalCities with a Claude opinion; 40 of them are featured (38 on merit, Makiivka and Kryvyi Rih with the Ukrainian city art).
     @Test func allFourHundredSixtyBigCitiesAreInTheCatalogAsRegionalCities() throws {
         let c = try CatalogDataTests.load()
-        let list = try Self.selectedCities()
+        // The ORIGINAL 460 (rule B before the 2026-12-20 widening), frozen in OriginalBigCities.swift; the live Scripts file now lists more.
+        let list = OriginalBigCities.cities.map { SelectedCities.Item(qid: $0.qid, name: $0.name) }
         #expect(list.count == 460 && Set(list.map(\.qid)).count == 460, "selected: \(list.count)")
+        let live = try Self.selectedCities()
+        #expect(Array(live.prefix(460).map(\.qid)) == list.map(\.qid), "the live file still starts with the original 460, in order")
         var bad: [String] = []
         for item in list {
             let id = "wd:" + item.qid
@@ -307,8 +310,45 @@ struct RegionalCitiesTests {
             }
         }
         #expect(bad.isEmpty, "\(bad.count) big cities off: \(bad.prefix(3))")
-        #expect(list.filter { c.place(id: "wd:" + $0.qid)?.isFeatured == true }.count == 40, "big cities featured")   // 38 on merit + Makiivka (wd:Q157134) and Kryvyi Rih (wd:Q157137), which the Ukrainian city art batch made featured
+        #expect(list.filter { c.place(id: "wd:" + $0.qid)?.isFeatured == true }.count == 131, "big cities featured")   // 131 after audit phase 3 and the owner rule of 2026-12-22 (no limits, all good places are in Explore); 55 after phase 1, 40 before;   // 38 on merit + Makiivka (wd:Q157134) and Kryvyi Rih (wd:Q157137), which the Ukrainian city art batch made featured
         #expect(["wd:Q157134", "wd:Q157137"].allSatisfy { c.place(id: $0)?.isFeatured == true }, "Makiivka and Kryvyi Rih are featured")
+    }
+
+    /// Rule B widened (owner 2026-12-20): population >= 200,000 and >= 10 sitelinks. The live Scripts/cities_pop_selected.json lists the original
+    /// 460 ids first and then the 372 widened ones (two hand additions among them: Bradford Q2834810 and Peterborough Q172438, an owner
+    /// exception under the threshold). Two of the 372 were already in the catalog (Hofuf Q27136, Kimberley Q125905), so 370 became new places.
+    @Test func theWidenedCitiesAreInTheCatalogAsCities() throws {
+        let c = try CatalogDataTests.load()
+        let all = try Self.selectedCities()
+        let widened = Array(all.dropFirst(460))
+        #expect(all.count == 832 && widened.count == 372 && Set(all.map(\.qid)).count == 832, "selected: \(all.count)")
+        var bad: [String] = []
+        for item in widened {
+            let id = "wd:" + item.qid
+            guard let p = c.place(id: id) else { bad.append("\(id) \(item.name): missing"); continue }
+            if p.retired || p.subtype != "city" || !p.interests.contains(.regionalCities) || p.countryCodes.count != 1 {
+                bad.append("\(id) \(p.name): subtype \(p.subtype) interests \(p.interests) countries \(p.countryCodes) retired \(p.retired)")
+            }
+            // A Russian city is Russian only (it is hidden from Global by the Russia rule), and no other city lists RU.
+            if p.countryCodes.contains("RU") && p.countryCodes != ["RU"] { bad.append("\(id) \(p.name): RU mixed with \(p.countryCodes)") }
+            // The name is not compared: the catalog may shorten the long official label (Nogales, Tapachula, Zamora).
+        }
+        #expect(bad.isEmpty, "\(bad.count) widened cities off: \(bad.prefix(3))")
+        for id in ["wd:Q27136", "wd:Q125905"] { #expect(c.place(id: id) != nil, "\(id) (Hofuf / Kimberley) was already a place") }
+        for (id, name) in [("wd:Q2834810", "Bradford"), ("wd:Q172438", "Peterborough"), ("wd:Q79848", "Southampton")] {
+            let p = try #require(c.place(id: id), "\(name) missing")
+            #expect(p.name == name && p.subtype == "city" && p.countryCodes == ["GB"], "\(name): \(p.countryCodes) \(p.subtype)")
+        }
+    }
+
+    @Test func theSixtyTwoExcludedSuburbsAndDistrictsAreNotInTheCatalog() throws {
+        let c = try CatalogDataTests.load()
+        let list = ExcludedWideCities.cities
+        #expect(list.count == 62 && Set(list.map(\.qid)).count == 62)
+        let present = list.filter { c.place(id: "wd:" + $0.qid) != nil }
+        #expect(present.isEmpty, "excluded ids in the catalog: \(present.map(\.name))")
+        let selected = Set(try Self.selectedCities().map(\.qid))
+        #expect(selected.isDisjoint(with: list.map(\.qid)), "an excluded id is also in the selected list")
     }
 
     @Test func buffaloRochesterAndSeattleAreThere() throws {
@@ -345,7 +385,7 @@ struct RegionalCitiesTests {
     @Test func realCatalogHasRegionalCities() throws {
         let c = try CatalogDataTests.load()
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.regionalCities) }
-        #expect((4_150...4_300).contains(tagged.count), "places tagged regionalCities: \(tagged.count)")   // measured 4,224 (3,764 + the 460 big cities)
+        #expect((4_570...4_850).contains(tagged.count), "places tagged regionalCities: \(tagged.count)")   // measured 4,712 after audit phase 2 (4,626 before)
         // The UNESCO-related places carry the tag whatever their subtype is. Cusco and Petra by id, the others by name.
         func find(_ name: String) throws -> Place {
             let hits = c.places.filter { !$0.retired && $0.name == name && ($0.countryCodes.contains("IT") || $0.countryCodes.contains("IN")

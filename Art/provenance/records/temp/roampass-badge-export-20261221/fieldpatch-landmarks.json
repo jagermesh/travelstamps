@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/fieldpatch/landmarks.png",
+  "master_sha256": "2d8720649afbf54a20d31c3a81450c53621720da1603210547be1b2f0022370b",
+  "source": "/tmp/roampass-badge-export-20261221/old/fieldpatch/landmarks.png",
+  "source_sha256": "1b9457003e5033cacd99a1b344c801b6511b9e6d146e422a3d68be7b666eb307",
+  "prior_master_archive": "Art/provenance/originals/1b9457003e5033cacd99a1b344c801b6511b9e6d146e422a3d68be7b666eb307.png",
+  "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: warm stone #7A6A55, warm ivory accents with muted contrasting embroidery. Motif: large map waypoint pin over a modest anonymous column or monument silhouette. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: warm stone #7A6A55, warm ivory accents with muted contrasting embroidery. Motif: large map waypoint pin over a modest anonymous column or monument silhouette. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/landmarks.json",
+      "record_index": 1355,
+      "recorded_hashes": {
+        "master_sha256": "1b9457003e5033cacd99a1b344c801b6511b9e6d146e422a3d68be7b666eb307",
+        "source_sha256": "cb392a0c014edc9c03c761791b85c2cb0c0ee1ad8633e3c75bdb3b8741555c5f"
+      },
+      "source_hashes": {
+        "generated_images/exec-290d9986-72bc-4f20-be81-83aac562f539.png": "cb392a0c014edc9c03c761791b85c2cb0c0ee1ad8633e3c75bdb3b8741555c5f"
+      },
+      "source_paths": [
+        "generated_images/exec-290d9986-72bc-4f20-be81-83aac562f539.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: warm stone #7A6A55, warm ivory accents with muted contrasting embroidery. Motif: large map waypoint pin over a modest anonymous column or monument silhouette. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/manifest.json",
+      "record_index": 1383,
+      "recorded_hashes": {
+        "master_sha256": "1b9457003e5033cacd99a1b344c801b6511b9e6d146e422a3d68be7b666eb307",
+        "source_sha256": "cb392a0c014edc9c03c761791b85c2cb0c0ee1ad8633e3c75bdb3b8741555c5f"
+      },
+      "source_hashes": {
+        "generated_images/exec-290d9986-72bc-4f20-be81-83aac562f539.png": "cb392a0c014edc9c03c761791b85c2cb0c0ee1ad8633e3c75bdb3b8741555c5f"
+      },
+      "source_paths": [
+        "generated_images/exec-290d9986-72bc-4f20-be81-83aac562f539.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/fieldpatch/landmarks.png",
+    "sha256": "1b9457003e5033cacd99a1b344c801b6511b9e6d146e422a3d68be7b666eb307",
+    "bytes": 547062,
+    "opaque_bbox": [
+      10,
+      12,
+      526,
+      532
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      526,
+      539
+    ],
+    "center_offset": [
+      -1.5,
+      2.5
+    ],
+    "shift": [
+      1,
+      -2
+    ],
+    "clipped_alpha_count": 3,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/fieldpatch/landmarks.png",
+    "sha256": "2d8720649afbf54a20d31c3a81450c53621720da1603210547be1b2f0022370b",
+    "bytes": 531170,
+    "opaque_bbox": [
+      11,
+      10,
+      527,
+      530
+    ],
+    "nonzero_alpha_bbox": [
+      1,
+      0,
+      527,
+      537
+    ],
+    "center_offset": [
+      -0.5,
+      0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

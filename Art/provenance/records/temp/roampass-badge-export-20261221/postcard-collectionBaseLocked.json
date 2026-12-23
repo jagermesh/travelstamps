@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/collectionBaseLocked.png",
+  "master_sha256": "5dd9976c8e66af2732647088fd529f6aa105cbfdb7e9527c297c5a1bb49061fb",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/collectionBaseLocked.png",
+  "source_sha256": "1127acd4c780ca1229d90ae8374e52a8a45710fa4c2ea72120e6078db3cfaae8",
+  "prior_master_archive": "Art/provenance/originals/1127acd4c780ca1229d90ae8374e52a8a45710fa4c2ea72120e6078db3cfaae8.png",
+  "prompt": "Original Roampass unvisited place collection badge in the Postcard illustration style. A solid, completely opaque, perfectly circular, flat paper disk, pale warm ivory neutral paper #f0edE6, with smooth extremely subtly textured blank center and a single very fine low contrast light warm-gray printed edge/ring. Center remains entirely solid opaque blank paper and empty of any design or symbol, awaiting a country outline later. All pixels outside the circular die-cut are fully transparent alpha, clean smooth precisely cut edge, no ragged paper edge, absolutely no specks or dust or texture outside the silhouette. Centered within the square image with ample 6% transparent margin on all four edges, clean silhouette 88% diameter. Front facing, orthographic, evenly lit. A quiet empty unvisited placeholder. No dark colors, strong border, gold, text, numbers, map, shapes, locks, illustrations, shadows, embossing, objects, or background. Original art, app-ready 1:1 square.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original Roampass unvisited place collection badge in the Postcard illustration style. A solid, completely opaque, perfectly circular, flat paper disk, pale warm ivory neutral paper #f0edE6, with smooth extremely subtly textured blank center and a single very fine low contrast light warm-gray printed edge/ring. Center remains entirely solid opaque blank paper and empty of any design or symbol, awaiting a country outline later. All pixels outside the circular die-cut are fully transparent alpha, clean smooth precisely cut edge, no ragged paper edge, absolutely no specks or dust or texture outside the silhouette. Centered within the square image with ample 6% transparent margin on all four edges, clean silhouette 88% diameter. Front facing, orthographic, evenly lit. A quiet empty unvisited placeholder. No dark colors, strong border, gold, text, numbers, map, shapes, locks, illustrations, shadows, embossing, objects, or background. Original art, app-ready 1:1 square."
+      },
+      "record": "records/temp/roampass-rank-kits-20261218/prov-collection-locked/manifest.json",
+      "record_index": 5187,
+      "recorded_hashes": {
+        "master_sha256": "1127acd4c780ca1229d90ae8374e52a8a45710fa4c2ea72120e6078db3cfaae8",
+        "source_sha256": "8b20acdf3411d267e058646d32f2922d572e83d38258c9c3454282037fc4acd1"
+      },
+      "source_hashes": {
+        "generated_images/exec-be3bef62-2182-46d9-84ce-2eebb4407789.png": "8b20acdf3411d267e058646d32f2922d572e83d38258c9c3454282037fc4acd1"
+      },
+      "source_paths": [
+        "generated_images/exec-be3bef62-2182-46d9-84ce-2eebb4407789.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original Roampass unvisited place collection badge in the Postcard illustration style. A solid, completely opaque, perfectly circular, flat paper disk, pale warm ivory neutral paper #f0edE6, with smooth extremely subtly textured blank center and a single very fine low contrast light warm-gray printed edge/ring. Center remains entirely solid opaque blank paper and empty of any design or symbol, awaiting a country outline later. All pixels outside the circular die-cut are fully transparent alpha, clean smooth precisely cut edge, no ragged paper edge, absolutely no specks or dust or texture outside the silhouette. Centered within the square image with ample 6% transparent margin on all four edges, clean silhouette 88% diameter. Front facing, orthographic, evenly lit. A quiet empty unvisited placeholder. No dark colors, strong border, gold, text, numbers, map, shapes, locks, illustrations, shadows, embossing, objects, or background. Original art, app-ready 1:1 square."
+      },
+      "record": "records/temp/roampass-rank-kits-20261218/prov-collection-locked/postcard.json",
+      "record_index": 5190,
+      "recorded_hashes": {
+        "master_sha256": "1127acd4c780ca1229d90ae8374e52a8a45710fa4c2ea72120e6078db3cfaae8",
+        "source_sha256": "8b20acdf3411d267e058646d32f2922d572e83d38258c9c3454282037fc4acd1"
+      },
+      "source_hashes": {
+        "generated_images/exec-be3bef62-2182-46d9-84ce-2eebb4407789.png": "8b20acdf3411d267e058646d32f2922d572e83d38258c9c3454282037fc4acd1"
+      },
+      "source_paths": [
+        "generated_images/exec-be3bef62-2182-46d9-84ce-2eebb4407789.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/collectionBaseLocked.png",
+    "sha256": "1127acd4c780ca1229d90ae8374e52a8a45710fa4c2ea72120e6078db3cfaae8",
+    "bytes": 246721,
+    "opaque_bbox": [
+      28,
+      36,
+      504,
+      514
+    ],
+    "nonzero_alpha_bbox": [
+      26,
+      34,
+      504,
+      519
+    ],
+    "center_offset": [
+      -3.5,
+      5.5
+    ],
+    "shift": [
+      3,
+      -5
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  },
+  "after": {
+    "path": "Art/badges/postcard/collectionBaseLocked.png",
+    "sha256": "5dd9976c8e66af2732647088fd529f6aa105cbfdb7e9527c297c5a1bb49061fb",
+    "bytes": 201283,
+    "opaque_bbox": [
+      31,
+      31,
+      507,
+      509
+    ],
+    "nonzero_alpha_bbox": [
+      29,
+      29,
+      507,
+      514
+    ],
+    "center_offset": [
+      -0.5,
+      0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

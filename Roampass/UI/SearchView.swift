@@ -115,7 +115,7 @@ struct SearchView: View {
     @State private var selectedGroups: Set<PlaceGroup> = []
     /// What the places list was computed for; suggestions stay pinned while the user marks places (see `refreshToken`).
     private struct FilterKey: Hashable { let groups: Set<PlaceGroup>; let scope: Scope; let home: String; let interests: Set<Interest>
-        let hiddenBase: Set<PlaceGroup>; let refresh: Int }
+        let hiddenBase: Set<PlaceGroup>; let refresh: Int; let umbrellas: Set<String> }
     @State private var filtered: (key: FilterKey, suggestions: [Place])?
     /// Group filter over the results of a non-empty query (nil = all groups).
     @State private var queryKind: PlaceGroup?
@@ -158,7 +158,7 @@ struct SearchView: View {
         // A non-empty query searches every group of the selected country; the chips then filter those results by group.
         // A typed query searches inside the selected category (every place of it, the same set the category list shows), or everything when none is selected.
         let request = PlaceQuery(scope: t.scope, home: t.home, group: selectedGroups.count == 1 ? selectedGroups.first : nil, interests: settings.interests,
-                                hiddenBase: settings.hiddenBase, text: text, featuredOnly: false)
+                                hiddenBase: settings.hiddenBase, text: text, visitedUmbrellas: seenUmbrellas, featuredOnly: false)
         ZStack {
         NavigationStack(path: $path) {
             Group {
@@ -213,7 +213,8 @@ struct SearchView: View {
                         var seen = Set<String>(), all: [Place] = []
                         for g in groups {
                             for p in catalog.places(in: q.scope, homeCountry: q.home, group: g, query: q.text, featuredOnly: false,
-                                                    interests: q.interests, hiddenBase: q.hiddenBase) where seen.insert(p.id).inserted { all.append(p) }
+                                                    interests: q.interests, hiddenBase: q.hiddenBase,
+                                                    visitedIDs: q.visitedUmbrellas) where seen.insert(p.id).inserted { all.append(p) }
                         }
                         let sorted = all.sorted { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
                         return (sorted, BundledPlaceArt.computeListPicks(sorted))
@@ -275,7 +276,7 @@ struct SearchView: View {
                     // Popular (featured) places not yet visited, for the selected country.
                     let top = catalog.popular(in: summaryID.scope, homeCountry: summaryID.home, kind: nil, limit: Self.suggestionPool,
                                               excluding: Set(visitList.map(\.placeID)), interests: summaryID.interests,
-                                              hiddenBase: summaryID.hiddenBase)
+                                              hiddenBase: summaryID.hiddenBase, visitedIDs: Set(visitList.map(\.placeID)))
                     let spread = ArtSpread.spread(top, key: BundledPlaceArt.genericGroup(for:))
                     return (value, spread, BundledPlaceArt.computeListPicks(spread))
                 }.value
@@ -312,7 +313,7 @@ struct SearchView: View {
                 let (result, resultPicks) = await Task.detached(priority: .userInitiated) { () -> ([Place], [String: GenericArtChoice]) in
                     // The union overload also serves one group: popularity order, featured first (the order the list always had).
                     let all = catalog.categoryPlaces(in: key.scope, homeCountry: key.home, groups: key.groups, interests: key.interests,
-                                                     hiddenBase: key.hiddenBase)
+                                                     hiddenBase: key.hiddenBase, visitedIDs: key.umbrellas)
                     let spread = ArtSpread.spread(all.filter { !owned.contains($0.id) }, key: BundledPlaceArt.genericGroup(for:))
                     return (spread, BundledPlaceArt.computeListPicks(spread))
                 }.value
@@ -377,12 +378,15 @@ struct SearchView: View {
 
     /// The same category list apart from the refresh token: the old list stays on screen until the new one arrives (no collapse).
     private static func sameList(_ a: FilterKey, _ b: FilterKey) -> Bool {
-        a.groups == b.groups && a.scope == b.scope && a.home == b.home && a.interests == b.interests && a.hiddenBase == b.hiddenBase
+        a.groups == b.groups && a.scope == b.scope && a.home == b.home && a.interests == b.interests && a.hiddenBase == b.hiddenBase && a.umbrellas == b.umbrellas
     }
+
+    /// The series umbrellas the user has a visit on: only those are listed (Core hides every other umbrella).
+    private var seenUmbrellas: Set<String> { catalog.hasUmbrellas ? catalog.visitedUmbrellaIDs(entities.map(\.placeID)) : [] }
 
     private func filterKey(_ t: (scope: Scope, home: String)) -> FilterKey? {
         selectedGroups.isEmpty ? nil : FilterKey(groups: selectedGroups, scope: t.scope, home: t.home, interests: settings.interests,
-                                                 hiddenBase: settings.hiddenBase, refresh: refreshToken)
+                                                 hiddenBase: settings.hiddenBase, refresh: refreshToken, umbrellas: seenUmbrellas)
     }
 
     /// Category chips (single-select filters) and the list below them.
@@ -400,7 +404,7 @@ struct SearchView: View {
     private func worldwideGroups() -> [PlaceGroup] {
         let (enabled, hidden) = (settings.interests, settings.hiddenBase)
         var counts: [PlaceGroup: Int] = [:]
-        for p in catalog.places where !p.retired {
+        for p in catalog.places where !p.retired && !p.umbrella {
             for g in p.groups(enabled: enabled, hiddenBase: hidden) { counts[g, default: 0] += 1 }
         }
         return PlaceGroup.allCases.filter { settings.enabledGroups.contains($0) && (counts[$0] ?? 0) > 1 }
@@ -557,7 +561,7 @@ private struct MorePlacesSection: View {
 
     private struct Key: Hashable {
         let scope: Scope; let home: String; let interests: Set<Interest>; let hiddenBase: Set<PlaceGroup>
-        let refresh: Int; let pool: [String]
+        let refresh: Int; let pool: [String]; let umbrellas: Set<String>
     }
     @State private var places: [Place] = []
     @State private var excluded: Set<String> = []
@@ -570,7 +574,8 @@ private struct MorePlacesSection: View {
     private static let pageSize = 40
 
     private var key: Key {
-        Key(scope: scope, home: home, interests: interests, hiddenBase: hiddenBase, refresh: refresh, pool: pool.map(\.id))
+        Key(scope: scope, home: home, interests: interests, hiddenBase: hiddenBase, refresh: refresh, pool: pool.map(\.id),
+            umbrellas: catalog.hasUmbrellas ? catalog.visitedUmbrellaIDs(visits.keys) : [])
     }
 
     var body: some View {
@@ -632,7 +637,7 @@ private struct MorePlacesSection: View {
         let previousPlace = replacing ? nil : places.last
         let page = await Task.detached(priority: .userInitiated) {
             catalog.restOfPlaces(in: k.scope, homeCountry: k.home, kind: nil, interests: k.interests, hiddenBase: k.hiddenBase,
-                                 excluding: excluded, offset: offset, limit: Self.pageSize)
+                                 excluding: excluded, offset: offset, limit: Self.pageSize, visitedIDs: k.umbrellas)
         }.value
         let spreadPage = ArtSpread.spread(page, after: previous, key: BundledPlaceArt.genericGroup(for:))
         let pagePicks = await Task.detached(priority: .userInitiated) { BundledPlaceArt.computeListPicks(spreadPage, after: previousPlace) }.value

@@ -28,7 +28,8 @@ struct CheckInMatcher: Sendable {
     init(catalog: Catalog, boundaries: GeoBoundaries = GeoBoundaries(), areasKm2: [String: Double] = [:]) {
         var plain: [Entry] = []
         var withBoundary: [(Place, PlaceBoundary)] = []
-        for p in catalog.places where !p.retired {
+        // A series umbrella is one arbitrary point for a whole series: its parts are the places to check in at.
+        for p in catalog.places where !p.retired && !p.umbrella {
             if let b = boundaries.boundary(for: p.id) { withBoundary.append((p, b)); continue }
             plain.append(Entry(place: p, lat: p.latitude, lon: p.longitude, radius: Self.radius(subtype: p.subtype, areaKm2: areasKm2[p.id])))
         }

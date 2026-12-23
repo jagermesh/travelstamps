@@ -43,6 +43,11 @@ def find():
 def check():
     """Returns True when in sync; prints a clear message otherwise."""
     missing, unknown = find()
+    aliases = json.load(open(OVERRIDES, encoding="utf-8")).get("aliases", {})
+    merged = [i for i in unknown if i in aliases]   # owner-approved duplicate merges: the art stays under the alias id (the app is not changed here)
+    unknown = [i for i in unknown if i not in aliases]
+    if merged:
+        print("sync_art_overrides: named art kept under merged alias ids (info):", ", ".join(f"{i}->{aliases[i]}" for i in merged), file=sys.stderr)
     if unknown:
         print("sync_art_overrides: named art for ids that are not catalog places (alias? rename the file):", ", ".join(unknown), file=sys.stderr)
     if missing:

@@ -153,19 +153,21 @@ struct PlaceDetailView: View {
     }
 
     private var home: String { settings.homeCountry(in: catalog) }
+    /// The country the header chips name: the one picked in the scope switcher when the place lists it. Display only.
+    private var displayHome: String { settings.displayHome(for: place, in: catalog) }
 
     private var header: some View {
-        let countries = place.countryNames(in: catalog, home: home)
+        let countries = place.countryNames(in: catalog, home: displayHome)
         return VStack(alignment: .leading, spacing: 10) {
             Text(place.name).font(Theme.rounded(.largeTitle, weight: .heavy)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             FlowLayout(spacing: 8) {
-                if let region = place.displayRegion(home: home), region != countries { chip(region, color: Theme.ink) }
-                chip((place.primaryCountry(home: home).map(Flag.emoji) ?? "") + " " + countries, color: Theme.ink)
+                if let region = place.displayRegion(home: displayHome), region != countries { chip(region, color: Theme.ink) }
+                chip((place.primaryCountry(home: displayHome).map(Flag.emoji) ?? "") + " " + countries, color: Theme.ink)
                 chip(place.typeLabel, color: place.typeColor)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(([place.typeLabel] + [place.displayRegion(home: home)].compactMap { $0 } + [countries]).joined(separator: ", "))
+            .accessibilityLabel(([place.typeLabel] + [place.displayRegion(home: displayHome)].compactMap { $0 } + [countries]).joined(separator: ", "))
         }
     }
 

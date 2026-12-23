@@ -490,7 +490,7 @@ struct MarkedStamp: View {
     @State private var ring = false
 
     var body: some View {
-        let code = place.primaryCountry(home: settings.homeCountry(in: catalog)) ?? ""
+        let code = place.primaryCountry(home: settings.displayHome(for: place, in: catalog)) ?? ""
         let ink = PassportInk.forCountry(code)
         ZStack {
             if !reduceMotion {

@@ -14,6 +14,8 @@ This archive preserves locally available evidence for the artwork commissioned f
 - `missing-prompt-records.jsonl` — place/generic masters for which an exact prompt record was not recovered; their source evidence is retained.
 - `summary.json` — coverage counts and the current set of place/generic masters for which source records were not recovered.
 
+- `records/analyze-2026-12-21/generation.jsonl` — generation records for the worldwide editorial audit artwork queue, with exact prompts, source paths, SHA-256 for source/master, and transformations. See `support/analyze/art-production.json` and `art-progress.csv` for the production queue.
+
 ## Reading the evidence
 
 The SHA-256 in `assets.jsonl` is calculated from the actual project file. `identical_generation_outputs` identifies original generation files with exactly the same SHA-256. In a `generation-records.jsonl` entry, `hash_matches_record` and `byte_identical_source` indicate verification of a corresponding file hash; `asset_name_only` indicates a historical record associated by name or ID. A prompt in an art plan may be an intended prompt. The raw record provides its actual context, including generation, QC, revision or rejection status where recorded.

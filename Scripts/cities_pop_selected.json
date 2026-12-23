@@ -1,5 +1,5 @@
 {
- "comment": "Rule B (owner 2026-12-17): cities worldwide with population >= 300,000 and >= 20 sitelinks (Wikidata CC0, living, administrative areas by name excluded, English label required) that were not in the catalog. Frozen so rebuilds stay identical; the builder job `citiesPop` queries exactly these ids (cached) and adds NEW places as subtype city with tag regionalCities. Skipped (no English label): Q1508, Q1623, Q1636, Q1822, Q2193, Q4035, Q5217, Q17182, Q55741, Q63145, Q75933, Q75978, Q216847, Q239421, Q391221. Skipped (same name and country already in the catalog): Bremen Q1209, Phrae Q244652.",
+ "comment": "Rule B (owner 2026-12-17): cities worldwide with population >= 300,000 and >= 20 sitelinks (Wikidata CC0, living, administrative areas by name excluded, English label required) that were not in the catalog. Frozen so rebuilds stay identical; the builder job `citiesPop` queries exactly these ids (cached) and adds NEW places as subtype city with tag regionalCities. Skipped (no English label): Q1508, Q1623, Q1636, Q1822, Q2193, Q4035, Q5217, Q17182, Q55741, Q63145, Q75933, Q75978, Q216847, Q239421, Q391221. Skipped (same name and country already in the catalog): Bremen Q1209, Phrae Q244652. RULE B WIDENED 2026-12-20 (owner): population >= 200,000 and >= 10 sitelinks; 371 candidates added by rule plus two hand additions: Bradford Q2834810 (city-district item, the only Bradford item with a population, 537k) and Peterborough Q172438 (194k, an owner-approved EXCEPTION under the 200,000 threshold). Conservative selection: excluded suburbs/districts and inflated-population items: Bailundo Q1619845; Gregorio de Laferrere Q2484567; Merlo Q1017594; González Catán Q994917; José C. Paz Q2224587; Savar Q23958347; Sreepur Q4526627; Kaliakair Q20020658; Warnes Q973385; Cotia Q669305; Embu das Artes Q651860; Taboão da Serra Q841231; Águas Lindas de Goiás Q249830; Maracanaú Q1794732; Santa Luzia Q942235; Magé Q841218; Itaboraí Q841244; Itapevi Q955510; Maricá Q847037; Canton of Basel-Stadt Q12172; Divo Q1530295; Soubré Q1587131; Tabou Q24910870; Man Q1191011; Duékoué Q1268139; Bouaflé Q1588797; Bingerville Q863795; Altona Q1630; Durán Q1120810; Sinnuris Q5998871; Dairut Q951804; Shibin el-Qanater Q2663513; Letopolis Q1013648; Shorouk city Q12188944; Basyoun Q1072210; Menouf Q951268; Delmas Q997821; Saint-Marc Q132189; Bally Q601897; Bandel Q629006; Handwara Q720828; North Dum Dum Q36752; Baranagar Q712504; Ray Q636188; Temara Q1635606; Ait Melloul Q2384142; Parachinar Q1026627; Bhawana Q854934; Malakwal Q446394; Rufisque Q1019424; Merkezefendi Q16895027; Ortahisar Q16258125; Beykoz Q794351; Menemen Q2152404; Süleymanpaşa Q16897309; Kahama Q6346798; Kasulu Q15554012; Babylon Q1750870; Catia La Mar Q2725457; Santa Teresa del Tuy Q1390081; Randburg Q2296366; Centurion Q1054450. Russian cities carry RU only; no occupied-Ukraine place is in the list. Skipped earlier: no English label (21 items), no country (2), same name and country in the catalog (Columbus, Ji'an, Arlington, Talca, Augusta).",
  "places": [
   {
    "qid": "Q586",
@@ -1840,6 +1840,1494 @@
   {
    "qid": "Q25563103",
    "name": "Warangal"
+  },
+  {
+   "qid": "Q54108",
+   "name": "Bahía Blanca"
+  },
+  {
+   "qid": "Q828782",
+   "name": "Quilmes"
+  },
+  {
+   "qid": "Q23044",
+   "name": "San Rafael"
+  },
+  {
+   "qid": "Q221921",
+   "name": "Comodoro Rivadavia"
+  },
+  {
+   "qid": "Q983451",
+   "name": "Río Cuarto"
+  },
+  {
+   "qid": "Q187861",
+   "name": "Wollongong"
+  },
+  {
+   "qid": "Q1009253",
+   "name": "Ipswich"
+  },
+  {
+   "qid": "Q1006296",
+   "name": "Cumilla"
+  },
+  {
+   "qid": "Q897320",
+   "name": "Brahmanbaria"
+  },
+  {
+   "qid": "Q2561181",
+   "name": "Faridpur"
+  },
+  {
+   "qid": "Q1404724",
+   "name": "Feni"
+  },
+  {
+   "qid": "Q1897952",
+   "name": "Kushtia"
+  },
+  {
+   "qid": "Q2306321",
+   "name": "Tangail"
+  },
+  {
+   "qid": "Q4161769",
+   "name": "Dinajpur"
+  },
+  {
+   "qid": "Q1688300",
+   "name": "Jashore"
+  },
+  {
+   "qid": "Q1296",
+   "name": "Ghent"
+  },
+  {
+   "qid": "Q173849",
+   "name": "São José"
+  },
+  {
+   "qid": "Q509818",
+   "name": "Marabá"
+  },
+  {
+   "qid": "Q817227",
+   "name": "Juazeiro do Norte"
+  },
+  {
+   "qid": "Q694822",
+   "name": "Gravataí"
+  },
+  {
+   "qid": "Q202316",
+   "name": "Foz do Iguaçu"
+  },
+  {
+   "qid": "Q740833",
+   "name": "Santa Maria"
+  },
+  {
+   "qid": "Q276176",
+   "name": "Volta Redonda"
+  },
+  {
+   "qid": "Q189043",
+   "name": "Petrópolis"
+  },
+  {
+   "qid": "Q504755",
+   "name": "Imperatriz"
+  },
+  {
+   "qid": "Q462218",
+   "name": "Governador Valadares"
+  },
+  {
+   "qid": "Q942135",
+   "name": "Sumaré"
+  },
+  {
+   "qid": "Q694845",
+   "name": "Mossoró"
+  },
+  {
+   "qid": "Q842713",
+   "name": "Itajaí"
+  },
+  {
+   "qid": "Q651874",
+   "name": "Dourados"
+  },
+  {
+   "qid": "Q983714",
+   "name": "Rondonópolis"
+  },
+  {
+   "qid": "Q732905",
+   "name": "Viamão"
+  },
+  {
+   "qid": "Q616650",
+   "name": "Indaiatuba"
+  },
+  {
+   "qid": "Q753044",
+   "name": "Juazeiro"
+  },
+  {
+   "qid": "Q194338",
+   "name": "São Carlos"
+  },
+  {
+   "qid": "Q626247",
+   "name": "Araraquara"
+  },
+  {
+   "qid": "Q973513",
+   "name": "Palhoça"
+  },
+  {
+   "qid": "Q986261",
+   "name": "Parnamirim"
+  },
+  {
+   "qid": "Q926688",
+   "name": "Colombo"
+  },
+  {
+   "qid": "Q952617",
+   "name": "Hortolândia"
+  },
+  {
+   "qid": "Q467421",
+   "name": "Americana"
+  },
+  {
+   "qid": "Q473250",
+   "name": "Macaé"
+  },
+  {
+   "qid": "Q1006367",
+   "name": "São José de Ribamar"
+  },
+  {
+   "qid": "Q841226",
+   "name": "Sete Lagoas"
+  },
+  {
+   "qid": "Q737660",
+   "name": "Marília"
+  },
+  {
+   "qid": "Q688275",
+   "name": "São Leopoldo"
+  },
+  {
+   "qid": "Q655363",
+   "name": "Jacareí"
+  },
+  {
+   "qid": "Q735025",
+   "name": "Cabo Frio"
+  },
+  {
+   "qid": "Q321331",
+   "name": "Novo Hamburgo"
+  },
+  {
+   "qid": "Q626175",
+   "name": "Arapiraca"
+  },
+  {
+   "qid": "Q926606",
+   "name": "Divinópolis"
+  },
+  {
+   "qid": "Q318314",
+   "name": "Ipatinga"
+  },
+  {
+   "qid": "Q942064",
+   "name": "Rio Verde"
+  },
+  {
+   "qid": "Q525618",
+   "name": "Presidente Prudente"
+  },
+  {
+   "qid": "Q817387",
+   "name": "Chapecó"
+  },
+  {
+   "qid": "Q180192",
+   "name": "Sinop"
+  },
+  {
+   "qid": "Q373705",
+   "name": "Ilhéus"
+  },
+  {
+   "qid": "Q956017",
+   "name": "Luziânia"
+  },
+  {
+   "qid": "Q905164",
+   "name": "Lauro de Freitas"
+  },
+  {
+   "qid": "Q1637538",
+   "name": "Cabo de Santo Agostinho"
+  },
+  {
+   "qid": "Q525647",
+   "name": "Passo Fundo"
+  },
+  {
+   "qid": "Q1439157",
+   "name": "Criciúma"
+  },
+  {
+   "qid": "Q984581",
+   "name": "Castanhal"
+  },
+  {
+   "qid": "Q626835",
+   "name": "Araçatuba"
+  },
+  {
+   "qid": "Q468563",
+   "name": "Nova Friburgo"
+  },
+  {
+   "qid": "Q1815899",
+   "name": "Sobral"
+  },
+  {
+   "qid": "Q291277",
+   "name": "Rio Claro"
+  },
+  {
+   "qid": "Q207294",
+   "name": "Babruysk"
+  },
+  {
+   "qid": "Q141844",
+   "name": "Gatineau"
+  },
+  {
+   "qid": "Q10566",
+   "name": "Saskatoon"
+  },
+  {
+   "qid": "Q200166",
+   "name": "Kitchener"
+  },
+  {
+   "qid": "Q244025",
+   "name": "Burnaby"
+  },
+  {
+   "qid": "Q182625",
+   "name": "Windsor"
+  },
+  {
+   "qid": "Q424984",
+   "name": "Oakville"
+  },
+  {
+   "qid": "Q236837",
+   "name": "Richmond"
+  },
+  {
+   "qid": "Q52998",
+   "name": "Richmond Hill"
+  },
+  {
+   "qid": "Q923687",
+   "name": "Uvira"
+  },
+  {
+   "qid": "Q817269",
+   "name": "Beni"
+  },
+  {
+   "qid": "Q518785",
+   "name": "Butembo"
+  },
+  {
+   "qid": "Q41997",
+   "name": "Talcahuano"
+  },
+  {
+   "qid": "Q3871",
+   "name": "Coquimbo"
+  },
+  {
+   "qid": "Q1355911",
+   "name": "Ruili"
+  },
+  {
+   "qid": "Q989606",
+   "name": "Tumxuk"
+  },
+  {
+   "qid": "Q890671",
+   "name": "Manzhouli"
+  },
+  {
+   "qid": "Q128674",
+   "name": "Hunchun"
+  },
+  {
+   "qid": "Q1012465",
+   "name": "Nyingchi"
+  },
+  {
+   "qid": "Q858250",
+   "name": "Golmud"
+  },
+  {
+   "qid": "Q2758",
+   "name": "Mönchengladbach"
+  },
+  {
+   "qid": "Q2765",
+   "name": "Gelsenkirchen"
+  },
+  {
+   "qid": "Q1017",
+   "name": "Aachen"
+  },
+  {
+   "qid": "Q2773",
+   "name": "Brunswick"
+  },
+  {
+   "qid": "Q2795",
+   "name": "Chemnitz"
+  },
+  {
+   "qid": "Q2833",
+   "name": "Freiburg im Breisgau"
+  },
+  {
+   "qid": "Q2805",
+   "name": "Krefeld"
+  },
+  {
+   "qid": "Q2814",
+   "name": "Halle (Saale)"
+  },
+  {
+   "qid": "Q2843",
+   "name": "Lübeck"
+  },
+  {
+   "qid": "Q2838",
+   "name": "Oberhausen"
+  },
+  {
+   "qid": "Q2861",
+   "name": "Rostock"
+  },
+  {
+   "qid": "Q25319",
+   "name": "Aarhus"
+  },
+  {
+   "qid": "Q990738",
+   "name": "Manta"
+  },
+  {
+   "qid": "Q393498",
+   "name": "Mallawi"
+  },
+  {
+   "qid": "Q15470",
+   "name": "L'Hospitalet de Llobregat"
+  },
+  {
+   "qid": "Q13939",
+   "name": "Terrassa"
+  },
+  {
+   "qid": "Q15468",
+   "name": "Badalona"
+  },
+  {
+   "qid": "Q12258",
+   "name": "Sabadell"
+  },
+  {
+   "qid": "Q187826",
+   "name": "Móstoles"
+  },
+  {
+   "qid": "Q193486",
+   "name": "Dire Dawa"
+  },
+  {
+   "qid": "Q740499",
+   "name": "Bishoftu"
+  },
+  {
+   "qid": "Q127623",
+   "name": "Vantaa"
+  },
+  {
+   "qid": "Q2834810",
+   "name": "Bradford"
+  },
+  {
+   "qid": "Q41262",
+   "name": "Nottingham"
+  },
+  {
+   "qid": "Q184579",
+   "name": "Bolton"
+  },
+  {
+   "qid": "Q188304",
+   "name": "Sunderland"
+  },
+  {
+   "qid": "Q1022488",
+   "name": "Brighton and Hove"
+  },
+  {
+   "qid": "Q79848",
+   "name": "Southampton"
+  },
+  {
+   "qid": "Q43382",
+   "name": "Plymouth"
+  },
+  {
+   "qid": "Q204234",
+   "name": "Milton Keynes"
+  },
+  {
+   "qid": "Q128147",
+   "name": "Kingston upon Hull"
+  },
+  {
+   "qid": "Q134902",
+   "name": "Stoke-on-Trent"
+  },
+  {
+   "qid": "Q43475",
+   "name": "Derby"
+  },
+  {
+   "qid": "Q126269",
+   "name": "Wolverhampton"
+  },
+  {
+   "qid": "Q72259",
+   "name": "Portsmouth"
+  },
+  {
+   "qid": "Q23051",
+   "name": "Swansea"
+  },
+  {
+   "qid": "Q192240",
+   "name": "Northampton"
+  },
+  {
+   "qid": "Q203889",
+   "name": "Luton"
+  },
+  {
+   "qid": "Q397343",
+   "name": "Solihull"
+  },
+  {
+   "qid": "Q36405",
+   "name": "Aberdeen"
+  },
+  {
+   "qid": "Q25475",
+   "name": "Batumi"
+  },
+  {
+   "qid": "Q740687",
+   "name": "Guéckédougou"
+  },
+  {
+   "qid": "Q1723411",
+   "name": "Kamsar"
+  },
+  {
+   "qid": "Q11026",
+   "name": "Pekalongan"
+  },
+  {
+   "qid": "Q5979",
+   "name": "Pematangsiantar"
+  },
+  {
+   "qid": "Q11027",
+   "name": "Tegal"
+  },
+  {
+   "qid": "Q5954",
+   "name": "Binjai"
+  },
+  {
+   "qid": "Q7782",
+   "name": "Dumai"
+  },
+  {
+   "qid": "Q11443",
+   "name": "Kediri"
+  },
+  {
+   "qid": "Q650908",
+   "name": "Purwokerto"
+  },
+  {
+   "qid": "Q14169",
+   "name": "Singkawang"
+  },
+  {
+   "qid": "Q5974",
+   "name": "Padangsidimpuan"
+  },
+  {
+   "qid": "Q11450",
+   "name": "Probolinggo"
+  },
+  {
+   "qid": "Q15845",
+   "name": "Bitung"
+  },
+  {
+   "qid": "Q8129",
+   "name": "Lubuk Linggau"
+  },
+  {
+   "qid": "Q10391",
+   "name": "Banjar"
+  },
+  {
+   "qid": "Q14501",
+   "name": "Tarakan"
+  },
+  {
+   "qid": "Q36647",
+   "name": "Cork"
+  },
+  {
+   "qid": "Q201051",
+   "name": "Rishon LeZion"
+  },
+  {
+   "qid": "Q190828",
+   "name": "Petah Tikva"
+  },
+  {
+   "qid": "Q171639",
+   "name": "Ashdod"
+  },
+  {
+   "qid": "Q192225",
+   "name": "Netanya"
+  },
+  {
+   "qid": "Q119219",
+   "name": "Pimpri-Chinchwad"
+  },
+  {
+   "qid": "Q5087",
+   "name": "Siliguri"
+  },
+  {
+   "qid": "Q4549",
+   "name": "Farrukhabad"
+  },
+  {
+   "qid": "Q16039783",
+   "name": "Karimnagar"
+  },
+  {
+   "qid": "Q583818",
+   "name": "Ichalkaranji"
+  },
+  {
+   "qid": "Q1436816",
+   "name": "Tirupati"
+  },
+  {
+   "qid": "Q709319",
+   "name": "Bathinda"
+  },
+  {
+   "qid": "Q30771",
+   "name": "Jalna"
+  },
+  {
+   "qid": "Q58794",
+   "name": "Satna"
+  },
+  {
+   "qid": "Q685315",
+   "name": "Barasat"
+  },
+  {
+   "qid": "Q652376",
+   "name": "Ratlam"
+  },
+  {
+   "qid": "Q956602",
+   "name": "Durg"
+  },
+  {
+   "qid": "Q760144",
+   "name": "Ananthapuram"
+  },
+  {
+   "qid": "Q61394",
+   "name": "Latur"
+  },
+  {
+   "qid": "Q588587",
+   "name": "Arrah"
+  },
+  {
+   "qid": "Q2341892",
+   "name": "Narnaul"
+  },
+  {
+   "qid": "Q1920249",
+   "name": "Ongole"
+  },
+  {
+   "qid": "Q559834",
+   "name": "Bharatpur"
+  },
+  {
+   "qid": "Q598985",
+   "name": "Begusarai"
+  },
+  {
+   "qid": "Q490883",
+   "name": "Sri Ganganagar"
+  },
+  {
+   "qid": "Q1780338",
+   "name": "Ramagundam"
+  },
+  {
+   "qid": "Q2318927",
+   "name": "Uluberia"
+  },
+  {
+   "qid": "Q6634626",
+   "name": "Pali"
+  },
+  {
+   "qid": "Q3619248",
+   "name": "Vizianagaram"
+  },
+  {
+   "qid": "Q219039",
+   "name": "Nadiad"
+  },
+  {
+   "qid": "Q41496",
+   "name": "Thanjavur"
+  },
+  {
+   "qid": "Q172581",
+   "name": "Katni"
+  },
+  {
+   "qid": "Q247248",
+   "name": "Sambhal"
+  },
+  {
+   "qid": "Q68593",
+   "name": "Naihati"
+  },
+  {
+   "qid": "Q36796",
+   "name": "Munger"
+  },
+  {
+   "qid": "Q588477",
+   "name": "Kharagpur"
+  },
+  {
+   "qid": "Q853945",
+   "name": "Dindigul"
+  },
+  {
+   "qid": "Q1525057",
+   "name": "Malda"
+  },
+  {
+   "qid": "Q1003496",
+   "name": "Eluru"
+  },
+  {
+   "qid": "Q1192453",
+   "name": "Deoghar"
+  },
+  {
+   "qid": "Q207799",
+   "name": "Puri"
+  },
+  {
+   "qid": "Q12460009",
+   "name": "Haldia"
+  },
+  {
+   "qid": "Q191170",
+   "name": "Fallujah"
+  },
+  {
+   "qid": "Q167800",
+   "name": "Zakho"
+  },
+  {
+   "qid": "Q605142",
+   "name": "Dezful"
+  },
+  {
+   "qid": "Q131350",
+   "name": "Nishapur"
+  },
+  {
+   "qid": "Q605157",
+   "name": "Babol"
+  },
+  {
+   "qid": "Q720001",
+   "name": "Khomeyni Shahr"
+  },
+  {
+   "qid": "Q765553",
+   "name": "Sabzevar"
+  },
+  {
+   "qid": "Q371112",
+   "name": "Andimeshk"
+  },
+  {
+   "qid": "Q331078",
+   "name": "Amol"
+  },
+  {
+   "qid": "Q721198",
+   "name": "Najafabad"
+  },
+  {
+   "qid": "Q605454",
+   "name": "Borujerd"
+  },
+  {
+   "qid": "Q63049",
+   "name": "Abadan"
+  },
+  {
+   "qid": "Q720937",
+   "name": "Qaem Shahr"
+  },
+  {
+   "qid": "Q617",
+   "name": "Padua"
+  },
+  {
+   "qid": "Q31594",
+   "name": "Ar Ramtha"
+  },
+  {
+   "qid": "Q26406",
+   "name": "Akashi"
+  },
+  {
+   "qid": "Q200077",
+   "name": "Morioka"
+  },
+  {
+   "qid": "Q207881",
+   "name": "Ichihara"
+  },
+  {
+   "qid": "Q540312",
+   "name": "Nagaoka"
+  },
+  {
+   "qid": "Q490872",
+   "name": "Yao"
+  },
+  {
+   "qid": "Q208818",
+   "name": "Fuchū"
+  },
+  {
+   "qid": "Q750569",
+   "name": "Kakogawa"
+  },
+  {
+   "qid": "Q502199",
+   "name": "Hiratsuka"
+  },
+  {
+   "qid": "Q203308",
+   "name": "Shimonoseki"
+  },
+  {
+   "qid": "Q26418",
+   "name": "Hakodate"
+  },
+  {
+   "qid": "Q734442",
+   "name": "Sōka-shi"
+  },
+  {
+   "qid": "Q205526",
+   "name": "Yamagata"
+  },
+  {
+   "qid": "Q273863",
+   "name": "Tsukuba"
+  },
+  {
+   "qid": "Q328613",
+   "name": "Fuji"
+  },
+  {
+   "qid": "Q328000",
+   "name": "Sasebo"
+  },
+  {
+   "qid": "Q633911",
+   "name": "Chigasaki"
+  },
+  {
+   "qid": "Q210667",
+   "name": "Chōfu"
+  },
+  {
+   "qid": "Q386697",
+   "name": "Yamato"
+  },
+  {
+   "qid": "Q213324",
+   "name": "Matsumoto"
+  },
+  {
+   "qid": "Q376023",
+   "name": "Kasukabe"
+  },
+  {
+   "qid": "Q389633",
+   "name": "Neyagawa"
+  },
+  {
+   "qid": "Q163888",
+   "name": "Ageo"
+  },
+  {
+   "qid": "Q389711",
+   "name": "Atsugi"
+  },
+  {
+   "qid": "Q386179",
+   "name": "Ōta-shi"
+  },
+  {
+   "qid": "Q191914",
+   "name": "Hachinohe"
+  },
+  {
+   "qid": "Q223439",
+   "name": "Kure"
+  },
+  {
+   "qid": "Q328596",
+   "name": "Isesaki"
+  },
+  {
+   "qid": "Q242882",
+   "name": "Nishitōkyō-shi"
+  },
+  {
+   "qid": "Q328651",
+   "name": "Yachiyo"
+  },
+  {
+   "qid": "Q328625",
+   "name": "Nagareyama"
+  },
+  {
+   "qid": "Q196236",
+   "name": "Anju"
+  },
+  {
+   "qid": "Q715931",
+   "name": "Tokchon"
+  },
+  {
+   "qid": "Q714873",
+   "name": "Kimchaek"
+  },
+  {
+   "qid": "Q42123",
+   "name": "Yangsan"
+  },
+  {
+   "qid": "Q42124",
+   "name": "Yangju"
+  },
+  {
+   "qid": "Q42066",
+   "name": "Gwangmyeong"
+  },
+  {
+   "qid": "Q42074",
+   "name": "Gunsan"
+  },
+  {
+   "qid": "Q42125",
+   "name": "Yeosu"
+  },
+  {
+   "qid": "Q42137",
+   "name": "Iksan"
+  },
+  {
+   "qid": "Q42075",
+   "name": "Gunpo"
+  },
+  {
+   "qid": "Q42059",
+   "name": "Gyeongsan"
+  },
+  {
+   "qid": "Q42057",
+   "name": "Geoje"
+  },
+  {
+   "qid": "Q42097",
+   "name": "Gyeongju"
+  },
+  {
+   "qid": "Q42129",
+   "name": "Osan"
+  },
+  {
+   "qid": "Q42120",
+   "name": "Anyang"
+  },
+  {
+   "qid": "Q42094",
+   "name": "Mokpo"
+  },
+  {
+   "qid": "Q31094",
+   "name": "Chungju"
+  },
+  {
+   "qid": "Q42136",
+   "name": "Icheon"
+  },
+  {
+   "qid": "Q42056",
+   "name": "Gangneung"
+  },
+  {
+   "qid": "Q219583",
+   "name": "El Jadida"
+  },
+  {
+   "qid": "Q1018163",
+   "name": "Myeik"
+  },
+  {
+   "qid": "Q1360304",
+   "name": "Monywa"
+  },
+  {
+   "qid": "Q990001",
+   "name": "Heroica Nogales"
+  },
+  {
+   "qid": "Q853258",
+   "name": "Puerto Vallarta"
+  },
+  {
+   "qid": "Q988225",
+   "name": "Tapachula de Córdova y Ordóñez"
+  },
+  {
+   "qid": "Q145865",
+   "name": "Zamora de Hidalgo"
+  },
+  {
+   "qid": "Q989492",
+   "name": "Córdoba"
+  },
+  {
+   "qid": "Q1020776",
+   "name": "Cabo San Lucas"
+  },
+  {
+   "qid": "Q1048700",
+   "name": "Sibu"
+  },
+  {
+   "qid": "Q986803",
+   "name": "Miri"
+  },
+  {
+   "qid": "Q990080",
+   "name": "Nacala"
+  },
+  {
+   "qid": "Q763595",
+   "name": "Ilesa"
+  },
+  {
+   "qid": "Q9832",
+   "name": "Eindhoven"
+  },
+  {
+   "qid": "Q26430",
+   "name": "Tilburg"
+  },
+  {
+   "qid": "Q83178",
+   "name": "Almere"
+  },
+  {
+   "qid": "Q696074",
+   "name": "Juliaca"
+  },
+  {
+   "qid": "Q927933",
+   "name": "Tarapoto"
+  },
+  {
+   "qid": "Q56759",
+   "name": "Olongapo"
+  },
+  {
+   "qid": "Q316500",
+   "name": "Talisay"
+  },
+  {
+   "qid": "Q17179",
+   "name": "Navotas"
+  },
+  {
+   "qid": "Q1014782",
+   "name": "Ormoc"
+  },
+  {
+   "qid": "Q2187",
+   "name": "Meycauayan"
+  },
+  {
+   "qid": "Q2158",
+   "name": "Valencia"
+  },
+  {
+   "qid": "Q967367",
+   "name": "Panabo"
+  },
+  {
+   "qid": "Q1026445",
+   "name": "Kabankalan"
+  },
+  {
+   "qid": "Q1730",
+   "name": "Tanauan"
+  },
+  {
+   "qid": "Q316527",
+   "name": "Toledo"
+  },
+  {
+   "qid": "Q1251473",
+   "name": "Chakwal"
+  },
+  {
+   "qid": "Q1253395",
+   "name": "Khanewal"
+  },
+  {
+   "qid": "Q31356",
+   "name": "Mingora"
+  },
+  {
+   "qid": "Q2977093",
+   "name": "Turbat"
+  },
+  {
+   "qid": "Q1017637",
+   "name": "Nawabshah"
+  },
+  {
+   "qid": "Q2657702",
+   "name": "Kotri"
+  },
+  {
+   "qid": "Q1020490",
+   "name": "Mirpur Khas"
+  },
+  {
+   "qid": "Q968211",
+   "name": "Okara"
+  },
+  {
+   "qid": "Q1252806",
+   "name": "Mandi Bahauddin"
+  },
+  {
+   "qid": "Q1249801",
+   "name": "Pakpattan"
+  },
+  {
+   "qid": "Q27212",
+   "name": "Thatta"
+  },
+  {
+   "qid": "Q1017696",
+   "name": "Jacobabad"
+  },
+  {
+   "qid": "Q1250083",
+   "name": "Burewala"
+  },
+  {
+   "qid": "Q385",
+   "name": "Gdynia"
+  },
+  {
+   "qid": "Q104740",
+   "name": "Radom"
+  },
+  {
+   "qid": "Q938739",
+   "name": "San Lorenzo"
+  },
+  {
+   "qid": "Q172637",
+   "name": "Nizhnevartovsk"
+  },
+  {
+   "qid": "Q23185",
+   "name": "Mytishchi"
+  },
+  {
+   "qid": "Q196489",
+   "name": "Sterlitamak"
+  },
+  {
+   "qid": "Q15760",
+   "name": "Novorossiysk"
+  },
+  {
+   "qid": "Q172657",
+   "name": "Nizhnekamsk"
+  },
+  {
+   "qid": "Q170513",
+   "name": "Taganrog"
+  },
+  {
+   "qid": "Q198748",
+   "name": "Engels"
+  },
+  {
+   "qid": "Q198206",
+   "name": "Shakhty"
+  },
+  {
+   "qid": "Q196486",
+   "name": "Stary Oskol"
+  },
+  {
+   "qid": "Q27136",
+   "name": "Hofuf"
+  },
+  {
+   "qid": "Q466027",
+   "name": "Yanbu"
+  },
+  {
+   "qid": "Q16123684",
+   "name": "Al-Kharj"
+  },
+  {
+   "qid": "Q27138",
+   "name": "Unaizah"
+  },
+  {
+   "qid": "Q311266",
+   "name": "Khobar"
+  },
+  {
+   "qid": "Q1019431",
+   "name": "M'Bour"
+  },
+  {
+   "qid": "Q657428",
+   "name": "Merca"
+  },
+  {
+   "qid": "Q214655",
+   "name": "Çorlu"
+  },
+  {
+   "qid": "Q343973",
+   "name": "İnegöl"
+  },
+  {
+   "qid": "Q693929",
+   "name": "Kızıltepe"
+  },
+  {
+   "qid": "Q216897",
+   "name": "Siverek"
+  },
+  {
+   "qid": "Q174341",
+   "name": "İskenderun"
+  },
+  {
+   "qid": "Q272800",
+   "name": "Çerkezköy"
+  },
+  {
+   "qid": "Q249995",
+   "name": "Chiayi City"
+  },
+  {
+   "qid": "Q956659",
+   "name": "Masaka"
+  },
+  {
+   "qid": "Q501709",
+   "name": "Jinja"
+  },
+  {
+   "qid": "Q1015699",
+   "name": "Lira"
+  },
+  {
+   "qid": "Q26339",
+   "name": "Jersey City"
+  },
+  {
+   "qid": "Q39450",
+   "name": "Anchorage"
+  },
+  {
+   "qid": "Q51689",
+   "name": "Plano"
+  },
+  {
+   "qid": "Q49272",
+   "name": "Chandler"
+  },
+  {
+   "qid": "Q49270",
+   "name": "Chula Vista"
+  },
+  {
+   "qid": "Q49239",
+   "name": "Toledo"
+  },
+  {
+   "qid": "Q51684",
+   "name": "Gilbert"
+  },
+  {
+   "qid": "Q49268",
+   "name": "Fort Wayne"
+  },
+  {
+   "qid": "Q143782",
+   "name": "North Las Vegas"
+  },
+  {
+   "qid": "Q49236",
+   "name": "St. Petersburg"
+  },
+  {
+   "qid": "Q49227",
+   "name": "Winston-Salem"
+  },
+  {
+   "qid": "Q49273",
+   "name": "Lubbock"
+  },
+  {
+   "qid": "Q51690",
+   "name": "Irving"
+  },
+  {
+   "qid": "Q16868",
+   "name": "Laredo"
+  },
+  {
+   "qid": "Q49222",
+   "name": "Chesapeake"
+  },
+  {
+   "qid": "Q51682",
+   "name": "Glendale"
+  },
+  {
+   "qid": "Q43668",
+   "name": "Louisville"
+  },
+  {
+   "qid": "Q49274",
+   "name": "Garland"
+  },
+  {
+   "qid": "Q49221",
+   "name": "Scottsdale"
+  },
+  {
+   "qid": "Q49231",
+   "name": "Norfolk"
+  },
+  {
+   "qid": "Q49220",
+   "name": "Fremont"
+  },
+  {
+   "qid": "Q187805",
+   "name": "Spokane"
+  },
+  {
+   "qid": "Q491132",
+   "name": "Santa Clarita"
+  },
+  {
+   "qid": "Q49276",
+   "name": "Hialeah"
+  },
+  {
+   "qid": "Q486168",
+   "name": "San Bernardino"
+  },
+  {
+   "qid": "Q199797",
+   "name": "Tacoma"
+  },
+  {
+   "qid": "Q204561",
+   "name": "Modesto"
+  },
+  {
+   "qid": "Q79860",
+   "name": "Huntsville"
+  },
+  {
+   "qid": "Q128114",
+   "name": "Yonkers"
+  },
+  {
+   "qid": "Q331104",
+   "name": "Fayetteville"
+  },
+  {
+   "qid": "Q494720",
+   "name": "Moreno Valley"
+  },
+  {
+   "qid": "Q491128",
+   "name": "Fontana"
+  },
+  {
+   "qid": "Q49179",
+   "name": "Worcester"
+  },
+  {
+   "qid": "Q667749",
+   "name": "Port St. Lucie"
+  },
+  {
+   "qid": "Q209338",
+   "name": "Oxnard"
+  },
+  {
+   "qid": "Q79867",
+   "name": "Birmingham"
+  },
+  {
+   "qid": "Q128269",
+   "name": "Frisco"
+  },
+  {
+   "qid": "Q51691",
+   "name": "Amarillo"
+  },
+  {
+   "qid": "Q489890",
+   "name": "Qoʻqon"
+  },
+  {
+   "qid": "Q261076",
+   "name": "Margilan"
+  },
+  {
+   "qid": "Q1020279",
+   "name": "Punto Fijo"
+  },
+  {
+   "qid": "Q997084",
+   "name": "Turmero"
+  },
+  {
+   "qid": "Q1010367",
+   "name": "Valera"
+  },
+  {
+   "qid": "Q770309",
+   "name": "Cúa"
+  },
+  {
+   "qid": "Q590133",
+   "name": "La Victoria"
+  },
+  {
+   "qid": "Q1020297",
+   "name": "El Tigre"
+  },
+  {
+   "qid": "Q995695",
+   "name": "Puerto Cabello"
+  },
+  {
+   "qid": "Q996478",
+   "name": "Guarenas"
+  },
+  {
+   "qid": "Q1552562",
+   "name": "Guacara"
+  },
+  {
+   "qid": "Q125905",
+   "name": "Kimberley"
+  },
+  {
+   "qid": "Q431533",
+   "name": "Chingola"
+  },
+  {
+   "qid": "Q172438",
+   "name": "Peterborough"
   }
  ]
 }

@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/fieldpatch/supporter.png",
+  "master_sha256": "b73e721b01302a9c435f7d59f2b63c3912510aba43662fa48376986a575847ec",
+  "source": "/tmp/roampass-badge-export-20261221/old/fieldpatch/supporter.png",
+  "source_sha256": "59e348c0dd0139e3e5001bfb786a1eeb930d4d47b419297713af6e34bd75d2be",
+  "prior_master_archive": "Art/provenance/originals/59e348c0dd0139e3e5001bfb786a1eeb930d4d47b419297713af6e34bd75d2be.png",
+  "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #63558B, warm ivory accents with muted contrasting embroidery. Motif: large warm cream heart with a small winding trail silhouette through its lower half. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #63558B, warm ivory accents with muted contrasting embroidery. Motif: large warm cream heart with a small winding trail silhouette through its lower half. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/manifest.json",
+      "record_index": 1373,
+      "recorded_hashes": {
+        "master_sha256": "59e348c0dd0139e3e5001bfb786a1eeb930d4d47b419297713af6e34bd75d2be",
+        "source_sha256": "be713f8dd1c4bdc44eda7e19b657117ee5116ab7705957de22869cd2addb51c2"
+      },
+      "source_hashes": {
+        "generated_images/exec-6785766c-9c75-486c-865e-092b6d7b099c.png": "be713f8dd1c4bdc44eda7e19b657117ee5116ab7705957de22869cd2addb51c2"
+      },
+      "source_paths": [
+        "generated_images/exec-6785766c-9c75-486c-865e-092b6d7b099c.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #63558B, warm ivory accents with muted contrasting embroidery. Motif: large warm cream heart with a small winding trail silhouette through its lower half. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/supporter.json",
+      "record_index": 1521,
+      "recorded_hashes": {
+        "master_sha256": "59e348c0dd0139e3e5001bfb786a1eeb930d4d47b419297713af6e34bd75d2be",
+        "source_sha256": "be713f8dd1c4bdc44eda7e19b657117ee5116ab7705957de22869cd2addb51c2"
+      },
+      "source_hashes": {
+        "generated_images/exec-6785766c-9c75-486c-865e-092b6d7b099c.png": "be713f8dd1c4bdc44eda7e19b657117ee5116ab7705957de22869cd2addb51c2"
+      },
+      "source_paths": [
+        "generated_images/exec-6785766c-9c75-486c-865e-092b6d7b099c.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/fieldpatch/supporter.png",
+    "sha256": "59e348c0dd0139e3e5001bfb786a1eeb930d4d47b419297713af6e34bd75d2be",
+    "bytes": 562703,
+    "opaque_bbox": [
+      7,
+      11,
+      528,
+      529
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      9,
+      532,
+      532
+    ],
+    "center_offset": [
+      -2.0,
+      0.5
+    ],
+    "shift": [
+      2,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  },
+  "after": {
+    "path": "Art/badges/fieldpatch/supporter.png",
+    "sha256": "b73e721b01302a9c435f7d59f2b63c3912510aba43662fa48376986a575847ec",
+    "bytes": 547645,
+    "opaque_bbox": [
+      9,
+      11,
+      530,
+      529
+    ],
+    "nonzero_alpha_bbox": [
+      2,
+      9,
+      534,
+      532
+    ],
+    "center_offset": [
+      0.0,
+      0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

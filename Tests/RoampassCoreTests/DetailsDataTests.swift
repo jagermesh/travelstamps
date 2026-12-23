@@ -56,10 +56,10 @@ struct DetailsDataTests {
 
     // MARK: coverage thresholds
 
-    /// 21,318 records (+6 Ukrainian cities: Mariupol, Horlivka, Kamianske, Kremenchuk, Bila Tserkva, Kerch; 21,312 with the 460 big cities; 20,852 with the three Richmond museums; 20,562 before the museum batch; 20,508 after the duplicate cleanup; 95 places still have no record).
+    /// 22,513 records after audit phase 3 (22,468 after phase 2); 21,752 after phase 1; retired and aliased places carry no record.
     @Test func theDetailsDatabaseHasTheExpectedRecordCount() throws {
         let n = try Self.records().count
-        #expect(n == 21_318, "records = \(n)")
+        #expect(n == 22_513, "records = \(n)")
     }
 
     /// The four owner landmarks (Chichen Itza, Persepolis, Teotihuacan, Hagia Sophia) each have Wikidata (CC0 1.0) and Wikipedia

@@ -19,6 +19,8 @@ def validate(entries, prev_places):
     for q, e in entries.items():
         if "subtype" in e and e["subtype"] not in known:
             bad.append(f"{q}: unknown subtype {e['subtype']!r}")
+        if "kind" in e and e["kind"] not in ("national", "regional", "protected", "landmark"):
+            bad.append(f"{q}: unknown kind {e['kind']!r}")
         for t in e.get("interests", []):
             if t not in bc.INTEREST_ORDER:
                 bad.append(f"{q}: unknown interest {t!r}")
@@ -28,6 +30,14 @@ def validate(entries, prev_places):
 
 def collect(refresh, prev_places):
     entries = {e["qid"]: e for e in json.load(open(DATA, encoding="utf-8"))["places"]}
+    import serial_parts   # frozen parts of the serial multi-country nominations (owner 2026-12-20): new places get the series subtype and the `unesco` tag
+    for e in serial_parts.entries():
+        entries.setdefault(e["qid"], e)
+    for name in ("audit_selected.json", "audit_protected_selected.json", "audit3_selected.json"):   # external audit phase 2 and its protected-area job (Scripts/audit_resolve.py), frozen
+        audit = os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
+        if os.path.exists(audit):
+            for e in json.load(open(audit, encoding="utf-8"))["places"]:
+                entries.setdefault(e["qid"], e)
     validate(entries, prev_places)
     ENTRIES.update(entries)
     ids = sorted(entries, key=lambda q: int(q[1:]))

@@ -1,0 +1,140 @@
+{
+  "snapshot_sha256": "1e38d029fd5f5b6134cd3f1d7ce9f49961778c0601e6e32396cc1c21dbc78f42",
+  "active_places": 22531,
+  "total_records": 22549,
+  "retired": 18,
+  "featured": 8440,
+  "countries": 216,
+  "named_master_active": 3996,
+  "named_bundle_active": 3968,
+  "featured_named_master": 3970,
+  "featured_named_bundle": 3967,
+  "prior_actions": {
+    "missing": {
+      "unresolved": 1516,
+      "verify_component": 54,
+      "in_catalog_selected": 689,
+      "selected_not_bundled": 34
+    },
+    "promote": {
+      "featured": 403,
+      "still_unfeatured": 367
+    },
+    "demote": {
+      "unfeatured": 12,
+      "retired": 1,
+      "still_featured": 5,
+      "merged": 1
+    },
+    "art": {
+      "master_and_bundle": 670
+    },
+    "data_issues": {
+      "manual_review": 217,
+      "subtype_changed_review": 5,
+      "merged": 1,
+      "country_changed": 2,
+      "retired": 2
+    }
+  },
+  "drafts": {
+    "catalog_match_not_confirmed": 52,
+    "linked_exact": 28
+  },
+  "selected_ids": {
+    "by_file": {
+      "audit_selected.json / True": 689,
+      "audit_protected_selected.json / False": 34
+    },
+    "active_featured": 82,
+    "active_unfeatured": 607
+  },
+  "art_packaging_issues": {
+    "missing": 28
+  },
+  "countries_zero_featured": [
+    "IM"
+  ],
+  "countries_le_10": 49,
+  "countries_le_5": 22,
+  "countries_zero_named_master": [
+    "NU"
+  ],
+  "countries_one_or_fewer_featured": 13,
+  "category_totals": {
+    "city": 4761,
+    "capital": 203,
+    "tower": 80,
+    "bridge": 143,
+    "landmark": 689,
+    "lake": 548,
+    "national_park": 3293,
+    "museum": 1035,
+    "mountain": 270,
+    "nature_reserve": 408,
+    "airport": 243,
+    "cathedral": 144,
+    "nature_park": 1414,
+    "sacred_site": 186,
+    "historic_town": 243,
+    "castle": 235,
+    "temple": 99,
+    "monument": 270,
+    "archaeological_site": 442,
+    "world_heritage": 156,
+    "beach": 330,
+    "industrial_heritage": 55,
+    "marine_protected_area": 176,
+    "skyscraper": 45,
+    "ski_resort": 284,
+    "cultural_landscape": 85,
+    "cave": 175,
+    "waterfall": 422,
+    "dive_site": 106,
+    "garden": 97,
+    "theme_park": 156,
+    "gate": 19,
+    "zoo": 141,
+    "national_monument": 130,
+    "state_park": 3470,
+    "mosque": 29,
+    "basilica": 4,
+    "national_forest": 223,
+    "tourist_attraction": 1,
+    "regional_park": 483,
+    "lighthouse": 58,
+    "national_seashore": 13,
+    "wilderness": 246,
+    "wildlife_refuge": 242,
+    "national_preserve": 14,
+    "provincial_park": 621,
+    "national_recreation_area": 44
+  },
+  "repeat_recommendations": {
+    "rows": 1846,
+    "by_action": {
+      "missing": 776,
+      "verify_alias": 124,
+      "art": 344,
+      "promote": 549,
+      "data_issue": 49,
+      "demote": 4
+    },
+    "open_by_action": {
+      "missing": 776,
+      "verify_alias": 124,
+      "art": 318,
+      "promote": 549,
+      "data_issue": 49,
+      "demote": 4
+    },
+    "p0_open": 1121,
+    "linked_after_audit": 26,
+    "countries_covered": 216,
+    "new_editorial_rows": 193,
+    "source_url_rows": 216,
+    "unique_promotion_ids": 547,
+    "unique_open_art_ids": 317,
+    "duplicate_qid_false_ambiguity": 37
+  }
+}

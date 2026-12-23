@@ -380,7 +380,7 @@ struct PlaceMapView: UIViewRepresentable {
             let (enabled, hidden, groups) = (parent.interests, parent.hiddenBase, parent.groups)
             appliedInterests = enabled; appliedHidden = hidden; appliedGroups = groups
             var main: [Place] = []
-            for p in parent.catalog.places where !p.retired && p.isShown(enabled: enabled, hiddenBase: hidden) {
+            for p in parent.catalog.places where !p.retired && !p.umbrella && p.isShown(enabled: enabled, hiddenBase: hidden) {
                 if !groups.isEmpty, groups.isDisjoint(with: p.groups(enabled: enabled, hiddenBase: hidden)) { continue }
                 main.append(p)
             }
@@ -406,7 +406,7 @@ struct PlaceMapView: UIViewRepresentable {
         private func load(_ map: MKMapView) {
             var main: [Place] = []
             let (enabled, hidden, groups) = (parent.interests, parent.hiddenBase, parent.groups)
-            for p in parent.catalog.places where !p.retired && p.isShown(enabled: enabled, hiddenBase: hidden) {
+            for p in parent.catalog.places where !p.retired && !p.umbrella && p.isShown(enabled: enabled, hiddenBase: hidden) {
                 if !groups.isEmpty, groups.isDisjoint(with: p.groups(enabled: enabled, hiddenBase: hidden)) { continue }
                 main.append(p)
             }

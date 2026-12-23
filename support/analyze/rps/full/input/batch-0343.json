@@ -1,0 +1,805 @@
+[
+  {
+    "id": "wd:Q4127",
+    "name": "Lake Constance",
+    "countries": [
+      {
+        "code": "AT",
+        "name": "Austria"
+      },
+      {
+        "code": "CH",
+        "name": "Switzerland"
+      },
+      {
+        "code": "DE",
+        "name": "Germany"
+      }
+    ],
+    "region": "Baden-Württemberg",
+    "kind": "landmark",
+    "subtype": "lake",
+    "base_group": "landmarks",
+    "interests": [
+      "lakes"
+    ]
+  },
+  {
+    "id": "wd:Q65455940",
+    "name": "Pre-Hispanic Town of Uxmal",
+    "countries": [
+      {
+        "code": "MX",
+        "name": "Mexico"
+      }
+    ],
+    "region": "Yucatán",
+    "kind": "landmark",
+    "subtype": "archaeological_site",
+    "base_group": "historicSites",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q7190859",
+    "name": "Pickett Civilian Conservation Corps Memorial State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Tennessee",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q216243",
+    "name": "Nalanda mahavihara",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "Bihar",
+    "kind": "landmark",
+    "subtype": "archaeological_site",
+    "base_group": "historicSites",
+    "interests": [
+      "sacredPlaces",
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q11340179",
+    "name": "Majete Wildlife Reserve",
+    "countries": [
+      {
+        "code": "MW",
+        "name": "Malawi"
+      }
+    ],
+    "region": "Southern Region",
+    "kind": "protected",
+    "subtype": "nature_reserve",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q219058",
+    "name": "Lokossa",
+    "countries": [
+      {
+        "code": "BJ",
+        "name": "Benin"
+      }
+    ],
+    "region": "Mono Department",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q349976",
+    "name": "Yichun",
+    "countries": [
+      {
+        "code": "CN",
+        "name": "People's Republic of China"
+      }
+    ],
+    "region": "Heilongjiang",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q635209",
+    "name": "Scotts Bluff National Monument",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Nebraska",
+    "kind": "protected",
+    "subtype": "national_monument",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5142298",
+    "name": "Cold Lake Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Alberta",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1891",
+    "name": "Bologna",
+    "countries": [
+      {
+        "code": "IT",
+        "name": "Italy"
+      }
+    ],
+    "region": "Emilia-Romagna",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1012460",
+    "name": "Nagqu",
+    "countries": [
+      {
+        "code": "CN",
+        "name": "People's Republic of China"
+      }
+    ],
+    "region": "Tibet Autonomous Region",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q59618084",
+    "name": "Pierrepont German military cemetery",
+    "countries": [
+      {
+        "code": "FR",
+        "name": "France"
+      }
+    ],
+    "region": "Grand Est",
+    "kind": "landmark",
+    "subtype": "world_heritage",
+    "base_group": "landmarks",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q595522",
+    "name": "Faaker See",
+    "countries": [
+      {
+        "code": "AT",
+        "name": "Austria"
+      }
+    ],
+    "region": "Carinthia",
+    "kind": "landmark",
+    "subtype": "lake",
+    "base_group": "landmarks",
+    "interests": [
+      "lakes"
+    ]
+  },
+  {
+    "id": "wd:Q283389",
+    "name": "Šentilj v Slovenskih Goricah",
+    "countries": [
+      {
+        "code": "SI",
+        "name": "Slovenia"
+      }
+    ],
+    "region": "Municipality of Šentilj",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q620392",
+    "name": "Wolin National Park",
+    "countries": [
+      {
+        "code": "PL",
+        "name": "Poland"
+      }
+    ],
+    "region": "West Pomeranian Voivodeship",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2095464",
+    "name": "Vizcaya Museum and Gardens",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Florida",
+    "kind": "landmark",
+    "subtype": "garden",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q10794020",
+    "name": "Minh Xuân",
+    "countries": [
+      {
+        "code": "VN",
+        "name": "Vietnam"
+      }
+    ],
+    "region": "Tuyên Quang",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q4318770",
+    "name": "Lower Dniester National Nature Park",
+    "countries": [
+      {
+        "code": "UA",
+        "name": "Ukraine"
+      }
+    ],
+    "region": "Odesa Oblast",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q472929",
+    "name": "Hassell National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Western Australia",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6754342",
+    "name": "Maquoketa Caves State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Iowa",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q370045",
+    "name": "Museum of Asian Art",
+    "countries": [
+      {
+        "code": "DE",
+        "name": "Germany"
+      }
+    ],
+    "region": "Berlin",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q2382013",
+    "name": "Asviejskaje Lake",
+    "countries": [
+      {
+        "code": "BY",
+        "name": "Belarus"
+      }
+    ],
+    "region": "Vitebsk Region",
+    "kind": "landmark",
+    "subtype": "lake",
+    "base_group": "landmarks",
+    "interests": [
+      "lakes"
+    ]
+  },
+  {
+    "id": "wd:Q21935324",
+    "name": "Oraparinna National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "South Australia",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q318660",
+    "name": "Santa Maria in Aracoeli",
+    "countries": [
+      {
+        "code": "IT",
+        "name": "Italy"
+      }
+    ],
+    "region": "Lazio",
+    "kind": "landmark",
+    "subtype": "sacred_site",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q49476229",
+    "name": "Burleigh H. Murray Ranch Park Property",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "California",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q17484639",
+    "name": "Jadipai waterfall",
+    "countries": [
+      {
+        "code": "BD",
+        "name": "Bangladesh"
+      }
+    ],
+    "region": "",
+    "kind": "landmark",
+    "subtype": "waterfall",
+    "base_group": "landmarks",
+    "interests": [
+      "waterfalls"
+    ]
+  },
+  {
+    "id": "wd:Q161176",
+    "name": "Fukushima",
+    "countries": [
+      {
+        "code": "JP",
+        "name": "Japan"
+      }
+    ],
+    "region": "Fukushima Prefecture",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q170732",
+    "name": "Maun",
+    "countries": [
+      {
+        "code": "BW",
+        "name": "Botswana"
+      }
+    ],
+    "region": "North-West District",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1950284",
+    "name": "Mount Archer National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Queensland",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q28027535",
+    "name": "Duclos Point Provincial Nature Reserve",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Ontario",
+    "kind": "regional",
+    "subtype": "provincial_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q460222",
+    "name": "Ulhasnagar",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "Maharashtra",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q319172",
+    "name": "Externsteine",
+    "countries": [
+      {
+        "code": "DE",
+        "name": "Germany"
+      }
+    ],
+    "region": "North Rhine-Westphalia",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q930276",
+    "name": "Lombard Street",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "California",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2163496",
+    "name": "Museo de Bellas Artes de Sevilla",
+    "countries": [
+      {
+        "code": "ES",
+        "name": "Spain"
+      }
+    ],
+    "region": "Andalusia",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q7912041",
+    "name": "Valley Falls State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "West Virginia",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2753519",
+    "name": "Parque Nacional Cofre de Perote",
+    "countries": [
+      {
+        "code": "MX",
+        "name": "Mexico"
+      }
+    ],
+    "region": "Veracruz",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2349480",
+    "name": "Kajiado",
+    "countries": [
+      {
+        "code": "KE",
+        "name": "Kenya"
+      }
+    ],
+    "region": "Kajiado County",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q239485",
+    "name": "Phou Bia",
+    "countries": [
+      {
+        "code": "LA",
+        "name": "Laos"
+      }
+    ],
+    "region": "Xiangkhouang Province",
+    "kind": "landmark",
+    "subtype": "mountain",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q496543",
+    "name": "Wat Rong Khun",
+    "countries": [
+      {
+        "code": "TH",
+        "name": "Thailand"
+      }
+    ],
+    "region": "Chiang Rai",
+    "kind": "landmark",
+    "subtype": "temple",
+    "base_group": "historicSites",
+    "interests": []
+  },
+  {
+    "id": "wd:Q17745939",
+    "name": "Gotska Sandön National Park",
+    "countries": [
+      {
+        "code": "SE",
+        "name": "Sweden"
+      }
+    ],
+    "region": "Gotland County",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q171714",
+    "name": "Kerman",
+    "countries": [
+      {
+        "code": "IR",
+        "name": "Iran"
+      }
+    ],
+    "region": "Kerman Province",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q3364770",
+    "name": "Kugluk/Bloody Falls Territorial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Nunavut",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1822737",
+    "name": "Liang Bua",
+    "countries": [
+      {
+        "code": "ID",
+        "name": "Indonesia"
+      }
+    ],
+    "region": "",
+    "kind": "landmark",
+    "subtype": "cave",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q142168032",
+    "name": "Khulubvi Sacred Rain Shrines",
+    "countries": [
+      {
+        "code": "MW",
+        "name": "Malawi"
+      }
+    ],
+    "region": "Southern Region",
+    "kind": "landmark",
+    "subtype": "world_heritage",
+    "base_group": "landmarks",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q34888863",
+    "name": "Lake Abant National Park",
+    "countries": [
+      {
+        "code": "TR",
+        "name": "Turkey"
+      }
+    ],
+    "region": "Bolu Province",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q3079055",
+    "name": "Forêt du Cranou",
+    "countries": [
+      {
+        "code": "FR",
+        "name": "France"
+      }
+    ],
+    "region": "Brittany",
+    "kind": "protected",
+    "subtype": "national_forest",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q4507523",
+    "name": "Charyn National Park",
+    "countries": [
+      {
+        "code": "KZ",
+        "name": "Kazakhstan"
+      }
+    ],
+    "region": "Almaty Region",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5849355",
+    "name": "Esteros de Farrapos e Islas del Río Uruguay National Park",
+    "countries": [
+      {
+        "code": "UY",
+        "name": "Uruguay"
+      }
+    ],
+    "region": "Río Negro Department",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q4929727",
+    "name": "Blue Ridge National Wildlife Refuge",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "California",
+    "kind": "protected",
+    "subtype": "wildlife_refuge",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q116715",
+    "name": "Akagera National Park",
+    "countries": [
+      {
+        "code": "RW",
+        "name": "Rwanda"
+      }
+    ],
+    "region": "Eastern Province",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  }
+]

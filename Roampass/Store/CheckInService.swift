@@ -37,7 +37,7 @@ final class CheckInService {
         if let matcher { return matcher }
         let task: Task<CheckInMatcher, Never>
         if let matcherTask { task = matcherTask } else {
-            let ids = catalog.places.filter { !$0.retired }.map(\.id)
+            let ids = catalog.places.filter { !$0.retired && !$0.umbrella }.map(\.id)
             let detailsLoader = detailsLoader
             task = Task.detached(priority: .userInitiated) {
                 let details = await detailsLoader?.catalog()

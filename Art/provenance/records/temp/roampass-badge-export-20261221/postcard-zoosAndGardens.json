@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/zoosAndGardens.png",
+  "master_sha256": "a2c1924e9ae0dcb3317fd31a49b2dfbdde764893398f6e2072c92a2e3fe50de1",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/zoosAndGardens.png",
+  "source_sha256": "ba7f5d88da1e5c14f7d40b5ad946733deb40845b998867e65054cfb15b67c841",
+  "prior_master_archive": "Art/provenance/originals/ba7f5d88da1e5c14f7d40b5ad946733deb40845b998867e65054cfb15b67c841.png",
+  "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: warm stone #7E6A5A. Motif: large simple rabbit/hare silhouette and one leaf sprig, no recognizable character. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: warm stone #7E6A5A. Motif: large simple rabbit/hare silhouette and one leaf sprig, no recognizable character. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/manifest.json",
+      "record_index": 1575,
+      "recorded_hashes": {
+        "master_sha256": "ba7f5d88da1e5c14f7d40b5ad946733deb40845b998867e65054cfb15b67c841",
+        "source_sha256": "b72298cd06337fc8c46c96c353fb466315547c6088f573f1590c070dcfa560de"
+      },
+      "source_hashes": {
+        "generated_images/exec-e036ab0a-baeb-40be-80b1-86888747d8b5.png": "b72298cd06337fc8c46c96c353fb466315547c6088f573f1590c070dcfa560de"
+      },
+      "source_paths": [
+        "generated_images/exec-e036ab0a-baeb-40be-80b1-86888747d8b5.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: warm stone #7E6A5A. Motif: large simple rabbit/hare silhouette and one leaf sprig, no recognizable character. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/zoosAndGardens.json",
+      "record_index": 1656,
+      "recorded_hashes": {
+        "master_sha256": "ba7f5d88da1e5c14f7d40b5ad946733deb40845b998867e65054cfb15b67c841",
+        "source_sha256": "b72298cd06337fc8c46c96c353fb466315547c6088f573f1590c070dcfa560de"
+      },
+      "source_hashes": {
+        "generated_images/exec-e036ab0a-baeb-40be-80b1-86888747d8b5.png": "b72298cd06337fc8c46c96c353fb466315547c6088f573f1590c070dcfa560de"
+      },
+      "source_paths": [
+        "generated_images/exec-e036ab0a-baeb-40be-80b1-86888747d8b5.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/zoosAndGardens.png",
+    "sha256": "ba7f5d88da1e5c14f7d40b5ad946733deb40845b998867e65054cfb15b67c841",
+    "bytes": 447516,
+    "opaque_bbox": [
+      10,
+      21,
+      517,
+      524
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      522,
+      539
+    ],
+    "center_offset": [
+      -6.0,
+      3.0
+    ],
+    "shift": [
+      6,
+      -3
+    ],
+    "clipped_alpha_count": 8,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/postcard/zoosAndGardens.png",
+    "sha256": "a2c1924e9ae0dcb3317fd31a49b2dfbdde764893398f6e2072c92a2e3fe50de1",
+    "bytes": 415481,
+    "opaque_bbox": [
+      16,
+      18,
+      523,
+      521
+    ],
+    "nonzero_alpha_bbox": [
+      6,
+      7,
+      528,
+      536
+    ],
+    "center_offset": [
+      0.0,
+      0.0
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

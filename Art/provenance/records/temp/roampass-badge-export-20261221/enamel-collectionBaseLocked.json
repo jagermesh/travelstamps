@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/enamel/collectionBaseLocked.png",
+  "master_sha256": "1f63a3dab352df879c0ae4bea27ca4e960941b4b7916eeeb67b245b7a868832e",
+  "source": "/tmp/roampass-badge-export-20261221/old/enamel/collectionBaseLocked.png",
+  "source_sha256": "1c3ccc15bd1ec040e1cd4fc0c06bdac64296901dc3912cf5ebad3b635e3cc448",
+  "prior_master_archive": "Art/provenance/originals/1c3ccc15bd1ec040e1cd4fc0c06bdac64296901dc3912cf5ebad3b635e3cc448.png",
+  "prompt": "Original collectible badge artwork for the unvisited country/state collection in the Roampass app. A FULLY FILLED, completely solid, circular enamel button face, like a flat ivory ceramic tile viewed straight from above. ABSOLUTELY OPAQUE even in the very center, with no hole or transparent cutout anywhere on the disk. Every pixel inside the circular silhouette is solid pale neutral ivory-gray (#e9e7e3 approximately), with the faintest smooth porcelain/enamel highlights and a tiny narrow matte gray metal circumference. Quiet low-contrast empty unvisited placeholder. Surface is flat, smooth, near-uniform, suitable for a dark line-art outline added later. A single precise circle, centered, with generous clear transparent margins of about 5 percent each side. Transparent ONLY outside the solid circular disk, all four corners clear. No text, gold, saturation, icons, locks, country outline, symbol, engravings, background or other objects. App-ready original Roampass Enamel style, 1:1 square.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original collectible badge artwork for the unvisited country/state collection in the Roampass app. A FULLY FILLED, completely solid, circular enamel button face, like a flat ivory ceramic tile viewed straight from above. ABSOLUTELY OPAQUE even in the very center, with no hole or transparent cutout anywhere on the disk. Every pixel inside the circular silhouette is solid pale neutral ivory-gray (#e9e7e3 approximately), with the faintest smooth porcelain/enamel highlights and a tiny narrow matte gray metal circumference. Quiet low-contrast empty unvisited placeholder. Surface is flat, smooth, near-uniform, suitable for a dark line-art outline added later. A single precise circle, centered, with generous clear transparent margins of about 5 percent each side. Transparent ONLY outside the solid circular disk, all four corners clear. No text, gold, saturation, icons, locks, country outline, symbol, engravings, background or other objects. App-ready original Roampass Enamel style, 1:1 square."
+      },
+      "record": "records/temp/roampass-rank-kits-20261218/prov-collection-locked/enamel.json",
+      "record_index": 5184,
+      "recorded_hashes": {
+        "master_sha256": "1c3ccc15bd1ec040e1cd4fc0c06bdac64296901dc3912cf5ebad3b635e3cc448",
+        "source_sha256": "ea685dd1ea0c62dc6f01dbc10ce000cc9757b096e6486e7aef6dbe80e03062c5"
+      },
+      "source_hashes": {
+        "generated_images/exec-a0bced41-5db0-4bf1-880d-ed1fcc9664d5.png": "ea685dd1ea0c62dc6f01dbc10ce000cc9757b096e6486e7aef6dbe80e03062c5"
+      },
+      "source_paths": [
+        "generated_images/exec-a0bced41-5db0-4bf1-880d-ed1fcc9664d5.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original collectible badge artwork for the unvisited country/state collection in the Roampass app. A FULLY FILLED, completely solid, circular enamel button face, like a flat ivory ceramic tile viewed straight from above. ABSOLUTELY OPAQUE even in the very center, with no hole or transparent cutout anywhere on the disk. Every pixel inside the circular silhouette is solid pale neutral ivory-gray (#e9e7e3 approximately), with the faintest smooth porcelain/enamel highlights and a tiny narrow matte gray metal circumference. Quiet low-contrast empty unvisited placeholder. Surface is flat, smooth, near-uniform, suitable for a dark line-art outline added later. A single precise circle, centered, with generous clear transparent margins of about 5 percent each side. Transparent ONLY outside the solid circular disk, all four corners clear. No text, gold, saturation, icons, locks, country outline, symbol, engravings, background or other objects. App-ready original Roampass Enamel style, 1:1 square."
+      },
+      "record": "records/temp/roampass-rank-kits-20261218/prov-collection-locked/manifest.json",
+      "record_index": 5186,
+      "recorded_hashes": {
+        "master_sha256": "1c3ccc15bd1ec040e1cd4fc0c06bdac64296901dc3912cf5ebad3b635e3cc448",
+        "source_sha256": "ea685dd1ea0c62dc6f01dbc10ce000cc9757b096e6486e7aef6dbe80e03062c5"
+      },
+      "source_hashes": {
+        "generated_images/exec-a0bced41-5db0-4bf1-880d-ed1fcc9664d5.png": "ea685dd1ea0c62dc6f01dbc10ce000cc9757b096e6486e7aef6dbe80e03062c5"
+      },
+      "source_paths": [
+        "generated_images/exec-a0bced41-5db0-4bf1-880d-ed1fcc9664d5.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/enamel/collectionBaseLocked.png",
+    "sha256": "1c3ccc15bd1ec040e1cd4fc0c06bdac64296901dc3912cf5ebad3b635e3cc448",
+    "bytes": 226114,
+    "opaque_bbox": [
+      28,
+      35,
+      504,
+      512
+    ],
+    "nonzero_alpha_bbox": [
+      11,
+      8,
+      521,
+      539
+    ],
+    "center_offset": [
+      -3.5,
+      4.0
+    ],
+    "shift": [
+      3,
+      -4
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  },
+  "after": {
+    "path": "Art/badges/enamel/collectionBaseLocked.png",
+    "sha256": "1f63a3dab352df879c0ae4bea27ca4e960941b4b7916eeeb67b245b7a868832e",
+    "bytes": 180905,
+    "opaque_bbox": [
+      31,
+      31,
+      507,
+      508
+    ],
+    "nonzero_alpha_bbox": [
+      14,
+      4,
+      524,
+      535
+    ],
+    "center_offset": [
+      -0.5,
+      0.0
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

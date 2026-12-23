@@ -1,0 +1,788 @@
+[
+  {
+    "id": "wd:Q45935",
+    "name": "Perth Airport",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Western Australia",
+    "kind": "landmark",
+    "subtype": "airport",
+    "base_group": null,
+    "interests": [
+      "airports"
+    ]
+  },
+  {
+    "id": "wd:Q49525958",
+    "name": "Micke Grove Regional Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "California",
+    "kind": "regional",
+    "subtype": "regional_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1968325",
+    "name": "National History Museum",
+    "countries": [
+      {
+        "code": "BG",
+        "name": "Bulgaria"
+      }
+    ],
+    "region": "Sofia City Province",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q60765086",
+    "name": "Echo State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Utah",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1126874",
+    "name": "Torndirrup National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Western Australia",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5087601",
+    "name": "Chatfield State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Colorado",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q162022",
+    "name": "Mechelen",
+    "countries": [
+      {
+        "code": "BE",
+        "name": "Belgium"
+      }
+    ],
+    "region": "Antwerp",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q4919631",
+    "name": "Thap Lan National Park",
+    "countries": [
+      {
+        "code": "TH",
+        "name": "Thailand"
+      }
+    ],
+    "region": "",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q690035",
+    "name": "Kadesh",
+    "countries": [
+      {
+        "code": "SY",
+        "name": "Syria"
+      }
+    ],
+    "region": "Homs Governorate",
+    "kind": "landmark",
+    "subtype": "archaeological_site",
+    "base_group": "historicSites",
+    "interests": []
+  },
+  {
+    "id": "wd:Q820842",
+    "name": "Great Mosque of Xi'an",
+    "countries": [
+      {
+        "code": "CN",
+        "name": "People's Republic of China"
+      }
+    ],
+    "region": "Shaanxi",
+    "kind": "landmark",
+    "subtype": "sacred_site",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q122241472",
+    "name": "Unnamed WA47688 National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Western Australia",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q57785",
+    "name": "National Historical Museum",
+    "countries": [
+      {
+        "code": "AR",
+        "name": "Argentina"
+      }
+    ],
+    "region": "Buenos Aires",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q3816781",
+    "name": "Old Las Vegas Mormon Fort",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Nevada",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q181578",
+    "name": "Qazvin",
+    "countries": [
+      {
+        "code": "IR",
+        "name": "Iran"
+      }
+    ],
+    "region": "Qazvin Province",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q514608",
+    "name": "Tongchuan",
+    "countries": [
+      {
+        "code": "CN",
+        "name": "People's Republic of China"
+      }
+    ],
+    "region": "Shaanxi",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q6400444",
+    "name": "Khao Kho National Park",
+    "countries": [
+      {
+        "code": "TH",
+        "name": "Thailand"
+      }
+    ],
+    "region": "",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q65561204",
+    "name": "Amazonia Theaters",
+    "countries": [
+      {
+        "code": "BR",
+        "name": "Brazil"
+      }
+    ],
+    "region": "Amazonas",
+    "kind": "landmark",
+    "subtype": "monument",
+    "base_group": "landmarks",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q6476691",
+    "name": "Lake Lowndes State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Mississippi",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q302975",
+    "name": "Palmanova Fortress",
+    "countries": [
+      {
+        "code": "IT",
+        "name": "Italy"
+      }
+    ],
+    "region": "Friuli Venezia Giulia",
+    "kind": "landmark",
+    "subtype": "historic_town",
+    "base_group": "historicSites",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q12169715",
+    "name": "Cheremosh National Nature Park",
+    "countries": [
+      {
+        "code": "UA",
+        "name": "Ukraine"
+      }
+    ],
+    "region": "Chernivtsi Oblast",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7195287",
+    "name": "Pine Mountain Trail State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Kentucky",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7960075",
+    "name": "Wailua River State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Hawaii",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q68953",
+    "name": "Kamarhati",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "West Bengal",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q648548",
+    "name": "Guindy National Park",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "Tamil Nadu",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q23826408",
+    "name": "Cirišs Lake Nature Park",
+    "countries": [
+      {
+        "code": "LV",
+        "name": "Latvia"
+      }
+    ],
+    "region": "",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q58576",
+    "name": "Xingtai",
+    "countries": [
+      {
+        "code": "CN",
+        "name": "People's Republic of China"
+      }
+    ],
+    "region": "Hebei",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1957",
+    "name": "Vologda",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Vologda Oblast",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q783742",
+    "name": "Pico Duarte",
+    "countries": [
+      {
+        "code": "DO",
+        "name": "Dominican Republic"
+      }
+    ],
+    "region": "Santiago Province",
+    "kind": "landmark",
+    "subtype": "mountain",
+    "base_group": "landmarks",
+    "interests": [
+      "mountains"
+    ]
+  },
+  {
+    "id": "wd:Q3364034",
+    "name": "Chimney Rock State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "North Carolina",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7589353",
+    "name": "St. Joseph Peninsula State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Florida",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q54757",
+    "name": "Visby",
+    "countries": [
+      {
+        "code": "SE",
+        "name": "Sweden"
+      }
+    ],
+    "region": "Gotland County",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q4906438",
+    "name": "Big Spring State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Texas",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q3364061",
+    "name": "Hanging Rock State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "North Carolina",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7969454",
+    "name": "Merdeka 118",
+    "countries": [
+      {
+        "code": "MY",
+        "name": "Malaysia"
+      }
+    ],
+    "region": "Kuala Lumpur",
+    "kind": "landmark",
+    "subtype": "skyscraper",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q123056422",
+    "name": "El Presidio de Santa Barbara State Historic Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "California",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q14492",
+    "name": "Balikpapan",
+    "countries": [
+      {
+        "code": "ID",
+        "name": "Indonesia"
+      }
+    ],
+    "region": "East Kalimantan",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q22596644",
+    "name": "Netley Creek Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Manitoba",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1970642",
+    "name": "Siebengebirge Nature Park",
+    "countries": [
+      {
+        "code": "DE",
+        "name": "Germany"
+      }
+    ],
+    "region": "North Rhine-Westphalia",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q530628",
+    "name": "Tambopata National Reserve",
+    "countries": [
+      {
+        "code": "PE",
+        "name": "Peru"
+      }
+    ],
+    "region": "Madre de Dios Department",
+    "kind": "protected",
+    "subtype": "nature_reserve",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q137660829",
+    "name": "Jinotepe (City)",
+    "countries": [
+      {
+        "code": "NI",
+        "name": "Nicaragua"
+      }
+    ],
+    "region": "Carazo Department",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1968747",
+    "name": "Ba Bể National Park",
+    "countries": [
+      {
+        "code": "VN",
+        "name": "Vietnam"
+      }
+    ],
+    "region": "",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1869598",
+    "name": "Pantai Senggigi",
+    "countries": [
+      {
+        "code": "ID",
+        "name": "Indonesia"
+      }
+    ],
+    "region": "West Nusa Tenggara",
+    "kind": "landmark",
+    "subtype": "beach",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q609871",
+    "name": "Guelma",
+    "countries": [
+      {
+        "code": "DZ",
+        "name": "Algeria"
+      }
+    ],
+    "region": "Guelma Province",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q7259890",
+    "name": "Punalu'u Beach",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Hawaii",
+    "kind": "landmark",
+    "subtype": "beach",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q27986310",
+    "name": "Mountain Bogs National Wildlife Refuge",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "North Carolina",
+    "kind": "protected",
+    "subtype": "wildlife_refuge",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q220113",
+    "name": "Zagreb Zoo",
+    "countries": [
+      {
+        "code": "HR",
+        "name": "Croatia"
+      }
+    ],
+    "region": "Zagreb",
+    "kind": "landmark",
+    "subtype": "zoo",
+    "base_group": "landmarks",
+    "interests": [
+      "zoosAndGardens"
+    ]
+  },
+  {
+    "id": "wd:Q4067870",
+    "name": "Anyuysky National Park",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Khabarovsk Krai",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q576368",
+    "name": "Quneitra",
+    "countries": [
+      {
+        "code": "SY",
+        "name": "Syria"
+      }
+    ],
+    "region": "Northern District",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q646122",
+    "name": "Legoland Florida",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Florida",
+    "kind": "landmark",
+    "subtype": "theme_park",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5189107",
+    "name": "Crow Lake Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Alberta",
+    "kind": "regional",
+    "subtype": "provincial_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  }
+]

@@ -1,0 +1,6003 @@
+[
+  {
+    "cc": "AF",
+    "assessment": "Основные памятники Бамиана и Джама есть; 33 города и мало конкретных исторических объектов (2 археологических места). Не снижать ценность наследия из-за текущих условий посещения. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Bagh-e Babur",
+        "category": "garden",
+        "region": "Kabul",
+        "reason": "Исторический сад и усыпальница основателя династии Великих Моголов",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://whc.unesco.org/en/tentativelists/5469/",
+        "art_after_add": true
+      },
+      {
+        "name": "Herat Citadel",
+        "category": "castle",
+        "region": "Herat",
+        "reason": "Цитадель Ихьтияруддин, самостоятельный памятник тимуридского Герата",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://whc.unesco.org/en/tentativelists/1927/",
+        "art_after_add": true
+      },
+      {
+        "name": "Takht-e Rostam",
+        "category": "archaeological_site",
+        "region": "Samangan",
+        "reason": "Буддийская ступа, высеченная в скале; мало домусульманского наследия",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q108101590",
+        "reason": "Национальный парк Нуристан дополняет горные заповедные районы, которые сейчас почти не видны",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q613251",
+        "reason": "Каскад лазурных озёр в известняковых каньонах — отличительная национальная открытка",
+        "priority": "P0"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Noshaq расположен на границе, указанный регион Khyber Pakhtunkhwa относится к Пакистану; проверить представление афганской стороны",
+        "priority": "P1",
+        "id": "wd:Q271700"
+      }
+    ]
+  },
+  {
+    "cc": "AM",
+    "assessment": "Сильный старт по монастырям и Еревану; отсутствуют несколько совершенно базовых храмов/крепостей. Природа представлена озером Севан, Дилижаном, Арагацем; горные озёра и каньоны требуют дополнения. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Amberd Fortress",
+        "category": "castle",
+        "region": "Aragatsotn",
+        "reason": "Высокогорная крепость и церковь",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://armenia.travel/things-to-do/armenian-architecture/"
+      },
+      {
+        "name": "Noravank Monastery",
+        "category": "sacred_site",
+        "region": "Vayots Dzor",
+        "reason": "Монастырь в красном каньоне — один из ключевых образов страны",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://armenia.travel/destination/noravank-monastery/"
+      },
+      {
+        "name": "Sevanavank",
+        "category": "sacred_site",
+        "region": "Gegharkunik",
+        "reason": "Монастырский полуостров — самостоятельная цель путешествия",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://armenia.travel/places-to-go/top-churches-monasteries/"
+      },
+      {
+        "name": "Symphony of Stones",
+        "category": "landmark",
+        "region": "Kotayk",
+        "reason": "Базальтовые столбы ущелья Гарни",
+        "priority": "P1",
+        "status": "absent_candidate",
+        "source": "https://armenia.travel/places-to-go/kotayk/"
+      },
+      {
+        "name": "Zvartnots Cathedral ruins",
+        "category": "archaeological_site",
+        "region": "Armavir",
+        "reason": "Руины в составе существующего объекта ЮНЕСКО; отдельная точка у аэропорта",
+        "priority": "P1",
+        "status": "verify_alias"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q3915253",
+        "reason": "Музей и крепость Эребуни объясняют древнее происхождение Еревана",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2471326",
+        "reason": "Высокогорное озеро Кари — распространённый маршрут на Арагац",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q2423898",
+        "reason": "Средневековый ансамбль монастыря Ахпат",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q1007510",
+        "reason": "Образ древней пещеры Арени-1; археологический объект, не заменяемый случайной пещерой",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1975614",
+        "reason": "Самостоятельный монастырь Санаин с характерной каменной архитектурой",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Проверить парные записи родительских ансамблей Эчмиадзин/Гегард и их компонентов: оставлять самостоятельные места, не удваивать одно посещение.",
+        "priority": "P1"
+      }
+    ]
+  },
+  {
+    "cc": "AU",
+    "assessment": "Каталог очень силён в охраняемых территориях (860 национальных парков), но 10 пляжей и 3 горнолыжных места не соответствуют культуре Австралии. Нужны пляжи по всем штатам, горнолыжные центры Виктории, отдельные городские и исторические места. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Australian War Memorial",
+        "category": "monument",
+        "region": "ACT",
+        "reason": "Национальный мемориал в столице",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Bondi Beach",
+        "category": "beach",
+        "region": "New South Wales",
+        "reason": "Ключевой образ Сиднея",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.australia.com/en-us/places/sydney-and-surrounds/guide-to-bondi.html"
+      },
+      {
+        "name": "Falls Creek",
+        "category": "ski_resort",
+        "region": "Victoria",
+        "reason": "Крупный курорт",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.australia.com/en-us/things-to-do/seasonal-travel/best-ski-resorts-in-australia.html"
+      },
+      {
+        "name": "Mount Buller",
+        "category": "ski_resort",
+        "region": "Victoria",
+        "reason": "Горнолыжный центр недалеко от Мельбурна",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.australia.com/en-us/things-to-do/seasonal-travel/best-ski-resorts-in-australia.html"
+      },
+      {
+        "name": "Mount Hotham",
+        "category": "ski_resort",
+        "region": "Victoria",
+        "reason": "Крупный курорт",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.australia.com/en-us/things-to-do/seasonal-travel/best-ski-resorts-in-australia.html"
+      },
+      {
+        "name": "Port Arthur Historic Site",
+        "category": "historic_town",
+        "region": "Tasmania",
+        "reason": "Основной компонент Australian Convict Sites",
+        "priority": "P0",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Surfers Paradise Beach",
+        "category": "beach",
+        "region": "Queensland",
+        "reason": "Ключевой городской пляж Gold Coast",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Twelve Apostles",
+        "category": "landmark",
+        "region": "Victoria",
+        "reason": "Скалы внутри существующих охраняемых зон, самостоятельная точка; проверить тождество с Twelve Apostles Marine National Park (wd:Q7857580)",
+        "priority": "P0",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Bells Beach",
+        "category": "beach",
+        "region": "Victoria",
+        "reason": "Легендарный сёрфинг отдельно от Torquay",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Byron Bay",
+        "category": "city",
+        "region": "NSW",
+        "reason": "Курортный город и мыс с маяком",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Coogee Beach",
+        "category": "beach",
+        "region": "NSW",
+        "reason": "Популярный городской пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Cottesloe Beach",
+        "category": "beach",
+        "region": "Western Australia",
+        "reason": "Знаковый пляж Перта",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Hyams Beach",
+        "category": "beach",
+        "region": "NSW",
+        "reason": "Белый песок Jervis Bay",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mindil Beach",
+        "category": "beach",
+        "region": "Northern Territory",
+        "reason": "Дарвин и тропический пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Museum of Old and New Art",
+        "category": "museum",
+        "region": "Tasmania",
+        "reason": "Знаковый музей Хобарта",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Wave Rock",
+        "category": "landmark",
+        "region": "Western Australia",
+        "reason": "Характерная гранитная волна",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q140075",
+        "reason": "Gold Coast — один из главных курортных городов страны",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q2375065",
+        "reason": "Barunguba — наблюдение за морской фауной",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1016604",
+        "reason": "Burleigh Head — береговой парк Gold Coast",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q988298",
+        "reason": "Charlotte Pass — известный горнолыжный район",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q21935337",
+        "reason": "Piccaninnie Ponds — необычные затопленные известняковые пещеры",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1165291",
+        "reason": "Tomaree — мыс и обзорная точка Port Stephens",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q137645094",
+        "reason": "Torquay Surf Beach — региональная культура сёрфинга",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q498671",
+        "reason": "Розовое озеро Hillier",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q1362815",
+        "reason": "Известняковые столбы Pinnacles",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q1428780",
+        "reason": "Скалы и морские пейзажи Flinders Chase",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1670250",
+        "reason": "Пещеры Jenolan",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1525596",
+        "reason": "Водопад Jim Jim",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1993949",
+        "reason": "Ущелья Nitmiluk",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q15278460",
+        "reason": "Исторический павильон Royal Exhibition Building",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q139743355",
+        "reason": "Уникальное природное мощение Tessellated Pavement",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Проверить географию Pinnacles National Park и различие с Nambung National Park, исключить смешение США и Австралии.",
+        "priority": "P1",
+        "id": "wd:Q15124864"
+      }
+    ]
+  },
+  {
+    "cc": "AZ",
+    "assessment": "70 городов из 111; Баку и Карабах представлены, важные объекты Шеки, Апшерона и Нахичевани требуют отдельных карточек. Горный и морской отдых слабо раскрыт. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Ateshgah Fire Temple",
+        "category": "sacred_site",
+        "region": "Absheron",
+        "reason": "Исторический храм огня",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://azerbaijan.travel/sites-of-ancient-fire-leave-a-burning-legacy"
+      },
+      {
+        "name": "Shaki Khan's Palace",
+        "category": "landmark",
+        "region": "Shaki",
+        "reason": "Дворец хана, компонент ЮНЕСКО, отличается от общей записи города",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://azerbaijan.travel/take-tour-khans-palace-sheki"
+      },
+      {
+        "name": "Yanar Dag",
+        "category": "landmark",
+        "region": "Absheron",
+        "reason": "Необычный природный горящий склон",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://azerbaijan.travel/sites-of-ancient-fire-leave-a-burning-legacy"
+      },
+      {
+        "name": "Bilgah Beach",
+        "category": "beach",
+        "region": "Baku",
+        "reason": "Каспийский пляжный отдых, категория пляжей отсутствует",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Momine Khatun Mausoleum",
+        "category": "monument",
+        "region": "Nakhchivan",
+        "reason": "Символ Нахичевани, важный средневековый мавзолей",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tufandag Mountain Resort",
+        "category": "ski_resort",
+        "region": "Gabala",
+        "reason": "Горнолыжное направление вне Шахдага",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q4068343",
+        "reason": "Апшеронский парк знакомит с прикаспийской природой",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1000839",
+        "reason": "Ордубад — самостоятельный исторический город Нахичевани",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q122852382",
+        "reason": "Высокогорный аул и культурный ландшафт Хыналыга",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q2471263",
+        "reason": "Голубое горное озеро Гёйгёль",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1136822",
+        "reason": "Тематически важен; здание современное, лучше оригинальный вид старого Баку и ковроткачества без копирования дизайна",
+        "priority": "P2"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "BD",
+    "assessment": "Критический разрыв — главные объекты Бангладеш отсутствуют в выборке 55 мест: Сундарбан, Пахарпур и туристическое побережье. 19 парков не компенсируют эти пропуски. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Cox's Bazar Beach",
+        "category": "beach",
+        "region": "Chattogram",
+        "reason": "Основной образ пляжного отдыха, отдельно от Himchari",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ruins of the Buddhist Vihara at Paharpur",
+        "category": "archaeological_site",
+        "region": "Naogaon",
+        "reason": "Ключевой объект всемирного наследия",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://whc.unesco.org/en/list/322"
+      },
+      {
+        "name": "The Sundarbans",
+        "category": "nature_reserve",
+        "region": "Khulna",
+        "reason": "Бангладешская часть уникального мангрового леса ЮНЕСКО; не заменить индийской записью",
+        "priority": "P0",
+        "status": "verify_alias",
+        "source": "https://whc.unesco.org/en/list/798/"
+      },
+      {
+        "name": "Ahsan Manzil",
+        "category": "landmark",
+        "region": "Dhaka",
+        "reason": "Розовый дворец и музей столицы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mahasthangarh",
+        "category": "archaeological_site",
+        "region": "Bogura",
+        "reason": "Древнее укреплённое поселение",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Saint Martin's Island",
+        "category": "landmark",
+        "region": "Chattogram",
+        "reason": "Отдых на острове; проверить необходимость отдельной записи от Marine Protected Area",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Sajek Valley",
+        "category": "landmark",
+        "region": "Rangamati",
+        "reason": "Горный ландшафт Читтагонгских холмов",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q7425977",
+        "reason": "Лесной парк Сатчари — региональный экотуризм",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q108810989",
+        "reason": "Морской каньон с выдающейся природной ценностью, не просто случайная акватория",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q1801226",
+        "reason": "Красные кирпичные укрепления крепости Лалбагх",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q3348667",
+        "reason": "Высокий водопад среди зелёных холмов",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q13058400",
+        "reason": "Приливный остров Ниджхум-Двип с мангровым берегом",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Marine Protected Area (Bangladesh), Q135176666 — проверить точное имя и координаты; не самостоятельный бренд без конкретной географии",
+        "priority": "P1",
+        "id": "wd:Q135176666"
+      }
+    ]
+  },
+  {
+    "cc": "BN",
+    "assessment": "Всего семь мест; соборную мечеть и Улу-Тембуронг уже можно найти, но главная водная деревня и другие городские достопримечательности отсутствуют. Featured городов не снижать, новых административных городов не требуется. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Kampong Ayer",
+        "category": "historic_town",
+        "region": "Brunei-Muara",
+        "reason": "Традиционная деревня на сваях — ключевой образ страны",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Jame Asr Hassanil Bolkiah Mosque",
+        "category": "sacred_site",
+        "region": "Brunei-Muara",
+        "reason": "Крупная исторически значимая современная мечеть",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Royal Regalia Museum",
+        "category": "museum",
+        "region": "Bandar Seri Begawan",
+        "reason": "Отдельная коллекция истории монархии",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q9055985",
+        "reason": "Тропический лес и традиционная обзорная тропа над кронами — отличительный природный маршрут",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "BT",
+    "assessment": "Страна представлена городами и четырьмя парками; основной Тигриный монастырь есть. Нужны самостоятельные дзонги и долинные маршруты, не только города, для национального узнавания. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Punakha Dzong",
+        "category": "castle",
+        "region": "Punakha",
+        "reason": "Крепость-монастырь у слияния рек, культовое место Бутана",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Dochula Pass",
+        "category": "landmark",
+        "region": "Thimphu/Punakha",
+        "reason": "Горный перевал с архитектурным ансамблем",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Gangtey Monastery",
+        "category": "sacred_site",
+        "region": "Wangdue Phodrang",
+        "reason": "Монастырь в долине Пхобджикха",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Phobjikha Valley",
+        "category": "nature_reserve",
+        "region": "Wangdue Phodrang",
+        "reason": "Высокогорная долина, места зимовки журавлей",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Trongsa Dzong",
+        "category": "castle",
+        "region": "Trongsa",
+        "reason": "Крупный монастырь-крепость, самостоятельный объект от города",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q2059058",
+        "reason": "Долина Хаа — отдельное направление культурного и пешего туризма",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q4315025",
+        "reason": "Музей в исторической башне Та Дзонг, отличительная архитектура",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Gasa Dzong классифицирован как city; проверить, имеет ли QID в виду город либо саму историческую крепость",
+        "priority": "P1",
+        "id": "wd:Q4134036"
+      }
+    ]
+  },
+  {
+    "cc": "CK",
+    "assessment": "Две записи (Раротонга и морской парк); одного главного острова мало для архипелага. У обеих featured обоснован, отдельная картинка морской зоны необязательна. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Aitutaki Lagoon",
+        "category": "landmark",
+        "region": "Aitutaki",
+        "reason": "Бирюзовая лагуна, одна из наиболее узнаваемых достопримечательностей островов",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "art_after_add": true
+      },
+      {
+        "name": "Muri Beach",
+        "category": "beach",
+        "region": "Rarotonga",
+        "reason": "Главная зона купания и лагуна",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "One Foot Island (Tapuaetai)",
+        "category": "landmark",
+        "region": "Aitutaki",
+        "reason": "Классическая короткая прогулка на коралловом островке",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [],
+    "data_issues": []
+  },
+  {
+    "cc": "CN",
+    "assessment": "623 места, 332 города; почти полное отсутствие пляжей и горных курортов. Отличная база ЮНЕСКО, но отдельные узнаваемые места вне неё и полноценное покрытие Гонконга, Хайнаня и западных регионов крайне важны.",
+    "missing": [
+      {
+        "name": "Jiayuguan Fort",
+        "category": "castle",
+        "region": "Gansu",
+        "reason": "Западная крепость Великой стены",
+        "priority": "P0",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Longji Rice Terraces",
+        "category": "cultural_landscape",
+        "region": "Guangxi",
+        "reason": "Террасы Лунцзи и деревни",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tianmen Mountain",
+        "category": "mountain",
+        "region": "Hunan",
+        "reason": "Знаковые ворота в скале, отдельный объект от парка Zhangjiajie",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tiger Leaping Gorge",
+        "category": "landmark",
+        "region": "Yunnan",
+        "reason": "Великий каньон Янцзы",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Victoria Peak",
+        "category": "mountain",
+        "region": "Hong Kong",
+        "reason": "Панорама гавани",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Yalong Bay",
+        "category": "beach",
+        "region": "Hainan",
+        "reason": "Главный курортный берег Санья",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Beidahu Ski Resort",
+        "category": "ski_resort",
+        "region": "Jilin",
+        "reason": "Один из крупных северо-восточных курортов",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Chongli ski resorts",
+        "category": "ski_resort",
+        "region": "Hebei",
+        "reason": "Олимпийский горнолыжный район, выбрать конкретные курорты",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Dadonghai Beach",
+        "category": "beach",
+        "region": "Hainan",
+        "reason": "Городской пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Dragon's Back",
+        "category": "landmark",
+        "region": "Hong Kong",
+        "reason": "Природа Гонконга, прогулочный хребет",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Fenghuang Ancient Town",
+        "category": "historic_town",
+        "region": "Hunan",
+        "reason": "Старый город на сваях",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Harbin Ice and Snow World",
+        "category": "theme_park",
+        "region": "Heilongjiang",
+        "reason": "Сезонный фестивальный парк",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mutianyu Great Wall",
+        "category": "landmark",
+        "region": "Beijing",
+        "reason": "Самостоятельная точка посещения общей стены",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Repulse Bay",
+        "category": "beach",
+        "region": "Hong Kong",
+        "reason": "Знаковый городской пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Wuzhen",
+        "category": "historic_town",
+        "region": "Zhejiang",
+        "reason": "Водный город",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Yangshuo",
+        "category": "historic_town",
+        "region": "Guangxi",
+        "reason": "Карстовый ландшафт реки Ли",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Yu Garden",
+        "category": "garden",
+        "region": "Shanghai",
+        "reason": "Классический сад",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Zhouzhuang",
+        "category": "historic_town",
+        "region": "Jiangsu",
+        "reason": "Классический водный город",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q1005993",
+        "reason": "Yabuli — один из основных горнолыжных курортов",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q8535635",
+        "reason": "Вулканический геопарк Хайкоу разнообразит Хайнань",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q71247",
+        "reason": "Jingzhou — исторический город с крепостными стенами",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1632877",
+        "reason": "Наскальные рисунки Hua Mountain — объект ЮНЕСКО",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q14475870",
+        "reason": "Silverstrand — локальный пляж Гонконга",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q19852428",
+        "reason": "Tusi Sites — уникальное наследие региональных правителей",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q50363320",
+        "reason": "Заснеженная лесная деревня Xuexiang — известное направление",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q197402",
+        "reason": "Zhangye — региональный центр геопарков и наследия",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q4107",
+        "reason": "Террасы цветных бассейнов Huanglong",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q11124244",
+        "reason": "Горный комплекс Wudang",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q15224718",
+        "reason": "Деревни Xidi/Hongcun с отражением архитектуры",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1428520",
+        "reason": "Озеро-полумесяц среди дюн",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q651278",
+        "reason": "Исторические скальные ниши Dazu",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1047061",
+        "reason": "Историческая пагода Большого дикого гуся",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q38432",
+        "reason": "Huangguoshu — крупнейший узнаваемый водопад",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q837935",
+        "reason": "Историческая площадь Senado",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1038473",
+        "reason": "Исторический ансамбль Qufu",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Сверить Universal Beijing Resort и Universal Studios Beijing: первое может быть родительской зоной, не отдельным визитом.",
+        "priority": "P1",
+        "id": "wd:Q65064627"
+      }
+    ]
+  },
+  {
+    "cc": "FJ",
+    "assessment": "Восемь мест на большой архипелаг; почти всё — города Вити-Леву и историческая Левука. Нет знаменитых пляжей, островов и рифов; Monuriki оставить featured как культурно узнаваемую локацию. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Mamanuca Islands",
+        "category": "landmark",
+        "region": "Western Division",
+        "reason": "Классический архипелаг Фиджи; возможна единая запись с выбором самостоятельных пляжей",
+        "priority": "P0",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Yasawa Islands",
+        "category": "landmark",
+        "region": "Western Division",
+        "reason": "Региональный островной маршрут",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Bouma National Heritage Park",
+        "category": "national_park",
+        "region": "Taveuni",
+        "reason": "Тропический лес и водопады Тавеуни",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Natadola Beach",
+        "category": "beach",
+        "region": "Viti Levu",
+        "reason": "Популярное самостоятельное пляжное направление",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Rainbow Reef",
+        "category": "dive_site",
+        "region": "Taveuni",
+        "reason": "Знаменитые мягкие кораллы и дайвинг",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Sigatoka Sand Dunes National Park",
+        "category": "national_park",
+        "region": "Western Division",
+        "reason": "Дюнный национальный парк, природный и археологический объект",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q111459004",
+        "reason": "Горный ландшафт Корояниту на Вити-Леву",
+        "priority": "P2"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Levuka city и Historical Port Town — перекрываются физически; уточнить опыт двух отдельных отметок",
+        "priority": "P2",
+        "id": "wd:Q17304996"
+      }
+    ]
+  },
+  {
+    "cc": "FM",
+    "assessment": "Формально представлено шесть мест, практически всё вокруг Понпеи; Чуук, Яп и Косраэ даны городами без природных и морских достопримечательностей. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Chuuk Lagoon",
+        "category": "dive_site",
+        "region": "Chuuk",
+        "reason": "Мировое направление дайвинга на затонувших судах",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Yap Stone Money Banks",
+        "category": "landmark",
+        "region": "Yap",
+        "reason": "Исторические каменные деньги в культурном ландшафте",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kepirohi Waterfall",
+        "category": "waterfall",
+        "region": "Pohnpei",
+        "reason": "Характерный лесной водопад",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Lelu Ruins",
+        "category": "archaeological_site",
+        "region": "Kosrae",
+        "reason": "Самостоятельный исторический комплекс острова",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q631152",
+        "reason": "Колониа на Япе уравновесит преобладание Понпеи",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1009384",
+        "reason": "Вено — отправная точка знакомства с архипелагом Чуук",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [],
+    "data_issues": []
+  },
+  {
+    "cc": "GE",
+    "assessment": "Горы, монастыри и крупные города уже сильны; Сванетия и Кахетия, пляжи и горнолыжные курорты требуют отдельных карточек. В отчёте 0 пляжей и 1 курорт. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Gergeti Trinity Church",
+        "category": "sacred_site",
+        "region": "Mtskheta-Mtianeti",
+        "reason": "Культовый храм на фоне Казбека, отдельно от национального парка",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mestia",
+        "category": "city",
+        "region": "Samegrelo-Zemo Svaneti",
+        "reason": "Основной город и центр Сванетии",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ushguli",
+        "category": "historic_town",
+        "region": "Samegrelo-Zemo Svaneti",
+        "reason": "Сванские каменные башни, наследие ЮНЕСКО",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Bakuriani",
+        "category": "ski_resort",
+        "region": "Samtskhe-Javakheti",
+        "reason": "Крупный горнолыжный центр",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Borjomi",
+        "category": "city",
+        "region": "Samtskhe-Javakheti",
+        "reason": "Курорт, самостоятельный визит от национального парка",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Martvili Canyon",
+        "category": "landmark",
+        "region": "Samegrelo-Zemo Svaneti",
+        "reason": "Популярный природный маршрут",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Sighnaghi",
+        "category": "historic_town",
+        "region": "Kakheti",
+        "reason": "Старый город и крепостные стены винного региона",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Uplistsikhe",
+        "category": "archaeological_site",
+        "region": "Shida Kartli",
+        "reason": "Пещерный город",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ureki Beach",
+        "category": "beach",
+        "region": "Guria",
+        "reason": "Известный черноморский пляж с тёмным песком",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q60786059",
+        "reason": "Горные долины и башни Хевсуретии повышают разнообразие северных маршрутов",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q944813",
+        "reason": "Гонио: характерная римская крепость у Чёрного моря",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1553013",
+        "reason": "Гудаури с характерным горным рельефом",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q12132935",
+        "reason": "Тушетия с горами и пастбищами",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Georgian National Museum — зонтичный музей; Simon Janashia Museum of Georgia — отдельный филиал. Проверить раздельную географию, не удваивать посещение.",
+        "priority": "P1",
+        "id": "wd:Q2586798"
+      }
+    ]
+  },
+  {
+    "cc": "ID",
+    "assessment": "Тропическая природа и вулканы представлены, но всего один дайв-сайт и восемь пляжей на крупнейшем архипелаге. Не хватает известных мест Бали, Сулавеси, Явы и мелких островов. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Ijen Crater",
+        "category": "mountain",
+        "region": "East Java",
+        "reason": "Кислотное озеро и вулканический ландшафт",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kelingking Beach",
+        "category": "beach",
+        "region": "Nusa Penida",
+        "reason": "Знаменитый утёс и пляж",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.indonesia.travel/us/en/destination/bali-nusa-tenggara/bali",
+        "art_after_add": true
+      },
+      {
+        "name": "Tana Toraja",
+        "category": "cultural_landscape",
+        "region": "South Sulawesi",
+        "reason": "Традиционные деревни и погребальное наследие",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.indonesia.travel/us/en/destination/sulawesi/south-sulawesi/tana-toraja"
+      },
+      {
+        "name": "Tanah Lot",
+        "category": "sacred_site",
+        "region": "Bali",
+        "reason": "Морской храм на скале",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.indonesia.travel/us/en/destination/bali-nusa-tenggara/bali/tanah-lot"
+      },
+      {
+        "name": "Ubud",
+        "category": "city",
+        "region": "Bali",
+        "reason": "Культурный центр Бали",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Uluwatu Temple",
+        "category": "sacred_site",
+        "region": "Bali",
+        "reason": "Храм на утёсе",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.indonesia.travel/us/en/destination/bali-nusa-tenggara/bali"
+      },
+      {
+        "name": "Banda Islands",
+        "category": "landmark",
+        "region": "Maluku",
+        "reason": "История пряностей, рифы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Besakih Temple",
+        "category": "sacred_site",
+        "region": "Bali",
+        "reason": "Главный храмовый комплекс",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Gili Trawangan",
+        "category": "landmark",
+        "region": "Lombok",
+        "reason": "Популярный островной отдых",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Jatiluwih Rice Terraces",
+        "category": "cultural_landscape",
+        "region": "Bali",
+        "reason": "Самостоятельная часть Subak",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Tegalalang Rice Terrace",
+        "category": "cultural_landscape",
+        "region": "Bali",
+        "reason": "Рисовые террасы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ulun Danu Beratan Temple",
+        "category": "sacred_site",
+        "region": "Bali",
+        "reason": "Храм на озере",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "USAT Liberty wreck",
+        "category": "dive_site",
+        "region": "Tulamben",
+        "reason": "Один из культовых дайв-сайтов Бали",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Wae Rebo",
+        "category": "historic_town",
+        "region": "Flores",
+        "reason": "Традиционные конические дома",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q28723645",
+        "reason": "Ciletuh-Palabuhanratu — геопарк западной Явы",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q37648",
+        "reason": "Gitgit — известный водопад Бали",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q4256050",
+        "reason": "Thousand Islands — морская природа рядом с Джакартой",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q16965955",
+        "reason": "Ombilin — индустриальное наследие ЮНЕСКО",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q19746970",
+        "reason": "Pandawa Beach — район Бали",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1869598",
+        "reason": "Senggigi — ключевой курорт Ломбока",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q105624140",
+        "reason": "Parangtritis — известный пляж Явы",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q4420683",
+        "reason": "Sipisopiso — знаменитый водопад Суматры",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q751181",
+        "reason": "Разноцветные кратерные озёра Kelimutu",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q1517532",
+        "reason": "Рифы Bunaken",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q17134727",
+        "reason": "Рисовые террасы Subak",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q158470",
+        "reason": "Гора Agung",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1378379",
+        "reason": "Речной лес Tanjung Puting",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q96012243",
+        "reason": "Исторический городской ландшафт Yogyakarta",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Проверить Borobudur и Borobudur Temple Compounds, Komodo и Taman Nasional Komodo: возможное удвоение одного визита.",
+        "priority": "P1"
+      }
+    ]
+  },
+  {
+    "cc": "IN",
+    "assessment": "Сильная выборка городов и парков, но недопредставлены классические горные курорты, туристическое побережье вне Кералы, паломничество и исторические города. Необходимо усилить покрытие по штатам, не только столицы. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Auli",
+        "category": "ski_resort",
+        "region": "Uttarakhand",
+        "reason": "Крупный гималайский курорт",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.incredibleindia.gov.in/en/uttarakhand/badrinath/auli"
+      },
+      {
+        "name": "Darjeeling",
+        "category": "city",
+        "region": "West Bengal",
+        "reason": "Чайный регион и горная железная дорога",
+        "priority": "P0",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Jaisalmer Fort",
+        "category": "castle",
+        "region": "Rajasthan",
+        "reason": "Живая крепость, компонент ЮНЕСКО",
+        "priority": "P0",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Mysore Palace",
+        "category": "landmark",
+        "region": "Karnataka",
+        "reason": "Ключевой дворец страны",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.incredibleindia.gov.in/en/trips/trip-listing/discover-mysuru-in-a-royal-adventure"
+      },
+      {
+        "name": "Rishikesh",
+        "category": "city",
+        "region": "Uttarakhand",
+        "reason": "Йога, Ганг и паломничество",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Baga Beach",
+        "category": "beach",
+        "region": "Goa",
+        "reason": "Популярный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Calangute Beach",
+        "category": "beach",
+        "region": "Goa",
+        "reason": "Пляжный курорт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Gwalior Fort",
+        "category": "castle",
+        "region": "Madhya Pradesh",
+        "reason": "Знаковый дворцово-крепостной ансамбль",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Haridwar",
+        "category": "city",
+        "region": "Uttarakhand",
+        "reason": "Священный город",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Jagannath Temple",
+        "category": "sacred_site",
+        "region": "Odisha",
+        "reason": "Одна из главных целей паломничества",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Munnar",
+        "category": "cultural_landscape",
+        "region": "Kerala",
+        "reason": "Чайные холмы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Nubra Valley",
+        "category": "landmark",
+        "region": "Ladakh",
+        "reason": "Высокогорная пустынная долина",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Om Beach",
+        "category": "beach",
+        "region": "Karnataka",
+        "reason": "Пляж Гокарны",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ooty",
+        "category": "city",
+        "region": "Tamil Nadu",
+        "reason": "Холмистый курорт Udhagamandalam",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Orchha",
+        "category": "historic_town",
+        "region": "Madhya Pradesh",
+        "reason": "Исторический город с дворцами и храмами",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Radhanagar Beach",
+        "category": "beach",
+        "region": "Andaman and Nicobar",
+        "reason": "Знаковый островной пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ramanathaswamy Temple",
+        "category": "sacred_site",
+        "region": "Tamil Nadu",
+        "reason": "Исторический храм Rameswaram",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Solang Valley",
+        "category": "ski_resort",
+        "region": "Himachal Pradesh",
+        "reason": "Горный туризм рядом с Манали",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Vaishno Devi",
+        "category": "sacred_site",
+        "region": "Jammu and Kashmir",
+        "reason": "Крупный горный паломнический маршрут",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Venkateswara Temple Tirumala",
+        "category": "sacred_site",
+        "region": "Andhra Pradesh",
+        "reason": "Крупный храм отдельно от Tirupati",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q200049",
+        "reason": "Ajmer — важный город паломничества",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q25931399",
+        "reason": "Capitol Complex — отдельный объект мирового наследия",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q28180462",
+        "reason": "Dandi Beach — исторический Соляной поход",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q110516565",
+        "reason": "Imphal Peace Museum — история северо-востока",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1723746",
+        "reason": "Kanger Ghati — парк Чхаттисгарха",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2985097",
+        "reason": "Sultanpur — региональный центр наблюдения за птицами",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q38386",
+        "reason": "Vantawng — известный водопад Мизорама",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q605897",
+        "reason": "Долина цветов в Гималаях",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q37545",
+        "reason": "Dudhsagar — водопад и железная дорога",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q192295",
+        "reason": "Gol Gumbaz — исторический мавзолей",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1025272",
+        "reason": "Горные склоны Gulmarg",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1737898",
+        "reason": "Keibul Lamjao — плавучий растительный ландшафт",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1246283",
+        "reason": "Горная крепость Kumbhalgarh",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q3631209",
+        "reason": "Nohkalikai — водопад Мегхалаи",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2048357",
+        "reason": "Palolem — пляжный пейзаж Гоа",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q916943",
+        "reason": "Исторический храм Brihadisvara",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Проверить Alang Ship Breaking Yard: это промышленная площадка, не пляжный отдых.",
+        "priority": "P1",
+        "id": "wd:Q336318"
+      },
+      {
+        "description": "Gobindgarh Fort — историческая крепость, а не только тематический парк.",
+        "priority": "P1",
+        "id": "wd:Q19891598"
+      },
+      {
+        "description": "Meenakshi — храмовый ансамбль, не просто башня; проверить подтип.",
+        "priority": "P1"
+      }
+    ]
+  },
+  {
+    "cc": "JP",
+    "assessment": "390 мест, почти все национальные парки уже featured; три лыжных записи и пять пляжей — существенный пробел. Дополнить сильнее регионы Киото/Кансай, Тохоку, Сикоку, Кюсю, Окинаву и знаменитые классические сады и замки. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Kenrokuen",
+        "category": "garden",
+        "region": "Ishikawa",
+        "reason": "Один из трёх великих японских садов",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Korakuen",
+        "category": "garden",
+        "region": "Okayama",
+        "reason": "Один из трёх великих садов",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kumamoto Castle",
+        "category": "castle",
+        "region": "Kumamoto",
+        "reason": "Главный замок Кюсю",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Nozawa Onsen Ski Resort",
+        "category": "ski_resort",
+        "region": "Nagano",
+        "reason": "Классический курорт",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.japan.travel/en/sports/snow/top-recommendations/nozawa-onsen/"
+      },
+      {
+        "name": "Shiga Kogen",
+        "category": "ski_resort",
+        "region": "Nagano",
+        "reason": "Огромный горнолыжный район",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.japan.travel/en/spot/2241/"
+      },
+      {
+        "name": "Appi Kogen",
+        "category": "ski_resort",
+        "region": "Iwate",
+        "reason": "Регион Тохоку",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Arashiyama Bamboo Grove",
+        "category": "landmark",
+        "region": "Kyoto",
+        "reason": "Бамбуковая роща",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Beppu",
+        "category": "city",
+        "region": "Oita",
+        "reason": "Курорт геотермальных источников",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Dogo Onsen",
+        "category": "landmark",
+        "region": "Ehime",
+        "reason": "Историческая купальня",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Dotonbori",
+        "category": "landmark",
+        "region": "Osaka",
+        "reason": "Главная прогулочная улица Осаки",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Furano Ski Resort",
+        "category": "ski_resort",
+        "region": "Hokkaido",
+        "reason": "Крупный снежный курорт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Furuzamami Beach",
+        "category": "beach",
+        "region": "Okinawa",
+        "reason": "Островной пляж Kerama",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Hikone Castle",
+        "category": "castle",
+        "region": "Shiga",
+        "reason": "Исторический замок",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kabira Bay",
+        "category": "beach",
+        "region": "Okinawa",
+        "reason": "Бирюзовая бухта Ishigaki",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kamikochi",
+        "category": "landmark",
+        "region": "Nagano",
+        "reason": "Культовая альпийская долина",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kusatsu Onsen",
+        "category": "landmark",
+        "region": "Gunma",
+        "reason": "Знаменитые горячие источники",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Matsushima Bay",
+        "category": "landmark",
+        "region": "Miyagi",
+        "reason": "Один из трёх знаменитых видов Японии",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Matsuyama Castle",
+        "category": "castle",
+        "region": "Ehime",
+        "reason": "Знаменитый замок Сикоку",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Naeba Ski Resort",
+        "category": "ski_resort",
+        "region": "Niigata",
+        "reason": "Знаменитый курорт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Nara Park",
+        "category": "garden",
+        "region": "Nara",
+        "reason": "Известный парк с оленями",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ritsurin Garden",
+        "category": "garden",
+        "region": "Kagawa",
+        "reason": "Выдающийся сад Сикоку",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Rusutsu Resort",
+        "category": "ski_resort",
+        "region": "Hokkaido",
+        "reason": "Крупный курорт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Takachiho Gorge",
+        "category": "landmark",
+        "region": "Miyazaki",
+        "reason": "Ущелье с водопадами",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tateyama Kurobe Alpine Route",
+        "category": "landmark",
+        "region": "Toyama",
+        "reason": "Горный маршрут со снежными стенами",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tottori Sand Dunes",
+        "category": "landmark",
+        "region": "Tottori",
+        "reason": "Уникальные прибрежные дюны",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Yonaha Maehama Beach",
+        "category": "beach",
+        "region": "Okinawa",
+        "reason": "Знаменитый островной пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Zao Onsen Ski Resort",
+        "category": "ski_resort",
+        "region": "Yamagata",
+        "reason": "Известные заснеженные деревья, отдельно от национального парка",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q996212",
+        "reason": "Kujukuri — длинный пляж Тихоокеанского побережья",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q148543",
+        "reason": "Kyushu National Museum — крупный исторический музей",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1196295",
+        "reason": "Shikotsu — озеро Хоккайдо",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1203756",
+        "reason": "Yamanaka — горное озеро у Фудзи",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q207321",
+        "reason": "Matsue — исторический город западного Хонсю",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q200022",
+        "reason": "Matsuyama — важнейший исторический центр Сикоку",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q985290",
+        "reason": "Meiji-mura — музей исторической архитектуры",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2977589",
+        "reason": "Ohara — сельские сады и храмовое наследие",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q8060490",
+        "reason": "Yuigahama — историческое курортное побережье Камакуры",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q1365882",
+        "reason": "Водопад Nachi",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q1011157",
+        "reason": "Альпийские пейзажи Hakuba",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q5302436",
+        "reason": "Обезьяны в горячих источниках Jigokudani",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q577372",
+        "reason": "Горный пейзаж Kawaguchi",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q127378385",
+        "reason": "Исторический рудничный ландшафт Sado",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q128841",
+        "reason": "Вулкан Sakurajima",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q739391",
+        "reason": "Морское и горное наследие Shiretoko",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q907052",
+        "reason": "Исторический замок Shuri с учётом состояния восстановления",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Kyoto Prefecture классифицирован как world_heritage: уточнить, что это не сама префектура.",
+        "priority": "P1",
+        "id": "wd:Q120730"
+      },
+      {
+        "description": "Tokyo Disney Resort и отдельные тематические парки — возможная зонтичная запись, считать самостоятельные посещения.",
+        "priority": "P1",
+        "id": "wd:Q605492"
+      },
+      {
+        "description": "Проверить устаревшую запись Tokyo One Piece Tower и действующий статус.",
+        "priority": "P1",
+        "id": "wd:Q28531358"
+      }
+    ]
+  },
+  {
+    "cc": "KG",
+    "assessment": "Горы и озёра представлены достойно, однако в каталоге нет горнолыжных центров и классических пунктов пеших маршрутов. Не хватает объектов Шёлкового пути и южных долин. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Karakol Ski Base",
+        "category": "ski_resort",
+        "region": "Issyk-Kul",
+        "reason": "Крупный горнолыжный центр",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tash Rabat",
+        "category": "landmark",
+        "region": "Naryn",
+        "reason": "Средневековый каменный караван-сарай",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ala-Kul Lake",
+        "category": "lake",
+        "region": "Issyk-Kul",
+        "reason": "Знаменитое высокогорное озеро",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Arslanbob",
+        "category": "cultural_landscape",
+        "region": "Jalal-Abad",
+        "reason": "Ореховые леса и деревня",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Jeti-Oguz",
+        "category": "landmark",
+        "region": "Issyk-Kul",
+        "reason": "Знаменитые красные скалы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Skazka Canyon",
+        "category": "landmark",
+        "region": "Issyk-Kul",
+        "reason": "Красные скалы и выветренные формы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q20626985",
+        "reason": "Горы и маршруты близ Каракола",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q311946",
+        "reason": "Нарын — самостоятельный региональный центр путешествий",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q2298945",
+        "reason": "Юрты на берегу Сон-Куля",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q40544",
+        "reason": "Альпийская долина Ала-Арча",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q852032",
+        "reason": "Историческая башня Бурана",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q4408855",
+        "reason": "Озеро Сары-Челек в горных лесах",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Пограничные вершины Lenin Peak и Khan Tengri получают регион соседней страны; проверить отображение страны/региона.",
+        "priority": "P1"
+      }
+    ]
+  },
+  {
+    "cc": "KH",
+    "assessment": "Храмы Ангкора, города и национальные парки покрыты хорошо. Существенно недостаёт островного отдыха и конкретных мест за пределами столицы и Сиемреапа. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Koh Rong",
+        "category": "landmark",
+        "region": "Preah Sihanouk",
+        "reason": "Главный курортный остров",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "art_after_add": true
+      },
+      {
+        "name": "Royal Palace Phnom Penh",
+        "category": "landmark",
+        "region": "Phnom Penh",
+        "reason": "Самостоятельный дворцовый комплекс",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Bamboo Train",
+        "category": "landmark",
+        "region": "Battambang",
+        "reason": "Локальная туристическая достопримечательность",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Banteay Srei",
+        "category": "temple",
+        "region": "Siem Reap",
+        "reason": "Известный храм с красным песчаником",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Koh Rong Sanloem",
+        "category": "landmark",
+        "region": "Preah Sihanouk",
+        "reason": "Лагуны и пляжи",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Otres Beach",
+        "category": "beach",
+        "region": "Preah Sihanouk",
+        "reason": "Пляжная категория отсутствует",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Yeak Laom Lake",
+        "category": "lake",
+        "region": "Ratanakiri",
+        "reason": "Озеро в вулканическом кратере",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q1350362",
+        "reason": "Banlung — ворота восточных природных маршрутов",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q10859501",
+        "reason": "Stung Treng — речные острова и север Меконга",
+        "priority": "P2"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q1818746",
+        "reason": "Древние кирпичные башни Sambor Prei Kuk",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q510882",
+        "reason": "Лес и водопады Phnom Kulen",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Cambodian Memorial Sites — составное наследие; уточнить отдельные точки Tuol Sleng и Choeung Ek с уважительной иллюстрацией.",
+        "priority": "P1",
+        "id": "wd:Q134721311"
+      }
+    ]
+  },
+  {
+    "cc": "KI",
+    "assessment": "Четыре места, основные атоллы отсутствуют. Три featured оправданы; Banana не требует повышения ради количества. Нужны историческая и природная география Line Islands и пляжные лагуны. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Kiritimati",
+        "category": "landmark",
+        "region": "Line Islands",
+        "reason": "Один из крупнейших коралловых атоллов, птицы и лагуны",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Abaiang Atoll",
+        "category": "landmark",
+        "region": "Gilbert Islands",
+        "reason": "Лагуна и традиционная островная жизнь",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Betio World War II sites",
+        "category": "monument",
+        "region": "Tarawa",
+        "reason": "Исторические места Тихоокеанской войны; выбрать реально доступные мемориалы",
+        "priority": "P1",
+        "status": "verify_alias"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [],
+    "data_issues": [
+      {
+        "description": "Kanton Island классифицирован как city; островной объект лучше отражает содержание.",
+        "priority": "P1",
+        "id": "wd:Q30895"
+      }
+    ]
+  },
+  {
+    "cc": "KP",
+    "assessment": "Северная Корея имеет ценное историческое и природное наследие, несмотря на ограничения поездок. В отличие от Пхеньяна, горные и прибрежные районы представлены слабо. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Mount Myohyang",
+        "category": "mountain",
+        "region": "North Pyongan",
+        "reason": "Исторический горный ландшафт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Pohyon Temple",
+        "category": "temple",
+        "region": "North Pyongan",
+        "reason": "Исторический буддийский монастырь",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Songdowon Beach",
+        "category": "beach",
+        "region": "Kangwon",
+        "reason": "Курортный район Wonsan",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ulim Waterfall",
+        "category": "waterfall",
+        "region": "Kangwon",
+        "reason": "Известный горный водопад",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q109356",
+        "reason": "Hamhung — крупный исторический и портовый город",
+        "priority": "P2"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q277525",
+        "reason": "Исторические погребальные комплексы Когурё; исторический ландшафт без копирования музейных изображений",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q714023",
+        "reason": "Кратерное озеро Чхонджи",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q107635",
+        "reason": "Вулканический горный пейзаж Пэктусан",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Heaven Lake на границе: отображаемый регион Jilin относится к Китаю.",
+        "priority": "P1",
+        "id": "wd:Q714023"
+      }
+    ]
+  },
+  {
+    "cc": "KR",
+    "assessment": "Корея сильна по историческим объектам и национальным паркам. Два пляжа при трёх морских побережьях и острове Чеджу, шесть лыжных записей, часть которых широкие районы. Нужны отдельные местные места.",
+    "missing": [
+      {
+        "name": "Bukchon Hanok Village",
+        "category": "historic_town",
+        "region": "Seoul",
+        "reason": "Традиционный городской квартал",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Haedong Yonggungsa",
+        "category": "temple",
+        "region": "Busan",
+        "reason": "Исторический буддийский храм у моря",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Seongsan Ilchulbong",
+        "category": "mountain",
+        "region": "Jeju",
+        "reason": "Вулканический конус у моря, компонент UNESCO",
+        "priority": "P0",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Boseong Green Tea Fields",
+        "category": "cultural_landscape",
+        "region": "South Jeolla",
+        "reason": "Чайные холмы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Gamcheon Culture Village",
+        "category": "historic_town",
+        "region": "Busan",
+        "reason": "Городской культурный ландшафт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Gyeongpo Beach",
+        "category": "beach",
+        "region": "Gangwon",
+        "reason": "Известный восточный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Hamdeok Beach",
+        "category": "beach",
+        "region": "Jeju",
+        "reason": "Бирюзовое побережье",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Hyeopjae Beach",
+        "category": "beach",
+        "region": "Jeju",
+        "reason": "Популярный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Jeongbang Waterfall",
+        "category": "waterfall",
+        "region": "Jeju",
+        "reason": "Водопад прямо в море",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Jungmun Saekdal Beach",
+        "category": "beach",
+        "region": "Jeju",
+        "reason": "Курортный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Nami Island",
+        "category": "garden",
+        "region": "Gangwon",
+        "reason": "Популярный островной парк",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Suncheon Bay Wetland Reserve",
+        "category": "nature_reserve",
+        "region": "South Jeolla",
+        "reason": "Приливные болота и птицы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Vivaldi Park Ski World",
+        "category": "ski_resort",
+        "region": "Gangwon",
+        "reason": "Известный горнолыжный центр",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Namsan Seoul Tower park",
+        "category": "landmark",
+        "region": "Seoul",
+        "reason": "Точка прогулки, возможна часть существующего объекта",
+        "priority": "P2",
+        "status": "verify_alias"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q42056",
+        "reason": "Gangneung — побережье и олимпийский город",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q17413589",
+        "reason": "Mudeungsan — горы около Кванджу",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q562341",
+        "reason": "Muju Resort — горнолыжный юг страны",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q42112",
+        "reason": "Suncheon — региональный природно-культурный центр",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q706301",
+        "reason": "Wolchulsan — характерные скальные вершины",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q42125",
+        "reason": "Yeosu — морское направление",
+        "priority": "P1"
+      }
+    ],
+    "demote": [
+      {
+        "id": "wd:Q188624",
+        "reason": "Pyeongchang County — район; отдельные Yongpyong, Alpensia и Phoenix Park уже в каталоге. Оставить как географию и исправить подтип",
+        "priority": "P1"
+      }
+    ],
+    "art": [
+      {
+        "id": "wd:Q707067",
+        "reason": "Горные скалы Bukhansan над Сеулом",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q495370",
+        "reason": "Морской пляж Gwangalli, композиция без копирования чужих дизайнов",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q3113345",
+        "reason": "Исторические деревни Hahoe/Yangdong",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q6958106",
+        "reason": "Осенний лес Naejangsan",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q465345",
+        "reason": "Средневековые ворота Namdaemun",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q485409",
+        "reason": "Характерный горный пейзаж Yongpyong",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Everland — парк развлечений, а не только zoo.",
+        "priority": "P1",
+        "id": "wd:Q494673"
+      }
+    ]
+  },
+  {
+    "cc": "KZ",
+    "assessment": "Природные места Алматинской области сильны, но на западе и в центре страны мало конкретных достопримечательностей. Всего один лыжный курорт; не хватает археологических памятников, исторических центров и пустынного ландшафта. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Bozzhyra",
+        "category": "landmark",
+        "region": "Mangystau",
+        "reason": "Ослепительно белые меловые останцы",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tamgaly Petroglyphs",
+        "category": "archaeological_site",
+        "region": "Almaty Region",
+        "reason": "Наскальные рисунки ЮНЕСКО",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Aisha Bibi Mausoleum",
+        "category": "monument",
+        "region": "Jambyl",
+        "reason": "Средневековый мавзолей",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ak Bulak Ski Resort",
+        "category": "ski_resort",
+        "region": "Almaty Region",
+        "reason": "Ещё один региональный горнолыжный курорт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Baikonur Cosmodrome",
+        "category": "landmark",
+        "region": "Kyzylorda",
+        "reason": "Космическая история, проверить режим посещения",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Beket Ata Underground Mosque",
+        "category": "sacred_site",
+        "region": "Mangystau",
+        "reason": "Региональное паломничество",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Medeu",
+        "category": "landmark",
+        "region": "Almaty",
+        "reason": "Известный высокогорный каток",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Otrar",
+        "category": "archaeological_site",
+        "region": "Turkistan",
+        "reason": "Древний город Шёлкового пути",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Sherkala",
+        "category": "mountain",
+        "region": "Mangystau",
+        "reason": "Характерная известняковая гора",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q198989",
+        "reason": "Aktau — отправная точка побережья и пустынных маршрутов",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1817735",
+        "reason": "Bayanaul — известный национальный парк Павлодарской области",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1299817",
+        "reason": "Marqaköl — характерное горное озеро востока",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q486545",
+        "reason": "Taraz — древний центр Шёлкового пути",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q112114452",
+        "reason": "Ulytau — культурный и степной ландшафт",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q1070248",
+        "reason": "Озеро Kaindy с затопленными елями",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q447047",
+        "reason": "Поющий бархан и Актау Altyn-Emel",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q4099294",
+        "reason": "Гранитные скалы и озеро Бурабай",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q4228940",
+        "reason": "Кольсайские горные озёра",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2963663",
+        "reason": "Горнолыжный Шымбулак",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "LA",
+    "assessment": "Сильные Луангпрабанг, Куанг-Си, Долина кувшинов и Чампасак. Не хватает отдельных храмов и природных маршрутов, а не административных городов. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Kong Lor Cave",
+        "category": "cave",
+        "region": "Khammouane",
+        "reason": "Длинная подземная река",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Pha That Luang",
+        "category": "sacred_site",
+        "region": "Vientiane",
+        "reason": "Национальный символ",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Vang Vieng",
+        "category": "city",
+        "region": "Vientiane Province",
+        "reason": "Карстовый регион и река Nam Song",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Bolaven Plateau",
+        "category": "cultural_landscape",
+        "region": "Champasak",
+        "reason": "Кофейные плантации и водопады",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Patuxai",
+        "category": "monument",
+        "region": "Vientiane",
+        "reason": "Исторический памятник столицы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Si Phan Don",
+        "category": "landmark",
+        "region": "Champasak",
+        "reason": "Четыре тысячи островов Меконга",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Wat Xieng Thong",
+        "category": "temple",
+        "region": "Luang Prabang",
+        "reason": "Исторический монастырь",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q660793",
+        "reason": "Luang Namtha — центр этнокультурных и лесных маршрутов",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1018701",
+        "reason": "Thakhek — база карстовых и пещерных маршрутов",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q5765542",
+        "reason": "Лаосский карст Hin Nam No и пещерный ландшафт",
+        "priority": "P0"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Объединённое трансграничное наследие Phong Nha–Kẻ Bàng / Hin Nam No: проверить страну, регион и отдельный опыт посещения.",
+        "priority": "P1",
+        "id": "wd:Q23513"
+      }
+    ]
+  },
+  {
+    "cc": "LK",
+    "assessment": "Двадцать шесть национальных парков при единственном пляже. Важна пляжная география и самостоятельные чайные регионы, священные места, отдельные исторические точки. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Arugam Bay",
+        "category": "beach",
+        "region": "Eastern",
+        "reason": "Знаменитый сёрфинг",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mirissa Beach",
+        "category": "beach",
+        "region": "Southern",
+        "reason": "Известный южный пляж",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Nine Arch Bridge",
+        "category": "bridge",
+        "region": "Uva",
+        "reason": "Исторический железнодорожный виадук",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Temple of the Sacred Tooth Relic",
+        "category": "sacred_site",
+        "region": "Central",
+        "reason": "Святыня Канди, отдельный визит",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Bentota Beach",
+        "category": "beach",
+        "region": "Southern",
+        "reason": "Курортный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Dondra Head Lighthouse",
+        "category": "lighthouse",
+        "region": "Southern",
+        "reason": "Крайняя точка острова",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ella",
+        "category": "city",
+        "region": "Uva",
+        "reason": "Центр высокогорного туризма",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Hikkaduwa Beach",
+        "category": "beach",
+        "region": "Southern",
+        "reason": "Самостоятельный пляж отдельно от морского парка",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mihintale",
+        "category": "sacred_site",
+        "region": "North Central",
+        "reason": "Историческая колыбель буддизма на острове",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Nuwara Eliya",
+        "category": "city",
+        "region": "Central",
+        "reason": "Колониальный горный курорт и чай",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Pasikudah Beach",
+        "category": "beach",
+        "region": "Eastern",
+        "reason": "Защищённая бухта",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Unawatuna Beach",
+        "category": "beach",
+        "region": "Southern",
+        "reason": "Популярный пляж близ Галле",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q37307",
+        "reason": "Baker’s Falls — отдельная прогулочная точка Horton Plains",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q390096",
+        "reason": "Badulla — региональный город горной железной дороги",
+        "priority": "P2"
+      },
+      {
+        "id": "wd:Q508753",
+        "reason": "Ratnapura — традиционный регион драгоценных камней",
+        "priority": "P2"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q37549",
+        "reason": "Каскады водопада Diyaluma",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q15253488",
+        "reason": "Скопления слонов Minneriya",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q7036906",
+        "reason": "Пляж Nilaveli",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q131875",
+        "reason": "Слоновьи ландшафты Udawalawe",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q3524793",
+        "reason": "Леопарды и лесные озёра Wilpattu",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Galle city и Old Town of Galle — разный масштаб посещения; не удваивать при совпадающих точках.",
+        "priority": "P2"
+      }
+    ]
+  },
+  {
+    "cc": "MH",
+    "assessment": "В стране одна карточка, Majuro. Отсутствуют важнейшие исторические и природные места Маршалловых островов, поэтому приоритет — каталог, не демоушн или повторные рисунки. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Bikini Atoll Nuclear Test Site",
+        "category": "world_heritage",
+        "region": "Ralik Chain",
+        "reason": "ЮНЕСКО и история ядерных испытаний; явно отмечать ограничения и последствия",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://whc.unesco.org/en/list/1339/",
+        "art_hold": "sensitive_or_non_point"
+      },
+      {
+        "name": "Alele Museum",
+        "category": "museum",
+        "region": "Majuro",
+        "reason": "История и традиционная культура",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Arno Atoll",
+        "category": "landmark",
+        "region": "Ratak Chain",
+        "reason": "Коралловые лагуны рядом со столицей",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Laura Beach",
+        "category": "beach",
+        "region": "Majuro",
+        "reason": "Природный пляж лагуны",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [],
+    "data_issues": []
+  },
+  {
+    "cc": "MM",
+    "assessment": "Базовые Баган, Шведагон и Инле покрыты, но в каталоге только один пляж и отсутствуют отдельные памятники Мандалая, древние города Пью, острова и горные маршруты. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Mergui Archipelago",
+        "category": "landmark",
+        "region": "Tanintharyi",
+        "reason": "Островная и дайвинговая география",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Pyu Ancient Cities",
+        "category": "archaeological_site",
+        "region": "Bago/Magway",
+        "reason": "Объект ЮНЕСКО с тремя древними городами",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://whc.unesco.org/en/list/1444/"
+      },
+      {
+        "name": "U Bein Bridge",
+        "category": "bridge",
+        "region": "Mandalay",
+        "reason": "Исторический деревянный мост",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kakku Pagodas",
+        "category": "sacred_site",
+        "region": "Shan",
+        "reason": "Характерное множество ступ",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kuthodaw Pagoda",
+        "category": "temple",
+        "region": "Mandalay",
+        "reason": "Исторический храмовый ансамбль",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mandalay Hill",
+        "category": "landmark",
+        "region": "Mandalay",
+        "reason": "Обзорный холм и святыни",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mrauk U",
+        "category": "archaeological_site",
+        "region": "Rakhine",
+        "reason": "Исторический храмовый город",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ngwe Saung Beach",
+        "category": "beach",
+        "region": "Ayeyarwady",
+        "reason": "Популярный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q1360304",
+        "reason": "Monywa — крупный исторический региональный город",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1018163",
+        "reason": "Myeik — центр островного региона",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q3056649",
+        "reason": "Озеро Indawgyi",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q6482433",
+        "reason": "Морской пейзаж Lampi",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q7229106",
+        "reason": "Лесистый вулканический склон Popa",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Kyaiktiyo Pagoda — священное место или храм, не просто башня.",
+        "priority": "P1",
+        "id": "wd:Q1192804"
+      }
+    ]
+  },
+  {
+    "cc": "MN",
+    "assessment": "Ключевые природные территории есть, но ни один нестоличный город не featured. Не хватает монастырей, локальных маркеров Гоби и достопримечательностей степного культурного ландшафта.",
+    "missing": [
+      {
+        "name": "Bayanzag Flaming Cliffs",
+        "category": "landmark",
+        "region": "Ömnögovi",
+        "reason": "Красные скалы и палеонтология",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Erdene Zuu Monastery",
+        "category": "temple",
+        "region": "Övörkhangai",
+        "reason": "Главный исторический монастырь, отдельно от Karakorum",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Orkhon Valley Cultural Landscape",
+        "category": "cultural_landscape",
+        "region": "Övörkhangai",
+        "reason": "ЮНЕСКО, культурный ландшафт помимо Karakorum",
+        "priority": "P0",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Amarbayasgalant Monastery",
+        "category": "temple",
+        "region": "Selenge",
+        "reason": "Исторический монастырь",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Khongoryn Els",
+        "category": "landmark",
+        "region": "Ömnögovi",
+        "reason": "Песчаные дюны Гоби, отдельная точка от национального парка",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Sky Resort",
+        "category": "ski_resort",
+        "region": "Ulaanbaatar",
+        "reason": "Локальный горнолыжный отдых",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tsenkher Hot Springs",
+        "category": "landmark",
+        "region": "Arkhangai",
+        "reason": "Известный термальный район",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Yolyn Am",
+        "category": "landmark",
+        "region": "Ömnögovi",
+        "reason": "Ущелье Гоби, отдельно от парка",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q822808",
+        "reason": "Dalanzadgad — ворота к Гоби",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q529834",
+        "reason": "Tsetserleg — региональный исторический центр",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q95927289",
+        "reason": "Ulaagchinii Khar Nuur — озеро и дюны",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q297060",
+        "reason": "Ölgii — центр казахской культуры и Алтая",
+        "priority": "P1"
+      }
+    ],
+    "demote": [
+      {
+        "id": "wd:Q92251438",
+        "reason": "Har Us Nuur и Khar Us Nuur (Q24036677) выглядят двумя записями одного парка; после идентификации оставить featured у одной",
+        "priority": "P1"
+      }
+    ],
+    "art": [
+      {
+        "id": "wd:Q4499886",
+        "reason": "Вулкан и озеро Khorgo",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1639106",
+        "reason": "Лошади Пржевальского Khustain Nuruu",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q4470791",
+        "reason": "Водопад Ulaan Tsutgalan",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Сверить дубликаты Har Us Nuur / Khar Us Nuur; городской National Garden Park не national park.",
+        "priority": "P1"
+      }
+    ]
+  },
+  {
+    "cc": "MV",
+    "assessment": "Двадцать городов, ни одного пляжа, рифа или дайв-сайта — наиболее сильный дисбаланс между туристическим брендом и содержанием во всём регионе. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Hanifaru Bay",
+        "category": "marine_protected_area",
+        "region": "Baa Atoll",
+        "reason": "Скопления мант, снорклинг, а не scuba",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://visitmaldives.com/en/experience/diving-in-the-maldives-a-guide-to-sharks-mantas-reefs-and-underwater-adventures-1"
+      },
+      {
+        "name": "South Ari Atoll Marine Protected Area",
+        "category": "marine_protected_area",
+        "region": "Alif Dhaal",
+        "reason": "Встречи с китовыми акулами",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://visitmaldives.com/index.php/en/experience/why-the-maldives-belongs-on-every-divers-bucket-list"
+      },
+      {
+        "name": "Banana Reef",
+        "category": "dive_site",
+        "region": "North Malé Atoll",
+        "reason": "Известный риф",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Dhigurah",
+        "category": "landmark",
+        "region": "Alif Dhaal",
+        "reason": "Длинная песчаная коса",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Friday Mosque Malé",
+        "category": "sacred_site",
+        "region": "Kaafu",
+        "reason": "Историческая коралловая мечеть",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Maafushi",
+        "category": "landmark",
+        "region": "Kaafu",
+        "reason": "Популярный населённый курортный остров",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Maaya Thila",
+        "category": "dive_site",
+        "region": "North Ari Atoll",
+        "reason": "Известный дайв-сайт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Thoondu Beach",
+        "category": "beach",
+        "region": "Fuvahmulah",
+        "reason": "Особый галечный пляж",
+        "priority": "P1",
+        "status": "absent_candidate",
+        "source": "https://visitmaldives.com/en/experience/for-lovers-of-marine-life"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q2053471",
+        "reason": "Rasdhoo — база наблюдения за морской фауной",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q779848",
+        "reason": "Thulusdhoo — известный сёрфинг",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [],
+    "data_issues": []
+  },
+  {
+    "cc": "MY",
+    "assessment": "Отсутствуют целые главы туристической географии: Taman Negara, Langkawi, Cameron Highlands и знаменитый дайвинг Сабаха. Один пляж при морском характере страны — приоритетный пробел. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Cameron Highlands",
+        "category": "cultural_landscape",
+        "region": "Pahang",
+        "reason": "Знаковые чайные холмы",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.malaysia.travel/index.php/explore/cameron-highlands"
+      },
+      {
+        "name": "Langkawi",
+        "category": "landmark",
+        "region": "Kedah",
+        "reason": "Крупное островное направление",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://ebrochures.malaysia.travel/en/langkawi/langkawi-welcome/"
+      },
+      {
+        "name": "Sipadan Island",
+        "category": "dive_site",
+        "region": "Sabah",
+        "reason": "Всемирно известный дайвинг",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://ebrochures.malaysia.travel/en/dive-in-paradise/pulau-sipadan/"
+      },
+      {
+        "name": "Taman Negara",
+        "category": "national_park",
+        "region": "Pahang/Kelantan/Terengganu",
+        "reason": "Главный тропический национальный парк",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.malaysia.travel/explore/taman-negara"
+      },
+      {
+        "name": "A Famosa",
+        "category": "castle",
+        "region": "Malacca",
+        "reason": "Исторические укрепления",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Genting Highlands",
+        "category": "theme_park",
+        "region": "Pahang",
+        "reason": "Высотный курорт, выбрать конкретный парк",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Kek Lok Si Temple",
+        "category": "temple",
+        "region": "Penang",
+        "reason": "Знаковый храм",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kilim Karst Geoforest Park",
+        "category": "nature_park",
+        "region": "Langkawi",
+        "reason": "Известный мангровый карст",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Pantai Cenang",
+        "category": "beach",
+        "region": "Langkawi",
+        "reason": "Главный курортный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Perhentian Islands",
+        "category": "landmark",
+        "region": "Terengganu",
+        "reason": "Рифы и пляжи",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Redang Island",
+        "category": "landmark",
+        "region": "Terengganu",
+        "reason": "Рифы восточного побережья",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Sepilok Orangutan Rehabilitation Centre",
+        "category": "nature_reserve",
+        "region": "Sabah",
+        "reason": "Охрана орангутанов",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tioman Island",
+        "category": "landmark",
+        "region": "Pahang",
+        "reason": "Популярный островной отдых",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q65071172",
+        "reason": "Gunung Gading — раффлезия и тропический лес Саравака",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q846502",
+        "reason": "Kuala Terengganu — региональный культурный центр",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q17053782",
+        "reason": "Miri-Sibuti Coral Reef — морская природа Саравака",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q137203",
+        "reason": "Sandakan — крупный центр природных маршрутов Сабаха",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q370159",
+        "reason": "Морские скалы и лес Bako",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q133831730",
+        "reason": "Река Kinabatangan в тропическом лесу",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1984562",
+        "reason": "Пещерные и археологические ландшафты Niah",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q555991",
+        "reason": "Грандиозный пещерный зал Sarawak",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2780219",
+        "reason": "Морские черепахи и острова",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Aquaria KLCC относится к аквариуму; Niah National Park имеет также природный статус. Проверить отображение типов.",
+        "priority": "P2"
+      }
+    ]
+  },
+  {
+    "cc": "NP",
+    "assessment": "Гималайские вершины и национальные парки очень хорошо покрыты, но города и самостоятельные исторические памятники долины Катманду, а также основные населённые пункты треккинговых маршрутов представлены слабо. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Bhaktapur",
+        "category": "historic_town",
+        "region": "Bagmati",
+        "reason": "Исторический город долины Катманду",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Boudhanath Stupa",
+        "category": "sacred_site",
+        "region": "Bagmati",
+        "reason": "Самостоятельная святыня, компонент Kathmandu Valley",
+        "priority": "P0",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Swayambhunath",
+        "category": "sacred_site",
+        "region": "Bagmati",
+        "reason": "Храмовый холм, компонент Kathmandu Valley",
+        "priority": "P0",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Annapurna Conservation Area",
+        "category": "nature_reserve",
+        "region": "Gandaki",
+        "reason": "Самостоятельный природный район, не одна вершина",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Gosaikunda",
+        "category": "lake",
+        "region": "Bagmati",
+        "reason": "Высокогорное священное озеро",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kathmandu Durbar Square",
+        "category": "landmark",
+        "region": "Bagmati",
+        "reason": "Историческая площадь, компонент UNESCO",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Lo Manthang",
+        "category": "historic_town",
+        "region": "Gandaki",
+        "reason": "Исторический город Верхнего Мустанга",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Muktinath Temple",
+        "category": "sacred_site",
+        "region": "Gandaki",
+        "reason": "Высокогорное паломничество",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Namche Bazaar",
+        "category": "historic_town",
+        "region": "Koshi",
+        "reason": "Основной пункт маршрута Эвереста",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tengboche Monastery",
+        "category": "temple",
+        "region": "Koshi",
+        "reason": "Знаменитый монастырь на треккинговой тропе",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q37724",
+        "reason": "Davis Falls — самостоятельная популярная точка Покхары",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1137644",
+        "reason": "Pumori — выразительная гора в районе Эвереста",
+        "priority": "P2"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q808021",
+        "reason": "Лес и саванна Bardiya",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1192928",
+        "reason": "Phewa — озеро с Аннапурной на фоне",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2120180",
+        "reason": "Горное озеро Rara",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q3236458",
+        "reason": "Глубокое синее озеро Phoksundo",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q619766",
+        "reason": "Высокогорное озеро Tilicho",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Пограничные вершины Everest, Kanchenjunga и другие показывают регион соседней страны; сделать географию корректной для каждого выбранного государства.",
+        "priority": "P0"
+      }
+    ]
+  },
+  {
+    "cc": "NR",
+    "assessment": "Пять мест, две лагуны; не хватает главного прибрежного ландшафта и специфической геологии острова. Дополнить историю без ложного впечатления массового курорта. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Anibare Bay",
+        "category": "beach",
+        "region": "Anibare",
+        "reason": "Самый выразительный берег острова",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "art_after_add": true
+      },
+      {
+        "name": "Command Ridge",
+        "category": "mountain",
+        "region": "Aiwo",
+        "reason": "Высшая точка и исторические военные следы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Topside phosphate landscape",
+        "category": "industrial_heritage",
+        "region": "Central Plateau",
+        "reason": "Уникальный ландшафт добычи фосфатов, определить разрешённые точки посещения",
+        "priority": "P1",
+        "status": "verify_alias"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q249061",
+        "reason": "Moqua Well — необычный подземный пресноводный объект",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q997345",
+        "reason": "Лагуна и растительность внутри острова",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "NU",
+    "assessment": "Одна обширная морская охраняемая территория без конкретных пунктов для путешественника. Нужны пещеры, бассейны и береговые тропы, из-за которых остров узнают. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Limu Pools",
+        "category": "landmark",
+        "region": "Namukulu",
+        "reason": "Прозрачные прибрежные естественные бассейны",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "art_after_add": true
+      },
+      {
+        "name": "Alofi",
+        "category": "capital",
+        "region": "Alofi",
+        "reason": "Главный населённый пункт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Avaiki Cave",
+        "category": "cave",
+        "region": "Makefu",
+        "reason": "Морская пещера и бассейн",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Matapa Chasm",
+        "category": "landmark",
+        "region": "Hikutavake",
+        "reason": "Прибрежное ущелье",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Talava Arches",
+        "category": "landmark",
+        "region": "Hikutavake",
+        "reason": "Природные известняковые арки",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [],
+    "data_issues": []
+  },
+  {
+    "cc": "NZ",
+    "assessment": "Все 13 национальных парков featured; но четыре пляжа, два горнолыжных курорта и 38 региональных парков, из которых один featured. Новая Зеландия заслуживает более подробного покрытия туризма Южного и Северного островов. Cathedral Cove и Huka Falls уже присутствуют как featured с индивидуальным артом. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Coronet Peak",
+        "category": "ski_resort",
+        "region": "Otago",
+        "reason": "Крупный курорт",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.newzealand.com/us/plan/business/coronet-peak-ski-area/"
+      },
+      {
+        "name": "Mt Hutt Ski Area",
+        "category": "ski_resort",
+        "region": "Canterbury",
+        "reason": "Ведущий курорт Кентербери",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.newzealand.com/us/plan/business/mt-hutt-ski-area/"
+      },
+      {
+        "name": "Piha Beach",
+        "category": "beach",
+        "region": "Auckland",
+        "reason": "Чёрный песок и Lion Rock",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "The Remarkables",
+        "category": "ski_resort",
+        "region": "Otago",
+        "reason": "Крупный горнолыжный район",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://www.newzealand.com/us/feature/queenstown-ski-itinerary/"
+      },
+      {
+        "name": "Wai-O-Tapu",
+        "category": "landmark",
+        "region": "Bay of Plenty",
+        "reason": "Геотермальные бассейны",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Waitangi Treaty Grounds",
+        "category": "landmark",
+        "region": "Northland",
+        "reason": "Национально значимое историческое место",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Akaroa",
+        "category": "historic_town",
+        "region": "Canterbury",
+        "reason": "Историческая бухта Banks Peninsula",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Cape Reinga",
+        "category": "landmark",
+        "region": "Northland",
+        "reason": "Крайний мыс и маяк",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kaikoura",
+        "category": "city",
+        "region": "Canterbury",
+        "reason": "Главный центр наблюдения за китами",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Marlborough Sounds",
+        "category": "landmark",
+        "region": "Marlborough",
+        "reason": "Прибрежные заливы и маршруты",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mount Maunganui Main Beach",
+        "category": "beach",
+        "region": "Bay of Plenty",
+        "reason": "Крупный пляжный курорт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "New Chums Beach",
+        "category": "beach",
+        "region": "Waikato",
+        "reason": "Естественный пляж Coromandel",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Punakaiki Pancake Rocks",
+        "category": "landmark",
+        "region": "West Coast",
+        "reason": "Природные слоистые скалы, внутри существующего парка",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tongariro Alpine Crossing",
+        "category": "landmark",
+        "region": "Manawatū-Whanganui",
+        "reason": "Самостоятельный классический пеший маршрут внутри парка",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Treble Cone",
+        "category": "ski_resort",
+        "region": "Otago",
+        "reason": "Крупное поле около Wanaka",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Turoa Ski Area",
+        "category": "ski_resort",
+        "region": "Manawatū-Whanganui",
+        "reason": "Отдельный лыжный район Ruapehu",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Wanaka",
+        "category": "city",
+        "region": "Otago",
+        "reason": "Озёрный курорт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Whakapapa Ski Area",
+        "category": "ski_resort",
+        "region": "Manawatū-Whanganui",
+        "reason": "Северный остров",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q15178693",
+        "reason": "Akaroa — морская природа полуострова",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q883831",
+        "reason": "Blenheim — центр винодельческого Marlborough",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q233467",
+        "reason": "Gisborne — региональный пляжный и культурный центр",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q38448",
+        "reason": "Purakaunui — один из узнаваемых водопадов Catlins",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q49569262",
+        "reason": "Tāwharanui — известный приморский парк",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q744239",
+        "reason": "Whangārei — региональный центр Northland",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2566561",
+        "reason": "Whatipu — характерный берег Западного Окленда",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q1298247",
+        "reason": "Симметричный вулкан Taranaki",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q24189757",
+        "reason": "Арки и скалы Wharariki Beach",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q5038784",
+        "reason": "Высокогорный Cardrona",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1191418",
+        "reason": "Пляж Hot Water Beach",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1140471",
+        "reason": "Озерный пейзаж Te Anau",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1075151",
+        "reason": "Карст Paparoa",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q282066",
+        "reason": "Лес и берег Rakiura",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q38408",
+        "reason": "Высокие каскады Sutherland Falls",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "PG",
+    "assessment": "В стране всего три featured, 20 административных городов. Не хватает тропических парков, морских направлений, культурных центров нагорий и исторической военной тропы. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Kokoda Track",
+        "category": "landmark",
+        "region": "Central/Oro",
+        "reason": "Международно значимый исторический и природный маршрут",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "art_hold": "sensitive_or_non_point"
+      },
+      {
+        "name": "Kimbe Bay",
+        "category": "dive_site",
+        "region": "West New Britain",
+        "reason": "Мировой дайвинг и морская природа",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Milne Bay",
+        "category": "dive_site",
+        "region": "Milne Bay",
+        "reason": "Известный дайвинг",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Rabaul",
+        "category": "historic_town",
+        "region": "East New Britain",
+        "reason": "Исторический город и вулканический ландшафт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Sepik River",
+        "category": "cultural_landscape",
+        "region": "East Sepik",
+        "reason": "Традиционные речные деревни и ландшафт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tavurvur",
+        "category": "mountain",
+        "region": "East New Britain",
+        "reason": "Характерный действующий вулкан",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Varirata National Park",
+        "category": "national_park",
+        "region": "Central",
+        "reason": "Природная территория рядом со столицей",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Goroka Show",
+        "category": "landmark",
+        "region": "Eastern Highlands",
+        "reason": "Культурное мероприятие; вместо сезонного события уточнить постоянное место или музей",
+        "priority": "P2",
+        "status": "verify_alias"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q498192",
+        "reason": "Goroka — известный культурный центр нагорий",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1017369",
+        "reason": "Kokopo — отправная точка для вулканических и исторических маршрутов",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q586673",
+        "reason": "Madang — центр островов и дайвинга",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1017362",
+        "reason": "Mount Hagen — культурный центр Западного нагорья",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q277441",
+        "reason": "Высокогорный Wilhelm",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q1165562",
+        "reason": "Исторический болотный агроландшафт Kuk без копирования артефактов",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "PH",
+    "assessment": "При 183 местах отсутствуют пляжи и дайв-сайты, а 113 городов занимают большую часть каталога. Не хватает знаменитых курортных островов, объектов ЮНЕСКО и городских исторических мест; усилить Лусон, Висайские острова и Минданао. Tubbataha Reef уже featured и имеет арт; проверить тип на marine_protected_area. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Chocolate Hills",
+        "category": "landmark",
+        "region": "Bohol",
+        "reason": "Один из национальных символов",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "art_after_add": true
+      },
+      {
+        "name": "El Nido",
+        "category": "landmark",
+        "region": "Palawan",
+        "reason": "Карстовые лагуны, включая Big Lagoon",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "art_after_add": true
+      },
+      {
+        "name": "Intramuros",
+        "category": "historic_town",
+        "region": "Manila",
+        "reason": "Исторический укреплённый город",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "White Beach Boracay",
+        "category": "beach",
+        "region": "Aklan",
+        "reason": "Знаковый пляж страны",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Alona Beach",
+        "category": "beach",
+        "region": "Bohol",
+        "reason": "Популярный пляж Panglao",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Apo Island",
+        "category": "dive_site",
+        "region": "Negros Oriental",
+        "reason": "Рифовый дайвинг",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Cloud 9 Siargao",
+        "category": "beach",
+        "region": "Surigao del Norte",
+        "reason": "Известнейший сёрф-спот",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Coron",
+        "category": "landmark",
+        "region": "Palawan",
+        "reason": "Острова и озёра, конкретные точки",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Fort Santiago",
+        "category": "castle",
+        "region": "Manila",
+        "reason": "Исторический форт внутри Intramuros",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kawasan Falls",
+        "category": "waterfall",
+        "region": "Cebu",
+        "reason": "Популярные бирюзовые каскады",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kayangan Lake",
+        "category": "lake",
+        "region": "Palawan",
+        "reason": "Узнаваемое карстовое озеро",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Magellan’s Cross",
+        "category": "monument",
+        "region": "Cebu",
+        "reason": "Исторический памятник",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Malapascua Island",
+        "category": "dive_site",
+        "region": "Cebu",
+        "reason": "Дайвинг с лисьими акулами",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Moalboal Sardine Run",
+        "category": "dive_site",
+        "region": "Cebu",
+        "reason": "Характерный дайвинг",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Paoay Church",
+        "category": "sacred_site",
+        "region": "Ilocos Norte",
+        "reason": "Самостоятельный компонент Baroque Churches",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Rizal Park",
+        "category": "monument",
+        "region": "Manila",
+        "reason": "Национально значимый городской парк",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Samal Island",
+        "category": "landmark",
+        "region": "Davao",
+        "reason": "Локальное морское направление",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q53081",
+        "reason": "Baler — ключевой сёрф-курорт",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q338828",
+        "reason": "Bulusan — характерное вулканическое озеро",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2180",
+        "reason": "Malolos — исторический центр",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q356518",
+        "reason": "Mambajao — база острова Camiguin",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q15905964",
+        "reason": "Northern Sierra Madre — большая охраняемая зона",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1019949",
+        "reason": "Surigao — региональный морской центр",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q15252301",
+        "reason": "Силуэт Mayon",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q1451",
+        "reason": "Кратерное озеро Pinatubo",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q1155369",
+        "reason": "Архипелаг Hundred Islands",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q17494587",
+        "reason": "Лес Hamiguitan и карликовые деревья",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1950660",
+        "reason": "Облачное море Mount Pulag",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q818475",
+        "reason": "Вулканический остров Taal",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q477329",
+        "reason": "Археологический комплекс Tabon Caves",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q37647",
+        "reason": "Каскад Tinuy-an Falls",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "St. Paul Subterranean River National Park — проверить дубликат Puerto Princesa Underground River, если он фигурирует отдельно в данных.",
+        "priority": "P1",
+        "id": "wd:Q31531549"
+      },
+      {
+        "id": "wd:Q927108",
+        "description": "Tubbataha Reef — объект ЮНЕСКО и морская охраняемая территория; проверить подтип nature_park.",
+        "priority": "P1"
+      }
+    ]
+  },
+  {
+    "cc": "PK",
+    "assessment": "Горы Каракорума, крупнейшие города и наследие хорошо покрыты. Оба пляжа не featured, один горнолыжный курорт, много низко оценённых парков. Нужны долины, исторические крепости и города, особенно север и Синд.",
+    "missing": [
+      {
+        "name": "Derawar Fort",
+        "category": "castle",
+        "region": "Punjab",
+        "reason": "Монументальная пустынная крепость",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Hunza Valley",
+        "category": "cultural_landscape",
+        "region": "Gilgit-Baltistan",
+        "reason": "Знаменитая долина с террасами и горами",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Khewra Salt Mine",
+        "category": "industrial_heritage",
+        "region": "Punjab",
+        "reason": "Знаменитая соляная шахта",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Altit Fort",
+        "category": "castle",
+        "region": "Gilgit-Baltistan",
+        "reason": "Отдельный исторический комплекс",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Baltit Fort",
+        "category": "castle",
+        "region": "Gilgit-Baltistan",
+        "reason": "Историческая крепость Hunza",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kartarpur Gurdwara",
+        "category": "sacred_site",
+        "region": "Punjab",
+        "reason": "Важная святыня сикхов",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kund Malir Beach",
+        "category": "beach",
+        "region": "Balochistan",
+        "reason": "Пляж в природном ландшафте Hingol",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Naltar Valley Ski Resort",
+        "category": "ski_resort",
+        "region": "Gilgit-Baltistan",
+        "reason": "Второй известный лыжный регион",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Saif ul Malook Lake",
+        "category": "lake",
+        "region": "Khyber Pakhtunkhwa",
+        "reason": "Озеро внутри существующего парка, отдельная точка",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Shandur Pass",
+        "category": "landmark",
+        "region": "Gilgit-Baltistan/Khyber Pakhtunkhwa",
+        "reason": "Высокогорный перевал",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Skardu",
+        "category": "city",
+        "region": "Gilgit-Baltistan",
+        "reason": "Главный горный центр",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Swat Valley",
+        "category": "cultural_landscape",
+        "region": "Khyber Pakhtunkhwa",
+        "reason": "Горный культурный ландшафт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q5133180",
+        "reason": "Clifton — известнейший пляж Карачи",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q318156",
+        "reason": "Bahawalpur — исторический город пустынного региона",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1074949",
+        "reason": "Chitral Gol — региональный горный парк",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q3695333",
+        "reason": "Lulusar-Dudipatsar — высокогорные озёра",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q7134338",
+        "reason": "Paradise Point — региональный морской пейзаж",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1416493",
+        "reason": "Peshawar Museum — история Гандхары",
+        "priority": "P1"
+      }
+    ],
+    "demote": [
+      {
+        "id": "wd:Q117623",
+        "reason": "Takht-i-Bahi входит в запись объекта ЮНЕСКО Q15240737; объединить featured при совпадающей точке и сохранить самостоятельный ID до проверки",
+        "priority": "P1"
+      }
+    ],
+    "art": [
+      {
+        "id": "wd:Q66013701",
+        "reason": "Пейзаж Fairy Meadows с Нанга-Парбатом",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q780770",
+        "reason": "Бирюзовое озеро Attabad",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2641970",
+        "reason": "Высокогорное плато Deosai",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1619398",
+        "reason": "Полупустынные скалы Hingol",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q10332177",
+        "reason": "Исторический некрополь Makli",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q397919",
+        "reason": "Заснеженные склоны Malam Jabba",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q155188",
+        "reason": "Крепость Rohtas",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2352054",
+        "reason": "Историческая мечеть Wazir Khan",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Пограничные вершины используют регион Xinjiang для карточки Пакистана; проверить географическое отображение.",
+        "priority": "P0"
+      },
+      {
+        "description": "Deva Vatala National Park имеет две записи Q64855114 и Q108582041; Tolipir / Toli Pir — Q64858724 и Q3695304. Проверить тождество.",
+        "priority": "P1"
+      }
+    ]
+  },
+  {
+    "cc": "PN",
+    "assessment": "Один единственный дайв-сайт. У архипелага есть важное природное наследие, поселение с историей и отдельные береговые точки. Существующий HMS Bounty оставить после проверки фактической точки обломков. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Henderson Island",
+        "category": "world_heritage",
+        "region": "Pitcairn Islands",
+        "reason": "ЮНЕСКО, необитаемый остров с уникальной экосистемой",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://whc.unesco.org/en/list/487",
+        "art_after_add": true
+      },
+      {
+        "name": "Bounty Bay",
+        "category": "landmark",
+        "region": "Pitcairn Island",
+        "reason": "Историческая бухта; проверить самостоятельность визита относительно wreck",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "St Paul’s Pool",
+        "category": "landmark",
+        "region": "Pitcairn Island",
+        "reason": "Естественный бассейн у побережья",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [],
+    "data_issues": [
+      {
+        "id": "wd:Q48273",
+        "description": "Adamstown найден в каталоге под GB вместо PN; переназначить географию, рассмотреть featured.",
+        "priority": "P0"
+      },
+      {
+        "description": "У корабля HMS Bounty уточнить координаты именно места затопления, а не маршрута или одноимённой реплики.",
+        "priority": "P1",
+        "id": "wd:Q900379"
+      }
+    ]
+  },
+  {
+    "cc": "PW",
+    "assessment": "Палау представлена двенадцатью городами при полном отсутствии главных рифов. Обязательно добавить природное наследие, дайвинг, военную историю и север острова. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Blue Corner",
+        "category": "dive_site",
+        "region": "Koror",
+        "reason": "Один из самых известных дайв-сайтов мира",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Rock Islands Southern Lagoon",
+        "category": "world_heritage",
+        "region": "Koror",
+        "reason": "Ключевой объект ЮНЕСКО",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://whc.unesco.org/en/list/1386/",
+        "art_after_add": true
+      },
+      {
+        "name": "Badrulchau Stone Monoliths",
+        "category": "archaeological_site",
+        "region": "Ngarchelong",
+        "reason": "Исторические каменные монолиты",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "German Channel",
+        "category": "dive_site",
+        "region": "Koror",
+        "reason": "Дайвинг и манты",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ngardmau Waterfall",
+        "category": "waterfall",
+        "region": "Babeldaob",
+        "reason": "Крупный островной водопад",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Peleliu Battlefield",
+        "category": "monument",
+        "region": "Peleliu",
+        "reason": "Важное место истории Тихоокеанской войны",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ulong Channel",
+        "category": "dive_site",
+        "region": "Koror",
+        "reason": "Коралловый канал",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q515229",
+        "reason": "Столица Палау — самостоятельное государственное и региональное место",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [],
+    "data_issues": []
+  },
+  {
+    "cc": "SB",
+    "assessment": "Природа и военная история островов практически не представлены. East Rennell и два города featured оправданы. Необходимы конкретные места подводного и берегового туризма. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Marovo Lagoon",
+        "category": "landmark",
+        "region": "Western Province",
+        "reason": "Крупная лагуна, острова и рифы",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "art_after_add": true
+      },
+      {
+        "name": "Bonegi I and II wrecks",
+        "category": "dive_site",
+        "region": "Guadalcanal",
+        "reason": "Дайвинг на затонувших судах, отдельные записи после проверки",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Guadalcanal American Memorial",
+        "category": "monument",
+        "region": "Guadalcanal",
+        "reason": "Исторический мемориал",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mataniko Falls",
+        "category": "waterfall",
+        "region": "Guadalcanal",
+        "reason": "Природный маршрут около Хониары",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Skull Island",
+        "category": "archaeological_site",
+        "region": "Western Province",
+        "reason": "Традиционное мемориальное место, соблюдать местные ограничения",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q139487651",
+        "reason": "Tulagi — историческая столица и центр дайв-маршрутов",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q852433",
+        "reason": "Островной ландшафт и озеро Tegano",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "East Rennell — наземно-озёрное наследие, проверить классификацию marine_protected_area. Queen Elizabeth National Park проверить против одноимённых объектов других стран.",
+        "priority": "P1"
+      }
+    ]
+  },
+  {
+    "cc": "SG",
+    "assessment": "При 18 местах удивительно отсутствуют отдельные ключевые городские символы, исторические кварталы, острова и пляжи. Все существующие основные featured разумны, приоритет пополнения. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Gardens by the Bay",
+        "category": "garden",
+        "region": "Central Region",
+        "reason": "Один из главных символов города; открытку строить на растениях и городском пейзаже без копирования современного дизайна",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Merlion Park",
+        "category": "landmark",
+        "region": "Central Region",
+        "reason": "Популярная точка набережной, рисунок без воспроизведения защищённой скульптуры",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Chinatown",
+        "category": "historic_town",
+        "region": "Central Region",
+        "reason": "Исторический квартал",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Fort Canning Park",
+        "category": "garden",
+        "region": "Central Region",
+        "reason": "Исторический городской холм",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Jewel Changi Airport",
+        "category": "landmark",
+        "region": "East Region",
+        "reason": "Отдельный публичный атриум внутри аэропорта, проверить модель посещений и архитектурные права",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Kampong Glam",
+        "category": "historic_town",
+        "region": "Central Region",
+        "reason": "Исторический малайский квартал",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Marina Bay Sands",
+        "category": "landmark",
+        "region": "Central Region",
+        "reason": "Знаковая городская точка, art после правовой оценки",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Pulau Ubin",
+        "category": "nature_park",
+        "region": "North-East Region",
+        "reason": "Островная природа, традиционные деревни",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Sentosa",
+        "category": "landmark",
+        "region": "Central Region",
+        "reason": "Самостоятельный островной район, не дублировать отдельные парки",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Siloso Beach",
+        "category": "beach",
+        "region": "Sentosa",
+        "reason": "Популярный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Sultan Mosque",
+        "category": "mosque",
+        "region": "Central Region",
+        "reason": "Исторический памятник",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q385725",
+        "reason": "Тропический лес Bukit Timah",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q643216",
+        "reason": "Мангровый берег и перелётные птицы Sungei Buloh",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "SH",
+    "assessment": "Единственная запись — Джеймстаун на Святой Елене. Toпографически раздельные удалённые острова вообще не представлены. Исторические национально важные места и природное наследие заслуживают отдельных карточек. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Longwood House",
+        "category": "museum",
+        "region": "Saint Helena",
+        "reason": "История изгнания Наполеона",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Diana’s Peak National Park",
+        "category": "national_park",
+        "region": "Saint Helena",
+        "reason": "Эндемичная флора и горный ландшафт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Jacob’s Ladder",
+        "category": "landmark",
+        "region": "Saint Helena",
+        "reason": "Историческая лестница Джеймстауна",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [],
+    "data_issues": [
+      {
+        "id": "wd:Q498153",
+        "description": "Edinburgh of the Seven Seas уже в GB вместо SH; проверить географию для соответствующей территории и статус featured.",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q16891784",
+        "description": "Gough and Inaccessible Islands уже в GB вместо SH; проверить географию для соответствующей территории и статус featured.",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q59771785",
+        "description": "Green Mountain National Park уже в GB вместо SH; проверить географию для соответствующей территории и статус featured.",
+        "priority": "P0"
+      }
+    ]
+  },
+  {
+    "cc": "TH",
+    "assessment": "Выдающееся число национальных парков (149) при шести пляжах, отсутствующих дайв-сайтах и слабой представленности конкретных храмов. Усилить островной туризм Андаманского моря и Сиамского залива, север и исторические регионы. Railay Beach, Maya Bay и Wat Arun уже featured и иллюстрированы; сохранять. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Koh Tao",
+        "category": "landmark",
+        "region": "Surat Thani",
+        "reason": "Известный остров дайвинга",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Wat Rong Khun",
+        "category": "temple",
+        "region": "Chiang Rai",
+        "reason": "Белый храм, art требует оценки современного авторского дизайна",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Amphawa Floating Market",
+        "category": "landmark",
+        "region": "Samut Songkhram",
+        "reason": "Исторический речной рынок",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Chaweng Beach",
+        "category": "beach",
+        "region": "Ko Samui",
+        "reason": "Основной курортный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Chumphon Pinnacle",
+        "category": "dive_site",
+        "region": "Surat Thani",
+        "reason": "Дайв-сайт Koh Tao",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Damnoen Saduak Floating Market",
+        "category": "landmark",
+        "region": "Ratchaburi",
+        "reason": "Характерный плавучий рынок",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Lamai Beach",
+        "category": "beach",
+        "region": "Ko Samui",
+        "reason": "Второй крупный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Pai",
+        "category": "city",
+        "region": "Mae Hong Son",
+        "reason": "Горный культурный центр",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Phanom Rung Historical Park",
+        "category": "archaeological_site",
+        "region": "Buriram",
+        "reason": "Кхмерский храмовый комплекс",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Phimai Historical Park",
+        "category": "archaeological_site",
+        "region": "Nakhon Ratchasima",
+        "reason": "Крупный кхмерский комплекс",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Phra Nang Beach",
+        "category": "beach",
+        "region": "Krabi",
+        "reason": "Пляж у известняковых скал",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Richelieu Rock",
+        "category": "dive_site",
+        "region": "Phang Nga",
+        "reason": "Мировой дайвинг",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Sail Rock",
+        "category": "dive_site",
+        "region": "Surat Thani",
+        "reason": "Знаменитый скальный дайв-сайт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Wat Pho",
+        "category": "temple",
+        "region": "Bangkok",
+        "reason": "Крупный исторический храм",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Wat Phra That Doi Suthep",
+        "category": "temple",
+        "region": "Chiang Mai",
+        "reason": "Исторический храм отдельно от парка",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "White Sand Beach",
+        "category": "beach",
+        "region": "Ko Chang",
+        "reason": "Курортный пляж востока",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q806451",
+        "reason": "Bang Saen — важный локальный пляж Тайланда",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1322836",
+        "reason": "Doi Phu Kha — природа провинции Nan",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q3039270",
+        "reason": "Dream World — региональный парк развлечений; иллюстрация только оригинального окружения",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q4925853",
+        "reason": "Kui Buri — известные наблюдения за слонами",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1012424",
+        "reason": "Nakhon Si Thammarat — региональный центр истории и культуры",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q641383",
+        "reason": "Phetchaburi — исторический городской центр",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q795595",
+        "reason": "Songkhla — морской и исторический город",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q990128",
+        "reason": "Семь каскадов Erawan",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q584125",
+        "reason": "Древний исторический ландшафт Ban Chiang",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q656576",
+        "reason": "Горный пояс Doi Inthanon",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1760508",
+        "reason": "Карст Khao Sam Roi Yot",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1255783",
+        "reason": "Известняковые острова Ang Thong",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1635602",
+        "reason": "Морские рифы Surin",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1517758",
+        "reason": "Исторические руины Si Thep",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q38225",
+        "reason": "Thi Lo Su — водопад среди джунглей",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Si Satchanalai National Park и исторический парк — различить природную территорию и компонент UNESCO.",
+        "priority": "P1",
+        "id": "wd:Q4925882"
+      }
+    ]
+  },
+  {
+    "cc": "TJ",
+    "assessment": "Сильны горные пики, озёра и Памир. Не хватает конкретных точек трассы M41, исторических городов и крепостей; горные долины можно представить регионально. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Hisor Fortress",
+        "category": "castle",
+        "region": "Districts under Central Government Jurisdiction",
+        "reason": "Историческая крепость у Душанбе",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Murgab",
+        "category": "city",
+        "region": "Gorno-Badakhshan",
+        "reason": "Региональный центр Высокого Памира",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Panjakent Ancient Town",
+        "category": "archaeological_site",
+        "region": "Sughd",
+        "reason": "Руины согдийского города",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Safed Dara Ski Resort",
+        "category": "ski_resort",
+        "region": "Districts under Central Government Jurisdiction",
+        "reason": "Крупный локальный горнолыжный центр",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Seven Lakes Haft Kul",
+        "category": "lake",
+        "region": "Sughd",
+        "reason": "Популярная цепь горных озёр",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Wakhan Valley",
+        "category": "cultural_landscape",
+        "region": "Gorno-Badakhshan",
+        "reason": "Памирская долина, крепости и деревни",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Yamchun Fortress",
+        "category": "castle",
+        "region": "Gorno-Badakhshan",
+        "reason": "Характерная крепость над Ваханом",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q3364555",
+        "reason": "Shirkent — горные маршруты и геологическое наследие",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q126726903",
+        "reason": "Yaghnob — долина и уникальный традиционный культурный ландшафт",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q2478596",
+        "reason": "Голубое озеро Iskanderkul",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q3076575",
+        "reason": "Памирский горный ландшафт",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q422929",
+        "reason": "Историческое поселение Саразм",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1474460",
+        "reason": "Озеро Сарез",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "TL",
+    "assessment": "Один парк, столица и Бакау. Не отражены дайвинг, высочайшая гора, остров Атауро и исторические места Дили. Добавить реальные точки посещения и сохранить региональные города для поиска. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Atauro Island",
+        "category": "landmark",
+        "region": "Atauro",
+        "reason": "Островной дайвинг и береговые деревни",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Jaco Island",
+        "category": "landmark",
+        "region": "Lautém",
+        "reason": "Природный остров в национальном парке, отдельный пункт",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mount Ramelau",
+        "category": "mountain",
+        "region": "Ermera/Ainaro",
+        "reason": "Высочайшая вершина и паломнический маршрут",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "art_after_add": true
+      },
+      {
+        "name": "Cristo Rei of Dili",
+        "category": "monument",
+        "region": "Dili",
+        "reason": "Характерный обзорный мыс; art — окружающий берег при сомнениях в правах",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Santa Cruz Cemetery",
+        "category": "monument",
+        "region": "Dili",
+        "reason": "Историческое место памяти",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tais Market",
+        "category": "landmark",
+        "region": "Dili",
+        "reason": "Традиционное ткачество",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q21539804",
+        "reason": "Национальный парк Kay Rala Xanana Gusmão — важное региональное природно-историческое место",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q1534693",
+        "reason": "Природный берег восточной части острова и тропический лес",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "TM",
+    "assessment": "Три главных древних археологических объекта есть, но не хватает знаковых пустынных и горных мест. Ни один нестоличный город не featured. Учитывать реальные ограничения посещения, не умалять историческую ценность. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Darvaza Gas Crater",
+        "category": "landmark",
+        "region": "Ahal",
+        "reason": "Знаменитый горящий кратер; проверить актуальное состояние",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Yangykala Canyon",
+        "category": "landmark",
+        "region": "Balkan",
+        "reason": "Разноцветные известняковые каньоны",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Awaza",
+        "category": "beach",
+        "region": "Balkan",
+        "reason": "Каспийская курортная зона, выбрать конкретный общий пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Dinosaur Plateau",
+        "category": "landmark",
+        "region": "Lebap",
+        "reason": "Следы динозавров в Койтендаге, отдельная точка от заповедника",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Gonur Depe",
+        "category": "archaeological_site",
+        "region": "Mary",
+        "reason": "Древний археологический комплекс Маргианы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kow Ata Underground Lake",
+        "category": "cave",
+        "region": "Ahal",
+        "reason": "Термальное подземное озеро",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q4494644",
+        "reason": "Hazar — Каспийский природный ландшафт и птицы",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q5713",
+        "reason": "Mary — региональный центр у древнего Мерва",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q48472",
+        "reason": "Исторические мавзолеи Кёнеургенча",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q3720031",
+        "reason": "Горный известняковый ландшафт Койтендага",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q854672",
+        "reason": "Руины крепости Ниса",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Köpet Dag на границе, указан регион Ирана; отдельно сверить с туркменским Köpetdag Nature Reserve.",
+        "priority": "P1",
+        "id": "wd:Q328072"
+      }
+    ]
+  },
+  {
+    "cc": "TO",
+    "assessment": "Семь мест и почти нет береговых достопримечательностей. Дополнить древнюю культуру Тонги, пляжи и островные лагуны; Hunga Tonga — научно важное природное явление с ограниченным туристическим опытом. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Haʻamonga ʻa Maui",
+        "category": "monument",
+        "region": "Tongatapu",
+        "reason": "Историческая мегалитическая арка",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Anahulu Cave",
+        "category": "cave",
+        "region": "Tongatapu",
+        "reason": "Естественная пещера с бассейном",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Haʻatafu Beach",
+        "category": "beach",
+        "region": "Tongatapu",
+        "reason": "Известный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mapu’a ʻa Vaea Blowholes",
+        "category": "landmark",
+        "region": "Tongatapu",
+        "reason": "Характерные морские гейзеры",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Vava’u Island Group",
+        "category": "landmark",
+        "region": "Vavaʻu",
+        "reason": "Классический морской туризм, выбрать отдельные точки",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q49487591",
+        "reason": "Горный лес и прибрежные скалы ʻEua",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Hunga Tonga–Hunga Haʻapai: проверить подтип volcano и изменившийся после извержения ландшафт, корректность координат.",
+        "priority": "P1",
+        "id": "wd:Q3143318"
+      }
+    ]
+  },
+  {
+    "cc": "TV",
+    "assessment": "Две главные записи featured оправданы. Страна мала, но одной лагуны и столицы недостаточно; нужны узнаваемые места вне основного атолла и исторические точки. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Motulalo Island",
+        "category": "landmark",
+        "region": "Nukufetau",
+        "reason": "Островной ландшафт и исторический авиамаршрут",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Nanumea Atoll",
+        "category": "landmark",
+        "region": "Nanumea",
+        "reason": "Лагуна и культурный ландшафт северного атолла",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Fongafale",
+        "category": "landmark",
+        "region": "Funafuti",
+        "reason": "Основной остров атолла; не удваивать отметку столицы",
+        "priority": "P2",
+        "status": "verify_alias"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q5508708",
+        "reason": "Коралловая лагуна Funafuti с небольшими островками",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Проверить Tokelau: возможна путаница одноимённой локальной точки с отдельной территорией Tokelau.",
+        "priority": "P1",
+        "id": "wd:Q7813539"
+      }
+    ]
+  },
+  {
+    "cc": "TW",
+    "assessment": "Природные и городские символы есть, но один пляж, нет знаменитых лесных, термальных и старых городских районов. Усилить отдельные острова и восток. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Alishan National Scenic Area",
+        "category": "nature_park",
+        "region": "Chiayi",
+        "reason": "Горный лес, облака и историческая железная дорога",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Jiufen",
+        "category": "historic_town",
+        "region": "New Taipei",
+        "reason": "Исторический горный город",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Anping Fort",
+        "category": "castle",
+        "region": "Tainan",
+        "reason": "Исторические укрепления",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Baishawan Beach",
+        "category": "beach",
+        "region": "New Taipei",
+        "reason": "Популярный северный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Beitou Hot Springs",
+        "category": "landmark",
+        "region": "Taipei",
+        "reason": "Геотермальный курорт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Chikan Tower",
+        "category": "landmark",
+        "region": "Tainan",
+        "reason": "Исторический памятник",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Fulong Beach",
+        "category": "beach",
+        "region": "New Taipei",
+        "reason": "Известный северный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Green Island",
+        "category": "landmark",
+        "region": "Taitung",
+        "reason": "Островная природа и дайвинг; одноимённый Green Island National Park в Австралии — отдельный объект.",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Lukang",
+        "category": "historic_town",
+        "region": "Changhua",
+        "reason": "Исторический город",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Nanwan Beach",
+        "category": "beach",
+        "region": "Pingtung",
+        "reason": "Пляж южного региона Kenting",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Orchid Island",
+        "category": "landmark",
+        "region": "Taitung",
+        "reason": "Традиционная культура и островной берег",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Qingjing Farm",
+        "category": "cultural_landscape",
+        "region": "Nantou",
+        "reason": "Высокогорные пастбища",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Sanxiantai",
+        "category": "landmark",
+        "region": "Taitung",
+        "reason": "Характерные скалы и прибрежный маршрут",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Yangmingshan Xiaoyoukeng",
+        "category": "landmark",
+        "region": "Taipei",
+        "reason": "Фумаролы, отдельная точка внутри парка",
+        "priority": "P1",
+        "status": "verify_alias"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q249996",
+        "reason": "Keelung — порт, природный берег и исторические места",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q701428",
+        "reason": "Magong — центр архипелага Penghu",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q15941118",
+        "reason": "South Penghu Marine — морской архипелаг",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q6121227",
+        "reason": "Taijiang — водно-болотные территории и история юго-запада",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q713381",
+        "reason": "Taitung — центр природных маршрутов востока",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q716932",
+        "reason": "Необычные геологические формы Yehliu",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q16890300",
+        "reason": "Берег Chihsingtan",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q707996",
+        "reason": "Высокогорные пейзажи Shei-Pa",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q38369",
+        "reason": "Водопад Shifen",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q500275",
+        "reason": "Горная вершина Yushan",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "UZ",
+    "assessment": "Впечатляющие Самарканд и Бухара, но не хватает Хивы, Шахрисабза и ключевых исторических площадей, отдельных памятников, горного и пустынного туризма. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Historic Centre of Shahrisyabz",
+        "category": "historic_town",
+        "region": "Qashqadaryo",
+        "reason": "Объект ЮНЕСКО, дворец и старый город",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Itchan Kala",
+        "category": "historic_town",
+        "region": "Xorazm",
+        "reason": "Исторический центр Хивы, ЮНЕСКО",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://whc.unesco.org/en/list/543/"
+      },
+      {
+        "name": "Registan",
+        "category": "landmark",
+        "region": "Samarqand",
+        "reason": "Ключевой архитектурный ансамбль",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Amirsoy Mountain Resort",
+        "category": "ski_resort",
+        "region": "Tashkent Region",
+        "reason": "Крупный современный курорт",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ark of Bukhara",
+        "category": "castle",
+        "region": "Bukhara",
+        "reason": "Крепость исторического центра",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Charvak Reservoir",
+        "category": "lake",
+        "region": "Tashkent Region",
+        "reason": "Популярное горное водохранилище",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Kalta Minor",
+        "category": "tower",
+        "region": "Xorazm",
+        "reason": "Характерный минарет Хивы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Lyab-i Hauz",
+        "category": "landmark",
+        "region": "Bukhara",
+        "reason": "Исторический ансамбль у бассейна",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Moynaq Ship Cemetery",
+        "category": "industrial_heritage",
+        "region": "Karakalpakstan",
+        "reason": "История усыхания Арала; проверить конкретную точку",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Shah-i-Zinda",
+        "category": "sacred_site",
+        "region": "Samarqand",
+        "reason": "Исторический некрополь",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ulugh Beg Observatory",
+        "category": "archaeological_site",
+        "region": "Samarqand",
+        "reason": "Историческая астрономия",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q487656",
+        "reason": "Andijan — крупный исторический город Ферганской долины",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q125491438",
+        "reason": "Aralkum — уникальный ландшафт бывшего моря",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1679526",
+        "reason": "Teshik-Tash — важное археологическое место",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q1073123",
+        "reason": "Горные склоны Чимгана",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q125465752",
+        "reason": "Пейзаж плато Устюрт",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q4507765",
+        "reason": "Горы и долины Ugom Chatkal",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q2335733",
+        "reason": "Горные арчовые леса Заамина",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "VN",
+    "assessment": "Есть базовые Ханой, Халонг, Хойан и Хюэ; всего три пляжа и ни одного дайв-сайта. Отдельные курортные города отсутствуют, немало административных переименований и дублей. Усилить северные горы, Центральное нагорье и побережье. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Da Lat",
+        "category": "city",
+        "region": "Lâm Đồng",
+        "reason": "Курорт Центрального нагорья",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Imperial City of Hue",
+        "category": "castle",
+        "region": "Huế",
+        "reason": "Главный исторический ансамбль, отдельный от города",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mui Ne Beach",
+        "category": "beach",
+        "region": "Central South Coast",
+        "reason": "Известный сёрфинг, дюны и берег",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://vietnam.travel/things-to-do/5-best-places-surfing-experience-in-vietnam/"
+      },
+      {
+        "name": "Nha Trang",
+        "category": "city",
+        "region": "Khánh Hòa",
+        "reason": "Один из главных пляжных городов",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://vietnam.travel/place-to-go/south-central-coast-central-highlands/nha-trang/"
+      },
+      {
+        "name": "Sa Pa",
+        "category": "city",
+        "region": "Lào Cai",
+        "reason": "Главный горный курорт",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Tran Phu Beach",
+        "category": "beach",
+        "region": "Khánh Hòa",
+        "reason": "Главный пляж Nha Trang",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "source": "https://vietnam.travel/things-to-do/nha-trang-best-beaches-sustainable-vacation/"
+      },
+      {
+        "name": "An Bang Beach",
+        "category": "beach",
+        "region": "Hoi An",
+        "reason": "Популярный пляж",
+        "priority": "P1",
+        "status": "absent_candidate",
+        "source": "https://vietnam.travel/things-to-do/family-beach-itinerary/"
+      },
+      {
+        "name": "Cai Rang Floating Market",
+        "category": "landmark",
+        "region": "Cần Thơ",
+        "reason": "Традиционный речной рынок",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Cham Islands",
+        "category": "marine_protected_area",
+        "region": "Da Nang",
+        "reason": "Морские острова и рифы",
+        "priority": "P1",
+        "status": "absent_candidate",
+        "source": "https://vietnam.travel/things-to-do/7-incredible-islands-vietnam/"
+      },
+      {
+        "name": "Cu Chi Tunnels",
+        "category": "landmark",
+        "region": "Ho Chi Minh City",
+        "reason": "Исторический комплекс",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Doc Let Beach",
+        "category": "beach",
+        "region": "Khánh Hòa",
+        "reason": "Региональный пляж",
+        "priority": "P1",
+        "status": "absent_candidate",
+        "source": "https://vietnam.travel/things-to-do/nha-trang-best-beaches-sustainable-vacation/"
+      },
+      {
+        "name": "Ha Giang Loop",
+        "category": "landmark",
+        "region": "Northern Highlands",
+        "reason": "Известный горный маршрут; выбрать конкретные перевалы и виды",
+        "priority": "P1",
+        "status": "verify_alias"
+      },
+      {
+        "name": "Hon Mun",
+        "category": "dive_site",
+        "region": "Khánh Hòa",
+        "reason": "Коралловые рифы, проверить доступные участки",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ma Pi Leng Pass",
+        "category": "landmark",
+        "region": "Northern Highlands",
+        "reason": "Карстовый горный перевал",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Marble Mountains",
+        "category": "landmark",
+        "region": "Da Nang",
+        "reason": "Горы, пагоды и пещеры",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mu Cang Chai",
+        "category": "cultural_landscape",
+        "region": "Northern Highlands",
+        "reason": "Знаменитые рисовые террасы",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Ong Lang Beach",
+        "category": "beach",
+        "region": "Phu Quoc",
+        "reason": "Островной пляж",
+        "priority": "P1",
+        "status": "absent_candidate",
+        "source": "https://vietnam.travel/things-to-do/beaches-perfect-for-families/"
+      },
+      {
+        "name": "Thien Mu Pagoda",
+        "category": "temple",
+        "region": "Huế",
+        "reason": "Исторический храм",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [
+      {
+        "id": "wd:Q1320876",
+        "reason": "Da Nhay — характерный скалистый пляж",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q72818",
+        "reason": "Haiphong — крупный порт и региональный центр",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1749839",
+        "reason": "Kon Ka Kinh — природа Центрального нагорья",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q10806542",
+        "reason": "My Tho — центр Меконга",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q1960947",
+        "reason": "Nhat Le — известный региональный пляж",
+        "priority": "P1"
+      }
+    ],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q983252",
+        "reason": "Пограничный водопад Ban Gioc",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q10744325",
+        "reason": "Горный карст Dong Van",
+        "priority": "P0"
+      },
+      {
+        "id": "wd:Q1968747",
+        "reason": "Карстовое озеро Ba Be",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q190060",
+        "reason": "Историческая цитадель династии Ho",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q10796763",
+        "reason": "Пляж My Khe",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q43171",
+        "reason": "Пещера Thien Duong",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q117835609",
+        "reason": "Островки и озёрный ландшафт Ta Dung",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "Saigon и Ho Chi Minh City, Cần Thơ Q11840144 и Q216075: проверить, не совпадают ли городские визиты и карточки. У всех есть art, поэтому решение об объединении после сверки.",
+        "priority": "P0"
+      },
+      {
+        "description": "Quảng Ninh, Đồng Nai и Long An как city могут представлять провинции либо новые административные единицы; проверить текущие сущности.",
+        "priority": "P1"
+      },
+      {
+        "description": "Hoằng Phúc pagoda — храмовый подтип вместо tower.",
+        "priority": "P2",
+        "id": "wd:Q20025373"
+      }
+    ]
+  },
+  {
+    "cc": "VU",
+    "assessment": "Из семи мест пять — города. Пропущены вулканы, рифы, дайвинг и естественные бассейны, составляющие основу узнаваемости Вануату. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Mount Yasur",
+        "category": "mountain",
+        "region": "Tanna",
+        "reason": "Один из самых узнаваемых вулканов, проверить режим доступа",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "art_after_add": true
+      },
+      {
+        "name": "SS President Coolidge",
+        "category": "dive_site",
+        "region": "Espiritu Santo",
+        "reason": "Всемирно известный затонувший лайнер",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Champagne Beach",
+        "category": "beach",
+        "region": "Espiritu Santo",
+        "reason": "Знаменитый белопесчаный пляж",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Mele Cascades",
+        "category": "waterfall",
+        "region": "Efate",
+        "reason": "Известный каскад",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Millennium Cave",
+        "category": "cave",
+        "region": "Espiritu Santo",
+        "reason": "Пещерный и речной маршрут",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Nanda Blue Hole",
+        "category": "landmark",
+        "region": "Espiritu Santo",
+        "reason": "Бирюзовый природный бассейн",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q1072369",
+        "reason": "Островной ландшафт наследия Chief Roi Mata, уважительно и без изображений священных предметов",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  },
+  {
+    "cc": "WS",
+    "assessment": "В стране представлены столица и два парка, но нет культовых природных бассейнов, лавовых берегов, пляжей и водопадов. Добавить основные места Уполу и Савайи. Явных кандидатов на понижение featured не выявлено.",
+    "missing": [
+      {
+        "name": "Alofaaga Blowholes",
+        "category": "landmark",
+        "region": "Savaiʻi",
+        "reason": "Морские гейзеры в лавовом берегу",
+        "priority": "P0",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "To Sua Ocean Trench",
+        "category": "landmark",
+        "region": "Upolu",
+        "reason": "Знаменитый природный морской бассейн",
+        "priority": "P0",
+        "status": "absent_candidate",
+        "art_after_add": true
+      },
+      {
+        "name": "Lalomanu Beach",
+        "category": "beach",
+        "region": "Upolu",
+        "reason": "Известный берег",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Papapapaitai Falls",
+        "category": "waterfall",
+        "region": "Upolu",
+        "reason": "Водопад в вулканической долине",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Robert Louis Stevenson Museum",
+        "category": "museum",
+        "region": "Upolu",
+        "reason": "Исторический дом писателя",
+        "priority": "P1",
+        "status": "absent_candidate"
+      },
+      {
+        "name": "Saleaula Lava Fields",
+        "category": "landmark",
+        "region": "Savaiʻi",
+        "reason": "Лавовые поля и исторические остатки поселения",
+        "priority": "P1",
+        "status": "absent_candidate"
+      }
+    ],
+    "promote": [],
+    "demote": [],
+    "art": [
+      {
+        "id": "wd:Q108195527",
+        "reason": "Вулканическое озеро Lanoto’o",
+        "priority": "P1"
+      },
+      {
+        "id": "wd:Q31979523",
+        "reason": "Тропический лес и лавовый берег O Le Pupu-Puʿe",
+        "priority": "P1"
+      }
+    ],
+    "data_issues": []
+  }
+]

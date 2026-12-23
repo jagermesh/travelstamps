@@ -1,0 +1,781 @@
+[
+  {
+    "id": "wd:Q1532242",
+    "name": "Gloucester National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Western Australia",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7355870",
+    "name": "Rocky Mountain Arsenal National Wildlife Refuge",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Colorado",
+    "kind": "protected",
+    "subtype": "wildlife_refuge",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q22613943",
+    "name": "Whycocomagh Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Nova Scotia",
+    "kind": "regional",
+    "subtype": "provincial_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2841",
+    "name": "Bogotá",
+    "countries": [
+      {
+        "code": "CO",
+        "name": "Colombia"
+      }
+    ],
+    "region": "Cundinamarca Department",
+    "kind": "landmark",
+    "subtype": "capital",
+    "base_group": null,
+    "interests": [
+      "capitals",
+      "cities"
+    ]
+  },
+  {
+    "id": "wd:Q5130951",
+    "name": "Clearwater National Forest",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Idaho",
+    "kind": "protected",
+    "subtype": "national_forest",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q4043243",
+    "name": "Felidhoo",
+    "countries": [
+      {
+        "code": "MV",
+        "name": "Maldives"
+      }
+    ],
+    "region": "Vaavu Atoll",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q6920692",
+    "name": "Mount Evans Wilderness",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Colorado",
+    "kind": "protected",
+    "subtype": "wilderness",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7413774",
+    "name": "San Dieguito County Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "California",
+    "kind": "regional",
+    "subtype": "regional_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6476302",
+    "name": "Lake Isabella State Forest",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Minnesota",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7627019",
+    "name": "Stuart River Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "British Columbia",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q38372",
+    "name": "Chitrakoot Falls",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "Chhattisgarh",
+    "kind": "landmark",
+    "subtype": "waterfall",
+    "base_group": "landmarks",
+    "interests": [
+      "waterfalls"
+    ]
+  },
+  {
+    "id": "wd:Q2309428",
+    "name": "Nussbaumersee",
+    "countries": [
+      {
+        "code": "CH",
+        "name": "Switzerland"
+      }
+    ],
+    "region": "Canton of Thurgau",
+    "kind": "landmark",
+    "subtype": "archaeological_site",
+    "base_group": "historicSites",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q3895638",
+    "name": "Parco naturale del Bosco della Partecipanza e delle Grange Vercellesi",
+    "countries": [
+      {
+        "code": "IT",
+        "name": "Italy"
+      }
+    ],
+    "region": "Piedmont",
+    "kind": "regional",
+    "subtype": "regional_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6516278",
+    "name": "Leelanau State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Michigan",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q24915245",
+    "name": "Marmaris National Park",
+    "countries": [
+      {
+        "code": "TR",
+        "name": "Turkey"
+      }
+    ],
+    "region": "Muğla Province",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q22578256",
+    "name": "Deadman's Bay Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Newfoundland and Labrador",
+    "kind": "regional",
+    "subtype": "provincial_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q138096",
+    "name": "Lindeman Islands National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Queensland",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6478861",
+    "name": "Lakelse Lake Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "British Columbia",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q815584",
+    "name": "Basilica of Our Lady of Peace of Yamoussoukro",
+    "countries": [
+      {
+        "code": "CI",
+        "name": "Ivory Coast"
+      }
+    ],
+    "region": "Yamoussoukro Autonomous District",
+    "kind": "landmark",
+    "subtype": "sacred_site",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q166276",
+    "name": "Madrid-Barajas Airport",
+    "countries": [
+      {
+        "code": "ES",
+        "name": "Spain"
+      }
+    ],
+    "region": "Community of Madrid",
+    "kind": "landmark",
+    "subtype": "airport",
+    "base_group": null,
+    "interests": [
+      "airports"
+    ]
+  },
+  {
+    "id": "wd:Q7832735",
+    "name": "Trail View State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "New York",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q664245",
+    "name": "Hermannsdenkmal",
+    "countries": [
+      {
+        "code": "DE",
+        "name": "Germany"
+      }
+    ],
+    "region": "North Rhine-Westphalia",
+    "kind": "landmark",
+    "subtype": "tower",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6672831",
+    "name": "Long Lake Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Nova Scotia",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q496950",
+    "name": "Palácio do Planalto",
+    "countries": [
+      {
+        "code": "BR",
+        "name": "Brazil"
+      }
+    ],
+    "region": "Federal District",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1327873",
+    "name": "Laguna Colorada",
+    "countries": [
+      {
+        "code": "BO",
+        "name": "Bolivia"
+      }
+    ],
+    "region": "Potosí Department",
+    "kind": "landmark",
+    "subtype": "lake",
+    "base_group": "landmarks",
+    "interests": [
+      "lakes"
+    ]
+  },
+  {
+    "id": "wd:Q68972",
+    "name": "Liestal",
+    "countries": [
+      {
+        "code": "CH",
+        "name": "Switzerland"
+      }
+    ],
+    "region": "Canton of Basel-Landschaft",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1268542",
+    "name": "Miho Museum",
+    "countries": [
+      {
+        "code": "JP",
+        "name": "Japan"
+      }
+    ],
+    "region": "Shiga Prefecture",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q19833246",
+    "name": "Gironde estuary and Pertuis sea Marine Nature Park",
+    "countries": [
+      {
+        "code": "FR",
+        "name": "France"
+      }
+    ],
+    "region": "Pays de la Loire",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q633036",
+    "name": "Nakhon Ratchasima",
+    "countries": [
+      {
+        "code": "TH",
+        "name": "Thailand"
+      }
+    ],
+    "region": "Nakhon Ratchasima",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1420103",
+    "name": "Swedish Museum of Natural History",
+    "countries": [
+      {
+        "code": "SE",
+        "name": "Sweden"
+      }
+    ],
+    "region": "Stockholm County",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q1105487",
+    "name": "Cod Grounds Marine Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "New South Wales",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q3364473",
+    "name": "Pench Tiger Reserve",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "Madhya Pradesh",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7160141",
+    "name": "Peebles Island State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "New York",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q797568",
+    "name": "Babahoyo",
+    "countries": [
+      {
+        "code": "EC",
+        "name": "Ecuador"
+      }
+    ],
+    "region": "Los Ríos Province",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q29641822",
+    "name": "Greenfield State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "New Hampshire",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1192453",
+    "name": "Deoghar",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "Jharkhand",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q667469",
+    "name": "Shannon National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Western Australia",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q65029145",
+    "name": "Le Colline del Prosecco di Conegliano e Valdobbiadene",
+    "countries": [
+      {
+        "code": "IT",
+        "name": "Italy"
+      }
+    ],
+    "region": "Veneto",
+    "kind": "landmark",
+    "subtype": "cultural_landscape",
+    "base_group": "landmarks",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q213962",
+    "name": "Great Belt Fixed Link",
+    "countries": [
+      {
+        "code": "DK",
+        "name": "Denmark"
+      }
+    ],
+    "region": "Southern Denmark",
+    "kind": "landmark",
+    "subtype": "bridge",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2166182",
+    "name": "Roodepoort",
+    "countries": [
+      {
+        "code": "ZA",
+        "name": "South Africa"
+      }
+    ],
+    "region": "Gauteng",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q26046204",
+    "name": "Sounio National Park",
+    "countries": [
+      {
+        "code": "GR",
+        "name": "Greece"
+      }
+    ],
+    "region": "Decentralized Administration of Attica",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q3886274",
+    "name": "Wrocław University Botanical Garden",
+    "countries": [
+      {
+        "code": "PL",
+        "name": "Poland"
+      }
+    ],
+    "region": "Lower Silesian Voivodeship",
+    "kind": "landmark",
+    "subtype": "garden",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7411566",
+    "name": "Samuel H. Boardman State Scenic Corridor",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Oregon",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5723844",
+    "name": "Ansenuza national park",
+    "countries": [
+      {
+        "code": "AR",
+        "name": "Argentina"
+      }
+    ],
+    "region": "Córdoba Province",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q122981807",
+    "name": "Brú na Bóinne national park",
+    "countries": [
+      {
+        "code": "IE",
+        "name": "Ireland"
+      }
+    ],
+    "region": "Leinster",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q61133370",
+    "name": "Du Già National Park",
+    "countries": [
+      {
+        "code": "VN",
+        "name": "Vietnam"
+      }
+    ],
+    "region": "",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q5142361",
+    "name": "Cold Spring Harbor State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "New York",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q34836370",
+    "name": "Huber Woods Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "New Jersey",
+    "kind": "regional",
+    "subtype": "regional_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q22392309",
+    "name": "Camp Morton Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Manitoba",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q106959786",
+    "name": "Littleton National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Queensland",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  }
+]

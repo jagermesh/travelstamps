@@ -136,14 +136,26 @@ struct LighthouseCatalogTests {
         #expect(n >= 40, "skyscrapers: \(n)")
     }
 
-    // Lighthouses are an optional interest now: only the popular ones (about 18) are base-featured.
-    @Test func mostLighthousesAreNotBaseFeaturedButAFewAre() throws {
-        let l = Self.lighthouses(try CatalogDataTests.load())
+    // Owner 2026-12-22: no limits, all good places are in Explore. The old policy "fewer than half of the lighthouses are featured" is lifted:
+    // a lighthouse is featured by its rating like every other place, never by a class rule.
+    @Test func aLighthouseIsFeaturedByItsRatingAndNotByAClassRule() throws {
+        let c = try CatalogDataTests.load()
+        let l = Self.lighthouses(c)
         try #require(!l.isEmpty)
+        let root = CatalogDataTests.fileURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let data = try Data(contentsOf: root.appendingPathComponent("Scripts/overrides.json"))
+        let overrides = try #require((try JSONSerialization.jsonObject(with: data) as? [String: Any])?["places"] as? [String: [String: Any]])
+        // The featured cut: the lowest combined rating among featured places that no override decides (lighthouses left out).
+        let ratings: [Double] = c.places.filter { !$0.retired && $0.isFeatured && $0.subtype != "lighthouse" && overrides[$0.id]?["feat"] == nil }
+            .compactMap(\.aiRating)
+        let cut = try #require(ratings.min())
+        let decided = l.filter { overrides[$0.id]?["feat"] == nil }
+        try #require(decided.count > 30, "lighthouses decided by the rating alone: \(decided.count)")
+        let wrong = decided.filter { $0.isFeatured != (($0.aiRating ?? 0) >= cut) }.map { "\($0.id) \($0.name) rating \(String(describing: $0.aiRating)) featured \($0.isFeatured)" }
+        #expect(wrong.isEmpty, "lighthouses whose flag disagrees with the cut \(cut): \(wrong.prefix(3)) (\(wrong.count))")
+        // Neither all nor none: the rating decides, not the class.
         let featured = l.filter(\.isFeatured).count
-        // Policy: the catalog holds the popular lighthouses but only a few pass the base popularity rule.
-        #expect((10...30).contains(featured), "featured lighthouses: \(featured) of \(l.count)")   // measured 22 of 57
-        #expect(featured * 2 < l.count, "most lighthouses are not base-featured: \(featured) of \(l.count)")
+        #expect(featured > 0 && featured < l.count, "featured lighthouses: \(featured) of \(l.count)")   // measured 29 of 58
     }
 
     // MARK: Interest tags in the real catalog
@@ -163,10 +175,10 @@ struct LighthouseCatalogTests {
         #expect(all.contains { $0.interests.isEmpty }, "untagged lighthouses must still exist")
     }
 
-    @Test func castlesTagCountIsAboutSixty() throws {
+    @Test func castlesTagCountMatchesTheCatalog() throws {
         let c = try CatalogDataTests.load()
         let tagged = Self.tagged(c, .castles)
-        #expect((52...72).contains(tagged.count), "tagged castles: \(tagged.count)")   // measured 62 in the current catalog (the coordinator expected 78) after the palaces were retyped
+        #expect((115...123).contains(tagged.count), "tagged castles: \(tagged.count)")   // measured 119 after audit phase 2 (51 new castles and fortresses)
         let bad = tagged.filter { $0.subtype != "castle" }.map(\.id)
         #expect(bad.isEmpty, "tagged but not subtype castle: \(bad.prefix(10))")
     }
@@ -192,8 +204,8 @@ struct LighthouseCatalogTests {
 
     @Test func taggedPlacesTotalAtLeast250AndCatalogStaysInBounds() throws {
         let c = try CatalogDataTests.load()
-        // Measured 19,938 places (the catalog grew with the regional cities, museums, lakes and the UNESCO collection).
-        #expect((21_300...21_500).contains(c.places.count), "places: \(c.places.count)")
+        // Measured 22,584 places (21,868 before audit phase 2).
+        #expect((21_900...23_250).contains(c.places.count), "places: \(c.places.count)")   // measured 22,584 after audit phase 2 (21,868 before)
         let tagged = c.places.filter { !$0.retired && !$0.interests.isEmpty }
         #expect(tagged.count >= 250, "tagged places: \(tagged.count)")
     }
@@ -231,7 +243,7 @@ struct LighthouseCatalogTests {
         // Measured 13 of 27 tagged lighthouses featured (48%): fewer than 60% (the old flag gave 33%).
         #expect(lighthouses.filter(\.isFeatured).count * 5 < lighthouses.count * 3, "most tagged lighthouses are not featured")
         let featured = c.places.filter { !$0.retired && $0.isFeatured }.count
-        #expect((7_500...8_000).contains(featured), "base featured total: \(featured)")   // measured 7,807 now (7 of the 54 blog places scored featured: the owner bound 7,000..8,000 is the limit, so the band top is 8,000); earlier 7,667 (AI flag, Russia on merit)
+        #expect((9_030...9_580).contains(featured), "base featured total: \(featured)")   // measured 9,303 after audit phase 3 (8,871 after phase 2; 8,364 after phase 1). Owner 2026-12-22: no limits, all good places are in Explore; the old 7,000..8,000 bound is lifted.
     }
 
     /// Replaces `featuredNonLighthousePlacesStayFeatured` (a 50-place sample of the OLD algorithm's featured set: 23 of them,

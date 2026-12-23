@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/waterfalls.png",
+  "master_sha256": "99635c4385b155be8c43a915dec106cfd8f3cdddf441767d3aa5e389332b05ea",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/waterfalls.png",
+  "source_sha256": "f0e3e6563040b3cec4f706746853882f6d78361e502687b1775f7c18446250d5",
+  "prior_master_archive": "Art/provenance/originals/f0e3e6563040b3cec4f706746853882f6d78361e502687b1775f7c18446250d5.png",
+  "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: steel blue cyan #3A6E86. Motif: large stylized waterfall flowing from rock ledge into two simple semicircular pool ripples. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: steel blue cyan #3A6E86. Motif: large stylized waterfall flowing from rock ledge into two simple semicircular pool ripples. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/manifest.json",
+      "record_index": 1578,
+      "recorded_hashes": {
+        "master_sha256": "f0e3e6563040b3cec4f706746853882f6d78361e502687b1775f7c18446250d5",
+        "source_sha256": "96099f5ba20fd29ba67602f9fbd8e9a102a39bcac8740a101dff0b3b0fe2662b"
+      },
+      "source_hashes": {
+        "generated_images/exec-b281ba47-b163-481b-973f-1d3296dc322e.png": "96099f5ba20fd29ba67602f9fbd8e9a102a39bcac8740a101dff0b3b0fe2662b"
+      },
+      "source_paths": [
+        "generated_images/exec-b281ba47-b163-481b-973f-1d3296dc322e.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: steel blue cyan #3A6E86. Motif: large stylized waterfall flowing from rock ledge into two simple semicircular pool ripples. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/waterfalls.json",
+      "record_index": 1655,
+      "recorded_hashes": {
+        "master_sha256": "f0e3e6563040b3cec4f706746853882f6d78361e502687b1775f7c18446250d5",
+        "source_sha256": "96099f5ba20fd29ba67602f9fbd8e9a102a39bcac8740a101dff0b3b0fe2662b"
+      },
+      "source_hashes": {
+        "generated_images/exec-b281ba47-b163-481b-973f-1d3296dc322e.png": "96099f5ba20fd29ba67602f9fbd8e9a102a39bcac8740a101dff0b3b0fe2662b"
+      },
+      "source_paths": [
+        "generated_images/exec-b281ba47-b163-481b-973f-1d3296dc322e.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/waterfalls.png",
+    "sha256": "f0e3e6563040b3cec4f706746853882f6d78361e502687b1775f7c18446250d5",
+    "bytes": 467449,
+    "opaque_bbox": [
+      12,
+      17,
+      519,
+      525
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      539,
+      539
+    ],
+    "center_offset": [
+      -4.0,
+      1.5
+    ],
+    "shift": [
+      4,
+      -2
+    ],
+    "clipped_alpha_count": 132,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/postcard/waterfalls.png",
+    "sha256": "99635c4385b155be8c43a915dec106cfd8f3cdddf441767d3aa5e389332b05ea",
+    "bytes": 435993,
+    "opaque_bbox": [
+      16,
+      15,
+      523,
+      523
+    ],
+    "nonzero_alpha_bbox": [
+      4,
+      0,
+      539,
+      537
+    ],
+    "center_offset": [
+      0.0,
+      -0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

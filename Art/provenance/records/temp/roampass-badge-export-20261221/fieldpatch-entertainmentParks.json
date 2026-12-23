@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/fieldpatch/entertainmentParks.png",
+  "master_sha256": "53289dcddc2d65c131144f607460f98428c460eeabd2b0fa987f926bf2ee4594",
+  "source": "/tmp/roampass-badge-export-20261221/old/fieldpatch/entertainmentParks.png",
+  "source_sha256": "efea47c115d698c7b68fbc74a33058dde12ad99501e40b4319eff539eeec75a8",
+  "prior_master_archive": "Art/provenance/originals/efea47c115d698c7b68fbc74a33058dde12ad99501e40b4319eff539eeec75a8.png",
+  "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #6C5BA8, warm ivory accents with muted contrasting embroidery. Motif: large simple generic ferris wheel silhouette, small carousel-like canopy or stars, no identifiable theme park. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #6C5BA8, warm ivory accents with muted contrasting embroidery. Motif: large simple generic ferris wheel silhouette, small carousel-like canopy or stars, no identifiable theme park. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/entertainmentParks.json",
+      "record_index": 1343,
+      "recorded_hashes": {
+        "master_sha256": "efea47c115d698c7b68fbc74a33058dde12ad99501e40b4319eff539eeec75a8",
+        "source_sha256": "263b6e7ebef6b717af9646b03ef7c0f20948d4fba4bffd162d68400fbe9890d4"
+      },
+      "source_hashes": {
+        "generated_images/exec-5c672950-3117-4f10-8c01-815d80466c54.png": "263b6e7ebef6b717af9646b03ef7c0f20948d4fba4bffd162d68400fbe9890d4"
+      },
+      "source_paths": [
+        "generated_images/exec-5c672950-3117-4f10-8c01-815d80466c54.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: violet #6C5BA8, warm ivory accents with muted contrasting embroidery. Motif: large simple generic ferris wheel silhouette, small carousel-like canopy or stars, no identifiable theme park. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/manifest.json",
+      "record_index": 1407,
+      "recorded_hashes": {
+        "master_sha256": "efea47c115d698c7b68fbc74a33058dde12ad99501e40b4319eff539eeec75a8",
+        "source_sha256": "263b6e7ebef6b717af9646b03ef7c0f20948d4fba4bffd162d68400fbe9890d4"
+      },
+      "source_hashes": {
+        "generated_images/exec-5c672950-3117-4f10-8c01-815d80466c54.png": "263b6e7ebef6b717af9646b03ef7c0f20948d4fba4bffd162d68400fbe9890d4"
+      },
+      "source_paths": [
+        "generated_images/exec-5c672950-3117-4f10-8c01-815d80466c54.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/fieldpatch/entertainmentParks.png",
+    "sha256": "efea47c115d698c7b68fbc74a33058dde12ad99501e40b4319eff539eeec75a8",
+    "bytes": 625595,
+    "opaque_bbox": [
+      3,
+      10,
+      529,
+      533
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      532,
+      539
+    ],
+    "center_offset": [
+      -3.5,
+      2.0
+    ],
+    "shift": [
+      3,
+      -2
+    ],
+    "clipped_alpha_count": 10,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/fieldpatch/entertainmentParks.png",
+    "sha256": "53289dcddc2d65c131144f607460f98428c460eeabd2b0fa987f926bf2ee4594",
+    "bytes": 609470,
+    "opaque_bbox": [
+      6,
+      8,
+      532,
+      531
+    ],
+    "nonzero_alpha_bbox": [
+      3,
+      0,
+      535,
+      537
+    ],
+    "center_offset": [
+      -0.5,
+      0.0
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

@@ -51,7 +51,8 @@ struct DashboardSnapshot: Sendable {
 
     static func compute(_ input: Input, visits visitList: [Visit], catalog: Catalog, calendar: Calendar = .current) -> DashboardSnapshot {
         let visits = Dictionary(visitList.map { ($0.placeID, $0) }, uniquingKeysWith: { a, _ in a })
-        let collected = catalog.places(in: input.scope, homeCountry: input.home, kind: nil, query: "", includingCountryOnly: true)
+        let collected = catalog.places(in: input.scope, homeCountry: input.home, kind: nil, query: "", includingCountryOnly: true,
+                                    visitedIDs: Set(visitList.map(\.placeID)))
             .filter { visits[$0.id] != nil }
         let continents = Set(collected.compactMap { p in
             p.primaryCountry(home: input.home).flatMap { Continent.of(countryCode: $0) }
@@ -115,6 +116,8 @@ struct PlaceQuery: Hashable, Sendable {
     var interests: Set<Interest> = []
     var hiddenBase: Set<PlaceGroup> = []
     var text: String
+    /// Ids of the series umbrellas the user has visited (`Catalog.visitedUmbrellaIDs`): they are listed like any place.
+    var visitedUmbrellas: Set<String> = []
     /// Empty-query browsing lists only featured places; a typed query searches everything.
     var featuredOnly: Bool = false
 
@@ -129,11 +132,11 @@ struct PlaceQuery: Hashable, Sendable {
             if let group = query.group {
                 return catalog.places(in: query.scope, homeCountry: query.home, group: group, query: query.text,
                                       featuredOnly: query.featuredOnly, interests: query.interests,
-                                      hiddenBase: query.hiddenBase)
+                                      hiddenBase: query.hiddenBase, visitedIDs: query.visitedUmbrellas)
             }
             return catalog.places(in: query.scope, homeCountry: query.home, kind: nil, query: query.text,
                                   featuredOnly: query.featuredOnly, interests: query.interests,
-                                  hiddenBase: query.hiddenBase)
+                                  hiddenBase: query.hiddenBase, visitedIDs: query.visitedUmbrellas)
         }.value
         return Task.isCancelled ? nil : result
     }

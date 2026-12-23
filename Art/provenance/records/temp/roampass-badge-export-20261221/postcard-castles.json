@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/castles.png",
+  "master_sha256": "108faaca8fcbe16dead1e40fed7d46d7cf162ea6eabceaed4dc2a7d1f43837a3",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/castles.png",
+  "source_sha256": "63f226ddb11fb7df7a10dc8303c4f16dac26810e6c93ad660ab52979207aeca0",
+  "prior_master_archive": "Art/provenance/originals/63f226ddb11fb7df7a10dc8303c4f16dac26810e6c93ad660ab52979207aeca0.png",
+  "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: violet #6B4F9A. Motif: large generic crenellated fortress keep with two turrets on a hill, no named castle. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: violet #6B4F9A. Motif: large generic crenellated fortress keep with two turrets on a hill, no named castle. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/castles.json",
+      "record_index": 1536,
+      "recorded_hashes": {
+        "master_sha256": "63f226ddb11fb7df7a10dc8303c4f16dac26810e6c93ad660ab52979207aeca0",
+        "source_sha256": "b937844443bbc44f55ebb3010fcfb13cd8e09a6c9f35671e4c8ee804173ba2c3"
+      },
+      "source_hashes": {
+        "generated_images/exec-c10cde12-2d55-4a29-8862-65bcd1641131.png": "b937844443bbc44f55ebb3010fcfb13cd8e09a6c9f35671e4c8ee804173ba2c3"
+      },
+      "source_paths": [
+        "generated_images/exec-c10cde12-2d55-4a29-8862-65bcd1641131.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: violet #6B4F9A. Motif: large generic crenellated fortress keep with two turrets on a hill, no named castle. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/manifest.json",
+      "record_index": 1564,
+      "recorded_hashes": {
+        "master_sha256": "63f226ddb11fb7df7a10dc8303c4f16dac26810e6c93ad660ab52979207aeca0",
+        "source_sha256": "b937844443bbc44f55ebb3010fcfb13cd8e09a6c9f35671e4c8ee804173ba2c3"
+      },
+      "source_hashes": {
+        "generated_images/exec-c10cde12-2d55-4a29-8862-65bcd1641131.png": "b937844443bbc44f55ebb3010fcfb13cd8e09a6c9f35671e4c8ee804173ba2c3"
+      },
+      "source_paths": [
+        "generated_images/exec-c10cde12-2d55-4a29-8862-65bcd1641131.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/castles.png",
+    "sha256": "63f226ddb11fb7df7a10dc8303c4f16dac26810e6c93ad660ab52979207aeca0",
+    "bytes": 476515,
+    "opaque_bbox": [
+      6,
+      10,
+      525,
+      527
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      538,
+      539
+    ],
+    "center_offset": [
+      -4.0,
+      -1.0
+    ],
+    "shift": [
+      4,
+      0
+    ],
+    "clipped_alpha_count": 16,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/postcard/castles.png",
+    "sha256": "108faaca8fcbe16dead1e40fed7d46d7cf162ea6eabceaed4dc2a7d1f43837a3",
+    "bytes": 439179,
+    "opaque_bbox": [
+      10,
+      10,
+      529,
+      527
+    ],
+    "nonzero_alpha_bbox": [
+      4,
+      0,
+      539,
+      539
+    ],
+    "center_offset": [
+      0.0,
+      -1.0
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

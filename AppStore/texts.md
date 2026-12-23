@@ -39,7 +39,7 @@ Roampass keeps a private record of the national parks, state and regional parks,
 
 Stamp the places you have visited.
 
-Search a catalog of about 21,400 places in more than 200 countries and territories, and mark the ones you have seen. Every place you mark gets a round passport-style stamp. Roampass notices your first stamp, each new country, and the badges you earn along the way.
+Search a catalog of over 20,000 places in more than 200 countries and territories, and mark the ones you have seen. Every place you mark gets a round passport-style stamp. Roampass notices your first stamp, each new country, and the badges you earn along the way.
 
 Explore and search.
 

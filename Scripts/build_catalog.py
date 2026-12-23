@@ -114,7 +114,17 @@ REGION_CHANGES = {}
 RECLASSIFIED = {}  # place id -> (old, new subtype) from reclass_subtypes (for the report)
 NAME_OVERRIDES = {"Q1367167": "Golden Gate, Jerusalem", "Q19675": "Louvre Museum"}
 NAME_OVERRIDES.update(json.loads((ROOT / "Scripts" / "name_fixes.json").read_text(encoding="utf-8"))["names"])   # owner-approved odd-name fixes (2026-12-15)
-COUNTRY_OVERRIDES = {"Q2370029": ["UA"], "Q4482233": ["UA"]}  # Tuzla Spit (Kerch Strait), Fedotova Spit (Zaporizhzhia Oblast)
+COUNTRY_OVERRIDES = {"Q2370029": ["UA"], "Q4482233": ["UA"],
+                     # external audit 2026-12-21, checked against the catalog coordinates / regions:
+                     "Q799781": ["TR"],   # Lake Bafa (Aydin, Turkey), not Greece
+                     "Q470400": ["GB"], "Q481485": ["GB"],   # SMS Kronprinz, SMS Markgraf: scuttled in Scapa Flow, Scotland
+                     "Q1641035": ["UA"],   # Optymistychna Cave (Ternopil Oblast)
+                     "Q1118811": ["HR"],   # Kopacki Rit Nature Park (Croatia)
+                     "Q48273": ["PN"],   # Adamstown (Pitcairn)
+                     "Q498153": ["SH"], "Q16891784": ["SH"], "Q59771785": ["SH"],
+                     # third audit round 2026-12-22 (the parks lie in Tanzania and Zambia):
+                     "Q2032704": ["TZ"],   # Saadani National Park (Pwani Region), not Kenya
+                     "Q1323548": ["ZM"]}   # Mosi-oa-Tunya National Park (Southern Province, Livingstone), not Zimbabwe   # Edinburgh of the Seven Seas, Gough Island, Green Mountain NP (Saint Helena, Ascension and Tristan da Cunha)  # Tuzla Spit (Kerch Strait), Fedotova Spit (Zaporizhzhia Oblast)
 # Places added on purpose (normal places, no interest tag unless a threshold gives one): applied after the filters.
 OWNER_ADDED_IDS = {"Q43421", "Q42308", "Q72", "Q23768"}  # Richmond VA (check-in test location); Kharkiv, Zurich: owner decision 2026-12-14
 OWNER_CITY_TAGGED = {"Q72", "Q23768"}  # Zurich, Las Vegas also carry the `cities` tag (Iconic cities) until the broad Cities layer exists
@@ -155,6 +165,7 @@ MAX_CAPITALS = 3
 # Capitals are allowed (they carry both tags); no per-country caps. See Scripts/probe_cities.py.
 CITIES = set()
 NEW_TAGS = {}     # qid -> {interest, ...} for beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens, diveSites
+NEW_KIND = {}  # qid -> (kind, subtype) of a NEW place from an owner_landmarks entry with an explicit `kind` (protected-area job)
 NEW_SUBTYPE = {}  # qid -> subtype of a NEW place of those interests (existing places keep theirs by pinning)
 CITY_MIN_SL, CITY_MIN_POP = 200, 200_000
 CITY_BIG_POP, CITY_BIG_SL = 5_000_000, 120
@@ -388,6 +399,8 @@ def run_job(job, refresh):
             e = owner_landmarks.ENTRIES[q]
             if "wd:" + q not in prev:
                 NEW_SUBTYPE.setdefault(q, e.get("subtype", "landmark"))
+                if e.get("kind"):
+                    NEW_KIND.setdefault(q, (e["kind"], e["subtype"]))
             if e.get("interests"):
                 NEW_TAGS.setdefault(q, set()).update(e["interests"])
     elif job.get("special") == "regional_cities":
@@ -863,7 +876,9 @@ def build(refresh, pin_existing=True):
         if pt is None:
             continue
         kind, subtype = min(it["cands"], key=lambda c: (KIND_PRIORITY[c[0]], c[1]))
-        if kind == "landmark" and any(c[1] == "world_heritage" for c in it["cands"]):
+        if q in NEW_KIND and "wd:" + q not in OLD_IDS:
+            kind, subtype = NEW_KIND[q]   # protected-area job: a new place with an explicit kind (existing ones keep theirs by pinning)
+        elif kind == "landmark" and any(c[1] == "world_heritage" for c in it["cands"]):
             subtype = "world_heritage"
         elif kind == "landmark" and q in CAPITALS:
             subtype = "capital"
@@ -969,6 +984,11 @@ def build(refresh, pin_existing=True):
             tags = set(p.get("interests", [])) | {"airports"}
             p["interests"] = [i for i in INTEREST_ORDER if i in tags]
     apply_overrides.apply(places, dedupe_places.ALIASES)  # hand edits (no file = no change); after dedupe and airport tags
+    import serial_parts  # umbrella places of the serial multi-country nominations carry `"umbrella": true` (parts are separate places)
+    for p in places:
+        p.pop("umbrella", None)
+        if p["id"] in serial_parts.umbrella_ids():
+            p["umbrella"] = True
     for p in places:  # pinning can restore an older subtype: castle / lighthouse tags follow the final subtype
         if "interests" in p:
             keep = [i for i in p["interests"]

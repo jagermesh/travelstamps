@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/fieldpatch/countries.png",
+  "master_sha256": "3b17f7d5484f16270b9b2ef43ee4dc0ca1fd02aa77284fce74482e0bc6d15dab",
+  "source": "/tmp/roampass-badge-export-20261221/old/fieldpatch/countries.png",
+  "source_sha256": "2225b393e19a3c10030aa1bc779292ec9aebf16ee0e0a114d22d6227e477a02d",
+  "prior_master_archive": "Art/provenance/originals/2225b393e19a3c10030aa1bc779292ec9aebf16ee0e0a114d22d6227e477a02d.png",
+  "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: steel teal #2F7391, warm ivory accents with muted contrasting embroidery. Motif: large simplified globe with thin latitude lines and a small plain flying flag without national emblems. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: steel teal #2F7391, warm ivory accents with muted contrasting embroidery. Motif: large simplified globe with thin latitude lines and a small plain flying flag without national emblems. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/countries.json",
+      "record_index": 1333,
+      "recorded_hashes": {
+        "master_sha256": "2225b393e19a3c10030aa1bc779292ec9aebf16ee0e0a114d22d6227e477a02d",
+        "source_sha256": "60b58f68f94faa2ed8795b5611c0d8f8d4852b87f78a90793a18264c74477098"
+      },
+      "source_hashes": {
+        "generated_images/exec-880fa197-096b-4e5e-81f3-7d8d7475437e.png": "60b58f68f94faa2ed8795b5611c0d8f8d4852b87f78a90793a18264c74477098"
+      },
+      "source_paths": [
+        "generated_images/exec-880fa197-096b-4e5e-81f3-7d8d7475437e.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: steel teal #2F7391, warm ivory accents with muted contrasting embroidery. Motif: large simplified globe with thin latitude lines and a small plain flying flag without national emblems. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/manifest.json",
+      "record_index": 1366,
+      "recorded_hashes": {
+        "master_sha256": "2225b393e19a3c10030aa1bc779292ec9aebf16ee0e0a114d22d6227e477a02d",
+        "source_sha256": "60b58f68f94faa2ed8795b5611c0d8f8d4852b87f78a90793a18264c74477098"
+      },
+      "source_hashes": {
+        "generated_images/exec-880fa197-096b-4e5e-81f3-7d8d7475437e.png": "60b58f68f94faa2ed8795b5611c0d8f8d4852b87f78a90793a18264c74477098"
+      },
+      "source_paths": [
+        "generated_images/exec-880fa197-096b-4e5e-81f3-7d8d7475437e.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/fieldpatch/countries.png",
+    "sha256": "2225b393e19a3c10030aa1bc779292ec9aebf16ee0e0a114d22d6227e477a02d",
+    "bytes": 593539,
+    "opaque_bbox": [
+      10,
+      16,
+      524,
+      530
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      4,
+      525,
+      539
+    ],
+    "center_offset": [
+      -2.5,
+      3.5
+    ],
+    "shift": [
+      2,
+      -3
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  },
+  "after": {
+    "path": "Art/badges/fieldpatch/countries.png",
+    "sha256": "3b17f7d5484f16270b9b2ef43ee4dc0ca1fd02aa77284fce74482e0bc6d15dab",
+    "bytes": 578858,
+    "opaque_bbox": [
+      12,
+      13,
+      526,
+      527
+    ],
+    "nonzero_alpha_bbox": [
+      2,
+      1,
+      527,
+      536
+    ],
+    "center_offset": [
+      -0.5,
+      0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

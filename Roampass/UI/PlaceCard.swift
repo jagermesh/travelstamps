@@ -145,14 +145,15 @@ struct ListedPlaceCard: View {
     @Environment(MarkMoment.self) private var moment: MarkMoment?
     @State private var lastMark = Date.distantPast
 
-    /// The primary country for the visit stamp (code and name), only for a visited place.
+    /// The country for the visit stamp (code and name), only for a visited place: the same one the location line names
+    /// (`displayHome`), so the stamp and the line agree. Display only; stats, passport pages and share cards keep Home.
     private var stampCountry: (code: String, name: String)? {
-        guard visits[place.id] != nil, let code = place.primaryCountry(home: settings.homeCountry(in: catalog)) else { return nil }
+        guard visits[place.id] != nil, let code = place.primaryCountry(home: settings.displayHome(for: place, in: catalog)) else { return nil }
         return (code, catalog.profile(for: code)?.name ?? code)
     }
 
     var body: some View {
-        PlaceCard(place: place, country: place.locationLine(in: catalog, home: settings.homeCountry(in: catalog)), visit: visits[place.id],
+        PlaceCard(place: place, country: place.locationLine(in: catalog, home: settings.displayHome(for: place, in: catalog)), visit: visits[place.id],
                   stampCountry: stampCountry) {
             // Guards a double delivery of the same confirmation; the chip is keyed by place, so a list that swaps in
             // another card cannot carry this prompt over to it.

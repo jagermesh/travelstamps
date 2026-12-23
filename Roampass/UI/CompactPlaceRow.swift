@@ -168,7 +168,7 @@ struct CompactPlaceRow: View {
     @State private var lastMark = Date.distantPast
 
     var body: some View {
-        PlaceMapCard(place: place, visit: visit, catalog: catalog, home: settings.homeCountry(in: catalog), listRow: true,
+        PlaceMapCard(place: place, visit: visit, catalog: catalog, home: settings.displayHome(for: place, in: catalog), listRow: true,
                      onMark: {
                         let now = Date()
                         guard now.timeIntervalSince(lastMark) > 0.8 else { return }

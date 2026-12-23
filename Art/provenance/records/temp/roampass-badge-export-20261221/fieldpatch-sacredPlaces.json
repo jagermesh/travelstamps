@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/fieldpatch/sacredPlaces.png",
+  "master_sha256": "f82319877ff586349bd378b64f4ea8d2fa303d5bb12834a9ca5de89c988004dc",
+  "source": "/tmp/roampass-badge-export-20261221/old/fieldpatch/sacredPlaces.png",
+  "source_sha256": "93860c12aca66c7e16236c358932f33824b0b0112b43a5d90de84f5d830e112f",
+  "prior_master_archive": "Art/provenance/originals/93860c12aca66c7e16236c358932f33824b0b0112b43a5d90de84f5d830e112f.png",
+  "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: muted rose mauve #8E6470, warm ivory accents with muted contrasting embroidery. Motif: large subtle radiating sun over a generic ancient arched gateway, faith-neutral, no official symbols. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: muted rose mauve #8E6470, warm ivory accents with muted contrasting embroidery. Motif: large subtle radiating sun over a generic ancient arched gateway, faith-neutral, no official symbols. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/manifest.json",
+      "record_index": 1403,
+      "recorded_hashes": {
+        "master_sha256": "93860c12aca66c7e16236c358932f33824b0b0112b43a5d90de84f5d830e112f",
+        "source_sha256": "a028d6938ef63be4cd3ddf0add9438463e784170a4f9040881fe75e684477ed7"
+      },
+      "source_hashes": {
+        "generated_images/exec-a5a7887e-82b4-4796-92b5-108eafbbd5c3.png": "a028d6938ef63be4cd3ddf0add9438463e784170a4f9040881fe75e684477ed7"
+      },
+      "source_paths": [
+        "generated_images/exec-a5a7887e-82b4-4796-92b5-108eafbbd5c3.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Original asset for the Roampass achievement badge system, one standalone square 1:1 premium FIELD PATCH badge with genuinely transparent background (alpha). A centered circular embroidered patch silhouette with a neat cream or series-color stitched rim; patch fills about 90% of the square with narrow even transparent margin, no outside drop shadow. Palette: muted rose mauve #8E6470, warm ivory accents with muted contrasting embroidery. Motif: large subtle radiating sun over a generic ancient arched gateway, faith-neutral, no official symbols. Refined original embroidered travel collection patch, circular silhouette, clean stitched border in muted series color or cream, visible subtle woven fabric and bold embroidered graphic shapes, high contrast and large central motif. No official park patch resemblance, no unnecessary tiny threads or lettering, gold thread only for completion. Make the central icon cover most of the circle; bold visual clarity even at 56pt, restrained physical thread texture, slightly tactile authentic stitched fabric, clean top-down front-facing view, no perspective distortion. No background surface, transparent outer corners, no text, words, numbers, logos, signatures, titles, multiple badges, or official patch symbolism. Gold reserved exclusively for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-fieldpatch/sacredPlaces.json",
+      "record_index": 1512,
+      "recorded_hashes": {
+        "master_sha256": "93860c12aca66c7e16236c358932f33824b0b0112b43a5d90de84f5d830e112f",
+        "source_sha256": "a028d6938ef63be4cd3ddf0add9438463e784170a4f9040881fe75e684477ed7"
+      },
+      "source_hashes": {
+        "generated_images/exec-a5a7887e-82b4-4796-92b5-108eafbbd5c3.png": "a028d6938ef63be4cd3ddf0add9438463e784170a4f9040881fe75e684477ed7"
+      },
+      "source_paths": [
+        "generated_images/exec-a5a7887e-82b4-4796-92b5-108eafbbd5c3.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/fieldpatch/sacredPlaces.png",
+    "sha256": "93860c12aca66c7e16236c358932f33824b0b0112b43a5d90de84f5d830e112f",
+    "bytes": 593608,
+    "opaque_bbox": [
+      3,
+      9,
+      529,
+      533
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      533,
+      539
+    ],
+    "center_offset": [
+      -3.5,
+      1.5
+    ],
+    "shift": [
+      3,
+      -2
+    ],
+    "clipped_alpha_count": 24,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/fieldpatch/sacredPlaces.png",
+    "sha256": "f82319877ff586349bd378b64f4ea8d2fa303d5bb12834a9ca5de89c988004dc",
+    "bytes": 577463,
+    "opaque_bbox": [
+      6,
+      7,
+      532,
+      531
+    ],
+    "nonzero_alpha_bbox": [
+      3,
+      0,
+      536,
+      537
+    ],
+    "center_offset": [
+      -0.5,
+      -0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

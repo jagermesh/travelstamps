@@ -1,0 +1,243 @@
+{
+ "comment": "Frozen by Scripts/audit_resolve.py --protected (external audit, protected areas, owner decision 2026-12-22): unambiguous Wikidata matches (exact name, ISO country, sitelinks >= 8, no catalog duplicate, no occupied region). Entries carry `kind` (national / regional / protected); same shape as owner_landmarks.json otherwise; read by owner_landmarks.collect().",
+ "places": [
+  {
+   "qid": "Q194732",
+   "name": "Central Kalahari Game Reserve",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q277576",
+   "name": "Putorana Plateau",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q353112",
+   "name": "Moremi Game Reserve",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q428102",
+   "name": "Tsitsikamma National Park",
+   "kind": "national",
+   "subtype": "national_park",
+   "interests": []
+  },
+  {
+   "qid": "Q440667",
+   "name": "Quiver Tree Forest",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q530628",
+   "name": "Tambopata National Reserve",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q674485",
+   "name": "Copper Canyon",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q707585",
+   "name": "Alishan National Scenic Area",
+   "kind": "regional",
+   "subtype": "nature_park",
+   "interests": []
+  },
+  {
+   "qid": "Q736682",
+   "name": "Soomaa National Park",
+   "kind": "national",
+   "subtype": "national_park",
+   "interests": []
+  },
+  {
+   "qid": "Q859906",
+   "name": "Bijilo Forest Park",
+   "kind": "regional",
+   "subtype": "nature_park",
+   "interests": []
+  },
+  {
+   "qid": "Q864538",
+   "name": "Monteverde Cloud Forest Reserve",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q889885",
+   "name": "Bodmin Moor",
+   "kind": "regional",
+   "subtype": "nature_park",
+   "interests": []
+  },
+  {
+   "qid": "Q950447",
+   "name": "Landmannalaugar",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q968999",
+   "name": "Dyrhólaey",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q977639",
+   "name": "Vilsandi National Park",
+   "kind": "national",
+   "subtype": "national_park",
+   "interests": []
+  },
+  {
+   "qid": "Q1132561",
+   "name": "Lahemaa National Park",
+   "kind": "national",
+   "subtype": "national_park",
+   "interests": []
+  },
+  {
+   "qid": "Q1257195",
+   "name": "Capitólio",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q1540273",
+   "name": "Matsalu National Park",
+   "kind": "national",
+   "subtype": "national_park",
+   "interests": []
+  },
+  {
+   "qid": "Q1672526",
+   "name": "Cape Greco",
+   "kind": "regional",
+   "subtype": "nature_park",
+   "interests": []
+  },
+  {
+   "qid": "Q1691293",
+   "name": "Waterberg Plateau Park",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q1751660",
+   "name": "Karula National Park",
+   "kind": "national",
+   "subtype": "national_park",
+   "interests": []
+  },
+  {
+   "qid": "Q1789960",
+   "name": "Kronotsky Nature Reserve",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q1817380",
+   "name": "Samburu National Reserve",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q2336295",
+   "name": "Farasan Islands",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q2519690",
+   "name": "Andasibe-Mantadia National Park",
+   "kind": "national",
+   "subtype": "national_park",
+   "interests": []
+  },
+  {
+   "qid": "Q2749240",
+   "name": "Ballestas Islands",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q2982581",
+   "name": "Annapurna Conservation Area",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q3084675",
+   "name": "Rusizi National Park",
+   "kind": "national",
+   "subtype": "national_park",
+   "interests": []
+  },
+  {
+   "qid": "Q6373728",
+   "name": "Karura Forest",
+   "kind": "regional",
+   "subtype": "nature_park",
+   "interests": []
+  },
+  {
+   "qid": "Q6744480",
+   "name": "Malolotja Nature Reserve",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q7186615",
+   "name": "Phobjikha Valley",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q11340179",
+   "name": "Majete Wildlife Reserve",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q25041855",
+   "name": "Lekki Conservation Centre",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  },
+  {
+   "qid": "Q55615899",
+   "name": "Khama Rhino Sanctuary",
+   "kind": "protected",
+   "subtype": "nature_reserve",
+   "interests": []
+  }
+ ]
+}

@@ -44,6 +44,7 @@ enum Progress {
         // Visited country-only places stay counted in Global, on both sides: they join the denominators the browse rule leaves out.
         var hiddenByKind: [PlaceKind: Int] = [:]
         var hiddenByGroup: [PlaceGroup: Int] = [:]
+        let visitedIDs = Set(visits.map(\.placeID))
         var seen = Set<String>()
         for v in visits where seen.insert(catalog.canonicalID(v.placeID)).inserted {
             if let kind = catalog.activeKind(ofID: v.placeID, in: scope, homeCountry: homeCountry) {
@@ -60,13 +61,13 @@ enum Progress {
         }
         let kinds = PlaceKind.allCases.compactMap { kind -> KindProgress? in
             let total = catalog.featuredCount(in: scope, homeCountry: homeCountry, kind: kind, interests: interests,
-                                              hiddenBase: hiddenBase) + (hiddenByKind[kind] ?? 0)
+                                              hiddenBase: hiddenBase, visitedIDs: visitedIDs) + (hiddenByKind[kind] ?? 0)
             guard total > 0 else { return nil }
             return KindProgress(kind: kind, visited: visitedByKind[kind] ?? 0, total: total)
         }
         let groups = PlaceGroup.groups(enabling: interests, hiddenBase: hiddenBase).compactMap { group -> GroupProgress? in
             let total = catalog.featuredCount(in: scope, homeCountry: homeCountry, group: group, interests: interests,
-                                              hiddenBase: hiddenBase) + (hiddenByGroup[group] ?? 0)
+                                              hiddenBase: hiddenBase, visitedIDs: visitedIDs) + (hiddenByGroup[group] ?? 0)
             guard total > 0 else { return nil }
             return GroupProgress(group: group, visited: visitedByGroup[group] ?? 0, total: total)
         }

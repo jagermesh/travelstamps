@@ -1,0 +1,44 @@
+{
+  "master": "Art/badges/collection-preview.png",
+  "master_sha256": "cd97ba15c3a26b624d27e13db897f58912b6d14cc9e5bc9df5eaaff6d847303d",
+  "reference": "/tmp/roampass-badge-export-20261221/preview-old/collection-preview.png",
+  "reference_sha256": "9d1224ca58be0e862f515927a8c2aa3f211e8f38c9003b00ffe6b5fa47a2d703",
+  "prior_preview_archive": "Art/provenance/originals/9d1224ca58be0e862f515927a8c2aa3f211e8f38c9003b00ffe6b5fa47a2d703.png",
+  "technical_transform": "Existing Swift AppKit composition script re-rendered using current centered badge masters; no image generation and no layout changes.",
+  "composition_script": {
+    "path": "/tmp/roampass-rank-kits-20261218/collection-preview.swift",
+    "sha256": "ed9044ce76302fa64e5d6b0841423952386e5ab68207daf95130c7313d528b33",
+    "exact_source": "import AppKit\n\nlet root = URL(fileURLWithPath: \"Art/badges\", isDirectory: true)\nlet width = 1000, height = 535\nlet canvas = NSImage(size: NSSize(width: width, height: height), flipped: true) { _ in\n    func color(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat) -> NSColor {\n        NSColor(red: r, green: g, blue: b, alpha: 1)\n    }\n    let ink = color(0.13, 0.18, 0.27)\n    let muted = color(0.41, 0.46, 0.54)\n    let paper = color(0.94, 0.95, 0.96)\n    let white = color(0.99, 0.99, 1)\n    paper.setFill()\n    NSBezierPath(rect: NSRect(x: 0, y: 0, width: width, height: height)).fill()\n    func text(_ value: String, x: CGFloat, y: CGFloat, w: CGFloat, size: CGFloat, weight: NSFont.Weight, tint: NSColor, center: Bool = false) {\n        let p = NSMutableParagraphStyle()\n        p.alignment = center ? .center : .left\n        let attributes: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: size, weight: weight), .foregroundColor: tint, .paragraphStyle: p]\n        (value as NSString).draw(in: NSRect(x: x, y: y, width: w, height: size*1.4), withAttributes: attributes)\n    }\n    func image(_ style: String, _ key: String, x: CGFloat, y: CGFloat, side: CGFloat) {\n        let url = root.appendingPathComponent(style).appendingPathComponent(key + \".png\")\n        guard let asset = NSImage(contentsOf: url) else { fatalError(\"Missing \" + url.path) }\n        asset.draw(in: NSRect(x: x, y: y, width: side, height: side), from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])\n    }\n    text(\"Collection medallion bases\", x: 36, y: 26, w: 928, size: 30, weight: .heavy, tint: ink)\n    text(\"Empty faces for the app's country, state and province outlines.\", x: 37, y: 70, w: 928, size: 17, weight: .regular, tint: muted)\n    let styles = [(\"enamel\",\"Enamel\"),(\"postcard\",\"Postcard\"),(\"fieldpatch\",\"Field Patch\")]\n    for (column, (style,label)) in styles.enumerated() {\n        let x = CGFloat(184+column*255)\n        text(label, x: x, y: 116, w: 200, size: 18, weight: .semibold, tint: ink, center: true)\n    }\n    let rows = [(\"collectionBase\",\"Visited\"),(\"collectionBaseLocked\",\"Unvisited\")]\n    for (row,(key,label)) in rows.enumerated() {\n        let y = CGFloat(151+row*172)\n        white.setFill()\n        NSBezierPath(roundedRect: NSRect(x: 30, y: y, width: 940, height: 160), xRadius: 19, yRadius: 19).fill()\n        text(label,x:50,y:y+65,w:145,size:19,weight:.semibold,tint:ink)\n        for (column,(style,_)) in styles.enumerated() {\n            let x=CGFloat(184+column*255)+28\n            image(style,key,x:x,y:y+9,side:144)\n        }\n    }\n    text(\"Original illustrated material surfaces · no geographic outlines baked into the files\",x:36,y:504,w:928,size:13,weight:.regular,tint:muted)\n    return true\n}\nlet png=NSBitmapImageRep(data:canvas.tiffRepresentation!)!.representation(using:.png,properties:[:])!\ntry png.write(to:root.appendingPathComponent(\"collection-preview.png\"))\n"
+  },
+  "input_assets": [
+    {
+      "path": "Art/badges/enamel/collectionBase.png",
+      "sha256": "9a17e89061e3f1232ebd3cb1b3a2444e1853c78eee453b4190a7b69d1009dda6"
+    },
+    {
+      "path": "Art/badges/enamel/collectionBaseLocked.png",
+      "sha256": "1f63a3dab352df879c0ae4bea27ca4e960941b4b7916eeeb67b245b7a868832e"
+    },
+    {
+      "path": "Art/badges/postcard/collectionBase.png",
+      "sha256": "d2a39f6092eff00be2927fbe3d311c61963b8a4f64d79473e5b3c1c146cd97f7"
+    },
+    {
+      "path": "Art/badges/postcard/collectionBaseLocked.png",
+      "sha256": "5dd9976c8e66af2732647088fd529f6aa105cbfdb7e9527c297c5a1bb49061fb"
+    },
+    {
+      "path": "Art/badges/fieldpatch/collectionBase.png",
+      "sha256": "0bfb78f54374cef5f075d3c2620044c819b0f490d1fdb9c018ed4f0ab1545454"
+    },
+    {
+      "path": "Art/badges/fieldpatch/collectionBaseLocked.png",
+      "sha256": "8a3dddacbce3f5804191be0d382dd47bc1ed2fdeb2c8c9c921e8a08164f35a4e"
+    }
+  ],
+  "dimensions": [
+    1000,
+    535
+  ],
+  "bytes": 178705
+}

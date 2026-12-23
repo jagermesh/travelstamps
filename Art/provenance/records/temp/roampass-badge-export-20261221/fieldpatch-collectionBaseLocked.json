@@ -1,0 +1,101 @@
+{
+  "master": "Art/badges/fieldpatch/collectionBaseLocked.png",
+  "master_sha256": "8a3dddacbce3f5804191be0d382dd47bc1ed2fdeb2c8c9c921e8a08164f35a4e",
+  "source": "/tmp/roampass-badge-export-20261221/old/fieldpatch/collectionBaseLocked.png",
+  "source_sha256": "c675898bb087d630de178e6df2675da8beca5ac2350c0172fb408d7355a09274",
+  "prior_master_archive": "Art/provenance/originals/c675898bb087d630de178e6df2675da8beca5ac2350c0172fb408d7355a09274.png",
+  "prompt": "Edit the supplied original Roampass blank field patch visit-collection badge to be a matching unvisited collection face. Single perfectly circular front-facing sewn patch, same position, size, silhouette and orientation as supplied. Replace the dark navy woven central fabric with a pale neutral ivory-gray fine cotton twill; keep restrained subtle fabric texture, opaque, with sufficient brightness for dark-slate country outline added later, absolutely blank central field. Replace thick gold-tinted edging with an extremely slim understated cool taupe-gray or neutral light gray single sewn edge, low contrast, subdued, quieter than the earned patch. No dark fabric, saturated color, gold, yellow thread, elaborate embroidery, central decoration, icon, lock, text, letters, numerals, maps, symbols, border ornaments, loose fibers extending outside circle, cast shadow, backdrop or extra objects. Preserve true transparent alpha background around circular face and at each corner, centered with balanced margins, occupying 92% of square. Modern Explorer, original clear material rendering for small app UI 44–80 pt.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Edit the supplied original Roampass blank field patch visit-collection badge to be a matching unvisited collection face. Single perfectly circular front-facing sewn patch, same position, size, silhouette and orientation as supplied. Replace the dark navy woven central fabric with a pale neutral ivory-gray fine cotton twill; keep restrained subtle fabric texture, opaque, with sufficient brightness for dark-slate country outline added later, absolutely blank central field. Replace thick gold-tinted edging with an extremely slim understated cool taupe-gray or neutral light gray single sewn edge, low contrast, subdued, quieter than the earned patch. No dark fabric, saturated color, gold, yellow thread, elaborate embroidery, central decoration, icon, lock, text, letters, numerals, maps, symbols, border ornaments, loose fibers extending outside circle, cast shadow, backdrop or extra objects. Preserve true transparent alpha background around circular face and at each corner, centered with balanced margins, occupying 92% of square. Modern Explorer, original clear material rendering for small app UI 44–80 pt."
+      },
+      "record": "records/temp/roampass-rank-kits-20261218/prov-collection-locked/fieldpatch.json",
+      "record_index": 5185,
+      "recorded_hashes": {
+        "master_sha256": "c675898bb087d630de178e6df2675da8beca5ac2350c0172fb408d7355a09274",
+        "reference_sha256": "88b7cd7299c10fad816362bd9796a1b6e0e28aea9027905672a25ab928ae055d",
+        "source_sha256": "282317e595b308223a3423a972236f6c68438da4b15eeb1299d3c26ee985740d"
+      },
+      "source_hashes": {
+        "generated_images/exec-a2dd6647-1d56-42e8-a610-92aee9ea6c28.png": "282317e595b308223a3423a972236f6c68438da4b15eeb1299d3c26ee985740d"
+      },
+      "source_paths": [
+        "generated_images/exec-a2dd6647-1d56-42e8-a610-92aee9ea6c28.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Edit the supplied original Roampass blank field patch visit-collection badge to be a matching unvisited collection face. Single perfectly circular front-facing sewn patch, same position, size, silhouette and orientation as supplied. Replace the dark navy woven central fabric with a pale neutral ivory-gray fine cotton twill; keep restrained subtle fabric texture, opaque, with sufficient brightness for dark-slate country outline added later, absolutely blank central field. Replace thick gold-tinted edging with an extremely slim understated cool taupe-gray or neutral light gray single sewn edge, low contrast, subdued, quieter than the earned patch. No dark fabric, saturated color, gold, yellow thread, elaborate embroidery, central decoration, icon, lock, text, letters, numerals, maps, symbols, border ornaments, loose fibers extending outside circle, cast shadow, backdrop or extra objects. Preserve true transparent alpha background around circular face and at each corner, centered with balanced margins, occupying 92% of square. Modern Explorer, original clear material rendering for small app UI 44–80 pt."
+      },
+      "record": "records/temp/roampass-rank-kits-20261218/prov-collection-locked/manifest.json",
+      "record_index": 5188,
+      "recorded_hashes": {
+        "master_sha256": "c675898bb087d630de178e6df2675da8beca5ac2350c0172fb408d7355a09274",
+        "reference_sha256": "88b7cd7299c10fad816362bd9796a1b6e0e28aea9027905672a25ab928ae055d",
+        "source_sha256": "282317e595b308223a3423a972236f6c68438da4b15eeb1299d3c26ee985740d"
+      },
+      "source_hashes": {
+        "generated_images/exec-a2dd6647-1d56-42e8-a610-92aee9ea6c28.png": "282317e595b308223a3423a972236f6c68438da4b15eeb1299d3c26ee985740d"
+      },
+      "source_paths": [
+        "generated_images/exec-a2dd6647-1d56-42e8-a610-92aee9ea6c28.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/fieldpatch/collectionBaseLocked.png",
+    "sha256": "c675898bb087d630de178e6df2675da8beca5ac2350c0172fb408d7355a09274",
+    "bytes": 361155,
+    "opaque_bbox": [
+      21,
+      24,
+      512,
+      516
+    ],
+    "nonzero_alpha_bbox": [
+      19,
+      22,
+      513,
+      519
+    ],
+    "center_offset": [
+      -3.0,
+      0.5
+    ],
+    "shift": [
+      3,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  },
+  "after": {
+    "path": "Art/badges/fieldpatch/collectionBaseLocked.png",
+    "sha256": "8a3dddacbce3f5804191be0d382dd47bc1ed2fdeb2c8c9c921e8a08164f35a4e",
+    "bytes": 332926,
+    "opaque_bbox": [
+      24,
+      24,
+      515,
+      516
+    ],
+    "nonzero_alpha_bbox": [
+      22,
+      22,
+      516,
+      519
+    ],
+    "center_offset": [
+      0.0,
+      0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

@@ -189,10 +189,10 @@ struct AIFeaturedFlagTests {
         let c = try CatalogDataTests.load()
         let live = c.places.filter { !$0.retired }
         let featured = live.filter { $0.isFeatured }.count
-        #expect((7_500...8_000).contains(featured), "ai_featured true: \(featured)")    // measured 7,807 now (7 of the 54 blog places scored featured: the owner bound 7,000..8,000 is the limit, so the band top is 8,000); earlier 7,731 (balanced-7500, Russia scored like the rest; owner bound 7,000..8,000)
+        #expect((9_030...9_580).contains(featured), "ai_featured true: \(featured)")   // measured 9,303 after audit phase 3 (8,871 after phase 2; 8,364 after phase 1). Owner 2026-12-22: no limits, all good places are in Explore; the old 7,000..8,000 bound is lifted.
         let review = live.filter { $0.needsReview }.count
         #expect((3_900...4_150).contains(review), "needs review: \(review)")      // measured 4,019
-        #expect((8_950...8_958).contains(live.filter { $0.oldFeatured }.count), "old feat count, measured 8,954 now (was 8,696 before the 460 big cities: 70 existing places changed their old feat flag because the old per-country ranking shifted; 8,692 before the museum batch: +4 places without a feat key; 8,692 was 8,645: +47 = 41 new feat:true overrides + 6 of the 54 blog places, which carry no feat key and so count as old-featured; 8,579 + the 64 named-art feat:true overrides - Superquadra, which lost its unesco tag, + 20 of the 28 later overrides) (was 8,488 before the film places and owner landmarks; they carry no feat key, absent means true): \(live.filter { $0.oldFeatured }.count)")
+        #expect((9_690...9_730).contains(live.filter { $0.oldFeatured }.count), "old feat count: \(live.filter { $0.oldFeatured }.count)")   // measured 9,709 after audit phase 3 (9,385 after phase 1; places without a feat key count as old-featured)
     }
 
     /// Owner decision 2026-12-15: every place with named art (Art/places/wd_Q<id>.png) is featured. A named-art place that the score
@@ -214,8 +214,10 @@ struct AIFeaturedFlagTests {
 
     @Test func thePlacesWithNamedArtAreFeaturedByTheOverridesWhereTheScoreLeavesThemOut() throws {
         let o = try overrides()
-        let named = try namedArtIDs()
+        let namedAll = try namedArtIDs()
         let c = try CatalogDataTests.load()
+        // Art left under the id of a merged duplicate (a catalog alias) is information, not a failure: the kept place carries the rule.
+        let named = namedAll.filter { c.aliases[$0] == nil }
         let preview = try JSONDecoder().decode(PreviewFile.self, from: Data(contentsOf: Self.repoRoot.appendingPathComponent("Scripts/opinions/ai_featured-preview.json")))
         try #require(named.count > 600, "named art files: \(named.count)")   // measured 700
 
@@ -244,8 +246,11 @@ struct AIFeaturedFlagTests {
         #expect(unrescued.isEmpty, "named-art places the score does not feature and no override rescues: \(unrescued.prefix(5)) (\(unrescued.count))")
 
         // 3. No stray overrides: each one is a named-art place or an owner-forced include, and each forced include exists and is featured.
-        let stray = Set(o.keys).subtracting(named).subtracting(Self.ownerForcedIncludes).sorted()
-        #expect(stray.isEmpty, "overrides that are neither named art nor a forced include: \(stray.prefix(5))")
+        // Owner rule (audit phase 1, 2026-12-22): overrides may also hold editorial feat true/false (and subtype, interests, retired
+        // entries), all marked by a note that starts with "external audit".
+        let editorial = Set(o.filter { (($0.value["note"] as? String) ?? "").hasPrefix("external audit") }.keys)
+        let stray = Set(o.keys).subtracting(namedAll).subtracting(Self.ownerForcedIncludes).subtracting(editorial).sorted()
+        #expect(stray.isEmpty, "overrides that are neither named art, a forced include nor an editorial audit entry: \(stray.prefix(5))")
         for id in Self.ownerForcedIncludes {
             #expect((o[id]?["feat"] as? Bool) == true, "forced include \(id) has no feat:true override")
             #expect(c.place(id: id)?.isFeatured == true, "forced include \(id) is not a featured catalog place")
@@ -254,12 +259,14 @@ struct AIFeaturedFlagTests {
         // 4. The expected count follows from the data.
         let expected = scoreLeavesOut.count + Self.ownerForcedIncludes.count
         #expect(o.count >= expected, "override places: \(o.count), at least \(expected) needed (\(scoreLeavesOut.count) named art left out by the score + \(Self.ownerForcedIncludes.count) forced)")
-        #expect(o.count <= expected + 60, "override places: \(o.count): many overrides rescue places the score already features")
+        #expect(o.count - editorial.count <= expected + 100, "override places: \(o.count - editorial.count) without the \(editorial.count) editorial ones: many overrides rescue places the score already features")
     }
 
     /// The owner's landmark list (squares, streets, ...; Scripts/owner_landmarks.json, 39 entries including Red Square, plus the 54 blog places, which carry their own subtype and interests): each is a
-    /// plain landmark with no interest tag, scored by the model and featured on merit (no override needed).
-    @Test func theOwnersLandmarksAreThereAsPlainFeaturedLandmarks() throws {
+    /// plain landmark with no interest tag, scored by the model, present with its subtype and tags. Owner 2026-12-22: no limits, all good
+    /// places are in Explore: the blog places and the owner landmarks may be featured by the rule now, so the featured flag is asserted only
+    /// for the plain famous landmarks (featured on merit, no override needed), not for the blog places.
+    @Test func theOwnersLandmarksArePresentWithTheirSubtypeAndTags() throws {
         struct List: Decodable { struct Item: Decodable { let qid: String; let name: String; let subtype: String?; let interests: [String]? }; let places: [Item] }
         let list = try JSONDecoder().decode(List.self, from: Data(contentsOf: Self.repoRoot.appendingPathComponent("Scripts/owner_landmarks.json")))
         let c = try CatalogDataTests.load()
@@ -273,16 +280,15 @@ struct AIFeaturedFlagTests {
                 // The blog towns, peaks and similar entries added later carry their own subtype and interest tags in the list; they are scored like any place (featured or not).
                 let wantInterests = item.interests ?? []
                 // The list carries only qid, name, subtype and interests (no country, no coordinates). Featured on merit: exactly the ids of `blogPlacesFeaturedOnMerit` (the 7 blog places and Sedona), no other entry.
-                let mustBeFeatured = Self.blogPlacesFeaturedOnMerit.contains(id)
                 if p.retired || p.name != item.name || p.kind != .landmark || p.subtype != wantSubtype || p.interests.map(\.rawValue).sorted() != wantInterests.sorted()
-                    || p.opinions == PlaceOpinions() || p.isFeatured != mustBeFeatured {
-                    bad.append("\(id) \(p.name) (list: \(item.name)): featured \(p.isFeatured) (want \(mustBeFeatured)), kind \(p.kind) subtype \(p.subtype) (want \(wantSubtype)) interests \(p.interests) (want \(wantInterests))")
+                    || p.opinions == PlaceOpinions() {
+                    bad.append("\(id) \(p.name) (list: \(item.name)): kind \(p.kind) subtype \(p.subtype) (want \(wantSubtype)) interests \(p.interests) (want \(wantInterests))")
                 }
                 continue
             }
             if Self.scoredNotFeatured.contains(id) {   // blog canyons scored by the model, not featured on merit
-                if p.retired || p.name != item.name || p.kind != .landmark || p.subtype != "landmark" || !p.interests.isEmpty || p.isFeatured || p.opinions == PlaceOpinions() {
-                    bad.append("\(id) \(p.name): expected a plain scored, not featured landmark; kind \(p.kind) subtype \(p.subtype) interests \(p.interests) featured \(p.isFeatured)")
+                if p.retired || p.name != item.name || p.kind != .landmark || p.subtype != "landmark" || !p.interests.isEmpty || p.opinions == PlaceOpinions() {
+                    bad.append("\(id) \(p.name): expected a plain scored landmark; kind \(p.kind) subtype \(p.subtype) interests \(p.interests) featured \(p.isFeatured)")
                 }
                 continue
             }
@@ -350,10 +356,10 @@ struct AIFeaturedFlagTests {
     @Test func russianPlacesAreScoredOnMeritLikeTheRest() throws {
         let c = try CatalogDataTests.load()
         let russian = c.places.filter { !$0.retired && $0.countryCodes.contains("RU") }
-        try #require((400...460).contains(russian.count), "places listing RU: \(russian.count)")   // measured 428 (Red Square added)
+        try #require((450...480).contains(russian.count), "places listing RU: \(russian.count)")   // measured 462 after audit phase 2 (428 before)
         try #require(russian.contains { $0.countryCodes.count > 1 }, "no multi-country RU place found (10 expected)")
         let featured = russian.filter(\.isFeatured)
-        #expect((150...200).contains(featured.count), "featured Russian places: \(featured.count)")
+        #expect((180...230).contains(featured.count), "featured Russian places: \(featured.count)")   // measured 202 after audit phase 1 (174 before)
         // Merit, not a rule: every RU place has a rating, and the featured ones rate at least as high as the non-featured ones (a
         // manual override aside), so no place is held back by its country.
         #expect(russian.allSatisfy { $0.aiRating != nil })
@@ -391,13 +397,50 @@ struct AIFeaturedFlagTests {
         let o = try overrides()
         let c = try CatalogDataTests.load()
         let values = Set(o.values.compactMap { $0["feat"] as? Bool })
-        #expect(values == [true], "override feat values: \(values) (only feat:true overrides exist today; a feat:false one must give ai_featured false)")
+        #expect(values == [true, false], "override feat values: \(values) (feat:true named art and editorial promotes, feat:false editorial demotes: each must win)")
         let wrongTrue = o.filter { ($0.value["feat"] as? Bool) == true }.keys.filter { c.place(id: $0)?.isFeatured != true }
         #expect(wrongTrue.isEmpty, "feat:true overrides that are not ai_featured: \(wrongTrue.sorted())")
         let wrongFalse = o.filter { ($0.value["feat"] as? Bool) == false }.keys.filter { c.place(id: $0)?.isFeatured != false }
         #expect(wrongFalse.isEmpty, "feat:false overrides that are ai_featured: \(wrongFalse.sorted())")
-        let inRussia = o.keys.filter { c.place(id: $0)?.countryCodes.contains("RU") == true }
-        #expect(inRussia.isEmpty, "overrides inside Russia (then they must stay featured): \(inRussia.sorted())")
+        // Editorial promotes can sit in Russia (it is scored like any country): a Russian override still wins, true or false.
+        let inRussia = o.filter { c.place(id: $0.key)?.countryCodes.contains("RU") == true && $0.value["feat"] is Bool }
+        let russiaWrong = inRussia.filter { c.place(id: $0.key)?.isFeatured != ($0.value["feat"] as? Bool) }.keys.sorted()
+        #expect(russiaWrong.isEmpty, "overrides inside Russia that do not win: \(russiaWrong)")
+    }
+
+    /// Every override id with a feat flag is an active catalog place or an alias that resolves to one; retired places never carry
+    /// a feat:true override and are not featured; a `retired` override really retires its place.
+    @Test func everyEditorialOverrideIdIsAnActiveOrAliasedPlaceAndRetiredOnesAreNotListed() throws {
+        let o = try overrides()
+        let c = try CatalogDataTests.load()
+        let unknown = o.keys.filter { c.place(id: $0) == nil && c.aliases[$0] == nil }.sorted()
+        #expect(unknown.isEmpty, "override ids that are neither places nor aliases: \(unknown.prefix(5))")
+        let flagged = o.filter { $0.value["feat"] is Bool }
+        let notActive = flagged.keys.filter { id in
+            if let p = c.place(id: id) { return p.retired }
+            return c.aliases[id] == nil
+        }.sorted()
+        #expect(notActive.isEmpty, "feat overrides on retired or unknown places: \(notActive.prefix(5))")
+        let retiredOverrides = o.filter { $0.value["retired"] as? Bool == true }.keys.sorted()
+        #expect(!retiredOverrides.isEmpty, "the audit retired places")
+        for id in retiredOverrides {
+            let p = c.place(id: id)
+            #expect(p?.retired == true, "\(id) is retired by an override")
+            #expect(p?.isFeatured != true, "\(id) is retired and not featured")
+        }
+        let live = c.places.filter { !$0.retired }
+        #expect(live.allSatisfy { !retiredOverrides.contains($0.id) }, "no retired place is live")
+    }
+
+    /// An alias id (a merged duplicate) never appears as an active place: it only resolves to the kept place.
+    @Test func noAliasIdAppearsAsAnActivePlace() throws {
+        let c = try CatalogDataTests.load()
+        try #require(!c.aliases.isEmpty, "the catalog has aliases")
+        let ids = Set(c.places.map(\.id))
+        let clash = c.aliases.keys.filter { ids.contains($0) }.sorted()
+        #expect(clash.isEmpty, "alias ids that are also places: \(clash.prefix(5))")
+        let dangling = c.aliases.filter { c.place(id: $0.key) == nil }.keys.sorted()
+        #expect(dangling.isEmpty, "alias ids that resolve to no place: \(dangling.prefix(5))")
     }
 
     private struct PreviewFile: Decodable {
@@ -433,8 +476,11 @@ struct AIFeaturedFlagTests {
         #expect(conf.isEmpty, "ai_confidence differs for \(conf.count) places, e.g. \(conf.prefix(3))")
         #expect(review.isEmpty, "ai_review differs for \(review.count) places, e.g. \(review.prefix(3))")
         // The score alone never features a place that the final flag drops: score_featured implies ai_featured.
-        let scoreOnly = preview.places.filter { $0.value.score_featured && !$0.value.ai_featured }.keys.sorted()
-        #expect(scoreOnly.isEmpty, "score_featured but not ai_featured: \(scoreOnly.prefix(3)) (\(scoreOnly.count))")
+        // Exception (audit phase 1): the places an override demotes (feat:false) are featured by score and dropped by the override.
+        let demoted = Set(try overrides().filter { ($0.value["feat"] as? Bool) == false }.keys)
+        let scoreOnly = preview.places.filter { $0.value.score_featured && !$0.value.ai_featured }.keys.filter { !demoted.contains($0) }.sorted()
+        #expect(scoreOnly.isEmpty, "score_featured but not ai_featured, and not demoted by an override: \(scoreOnly.prefix(3)) (\(scoreOnly.count))")
+        #expect(demoted.allSatisfy { c.place(id: $0)?.isFeatured == false }, "every demoted place is not featured in the catalog")
         // The generator reads the live catalog, so the preview holds exactly the catalog's places; the 4 duplicates that were aliased away are in neither.
         #expect(preview.places.count == c.places.count && Set(preview.places.keys) == Set(c.places.map(\.id)), "preview \(preview.places.count) vs catalog \(c.places.count)")
         for id in ["wd:Q23696223", "wd:Q33707919", "wd:Q64617589", "wd:Q65130425"] {

@@ -1,0 +1,805 @@
+[
+  {
+    "id": "wd:Q160236",
+    "name": "Metropolitan Museum of Art",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "New York",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q201914",
+    "name": "Katla",
+    "countries": [
+      {
+        "code": "IS",
+        "name": "Iceland"
+      }
+    ],
+    "region": "Southern Region",
+    "kind": "landmark",
+    "subtype": "mountain",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q208097",
+    "name": "Imphal",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "Manipur",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1367970",
+    "name": "Palace of Moncloa",
+    "countries": [
+      {
+        "code": "ES",
+        "name": "Spain"
+      }
+    ],
+    "region": "Community of Madrid",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q4876464",
+    "name": "Bear Island State Forest",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Minnesota",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6397066",
+    "name": "Shiraz",
+    "countries": [
+      {
+        "code": "IR",
+        "name": "Iran"
+      }
+    ],
+    "region": "Fars Province",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q131615",
+    "name": "Lake Starnberg",
+    "countries": [
+      {
+        "code": "DE",
+        "name": "Germany"
+      }
+    ],
+    "region": "Bavaria",
+    "kind": "landmark",
+    "subtype": "lake",
+    "base_group": "landmarks",
+    "interests": [
+      "lakes"
+    ]
+  },
+  {
+    "id": "wd:Q4242947",
+    "name": "Crimean Nature Reserve",
+    "countries": [
+      {
+        "code": "UA",
+        "name": "Ukraine"
+      }
+    ],
+    "region": "Autonomous Republic of Crimea",
+    "kind": "protected",
+    "subtype": "nature_reserve",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q559834",
+    "name": "Bharatpur",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "Rajasthan",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q2260738",
+    "name": "Scott National Park",
+    "countries": [
+      {
+        "code": "AU",
+        "name": "Australia"
+      }
+    ],
+    "region": "Western Australia",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q28471",
+    "name": "El Escorial",
+    "countries": [
+      {
+        "code": "ES",
+        "name": "Spain"
+      }
+    ],
+    "region": "Community of Madrid",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": [
+      "sacredPlaces"
+    ]
+  },
+  {
+    "id": "wd:Q2904301",
+    "name": "Hurvat Amudim",
+    "countries": [
+      {
+        "code": "IL",
+        "name": "Israel"
+      }
+    ],
+    "region": "Northern District",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q999493",
+    "name": "Dori",
+    "countries": [
+      {
+        "code": "BF",
+        "name": "Burkina Faso"
+      }
+    ],
+    "region": "Liptako",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q140631",
+    "name": "Tainan",
+    "countries": [
+      {
+        "code": "TW",
+        "name": "Taiwan"
+      }
+    ],
+    "region": "",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q8023817",
+    "name": "Winchester Lake State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Idaho",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q636823",
+    "name": "Thousand Islands National Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Ontario",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q690894",
+    "name": "Málaga-Costa del Sol",
+    "countries": [
+      {
+        "code": "ES",
+        "name": "Spain"
+      }
+    ],
+    "region": "Andalusia",
+    "kind": "landmark",
+    "subtype": "airport",
+    "base_group": null,
+    "interests": [
+      "airports"
+    ]
+  },
+  {
+    "id": "wd:Q6934",
+    "name": "Blagoveshchensk",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Amur Oblast",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q3457180",
+    "name": "Tursujuq National Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Quebec",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q465698",
+    "name": "Sigulda",
+    "countries": [
+      {
+        "code": "LV",
+        "name": "Latvia"
+      }
+    ],
+    "region": "Sigulda Municipality",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q6473006",
+    "name": "Laguna de La Restinga National Park",
+    "countries": [
+      {
+        "code": "VE",
+        "name": "Venezuela"
+      }
+    ],
+    "region": "Nueva Esparta",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q12069422",
+    "name": "Solang Valley",
+    "countries": [
+      {
+        "code": "IN",
+        "name": "India"
+      }
+    ],
+    "region": "Himachal Pradesh",
+    "kind": "landmark",
+    "subtype": "ski_resort",
+    "base_group": "landmarks",
+    "interests": [
+      "skiResorts"
+    ]
+  },
+  {
+    "id": "wd:Q6412746",
+    "name": "Kingfisher Creek Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "British Columbia",
+    "kind": "regional",
+    "subtype": "provincial_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q942064",
+    "name": "Rio Verde",
+    "countries": [
+      {
+        "code": "BR",
+        "name": "Brazil"
+      }
+    ],
+    "region": "Goiás",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q22473706",
+    "name": "Temagami River Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Ontario",
+    "kind": "regional",
+    "subtype": "provincial_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1018167",
+    "name": "Dawei",
+    "countries": [
+      {
+        "code": "MM",
+        "name": "Myanmar"
+      }
+    ],
+    "region": "Tanintharyi Region",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q22565790",
+    "name": "Severn River Provincial Park",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Ontario",
+    "kind": "regional",
+    "subtype": "provincial_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q940287",
+    "name": "Temperance River State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Minnesota",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1743116",
+    "name": "Toledo Museum of Art",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Ohio",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q207736",
+    "name": "St Andrews",
+    "countries": [
+      {
+        "code": "GB",
+        "name": "United Kingdom"
+      }
+    ],
+    "region": "Scotland",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q3523",
+    "name": "Secret Museum",
+    "countries": [
+      {
+        "code": "IT",
+        "name": "Italy"
+      }
+    ],
+    "region": "Campania",
+    "kind": "landmark",
+    "subtype": "museum",
+    "base_group": "landmarks",
+    "interests": [
+      "museums"
+    ]
+  },
+  {
+    "id": "wd:Q14205809",
+    "name": "Arribes del Duero Natural Park",
+    "countries": [
+      {
+        "code": "ES",
+        "name": "Spain"
+      }
+    ],
+    "region": "Castile and León",
+    "kind": "regional",
+    "subtype": "nature_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q617396",
+    "name": "Apalachicola National Forest",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Florida",
+    "kind": "protected",
+    "subtype": "national_forest",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1887045",
+    "name": "Central Balkan National Park",
+    "countries": [
+      {
+        "code": "BG",
+        "name": "Bulgaria"
+      }
+    ],
+    "region": "Lovech Province",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q6879409",
+    "name": "Missolonghi–Aitoliko Lagoons",
+    "countries": [
+      {
+        "code": "GR",
+        "name": "Greece"
+      }
+    ],
+    "region": "",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q12502026",
+    "name": "Pahandut",
+    "countries": [
+      {
+        "code": "ID",
+        "name": "Indonesia"
+      }
+    ],
+    "region": "Central Kalimantan",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q336350",
+    "name": "Sokoto",
+    "countries": [
+      {
+        "code": "NG",
+        "name": "Nigeria"
+      }
+    ],
+    "region": "Sokoto State",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q585251",
+    "name": "Cotubanamá National Park",
+    "countries": [
+      {
+        "code": "DO",
+        "name": "Dominican Republic"
+      }
+    ],
+    "region": "La Altagracia Province",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q7354297",
+    "name": "Rock Bridge Memorial State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Missouri",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q28416",
+    "name": "Hospicio Cabañas",
+    "countries": [
+      {
+        "code": "MX",
+        "name": "Mexico"
+      }
+    ],
+    "region": "Jalisco",
+    "kind": "landmark",
+    "subtype": "monument",
+    "base_group": "landmarks",
+    "interests": [
+      "unesco"
+    ]
+  },
+  {
+    "id": "wd:Q1265476",
+    "name": "Svitiaz",
+    "countries": [
+      {
+        "code": "UA",
+        "name": "Ukraine"
+      }
+    ],
+    "region": "Volyn Oblast",
+    "kind": "landmark",
+    "subtype": "lake",
+    "base_group": "landmarks",
+    "interests": [
+      "lakes"
+    ]
+  },
+  {
+    "id": "wd:Q2486263",
+    "name": "Bolghar Gord",
+    "countries": [
+      {
+        "code": "RU",
+        "name": "Russia"
+      }
+    ],
+    "region": "Tatarstan",
+    "kind": "landmark",
+    "subtype": "landmark",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q1585312",
+    "name": "Harewood House",
+    "countries": [
+      {
+        "code": "GB",
+        "name": "United Kingdom"
+      }
+    ],
+    "region": "England",
+    "kind": "landmark",
+    "subtype": "zoo",
+    "base_group": "landmarks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q2013338",
+    "name": "Occoneechee State Park",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Virginia",
+    "kind": "regional",
+    "subtype": "state_park",
+    "base_group": "stateAndRegionalParks",
+    "interests": []
+  },
+  {
+    "id": "wd:Q190774",
+    "name": "Smederevo",
+    "countries": [
+      {
+        "code": "RS",
+        "name": "Serbia"
+      }
+    ],
+    "region": "Podunavlje District",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q6802490",
+    "name": "McNary National Wildlife Refuge",
+    "countries": [
+      {
+        "code": "US",
+        "name": "United States"
+      }
+    ],
+    "region": "Washington",
+    "kind": "protected",
+    "subtype": "wildlife_refuge",
+    "base_group": "natureReserves",
+    "interests": []
+  },
+  {
+    "id": "wd:Q335277",
+    "name": "Pont Neuf",
+    "countries": [
+      {
+        "code": "FR",
+        "name": "France"
+      }
+    ],
+    "region": "Île-de-France",
+    "kind": "landmark",
+    "subtype": "bridge",
+    "base_group": "landmarks",
+    "interests": [
+      "filmLocations"
+    ],
+    "films": [
+      "Mission: Impossible – Fallout"
+    ]
+  },
+  {
+    "id": "wd:Q2021983",
+    "name": "Sabaneta",
+    "countries": [
+      {
+        "code": "DO",
+        "name": "Dominican Republic"
+      }
+    ],
+    "region": "Santiago Rodríguez Province",
+    "kind": "landmark",
+    "subtype": "city",
+    "base_group": null,
+    "interests": [
+      "regionalCities"
+    ]
+  },
+  {
+    "id": "wd:Q1946396",
+    "name": "Montmorency Falls",
+    "countries": [
+      {
+        "code": "CA",
+        "name": "Canada"
+      }
+    ],
+    "region": "Quebec",
+    "kind": "landmark",
+    "subtype": "waterfall",
+    "base_group": "landmarks",
+    "interests": [
+      "waterfalls"
+    ]
+  },
+  {
+    "id": "wd:Q27027158",
+    "name": "National Park Åsnen",
+    "countries": [
+      {
+        "code": "SE",
+        "name": "Sweden"
+      }
+    ],
+    "region": "Kronoberg County",
+    "kind": "national",
+    "subtype": "national_park",
+    "base_group": "nationalParks",
+    "interests": []
+  }
+]

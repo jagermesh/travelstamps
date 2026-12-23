@@ -118,13 +118,15 @@ struct AIOpinionTests {
         let wrongGPT = c.places.filter { ($0.opinions.gpt != nil) != (gptFile[$0.id] != nil) }
         #expect(wrongGPT.isEmpty, "GPT opinion present iff the file has the place: \(wrongGPT.prefix(3).map(\.id)) (\(wrongGPT.count))")
         let withGPT = c.places.filter { $0.opinions.gpt != nil }.count
-        // The opinion files still carry the 4 duplicates that the catalog dropped (aliased); every other place is in both.
+        // The opinion files still carry 24 ids the catalog dropped (all aliased: 16 from earlier batches and audit phase 1 plus 8 duplicate pairs merged in phase 2); every other place is in both.
         let dropped = Set(gptFile.keys).subtracting(c.places.map(\.id))
-        #expect(dropped.count == 4 && dropped.isSubset(of: Set(c.aliases.keys)), "file ids not in the catalog: \(dropped.sorted())")
+        #expect(dropped.count == 24 && dropped.isSubset(of: Set(c.aliases.keys)), "file ids not in the catalog: \(dropped.sorted())")
         let live = c.places.filter { !$0.retired }
         #expect(withGPT == gptFile.count - dropped.count, "places with a GPT opinion: \(withGPT), file \(gptFile.count), dropped \(dropped.count)")
-        #expect((20_000...21_500).contains(live.count), "live places: \(live.count)")   // measured 20,603
-        #expect(live.count - withGPT == 1_078, "live places with a Claude opinion only: \(live.count - withGPT)")   // exact: 268 film locations and owner landmarks + 54 blog places + 287 museums, zoo and cities of the last batch + 3 Richmond museums + 460 big cities + 6 Ukrainian cities (Claude only), all scored by Claude only; the GPT file was not regenerated
+        #expect((21_900...23_200).contains(live.count), "live places: \(live.count)")   // measured 22,566 after audit phase 2 (21,850 before)
+        // Both models cover every live place now (GPT batch 0093 merged, audit phase 3): none is Claude-only any more.
+        let withoutGPT = live.filter { $0.opinions.gpt == nil }.map(\.id)
+        #expect(withoutGPT.isEmpty, "live places without a GPT opinion: \(withoutGPT.prefix(3)) (\(withoutGPT.count))")
         // Every entry of `c.places` is checked here (retired ones included, if there were any); the counts above are of live places.
         for p in c.places {
             for o in [p.opinions.claude, p.opinions.gpt].compactMap({ $0 }) {

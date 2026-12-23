@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cities layer, rule B (owner 2026-12-17): worldwide cities with population >= 300,000 and >= 20 sitelinks that the earlier rules missed (Wikidata CC0).
+"""Cities layer, rule B (owner 2026-12-17): worldwide cities with population >= 200,000 and >= 10 sitelinks (widened 2026-12-20 from 300,000 / 20) that the earlier rules missed (Wikidata CC0).
 The selection is frozen in Scripts/cities_pop_selected.json (made from Scripts/probe_cities_pop.py + probe_cities_report.py's filters); builder job `citiesPop`
 queries exactly those ids (coordinates required, cached) and NEW places get subtype `city` and the tag `regionalCities`. Existing places are untouched (pinned)."""
 import json

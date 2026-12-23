@@ -311,7 +311,7 @@ struct RussiaScopeTests {
     @Test func realRussianPlacesNeverAppearInGlobal() throws {
         let c = try CatalogDataTests.load()
         let russian = c.places.filter { !$0.retired && $0.countryCodes.contains("RU") }
-        #expect((400...460).contains(russian.count), "non-retired places listing RU: \(russian.count)")   // measured 428 (10 multi-country)
+        #expect((450...480).contains(russian.count), "non-retired places listing RU: \(russian.count)")   // measured 462 after audit phase 2 (428 before)
         let global = c.places(in: .global, homeCountry: "US", kind: nil, query: "")
         #expect(global.allSatisfy { !$0.isCountryOnly })
         let all = Set(Interest.allCases)
@@ -325,7 +325,10 @@ struct RussiaScopeTests {
         #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Moscow").isEmpty)
         #expect(!global.contains { $0.id == "wd:Q649" || $0.id == "wd:Q132783" })
         let hiddenCount = c.places.filter { !$0.retired && $0.isCountryOnly }.count
-        #expect(global.count == c.places.filter { !$0.retired }.count - hiddenCount)
+        // Series umbrellas are hidden too while unvisited (owner decision 2026-12-20): 14, none of them country-only.
+        let umbrellaCount = c.places.filter { !$0.retired && $0.umbrella && !$0.isCountryOnly }.count
+        #expect(umbrellaCount == 14)
+        #expect(global.count == c.places.filter { !$0.retired }.count - hiddenCount - umbrellaCount)
     }
 
     @Test func realHomeRussiaListsEveryRussianPlaceWithItsFlag() throws {
@@ -335,7 +338,7 @@ struct RussiaScopeTests {
         #expect(home.allSatisfy { $0.countryCodes.contains("RU") })
         let featured = c.places(in: .home, homeCountry: "RU", kind: nil, query: "", featuredOnly: true,
                                 interests: Set(Interest.allCases))
-        #expect((150...200).contains(featured.filter(\.isFeatured).count), "featured Russian places: \(featured.filter(\.isFeatured).count)")   // measured 174 of 428
+        #expect((180...230).contains(featured.filter(\.isFeatured).count), "featured Russian places: \(featured.filter(\.isFeatured).count)")   // measured 202 after audit phase 1 (174 before);   // measured 174 of 428
         #expect(featured.contains { $0.id == "wd:Q649" }, "Moscow")
         let pop = c.popular(in: .home, homeCountry: "RU", kind: nil, limit: 10, excluding: [])
         #expect(pop.count == 10 && pop.allSatisfy { $0.countryCodes.contains("RU") && $0.isFeatured })
@@ -408,14 +411,17 @@ struct RussiaScopeTests {
         let live = c.places.filter { !$0.retired }
         // The one exact owner pin of the featured total (everything below is derived from the data).
         let featuredTotal = live.filter(\.isFeatured).count
-        #expect(featuredTotal == 7_911, "featured total")   // 7,911 = 7,912 minus Luhansk (named art, owner exception, not featured); 7,912 = 7,888 + the 6 Ukrainian cities featured on merit; 7,888 = 7,848 + 38 of the 460 big cities scored featured + Buffalo and Rochester (own art, feat:true overrides)
+        #expect(featuredTotal == 9_303, "featured total")   // 9,303 after audit phase 3 and the GPT opinions (8,871 after phase 2; owner 2026-12-22: no limits, all good places are in Explore)
         let hidden = live.filter(\.isCountryOnly)
         let russianCount = live.filter { $0.countryCodes.contains("RU") }.count
         #expect(hidden.count == russianCount + 8, "country-only places: every RU place + 8 Saudi sites: \(hidden.count)")
         let hiddenFeatured = hidden.filter(\.isFeatured).count
-        #expect((170...200).contains(hiddenFeatured), "hidden featured places: \(hiddenFeatured)")   // measured 174 RU + 8 Saudi = 182
+        #expect((190...230).contains(hiddenFeatured), "hidden featured places: \(hiddenFeatured)")   // measured 210 after audit phase 1 (202 RU + 8 Saudi; 182 before);   // measured 174 RU + 8 Saudi = 182
         // What Global can feature: the featured total minus the hidden featured places.
         let global = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, interests: Set(Interest.allCases))
-        #expect(global.filter(\.isFeatured).count == featuredTotal - hiddenFeatured, "featured places visible in Global: \(global.filter(\.isFeatured).count)")
+        // Unvisited series umbrellas (14, all featured, none country-only) are hidden everywhere too (owner decision 2026-12-20).
+        let umbrellaFeatured = live.filter { $0.umbrella && $0.isFeatured && !$0.isCountryOnly }.count
+        #expect(umbrellaFeatured == 14, "featured umbrellas: \(umbrellaFeatured)")
+        #expect(global.filter(\.isFeatured).count == featuredTotal - hiddenFeatured - umbrellaFeatured, "featured places visible in Global: \(global.filter(\.isFeatured).count)")
     }
 }

@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/completion.png",
+  "master_sha256": "3cc06fd1543991ff19699f7694f6f7059b19ee97d5c241cae5d2933d08bbe220",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/completion.png",
+  "source_sha256": "edacb0b137a105a3a0172d6bb487d10d8d7c45afa20b420676c28102b55ce4be",
+  "prior_master_archive": "Art/provenance/originals/edacb0b137a105a3a0172d6bb487d10d8d7c45afa20b420676c28102b55ce4be.png",
+  "prompt": "Create ONE original circular gold completion medallion for a premium miniature travel postcard achievement badge set. Square 1:1, precisely centered, 90% canvas diameter, exterior fully transparent with no shadows or pixels beyond rim. One large eight-point compass rose, four long and four short cardinal rays, small circular waypoint hub, symmetric shallow scalloped golden edge, alternating warm ivory/gold face. Restrained hand-painted gold foil impression, clean lighting, simple symmetrical flat readable icon for 56pt, no scenery competing with compass. No text, logos, numbers, objects outside badge, watermark, signature, or recognizable official seal. Palette warm restrained gold #D9B86F with muted warm cream shadows.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Create ONE original circular gold completion medallion for a premium miniature travel postcard achievement badge set. Square 1:1, precisely centered, 90% canvas diameter, exterior fully transparent with no shadows or pixels beyond rim. One large eight-point compass rose, four long and four short cardinal rays, small circular waypoint hub, symmetric shallow scalloped golden edge, alternating warm ivory/gold face. Restrained hand-painted gold foil impression, clean lighting, simple symmetrical flat readable icon for 56pt, no scenery competing with compass. No text, logos, numbers, objects outside badge, watermark, signature, or recognizable official seal. Palette warm restrained gold #D9B86F with muted warm cream shadows."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/completion.json",
+      "record_index": 1541,
+      "recorded_hashes": {
+        "master_sha256": "edacb0b137a105a3a0172d6bb487d10d8d7c45afa20b420676c28102b55ce4be",
+        "source_sha256": "32040d0121b09eec5dba6f74910f39a3a897ea3bf8d0a26899480039bed961f9"
+      },
+      "source_hashes": {
+        "generated_images/exec-7d936318-d2e4-425d-a616-bb1e3bc76870.png": "32040d0121b09eec5dba6f74910f39a3a897ea3bf8d0a26899480039bed961f9"
+      },
+      "source_paths": [
+        "generated_images/exec-7d936318-d2e4-425d-a616-bb1e3bc76870.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Create ONE original circular gold completion medallion for a premium miniature travel postcard achievement badge set. Square 1:1, precisely centered, 90% canvas diameter, exterior fully transparent with no shadows or pixels beyond rim. One large eight-point compass rose, four long and four short cardinal rays, small circular waypoint hub, symmetric shallow scalloped golden edge, alternating warm ivory/gold face. Restrained hand-painted gold foil impression, clean lighting, simple symmetrical flat readable icon for 56pt, no scenery competing with compass. No text, logos, numbers, objects outside badge, watermark, signature, or recognizable official seal. Palette warm restrained gold #D9B86F with muted warm cream shadows."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/manifest.json",
+      "record_index": 1581,
+      "recorded_hashes": {
+        "master_sha256": "edacb0b137a105a3a0172d6bb487d10d8d7c45afa20b420676c28102b55ce4be",
+        "source_sha256": "32040d0121b09eec5dba6f74910f39a3a897ea3bf8d0a26899480039bed961f9"
+      },
+      "source_hashes": {
+        "generated_images/exec-7d936318-d2e4-425d-a616-bb1e3bc76870.png": "32040d0121b09eec5dba6f74910f39a3a897ea3bf8d0a26899480039bed961f9"
+      },
+      "source_paths": [
+        "generated_images/exec-7d936318-d2e4-425d-a616-bb1e3bc76870.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/completion.png",
+    "sha256": "edacb0b137a105a3a0172d6bb487d10d8d7c45afa20b420676c28102b55ce4be",
+    "bytes": 478259,
+    "opaque_bbox": [
+      12,
+      21,
+      525,
+      522
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      11,
+      526,
+      539
+    ],
+    "center_offset": [
+      -1.0,
+      2.0
+    ],
+    "shift": [
+      0,
+      -2
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  },
+  "after": {
+    "path": "Art/badges/postcard/completion.png",
+    "sha256": "3cc06fd1543991ff19699f7694f6f7059b19ee97d5c241cae5d2933d08bbe220",
+    "bytes": 444607,
+    "opaque_bbox": [
+      12,
+      19,
+      525,
+      520
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      9,
+      526,
+      537
+    ],
+    "center_offset": [
+      -1.0,
+      0.0
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}

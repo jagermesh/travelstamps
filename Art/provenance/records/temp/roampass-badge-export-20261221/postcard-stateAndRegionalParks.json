@@ -1,0 +1,99 @@
+{
+  "master": "Art/badges/postcard/stateAndRegionalParks.png",
+  "master_sha256": "cb2f79c8a1926a069ce546b7812eb6880f01cdbeaf1ec066ff1e7862fcc8d18c",
+  "source": "/tmp/roampass-badge-export-20261221/old/postcard/stateAndRegionalParks.png",
+  "source_sha256": "137a57b4833695e50da93944a7989034dbd4ff232f560031eaf47879cf457696",
+  "prior_master_archive": "Art/provenance/originals/137a57b4833695e50da93944a7989034dbd4ff232f560031eaf47879cf457696.png",
+  "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: violet #62568A. Motif: large simple triangular camping tent, two small pine trees and a low path. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion.",
+  "prior_generation_records": [
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: violet #62568A. Motif: large simple triangular camping tent, two small pine trees and a low path. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/manifest.json",
+      "record_index": 1559,
+      "recorded_hashes": {
+        "master_sha256": "137a57b4833695e50da93944a7989034dbd4ff232f560031eaf47879cf457696",
+        "source_sha256": "a32d45057f7d0952b4287c7ec5416c19b915e0d2e48ad4afce8edb2b23db9722"
+      },
+      "source_hashes": {
+        "generated_images/exec-dba3bb30-f995-43b4-acb0-3d1e33dae3a6.png": "a32d45057f7d0952b4287c7ec5416c19b915e0d2e48ad4afce8edb2b23db9722"
+      },
+      "source_paths": [
+        "generated_images/exec-dba3bb30-f995-43b4-acb0-3d1e33dae3a6.png"
+      ]
+    },
+    {
+      "prompts": {
+        "prompt": "Create ONE original collectible travel achievement badge for Roampass. Square 1:1, a single precisely circular die-cut painted medallion centered both horizontally and vertically, occupying 90% of the canvas, with enough fully transparent clear margin around all four sides; transparent exterior with absolutely no background, floor, shadow, objects, framing, labels or stray pixels outside circular shape. Interior fully opaque. The visual direction is a premium miniature hand-painted travel postcard medallion: delicate visible gouache and oil-paint strokes, calm restrained natural colors, cream paper-like thin fine circular rim. A simple central silhouette is large (at least 60% of badge diameter) and clearly readable at 56pt phone badge size, with very few supporting layers of minimal scenery. No text, letters, numbers, official symbols, logos, signature, watermark, copied imagery, recognizable real landmark, metallic effect or thick gold rim (gold reserved only for completion). Dominant color family: violet #62568A. Motif: large simple triangular camping tent, two small pine trees and a low path. Miniature original hand-painted travel postcard medallion, circular painted field with clean fine cream paper-like rim, airy simplified layered scenery, visible tasteful restrained brush texture, large clear graphic focal motif and flat readable shapes even at 56 points. Use color family as dominant rim and harmonious natural secondary tones. Gold only for completion."
+      },
+      "record": "records/temp/roampass-badge-kits-20261218/prov-postcard/stateAndRegionalParks.json",
+      "record_index": 1652,
+      "recorded_hashes": {
+        "master_sha256": "137a57b4833695e50da93944a7989034dbd4ff232f560031eaf47879cf457696",
+        "source_sha256": "a32d45057f7d0952b4287c7ec5416c19b915e0d2e48ad4afce8edb2b23db9722"
+      },
+      "source_hashes": {
+        "generated_images/exec-dba3bb30-f995-43b4-acb0-3d1e33dae3a6.png": "a32d45057f7d0952b4287c7ec5416c19b915e0d2e48ad4afce8edb2b23db9722"
+      },
+      "source_paths": [
+        "generated_images/exec-dba3bb30-f995-43b4-acb0-3d1e33dae3a6.png"
+      ]
+    }
+  ],
+  "technical_transform": "Integer RGBA translation with no resampling, exact pixel verification. Removed only off-canvas low alpha edge noise (alpha <=2/255), retained old master bit-for-bit.",
+  "before": {
+    "path": "Art/badges/postcard/stateAndRegionalParks.png",
+    "sha256": "137a57b4833695e50da93944a7989034dbd4ff232f560031eaf47879cf457696",
+    "bytes": 467886,
+    "opaque_bbox": [
+      10,
+      16,
+      521,
+      526
+    ],
+    "nonzero_alpha_bbox": [
+      0,
+      0,
+      534,
+      539
+    ],
+    "center_offset": [
+      -4.0,
+      1.5
+    ],
+    "shift": [
+      4,
+      -2
+    ],
+    "clipped_alpha_count": 109,
+    "clipped_alpha_max": 1
+  },
+  "after": {
+    "path": "Art/badges/postcard/stateAndRegionalParks.png",
+    "sha256": "cb2f79c8a1926a069ce546b7812eb6880f01cdbeaf1ec066ff1e7862fcc8d18c",
+    "bytes": 432639,
+    "opaque_bbox": [
+      14,
+      14,
+      525,
+      524
+    ],
+    "nonzero_alpha_bbox": [
+      4,
+      0,
+      538,
+      537
+    ],
+    "center_offset": [
+      0.0,
+      -0.5
+    ],
+    "shift": [
+      0,
+      0
+    ],
+    "clipped_alpha_count": 0,
+    "clipped_alpha_max": 0
+  }
+}
