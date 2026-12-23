@@ -1,0 +1,2010 @@
+[
+  {
+    "id": "wd:Q492185",
+    "gate": "field",
+    "current": {
+      "id": "wd:Q492185",
+      "name": "River Gambia National Park",
+      "kind": "national",
+      "subtype": "national_park",
+      "countryCodes": [
+        "GM"
+      ],
+      "region": "Central River Division",
+      "latitude": 13.6389,
+      "longitude": -14.9594,
+      "biome": "forest",
+      "ai_featured": true
+    },
+    "delta": {
+      "store": "details",
+      "field": "areaSquareKm",
+      "before_present": true,
+      "before": 585.0,
+      "target_present": false,
+      "target": null
+    },
+    "scenario": {
+      "id": "wd:Q492185",
+      "name": "River Gambia National Park",
+      "kind": "national",
+      "subtype": "national_park",
+      "countryCodes": [
+        "GM"
+      ],
+      "region": "Central River Division",
+      "latitude": 13.6389,
+      "longitude": -14.9594,
+      "biome": "forest",
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "home": "GM",
+      "isFeatured": true,
+      "full_all": [
+        "nationalParks"
+      ],
+      "full_no_interests": [
+        "nationalParks"
+      ],
+      "selection_all": [
+        "nationalParks"
+      ],
+      "selection_no_interests": [
+        "nationalParks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GM",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/GM/nationalParks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "GM",
+      "isFeatured": true,
+      "full_all": [
+        "nationalParks"
+      ],
+      "full_no_interests": [
+        "nationalParks"
+      ],
+      "selection_all": [
+        "nationalParks"
+      ],
+      "selection_no_interests": [
+        "nationalParks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GM",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/GM/nationalParks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q692174",
+    "gate": "field",
+    "current": {
+      "id": "wd:Q692174",
+      "name": "San Basilio de Palenque",
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "countryCodes": [
+        "CO"
+      ],
+      "interests": [
+        "unesco"
+      ],
+      "region": "Bolívar Department",
+      "latitude": 10.1033,
+      "longitude": -75.199,
+      "biome": "monument",
+      "ai_featured": true
+    },
+    "delta": {
+      "store": "catalog",
+      "field": "interests",
+      "before_present": true,
+      "before": [
+        "unesco"
+      ],
+      "target_present": false,
+      "target": null
+    },
+    "scenario": {
+      "id": "wd:Q692174",
+      "name": "San Basilio de Palenque",
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "countryCodes": [
+        "CO"
+      ],
+      "region": "Bolívar Department",
+      "latitude": 10.1033,
+      "longitude": -75.199,
+      "biome": "monument",
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "home": "CO",
+      "isFeatured": true,
+      "full_all": [
+        "historicSites",
+        "unesco"
+      ],
+      "full_no_interests": [
+        "historicSites"
+      ],
+      "selection_all": [
+        "historicSites",
+        "unesco"
+      ],
+      "selection_no_interests": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CO",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/CO/historicSites",
+        "/rps_interest/unesco",
+        "/rps_country_interest/CO/unesco"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "CO",
+      "isFeatured": true,
+      "full_all": [
+        "historicSites"
+      ],
+      "full_no_interests": [
+        "historicSites"
+      ],
+      "selection_all": [
+        "historicSites"
+      ],
+      "selection_no_interests": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CO",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/CO/historicSites"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q2044535",
+    "gate": "field",
+    "current": {
+      "id": "wd:Q2044535",
+      "name": "City Gate",
+      "kind": "landmark",
+      "subtype": "gate",
+      "countryCodes": [
+        "MT"
+      ],
+      "region": "Port Region",
+      "city": "Valletta",
+      "latitude": 35.8962,
+      "longitude": 14.5093,
+      "biome": "historic",
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {
+      "store": "details",
+      "field": "architect",
+      "before_present": true,
+      "before": "Francesco Laparelli, Tumas Dingli",
+      "target_present": true,
+      "target": "Renzo Piano"
+    },
+    "scenario": {
+      "id": "wd:Q2044535",
+      "name": "City Gate",
+      "kind": "landmark",
+      "subtype": "gate",
+      "countryCodes": [
+        "MT"
+      ],
+      "region": "Port Region",
+      "city": "Valletta",
+      "latitude": 35.8962,
+      "longitude": 14.5093,
+      "biome": "historic",
+      "feat": false,
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "home": "MT",
+      "isFeatured": true,
+      "full_all": [
+        "historicSites"
+      ],
+      "full_no_interests": [
+        "historicSites"
+      ],
+      "selection_all": [
+        "historicSites"
+      ],
+      "selection_no_interests": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/MT",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/MT/historicSites"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "MT",
+      "isFeatured": true,
+      "full_all": [
+        "historicSites"
+      ],
+      "full_no_interests": [
+        "historicSites"
+      ],
+      "selection_all": [
+        "historicSites"
+      ],
+      "selection_no_interests": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/MT",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/MT/historicSites"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q3312744",
+    "gate": "field",
+    "current": {
+      "id": "wd:Q3312744",
+      "name": "Sea Life London Aquarium",
+      "kind": "landmark",
+      "subtype": "zoo",
+      "countryCodes": [
+        "GB"
+      ],
+      "region": "England",
+      "city": "London",
+      "latitude": 51.5019,
+      "longitude": -0.1189,
+      "biome": "plains",
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {
+      "store": "details",
+      "field": "inceptionYear",
+      "before_present": true,
+      "before": 2026,
+      "target_present": false,
+      "target": null
+    },
+    "scenario": {
+      "id": "wd:Q3312744",
+      "name": "Sea Life London Aquarium",
+      "kind": "landmark",
+      "subtype": "zoo",
+      "countryCodes": [
+        "GB"
+      ],
+      "region": "England",
+      "city": "London",
+      "latitude": 51.5019,
+      "longitude": -0.1189,
+      "biome": "plains",
+      "feat": false,
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "home": "GB",
+      "isFeatured": true,
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/GB/landmarks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "GB",
+      "isFeatured": true,
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/GB/landmarks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q5661721",
+    "gate": "field",
+    "current": {
+      "id": "wd:Q5661721",
+      "name": "John Tanner State Park",
+      "kind": "regional",
+      "subtype": "state_park",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Georgia",
+      "latitude": 33.5968,
+      "longitude": -85.1683,
+      "biome": "forest",
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {
+      "store": "catalog",
+      "field": "name",
+      "before_present": true,
+      "before": "John Tanner State Park",
+      "target_present": true,
+      "target": "John Tanner Park"
+    },
+    "scenario": {
+      "id": "wd:Q5661721",
+      "name": "John Tanner Park",
+      "kind": "regional",
+      "subtype": "state_park",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Georgia",
+      "latitude": 33.5968,
+      "longitude": -85.1683,
+      "biome": "forest",
+      "feat": false,
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "stateAndRegionalParks"
+      ],
+      "full_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "stateAndRegionalParks"
+      ],
+      "full_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q116155241",
+    "gate": "field",
+    "current": {
+      "id": "wd:Q116155241",
+      "name": "Raine Island National Park (Scientific)",
+      "kind": "national",
+      "subtype": "national_park",
+      "countryCodes": [
+        "AU"
+      ],
+      "region": "Queensland",
+      "latitude": -11.5917,
+      "longitude": 144.034,
+      "biome": "coast",
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {
+      "store": "details",
+      "field": "areaSquareKm",
+      "before_present": true,
+      "before": 0.36,
+      "target_present": false,
+      "target": null
+    },
+    "scenario": {
+      "id": "wd:Q116155241",
+      "name": "Raine Island National Park (Scientific)",
+      "kind": "national",
+      "subtype": "national_park",
+      "countryCodes": [
+        "AU"
+      ],
+      "region": "Queensland",
+      "latitude": -11.5917,
+      "longitude": 144.034,
+      "biome": "coast",
+      "feat": false,
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "AU",
+      "isFeatured": false,
+      "full_all": [
+        "nationalParks"
+      ],
+      "full_no_interests": [
+        "nationalParks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/AU",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/AU/nationalParks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "AU",
+      "isFeatured": false,
+      "full_all": [
+        "nationalParks"
+      ],
+      "full_no_interests": [
+        "nationalParks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/AU",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/AU/nationalParks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q63751",
+    "gate": "conditional",
+    "current": {
+      "id": "wd:Q63751",
+      "name": "Rubin Museum of Art",
+      "kind": "landmark",
+      "subtype": "museum",
+      "countryCodes": [
+        "US"
+      ],
+      "interests": [
+        "museums"
+      ],
+      "region": "New York",
+      "city": "New York City",
+      "latitude": 40.7401,
+      "longitude": -73.9978,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {
+      "store": "catalog",
+      "field": "retired",
+      "before_present": false,
+      "before": null,
+      "target_present": true,
+      "target": true
+    },
+    "scenario": {
+      "id": "wd:Q63751",
+      "name": "Rubin Museum of Art",
+      "kind": "landmark",
+      "subtype": "museum",
+      "countryCodes": [
+        "US"
+      ],
+      "interests": [
+        "museums"
+      ],
+      "region": "New York",
+      "city": "New York City",
+      "latitude": 40.7401,
+      "longitude": -73.9978,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": true,
+      "retired": true
+    },
+    "before": {
+      "active": true,
+      "home": "US",
+      "isFeatured": true,
+      "full_all": [
+        "landmarks",
+        "museums"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks",
+        "museums"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/museums",
+        "/rps_country_interest/US/museums"
+      ]
+    },
+    "if_accepted": {
+      "active": false,
+      "home": "US",
+      "isFeatured": true,
+      "full_all": [],
+      "full_no_interests": [],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": []
+    }
+  },
+  {
+    "id": "wd:Q1625335",
+    "gate": "conditional",
+    "current": {
+      "id": "wd:Q1625335",
+      "name": "Holy Land Experience",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Florida",
+      "latitude": 28.4962,
+      "longitude": -81.433,
+      "biome": "city",
+      "ai_featured": false
+    },
+    "delta": {
+      "store": "catalog",
+      "field": "retired",
+      "before_present": false,
+      "before": null,
+      "target_present": true,
+      "target": true
+    },
+    "scenario": {
+      "id": "wd:Q1625335",
+      "name": "Holy Land Experience",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Florida",
+      "latitude": 28.4962,
+      "longitude": -81.433,
+      "biome": "city",
+      "ai_featured": false,
+      "retired": true
+    },
+    "before": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    "if_accepted": {
+      "active": false,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [],
+      "full_no_interests": [],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": []
+    }
+  },
+  {
+    "id": "wd:Q1898465",
+    "gate": "conditional",
+    "current": {
+      "id": "wd:Q1898465",
+      "name": "Marineland",
+      "kind": "landmark",
+      "subtype": "zoo",
+      "countryCodes": [
+        "FR"
+      ],
+      "interests": [
+        "filmLocations"
+      ],
+      "region": "Alpes-Maritimes",
+      "regions": [
+        "Alpes-Maritimes",
+        "Provence-Alpes-Côte d'Azur"
+      ],
+      "city": "Antibes",
+      "latitude": 43.615,
+      "longitude": 7.125,
+      "biome": "plains",
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {
+      "store": "catalog",
+      "field": "retired",
+      "before_present": false,
+      "before": null,
+      "target_present": true,
+      "target": true
+    },
+    "scenario": {
+      "id": "wd:Q1898465",
+      "name": "Marineland",
+      "kind": "landmark",
+      "subtype": "zoo",
+      "countryCodes": [
+        "FR"
+      ],
+      "interests": [
+        "filmLocations"
+      ],
+      "region": "Alpes-Maritimes",
+      "regions": [
+        "Alpes-Maritimes",
+        "Provence-Alpes-Côte d'Azur"
+      ],
+      "city": "Antibes",
+      "latitude": 43.615,
+      "longitude": 7.125,
+      "biome": "plains",
+      "feat": false,
+      "ai_featured": true,
+      "retired": true
+    },
+    "before": {
+      "active": true,
+      "home": "FR",
+      "isFeatured": true,
+      "full_all": [
+        "landmarks",
+        "filmLocations"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks",
+        "filmLocations"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/FR",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/filmLocations",
+        "/rps_country_interest/FR/filmLocations"
+      ]
+    },
+    "if_accepted": {
+      "active": false,
+      "home": "FR",
+      "isFeatured": true,
+      "full_all": [],
+      "full_no_interests": [],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": []
+    }
+  },
+  {
+    "id": "wd:Q8031892",
+    "gate": "conditional",
+    "current": {
+      "id": "wd:Q8031892",
+      "name": "Wonderland Amusement Park",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "countryCodes": [
+        "CN"
+      ],
+      "region": "Beijing",
+      "latitude": 40.233,
+      "longitude": 116.164,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {
+      "store": "catalog",
+      "field": "retired",
+      "before_present": false,
+      "before": null,
+      "target_present": true,
+      "target": true
+    },
+    "scenario": {
+      "id": "wd:Q8031892",
+      "name": "Wonderland Amusement Park",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "countryCodes": [
+        "CN"
+      ],
+      "region": "Beijing",
+      "latitude": 40.233,
+      "longitude": 116.164,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": false,
+      "retired": true
+    },
+    "before": {
+      "active": true,
+      "home": "CN",
+      "isFeatured": false,
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/CN",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CN/landmarks"
+      ]
+    },
+    "if_accepted": {
+      "active": false,
+      "home": "CN",
+      "isFeatured": false,
+      "full_all": [],
+      "full_no_interests": [],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": []
+    }
+  },
+  {
+    "id": "wd:Q181016",
+    "gate": "format",
+    "current": {
+      "id": "wd:Q181016",
+      "name": "Jungfrau Park",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "countryCodes": [
+        "CH"
+      ],
+      "region": "Canton of Berne",
+      "latitude": 46.6822,
+      "longitude": 7.8881,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q181016",
+      "name": "Jungfrau Park",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "countryCodes": [
+        "CH"
+      ],
+      "region": "Canton of Berne",
+      "latitude": 46.6822,
+      "longitude": 7.8881,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "CH",
+      "isFeatured": false,
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/CH",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CH/landmarks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "CH",
+      "isFeatured": false,
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/CH",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CH/landmarks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q387771",
+    "gate": "access",
+    "current": {
+      "id": "wd:Q387771",
+      "name": "Lechuguilla Cave",
+      "kind": "landmark",
+      "subtype": "cave",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "New Mexico",
+      "latitude": 32.1906,
+      "longitude": -104.5033,
+      "biome": "cave",
+      "ai_featured": false
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q387771",
+      "name": "Lechuguilla Cave",
+      "kind": "landmark",
+      "subtype": "cave",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "New Mexico",
+      "latitude": 32.1906,
+      "longitude": -104.5033,
+      "biome": "cave",
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/US/landmarks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q4953665",
+    "gate": "access",
+    "current": {
+      "id": "wd:Q4953665",
+      "name": "Brackendale Eagles Provincial Park",
+      "kind": "regional",
+      "subtype": "nature_park",
+      "countryCodes": [
+        "CA"
+      ],
+      "region": "British Columbia",
+      "latitude": 49.7539,
+      "longitude": -123.1747,
+      "biome": "forest",
+      "ai_featured": true
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q4953665",
+      "name": "Brackendale Eagles Provincial Park",
+      "kind": "regional",
+      "subtype": "nature_park",
+      "countryCodes": [
+        "CA"
+      ],
+      "region": "British Columbia",
+      "latitude": 49.7539,
+      "longitude": -123.1747,
+      "biome": "forest",
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "home": "CA",
+      "isFeatured": true,
+      "full_all": [
+        "stateAndRegionalParks"
+      ],
+      "full_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "selection_all": [
+        "stateAndRegionalParks"
+      ],
+      "selection_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CA",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "CA",
+      "isFeatured": true,
+      "full_all": [
+        "stateAndRegionalParks"
+      ],
+      "full_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "selection_all": [
+        "stateAndRegionalParks"
+      ],
+      "selection_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CA",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q5296018",
+    "gate": "access",
+    "current": {
+      "id": "wd:Q5296018",
+      "name": "Dongsha Atoll National Park",
+      "kind": "national",
+      "subtype": "national_park",
+      "countryCodes": [
+        "TW"
+      ],
+      "region": "Kaohsiung",
+      "latitude": 20.7167,
+      "longitude": 116.7,
+      "biome": "forest",
+      "ai_featured": false
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q5296018",
+      "name": "Dongsha Atoll National Park",
+      "kind": "national",
+      "subtype": "national_park",
+      "countryCodes": [
+        "TW"
+      ],
+      "region": "Kaohsiung",
+      "latitude": 20.7167,
+      "longitude": 116.7,
+      "biome": "forest",
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "TW",
+      "isFeatured": false,
+      "full_all": [
+        "nationalParks"
+      ],
+      "full_no_interests": [
+        "nationalParks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/TW",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/TW/nationalParks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "TW",
+      "isFeatured": false,
+      "full_all": [
+        "nationalParks"
+      ],
+      "full_no_interests": [
+        "nationalParks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/TW",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/TW/nationalParks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q5444446",
+    "gate": "access",
+    "current": {
+      "id": "wd:Q5444446",
+      "name": "Fern Cave National Wildlife Refuge",
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Alabama",
+      "latitude": 34.649,
+      "longitude": -86.2979,
+      "biome": "wetland",
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q5444446",
+      "name": "Fern Cave National Wildlife Refuge",
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Alabama",
+      "latitude": 34.649,
+      "longitude": -86.2979,
+      "biome": "wetland",
+      "feat": false,
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "natureReserves"
+      ],
+      "full_no_interests": [
+        "natureReserves"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "natureReserves"
+      ],
+      "full_no_interests": [
+        "natureReserves"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q5872855",
+    "gate": "split",
+    "current": {
+      "id": "wd:Q5872855",
+      "name": "Hiwassee/Ocoee Scenic River State Park",
+      "kind": "regional",
+      "subtype": "state_park",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Tennessee",
+      "latitude": 35.2264,
+      "longitude": -84.5028,
+      "biome": "forest",
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q5872855",
+      "name": "Hiwassee/Ocoee Scenic River State Park",
+      "kind": "regional",
+      "subtype": "state_park",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Tennessee",
+      "latitude": 35.2264,
+      "longitude": -84.5028,
+      "biome": "forest",
+      "feat": false,
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "stateAndRegionalParks"
+      ],
+      "full_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "stateAndRegionalParks"
+      ],
+      "full_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q6914568",
+    "gate": "access",
+    "current": {
+      "id": "wd:Q6914568",
+      "name": "Mortenson Lake National Wildlife Refuge",
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Wyoming",
+      "latitude": 41.2203,
+      "longitude": -105.859,
+      "biome": "wetland",
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q6914568",
+      "name": "Mortenson Lake National Wildlife Refuge",
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Wyoming",
+      "latitude": 41.2203,
+      "longitude": -105.859,
+      "biome": "wetland",
+      "feat": false,
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "natureReserves"
+      ],
+      "full_no_interests": [
+        "natureReserves"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "natureReserves"
+      ],
+      "full_no_interests": [
+        "natureReserves"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q20898533",
+    "gate": "split",
+    "current": {
+      "id": "wd:Q20898533",
+      "name": "Tweedsmuir Provincial Park",
+      "kind": "regional",
+      "subtype": "nature_park",
+      "countryCodes": [
+        "CA"
+      ],
+      "region": "British Columbia",
+      "latitude": 52.533,
+      "longitude": -125.8102,
+      "biome": "forest",
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q20898533",
+      "name": "Tweedsmuir Provincial Park",
+      "kind": "regional",
+      "subtype": "nature_park",
+      "countryCodes": [
+        "CA"
+      ],
+      "region": "British Columbia",
+      "latitude": 52.533,
+      "longitude": -125.8102,
+      "biome": "forest",
+      "feat": false,
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "home": "CA",
+      "isFeatured": true,
+      "full_all": [
+        "stateAndRegionalParks"
+      ],
+      "full_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "selection_all": [
+        "stateAndRegionalParks"
+      ],
+      "selection_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CA",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "CA",
+      "isFeatured": true,
+      "full_all": [
+        "stateAndRegionalParks"
+      ],
+      "full_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "selection_all": [
+        "stateAndRegionalParks"
+      ],
+      "selection_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CA",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q35778579",
+    "gate": "split",
+    "current": {
+      "id": "wd:Q35778579",
+      "name": "Okanogan–Wenatchee National Forest",
+      "kind": "protected",
+      "subtype": "national_forest",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Washington",
+      "latitude": 48.5517,
+      "longitude": -120.385,
+      "biome": "forest",
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q35778579",
+      "name": "Okanogan–Wenatchee National Forest",
+      "kind": "protected",
+      "subtype": "national_forest",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Washington",
+      "latitude": 48.5517,
+      "longitude": -120.385,
+      "biome": "forest",
+      "feat": false,
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "natureReserves"
+      ],
+      "full_no_interests": [
+        "natureReserves"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "natureReserves"
+      ],
+      "full_no_interests": [
+        "natureReserves"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q1018484",
+    "gate": "no_change",
+    "current": {
+      "id": "wd:Q1018484",
+      "name": "Haw Par Villa",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "countryCodes": [
+        "SG"
+      ],
+      "region": "Central Region",
+      "city": "Singapore",
+      "latitude": 1.2842,
+      "longitude": 103.7822,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q1018484",
+      "name": "Haw Par Villa",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "countryCodes": [
+        "SG"
+      ],
+      "region": "Central Region",
+      "city": "Singapore",
+      "latitude": 1.2842,
+      "longitude": 103.7822,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "home": "SG",
+      "isFeatured": true,
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/SG",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/SG/landmarks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "SG",
+      "isFeatured": true,
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/SG",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/SG/landmarks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q1275123",
+    "gate": "no_change",
+    "current": {
+      "id": "wd:Q1275123",
+      "name": "Museum of Roman Civilization",
+      "kind": "landmark",
+      "subtype": "museum",
+      "countryCodes": [
+        "IT"
+      ],
+      "interests": [
+        "museums"
+      ],
+      "region": "Lazio",
+      "latitude": 41.8315,
+      "longitude": 12.4777,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q1275123",
+      "name": "Museum of Roman Civilization",
+      "kind": "landmark",
+      "subtype": "museum",
+      "countryCodes": [
+        "IT"
+      ],
+      "interests": [
+        "museums"
+      ],
+      "region": "Lazio",
+      "latitude": 41.8315,
+      "longitude": 12.4777,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "IT",
+      "isFeatured": false,
+      "full_all": [
+        "landmarks",
+        "museums"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "museums"
+      ],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/IT",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/IT/landmarks",
+        "/rps_interest/museums",
+        "/rps_country_interest/IT/museums"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "IT",
+      "isFeatured": false,
+      "full_all": [
+        "landmarks",
+        "museums"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "museums"
+      ],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/IT",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/IT/landmarks",
+        "/rps_interest/museums",
+        "/rps_country_interest/IT/museums"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q1850416",
+    "gate": "no_change",
+    "current": {
+      "id": "wd:Q1850416",
+      "name": "Museu Nacional",
+      "kind": "landmark",
+      "subtype": "museum",
+      "countryCodes": [
+        "BR"
+      ],
+      "interests": [
+        "museums"
+      ],
+      "region": "Rio de Janeiro",
+      "city": "Rio de Janeiro",
+      "latitude": -22.9058,
+      "longitude": -43.2261,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q1850416",
+      "name": "Museu Nacional",
+      "kind": "landmark",
+      "subtype": "museum",
+      "countryCodes": [
+        "BR"
+      ],
+      "interests": [
+        "museums"
+      ],
+      "region": "Rio de Janeiro",
+      "city": "Rio de Janeiro",
+      "latitude": -22.9058,
+      "longitude": -43.2261,
+      "biome": "city",
+      "feat": false,
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "home": "BR",
+      "isFeatured": true,
+      "full_all": [
+        "landmarks",
+        "museums"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks",
+        "museums"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BR",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/BR/landmarks",
+        "/rps_interest/museums",
+        "/rps_country_interest/BR/museums"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "BR",
+      "isFeatured": true,
+      "full_all": [
+        "landmarks",
+        "museums"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks",
+        "museums"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BR",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/BR/landmarks",
+        "/rps_interest/museums",
+        "/rps_country_interest/BR/museums"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q4904293",
+    "gate": "no_change",
+    "current": {
+      "id": "wd:Q4904293",
+      "name": "Bidwell Mansion State Historic Park",
+      "kind": "regional",
+      "subtype": "state_park",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "California",
+      "latitude": 39.7423,
+      "longitude": -121.8478,
+      "biome": "historic",
+      "ai_featured": false
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q4904293",
+      "name": "Bidwell Mansion State Historic Park",
+      "kind": "regional",
+      "subtype": "state_park",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "California",
+      "latitude": 39.7423,
+      "longitude": -121.8478,
+      "biome": "historic",
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "stateAndRegionalParks"
+      ],
+      "full_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "stateAndRegionalParks"
+      ],
+      "full_no_interests": [
+        "stateAndRegionalParks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q26082",
+    "gate": "preserve",
+    "current": {
+      "id": "wd:Q26082",
+      "name": "Ishtar Gate",
+      "kind": "landmark",
+      "subtype": "gate",
+      "countryCodes": [
+        "IQ"
+      ],
+      "region": "Babylon Governorate",
+      "city": "Hillah",
+      "latitude": 32.5433,
+      "longitude": 44.4222,
+      "biome": "historic",
+      "ai_featured": true
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q26082",
+      "name": "Ishtar Gate",
+      "kind": "landmark",
+      "subtype": "gate",
+      "countryCodes": [
+        "IQ"
+      ],
+      "region": "Babylon Governorate",
+      "city": "Hillah",
+      "latitude": 32.5433,
+      "longitude": 44.4222,
+      "biome": "historic",
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "home": "IQ",
+      "isFeatured": true,
+      "full_all": [
+        "historicSites"
+      ],
+      "full_no_interests": [
+        "historicSites"
+      ],
+      "selection_all": [
+        "historicSites"
+      ],
+      "selection_no_interests": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IQ",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/IQ/historicSites"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "IQ",
+      "isFeatured": true,
+      "full_all": [
+        "historicSites"
+      ],
+      "full_no_interests": [
+        "historicSites"
+      ],
+      "selection_all": [
+        "historicSites"
+      ],
+      "selection_no_interests": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IQ",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/IQ/historicSites"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q5137614",
+    "gate": "preserve",
+    "current": {
+      "id": "wd:Q5137614",
+      "name": "Coachella Valley National Wildlife Refuge",
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "California",
+      "latitude": 33.7983,
+      "longitude": -116.319,
+      "biome": "wetland",
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {},
+    "scenario": {
+      "id": "wd:Q5137614",
+      "name": "Coachella Valley National Wildlife Refuge",
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "California",
+      "latitude": 33.7983,
+      "longitude": -116.319,
+      "biome": "wetland",
+      "feat": false,
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "natureReserves"
+      ],
+      "full_no_interests": [
+        "natureReserves"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    "if_accepted": {
+      "active": true,
+      "home": "US",
+      "isFeatured": false,
+      "full_all": [
+        "natureReserves"
+      ],
+      "full_no_interests": [
+        "natureReserves"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    }
+  }
+]

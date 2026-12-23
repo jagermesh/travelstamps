@@ -16,10 +16,10 @@ final class CatalogLoader {
         state = .loading
         let result: Result<Catalog, Error> = await Task.detached(priority: .userInitiated) {
             do {
-                guard let url = Bundle.main.url(forResource: "catalog", withExtension: "json") else {
+                guard let url = Bundle.main.url(forResource: "roampass", withExtension: "sqlite") else {
                     throw CocoaError(.fileNoSuchFile)
                 }
-                return .success(try Catalog.decode(from: Data(contentsOf: url)))
+                return .success(try Catalog(databaseAt: url))
             } catch { return .failure(error) }
         }.value
         switch result {

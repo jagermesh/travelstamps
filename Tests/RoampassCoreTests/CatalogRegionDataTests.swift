@@ -96,9 +96,10 @@ struct CatalogRegionDataTests {
 
     @Test(arguments: ["Eiffel Tower", "Taj Mahal", "Yellowstone National Park", "Grand Canyon National Park"])
     func famousPlacesAreInTheGlobalTop400OfTheSuggestionsList(name: String) throws {
-        // The product's "global top" is the list the user sees: featured places by popularity (`popular()` with the default
-        // groups). Cities and capitals are not part of it (they have no base group), so no filter is needed any more.
-        let c = try Self.load()
+        // The product's "global top" is the list the user sees: featured places by the worldwide RPS (`popular()` with the default
+        // groups; owner decision 2026-12-23). Cities and capitals are not part of it (they have no base group), so no filter is needed.
+        // The ratings live in the bundled database, not in catalog.json.
+        let c = try BundledRpsCatalog.load()
         let ranked = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 1_500, excluding: [])
         #expect(ranked.count == 1_500)
         #expect(ranked.allSatisfy { $0.isFeatured }, "the suggestions list holds featured places only")

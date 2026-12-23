@@ -10,6 +10,7 @@ New places are subtype `city`, biome `city`; existing places keep their subtype 
 import sys
 
 import build_catalog as bc
+import catalog_io
 
 TOURISM_CITIES = {
     # missing from the catalog (owner list of 34)
@@ -103,6 +104,6 @@ def collect(refresh):
 if __name__ == "__main__":
     import collections
     rows = collect(False)
-    cat = {p["id"]: p for p in __import__("json").load(open(bc.ROOT / "Roampass/Resources/catalog.json"))["places"]}
+    cat = {p["id"]: p for p in catalog_io.load_places()}
     new = {bc.qid(b["item"]["value"]) for b in rows} - {i[3:] for i in cat}
     print("union", len(REGIONAL), "already in catalog", len(REGIONAL) - len(new & REGIONAL), "new (rows)", len(new))

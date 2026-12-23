@@ -1,0 +1,118 @@
+import Testing
+import Foundation
+@testable import RoampassCore
+
+// Owner task 2026-12-23: the landmark subtypes `historical_park` and `historical_monument` belong to the base group historicSites
+// (five US places are reclassified onto them). Synthetic places only; the real catalog is covered by CatalogFinal20261223*Tests.
+// Red until `Place.baseGroup` knows the two subtypes (they fall into landmarks today).
+struct HistoricParkMonumentGroupTests {
+    static let newSubtypes = ["historical_park", "historical_monument"]
+
+    private func place(_ kind: String, _ subtype: String, feat: Bool = true, interests: [String] = []) throws -> Place {
+        let c = try TestFixtures.catalog(places: [GroupFixture.place("wd:1", "X", ["US"], kind, subtype, feat: feat)])
+        let p = try #require(c.places.first)
+        guard !interests.isEmpty else { return p }
+        // Same place with interests: through the JSON path, like the catalog.
+        let list = interests.map { "\"\($0)\"" }.joined(separator: ",")
+        let base = GroupFixture.place("wd:1", "X", ["US"], kind, subtype, feat: feat)
+        let raw = String(base.dropLast()) + ",\"interests\":[\(list)]}"
+        let withInterests = try TestFixtures.catalog(places: [raw])
+        return try #require(withInterests.places.first)
+    }
+
+    @Test(arguments: newSubtypes)
+    func landmarkWithTheNewSubtypeIsInHistoricSites(_ subtype: String) throws {
+        let p = try place("landmark", subtype)
+        #expect(p.group == .historicSites, "\(subtype): \(p.group)")
+        #expect(p.group(enabled: []) == .historicSites)
+        #expect(p.hasBaseGroup)
+        #expect(p.groups(enabled: [], hiddenBase: []) == [.historicSites])
+        #expect(p.isShown(enabled: []))
+        #expect(p.isShown(enabled: [], hiddenBase: []))
+    }
+
+    @Test(arguments: newSubtypes)
+    func theNewSubtypeIsNeverNatureReservesNorASecondBaseGroup(_ subtype: String) throws {
+        let p = try place("landmark", subtype)
+        #expect(p.group != .natureReserves && p.group != .landmarks)
+        let all = Set(Interest.allCases)
+        let groups = p.groups(enabled: all, hiddenBase: [])
+        #expect(groups == [.historicSites], "no accidental interest or second base group: \(groups)")
+        #expect(PlaceGroup.baseGroups.filter(groups.contains) == [.historicSites])
+    }
+
+    @Test(arguments: newSubtypes)
+    func hidingHistoricSitesHidesThePlaceAndHidingAnotherBaseGroupDoesNot(_ subtype: String) throws {
+        let p = try place("landmark", subtype)
+        #expect(p.groups(enabled: [], hiddenBase: [.historicSites]).isEmpty)
+        #expect(!p.isShown(enabled: [], hiddenBase: [.historicSites]))
+        for other in [PlaceGroup.landmarks, .natureReserves, .nationalParks, .stateAndRegionalParks] {
+            #expect(p.groups(enabled: [], hiddenBase: [other]) == [.historicSites], "hidden \(other)")
+            #expect(p.isShown(enabled: [], hiddenBase: [other]), "hidden \(other)")
+        }
+    }
+
+    @Test(arguments: newSubtypes)
+    func aNotFeaturedPlaceKeepsItsGroupButIsNotListedByItsBaseGroup(_ subtype: String) throws {
+        let p = try place("landmark", subtype, feat: false)
+        #expect(p.group == .historicSites)
+        #expect(p.groups(enabled: [], hiddenBase: []).isEmpty)
+        #expect(!p.isShown(enabled: []))
+    }
+
+    @Test(arguments: newSubtypes)
+    func anInterestOfThePlaceAddsItsGroupButNeverReplacesTheBaseGroup(_ subtype: String) throws {
+        let p = try place("landmark", subtype, interests: ["museums"])
+        #expect(p.group == .historicSites)
+        #expect(p.groups(enabled: [.museums], hiddenBase: []) == [.historicSites, .museums])
+        #expect(p.groups(enabled: [], hiddenBase: []) == [.historicSites])
+        // Hiding the base group leaves the enabled interest.
+        #expect(p.groups(enabled: [.museums], hiddenBase: [.historicSites]) == [.museums])
+    }
+
+    @Test(arguments: newSubtypes)
+    func theNewSubtypesOnlyApplyToLandmarks(_ subtype: String) throws {
+        #expect(try place("protected", subtype).group == .natureReserves)
+        #expect(try place("national", subtype).group == .nationalParks)
+        #expect(try place("regional", subtype).group == .stateAndRegionalParks)
+    }
+
+    @Test(arguments: ["Historical_Park", "historical_Monument", "HISTORICAL_PARK", "historical", "historical_parks",
+                      "historical-park", "historical park", " historical_park", "historical_monument ", "historic_monument",
+                      "historical_site", "national_historical_park", "park", "monument_historical"])
+    func nearMissSubtypesStayLandmarks(_ subtype: String) throws {
+        #expect(try place("landmark", subtype).group == .landmarks, "subtype '\(subtype)'")
+    }
+
+    // Nearby cases that must not change.
+
+    @Test func nationalMonumentSubtypeKeepsItsClassification() throws {
+        // The real national_monument cards are all kind protected (nature reserves); only five ids are moved on the data side.
+        #expect(try place("protected", "national_monument").group == .natureReserves)
+        #expect(try place("landmark", "national_monument").group == .landmarks)
+    }
+
+    @Test func historicTownStaysHistoricSitesWithABaseGroup() throws {
+        let p = try place("landmark", "historic_town")
+        #expect(p.group == .historicSites && p.hasBaseGroup)
+        #expect(p.groups(enabled: [], hiddenBase: []) == [.historicSites])
+        // Case-sensitive, as before.
+        #expect(try place("landmark", "Historic_town").group == .landmarks)
+    }
+
+    @Test(arguments: ["city", "capital", "airport"])
+    func citiesCapitalsAndAirportsStillHaveNoBaseGroup(_ subtype: String) throws {
+        let p = try place("landmark", subtype)
+        #expect(!p.hasBaseGroup)
+        #expect(p.groups(enabled: [], hiddenBase: []).isEmpty)
+    }
+
+    @Test func existingHistoricSubtypesAreUnchanged() throws {
+        for s in ["archaeological_site", "castle", "temple", "mosque", "cathedral", "basilica", "gate", "historic_town"] {
+            #expect(try place("landmark", s).group == .historicSites, "\(s)")
+        }
+        for s in ["monument", "tower", "museum", "mountain", "world_heritage", "dive_site", "island"] {
+            #expect(try place("landmark", s).group == .landmarks, "\(s)")
+        }
+    }
+}

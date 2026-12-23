@@ -132,14 +132,18 @@ struct RegionalCitiesTests {
         let c = try catalog()
         let off = summary(c, [], [])
         #expect(!off.groups.contains { $0.group == .regionalCities })
-        // n1, rc2 (featured), ic1 + both (tagged cities, always counted like every award interest).
-        #expect(off.total == 4)
+        // Only featured places count while unvisited: n1 and rc2. ic1 and both (tagged cities) and rc1 / rcfr are not featured.
+        #expect(off.total == 2)
         let on = summary(c, [], [.regionalCities])
         let ring = try #require(on.groups.first { $0.group == .regionalCities })
-        #expect(ring.total == 4 && ring.visited == 0, "rc1, rc2, both, rcfr; retired rcold never")
-        #expect(on.total == 6, "plus rc1 and rcfr")
-        #expect(try #require(summary(c, [], [.regionalCities], scope: .home, home: "US").groups.first { $0.group == .regionalCities }).total == 3)
-        #expect(try #require(summary(c, [], [.regionalCities], scope: .home, home: "FR").groups.first { $0.group == .regionalCities }).total == 1)
+        #expect(ring.total == 1 && ring.visited == 0, "rc2 only; rc1, both and rcfr are not featured, retired rcold never")
+        #expect(on.total == 2, "rc2 is already counted as a landmark")
+        #expect(try #require(summary(c, [], [.regionalCities], scope: .home, home: "US").groups.first { $0.group == .regionalCities }).total == 1)
+        #expect(summary(c, [], [.regionalCities], scope: .home, home: "FR").groups.first { $0.group == .regionalCities } == nil, "rcfr is not featured")
+        // Visited non-featured tagged places join the ring and the total on both sides (rc1, rcfr, both; the retired one never).
+        let seen = summary(c, [A.visit("rc1", day: 1), A.visit("rcfr", day: 2), A.visit("both", day: 3), A.visit("rcold", day: 4)], [.regionalCities])
+        #expect(seen.groups.first { $0.group == .regionalCities } == GroupProgress(group: .regionalCities, visited: 3, total: 4))
+        #expect(seen.visited == 3 && seen.total == 5 && seen.extraVisited == 0)
         #expect(on.groups.last?.group == .regionalCities, "the Cities ring comes last, in group order")
         // The other rings are unaffected by the switch.
         #expect(on.groups.filter { $0.group != .regionalCities } == off.groups)
@@ -150,11 +154,11 @@ struct RegionalCitiesTests {
         let v = [A.visit("rc1", day: 1), A.visit("rcold", day: 2), A.visit("rc2", day: 3)]
         let on = summary(c, v, [.regionalCities])
         let ring = try #require(on.groups.first { $0.group == .regionalCities })
-        #expect(ring.visited == 2 && ring.total == 4)
+        #expect(ring.visited == 2 && ring.total == 2, "rc2 (featured) and the visited non-featured rc1")
         #expect(on.visited == 2 && on.extraVisited == 0)
-        // OFF: rc2 is featured (counts as a landmark), rc1 is a non-featured place outside the enabled lists: extra.
+        // OFF: rc2 is featured and rc1 is a visited non-featured landmark: both count through the Landmarks base group.
         let off = summary(c, v, [])
-        #expect(off.visited == 1 && off.extraVisited == 1)
+        #expect(off.visited == 2 && off.extraVisited == 0)
         #expect(!off.groups.contains { $0.group == .regionalCities })
     }
 
@@ -273,7 +277,7 @@ struct RegionalCitiesTests {
             #expect(on == off)
         } else {
             let ring = try #require(on.groups.first { $0.group == .regionalCities })
-            #expect(ring.total == tagged.filter { !$0.isCountryOnly }.count, "Global: hidden country-only places are not counted")
+            #expect(ring.total == tagged.filter { !$0.isCountryOnly && $0.isFeatured }.count, "Global: hidden country-only places and unvisited non-featured ones are not counted")
             #expect(on.total >= off.total)
         }
         let awards = Awards.compute(visits: [], catalog: c, homeCountry: "US")

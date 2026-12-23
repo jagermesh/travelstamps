@@ -176,12 +176,12 @@ struct InterestMultiTests {
         let s = summary(c, ["lon"], [.capitals, .cities])
         func g(_ g: PlaceGroup) -> GroupProgress? { s.groups.first { $0.group == g } }
         #expect(g(.landmarks)?.visited == 1)
-        #expect(g(.capitals)?.visited == 1 && g(.capitals)?.total == 4)    // lon, par, bras, hid
-        #expect(g(.cities)?.visited == 1 && g(.cities)?.total == 3)        // lon, nyc, hid
+        #expect(g(.capitals)?.visited == 1 && g(.capitals)?.total == 3)    // lon, par, bras (hid is not featured and unvisited)
+        #expect(g(.cities)?.visited == 1 && g(.cities)?.total == 1)        // lon (nyc and hid are not featured and unvisited)
         #expect(s.visited == 1)
-        // Overall: 8 distinct places count once each, however many groups they sit in.
-        #expect(s.total == 8)
-        let uniqueShown = c.places.filter { $0.isShown(enabled: Set(Interest.allCases), hiddenBase: []) }.count
+        // Overall: 6 distinct featured places count once each, however many groups they sit in (nyc and hid are not featured).
+        #expect(s.total == 6)
+        let uniqueShown = c.places.filter { $0.isFeatured && $0.isShown(enabled: Set(Interest.allCases), hiddenBase: []) }.count
         #expect(s.total == uniqueShown)
         #expect(s.groups.reduce(0) { $0 + $1.total } > s.total)
         #expect(s.groups.reduce(0) { $0 + $1.visited } > s.visited)
@@ -201,7 +201,8 @@ struct InterestMultiTests {
                     // Rings always cover every group: the result does not depend on the enabled ones.
                     let everything = Set(Interest.allCases)
                     #expect(s == summary(c, visits, everything), "\(interests) \(hidden)")
-                    let shown = c.places.filter { $0.isShown(enabled: everything, hiddenBase: []) }
+                    // Counted: in a category, and featured or visited (a visited non-featured place still counts).
+                    let shown = c.places.filter { $0.isShown(enabled: everything, hiddenBase: []) && ($0.isFeatured || visits.contains($0.id)) }
                     #expect(s.total == shown.count, "\(interests) \(hidden)")
                     let overlap = shown.contains { $0.groups(enabled: everything, hiddenBase: []).count > 1 }
                     if !overlap { #expect(gt == s.total && gv == s.visited, "\(interests) \(hidden)") }

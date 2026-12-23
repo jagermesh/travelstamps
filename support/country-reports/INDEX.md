@@ -8,152 +8,152 @@ Readiness = share of the featured places that have an own named picture (the res
 
 | Country | Places | Featured | Featured % | Own picture | Featured with own picture | Readiness |
 |---|---:|---:|---:|---:|---:|---:|
-| [United States](US-United-States.md) | 4974 | 1002 | 20% | 334 | 334 | 33% |
-| [Canada](CA-Canada.md) | 1708 | 287 | 17% | 78 | 78 | 27% |
-| [Australia](AU-Australia.md) | 1168 | 236 | 20% | 56 | 56 | 24% |
-| [People's Republic of China](CN-People-s-Republic-of-China.md) | 630 | 258 | 41% | 124 | 124 | 48% |
-| [Italy](IT-Italy.md) | 572 | 320 | 56% | 126 | 126 | 39% |
-| [France](FR-France.md) | 555 | 364 | 66% | 164 | 164 | 45% |
-| [Brazil](BR-Brazil.md) | 493 | 181 | 37% | 61 | 61 | 34% |
-| [India](IN-India.md) | 492 | 254 | 52% | 99 | 99 | 39% |
-| [Russia](RU-Russia.md) | 464 | 222 | 48% | 63 | 63 | 28% |
-| [Spain](ES-Spain.md) | 462 | 247 | 53% | 87 | 87 | 35% |
-| [United Kingdom](GB-United-Kingdom.md) | 439 | 317 | 72% | 161 | 161 | 51% |
-| [Germany](DE-Germany.md) | 424 | 262 | 62% | 96 | 96 | 37% |
-| [Japan](JP-Japan.md) | 399 | 196 | 49% | 70 | 70 | 36% |
-| [Turkey](TR-Turkey.md) | 301 | 149 | 50% | 62 | 62 | 42% |
-| [Thailand](TH-Thailand.md) | 266 | 82 | 31% | 36 | 36 | 44% |
-| [Slovenia](SI-Slovenia.md) | 253 | 50 | 20% | 27 | 27 | 54% |
-| [Ukraine](UA-Ukraine.md) | 225 | 125 | 56% | 75 | 74 | 59% |
-| [Mexico](MX-Mexico.md) | 216 | 132 | 61% | 59 | 59 | 45% |
-| [Greece](GR-Greece.md) | 197 | 140 | 71% | 51 | 51 | 36% |
-| [Indonesia](ID-Indonesia.md) | 191 | 79 | 41% | 30 | 30 | 38% |
-| [Philippines](PH-Philippines.md) | 191 | 59 | 31% | 27 | 27 | 46% |
-| [Switzerland](CH-Switzerland.md) | 178 | 90 | 51% | 41 | 41 | 46% |
-| [Norway](NO-Norway.md) | 176 | 100 | 57% | 43 | 43 | 43% |
+| [United States](US-United-States.md) | 4974 | 1002 | 20% | 344 | 344 | 34% |
+| [Canada](CA-Canada.md) | 1708 | 287 | 17% | 88 | 88 | 31% |
+| [Australia](AU-Australia.md) | 1168 | 236 | 20% | 65 | 65 | 28% |
+| [People's Republic of China](CN-People-s-Republic-of-China.md) | 630 | 258 | 41% | 129 | 129 | 50% |
+| [Italy](IT-Italy.md) | 572 | 320 | 56% | 137 | 137 | 43% |
+| [France](FR-France.md) | 555 | 364 | 66% | 181 | 181 | 50% |
+| [Brazil](BR-Brazil.md) | 493 | 181 | 37% | 64 | 64 | 35% |
+| [India](IN-India.md) | 492 | 254 | 52% | 111 | 111 | 44% |
+| [Russia](RU-Russia.md) | 463 | 221 | 48% | 70 | 70 | 32% |
+| [Spain](ES-Spain.md) | 462 | 247 | 53% | 95 | 95 | 38% |
+| [United Kingdom](GB-United-Kingdom.md) | 439 | 317 | 72% | 168 | 168 | 53% |
+| [Germany](DE-Germany.md) | 424 | 262 | 62% | 99 | 99 | 38% |
+| [Japan](JP-Japan.md) | 399 | 196 | 49% | 75 | 75 | 38% |
+| [Turkey](TR-Turkey.md) | 301 | 149 | 50% | 66 | 66 | 44% |
+| [Thailand](TH-Thailand.md) | 266 | 82 | 31% | 39 | 39 | 48% |
+| [Slovenia](SI-Slovenia.md) | 253 | 50 | 20% | 28 | 28 | 56% |
+| [Ukraine](UA-Ukraine.md) | 225 | 125 | 56% | 77 | 76 | 61% |
+| [Mexico](MX-Mexico.md) | 216 | 132 | 61% | 65 | 65 | 49% |
+| [Greece](GR-Greece.md) | 197 | 140 | 71% | 54 | 54 | 39% |
+| [Indonesia](ID-Indonesia.md) | 191 | 79 | 41% | 31 | 31 | 39% |
+| [Philippines](PH-Philippines.md) | 191 | 59 | 31% | 30 | 30 | 51% |
+| [Switzerland](CH-Switzerland.md) | 178 | 90 | 51% | 49 | 49 | 54% |
+| [Norway](NO-Norway.md) | 176 | 100 | 57% | 49 | 49 | 49% |
 | [Iran](IR-Iran.md) | 161 | 81 | 50% | 36 | 36 | 44% |
-| [Poland](PL-Poland.md) | 161 | 82 | 51% | 30 | 30 | 37% |
-| [Sweden](SE-Sweden.md) | 160 | 68 | 42% | 17 | 17 | 25% |
-| [Argentina](AR-Argentina.md) | 150 | 74 | 49% | 33 | 33 | 45% |
-| [Austria](AT-Austria.md) | 149 | 92 | 62% | 38 | 38 | 41% |
+| [Poland](PL-Poland.md) | 161 | 82 | 51% | 31 | 31 | 38% |
+| [Sweden](SE-Sweden.md) | 160 | 68 | 42% | 19 | 19 | 28% |
+| [Argentina](AR-Argentina.md) | 150 | 74 | 49% | 38 | 38 | 51% |
+| [Austria](AT-Austria.md) | 149 | 92 | 62% | 43 | 43 | 47% |
 | [Israel](IL-Israel.md) | 138 | 59 | 43% | 25 | 25 | 42% |
-| [New Zealand](NZ-New-Zealand.md) | 136 | 76 | 56% | 44 | 44 | 58% |
-| [Finland](FI-Finland.md) | 135 | 68 | 50% | 22 | 22 | 32% |
-| [Egypt](EG-Egypt.md) | 133 | 86 | 65% | 52 | 52 | 60% |
-| [South Korea](KR-South-Korea.md) | 125 | 73 | 58% | 32 | 32 | 44% |
-| [Peru](PE-Peru.md) | 123 | 48 | 39% | 26 | 26 | 54% |
-| [Chile](CL-Chile.md) | 120 | 81 | 68% | 24 | 24 | 30% |
-| [Pakistan](PK-Pakistan.md) | 116 | 55 | 47% | 26 | 26 | 47% |
-| [Lithuania](LT-Lithuania.md) | 115 | 31 | 27% | 16 | 16 | 52% |
+| [New Zealand](NZ-New-Zealand.md) | 136 | 76 | 56% | 47 | 47 | 62% |
+| [Finland](FI-Finland.md) | 135 | 68 | 50% | 24 | 24 | 35% |
+| [Egypt](EG-Egypt.md) | 133 | 86 | 65% | 58 | 58 | 67% |
+| [South Korea](KR-South-Korea.md) | 125 | 73 | 58% | 37 | 37 | 51% |
+| [Peru](PE-Peru.md) | 123 | 48 | 39% | 30 | 30 | 62% |
+| [Chile](CL-Chile.md) | 120 | 81 | 68% | 32 | 32 | 40% |
+| [Pakistan](PK-Pakistan.md) | 116 | 55 | 47% | 27 | 27 | 49% |
+| [Lithuania](LT-Lithuania.md) | 115 | 31 | 27% | 17 | 17 | 55% |
 | [Azerbaijan](AZ-Azerbaijan.md) | 113 | 31 | 27% | 18 | 18 | 58% |
-| [North Macedonia](MK-North-Macedonia.md) | 111 | 30 | 27% | 12 | 12 | 40% |
-| [Kingdom of the Netherlands](NL-Kingdom-of-the-Netherlands.md) | 108 | 73 | 68% | 21 | 21 | 29% |
+| [North Macedonia](MK-North-Macedonia.md) | 111 | 30 | 27% | 13 | 13 | 43% |
+| [Kingdom of the Netherlands](NL-Kingdom-of-the-Netherlands.md) | 108 | 73 | 68% | 22 | 22 | 30% |
 | [Latvia](LV-Latvia.md) | 101 | 28 | 28% | 11 | 11 | 39% |
-| [Portugal](PT-Portugal.md) | 101 | 73 | 72% | 32 | 32 | 44% |
-| [South Africa](ZA-South-Africa.md) | 101 | 76 | 75% | 28 | 28 | 37% |
-| [Colombia](CO-Colombia.md) | 100 | 57 | 57% | 21 | 21 | 37% |
-| [Romania](RO-Romania.md) | 100 | 52 | 52% | 23 | 23 | 44% |
+| [Portugal](PT-Portugal.md) | 101 | 73 | 72% | 36 | 36 | 49% |
+| [South Africa](ZA-South-Africa.md) | 101 | 76 | 75% | 34 | 34 | 45% |
+| [Colombia](CO-Colombia.md) | 100 | 57 | 57% | 25 | 25 | 44% |
+| [Romania](RO-Romania.md) | 100 | 52 | 52% | 26 | 26 | 50% |
 | [Czech Republic](CZ-Czech-Republic.md) | 95 | 74 | 78% | 39 | 39 | 53% |
-| [Democratic Republic of the Congo](CD-Democratic-Republic-of-the-Congo.md) | 95 | 24 | 25% | 12 | 12 | 50% |
-| [Bulgaria](BG-Bulgaria.md) | 93 | 53 | 57% | 22 | 22 | 42% |
-| [Croatia](HR-Croatia.md) | 92 | 59 | 64% | 29 | 29 | 49% |
-| [Kenya](KE-Kenya.md) | 92 | 49 | 53% | 19 | 19 | 39% |
+| [Democratic Republic of the Congo](CD-Democratic-Republic-of-the-Congo.md) | 95 | 24 | 25% | 13 | 13 | 54% |
+| [Bulgaria](BG-Bulgaria.md) | 93 | 53 | 57% | 24 | 24 | 45% |
+| [Croatia](HR-Croatia.md) | 92 | 59 | 64% | 31 | 31 | 53% |
+| [Kenya](KE-Kenya.md) | 92 | 49 | 53% | 21 | 21 | 43% |
 | [Venezuela](VE-Venezuela.md) | 90 | 34 | 38% | 15 | 15 | 44% |
-| [Belgium](BE-Belgium.md) | 87 | 58 | 67% | 16 | 16 | 28% |
+| [Belgium](BE-Belgium.md) | 87 | 58 | 67% | 17 | 17 | 29% |
 | [Algeria](DZ-Algeria.md) | 84 | 21 | 25% | 17 | 17 | 81% |
-| [Vietnam](VN-Vietnam.md) | 82 | 56 | 68% | 27 | 27 | 48% |
-| [Iceland](IS-Iceland.md) | 81 | 64 | 79% | 28 | 28 | 44% |
+| [Vietnam](VN-Vietnam.md) | 82 | 56 | 68% | 28 | 28 | 50% |
+| [Iceland](IS-Iceland.md) | 81 | 64 | 79% | 34 | 34 | 53% |
 | [Serbia](RS-Serbia.md) | 81 | 36 | 44% | 11 | 11 | 31% |
 | [Nigeria](NG-Nigeria.md) | 80 | 31 | 39% | 13 | 13 | 42% |
-| [Hungary](HU-Hungary.md) | 77 | 57 | 74% | 28 | 28 | 49% |
-| [Denmark](DK-Denmark.md) | 76 | 60 | 79% | 27 | 27 | 45% |
-| [Malaysia](MY-Malaysia.md) | 74 | 49 | 66% | 20 | 20 | 41% |
-| [Tanzania](TZ-Tanzania.md) | 70 | 40 | 57% | 18 | 18 | 45% |
+| [Hungary](HU-Hungary.md) | 77 | 57 | 74% | 30 | 30 | 53% |
+| [Denmark](DK-Denmark.md) | 76 | 60 | 79% | 28 | 28 | 47% |
+| [Malaysia](MY-Malaysia.md) | 74 | 49 | 66% | 21 | 21 | 43% |
+| [Georgia](GE-Georgia.md) | 70 | 48 | 69% | 24 | 24 | 50% |
+| [Tanzania](TZ-Tanzania.md) | 70 | 40 | 57% | 20 | 20 | 50% |
 | [Tunisia](TN-Tunisia.md) | 70 | 36 | 51% | 22 | 22 | 61% |
-| [Georgia](GE-Georgia.md) | 69 | 47 | 68% | 21 | 21 | 45% |
-| [Estonia](EE-Estonia.md) | 68 | 35 | 51% | 14 | 14 | 40% |
-| [Slovakia](SK-Slovakia.md) | 68 | 49 | 72% | 16 | 16 | 33% |
-| [Albania](AL-Albania.md) | 61 | 31 | 51% | 16 | 16 | 52% |
-| [Ethiopia](ET-Ethiopia.md) | 61 | 43 | 70% | 23 | 23 | 53% |
-| [Mongolia](MN-Mongolia.md) | 61 | 25 | 41% | 11 | 11 | 44% |
-| [Guatemala](GT-Guatemala.md) | 60 | 28 | 47% | 13 | 13 | 46% |
+| [Estonia](EE-Estonia.md) | 68 | 35 | 51% | 16 | 16 | 46% |
+| [Slovakia](SK-Slovakia.md) | 68 | 49 | 72% | 17 | 17 | 35% |
+| [Albania](AL-Albania.md) | 61 | 31 | 51% | 17 | 17 | 55% |
+| [Ethiopia](ET-Ethiopia.md) | 61 | 43 | 70% | 26 | 26 | 60% |
+| [Mongolia](MN-Mongolia.md) | 61 | 25 | 41% | 12 | 12 | 48% |
+| [Guatemala](GT-Guatemala.md) | 60 | 28 | 47% | 14 | 14 | 50% |
 | [Sri Lanka](LK-Sri-Lanka.md) | 60 | 45 | 75% | 22 | 22 | 49% |
-| [Kazakhstan](KZ-Kazakhstan.md) | 58 | 30 | 52% | 13 | 13 | 43% |
+| [Kazakhstan](KZ-Kazakhstan.md) | 58 | 30 | 52% | 14 | 14 | 47% |
 | [Bangladesh](BD-Bangladesh.md) | 57 | 23 | 40% | 9 | 9 | 39% |
-| [Morocco](MA-Morocco.md) | 55 | 39 | 71% | 23 | 23 | 59% |
-| [Iraq](IQ-Iraq.md) | 53 | 29 | 55% | 19 | 19 | 66% |
+| [Morocco](MA-Morocco.md) | 55 | 39 | 71% | 24 | 24 | 62% |
+| [Iraq](IQ-Iraq.md) | 53 | 29 | 55% | 21 | 21 | 72% |
 | [Saudi Arabia](SA-Saudi-Arabia.md) | 53 | 39 | 74% | 20 | 20 | 51% |
 | [Ecuador](EC-Ecuador.md) | 52 | 31 | 60% | 19 | 19 | 61% |
-| [Dominican Republic](DO-Dominican-Republic.md) | 50 | 20 | 40% | 10 | 10 | 50% |
+| [Dominican Republic](DO-Dominican-Republic.md) | 50 | 20 | 40% | 11 | 11 | 55% |
 | [Armenia](AM-Armenia.md) | 49 | 29 | 59% | 13 | 13 | 45% |
-| [Ireland](IE-Ireland.md) | 49 | 43 | 88% | 19 | 19 | 44% |
-| [Madagascar](MG-Madagascar.md) | 49 | 25 | 51% | 15 | 15 | 60% |
-| [Zambia](ZM-Zambia.md) | 49 | 28 | 57% | 12 | 12 | 43% |
+| [Ireland](IE-Ireland.md) | 49 | 43 | 88% | 23 | 23 | 53% |
+| [Madagascar](MG-Madagascar.md) | 49 | 25 | 51% | 16 | 16 | 64% |
+| [Zambia](ZM-Zambia.md) | 49 | 28 | 57% | 13 | 13 | 46% |
 | [Moldova](MD-Moldova.md) | 48 | 12 | 25% | 6 | 6 | 50% |
-| [Nepal](NP-Nepal.md) | 48 | 40 | 83% | 23 | 23 | 58% |
+| [Nepal](NP-Nepal.md) | 48 | 40 | 83% | 26 | 26 | 65% |
 | [Palestine](PS-Palestine.md) | 48 | 35 | 73% | 26 | 26 | 74% |
 | [Afghanistan](AF-Afghanistan.md) | 47 | 14 | 30% | 10 | 10 | 71% |
-| [Cambodia](KH-Cambodia.md) | 47 | 32 | 68% | 24 | 24 | 75% |
-| [Taiwan](TW-Taiwan.md) | 47 | 31 | 66% | 16 | 16 | 52% |
-| [Uzbekistan](UZ-Uzbekistan.md) | 46 | 29 | 63% | 15 | 15 | 52% |
-| [Bolivia](BO-Bolivia.md) | 45 | 34 | 76% | 16 | 16 | 47% |
-| [Costa Rica](CR-Costa-Rica.md) | 43 | 34 | 79% | 14 | 14 | 41% |
-| [Cuba](CU-Cuba.md) | 43 | 34 | 79% | 20 | 20 | 59% |
-| [Montenegro](ME-Montenegro.md) | 43 | 27 | 63% | 16 | 16 | 59% |
-| [Syria](SY-Syria.md) | 42 | 26 | 62% | 13 | 13 | 50% |
-| [Honduras](HN-Honduras.md) | 41 | 18 | 44% | 10 | 10 | 56% |
+| [Cambodia](KH-Cambodia.md) | 47 | 32 | 68% | 25 | 25 | 78% |
+| [Taiwan](TW-Taiwan.md) | 47 | 31 | 66% | 17 | 17 | 55% |
+| [Uzbekistan](UZ-Uzbekistan.md) | 46 | 29 | 63% | 18 | 18 | 62% |
+| [Bolivia](BO-Bolivia.md) | 45 | 34 | 76% | 18 | 18 | 53% |
+| [Costa Rica](CR-Costa-Rica.md) | 43 | 34 | 79% | 15 | 15 | 44% |
+| [Cuba](CU-Cuba.md) | 43 | 34 | 79% | 21 | 21 | 62% |
+| [Montenegro](ME-Montenegro.md) | 43 | 27 | 63% | 17 | 17 | 63% |
+| [Syria](SY-Syria.md) | 42 | 26 | 62% | 14 | 14 | 54% |
+| [Honduras](HN-Honduras.md) | 41 | 18 | 44% | 11 | 11 | 61% |
 | [Angola](AO-Angola.md) | 40 | 13 | 32% | 7 | 7 | 54% |
-| [Cameroon](CM-Cameroon.md) | 39 | 23 | 59% | 11 | 11 | 48% |
-| [Myanmar](MM-Myanmar.md) | 39 | 24 | 62% | 15 | 15 | 62% |
+| [Cameroon](CM-Cameroon.md) | 39 | 23 | 59% | 15 | 15 | 65% |
+| [Myanmar](MM-Myanmar.md) | 39 | 24 | 62% | 16 | 16 | 67% |
 | [Chad](TD-Chad.md) | 38 | 11 | 29% | 6 | 6 | 55% |
-| [Ghana](GH-Ghana.md) | 36 | 18 | 50% | 7 | 7 | 39% |
-| [Senegal](SN-Senegal.md) | 36 | 20 | 56% | 6 | 6 | 30% |
+| [Ghana](GH-Ghana.md) | 36 | 18 | 50% | 9 | 9 | 50% |
+| [Senegal](SN-Senegal.md) | 36 | 20 | 56% | 8 | 8 | 40% |
 | [Jordan](JO-Jordan.md) | 35 | 25 | 71% | 16 | 16 | 64% |
 | [Libya](LY-Libya.md) | 35 | 11 | 31% | 9 | 9 | 82% |
-| [Panama](PA-Panama.md) | 35 | 21 | 60% | 6 | 6 | 29% |
+| [Panama](PA-Panama.md) | 35 | 21 | 60% | 8 | 8 | 38% |
 | [Paraguay](PY-Paraguay.md) | 35 | 14 | 40% | 6 | 6 | 43% |
-| [Bosnia and Herzegovina](BA-Bosnia-and-Herzegovina.md) | 34 | 25 | 74% | 8 | 8 | 32% |
-| [Namibia](NA-Namibia.md) | 34 | 20 | 59% | 11 | 11 | 55% |
+| [Bosnia and Herzegovina](BA-Bosnia-and-Herzegovina.md) | 34 | 25 | 74% | 9 | 9 | 36% |
+| [Namibia](NA-Namibia.md) | 34 | 20 | 59% | 15 | 15 | 75% |
 | [North Korea](KP-North-Korea.md) | 34 | 17 | 50% | 9 | 9 | 53% |
-| [Sudan](SD-Sudan.md) | 34 | 15 | 44% | 7 | 7 | 47% |
-| [Uganda](UG-Uganda.md) | 34 | 25 | 74% | 10 | 10 | 40% |
-| [Belarus](BY-Belarus.md) | 33 | 20 | 61% | 11 | 11 | 55% |
-| [United Arab Emirates](AE-United-Arab-Emirates.md) | 33 | 23 | 70% | 13 | 13 | 57% |
-| [Kyrgyzstan](KG-Kyrgyzstan.md) | 32 | 18 | 56% | 8 | 8 | 44% |
+| [Sudan](SD-Sudan.md) | 34 | 15 | 44% | 8 | 8 | 53% |
+| [Uganda](UG-Uganda.md) | 34 | 25 | 74% | 12 | 12 | 48% |
+| [Belarus](BY-Belarus.md) | 33 | 20 | 61% | 12 | 12 | 60% |
+| [United Arab Emirates](AE-United-Arab-Emirates.md) | 33 | 23 | 70% | 15 | 15 | 65% |
+| [Kyrgyzstan](KG-Kyrgyzstan.md) | 32 | 18 | 56% | 9 | 9 | 50% |
 | [Mali](ML-Mali.md) | 31 | 14 | 45% | 10 | 10 | 71% |
-| [Uruguay](UY-Uruguay.md) | 31 | 16 | 52% | 8 | 8 | 50% |
+| [Uruguay](UY-Uruguay.md) | 31 | 16 | 52% | 9 | 9 | 56% |
 | [Yemen](YE-Yemen.md) | 31 | 16 | 52% | 12 | 12 | 75% |
-| [Zimbabwe](ZW-Zimbabwe.md) | 31 | 23 | 74% | 11 | 11 | 48% |
-| [Belize](BZ-Belize.md) | 30 | 21 | 70% | 7 | 7 | 33% |
-| [Bhutan](BT-Bhutan.md) | 30 | 16 | 53% | 8 | 8 | 50% |
-| [Laos](LA-Laos.md) | 30 | 17 | 57% | 10 | 10 | 59% |
+| [Zimbabwe](ZW-Zimbabwe.md) | 31 | 23 | 74% | 14 | 14 | 61% |
+| [Belize](BZ-Belize.md) | 30 | 21 | 70% | 8 | 8 | 38% |
+| [Bhutan](BT-Bhutan.md) | 30 | 16 | 53% | 11 | 11 | 69% |
+| [Laos](LA-Laos.md) | 30 | 17 | 57% | 11 | 11 | 65% |
 | [Nicaragua](NI-Nicaragua.md) | 29 | 13 | 45% | 9 | 9 | 69% |
-| [Central African Republic](CF-Central-African-Republic.md) | 28 | 6 | 21% | 4 | 4 | 67% |
-| [Papua New Guinea](PG-Papua-New-Guinea.md) | 28 | 8 | 29% | 3 | 3 | 38% |
+| [Central African Republic](CF-Central-African-Republic.md) | 28 | 6 | 21% | 5 | 5 | 83% |
+| [Papua New Guinea](PG-Papua-New-Guinea.md) | 28 | 8 | 29% | 4 | 4 | 50% |
 | [The Bahamas](BS-The-Bahamas.md) | 28 | 13 | 46% | 7 | 7 | 54% |
 | [Burkina Faso](BF-Burkina-Faso.md) | 26 | 14 | 54% | 6 | 6 | 43% |
-| [Singapore](SG-Singapore.md) | 26 | 24 | 92% | 9 | 9 | 38% |
+| [Singapore](SG-Singapore.md) | 26 | 24 | 92% | 14 | 14 | 58% |
 | [Gabon](GA-Gabon.md) | 25 | 15 | 60% | 8 | 8 | 53% |
 | [Ivory Coast](CI-Ivory-Coast.md) | 25 | 10 | 40% | 10 | 10 | 100% |
-| [Maldives](MV-Maldives.md) | 25 | 6 | 24% | 2 | 2 | 33% |
+| [Maldives](MV-Maldives.md) | 25 | 6 | 24% | 3 | 3 | 50% |
 | [Lebanon](LB-Lebanon.md) | 24 | 20 | 83% | 14 | 14 | 70% |
 | [Luxembourg](LU-Luxembourg.md) | 24 | 15 | 62% | 8 | 8 | 53% |
-| [Malta](MT-Malta.md) | 24 | 20 | 83% | 12 | 12 | 60% |
+| [Malta](MT-Malta.md) | 24 | 20 | 83% | 13 | 13 | 65% |
 | [Mozambique](MZ-Mozambique.md) | 24 | 11 | 46% | 8 | 8 | 73% |
-| [Oman](OM-Oman.md) | 24 | 18 | 75% | 10 | 10 | 56% |
+| [Oman](OM-Oman.md) | 24 | 18 | 75% | 12 | 12 | 67% |
 | [El Salvador](SV-El-Salvador.md) | 23 | 12 | 52% | 7 | 7 | 58% |
 | [Liberia](LR-Liberia.md) | 23 | 4 | 17% | 2 | 2 | 50% |
-| [Botswana](BW-Botswana.md) | 22 | 14 | 64% | 9 | 9 | 64% |
-| [Mauritania](MR-Mauritania.md) | 22 | 9 | 41% | 6 | 6 | 67% |
-| [Republic of the Congo](CG-Republic-of-the-Congo.md) | 22 | 9 | 41% | 4 | 4 | 44% |
-| [Tajikistan](TJ-Tajikistan.md) | 22 | 14 | 64% | 7 | 7 | 50% |
+| [Botswana](BW-Botswana.md) | 22 | 14 | 64% | 11 | 11 | 79% |
+| [Mauritania](MR-Mauritania.md) | 22 | 9 | 41% | 7 | 7 | 78% |
+| [Republic of the Congo](CG-Republic-of-the-Congo.md) | 22 | 9 | 41% | 5 | 5 | 56% |
+| [Tajikistan](TJ-Tajikistan.md) | 22 | 14 | 64% | 8 | 8 | 57% |
 | [Benin](BJ-Benin.md) | 21 | 12 | 57% | 8 | 8 | 67% |
-| [Jamaica](JM-Jamaica.md) | 21 | 12 | 57% | 8 | 8 | 67% |
+| [Jamaica](JM-Jamaica.md) | 21 | 12 | 57% | 10 | 10 | 83% |
 | [Kosovo](XK-Kosovo.md) | 21 | 14 | 67% | 4 | 4 | 29% |
 | [South Sudan](SS-South-Sudan.md) | 21 | 5 | 24% | 3 | 3 | 60% |
 | [Turkmenistan](TM-Turkmenistan.md) | 21 | 11 | 52% | 6 | 6 | 55% |
-| [Haiti](HT-Haiti.md) | 20 | 8 | 40% | 5 | 5 | 62% |
-| [Cyprus](CY-Cyprus.md) | 18 | 18 | 100% | 7 | 7 | 39% |
+| [Haiti](HT-Haiti.md) | 20 | 8 | 40% | 7 | 7 | 88% |
+| [Cyprus](CY-Cyprus.md) | 18 | 18 | 100% | 9 | 9 | 50% |
 | [Mauritius](MU-Mauritius.md) | 18 | 9 | 50% | 7 | 7 | 78% |
 | [Lesotho](LS-Lesotho.md) | 17 | 8 | 47% | 5 | 5 | 62% |
 | [Malawi](MW-Malawi.md) | 17 | 11 | 65% | 7 | 7 | 64% |
@@ -164,8 +164,8 @@ Readiness = share of the featured places that have an own named picture (the res
 | [Andorra](AD-Andorra.md) | 14 | 7 | 50% | 3 | 3 | 43% |
 | [Greenland](GL-Greenland.md) | 14 | 11 | 79% | 8 | 8 | 73% |
 | [Palau](PW-Palau.md) | 14 | 2 | 14% | 2 | 2 | 100% |
-| [Qatar](QA-Qatar.md) | 14 | 8 | 57% | 5 | 5 | 62% |
-| [Rwanda](RW-Rwanda.md) | 14 | 11 | 79% | 8 | 8 | 73% |
+| [Qatar](QA-Qatar.md) | 14 | 8 | 57% | 6 | 6 | 75% |
+| [Rwanda](RW-Rwanda.md) | 14 | 11 | 79% | 9 | 9 | 82% |
 | [Suriname](SR-Suriname.md) | 14 | 6 | 43% | 4 | 4 | 67% |
 | [Guyana](GY-Guyana.md) | 13 | 4 | 31% | 4 | 4 | 100% |
 | [The Gambia](GM-The-Gambia.md) | 13 | 6 | 46% | 3 | 3 | 50% |
@@ -174,14 +174,14 @@ Readiness = share of the featured places that have an own named picture (the res
 | [Togo](TG-Togo.md) | 12 | 7 | 58% | 3 | 3 | 43% |
 | [Equatorial Guinea](GQ-Equatorial-Guinea.md) | 11 | 4 | 36% | 4 | 4 | 100% |
 | [Somalia](SO-Somalia.md) | 11 | 5 | 45% | 4 | 4 | 80% |
-| [Trinidad and Tobago](TT-Trinidad-and-Tobago.md) | 11 | 2 | 18% | 1 | 1 | 50% |
+| [Trinidad and Tobago](TT-Trinidad-and-Tobago.md) | 11 | 2 | 18% | 2 | 2 | 100% |
 | [Bahrain](BH-Bahrain.md) | 10 | 10 | 100% | 5 | 5 | 50% |
 | [Cape Verde](CV-Cape-Verde.md) | 10 | 10 | 100% | 4 | 4 | 40% |
 | [Djibouti](DJ-Djibouti.md) | 10 | 5 | 50% | 3 | 3 | 60% |
 | [Eritrea](ER-Eritrea.md) | 10 | 6 | 60% | 5 | 5 | 83% |
-| [Fiji](FJ-Fiji.md) | 10 | 8 | 80% | 6 | 6 | 75% |
+| [Fiji](FJ-Fiji.md) | 10 | 8 | 80% | 7 | 7 | 88% |
 | [Sierra Leone](SL-Sierra-Leone.md) | 10 | 6 | 60% | 3 | 3 | 50% |
-| [Vatican City](VA-Vatican-City.md) | 10 | 7 | 70% | 5 | 5 | 71% |
+| [Vatican City](VA-Vatican-City.md) | 10 | 7 | 70% | 6 | 6 | 86% |
 | [Brunei](BN-Brunei.md) | 9 | 7 | 78% | 4 | 4 | 57% |
 | [Burundi](BI-Burundi.md) | 9 | 7 | 78% | 4 | 4 | 57% |
 | [Kuwait](KW-Kuwait.md) | 9 | 3 | 33% | 3 | 3 | 100% |
@@ -193,8 +193,8 @@ Readiness = share of the featured places that have an own named picture (the res
 | [Comoros](KM-Comoros.md) | 7 | 3 | 43% | 3 | 3 | 100% |
 | [Dominica](DM-Dominica.md) | 7 | 5 | 71% | 4 | 4 | 80% |
 | [Eswatini](SZ-Eswatini.md) | 7 | 5 | 71% | 4 | 4 | 80% |
-| [Federated States of Micronesia](FM-Federated-States-of-Micronesia.md) | 7 | 4 | 57% | 3 | 3 | 75% |
-| [Monaco](MC-Monaco.md) | 7 | 7 | 100% | 4 | 4 | 57% |
+| [Federated States of Micronesia](FM-Federated-States-of-Micronesia.md) | 7 | 4 | 57% | 4 | 4 | 100% |
+| [Monaco](MC-Monaco.md) | 7 | 7 | 100% | 5 | 5 | 71% |
 | [Nauru](NR-Nauru.md) | 7 | 4 | 57% | 3 | 3 | 75% |
 | [Samoa](WS-Samoa.md) | 7 | 3 | 43% | 3 | 3 | 100% |
 | [Tonga](TO-Tonga.md) | 7 | 4 | 57% | 3 | 3 | 75% |
@@ -204,9 +204,9 @@ Readiness = share of the featured places that have an own named picture (the res
 | [Saint Vincent and the Grenadines](VC-Saint-Vincent-and-the-Grenadines.md) | 6 | 5 | 83% | 5 | 5 | 100% |
 | [Isle of Man](IM-Isle-of-Man.md) | 5 | 4 | 80% | 1 | 1 | 25% |
 | [Kiribati](KI-Kiribati.md) | 5 | 4 | 80% | 3 | 3 | 75% |
-| [Saint Helena, Ascension and Tristan da Cunha](SH-Saint-Helena-Ascension-and-Tristan-da-Cunha.md) | 5 | 4 | 80% | 2 | 2 | 50% |
+| [Saint Helena, Ascension and Tristan da Cunha](SH-Saint-Helena-Ascension-and-Tristan-da-Cunha.md) | 5 | 4 | 80% | 3 | 3 | 75% |
 | [Saint Lucia](LC-Saint-Lucia.md) | 5 | 4 | 80% | 3 | 3 | 75% |
-| [San Marino](SM-San-Marino.md) | 5 | 5 | 100% | 2 | 2 | 40% |
+| [San Marino](SM-San-Marino.md) | 5 | 5 | 100% | 4 | 4 | 80% |
 | [São Tomé and Príncipe](ST-S-o-Tom-and-Pr-ncipe.md) | 5 | 4 | 80% | 3 | 3 | 75% |
 | [Jersey](JE-Jersey.md) | 4 | 4 | 100% | 2 | 2 | 50% |
 | [Tuvalu](TV-Tuvalu.md) | 4 | 3 | 75% | 2 | 2 | 67% |
@@ -230,108 +230,108 @@ Readiness = share of the featured places that have an own named picture (the res
 | Rank | Country | Featured | Featured with own picture | Readiness |
 |---:|---|---:|---:|---:|
 | 1 | [Algeria](DZ-Algeria.md) | 21 | 17 | 81% |
-| 2 | [Cambodia](KH-Cambodia.md) | 32 | 24 | 75% |
-| 3 | [Palestine](PS-Palestine.md) | 35 | 26 | 74% |
-| 4 | [Lebanon](LB-Lebanon.md) | 20 | 14 | 70% |
-| 5 | [Iraq](IQ-Iraq.md) | 29 | 19 | 66% |
-| 6 | [Jordan](JO-Jordan.md) | 25 | 16 | 64% |
-| 7 | [Myanmar](MM-Myanmar.md) | 24 | 15 | 62% |
-| 8 | [Ecuador](EC-Ecuador.md) | 31 | 19 | 61% |
-| 9 | [Tunisia](TN-Tunisia.md) | 36 | 22 | 61% |
-| 10 | [Egypt](EG-Egypt.md) | 86 | 52 | 60% |
-| 11 | [Madagascar](MG-Madagascar.md) | 25 | 15 | 60% |
-| 12 | [Malta](MT-Malta.md) | 20 | 12 | 60% |
-| 13 | [Montenegro](ME-Montenegro.md) | 27 | 16 | 59% |
-| 14 | [Ukraine](UA-Ukraine.md) | 125 | 74 | 59% |
-| 15 | [Morocco](MA-Morocco.md) | 39 | 23 | 59% |
-| 16 | [Cuba](CU-Cuba.md) | 34 | 20 | 59% |
-| 17 | [Azerbaijan](AZ-Azerbaijan.md) | 31 | 18 | 58% |
-| 18 | [New Zealand](NZ-New-Zealand.md) | 76 | 44 | 58% |
-| 19 | [Nepal](NP-Nepal.md) | 40 | 23 | 58% |
-| 20 | [United Arab Emirates](AE-United-Arab-Emirates.md) | 23 | 13 | 57% |
-| 21 | [Belarus](BY-Belarus.md) | 20 | 11 | 55% |
-| 22 | [Namibia](NA-Namibia.md) | 20 | 11 | 55% |
-| 23 | [Peru](PE-Peru.md) | 48 | 26 | 54% |
-| 24 | [Slovenia](SI-Slovenia.md) | 50 | 27 | 54% |
-| 25 | [Ethiopia](ET-Ethiopia.md) | 43 | 23 | 53% |
-| 26 | [Czech Republic](CZ-Czech-Republic.md) | 74 | 39 | 53% |
-| 27 | [Uzbekistan](UZ-Uzbekistan.md) | 29 | 15 | 52% |
-| 28 | [Albania](AL-Albania.md) | 31 | 16 | 52% |
-| 29 | [Lithuania](LT-Lithuania.md) | 31 | 16 | 52% |
-| 30 | [Taiwan](TW-Taiwan.md) | 31 | 16 | 52% |
-| 31 | [Saudi Arabia](SA-Saudi-Arabia.md) | 39 | 20 | 51% |
-| 32 | [United Kingdom](GB-United-Kingdom.md) | 317 | 161 | 51% |
-| 33 | [Syria](SY-Syria.md) | 26 | 13 | 50% |
-| 34 | [Democratic Republic of the Congo](CD-Democratic-Republic-of-the-Congo.md) | 24 | 12 | 50% |
-| 35 | [Dominican Republic](DO-Dominican-Republic.md) | 20 | 10 | 50% |
-| 36 | [Croatia](HR-Croatia.md) | 59 | 29 | 49% |
-| 37 | [Hungary](HU-Hungary.md) | 57 | 28 | 49% |
-| 38 | [Sri Lanka](LK-Sri-Lanka.md) | 45 | 22 | 49% |
-| 39 | [Vietnam](VN-Vietnam.md) | 56 | 27 | 48% |
-| 40 | [People's Republic of China](CN-People-s-Republic-of-China.md) | 258 | 124 | 48% |
-| 41 | [Cameroon](CM-Cameroon.md) | 23 | 11 | 48% |
-| 42 | [Zimbabwe](ZW-Zimbabwe.md) | 23 | 11 | 48% |
-| 43 | [Pakistan](PK-Pakistan.md) | 55 | 26 | 47% |
-| 44 | [Bolivia](BO-Bolivia.md) | 34 | 16 | 47% |
-| 45 | [Guatemala](GT-Guatemala.md) | 28 | 13 | 46% |
-| 46 | [Philippines](PH-Philippines.md) | 59 | 27 | 46% |
-| 47 | [Switzerland](CH-Switzerland.md) | 90 | 41 | 46% |
-| 48 | [France](FR-France.md) | 364 | 164 | 45% |
-| 49 | [Denmark](DK-Denmark.md) | 60 | 27 | 45% |
-| 50 | [Tanzania](TZ-Tanzania.md) | 40 | 18 | 45% |
-| 51 | [Armenia](AM-Armenia.md) | 29 | 13 | 45% |
-| 52 | [Mexico](MX-Mexico.md) | 132 | 59 | 45% |
-| 53 | [Georgia](GE-Georgia.md) | 47 | 21 | 45% |
-| 54 | [Argentina](AR-Argentina.md) | 74 | 33 | 45% |
-| 55 | [Iran](IR-Iran.md) | 81 | 36 | 44% |
-| 56 | [Romania](RO-Romania.md) | 52 | 23 | 44% |
-| 57 | [Ireland](IE-Ireland.md) | 43 | 19 | 44% |
-| 58 | [Venezuela](VE-Venezuela.md) | 34 | 15 | 44% |
-| 59 | [Mongolia](MN-Mongolia.md) | 25 | 11 | 44% |
-| 60 | [Thailand](TH-Thailand.md) | 82 | 36 | 44% |
-| 61 | [Portugal](PT-Portugal.md) | 73 | 32 | 44% |
-| 62 | [South Korea](KR-South-Korea.md) | 73 | 32 | 44% |
-| 63 | [Iceland](IS-Iceland.md) | 64 | 28 | 44% |
-| 64 | [Kazakhstan](KZ-Kazakhstan.md) | 30 | 13 | 43% |
-| 65 | [Norway](NO-Norway.md) | 100 | 43 | 43% |
-| 66 | [Zambia](ZM-Zambia.md) | 28 | 12 | 43% |
-| 67 | [Israel](IL-Israel.md) | 59 | 25 | 42% |
-| 68 | [Nigeria](NG-Nigeria.md) | 31 | 13 | 42% |
-| 69 | [Turkey](TR-Turkey.md) | 149 | 62 | 42% |
-| 70 | [Bulgaria](BG-Bulgaria.md) | 53 | 22 | 42% |
-| 71 | [Austria](AT-Austria.md) | 92 | 38 | 41% |
-| 72 | [Costa Rica](CR-Costa-Rica.md) | 34 | 14 | 41% |
-| 73 | [Malaysia](MY-Malaysia.md) | 49 | 20 | 41% |
-| 74 | [Estonia](EE-Estonia.md) | 35 | 14 | 40% |
-| 75 | [North Macedonia](MK-North-Macedonia.md) | 30 | 12 | 40% |
-| 76 | [Uganda](UG-Uganda.md) | 25 | 10 | 40% |
-| 77 | [Italy](IT-Italy.md) | 320 | 126 | 39% |
-| 78 | [Latvia](LV-Latvia.md) | 28 | 11 | 39% |
-| 79 | [Bangladesh](BD-Bangladesh.md) | 23 | 9 | 39% |
-| 80 | [India](IN-India.md) | 254 | 99 | 39% |
-| 81 | [Kenya](KE-Kenya.md) | 49 | 19 | 39% |
-| 82 | [Indonesia](ID-Indonesia.md) | 79 | 30 | 38% |
-| 83 | [Singapore](SG-Singapore.md) | 24 | 9 | 38% |
-| 84 | [South Africa](ZA-South-Africa.md) | 76 | 28 | 37% |
-| 85 | [Colombia](CO-Colombia.md) | 57 | 21 | 37% |
-| 86 | [Germany](DE-Germany.md) | 262 | 96 | 37% |
-| 87 | [Poland](PL-Poland.md) | 82 | 30 | 37% |
-| 88 | [Greece](GR-Greece.md) | 140 | 51 | 36% |
-| 89 | [Japan](JP-Japan.md) | 196 | 70 | 36% |
-| 90 | [Spain](ES-Spain.md) | 247 | 87 | 35% |
-| 91 | [Brazil](BR-Brazil.md) | 181 | 61 | 34% |
-| 92 | [United States](US-United-States.md) | 1002 | 334 | 33% |
-| 93 | [Belize](BZ-Belize.md) | 21 | 7 | 33% |
-| 94 | [Slovakia](SK-Slovakia.md) | 49 | 16 | 33% |
-| 95 | [Finland](FI-Finland.md) | 68 | 22 | 32% |
-| 96 | [Bosnia and Herzegovina](BA-Bosnia-and-Herzegovina.md) | 25 | 8 | 32% |
-| 97 | [Serbia](RS-Serbia.md) | 36 | 11 | 31% |
-| 98 | [Senegal](SN-Senegal.md) | 20 | 6 | 30% |
-| 99 | [Chile](CL-Chile.md) | 81 | 24 | 30% |
-| 100 | [Kingdom of the Netherlands](NL-Kingdom-of-the-Netherlands.md) | 73 | 21 | 29% |
-| 101 | [Panama](PA-Panama.md) | 21 | 6 | 29% |
-| 102 | [Russia](RU-Russia.md) | 222 | 63 | 28% |
-| 103 | [Belgium](BE-Belgium.md) | 58 | 16 | 28% |
-| 104 | [Canada](CA-Canada.md) | 287 | 78 | 27% |
-| 105 | [Sweden](SE-Sweden.md) | 68 | 17 | 25% |
-| 106 | [Australia](AU-Australia.md) | 236 | 56 | 24% |
+| 2 | [Cambodia](KH-Cambodia.md) | 32 | 25 | 78% |
+| 3 | [Namibia](NA-Namibia.md) | 20 | 15 | 75% |
+| 4 | [Palestine](PS-Palestine.md) | 35 | 26 | 74% |
+| 5 | [Iraq](IQ-Iraq.md) | 29 | 21 | 72% |
+| 6 | [Lebanon](LB-Lebanon.md) | 20 | 14 | 70% |
+| 7 | [Egypt](EG-Egypt.md) | 86 | 58 | 67% |
+| 8 | [Myanmar](MM-Myanmar.md) | 24 | 16 | 67% |
+| 9 | [Cameroon](CM-Cameroon.md) | 23 | 15 | 65% |
+| 10 | [United Arab Emirates](AE-United-Arab-Emirates.md) | 23 | 15 | 65% |
+| 11 | [Nepal](NP-Nepal.md) | 40 | 26 | 65% |
+| 12 | [Malta](MT-Malta.md) | 20 | 13 | 65% |
+| 13 | [Jordan](JO-Jordan.md) | 25 | 16 | 64% |
+| 14 | [Madagascar](MG-Madagascar.md) | 25 | 16 | 64% |
+| 15 | [Montenegro](ME-Montenegro.md) | 27 | 17 | 63% |
+| 16 | [Peru](PE-Peru.md) | 48 | 30 | 62% |
+| 17 | [Uzbekistan](UZ-Uzbekistan.md) | 29 | 18 | 62% |
+| 18 | [New Zealand](NZ-New-Zealand.md) | 76 | 47 | 62% |
+| 19 | [Cuba](CU-Cuba.md) | 34 | 21 | 62% |
+| 20 | [Morocco](MA-Morocco.md) | 39 | 24 | 62% |
+| 21 | [Ecuador](EC-Ecuador.md) | 31 | 19 | 61% |
+| 22 | [Tunisia](TN-Tunisia.md) | 36 | 22 | 61% |
+| 23 | [Zimbabwe](ZW-Zimbabwe.md) | 23 | 14 | 61% |
+| 24 | [Ukraine](UA-Ukraine.md) | 125 | 76 | 61% |
+| 25 | [Ethiopia](ET-Ethiopia.md) | 43 | 26 | 60% |
+| 26 | [Belarus](BY-Belarus.md) | 20 | 12 | 60% |
+| 27 | [Singapore](SG-Singapore.md) | 24 | 14 | 58% |
+| 28 | [Azerbaijan](AZ-Azerbaijan.md) | 31 | 18 | 58% |
+| 29 | [Slovenia](SI-Slovenia.md) | 50 | 28 | 56% |
+| 30 | [Dominican Republic](DO-Dominican-Republic.md) | 20 | 11 | 55% |
+| 31 | [Albania](AL-Albania.md) | 31 | 17 | 55% |
+| 32 | [Lithuania](LT-Lithuania.md) | 31 | 17 | 55% |
+| 33 | [Taiwan](TW-Taiwan.md) | 31 | 17 | 55% |
+| 34 | [Switzerland](CH-Switzerland.md) | 90 | 49 | 54% |
+| 35 | [Democratic Republic of the Congo](CD-Democratic-Republic-of-the-Congo.md) | 24 | 13 | 54% |
+| 36 | [Syria](SY-Syria.md) | 26 | 14 | 54% |
+| 37 | [Ireland](IE-Ireland.md) | 43 | 23 | 53% |
+| 38 | [Iceland](IS-Iceland.md) | 64 | 34 | 53% |
+| 39 | [United Kingdom](GB-United-Kingdom.md) | 317 | 168 | 53% |
+| 40 | [Bolivia](BO-Bolivia.md) | 34 | 18 | 53% |
+| 41 | [Czech Republic](CZ-Czech-Republic.md) | 74 | 39 | 53% |
+| 42 | [Hungary](HU-Hungary.md) | 57 | 30 | 53% |
+| 43 | [Croatia](HR-Croatia.md) | 59 | 31 | 53% |
+| 44 | [Argentina](AR-Argentina.md) | 74 | 38 | 51% |
+| 45 | [Saudi Arabia](SA-Saudi-Arabia.md) | 39 | 20 | 51% |
+| 46 | [Philippines](PH-Philippines.md) | 59 | 30 | 51% |
+| 47 | [South Korea](KR-South-Korea.md) | 73 | 37 | 51% |
+| 48 | [People's Republic of China](CN-People-s-Republic-of-China.md) | 258 | 129 | 50% |
+| 49 | [Vietnam](VN-Vietnam.md) | 56 | 28 | 50% |
+| 50 | [Romania](RO-Romania.md) | 52 | 26 | 50% |
+| 51 | [Georgia](GE-Georgia.md) | 48 | 24 | 50% |
+| 52 | [Tanzania](TZ-Tanzania.md) | 40 | 20 | 50% |
+| 53 | [Guatemala](GT-Guatemala.md) | 28 | 14 | 50% |
+| 54 | [France](FR-France.md) | 364 | 181 | 50% |
+| 55 | [Portugal](PT-Portugal.md) | 73 | 36 | 49% |
+| 56 | [Mexico](MX-Mexico.md) | 132 | 65 | 49% |
+| 57 | [Pakistan](PK-Pakistan.md) | 55 | 27 | 49% |
+| 58 | [Norway](NO-Norway.md) | 100 | 49 | 49% |
+| 59 | [Sri Lanka](LK-Sri-Lanka.md) | 45 | 22 | 49% |
+| 60 | [Mongolia](MN-Mongolia.md) | 25 | 12 | 48% |
+| 61 | [Uganda](UG-Uganda.md) | 25 | 12 | 48% |
+| 62 | [Thailand](TH-Thailand.md) | 82 | 39 | 48% |
+| 63 | [Austria](AT-Austria.md) | 92 | 43 | 47% |
+| 64 | [Denmark](DK-Denmark.md) | 60 | 28 | 47% |
+| 65 | [Kazakhstan](KZ-Kazakhstan.md) | 30 | 14 | 47% |
+| 66 | [Zambia](ZM-Zambia.md) | 28 | 13 | 46% |
+| 67 | [Estonia](EE-Estonia.md) | 35 | 16 | 46% |
+| 68 | [Bulgaria](BG-Bulgaria.md) | 53 | 24 | 45% |
+| 69 | [Armenia](AM-Armenia.md) | 29 | 13 | 45% |
+| 70 | [South Africa](ZA-South-Africa.md) | 76 | 34 | 45% |
+| 71 | [Iran](IR-Iran.md) | 81 | 36 | 44% |
+| 72 | [Turkey](TR-Turkey.md) | 149 | 66 | 44% |
+| 73 | [Costa Rica](CR-Costa-Rica.md) | 34 | 15 | 44% |
+| 74 | [Venezuela](VE-Venezuela.md) | 34 | 15 | 44% |
+| 75 | [Colombia](CO-Colombia.md) | 57 | 25 | 44% |
+| 76 | [India](IN-India.md) | 254 | 111 | 44% |
+| 77 | [North Macedonia](MK-North-Macedonia.md) | 30 | 13 | 43% |
+| 78 | [Kenya](KE-Kenya.md) | 49 | 21 | 43% |
+| 79 | [Malaysia](MY-Malaysia.md) | 49 | 21 | 43% |
+| 80 | [Italy](IT-Italy.md) | 320 | 137 | 43% |
+| 81 | [Israel](IL-Israel.md) | 59 | 25 | 42% |
+| 82 | [Nigeria](NG-Nigeria.md) | 31 | 13 | 42% |
+| 83 | [Senegal](SN-Senegal.md) | 20 | 8 | 40% |
+| 84 | [Chile](CL-Chile.md) | 81 | 32 | 40% |
+| 85 | [Latvia](LV-Latvia.md) | 28 | 11 | 39% |
+| 86 | [Indonesia](ID-Indonesia.md) | 79 | 31 | 39% |
+| 87 | [Bangladesh](BD-Bangladesh.md) | 23 | 9 | 39% |
+| 88 | [Greece](GR-Greece.md) | 140 | 54 | 39% |
+| 89 | [Spain](ES-Spain.md) | 247 | 95 | 38% |
+| 90 | [Japan](JP-Japan.md) | 196 | 75 | 38% |
+| 91 | [Belize](BZ-Belize.md) | 21 | 8 | 38% |
+| 92 | [Panama](PA-Panama.md) | 21 | 8 | 38% |
+| 93 | [Poland](PL-Poland.md) | 82 | 31 | 38% |
+| 94 | [Germany](DE-Germany.md) | 262 | 99 | 38% |
+| 95 | [Bosnia and Herzegovina](BA-Bosnia-and-Herzegovina.md) | 25 | 9 | 36% |
+| 96 | [Brazil](BR-Brazil.md) | 181 | 64 | 35% |
+| 97 | [Finland](FI-Finland.md) | 68 | 24 | 35% |
+| 98 | [Slovakia](SK-Slovakia.md) | 49 | 17 | 35% |
+| 99 | [United States](US-United-States.md) | 1002 | 344 | 34% |
+| 100 | [Russia](RU-Russia.md) | 221 | 70 | 32% |
+| 101 | [Canada](CA-Canada.md) | 287 | 88 | 31% |
+| 102 | [Serbia](RS-Serbia.md) | 36 | 11 | 31% |
+| 103 | [Kingdom of the Netherlands](NL-Kingdom-of-the-Netherlands.md) | 73 | 22 | 30% |
+| 104 | [Belgium](BE-Belgium.md) | 58 | 17 | 29% |
+| 105 | [Sweden](SE-Sweden.md) | 68 | 19 | 28% |
+| 106 | [Australia](AU-Australia.md) | 236 | 65 | 28% |

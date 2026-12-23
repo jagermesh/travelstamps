@@ -6,6 +6,7 @@ import re
 import sys
 
 import build_catalog as bc
+import catalog_io
 
 CACHE = bc.CACHE / "facts"
 OUT = bc.ROOT / "support" / "facts-probe.md"
@@ -107,7 +108,7 @@ def conv(v, kind):
 
 
 def main():
-    cat = {p["id"][3:]: p for p in json.load(open(bc.ROOT / "Roampass/Resources/catalog.json"))["places"] if p["id"].startswith("wd:")}
+    cat = {p["id"][3:]: p for p in catalog_io.load_places() if p["id"].startswith("wd:")}
     labels = json.load(open(CACHE / "labels.json"))
     facts = {}
     for f in sorted(CACHE.glob("entities-*.json")):

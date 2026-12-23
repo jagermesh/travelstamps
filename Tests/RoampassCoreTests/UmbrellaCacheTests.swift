@@ -186,7 +186,7 @@ struct UmbrellaCacheTests {
         #expect(c.groups(in: .home, homeCountry: "IT", featuredOnly: true, visitedIDs: ["wd:part1"]).isEmpty)
     }
 
-    @Test func aNonFeaturedUmbrellaIsListedWhenVisitedButIsNotFeaturedOrProgress() throws {
+    @Test func aNonFeaturedUmbrellaIsListedWhenVisitedIsNotFeaturedButCountsInProgress() throws {
         let c = try U.catalog([U.row("wd:um", "Alpha Quiet Umbrella", ["IT"], pop: 9, umbrella: "true", interests: [], featured: false),
                                U.row("wd:n", "Alpha Normal", ["DE"], pop: 5, interests: [])])
         let seen: Set<String> = ["wd:um"]
@@ -195,7 +195,7 @@ struct UmbrellaCacheTests {
         #expect(c.places(in: .home, homeCountry: "IT", kind: nil, query: "").isEmpty, "unvisited: hidden")
         #expect(c.featuredCount(in: .home, homeCountry: "IT", kind: .landmark, visitedIDs: seen) == 0)
         let s = Progress.summary(catalog: c, visits: [U.visit("wd:um")], scope: .home, homeCountry: "IT")
-        #expect(s.visited == 0 && s.total == 0 && s.extraVisited == 1, "an extra visit, like any non-featured place")
+        #expect(s.visited == 1 && s.total == 1 && s.extraVisited == 0, "a visited non-featured place counts on both sides")
     }
 
     @Test func aCountryOnlyUmbrellaFollowsBothRules() throws {

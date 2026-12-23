@@ -50,7 +50,7 @@ enum Interest: String, CaseIterable, Codable, Sendable {
 
 extension Place {
     /// national -> nationalParks, regional -> stateAndRegionalParks, protected -> natureReserves. Landmarks by exact
-    /// (case-sensitive) subtype: historic_town, archaeological_site, castle, temple, mosque,
+    /// (case-sensitive) subtype: historic_town, archaeological_site, historical_park, historical_monument, castle, temple, mosque,
     /// cathedral, basilica, gate -> historicSites; anything else (incl. a leftover world_heritage, cultural_landscape,
     /// industrial_heritage) -> landmarks. UNESCO World Heritage is the `unesco` interest, not a base group.
     var group: PlaceGroup {
@@ -99,7 +99,7 @@ extension Place {
         case .protected: return .natureReserves
         case .landmark:
             switch subtype {
-            case "historic_town", "archaeological_site", "castle", "temple", "mosque", "cathedral", "basilica", "gate": return .historicSites
+            case "historic_town", "archaeological_site", "historical_park", "historical_monument", "castle", "temple", "mosque", "cathedral", "basilica", "gate": return .historicSites
             default: return .landmarks
             }
         }
@@ -134,8 +134,6 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
     let city: String?
     /// Region name -> uppercased ISO country code (JSON `regionCountries`); empty when absent, partial or malformed.
     let regionCountries: [String: String]
-    /// The old featured flag (JSON `feat`; absent = true). Kept for reference and legacy catalogs.
-    let oldFeatured: Bool
     /// The AI featured flag (JSON `ai_featured`) when the catalog has a valid one.
     let aiFeatured: Bool?
     /// The AI rating (`ai_rating`), nil when absent or not a number.
@@ -144,9 +142,10 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
     let aiConfidence: Double?
     /// The AI asks for a human review (`ai_review` is true); false when absent or malformed.
     let needsReview: Bool
-    /// The single flag every screen uses: shown in browse lists and counted in progress totals. It is the AI flag
-    /// (`ai_featured`) when the catalog has one, else the old `feat` (absent = true). Visits never depend on it.
-    var isFeatured: Bool { aiFeatured ?? oldFeatured }
+    /// The single flag every screen uses: shown in browse lists and counted in progress totals. It is exactly `rps_featured`
+    /// (database column / JSON key; absent = true for legacy fixtures): the build sets it when the place's best RPS over the four
+    /// contexts is >= `RPS_PROGRESS_THRESHOLD` (7.0, `Scripts/catalog_db.py`). The AI fields never decide it. Visits never depend on it.
+    let isFeatured: Bool
     /// Popularity score from the catalog (`pop`); 0 when absent.
     let popularity: Int
     /// Optional catalog flag `countryOnly` (absent or malformed = false): the place is listed only in its own country's scope.
@@ -200,14 +199,14 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         self.region = region
         self.regions = regions
         self.regionCountries = regionCountries.mapValues { $0.uppercased() }
-        self.oldFeatured = isFeatured
+        self.isFeatured = isFeatured
         self.popularity = popularity
         self.interests = Place.canonical(interests + (interest.map { [$0] } ?? []))
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, name, countryCodes, kind, subtype, biome, latitude, longitude, retired, region, regions, regionCountries, city
-        case oldFeatured = "feat"
+        case isFeatured = "rps_featured"
         case aiFeatured = "ai_featured", aiRating = "ai_rating", aiConfidence = "ai_confidence", needsReview = "ai_review"
         case interest, interests, countryOnly, umbrella, films, filmYears
         case opinions = "ai"
@@ -231,7 +230,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         city = Place.cleanCity((try? c.decodeIfPresent(String.self, forKey: .city)) ?? nil)
         regionCountries = (((try? c.decodeIfPresent([String: String].self, forKey: .regionCountries)) ?? nil) ?? [:])
             .mapValues { $0.uppercased() }
-        oldFeatured = try c.decodeIfPresent(Bool.self, forKey: .oldFeatured) ?? true
+        isFeatured = ((try? c.decodeIfPresent(Bool.self, forKey: .isFeatured)) ?? nil) ?? true
         aiFeatured = ((try? c.decodeIfPresent(Bool.self, forKey: .aiFeatured)) ?? nil)
         aiRating = ((try? c.decodeIfPresent(Double.self, forKey: .aiRating)) ?? nil)
         aiConfidence = ((try? c.decodeIfPresent(Double.self, forKey: .aiConfidence)) ?? nil).flatMap { (0...1).contains($0) ? $0 : nil }
@@ -308,7 +307,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         try c.encodeIfPresent(city, forKey: .city)
         if !regionCountries.isEmpty { try c.encode(regionCountries, forKey: .regionCountries) }
         try c.encode(popularity, forKey: .popularity)
-        if !oldFeatured { try c.encode(false, forKey: .oldFeatured) }
+        if !isFeatured { try c.encode(false, forKey: .isFeatured) }
         try c.encodeIfPresent(aiFeatured, forKey: .aiFeatured)
         try c.encodeIfPresent(aiRating, forKey: .aiRating)
         try c.encodeIfPresent(aiConfidence, forKey: .aiConfidence)

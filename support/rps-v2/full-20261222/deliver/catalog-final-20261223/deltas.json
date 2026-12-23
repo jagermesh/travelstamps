@@ -1,0 +1,376 @@
+[
+  {
+    "id": "wd:Q185672",
+    "action": "change",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "city",
+        "proposed_present": true,
+        "proposed": "historic_town"
+      },
+      "interests": {
+        "before_present": true,
+        "before": [
+          "regionalCities"
+        ],
+        "proposed_present": false,
+        "proposed": null
+      }
+    }
+  },
+  {
+    "id": "wd:Q207680",
+    "action": "change",
+    "delta": {
+      "countryCodes": {
+        "before_present": true,
+        "before": [
+          "RU"
+        ],
+        "proposed_present": true,
+        "proposed": [
+          "GE"
+        ]
+      },
+      "region": {
+        "before_present": true,
+        "before": "North Ossetia–Alania",
+        "proposed_present": true,
+        "proposed": "Mtskheta-Mtianeti"
+      },
+      "regions": {
+        "before_present": true,
+        "before": [
+          "North Ossetia–Alania",
+          "Mtskheta-Mtianeti"
+        ],
+        "proposed_present": true,
+        "proposed": [
+          "Mtskheta-Mtianeti"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wd:Q216993",
+    "action": "change",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "city",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "interests": {
+        "before_present": true,
+        "before": [
+          "regionalCities"
+        ],
+        "proposed_present": false,
+        "proposed": null
+      }
+    }
+  },
+  {
+    "id": "wd:Q527809",
+    "action": "change",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "city",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "interests": {
+        "before_present": true,
+        "before": [
+          "regionalCities"
+        ],
+        "proposed_present": false,
+        "proposed": null
+      }
+    }
+  },
+  {
+    "id": "wd:Q654866",
+    "action": "change",
+    "delta": {
+      "kind": {
+        "before_present": true,
+        "before": "national",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "before_present": true,
+        "before": "national_park",
+        "proposed_present": true,
+        "proposed": "temple"
+      }
+    }
+  },
+  {
+    "id": "wd:Q658437",
+    "action": "change",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "city",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "interests": {
+        "before_present": true,
+        "before": [
+          "regionalCities"
+        ],
+        "proposed_present": false,
+        "proposed": null
+      }
+    }
+  },
+  {
+    "id": "wd:Q753162",
+    "action": "change",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "cathedral",
+        "proposed_present": true,
+        "proposed": "world_heritage"
+      }
+    }
+  },
+  {
+    "id": "wd:Q1340624",
+    "action": "change",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "archaeological_site",
+        "proposed_present": true,
+        "proposed": "mountain"
+      },
+      "biome": {
+        "before_present": true,
+        "before": "historic",
+        "proposed_present": true,
+        "proposed": "volcano"
+      },
+      "interests": {
+        "before_present": false,
+        "before": null,
+        "proposed_present": true,
+        "proposed": [
+          "mountains"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wd:Q1430185",
+    "action": "keep",
+    "delta": {}
+  },
+  {
+    "id": "wd:Q1516096",
+    "action": "change",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "ski_resort",
+        "proposed_present": true,
+        "proposed": "mountain"
+      },
+      "interests": {
+        "before_present": true,
+        "before": [
+          "skiResorts"
+        ],
+        "proposed_present": true,
+        "proposed": [
+          "mountains"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wd:Q1626072",
+    "action": "change",
+    "delta": {
+      "kind": {
+        "before_present": true,
+        "before": "protected",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "before_present": true,
+        "before": "national_monument",
+        "proposed_present": true,
+        "proposed": "historical_park"
+      }
+    }
+  },
+  {
+    "id": "wd:Q3545006",
+    "action": "change",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "dive_site",
+        "proposed_present": true,
+        "proposed": "museum"
+      },
+      "biome": {
+        "before_present": true,
+        "before": "coast",
+        "proposed_present": true,
+        "proposed": "historic"
+      },
+      "interests": {
+        "before_present": false,
+        "before": null,
+        "proposed_present": true,
+        "proposed": [
+          "museums"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wd:Q5027451",
+    "action": "change",
+    "delta": {
+      "kind": {
+        "before_present": true,
+        "before": "protected",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "before_present": true,
+        "before": "national_monument",
+        "proposed_present": true,
+        "proposed": "historical_monument"
+      }
+    }
+  },
+  {
+    "id": "wd:Q6978237",
+    "action": "change",
+    "delta": {
+      "kind": {
+        "before_present": true,
+        "before": "protected",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "before_present": true,
+        "before": "nature_reserve",
+        "proposed_present": true,
+        "proposed": "museum"
+      },
+      "biome": {
+        "before_present": true,
+        "before": "forest",
+        "proposed_present": true,
+        "proposed": "historic"
+      },
+      "interests": {
+        "before_present": false,
+        "before": null,
+        "proposed_present": true,
+        "proposed": [
+          "museums"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wd:Q7458146",
+    "action": "change",
+    "delta": {
+      "kind": {
+        "before_present": true,
+        "before": "protected",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "before_present": true,
+        "before": "national_monument",
+        "proposed_present": true,
+        "proposed": "historical_monument"
+      }
+    }
+  },
+  {
+    "id": "wd:Q7590832",
+    "action": "change",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "historic_town",
+        "proposed_present": true,
+        "proposed": "castle"
+      }
+    }
+  },
+  {
+    "id": "wd:Q29641897",
+    "action": "change",
+    "delta": {
+      "kind": {
+        "before_present": true,
+        "before": "protected",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "before_present": true,
+        "before": "national_monument",
+        "proposed_present": true,
+        "proposed": "historical_monument"
+      }
+    }
+  },
+  {
+    "id": "wd:Q42171362",
+    "action": "change",
+    "delta": {
+      "kind": {
+        "before_present": true,
+        "before": "national",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "before_present": true,
+        "before": "national_park",
+        "proposed_present": true,
+        "proposed": "archaeological_site"
+      }
+    }
+  },
+  {
+    "id": "wd:Q73122275",
+    "action": "change",
+    "delta": {
+      "kind": {
+        "before_present": true,
+        "before": "protected",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "before_present": true,
+        "before": "national_monument",
+        "proposed_present": true,
+        "proposed": "historical_monument"
+      }
+    }
+  }
+]

@@ -1,0 +1,955 @@
+[
+ {
+  "id": "wd:Q220257",
+  "old": {
+   "name": "Krakow Zoo",
+   "countries": [
+    "PL"
+   ],
+   "groups": [
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "zoo",
+   "coordinates": [
+    50.0546,
+    19.8532
+   ],
+   "facts": {
+    "shortDescription": "zoo in Cracow/Kraków, Poland (est. 1929)",
+    "inceptionYear": 1929
+   }
+  },
+  "known": {
+   "wd.description": "zoo in Cracow/Kraków, Poland (est. 1929)",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q43501 zoo"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1929-01-01T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/PL/landmarks",
+    "Страна, тип и год основания зоопарка установлены, отсутствуют сведения о коллекции, масштабе или особенностях его исторического значения.",
+    "Не раскрыто историческое значение зоопарка для Польши."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1361793044",
+  "metadata": {
+   "qid": "Q220257",
+   "title": "Kraków Zoo",
+   "pageid": 47799085,
+   "lang": "en",
+   "revision": 1361793044,
+   "checked": "2026-12-23T05:58:02.037751+00:00",
+   "hashes": [
+    "8562b3cc55cfd49dca905470aa2c3390d70cfcfe765930f223cc951557ee8945",
+    "9f83b97ca799cc95a226a885ad93539046e8f239359f740c9b17aedf04348e51",
+    "63a59643be51e1e7ec8a20774f823524b5bd9401ae157f3bac3636987a9d6cb7"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q221189",
+  "old": {
+   "name": "Krapina",
+   "countries": [
+    "HR"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    46.1589,
+    15.8744
+   ],
+   "facts": {
+    "shortDescription": "town and settlement in Krapina-Zagorje County, Croatia",
+    "areaSquareKm": 47.7,
+    "elevationMeters": 203.0
+   }
+  },
+  "known": {
+   "wd.description": "town and settlement in Krapina-Zagorje County, Croatia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q15105893 town in Croatia"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+203",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+47.7",
+       "Q712226",
+       "square kilometre"
+      ]
+     ],
+     [
+      [
+       "+2.5",
+       "Q712226",
+       "square kilometre"
+      ],
+      {
+       "P518": [
+        "Q4845841"
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/HR",
+    "Страна, площадь и высота города указаны, но отсутствуют сведения о его конкретных культурных, исторических или природных особенностях.",
+    "Не описана характерная архитектура города."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1384070835",
+  "metadata": {
+   "qid": "Q221189",
+   "title": "Krapina",
+   "pageid": 922919,
+   "lang": "en",
+   "revision": 1384070835,
+   "checked": "2026-12-23T05:58:02.038344+00:00",
+   "hashes": [
+    "7747b537d33da412dfdacbdfd0ce914132b00b350766303a14915c3dcd6093ba",
+    "5a1ca97653a20fc192f4c361318faea43725c7575374ecffecc9dd04d3a08907"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q222297",
+  "old": {
+   "name": "Museum of Natural Sciences of Belgium",
+   "countries": [
+    "BE"
+   ],
+   "groups": [
+    "landmarks",
+    "museums"
+   ],
+   "kind": "landmark",
+   "subtype": "museum",
+   "coordinates": [
+    50.8365,
+    4.3766
+   ],
+   "facts": {
+    "shortDescription": "natural history museum in Brussels, Belgium",
+    "inceptionYear": 1846,
+    "openedYear": 1846
+   }
+  },
+  "known": {
+   "wd.description": "natural history museum in Brussels, Belgium",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q1970365 natural history museum"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1846-03-31T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P1619": [
+    "date of official opening",
+    [
+     [
+      [
+       "+1846-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P1365": [
+    "replaces",
+    [
+     [
+      "Q112074724 Museum of Science and Letters"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/BE/landmarks",
+    "Страна, естественноисторический профиль и дата открытия согласованы, но отличительные экспонаты или архитектурные особенности не указаны.",
+    "Не указан отличительный экспонат музея среди достопримечательностей Бельгии."
+   ],
+   [
+    "/rps_interest/landmarks",
+    "Профиль музея и год открытия известны, но конкретные особенности для сравнения достопримечательностей отсутствуют.",
+    "Не раскрыта уникальность музейной экспозиции."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1372691566",
+  "metadata": {
+   "qid": "Q222297",
+   "title": "Museum of Natural Sciences",
+   "pageid": 1021445,
+   "lang": "en",
+   "revision": 1372691566,
+   "checked": "2026-12-23T05:58:02.038813+00:00",
+   "hashes": [
+    "07616ffdacc40a5f961e141cbf0b98665d265d6acfeee5445fb6a558cc8807c0",
+    "3c91334b19cb3eaf04b3a46f910a06ade656d310fbf99d6f76f10c5c434fb740",
+    "34f96e86c8c36196db22cf89820839f60898f53597f73afdb1f5a4108d6904b0",
+    "e5621e852d0f0b5969a0f23e2378c55f80cecedbab1613d534a0b28fd4260d8c",
+    "8817a818d8a9a24319c837706486bf35834fdcd7b324ac94159f966fae559132",
+    "c89820ba044a854e73f900d087d37c1af7edd5b9678eefc7c1b70fa8644112ba",
+    "7c047f58f373cdf1c3ac406be01b6aeebad9c9c8c3b4f06b421a9b2d5a393925"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q223499",
+  "old": {
+   "name": "Stockholm Arlanda Airport",
+   "countries": [
+    "SE"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    59.6519,
+    17.9186
+   ],
+   "facts": {
+    "shortDescription": "international airport serving Stockholm, Sweden",
+    "inceptionYear": 1959,
+    "elevationMeters": 41.8,
+    "openedYear": 1959,
+    "managedBy": "Swedavia",
+    "namedAfter": "Stockholm"
+   }
+  },
+  "known": {
+   "wd.description": "international airport serving Stockholm, Sweden",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q1248784 airport"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1959-12-14T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+137",
+       "Q3710",
+       "foot"
+      ]
+     ]
+    ]
+   ],
+   "P1619": [
+    "date of official opening",
+    [
+     [
+      [
+       "+1959-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q7617998 Stockholm Airport"
+     ],
+     [
+      "Q664946 Stockholm Skavsta Airport"
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Описаны транспортная функция, год открытия и управление аэропортом, но отсутствуют характеристики аэропорта как самостоятельной цели поездки.",
+    "Не описана выдающаяся инженерная особенность аэропорта."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392642405",
+  "metadata": {
+   "qid": "Q223499",
+   "title": "Stockholm Arlanda Airport",
+   "pageid": 164050,
+   "lang": "en",
+   "revision": 1392642405,
+   "checked": "2026-12-23T05:58:02.040824+00:00",
+   "hashes": [
+    "2834eb19f600d15843cf91e55955fe08b8258767f963aedecbf55c9634f74afd",
+    "f3916f26ea1b3e8caac791fb6eb02c136ac457363f952d3dbcf0526daa9b13c2",
+    "8bceb4f24bc4d6eb6ccfa7bee882b2fba4743962ae17d3334ff9fb2d31d8670c",
+    "46d31d83cdd92be60c2ef6bcca2d665203bbb1efd76bbda0891cfadadf97771b",
+    "49f09173d3d2a5c282adf4ba6f09d041915046f52e9a1d938b1fe632bf12c6d3",
+    "81de5d62494b98caf1a0c4389251215584a0f077ac79212d9e350ba3e6b6fb85",
+    "5d0372d54d4e57d4a56c8beeb1b322012da430e544ffbfad04bdfa6c4a2c632c",
+    "aa31b72831b4891edfa1f698459b9956ca5b4a582fa228f16131bdc15db388f6",
+    "3307d0065caaf6f435e0ff5a66489e960fd7b6a96eed9bdc6768337b89e0e8be",
+    "ab59245f05a86f2811e23ff3a53ee7475baf0336e7a081d1b711b95b7f44c771"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q225376",
+  "old": {
+   "name": "Ibri",
+   "countries": [
+    "OM"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    23.2364,
+    56.5044
+   ],
+   "facts": {
+    "shortDescription": "city in Oman",
+    "elevationMeters": 200.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Oman",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q486972 human settlement"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+200",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/OM/regionalCities",
+    "Страна и тип города согласованы, одной высоты недостаточно для содержательного сравнения городского масштаба, исторического или культурного контекста.",
+    "Не раскрыта характерная для региона городская архитектура."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392800551",
+  "metadata": {
+   "qid": "Q225376",
+   "title": "Ibri",
+   "pageid": 4186191,
+   "lang": "en",
+   "revision": 1392800551,
+   "checked": "2026-12-23T05:58:02.041274+00:00",
+   "hashes": [
+    "76c6f423fb8bc5860fe23f9bc38f377072697c0207fac6e15fe721906cb4b81f"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q226035",
+  "old": {
+   "name": "Tacoma Narrows Bridge (2007)",
+   "countries": [
+    "US"
+   ],
+   "groups": [
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "bridge",
+   "coordinates": [
+    47.2681,
+    -122.5506
+   ],
+   "facts": {
+    "shortDescription": "suspension bridge that span the Tacoma Narrows strait of Puget Sound in Pierce County, Washington",
+    "inceptionYear": 2007,
+    "openedYear": 2007,
+    "heightMeters": 57.0,
+    "lengthMeters": 1646
+   }
+  },
+  "known": {
+   "wd.description": "suspension bridge that span the Tacoma Narrows strait of Puget Sound in Pierce County, Washington",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q12570 suspension bridge"
+     ],
+     [
+      "Q7814330 toll bridge"
+     ]
+    ]
+   ],
+   "P1619": [
+    "date of official opening",
+    [
+     [
+      [
+       "+2007-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+2007-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P2043": [
+    "length",
+    [
+     [
+      [
+       "+1646",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2048": [
+    "height",
+    [
+     [
+      [
+       "+57",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q16985269 Tacoma Narrows Bridge"
+     ],
+     [
+      "Q7674000 Tacoma Narrows Bridge"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Конструкция и размеры моста описаны, но отсутствуют характеристики его роли как самостоятельной цели поездки.",
+    "Не описано оригинальное инженерное решение моста."
+   ],
+   [
+    "/rps_country/US",
+    "Американский контекст и длина моста установлены, но самостоятельная туристическая значимость сооружения недостаточно раскрыта.",
+    "Не установлена роль именно моста 2007 года в истории мостостроения США."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392203084",
+  "metadata": {
+   "qid": "Q226035",
+   "title": "Tacoma Narrows Bridge",
+   "pageid": 73316,
+   "lang": "en",
+   "revision": 1392203084,
+   "checked": "2026-12-23T05:58:02.041831+00:00",
+   "hashes": [
+    "4bc19e53591fd7db0ee059cf4880705a9307a525f75ea20b32bfe94125be2ba3",
+    "7e74ad5a55fad4544c1f65d4c14712a3b66d96326d7d4b72c8518d418ebec8e4",
+    "d8d672f97c018ac80e5e50bb38d385824e7632329bda74357c29db02e06827b6",
+    "b126bf3fc87be0aca36babc0fe3d1176d0d5f7e29fc3daf1e004c5498ee449cf",
+    "63ae0f182eba942d9527c386b27b98fe61e653a91b7987ea59b4884d11727b39",
+    "5be7fbec8abd3b44a1f41d0eaae9eb8a6fce728d3d7d552287562d6cd95f1d2b",
+    "be651d5a8e97690fbb1fafd9b89ea7bb5458b27b1d24a449c67ca762317ac1df",
+    "788994122115933a74104a1a172bb629902cdae1c99a2bd45e49330550e5e914",
+    "b52cebf552553f57ab15ccb01c0e5a299ec6724ee9d72e4a02447328216390ac",
+    "7b5163bb4c71aab965f116b234ea274e9ac6cf0476bb7bc50efe2765816a9a5a",
+    "b4ad08a4fbd27b6302fa30cacd83619c89990c7d3594e1fc21256a92f161e904",
+    "c69687c6a64974c924c3b2c832faef6e659c3dc80faf9ffd8336dbe82a823047",
+    "bda2c16ca177986cd18873e8926b22990d715d59c930e2ea35c8611eaf44ffd1",
+    "4d3594ea00e608248a350596873dcc2b0d76669f36bee19d337c2325dee7cb8d",
+    "81e51049c5f915347971bf64ffe9da1402d6edaf54eba05eab57b656711a9080",
+    "7712842b6d16bb74b3e49fae9af829ead0f62304940943d070e1fbc09a7675a2",
+    "55e5f52c1af420fae98f82b5514b47d9ccd28f6c4c7fe7efb15071ac1de25c93"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q227190",
+  "old": {
+   "name": "Zrće",
+   "countries": [
+    "HR"
+   ],
+   "groups": [
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "beach",
+   "coordinates": [
+    44.5387,
+    14.915
+   ],
+   "facts": {
+    "shortDescription": "beach in Croatia"
+   }
+  },
+  "known": {
+   "wd.description": "beach in Croatia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q40080 beach"
+     ]
+    ]
+   ],
+   "P706": [
+    "located in/on physical feature",
+    [
+     [
+      "Q209784 Pag"
+     ]
+    ]
+   ],
+   "P206": [
+    "located in or next to body of water",
+    [
+     [
+      "Q13924 Adriatic Sea"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/HR/landmarks",
+    "Тип пляжа и страна согласованы, но отсутствуют конкретные природные или рекреационные характеристики для сравнения достопримечательностей Хорватии.",
+    "Не указана природная особенность, отличающая пляж от других достопримечательностей Хорватии."
+   ],
+   [
+    "/rps_interest/landmarks",
+    "Указан пляжный тип объекта, но отсутствуют конкретные особенности его ландшафта, размеров или рекреационной специализации.",
+    "Не описана характерная особенность берегового ландшафта пляжа."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1304042672",
+  "metadata": {
+   "qid": "Q227190",
+   "title": "Zrće",
+   "pageid": 18192291,
+   "lang": "en",
+   "revision": 1304042672,
+   "checked": "2026-12-23T05:58:02.042554+00:00",
+   "hashes": [
+    "db35848525e88e8376d51e1b12bc9d470d874e777ecb99f4369dc6a3a4d9e2f2",
+    "2fb6ec52946b509f7994fad71033ffae9942ca60057dc965f7abb4743acb6bc3",
+    "4af269fea928983f50cb0ee8145eb88bdf7b0a9d6e69570a3e97c187fb7661b2",
+    "fb6c7f52196ef5e1385a29a32a75f8c409e6c334bc0d76fb11cb3225621f242a",
+    "425b750695fbf3071264db986b765ede21d86cd9ab765cab5aa3195ad43bbd7d",
+    "2ecc2ab26a9076b9ad2eaf527f6945a2c5bd9664ba75ec28a68567e35ddee61a",
+    "3f7810c23a137336c3139c7857f66868c03a23b5a29e75985af071bfb7048767"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q228811",
+  "old": {
+   "name": "Lankaran",
+   "countries": [
+    "AZ"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    38.7536,
+    48.8511
+   ],
+   "facts": {
+    "shortDescription": "city in Azerbaijan",
+    "areaSquareKm": 70.0,
+    "elevationMeters": 76.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Azerbaijan",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q56557664 şəhər"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+76",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+70",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q269986 Lankaran District"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Площадь характеризует масштаб города, но отсутствуют сведения о самостоятельной туристической привлекательности.",
+    "Не названа конкретная городская достопримечательность самостоятельного значения."
+   ],
+   [
+    "/rps_country/AZ",
+    "Страна подтверждена, но конкретные достопримечательности города не описаны.",
+    "Не описана архитектурная особенность города, выделяющая его в Азербайджане."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1376597575",
+  "metadata": {
+   "qid": "Q228811",
+   "title": "Lankaran",
+   "pageid": 2621236,
+   "lang": "en",
+   "revision": 1376597575,
+   "checked": "2026-12-23T05:58:02.042967+00:00",
+   "hashes": [
+    "823a8bb80ddfd913eb61faddbc70a4f9e6ca57ea7f566ce148a57c6d0e583735",
+    "7910bcedc0dda6e276d36fcc9e047c007660455bd7d04ea8ed80781ace7ae997",
+    "c1df8280727ceccf1bc3d7c308644869e09becac828344b153482a04728b7a0a",
+    "64a2a7e2b1a06d0345c8767a2d24f08d615a56feda9b4eacfcf38e66f4f79093"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q240694",
+  "old": {
+   "name": "Phuket International Airport",
+   "countries": [
+    "TH"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    8.1133,
+    98.3169
+   ],
+   "facts": {
+    "shortDescription": "airport",
+    "elevationMeters": 11.6,
+    "managedBy": "Airports of Thailand",
+    "namedAfter": "Phuket"
+   }
+  },
+  "known": {
+   "wd.description": "airport",
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+38",
+       "Q3710",
+       "foot"
+      ]
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q1248784 airport"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/TH/airports",
+    "Указаны страна, тип объекта, управляющая организация и высота расположения, но отсутствуют характеристики аэропортовой инфраструктуры.",
+    "Не описана отличительная инженерная особенность аэропортовой инфраструктуры."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392442031",
+  "metadata": {
+   "qid": "Q240694",
+   "title": "Phuket International Airport",
+   "pageid": 266302,
+   "lang": "en",
+   "revision": 1392442031,
+   "checked": "2026-12-23T05:58:02.043894+00:00",
+   "hashes": [
+    "7577b3ee37329594c749c7d0691b34215e7d44e755b7615741dd7105f064ece7",
+    "19b5c7be78a1555b60ddc9c418dbb691a26b3d812e436654cf5ed5bee1227dd7",
+    "d1e91d04396a2be225ab0ada094a811f64f4578d4eac703be66a69bb92fe352d",
+    "eb39a5e2f09bddd2581c11b4d2055f554d9515a4b2a64d206def2dffca233ac1",
+    "15695950a16cdc2042aa3e2f6ce32b3bee0ba1fcb98128f5a8158d207eaf65ef"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q240719",
+  "old": {
+   "name": "Qeshm Island",
+   "countries": [
+    "IR"
+   ],
+   "groups": [
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "landmark",
+   "coordinates": [
+    26.77,
+    55.77
+   ],
+   "facts": {
+    "shortDescription": "island in Qeshm County, Iran",
+    "areaSquareKm": 1445.0
+   }
+  },
+  "known": {
+   "wd.description": "island in Qeshm County, Iran",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q23442 island"
+     ]
+    ]
+   ],
+   "P206": [
+    "located in or next to body of water",
+    [
+     [
+      "Q34675 Persian Gulf"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+1445",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P2049": [
+    "width",
+    [
+     [
+      [
+       "+40",
+       "Q828224",
+       "kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P2043": [
+    "length",
+    [
+     [
+      [
+       "+136",
+       "Q828224",
+       "kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P1435": [
+    "heritage designation",
+    [
+     [
+      "Q1459900 Tentative World Heritage Site",
+      {
+       "P580": [
+        [
+         "+2007-08-09T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q888344 Qeshm"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Указаны островное положение и площадь, но отсутствуют конкретные природные или культурные особенности, значимые для самостоятельной поездки.",
+    "Не названа конкретная природная особенность, определяющая самостоятельный интерес острова."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392517351",
+  "metadata": {
+   "qid": "Q240719",
+   "title": "Qeshm Island",
+   "pageid": 2252168,
+   "lang": "en",
+   "revision": 1392517351,
+   "checked": "2026-12-23T05:58:02.044302+00:00",
+   "hashes": [
+    "882c6693b41f0de879990105343c50ea6a3e9b7d56f166afe3b5875ca2651d67",
+    "84ca71c177af0b49e13f6810d0976eebbee01064335e1b01bb1e301f72be39f2",
+    "2b63af0b70408224e00f0d6023692c18d273973bf5d02459efe160aa43ddd8f0",
+    "a207230e930e3f16b1216216e494c0d53eb4e3b9c1e01bff5ee2cbbe4331ba74",
+    "48cab394fb1f564b686d407b3fd858374a964514045e7db798b7f7174596acc1"
+   ]
+  }
+ }
+]

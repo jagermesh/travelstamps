@@ -118,7 +118,7 @@ struct PlaceQuery: Hashable, Sendable {
     var text: String
     /// Ids of the series umbrellas the user has visited (`Catalog.visitedUmbrellaIDs`): they are listed like any place.
     var visitedUmbrellas: Set<String> = []
-    /// Empty-query browsing lists only featured places; a typed query searches everything.
+    /// `true` (the map) lists only featured places; Explore passes `false` and lists every place by rating.
     var featuredOnly: Bool = false
 
     /// Waits 250 ms for typing to settle (not for an empty query), then filters off the main thread.

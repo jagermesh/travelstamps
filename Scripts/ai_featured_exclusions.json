@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "comment": "Explicit ai_featured rules read by apply_opinions.py after the score and before manual overrides (a manual overrides.json feat:true still wins). They never touch the old feat. A rule matches a place when its countryCodes equal `countryCodes` exactly, or (`countryCodesContain`) contain every listed code; when the rule also lists `subtypes` and/or `interests`, the place must additionally have one of those subtypes or carry one of those interests (no list = every place of that country). Currently no rules (the Russia exclusion was removed 2026-12-15: Russian places are scored like any other and the app hides them from Global browse surfaces by a scope rule).",
+  "comment": "Explicit ai_featured rules read by apply_opinions.py after the score (there is no manual override any more). A rule matches a place when its countryCodes equal `countryCodes` exactly, or (`countryCodesContain`) contain every listed code; when the rule also lists `subtypes` and/or `interests`, the place must additionally have one of those subtypes or carry one of those interests (no list = every place of that country). Currently no rules (the Russia exclusion was removed 2026-12-15: Russian places are scored like any other and the app hides them from Global browse surfaces by a scope rule).",
   "rules": []
 }

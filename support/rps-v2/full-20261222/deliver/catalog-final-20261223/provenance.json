@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-23",
+  "scope": "Developer instructions only, no rating or app import.",
+  "source": "Current project catalog and selected Wikidata CC0 records, local project rules and owner decisions.",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_catalog": "Roampass/Resources/catalog.json",
+  "catalog_sha256": "98b29da6f8d30fffadef7ab284c7732a6d38918182b35935d0728e19141ea57c",
+  "guard": "Before applying changes, require an exact source hash match or reconcile against a new catalog snapshot.",
+  "original_decisions_sha256": "1c05153cd996103788132bc37236dc1114ddfe8a9720c1ab8b0309dd554a5884",
+  "classification": "Proposed scenario adds historical_park and historical_monument to historicSites for the five listed IDs.",
+  "script_sha256": "f820316b7c2cf677236c212f060b1a63ec73978a06265875803116400d828e18",
+  "rule_hashes": {
+    "Roampass/Core/Place.swift": "d7f3a566eb8d2dc9d80546bf0fad4d623106e2ec0b2e5c3dd59858a50714ce1e",
+    "Roampass/Core/Catalog.swift": "4d256232eb7c2fcb3b105318d985927030a1686830e8f9e6d375f446cc64cde1",
+    "Roampass/Core/CatalogLookup.swift": "f3e539534904b56e2e9e727145875221c849e0703ea1e9ce1e59f6fe31bdd48a",
+    "Roampass/Core/Climate.swift": "3445e8a3189344f318ef5f9b41acdab5ad5d2b56bb219ea3d76ba3672b7aa805",
+    "Roampass/Core/CheckIn.swift": "26f1bfb8437c74120a8ec786519fbf5370a21a9992cbd54aa8c5f7ffbd931543",
+    "Scripts/build_catalog.py": "2b841453d642a9db16afea2d02b80a5cc67c4ccfc81fa7b6eaca5306bb0319cd",
+    "Scripts/apply_overrides.py": "7170bde7286e2a6f214b43e67810195d214d3e590a174dd636031dd76acb15b2",
+    "Scripts/serial_parts.py": "1dc2212d257c6b22bf013b1f32381116bdb8d50df195f6096f98e0f827585c57",
+    "Scripts/interest_sets.py": "891eb4436f542ff9477245a8459b63c4b9f116491827c074c4c103b6b7c29ed7",
+    "Scripts/apply_featured.py": "db2822680cd3ae4d10f98151817c2d63f21c13ce6eb948b73ffcf5483e7aac95",
+    "Scripts/rating/lib.py": "efa2d77d9d48c672075862c7716bac80f64c98f480ab9546c459a140b72fc488",
+    "Scripts/rating/report.py": "95285ec487d9d78f7974405dcb5994411c3cea5e9f622dc692ff53d7a0beac5b",
+    "Scripts/opinions/snapshot.py": "5930dd168e6b5087e84d6e78679a6458dd1046fabe9581a469c7a47d5b60ccb5",
+    "Scripts/rps_import.py": "7b50a3800736df15735a735c27a191b7aa895e9f110fcc908794750e2c33389f",
+    "Scripts/catalog_db.py": "2c28be25207f96f711fd9fbfcdf0ae6e19d826346729efc7f693f49acb9e53ac",
+    "Scripts/build_app_db.py": "2a62f7eb3afcde0164d01e03490345cfb753643d27aa585475c49c97ae3b9c3b"
+  }
+}

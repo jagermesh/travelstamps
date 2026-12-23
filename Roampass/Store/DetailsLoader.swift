@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Lazily loads the bundled `details.sqlite` once and keeps it in memory.
+/// Lazily loads the bundled `roampass.sqlite` (table `details`) once and keeps it in memory.
 /// A missing or invalid file yields `nil` details; `loadError` is for debugging only.
 @MainActor
 @Observable
@@ -24,8 +24,8 @@ final class DetailsLoader {
             task = loadTask
         } else {
             task = Task.detached(priority: .userInitiated) { () -> DetailsCatalog? in
-                guard let url = Bundle.main.url(forResource: "details", withExtension: "sqlite") else { return nil }
-                return try? DetailsCatalog(sqliteURL: url)
+                guard let url = Bundle.main.url(forResource: "roampass", withExtension: "sqlite") else { return nil }
+                return try? DetailsCatalog(combinedDatabaseURL: url)
             }
             loadTask = task
         }
@@ -34,7 +34,7 @@ final class DetailsLoader {
             catalog = loaded
             loadError = nil
         } else if catalog == nil {
-            loadError = "details.sqlite is missing or unreadable"
+            loadError = "roampass.sqlite is missing or unreadable"
         }
         return loaded
     }

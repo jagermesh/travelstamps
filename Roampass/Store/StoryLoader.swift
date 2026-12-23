@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Loads the bundled `stories.json` once, off the main thread. A missing or unreadable file gives the empty index (no story cards).
+/// Loads the `stories` table of the bundled `roampass.sqlite` once, off the main thread. A missing or unreadable database gives the empty index (no story cards).
 @MainActor
 @Observable
 final class StoryLoader {
@@ -12,9 +12,8 @@ final class StoryLoader {
         guard !started else { return }
         started = true
         index = await Task.detached(priority: .utility) { () -> StoryIndex in
-            guard let url = Bundle.main.url(forResource: "stories", withExtension: "json"),
-                  let data = try? Data(contentsOf: url) else { return .empty }
-            return StoryIndex(data: data)
+            guard let url = Bundle.main.url(forResource: "roampass", withExtension: "sqlite") else { return .empty }
+            return (try? StoryIndex(databaseAt: url)) ?? .empty
         }.value
     }
 }

@@ -8,7 +8,8 @@ import Foundation
 struct CatalogPerformanceTests {
     // MARK: Helpers
 
-    static func load() throws -> Catalog { try CatalogDataTests.load() }
+    /// The bundled database: it carries the ratings and `rps_featured` (owner decision 2026-12-23), which the references below use.
+    static func load() throws -> Catalog { try Catalog(databaseAt: BundledRpsCatalog.url) }   // a fresh instance every call
 
     static func fold(_ s: String) -> String {
         s.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
@@ -57,19 +58,30 @@ struct CatalogPerformanceTests {
             }
             return (p, key, tier(key, p))
         }
-        // Empty query: folded name, then id. Otherwise tier, counted before not counted (SearchRankingInterestTests: counted = featured, or shown by an
-        // enabled interest), popularity descending, folded name, id.
+        // Empty query: folded name, then id. A non-empty query with `featuredOnly == false` (Explore search, owner decisions 2026-12-22/23):
+        // tier, then the place's rating in the active context (country when Home, none for the group axis since this reference has no
+        // group), score descending, a place without a score after every scored one (a stored 0 is a score), folded name, id. A non-empty
+        // query with `featuredOnly == true` (the map) keeps the old order: tier, counted before not counted (SearchRankingInterestTests:
+        // counted = featured, or shown by an enabled interest), popularity descending, folded name, id.
         func shown(_ p: Place) -> Bool { p.isFeatured || p.isShown(enabled: rankInterests, hiddenBase: rankHiddenBase) }
+        let context = RatingContext(country: scope == .home ? home : nil)
+        let byRating = !featuredOnly
         return rows.sorted { a, b in
             if a.2 != b.2 { return a.2 < b.2 }
-            if a.2 != 0, shown(a.0) != shown(b.0) { return shown(a.0) }
-            if a.2 != 0, a.0.popularity != b.0.popularity { return a.0.popularity > b.0.popularity }
+            if byRating, a.2 != 0 {
+                let x = a.0.rps?.score(for: context), y = b.0.rps?.score(for: context)
+                if let x, let y, x != y { return x > y }
+                if (x == nil) != (y == nil) { return x != nil }
+            } else {
+                if a.2 != 0, shown(a.0) != shown(b.0) { return shown(a.0) }
+                if a.2 != 0, a.0.popularity != b.0.popularity { return a.0.popularity > b.0.popularity }
+            }
             return a.1 != b.1 ? a.1 < b.1 : a.0.id < b.0.id
         }.map(\.0)
     }
 
-    /// Reference for `popular` (owner rule): `aiRating` descending; unrated places after all rated ones, in popularity descending order;
-    /// ties (equal rating, or equal popularity among the unrated) by folded name, then id.
+    /// Reference for `popular` (owner rule 2026-12-23): the WORLDWIDE RPS descending (a stored 0 is a score); unscored places after all
+    /// scored ones; ties (and the whole unscored tail) by folded name, then id. `aiRating` and popularity play no part.
     static func referencePopular(_ catalog: Catalog, scope: Scope, home: String, kind: PlaceKind?,
                                  limit: Int, excluding: Set<String>, interests: Set<Interest> = [],
                                  hiddenBase: Set<PlaceGroup> = [], visited: Set<String> = [],
@@ -85,13 +97,12 @@ struct CatalogPerformanceTests {
             if let kind, p.kind != kind { return nil }
             return (p, fold(p.name))
         }
-        let rated = rows.filter { $0.0.aiRating != nil }.sorted { a, b in
-            if a.0.aiRating! != b.0.aiRating! { return a.0.aiRating! > b.0.aiRating! }
+        let rated = rows.filter { $0.0.rps?.global != nil }.sorted { a, b in
+            if a.0.rps!.global! != b.0.rps!.global! { return a.0.rps!.global! > b.0.rps!.global! }
             return a.1 != b.1 ? a.1 < b.1 : a.0.id < b.0.id
         }
-        let unrated = rows.filter { $0.0.aiRating == nil }.sorted { a, b in
-            if a.0.popularity != b.0.popularity { return a.0.popularity > b.0.popularity }
-            return a.1 != b.1 ? a.1 < b.1 : a.0.id < b.0.id
+        let unrated = rows.filter { $0.0.rps?.global == nil }.sorted { a, b in
+            a.1 != b.1 ? a.1 < b.1 : a.0.id < b.0.id
         }
         return Array((rated + unrated).prefix(max(limit, 0))).map(\.0)
     }
@@ -109,11 +120,14 @@ struct CatalogPerformanceTests {
         // Global: visited country-only places count in visited and in total (they are added back), unvisited ones stay out.
         let hiddenVisited = scope == .global ? catalog.places.filter { !$0.retired && $0.isCountryOnly && visited.contains($0.id) } : []
         let all = shownPlaces + hiddenVisited
-        // Rings always cover the base groups and the award interests: a place counts when it is featured (and has a base group)
-        // or carries an award interest. The Cities layer (`regionalCities`) counts only when the caller enables it, which
-        // none of these comparisons does.
+        // Owner decision 2026-12-23: base groups and interests are categories alike. A place is in a category when it has a base group
+        // or carries an award interest (the Cities layer counts only when the caller enables it, which none of these comparisons does),
+        // and it counts when it is featured or visited (a visited non-featured place counts on both sides).
         let everything = Set(Interest.awardInterests)
-        let inScope = all.filter { $0.isShown(enabled: everything, hiddenBase: []) }
+        func categories(_ p: Place) -> [PlaceGroup] {
+            (p.hasBaseGroup ? [p.group] : []) + p.interests.filter(everything.contains).compactMap { PlaceGroup(rawValue: $0.rawValue) }
+        }
+        let inScope = all.filter { !categories($0).isEmpty && ($0.isFeatured || visited.contains($0.id)) }
         var kinds: [KindProgress] = []
         for kind in PlaceKind.allCases {
             let ofKind = inScope.filter { $0.kind == kind }
@@ -122,11 +136,11 @@ struct CatalogPerformanceTests {
         }
         var groups: [GroupProgress] = []
         for group in PlaceGroup.allCases {
-            let ofGroup = inScope.filter { $0.groups(enabled: everything, hiddenBase: []).contains(group) }
+            let ofGroup = inScope.filter { categories($0).contains(group) }
             if ofGroup.isEmpty { continue }
             groups.append(GroupProgress(group: group, visited: ofGroup.filter { visited.contains($0.id) }.count, total: ofGroup.count))
         }
-        let extra = all.filter { !$0.isShown(enabled: everything, hiddenBase: []) && visited.contains($0.id) }.count
+        let extra = all.filter { categories($0).isEmpty && visited.contains($0.id) }.count
         return ProgressSummary(visited: kinds.reduce(0) { $0 + $1.visited },
                                total: kinds.reduce(0) { $0 + $1.total }, kinds: kinds, groups: groups, extraVisited: extra)
     }
@@ -177,7 +191,7 @@ struct CatalogPerformanceTests {
     }
 
     /// One shared catalog for the read-only correctness tests (the first-call test loads its own).
-    private static let sharedResult = Result { try CatalogDataTests.load() }
+    private static let sharedResult = Result { try BundledRpsCatalog.load() }
     static func shared() throws -> Catalog { try sharedResult.get() }
 
     struct HomeKind: Sendable, CustomStringConvertible {
@@ -330,39 +344,35 @@ struct CatalogPerformanceTests {
         let catalog = try Self.shared()
         let r = Self.referencePopular(catalog, scope: .global, home: "US", kind: nil, limit: 300, excluding: [])
         #expect(!r.isEmpty && r.count == 300)
-        let ratings = r.compactMap(\.aiRating)
-        #expect(!ratings.isEmpty, "the list really contains rated places")
+        let ratings = r.compactMap { $0.rps?.global }
+        #expect(!ratings.isEmpty, "the list really contains scored places")
         let first = try #require(r.first)
-        #expect(first.aiRating == ratings.max(), "the first entry has the highest rating in the list")
-        // Rated places come first, and their ratings never rise down the list.
-        #expect(r.prefix(ratings.count).allSatisfy { $0.aiRating != nil }, "unrated places only after all rated ones")
-        #expect(zip(ratings, ratings.dropFirst()).allSatisfy { $0 >= $1 }, "rated part is non-increasing")
-        // The unrated tail (if any) keeps the old popularity order.
-        let tail = r.drop { $0.aiRating != nil }
-        #expect(zip(tail, tail.dropFirst()).allSatisfy { $0.popularity >= $1.popularity }, "unrated tail is popularity descending")
+        #expect(first.rps?.global == ratings.max(), "the first entry has the highest worldwide score in the list")
+        // Scored places come first, and their scores never rise down the list.
+        #expect(r.prefix(ratings.count).allSatisfy { $0.rps?.global != nil }, "unscored places only after all scored ones")
+        #expect(zip(ratings, ratings.dropFirst()).allSatisfy { $0 >= $1 }, "scored part is non-increasing")
     }
 
     /// Self-check of the reference on a tiny synthetic catalog, so neither branch of it can be dropped unnoticed:
-    /// rated first (rating desc, ties folded name then id), then unrated (popularity desc, then folded name, then id).
-    @Test func referencePopularOrdersRatedThenUnratedWithTieBreaks() throws {
-        func json(_ id: String, _ name: String, rating: Double?, pop: Int) -> String {
-            "{\"id\":\"\(id)\",\"name\":\"\(name)\",\"countryCodes\":[\"US\"],\"kind\":\"national\",\"subtype\":\"x\","
-                + "\"biome\":\"forest\",\"latitude\":10,\"longitude\":20,\"pop\":\(pop),\"ai_featured\":true"
-                + (rating.map { ",\"ai_rating\":\($0)" } ?? "") + "}"
+    /// scored first (score desc, ties folded name then id), then unscored (folded name, then id; popularity does not rank).
+    @Test func referencePopularOrdersScoredThenUnscoredWithTieBreaks() throws {
+        func place(_ id: String, _ name: String, rating: Double?, pop: Int) -> Place {
+            Place(id: id, name: name, countryCodes: ["US"], kind: .national, subtype: "x", biome: .forest, latitude: 10, longitude: 20,
+                  popularity: pop, aiRating: 10 - (rating ?? 0), rps: rating.map { PlaceRatings(global: $0) })
         }
-        let catalog = try TestFixtures.catalog(places: [
-            json("wd:u1", "Zulu", rating: nil, pop: 900),        // unrated, most popular, last name
-            json("wd:u2", "Yankee", rating: nil, pop: 100),      // unrated tie with u3 on popularity: name decides
-            json("wd:u3", "Xray", rating: nil, pop: 100),
-            json("wd:u4", "Xray", rating: nil, pop: 100),        // same name as u3: id decides
-            json("wd:r0", "Zero Rated", rating: 0.0, pop: 1),    // a stored 0 is rated: before every unrated place
-            json("wd:r1", "Beta", rating: 8.0, pop: 9_000),      // rating tie: name decides, not popularity or id
-            json("wd:r2", "Alpha", rating: 8.0, pop: 1),
-            json("wd:r3", "Álpha", rating: 8.0, pop: 1),         // folds equal to Alpha: id decides
-            json("wd:r4", "Top", rating: 9.5, pop: 1),
-        ])
+        let catalog = Catalog(places: [
+            place("wd:u1", "Zulu", rating: nil, pop: 900),        // unscored, most popular, last name
+            place("wd:u2", "Yankee", rating: nil, pop: 100),
+            place("wd:u3", "Xray", rating: nil, pop: 100),
+            place("wd:u4", "Xray", rating: nil, pop: 100),        // same name as u3: id decides
+            place("wd:r0", "Zero Rated", rating: 0.0, pop: 1),    // a stored 0 is a score: before every unscored place
+            place("wd:r1", "Beta", rating: 8.0, pop: 9_000),      // tie: name decides, not popularity or id
+            place("wd:r2", "Alpha", rating: 8.0, pop: 1),
+            place("wd:r3", "Álpha", rating: 8.0, pop: 1),         // folds equal to Alpha: id decides
+            place("wd:r4", "Top", rating: 9.5, pop: 1),
+        ], countries: [])
         let ids = Self.referencePopular(catalog, scope: .global, home: "US", kind: nil, limit: 100, excluding: []).map(\.id)
-        #expect(ids == ["wd:r4", "wd:r2", "wd:r3", "wd:r1", "wd:r0", "wd:u1", "wd:u3", "wd:u4", "wd:u2"], "got \(ids)")
+        #expect(ids == ["wd:r4", "wd:r2", "wd:r3", "wd:r1", "wd:r0", "wd:u3", "wd:u4", "wd:u2", "wd:u1"], "got \(ids)")
     }
 
     @Test func referenceQueriesAreNotAllEmpty() throws {
@@ -412,11 +422,11 @@ struct CatalogPerformanceTests {
         let visits = Self.randomVisits(catalog, count: 200, seed: 42)
         let global = Progress.summary(catalog: catalog, visits: visits, scope: .global, homeCountry: "US")
         #expect(global == Self.referenceSummary(catalog, visits: visits, scope: .global, home: "US"))
-        // Non-vacuous: visits happened in several kinds. Rings cover every group, so a visit is "extra" only when
-        // the place is neither featured nor tagged with an interest (untagged obscure places exist in the catalog).
+        // Non-vacuous: visits happened in several kinds. Rings cover every category, so a visit is "extra" only when the place is in
+        // no category at all: no base group (city, capital, airport) and no award interest (cities of the browsing layer only).
         let everything = Set(Interest.awardInterests)
         let visited = Set(visits.map(\.placeID))
-        let expectedExtra = catalog.places.filter { visited.contains($0.id) && !$0.isShown(enabled: everything, hiddenBase: []) }.count
+        let expectedExtra = catalog.places.filter { visited.contains($0.id) && !($0.hasBaseGroup || $0.interests.contains(where: everything.contains)) }.count
         #expect(global.visited > 0)
         #expect(global.extraVisited > 0)
         #expect(global.extraVisited == expectedExtra)

@@ -1,0 +1,336 @@
+[
+ {
+  "id": "wd:Q6078968",
+  "old": {
+   "name": "Rodiles Beach",
+   "countries": [
+    "ES"
+   ],
+   "groups": [
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "beach",
+   "coordinates": [
+    43.5325,
+    -5.3824
+   ],
+   "facts": {
+    "shortDescription": "beach in Villaviciosa, Asturias, Spain"
+   }
+  },
+  "known": {
+   "wd.description": "beach in Villaviciosa, Asturias, Spain",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q40080 beach"
+     ]
+    ]
+   ],
+   "P2043": [
+    "length",
+    [
+     [
+      [
+       "+1000",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2049": [
+    "width",
+    [
+     [
+      [
+       "+295",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/ES/landmarks",
+    "Тип пляжа и расположение в Испании согласованы, но отсутствуют конкретные природные характеристики пляжа.",
+    "Не хватает отличительной природной особенности берегового ландшафта пляжа."
+   ]
+  ],
+  "url": "https://es.wikipedia.org/w/index.php?oldid=173358730",
+  "metadata": {
+   "qid": "Q6078968",
+   "title": "Playa de Rodiles",
+   "pageid": 259797,
+   "lang": "es",
+   "revision": 173358730,
+   "checked": "2026-12-23T06:02:07.274969+00:00",
+   "hashes": [
+    "131f0db6e54f91dfc0096e9864050e5d7dca0c2b5dca419d51e792080ceb26d2",
+    "0bebd71d63dc991e26440d80234ddd0864845dd8b1b87df45daa8e872da730aa",
+    "6f93e88183192207023363bb3b808ed81516439b016700eea381f9b9ae45b92a"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q6378133",
+  "old": {
+   "name": "Isla Contoy National Park",
+   "countries": [
+    "MX"
+   ],
+   "groups": [
+    "nationalParks"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "coordinates": [
+    21.4889,
+    -86.7917
+   ],
+   "facts": {
+    "shortDescription": "national park in Mexico",
+    "inceptionYear": 1998,
+    "areaSquareKm": 51.3,
+    "managedBy": "National Commission of Protected Natural Areas"
+   }
+  },
+  "known": {
+   "wd.description": "national park in Mexico",
+   "P1435": [
+    "heritage designation",
+    [
+     [
+      "Q19683138 Ramsar site",
+      {
+       "P580": [
+        [
+         "+2003-11-27T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q56809587 National Park of Mexico"
+     ]
+    ]
+   ],
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545628 IUCN category II: National Park"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+51.26",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1998-02-02T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/MX",
+    "Национальный парк расположен в указанной стране, но сведения о его характерных ландшафтах и природных особенностях отсутствуют.",
+    "Не хватает описания характерной экосистемы национального парка."
+   ]
+  ],
+  "url": "https://es.wikipedia.org/w/index.php?oldid=165609205",
+  "metadata": {
+   "qid": "Q6378133",
+   "title": "Parque nacional Isla Contoy",
+   "pageid": 1646435,
+   "lang": "es",
+   "revision": 165609205,
+   "checked": "2026-12-23T06:02:07.275481+00:00",
+   "hashes": [
+    "40ce73f9a963a4e8acca712db49f6e3f9afdf28717933248361cbd77fd6ce488",
+    "0fa30a084753f4cc11ca4325f78b35656519aa89f6215f05046d1b16dc0b769b",
+    "eac9ad1b14c0cef07f3fcec1c92d2830cbc56d60238ebf8a3b0134c7e9e1684a",
+    "4a0eb9addc4214d0ba644d523aa32552c41cac8af0cefeaf4696dbd1b3809eed",
+    "72f7de4c81b11c218a59b30ec6ace81047b97d53c162b47274b0198f01923108",
+    "acc5adb86f995aab3f620314ed7e5882f0bd652e382f05b3f844bfb9b4a66cc1"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q12183776",
+  "old": {
+   "name": "Castle Clinton National Monument",
+   "countries": [
+    "US"
+   ],
+   "groups": [
+    "natureReserves"
+   ],
+   "kind": "protected",
+   "subtype": "national_monument",
+   "coordinates": [
+    40.7033,
+    -74.0169
+   ],
+   "facts": {
+    "inceptionYear": 1946,
+    "managedBy": "National Park Service",
+    "namedAfter": "Castle Clinton"
+   }
+  },
+  "known": {
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q893775 National Monument of the United States"
+     ],
+     [
+      "Q30304302 National Park System unit"
+     ],
+     [
+      "Q893745 national monument"
+     ]
+    ]
+   ],
+   "P1435": [
+    "heritage designation",
+    [
+     [
+      "Q19558910 National Register of Historic Places listed place",
+      {
+       "P580": [
+        [
+         "+1966-10-15T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1946-08-12T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P527": [
+    "has part(s)",
+    [
+     [
+      "Q1049423 Castle Clinton"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/US",
+    "Известны тип памятника, дата основания, управление и происхождение названия. Отсутствуют конкретные характеристики самого памятника.",
+    "Не хватает конкретной архитектурной особенности Castle Clinton, выделяющей памятник среди исторических объектов США."
+   ]
+  ],
+  "url": "https://es.wikipedia.org/w/index.php?oldid=120118534",
+  "metadata": {
+   "qid": "Q12183776",
+   "title": "Monumento nacional castle Clinton",
+   "pageid": 5397335,
+   "lang": "es",
+   "revision": 120118534,
+   "checked": "2026-12-23T06:02:07.275856+00:00",
+   "hashes": [
+    "47d333a82cbac3e67c9217c52f34fb5f7e992af6bf2fd80b282542450aba1a25",
+    "a8221b8c0edac95421bd6ecf6c0c1b89268b94ccec980d4ce13a88551761be51"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q15640816",
+  "old": {
+   "name": "Rio Dulce National Park",
+   "countries": [
+    "GT"
+   ],
+   "groups": [
+    "nationalParks"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "coordinates": [
+    15.6311,
+    -88.9457
+   ],
+   "facts": {
+    "shortDescription": "park in Izabal Department, Guatemala"
+   }
+  },
+  "known": {
+   "wd.description": "park in Izabal Department, Guatemala",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q46169 national park"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Описание сообщает о парке, однако отсутствуют характеристики его ландшафта, природных объектов или масштаба.",
+    "Не описана характерная природная экосистема парка."
+   ],
+   [
+    "/rps_country/GT",
+    "Расположение в Гватемале согласовано, однако конкретные природные особенности парка для сравнения отсутствуют.",
+    "Не указана природная особенность, отличающая парк от других национальных парков Гватемалы."
+   ]
+  ],
+  "url": "https://es.wikipedia.org/w/index.php?oldid=172531037",
+  "metadata": {
+   "qid": "Q15640816",
+   "title": "Parque nacional Río Dulce",
+   "pageid": 6139118,
+   "lang": "es",
+   "revision": 172531037,
+   "checked": "2026-12-23T06:02:07.276146+00:00",
+   "hashes": [
+    "72bba06f46b9dd51866705fa8d1bc6bd773f245df50d9d1357d78cb223cf523d",
+    "2c6c5e8896d17f849793953de3c40342de05464fd34298e3b868c0e9d636d2ee"
+   ]
+  }
+ }
+]

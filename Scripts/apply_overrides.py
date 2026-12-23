@@ -2,7 +2,7 @@
 """Applies Scripts/overrides.json (written by Scripts/admin, shape version 1) on every rebuild so hand edits survive.
 
   places[id]: name, subtype, interests (null = keep, [] = clear), region (regions[0] follows), retired (tombstone: "retired": true
-  stays in `places`, so a visit keeps resolving), feat (applied last, by apply_featured.py), note (never applied).
+  stays in `places`, so a visit keeps resolving), note (never applied). There is no featured override (removed 2026-12-23).
   aliases: {"wd:Qdropped": "wd:Qkept"} merged into catalog `aliases` (dropped places leave `places`; no chains; the kept id must exist).
   ignoredDuplicateGroups: keeper ids of duplicate groups marked "not a duplicate" (dedupe_places skips them).
 Missing file = no overrides. Unknown ids are ignored with a warning."""
@@ -75,7 +75,3 @@ def apply(places, aliases):
     print(f"  overrides: {n}", file=sys.stderr)
     return n
 
-
-def feat_overrides():
-    """{id: True/False} for places with a non-null `feat` override."""
-    return {pid: o["feat"] for pid, o in load().get("places", {}).items() if o.get("feat") is not None}

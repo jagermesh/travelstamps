@@ -62,7 +62,7 @@ struct UmbrellaHiddenTests {
             let homeIT = c.popular(in: .home, homeCountry: "IT", kind: nil, limit: 50, excluding: [], interests: interests)
             #expect(homeIT.isEmpty)
         }
-        #expect(U.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [])) == ["wd:part1", "wd:part2", "wd:norm"])
+        #expect(U.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [])) == ["wd:norm", "wd:part2", "wd:part1"], "nothing is rated: folded name")
     }
 
     @Test func categoryListsAndTheJourneyPathDoNotShowAnUnvisitedUmbrella() throws {

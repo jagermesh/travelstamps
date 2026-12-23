@@ -22,7 +22,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 function fail(e) { toast('Error: ' + e.message); }
 const view = $('#view');
 let meta = null;
-const state = { q: '', country: '', kind: '', subtype: '', interest: '', feat: '', art: '', details: '', edited: '', aiClaude: '', aiGpt: '', aiAgree: '', aiReview: '', aiDiffers: '', sort: 'pop', dir: 'desc', page: 1 };
+const state = { q: '', country: '', kind: '', subtype: '', interest: '', art: '', details: '', edited: '', aiClaude: '', aiGpt: '', aiAgree: '', aiReview: '', sort: 'pop', dir: 'desc', page: 1 };
 
 document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
 function go(tab, arg) {
@@ -114,7 +114,7 @@ async function placesView() {
     chooser.replaceChildren(h('div', { class: 'bar drawerhead' }, h('strong', {}, `Columns (${colOrder.length} of ${total} shown)`), h('button', { onclick: () => chooser.classList.remove('open') }, 'Close')),
       h('div', { class: 'bar' }, search,
         h('button', { onclick: () => { colOrder = meta.cols.map((c) => c.key); saveCols(); drawChooser(); chooser.classList.add('open'); load().catch(fail); } }, 'Show all'),
-        h('button', { onclick: () => { colOrder = ['art', 'feat', 'name']; saveCols(); drawChooser(); chooser.classList.add('open'); load().catch(fail); } }, 'Hide all but essentials'),
+        h('button', { onclick: () => { colOrder = ['art', 'name']; saveCols(); drawChooser(); chooser.classList.add('open'); load().catch(fail); } }, 'Hide all but essentials'),
         h('button', { onclick: () => { colOrder = defaultCols(); saveCols(); drawChooser(); chooser.classList.add('open'); load().catch(fail); } }, 'Reset to default')), lists);
     drawLists();
   };
@@ -141,7 +141,6 @@ async function placesView() {
   const load = async () => {
     const qs = new URLSearchParams(Object.entries(state).filter(([, v]) => v !== '' && v != null));
     const d = await api('/api/places?' + qs);
-    const setFeat = (r, val) => api('/api/places/' + encodeURIComponent(r.id), 'PATCH', { feat: val }).then(() => load()).catch((e) => { fail(e); load(); });
     const th = (c) => h('th', { class: 'sort' + (c.type === 'num' ? ' num' : '') + (c.key === 'art' ? ' artcol' : '') + (c.key === 'name' ? ' namecol' : ''),
       oncontextmenu: (e) => { e.preventDefault(); colMenu(c.key, e.clientX, e.clientY); },
       onclick: () => { state.dir = state.sort === c.key && state.dir === 'desc' ? 'asc' : 'desc'; state.sort = c.key; load().catch(fail); } },
@@ -149,9 +148,6 @@ async function placesView() {
       h('button', { class: 'kebab', title: 'Column menu (hide, move)', onclick: (e) => { e.stopPropagation(); const r = e.target.getBoundingClientRect(); colMenu(c.key, r.left, r.bottom); } }, '⋮'));
     const cell = (c, r) => {
       if (c.key === 'art') return h('td', { class: 'artcol', title: r.hasArt ? 'has art' : '' }, r.hasArt ? '✓' : '');
-      if (c.key === 'feat') return h('td', { class: 'featcol' + (r.featOverride !== null ? ' edited' : ''), onclick: (e) => e.stopPropagation() },
-        h('input', { type: 'checkbox', checked: r.feat, title: (r.featOverride !== null ? 'override: ' + r.featOverride + '. ' : '') + 'Edits the AI featured value: the build applies this override to ai_featured (it also overrides the old feat today).', onchange: (e) => setFeat(r, e.target.checked) }),
-        r.featOverride !== null ? h('button', { class: 'undo', title: 'Undo featured override (back to catalog value)', onclick: () => setFeat(r, null) }, '↺') : null);
       if (c.key === 'name') return h('td', { class: 'namecol' }, r.name, r.name !== r.catalogName ? h('div', { class: 'mut' }, 'was: ' + r.catalogName) : null,
         r.edited ? h('span', { class: 'tag edit' }, 'edited') : null, r.retired ? h('span', { class: 'tag bad' }, 'retired') : null, r.aliased ? h('span', { class: 'tag bad' }, 'alias') : null);
       if (c.key === 'interests') return h('td', {}, (r.interests || []).map((i) => h('span', { class: 'tag' }, i)));
@@ -175,10 +171,10 @@ async function placesView() {
     sel(meta.kinds, state.kind, (v) => { state.kind = v; reload(); }, 'Kind: any'),
     sel(meta.subtypes, state.subtype, (v) => { state.subtype = v; reload(); }, 'Subtype: any'),
     sel([{ v: 'none', t: '(no interest)' }, ...meta.interests], state.interest, (v) => { state.interest = v; reload(); }, 'Interest: any'),
-    yn('AI featured', 'feat', reload), yn('Needs review', 'aiReview', reload), yn('AI differs from old', 'aiDiffers', reload), yn('Has art', 'art', reload), yn('Has details', 'details', reload), yn('Edited', 'edited', reload),
+    yn('Needs review', 'aiReview', reload), yn('Has art', 'art', reload), yn('Has details', 'details', reload), yn('Edited', 'edited', reload),
     yn('Claude featured', 'aiClaude', reload), yn('GPT featured', 'aiGpt', reload),
     sel([{ v: 'yes', t: 'both yes' }, { v: 'no', t: 'both no' }, { v: 'split', t: 'split' }], state.aiAgree, (v) => { state.aiAgree = v; reload(); }, 'Models agree: any'),
-    h('button', { onclick: () => { Object.assign(state, { q: '', country: '', kind: '', subtype: '', interest: '', feat: '', art: '', details: '', edited: '', aiClaude: '', aiGpt: '', aiAgree: '', aiReview: '', aiDiffers: '', page: 1 }); go('places'); } }, 'Reset filters'), colBtn);
+    h('button', { onclick: () => { Object.assign(state, { q: '', country: '', kind: '', subtype: '', interest: '', art: '', details: '', edited: '', aiClaude: '', aiGpt: '', aiAgree: '', aiReview: '', page: 1 }); go('places'); } }, 'Reset filters'), colBtn);
   drawChooser();
   await load();
 }
@@ -247,7 +243,6 @@ async function editView(id) {
     subtype: h('input', { type: 'text', value: o.subtype || '', placeholder: c.subtype, list: 'subtypes', maxlength: 60 }),
     region: h('input', { type: 'text', value: o.region || '', placeholder: c.region || '', maxlength: 200 }),
     note: h('textarea', { rows: 4, maxlength: 4000 }, o.note || ''),
-    feat: sel([{ v: 'true', t: 'featured (true)' }, { v: 'false', t: 'not featured (false)' }], o.feat == null ? '' : String(o.feat), () => {}, 'auto (catalog: ' + (c.feat !== false) + ')'),
     retired: h('input', { type: 'checkbox', checked: o.retired === true }),
   };
   const useInt = h('input', { type: 'checkbox', checked: Array.isArray(o.interests) });
@@ -256,7 +251,7 @@ async function editView(id) {
   const save = async () => {
     const body = {
       name: f.name.value, subtype: f.subtype.value, region: f.region.value, note: f.note.value,
-      feat: f.feat.value === '' ? null : f.feat.value === 'true', retired: f.retired.checked ? true : null,
+      retired: f.retired.checked ? true : null,
       interests: useInt.checked ? boxes.filter((b) => b.firstChild.checked).map((b) => b.firstChild.value) : null,
     };
     await api('/api/places/' + encodeURIComponent(id), 'PUT', body);
@@ -270,12 +265,11 @@ async function editView(id) {
         h('div', { class: 'card' }, h('h3', {}, 'Catalog (read-only)'), h('div', { class: 'grid' },
           [['Id', c.id], ['Name', c.name], ['Countries', c.countryCodes.map((x, i) => `${x} ${d.countryNames[i]}`).join(', ')], ['Kind', c.kind], ['Subtype', c.subtype], ['Biome', c.biome],
             ['Position', `${c.latitude}, ${c.longitude}`], ['Region', c.region || ''], ['Regions', (c.regions || []).join(', ')], ['Interests', (c.interests || []).join(', ')], ['Popularity', c.pop || 0],
-            ['Featured', String(c.feat !== false)]].flatMap(([k, v]) => [h('label', {}, k), h('div', {}, v)]))),
+            ['ai_featured (data only)', String(c.ai_featured === true)]].flatMap(([k, v]) => [h('label', {}, k), h('div', {}, v)]))),
         h('div', { class: 'card' }, h('h3', {}, 'Your edits (empty = keep catalog value)'),
           d.alias ? h('p', { class: 'bad' }, 'This place is merged into ' + d.alias + ' (alias).') : null,
           d.aliasedFrom.length ? h('p', { class: 'mut' }, 'Absorbs aliases: ' + d.aliasedFrom.join(', ')) : null,
           h('div', { class: 'grid' }, h('label', {}, 'Display name'), f.name, h('label', {}, 'Subtype'), f.subtype, h('label', {}, 'Region'), f.region,
-            h('label', {}, 'Featured'), f.feat,
             h('label', {}, 'Interests'), h('div', { class: 'chips' }, h('label', {}, useInt, ' override the tag set'), h('br'), boxes),
             h('label', {}, 'Remove from catalog'), h('label', {}, f.retired, ' retired'),
             h('label', {}, 'Note'), f.note),
@@ -297,26 +291,23 @@ const rstate = { sort: 'pop', dir: 'desc', page: 1, reason: '' };
 async function reviewView() {
   meta = meta || await api('/api/meta');
   const box = h('div');
-  view.append(h('p', { class: 'mut' }, 'Places the AI featured flag marks as needing review. Nothing is excluded or removed automatically; use the checkbox or the On / Off buttons to set a featured override (written to Scripts/overrides.json; the build applies it to ai_featured).'), box);
+  view.append(h('p', { class: 'mut' }, 'Places the AI featured flag marks as needing review. Nothing is excluded or removed automatically; read-only list (there is no featured override any more).'), box);
   const colsR = [['name', 'Name'], ['id', 'Id'], ['countries', 'Country'], ['kindSubtype', 'Kind / subtype'], ['pop', 'Wiki Pop'], ['aiRating', 'AI rating'], ['aiConf', 'AI conf.'], ['aiReview', 'Reason'],
-    ['aiClaudeF', 'Claude f'], ['aiGptF', 'GPT f'], ['aiOldF', 'Old f'], ['feat', 'AI featured']];
+    ['aiClaudeF', 'Claude f'], ['aiGptF', 'GPT f']];
   const load = async () => {
     const qs = new URLSearchParams({ aiReview: 'yes', withNotes: '1', sort: rstate.sort, dir: rstate.dir, page: rstate.page, pageSize: 50 });
     if (rstate.reason) qs.set('aiReason', rstate.reason);
     const d = await api('/api/places?' + qs);
     const colBy = new Map(meta.cols.map((c) => [c.key, c]));
-    const set = (r, v) => api('/api/places/' + encodeURIComponent(r.id), 'PATCH', { feat: v }).then(() => load()).catch((e) => { fail(e); load(); });
     const th = ([k, label]) => h('th', { class: 'sort', onclick: () => { rstate.dir = rstate.sort === k && rstate.dir === 'desc' ? 'asc' : 'desc'; rstate.sort = k; rstate.page = 1; load().catch(fail); } }, label + (rstate.sort === k ? (rstate.dir === 'desc' ? ' ▾' : ' ▴') : ''));
     box.replaceChildren(
       h('div', { class: 'bar' }, sel(['conf1_and_sentinel', 'both_conf1'], rstate.reason, (v) => { rstate.reason = v; rstate.page = 1; load().catch(fail); }, 'Reason: any'), h('span', { class: 'mut' }, `${d.total} places need review. Page ${d.page} of ${d.pages}.`)),
-      h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, colsR.map(th), h('th', {}, 'Claude note'), h('th', {}, 'GPT note'), h('th', {}, 'Set featured'))),
+      h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, colsR.map(th), h('th', {}, 'Claude note'), h('th', {}, 'GPT note'))),
         h('tbody', {}, d.rows.map((r) => h('tr', {},
           colsR.map(([k]) => { const c = colBy.get(k);
             if (k === 'name') return h('td', { class: 'namecol' }, h('a', { href: '#', onclick: (e) => { e.preventDefault(); go('edit', r.id); } }, r.name));
-            if (k === 'feat') return h('td', { class: 'featcol' + (r.featOverride !== null ? ' edited' : '') }, h('input', { type: 'checkbox', checked: r.feat, onchange: (e) => set(r, e.target.checked) }), r.featOverride !== null ? h('button', { class: 'undo', title: 'Undo override', onclick: () => set(r, null) }, '↺') : null);
             return h('td', { class: (c.type === 'num' ? 'num' : '') + (c.type === 'tri' ? ' boolcol' : '') }, fmtVal(c, r.r[k])); }),
-          h('td', { class: 'note' }, r.notes.claude), h('td', { class: 'note' }, r.notes.gpt),
-          h('td', { class: 'nowrap' }, h('button', { onclick: () => set(r, true) }, 'On'), ' ', h('button', { onclick: () => set(r, false) }, 'Off'))))))),
+          h('td', { class: 'note' }, r.notes.claude), h('td', { class: 'note' }, r.notes.gpt)))))),
       h('div', { class: 'bar' }, h('button', { disabled: d.page <= 1, onclick: () => { rstate.page = d.page - 1; load().catch(fail); } }, 'Prev'), h('button', { disabled: d.page >= d.pages, onclick: () => { rstate.page = d.page + 1; load().catch(fail); } }, 'Next')));
   };
   await load();
@@ -369,7 +360,7 @@ async function dupsView() {
       if (km !== null) row('Distance to the other place', fmtKm(km) + ' km');
       row('Interests', p.interests.join(', '));
       row('Popularity', `${p.pop} Wikipedia sitelinks (probe: sl ${p.sl ?? '-'})`);
-      row('AI featured / old featured', `${p.aiFeat ? 'yes' : 'no'} / ${p.oldFeat ? 'yes' : 'no'}${p.aiRating !== undefined ? ', AI rating ' + p.aiRating.toFixed(1) : ''}${p.aiReview ? ', needs review' : ''}`);
+      row('ai_featured (data) / rps_featured (app)', `${p.aiFeat ? 'yes' : 'no'} / ${p.rpsFeat ? 'yes' : 'no'}${p.aiRating !== undefined ? ', AI rating ' + p.aiRating.toFixed(1) : ''}${p.aiReview ? ', needs review' : ''}`);
       row('Named art', p.hasArt ? 'yes (Art/places PNG exists)' : 'no');
       row('Description', p.shortDescription);
       row('Summary', p.summary);

@@ -7,6 +7,7 @@ import collections
 import sys
 
 import build_catalog as bc
+import catalog_io
 import museum_set as ms
 
 SEEDS = ["Q34038"]
@@ -14,7 +15,7 @@ MIN_SL = 10
 MIN_HEIGHT_M, MIN_SL_TALL = 50, 4
 PER_COUNTRY = 40
 LIMIT = 600
-FAMOUS_SL = 60   # new waterfall-only places are featured candidates only from here on (see apply_featured.py)
+FAMOUS_SL = 60   # new waterfall-only places are featured candidates only from here on (see apply_opinions.py)
 GUARD_SUBTYPES = {"city", "capital", "airport"}
 GUARD_TAGS = {"cities", "capitals", "regionalCities"}
 SELECTED = set()
@@ -131,7 +132,7 @@ def retype(places):
 
 if __name__ == "__main__":
     import json
-    prev = {p["id"]: p for p in json.load(open(bc.ROOT / "Roampass/Resources/catalog.json"))["places"]}
+    prev = {p["id"]: p for p in catalog_io.load_places()}
     ccmap = bc.country_map(False)
     r = rows(False)
     print("candidates", len(r))

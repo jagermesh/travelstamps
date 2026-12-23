@@ -1002,6 +1002,8 @@ def build(refresh, pin_existing=True):
             p["countryCodes"] = ["UA"]
     import region_countries  # per-place region -> country mapping for multi-country places
     region_countries.apply(places, refresh)
+    import catalog_fixes  # owner corrections of 2026-12-23 by stable id: final values, LAST so nothing restores an older value
+    catalog_fixes.apply(places, strict=False)
 
     present = sorted({c for p in places for c in p["countryCodes"]})
     national = {c for p in places if p["kind"] == "national" for c in p["countryCodes"]}
@@ -1052,11 +1054,10 @@ def main():
     counts = {k: sum(1 for p in places if p["kind"] == k) for k in ("national", "regional", "protected", "landmark")}
     counts["places"] = len(places)
     counts["countries"] = len(countries)
-    text = json.dumps({"generatedAt": datetime.date.today().isoformat(), "counts": counts,
-                       "aliases": dict(sorted(__import__("dedupe_places").ALIASES.items(), key=lambda kv: int(kv[0][4:]))),
-                       "places": places, "countries": countries}, ensure_ascii=False,
-                      separators=(",", ":"))
-    OUT.write_text(text + "\n", encoding="utf-8")
+    import catalog_io  # the one writer of catalog.json (the database build input); refreshes roampass.sqlite when the bytes changed
+    catalog_io.save_catalog({"generatedAt": datetime.date.today().isoformat(), "counts": counts,
+                             "aliases": dict(sorted(__import__("dedupe_places").ALIASES.items(), key=lambda kv: int(kv[0][4:]))),
+                             "places": places, "countries": countries}, OUT)
     report(places, countries, OUT.stat().st_size)
 
 

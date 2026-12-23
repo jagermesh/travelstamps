@@ -1,0 +1,953 @@
+[
+  {
+    "id": "wd:Q155246",
+    "gate": "apply",
+    "current": {
+      "id": "wd:Q155246",
+      "name": "Hierve el Agua",
+      "countryCodes": [
+        "MX"
+      ],
+      "region": "Oaxaca",
+      "latitude": 16.8655,
+      "longitude": -96.276,
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "biome": "canyon",
+      "interests": [
+        "waterfalls"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q155246",
+      "name": "Hierve el Agua",
+      "countryCodes": [
+        "MX"
+      ],
+      "region": "Oaxaca",
+      "latitude": 16.8655,
+      "longitude": -96.276,
+      "kind": "landmark",
+      "subtype": "landmark",
+      "biome": "canyon",
+      "feat": false,
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "full_all": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/MX",
+        "/rps_interest/landmarks",
+        "/rps_interest/waterfalls",
+        "/rps_country_interest/MX/landmarks",
+        "/rps_country_interest/MX/waterfalls"
+      ]
+    },
+    "after_if_accepted": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks"
+      ],
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/MX",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/MX/landmarks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q700606",
+    "gate": "apply",
+    "current": {
+      "id": "wd:Q700606",
+      "name": "Museum of Sarajevo 1878–1918",
+      "countryCodes": [
+        "BA"
+      ],
+      "city": "Sarajevo",
+      "region": "Federation of Bosnia and Herzegovina",
+      "latitude": 43.8609,
+      "longitude": 18.4276,
+      "kind": "landmark",
+      "subtype": "museum",
+      "biome": "city",
+      "interests": [
+        "museums"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q700606",
+      "name": "Museum of Sarajevo",
+      "countryCodes": [
+        "BA"
+      ],
+      "city": "Sarajevo",
+      "region": "Federation of Bosnia and Herzegovina",
+      "latitude": 43.8609,
+      "longitude": 18.4276,
+      "kind": "landmark",
+      "subtype": "museum",
+      "biome": "city",
+      "interests": [
+        "museums"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks",
+        "museums"
+      ],
+      "full_all": [
+        "landmarks",
+        "museums"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks",
+        "museums"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BA",
+        "/rps_interest/landmarks",
+        "/rps_interest/museums",
+        "/rps_country_interest/BA/landmarks",
+        "/rps_country_interest/BA/museums"
+      ]
+    },
+    "after_if_accepted": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks",
+        "museums"
+      ],
+      "full_all": [
+        "landmarks",
+        "museums"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks",
+        "museums"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BA",
+        "/rps_interest/landmarks",
+        "/rps_interest/museums",
+        "/rps_country_interest/BA/landmarks",
+        "/rps_country_interest/BA/museums"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q804144",
+    "gate": "apply",
+    "current": {
+      "id": "wd:Q804144",
+      "name": "Boquete",
+      "countryCodes": [
+        "PA"
+      ],
+      "region": "Chiriquí Province",
+      "latitude": 8.78,
+      "longitude": -82.4328,
+      "kind": "landmark",
+      "subtype": "landmark",
+      "biome": "monument",
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q804144",
+      "name": "Boquete",
+      "countryCodes": [
+        "PA"
+      ],
+      "region": "Chiriquí Province",
+      "latitude": 8.78,
+      "longitude": -82.4328,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "city",
+      "feat": false,
+      "ai_featured": true,
+      "interests": [
+        "regionalCities"
+      ]
+    },
+    "before": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks"
+      ],
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PA",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/PA/landmarks"
+      ]
+    },
+    "after_if_accepted": {
+      "active": true,
+      "isFeatured": true,
+      "base": null,
+      "active_groups": [
+        "regionalCities"
+      ],
+      "full_all": [
+        "regionalCities"
+      ],
+      "full_no_interests": [],
+      "selection_all": [
+        "regionalCities"
+      ],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/PA",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/PA/regionalCities"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q1360456",
+    "gate": "apply",
+    "current": {
+      "id": "wd:Q1360456",
+      "name": "Tambomachay",
+      "countryCodes": [
+        "PE"
+      ],
+      "city": "Cusco",
+      "region": "Cusco Department",
+      "latitude": -13.4808,
+      "longitude": -71.9647,
+      "kind": "landmark",
+      "subtype": "landmark",
+      "biome": "historic",
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q1360456",
+      "name": "Tambomachay",
+      "countryCodes": [
+        "PE"
+      ],
+      "city": "Cusco",
+      "region": "Cusco Department",
+      "latitude": -13.4808,
+      "longitude": -71.9647,
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "biome": "historic",
+      "feat": false,
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks"
+      ],
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PE",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/PE/landmarks"
+      ]
+    },
+    "after_if_accepted": {
+      "active": true,
+      "isFeatured": true,
+      "base": "historicSites",
+      "active_groups": [
+        "historicSites"
+      ],
+      "full_all": [
+        "historicSites"
+      ],
+      "full_no_interests": [
+        "historicSites"
+      ],
+      "selection_all": [
+        "historicSites"
+      ],
+      "selection_no_interests": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PE",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/PE/historicSites"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q1621383",
+    "gate": "map_check",
+    "current": {
+      "id": "wd:Q1621383",
+      "name": "Hjálparfoss",
+      "countryCodes": [
+        "IS"
+      ],
+      "region": "Southern Region",
+      "regions": [
+        "Southern Region",
+        "Árnessýsla"
+      ],
+      "latitude": 64.105,
+      "longitude": -19.8369,
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "biome": "canyon",
+      "interests": [
+        "waterfalls"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q1621383",
+      "name": "Hjálparfoss",
+      "countryCodes": [
+        "IS"
+      ],
+      "region": "Southern Region",
+      "regions": [
+        "Southern Region",
+        "Árnessýsla"
+      ],
+      "latitude": 64.116,
+      "longitude": -19.8497,
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "biome": "canyon",
+      "interests": [
+        "waterfalls"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "full_all": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IS",
+        "/rps_interest/landmarks",
+        "/rps_interest/waterfalls",
+        "/rps_country_interest/IS/landmarks",
+        "/rps_country_interest/IS/waterfalls"
+      ]
+    },
+    "after_if_accepted": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "full_all": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IS",
+        "/rps_interest/landmarks",
+        "/rps_interest/waterfalls",
+        "/rps_country_interest/IS/landmarks",
+        "/rps_country_interest/IS/waterfalls"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q5944942",
+    "gate": "first_package",
+    "current": {
+      "id": "wd:Q5944942",
+      "name": "Tule Lake National Monument",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "California",
+      "latitude": 41.8894,
+      "longitude": -121.3747,
+      "kind": "protected",
+      "subtype": "national_monument",
+      "biome": "lake",
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q5944942",
+      "name": "Tule Lake National Monument",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "California",
+      "latitude": 41.8894,
+      "longitude": -121.3747,
+      "kind": "landmark",
+      "subtype": "historical_monument",
+      "biome": "historic",
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "isFeatured": false,
+      "base": "natureReserves",
+      "active_groups": [
+        "natureReserves"
+      ],
+      "full_all": [
+        "natureReserves"
+      ],
+      "full_no_interests": [
+        "natureReserves"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    "after_if_accepted": {
+      "active": true,
+      "isFeatured": false,
+      "base": "historicSites",
+      "active_groups": [
+        "historicSites"
+      ],
+      "full_all": [
+        "historicSites"
+      ],
+      "full_no_interests": [
+        "historicSites"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/US/historicSites"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q225060",
+    "gate": "apply",
+    "current": {
+      "id": "wd:Q225060",
+      "name": "Alter do Chão",
+      "countryCodes": [
+        "BR"
+      ],
+      "region": "Pará",
+      "latitude": -2.5167,
+      "longitude": -54.95,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q225060",
+      "name": "Alter do Chão",
+      "countryCodes": [
+        "BR"
+      ],
+      "region": "Pará",
+      "latitude": -2.5167,
+      "longitude": -54.95,
+      "kind": "landmark",
+      "subtype": "landmark",
+      "biome": "coast",
+      "feat": false,
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks"
+      ],
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BR",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/BR/landmarks"
+      ]
+    },
+    "after_if_accepted": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks"
+      ],
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BR",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/BR/landmarks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q393878",
+    "gate": "preserve",
+    "current": {
+      "id": "wd:Q393878",
+      "name": "King Edward Point",
+      "countryCodes": [
+        "GB"
+      ],
+      "latitude": -54.2823,
+      "longitude": -36.4871,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "city",
+      "interests": [
+        "regionalCities"
+      ],
+      "feat": false,
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q393878",
+      "name": "King Edward Point",
+      "countryCodes": [
+        "GB"
+      ],
+      "latitude": -54.2823,
+      "longitude": -36.4871,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "city",
+      "interests": [
+        "regionalCities"
+      ],
+      "feat": false,
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "isFeatured": false,
+      "base": null,
+      "active_groups": [
+        "regionalCities"
+      ],
+      "full_all": [
+        "regionalCities"
+      ],
+      "full_no_interests": [],
+      "selection_all": [
+        "regionalCities"
+      ],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/GB",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/GB/regionalCities"
+      ]
+    },
+    "after_if_accepted": {
+      "active": true,
+      "isFeatured": false,
+      "base": null,
+      "active_groups": [
+        "regionalCities"
+      ],
+      "full_all": [
+        "regionalCities"
+      ],
+      "full_no_interests": [],
+      "selection_all": [
+        "regionalCities"
+      ],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/GB",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/GB/regionalCities"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q2895643",
+    "gate": "apply",
+    "current": {
+      "id": "wd:Q2895643",
+      "name": "Benagil",
+      "countryCodes": [
+        "PT"
+      ],
+      "latitude": 37.0875,
+      "longitude": -8.4258,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q2895643",
+      "name": "Benagil",
+      "countryCodes": [
+        "PT"
+      ],
+      "latitude": 37.0875,
+      "longitude": -8.4258,
+      "kind": "landmark",
+      "subtype": "landmark",
+      "biome": "coast",
+      "feat": false,
+      "ai_featured": true
+    },
+    "before": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks"
+      ],
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PT",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/PT/landmarks"
+      ]
+    },
+    "after_if_accepted": {
+      "active": true,
+      "isFeatured": true,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks"
+      ],
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [
+        "landmarks"
+      ],
+      "selection_no_interests": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PT",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/PT/landmarks"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q7021532",
+    "gate": "preserve",
+    "current": {
+      "id": "wd:Q7021532",
+      "name": "Nez Perce National Forest",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Idaho",
+      "latitude": 45.45,
+      "longitude": -115.918,
+      "kind": "protected",
+      "subtype": "national_forest",
+      "biome": "forest",
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q7021532",
+      "name": "Nez Perce National Forest",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Idaho",
+      "latitude": 45.45,
+      "longitude": -115.918,
+      "kind": "protected",
+      "subtype": "national_forest",
+      "biome": "forest",
+      "ai_featured": false
+    },
+    "before": {
+      "active": true,
+      "isFeatured": false,
+      "base": "natureReserves",
+      "active_groups": [
+        "natureReserves"
+      ],
+      "full_all": [
+        "natureReserves"
+      ],
+      "full_no_interests": [
+        "natureReserves"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    "after_if_accepted": {
+      "active": true,
+      "isFeatured": false,
+      "base": "natureReserves",
+      "active_groups": [
+        "natureReserves"
+      ],
+      "full_all": [
+        "natureReserves"
+      ],
+      "full_no_interests": [
+        "natureReserves"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    }
+  },
+  {
+    "id": "wd:Q12367079",
+    "gate": "apply",
+    "current": {
+      "id": "wd:Q12367079",
+      "name": "Stone Bridge",
+      "countryCodes": [
+        "EE"
+      ],
+      "region": "Tartu County",
+      "latitude": 58.3808,
+      "longitude": 26.7259,
+      "kind": "landmark",
+      "subtype": "bridge",
+      "biome": "monument",
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q12367079",
+      "name": "Stone Bridge",
+      "countryCodes": [
+        "EE"
+      ],
+      "region": "Tartu County",
+      "latitude": 58.3808,
+      "longitude": 26.7259,
+      "kind": "landmark",
+      "subtype": "bridge",
+      "biome": "monument",
+      "ai_featured": false,
+      "retired": true
+    },
+    "before": {
+      "active": true,
+      "isFeatured": false,
+      "base": "landmarks",
+      "active_groups": [
+        "landmarks"
+      ],
+      "full_all": [
+        "landmarks"
+      ],
+      "full_no_interests": [
+        "landmarks"
+      ],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": [
+        "/rps",
+        "/rps_country/EE",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/EE/landmarks"
+      ]
+    },
+    "after_if_accepted": {
+      "active": false,
+      "isFeatured": false,
+      "base": "landmarks",
+      "active_groups": [],
+      "full_all": [],
+      "full_no_interests": [],
+      "selection_all": [],
+      "selection_no_interests": [],
+      "paths": []
+    }
+  }
+]

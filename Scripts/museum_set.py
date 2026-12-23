@@ -6,6 +6,7 @@ import collections
 import sys
 
 import build_catalog as bc
+import catalog_io
 
 SEEDS = ["Q33506", "Q1007870"]
 MIN_SL = 15
@@ -143,7 +144,7 @@ if __name__ == "__main__":
     keepset, nm = primary(r, False)
     print(len(r), "->", len(keepset), "primary museums")
     r = {q: v for q, v in r.items() if q in keepset}
-    cat = {p["id"][3:]: p for p in json.load(open(bc.ROOT / "Roampass/Resources/catalog.json"))["places"]}
+    cat = {p["id"][3:]: p for p in catalog_io.load_places()}
     sel, per = select(r, ccmap, set(cat) & set(r))
     print(len(r), "candidates;", len(sel), "selected;", len(set(sel) & set(cat)), "already in catalog")
     print(per.most_common(15))

@@ -187,7 +187,7 @@ struct InterestHiddenBaseTests {
         for (interests, hidden) in [(Set<Interest>(), Set<PlaceGroup>([.historicSites])), ([.castles], [.historicSites]), ([], [])] {
             let s = summary(c, ["c1", "c2"], interests: interests, hidden: hidden)
             let castles = try #require(s.groups.first { $0.group == .castles })
-            #expect(castles.visited == 2 && castles.total == 3)
+            #expect(castles.visited == 2 && castles.total == 2, "c2 (featured) and the visited non-featured c1; the unvisited non-featured cch is out")
             #expect(s.groups.contains { $0.group == .historicSites })
             #expect(s.visited == 2 && s.extraVisited == 0)
         }
@@ -218,10 +218,11 @@ struct InterestHiddenBaseTests {
 
     @Test func aPlaceReachableOnlyThroughADisabledGroupStillCountsOverall() throws {
         let c = try I.mixed()
-        // l1: not featured, only a lighthouse. gone / nope are unknown or retired.
+        // l1: not featured, only a lighthouse (a visited non-featured place counts on both sides). gone / nope are unknown or retired.
         let s = summary(c, ["l1"], interests: [], hidden: Self.allBase)
         #expect(s.visited == 1 && s.extraVisited == 0)
-        #expect(s.total == reference(c, []).total)
+        #expect(s.total == reference(c, ["l1"]).total)
+        #expect(s.total == reference(c, []).total + 1)
         #expect(s.groups.first { $0.group == .lighthouses }?.visited == 1)
     }
 
@@ -277,7 +278,8 @@ struct InterestHiddenBaseTests {
         }
         let reference = try labels(Set(Interest.allCases), [])
         #expect(reference.contains("award:firsts.historicSites") && reference.contains("award:firsts.nationalParks"))
-        #expect(reference.contains("award:interest.mountains.1") && reference.contains("award:interest.castles.1"))
+        // Castles: the featured c2 is the only castle that counts (c1 / cch are non-featured and unvisited), so its medal is the completion one.
+        #expect(reference.contains("award:interest.mountains.1") && reference.contains("award:interest.castles.all"))
         for hidden in [Set<PlaceGroup>(), [.historicSites, .nationalParks], Self.allBase] {
             for interests in [Set<Interest>(), [.castles], Set(Interest.allCases)] {
                 #expect(try labels(interests, hidden) == reference, "\(hidden) \(interests)")

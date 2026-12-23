@@ -1,0 +1,922 @@
+[
+ {
+  "id": "wd:Q744001",
+  "old": {
+   "name": "Tarxien",
+   "countries": [
+    "MT"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    35.865,
+    14.5111
+   ],
+   "facts": {
+    "shortDescription": "town in Malta",
+    "areaSquareKm": 0.9,
+    "elevationMeters": 59.0
+   }
+  },
+  "known": {
+   "cityLinks": [
+    {
+     "id": "wd:Q781921",
+     "name": "Marsaxlokk",
+     "subtype": "historic_town",
+     "city": "Tarxien",
+     "countryCodes": [
+      "MT"
+     ]
+    }
+   ],
+   "wd.description": "town in Malta",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q3957 town"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+0.9",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+59",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P361": [
+    "part of",
+    [
+     [
+      "Q120512566 Port Region"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/MT",
+    "Размер и высота населённого пункта известны, однако конкретные культурные, исторические или природные особенности не указаны.",
+    "Не хватает сведений о конкретном историческом объекте самого Таршиена."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1379265485",
+  "metadata": {
+   "qid": "Q744001",
+   "title": "Tarxien",
+   "pageid": 1211468,
+   "lang": "en",
+   "revision": 1379265485,
+   "checked": "2026-12-23T05:58:10.902786+00:00",
+   "hashes": [
+    "edbfa40060796770033b67f0b48b29bd6e69b7237bb49a97a1040c5d01f99deb",
+    "db24b4e5a1ec22942fcef98f46ba4517cc280d763fae26bce7661c3bb4ebfc57",
+    "1335ffae6d2245a51b5c5f2c3d9d8198aaf4d51a2d447b6178d684f4c350caef",
+    "84c953d3f97a65b14e16a5d919c539f87d040aa491167c246cb4a24049d27588"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q745861",
+  "old": {
+   "name": "Guy W. Talbot State Park",
+   "countries": [
+    "US"
+   ],
+   "groups": [
+    "stateAndRegionalParks"
+   ],
+   "kind": "regional",
+   "subtype": "state_park",
+   "coordinates": [
+    45.5354,
+    -122.2254
+   ],
+   "facts": {
+    "shortDescription": "state park in Oregon, United States",
+    "managedBy": "Oregon Parks and Recreation Department"
+   }
+  },
+  "known": {
+   "wd.description": "state park in Oregon, United States",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q37899979 Oregon state park"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_interest/stateAndRegionalParks",
+    "Указаны тип парка и управляющая организация, но отсутствуют характеристики его территории и природных особенностей.",
+    "Не описана отличительная ландшафтная особенность парка."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1362601573",
+  "metadata": {
+   "qid": "Q745861",
+   "title": "Guy W. Talbot State Park",
+   "pageid": 10039896,
+   "lang": "en",
+   "revision": 1362601573,
+   "checked": "2026-12-23T05:58:10.903063+00:00",
+   "hashes": [
+    "cb64e64591885768be577d5cb0d06effd586dddbce4a55902a99b185e7f4a2cf",
+    "b35cb1ddbe309961db0de490b603e8f4a8243c2c95f0959241c7b7537da940d9",
+    "caf928a465001b92c8b577ef3a14aa8a2fe1884390b8324a27f608369974dd71",
+    "c03201fd094b0f8bb99a3638fe74a1be9debc78fc2708716701b7400991a88d7"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q751318",
+  "old": {
+   "name": "Porta Maggiore",
+   "countries": [
+    "IT"
+   ],
+   "groups": [
+    "historicSites"
+   ],
+   "kind": "landmark",
+   "subtype": "gate",
+   "coordinates": [
+    41.8915,
+    12.5152
+   ],
+   "facts": {
+    "shortDescription": "building in Esquilino, Italy"
+   }
+  },
+  "known": {
+   "wd.description": "building in Esquilino, Italy",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q82117 city gate"
+     ],
+     [
+      "Q839954 archaeological site"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Указаны ворота и общее описание здания, отсутствуют сведения об архитектуре и историческом значении сооружения.",
+    "Не хватает конкретной архитектурной особенности ворот."
+   ],
+   [
+    "/rps_country/IT",
+    "Страна согласована, но отсутствуют конкретные особенности сооружения, характеризующие его как цель поездки.",
+    "Не хватает сведений об историческом значении ворот в Италии."
+   ],
+   [
+    "/rps_interest/historicSites",
+    "Для исторического сравнения отсутствуют датировка, сведения о первоначальном назначении или историческом контексте ворот.",
+    "Не установлено первоначальное историческое назначение сооружения."
+   ],
+   [
+    "/rps_country_interest/IT/historicSites",
+    "Страна и категория указаны, но исторические характеристики сооружения отсутствуют.",
+    "Не раскрыта роль ворот в конкретной эпохе итальянской истории."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1391554899",
+  "metadata": {
+   "qid": "Q751318",
+   "title": "Porta Maggiore",
+   "pageid": 2896277,
+   "lang": "en",
+   "revision": 1391554899,
+   "checked": "2026-12-23T05:58:10.906500+00:00",
+   "hashes": [
+    "72f2408c0d9989c94c82943202333515834f9be8baf9b5288fa87bbb0c1d540c",
+    "e0573566ac4f79c410eff4368525d61363b580d170b7d0deb7e847258a375c24",
+    "3302f2df2dca5740c97d170ad821956dcf8a628749dc9faa21c40ebebe5a5725",
+    "d208124dc8ef5540a05ecd13b37f8235872fe2d12c14d3118e8d01366e7e636d"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q755765",
+  "old": {
+   "name": "Hawaasa",
+   "countries": [
+    "ET"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    7.05,
+    38.4667
+   ],
+   "facts": {
+    "shortDescription": "city in Ethiopia",
+    "areaSquareKm": 50.0,
+    "elevationMeters": 1708.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Ethiopia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city"
+     ],
+     [
+      "Q1549591 big city"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+1708",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+50",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Тип города, площадь и высота описаны, но отсутствуют конкретные особенности, характеризующие город как самостоятельную цель поездки.",
+    "Не хватает характерной особенности городской архитектуры."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1383579236",
+  "metadata": {
+   "qid": "Q755765",
+   "title": "Hawassa",
+   "pageid": 2081637,
+   "lang": "en",
+   "revision": 1383579236,
+   "checked": "2026-12-23T05:58:10.910189+00:00",
+   "hashes": [
+    "e1c2a1f8b71ffaed3e437937494311f5d2e9e38e4fa13ff238e76010ddcadaba",
+    "70c596f8e0c95c70b99c98c3c0a354c940dacf566fcbb5e30dda479bcd1d856b",
+    "ddc58d29bfedb3ca2d36e7509877884033614bec7d1c83f70ef0e52ba79f0bb4",
+    "a66d26a1c30478dea9bde012d6fa281f4f6075e29ebe7f231bdf3058ceb18895",
+    "eee5d3c0aacb2668ad241ba9d4ba9016b823e16727cf218f2c83c54906ccfd48",
+    "2928c4bf53bd02d9d7302b54ee2d8dc7dc5f7ed777f09815b31b923e5de8faaa",
+    "227ce462806056519f3553b8f7e3ec7b2be18740ae01c45dd2bf838a4446248e",
+    "47ce2616a3c0a6af7b0f3c6b4f9c543ee564117562e5bb1a50773e505d92e1bb",
+    "01a7d96b4525da673e4d014de3e52648da145ca104445b6e701b923f9bfc8449",
+    "6dfcf111e0b034095352fdf90a18df4960da53433686e565c509fc2d86c432fc",
+    "3b9b86012bcd522bb1e92520be69e56e8cc656559193ae0f606588adb84a34d5",
+    "b49468ff3c81c7c745cf5c4b303893f1d7a2126749050957983548dc2c696b6d",
+    "d4ff3f300da08deb7b5a110d2027b17476ff40a5b7b2a4dae81f615c87f092a6",
+    "7230b5cf4bcea66fb5c9f0d7c9a3b8c5df58396fa3ff8592996c07300b00bf97",
+    "50b36b3c025e76b920576f6567317eb3ec266d3a9f32695c5fde8e21358081b1",
+    "4f8f78edd45ffab12f7f226ea75522909aec597f9f15524d62ce39aae2818c74"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q756561",
+  "old": {
+   "name": "Atlantic Ocean Road",
+   "countries": [
+    "NO"
+   ],
+   "groups": [
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "landmark",
+   "coordinates": [
+    63.0167,
+    7.3545
+   ],
+   "facts": {
+    "shortDescription": "road in Møre og Romsdal, Norway",
+    "inceptionYear": 1989
+   }
+  },
+  "known": {
+   "wd.description": "road in Møre og Romsdal, Norway",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q34442 road"
+     ]
+    ]
+   ],
+   "P2043": [
+    "length",
+    [
+     [
+      [
+       "+8.3",
+       "Q828224",
+       "kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1989-07-07T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P1435": [
+    "heritage designation",
+    [
+     [
+      "Q11970056 cultural heritage preservation in Norway"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/NO",
+    "Указана дорога в Норвегии, но отсутствуют характеристики, обосновывающие самостоятельную цель поездки.",
+    "Не хватает характерной особенности ландшафта вдоль дороги."
+   ],
+   [
+    "/rps",
+    "Описание дороги не содержит конкретных природных, инженерных или культурных особенностей для сравнения самостоятельных целей поездки.",
+    "Не хватает уникальной конструктивной особенности дороги."
+   ],
+   [
+    "/rps_interest/landmarks",
+    "Для сравнения достопримечательностей необходимы конкретные сведения об инженерных или ландшафтных особенностях дороги.",
+    "Не описано отличительное инженерное решение."
+   ],
+   [
+    "/rps_country_interest/NO/landmarks",
+    "Норвежский контекст согласован, но отличительные характеристики дороги как достопримечательности отсутствуют.",
+    "Не раскрыто архитектурно-инженерное значение дороги в Норвегии."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1350121445",
+  "metadata": {
+   "qid": "Q756561",
+   "title": "Atlantic Ocean Road",
+   "pageid": 452270,
+   "lang": "en",
+   "revision": 1350121445,
+   "checked": "2026-12-23T05:58:10.910586+00:00",
+   "hashes": [
+    "c60949d80417888badf9a9a4d3f8b3c5a5d6ec75d9460e3759aaefbbec56e49a",
+    "2e314415bb67d2e818219d6b8f8dc9e99a2ee659b6714c5f0dab8e675d6d211e",
+    "160d365687fdbb07c3e075087d94d45aeca857aaf6c756310f37c39cf09a4b1a",
+    "c3cc1fd20a25ac5bb2232bf3c8f67fdbdedbfc5104f0345cc28e60a42d783457",
+    "d5f5c0f5e517cd624792e63b004d79a836532f27e125bc55d22c191755ae1b5f",
+    "3784c71e548de884e3d048be11d8da327d486196a2b6ef2c7d007f88949719ec",
+    "d055a812cee766c7a061cc234834bbe15316175562875e021337049f62e8569f",
+    "5f4dae9eebb0de0c9d8e4fd6b03fa408b7fd453c53cd513b78acabdee67d0eba",
+    "2b86d5b31d714838108b26d7beb9af5df1ee0b61137dbf05cd81385ae04c87a5",
+    "3169dc0c69c2dc16539cf3ec633d8131663906d92ecfac6f8e613e687c8d60f0",
+    "8e9ba86afc82d781db94cce78d264d0c5f28f78c5cb322bba2b62d01278edc34",
+    "b567889261b518c2a13e7c33881ffcd2c3e20e29f0c8c4a46e1363ff987dd57c"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q769604",
+  "old": {
+   "name": "Parco naturale provinciale dell' Adamello Brenta",
+   "countries": [
+    "IT"
+   ],
+   "groups": [
+    "stateAndRegionalParks"
+   ],
+   "kind": "regional",
+   "subtype": "regional_park",
+   "coordinates": [
+    46.22,
+    10.86
+   ],
+   "facts": {
+    "shortDescription": "nature park in Italy",
+    "inceptionYear": 1988,
+    "areaSquareKm": 620.5
+   }
+  },
+  "known": {
+   "wd.description": "nature park in Italy",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q6063204 regional park"
+     ],
+     [
+      "Q473972 protected area"
+     ]
+    ]
+   ],
+   "P527": [
+    "has part(s)",
+    [
+     [
+      "Q47510451 Adamello"
+     ]
+    ]
+   ],
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545639 IUCN category IV: Habitat/Species Management Area"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1988-01-01T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+62052.0",
+       "Q35852",
+       "hectare"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Площадь и год основания природного парка известны, но отсутствуют характеристики его ландшафтов и природных достопримечательностей.",
+    "Не хватает описания характерного природного ландшафта парка."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1362689339",
+  "metadata": {
+   "qid": "Q769604",
+   "title": "Adamello Brenta Natural Park",
+   "pageid": 70861538,
+   "lang": "en",
+   "revision": 1362689339,
+   "checked": "2026-12-23T05:58:10.910847+00:00",
+   "hashes": [
+    "876feabf85e6893d12ad9d42af7d61bac27b892c807a29ca183d51a2acb6a683",
+    "744dafaf034e4a70c86047a87701826a09f1d0f07d630a05d8333ebfe736ffb5",
+    "09837415018b5dc4ade21acf4b6a25790fc7b20d12e669c829f3556eb1e873b7"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q777162",
+  "old": {
+   "name": "Nakhon Phanom",
+   "countries": [
+    "TH"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    17.4069,
+    104.7808
+   ],
+   "facts": {
+    "shortDescription": "town in Nakhon Phanom province, Thailand",
+    "elevationMeters": 149.0
+   }
+  },
+  "known": {
+   "wd.description": "town in Nakhon Phanom province, Thailand",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q13025342 thesaban mueang"
+     ],
+     [
+      "Q902814 border city"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+149",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/TH/regionalCities",
+    "Расположение города согласовано, но высота над уровнем моря не раскрывает его конкретных исторических, культурных или городских особенностей.",
+    "Не хватает конкретного проявления приграничного характера в местной культуре."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1373589582",
+  "metadata": {
+   "qid": "Q777162",
+   "title": "Nakhon Phanom",
+   "pageid": 1481837,
+   "lang": "en",
+   "revision": 1373589582,
+   "checked": "2026-12-23T05:58:10.911065+00:00",
+   "hashes": [
+    "06d1e32ae97b20ad0b2d4b95eb8b8ab9043253daa2c886d667717a57a9245610",
+    "2a5eda2efb2c3e59646d70f59d334061ef9a5391de2dadb84b15178be06be5ba",
+    "8279d11d60a9a3b2c68746c85d56a3b8985778a77ec98594ecfb79902d84f6d8",
+    "4159770aa6c09a9705be56fc11486f51b99b17fae2e63b4301bcb15a21b8db24"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q787425",
+  "old": {
+   "name": "Papahānaumokuākea Marine National Monument",
+   "countries": [
+    "US"
+   ],
+   "groups": [
+    "natureReserves"
+   ],
+   "kind": "protected",
+   "subtype": "marine_protected_area",
+   "coordinates": [
+    25.5,
+    -170.5
+   ],
+   "facts": {
+    "shortDescription": "national monument in the United States",
+    "inceptionYear": 2006,
+    "areaSquareKm": 1508870.0,
+    "managedBy": "United States Fish and Wildlife Service",
+    "unescoYear": 2010
+   }
+  },
+  "known": {
+   "wd.description": "national monument in the United States",
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545608 IUCN category Ia: Strict Nature Reserve"
+     ]
+    ]
+   ],
+   "P1435": [
+    "heritage designation",
+    [
+     [
+      "Q9259 World Heritage Site",
+      {
+       "P580": [
+        [
+         "+2010-01-01T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q893775 National Monument of the United States"
+     ],
+     [
+      "Q1367500 marine protected area"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+2006-06-15T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+1508870",
+       "Q712226",
+       "square kilometre"
+      ]
+     ],
+     [
+      [
+       "+582578",
+       "Q232291",
+       "square mile"
+      ]
+     ],
+     [
+      [
+       "+36207499",
+       "Q35852",
+       "hectare"
+      ],
+      {
+       "P518": [
+        "Q9259"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q139821989 Papahānaumokuākea National Marine Sanctuary"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Масштаб морской территории известен, но конкретные природные особенности самостоятельной цели поездки не раскрыты.",
+    "Не хватает конкретной особенности морской экосистемы."
+   ],
+   [
+    "/rps_country/US",
+    "Американская принадлежность и масштаб указаны, но индивидуальные природные особенности объекта не описаны.",
+    "Не хватает сведений о характерном природном комплексе этой американской территории."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1391118867",
+  "metadata": {
+   "qid": "Q787425",
+   "title": "Papahānaumokuākea Marine National Monument",
+   "pageid": 5574200,
+   "lang": "en",
+   "revision": 1391118867,
+   "checked": "2026-12-23T05:58:10.911368+00:00",
+   "hashes": [
+    "6acf6b010035d388074ab5b0ec95aeb07a44993bbfa94f6310be94c0bb54de21",
+    "1be99d7dd8fb903454f2d560afc150b3aba8e73ae599ca2a70f701833faeb3bf",
+    "abb6c2b07762820f02850c9005402bac31fbfe9fea6d5a9b5a4681623be81d92",
+    "3388d528a9519be1291ff1964f5315bdd2248a77f8a035a60f3cb70cb597f0d7",
+    "422d49b5898c0ca49636c288990e24af457f482baa937aa8f05465cf8d456e21",
+    "4b8876dbcd25cce4edc19b87377a70088d1f4dee0be2a69a5037b342b3b2dc38",
+    "565363b0a1a4c1478ff97be4fd1e0d75be1e49f47e2e26ebf8d352a48ef09ec4",
+    "242b0bf6a00a02f354c8687cecebca629a76f86ad4a73a5096c0f793f18b4725",
+    "4d77a0d4b94a5e04e04f91d1fa02ca9b5ca2d562a85c9c2c9424ff895fdac47a",
+    "19ab5652e5830b0c8302f9361172e511ef66fe72872649da0460400c0f9f9b6e"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q791635",
+  "old": {
+   "name": "Awash National Park",
+   "countries": [
+    "ET"
+   ],
+   "groups": [
+    "nationalParks"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "coordinates": [
+    9.0,
+    40.0
+   ],
+   "facts": {
+    "shortDescription": "national park in Ethiopia",
+    "inceptionYear": 1969,
+    "areaSquareKm": 752.6
+   }
+  },
+  "known": {
+   "wd.description": "national park in Ethiopia",
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545628 IUCN category II: National Park"
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q46169 national park"
+     ],
+     [
+      "Q22698 park"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1969-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+752.6",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Размер и возраст национального парка известны, но отсутствуют характеристики природных объектов, определяющих его самостоятельную привлекательность.",
+    "Не хватает конкретной характеристики самобытной экосистемы парка."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1372492481",
+  "metadata": {
+   "qid": "Q791635",
+   "title": "Awash National Park",
+   "pageid": 2379439,
+   "lang": "en",
+   "revision": 1372492481,
+   "checked": "2026-12-23T05:58:10.911587+00:00",
+   "hashes": [
+    "6dc7ace0033fad76608c9d24d7fe1a355f9ca86e73685370d775b068a816cca6",
+    "c8a36ed988842005cef2081454613729334656de6cc5572e3940b80f238bd101",
+    "1997de470801826734d015f39752ab22fe46d4b2a29c35c4e5c689d510f595d8",
+    "04e5cd5249634d7560125d27543177674e526760ab77f3970ddfbb26ac53fb75",
+    "1397f0a641ce11cc330a3114f4fa01df4748bd439bde53c23bd4fcc669b65174"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q804035",
+  "old": {
+   "name": "Biržai",
+   "countries": [
+    "LT"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    56.2,
+    24.75
+   ],
+   "facts": {
+    "shortDescription": "town in Lithuania",
+    "areaSquareKm": 16.4,
+    "elevationMeters": 53.0
+   }
+  },
+  "known": {
+   "wd.description": "town in Lithuania",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q3957 town"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+53",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P206": [
+    "located in or next to body of water",
+    [
+     [
+      "Q3500428 Apaščia"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+16.35",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/LT",
+    "Страна, тип населённого пункта, площадь и высота указаны, но отсутствуют особенности города, существенные для самостоятельной поездки.",
+    "Не описана характерная особенность городского ландшафта, связанная с Apaščia."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1390640945",
+  "metadata": {
+   "qid": "Q804035",
+   "title": "Biržai",
+   "pageid": 3882651,
+   "lang": "en",
+   "revision": 1390640945,
+   "checked": "2026-12-23T05:58:10.911874+00:00",
+   "hashes": [
+    "415064e1e3ce686a308af6717c7db42dbd6bf77f87101d1c389c80f12c5c7a8a",
+    "1d8d6f3a8b1256bef3ee0166f92277565783c7b1ab6e87afc5e8bbdc3e8783fa"
+   ]
+  }
+ }
+]

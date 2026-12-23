@@ -1,0 +1,1008 @@
+[
+ {
+  "id": "wd:Q17581",
+  "old": {
+   "name": "Sydney Airport",
+   "countries": [
+    "AU"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    -33.9483,
+    151.1761
+   ],
+   "facts": {
+    "shortDescription": "international airport serving Sydney, Australia",
+    "elevationMeters": 6.4,
+    "openedYear": 1933,
+    "managedBy": "Sydney Airports Corporation Limited",
+    "namedAfter": "Sydney, Charles Kingsford Smith"
+   }
+  },
+  "known": {
+   "wd.description": "international airport serving Sydney, Australia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q1248784 airport"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+21",
+       "Q3710",
+       "foot"
+      ]
+     ]
+    ]
+   ],
+   "P1619": [
+    "date of official opening",
+    [
+     [
+      [
+       "+1933-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P361": [
+    "part of",
+    [
+     [
+      "Q3130 Sydney"
+     ]
+    ]
+   ],
+   "P527": [
+    "has part(s)",
+    [
+     [
+      "Q57910602 Terminal 1"
+     ],
+     [
+      "Q57910603 Terminal 2"
+     ],
+     [
+      "Q57910605 Terminal 3"
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q3912586 Sydney/J.A. Douglas McCurdy Airport"
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Описание характеризует транспортную функцию аэропорта, отсутствуют конкретные особенности самого объекта как самостоятельной цели поездки.",
+    "Недостаёт конкретной архитектурной или инженерной особенности терминалов."
+   ],
+   [
+    "/rps_country/AU",
+    "Австралийское местоположение подтверждено, конкретная самостоятельная привлекательность аэропорта для поездки не раскрыта.",
+    "Недостаёт конкретной особенности пассажирского опыта, отличающей аэропорт при сравнении направлений Австралии."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392311876",
+  "metadata": {
+   "qid": "Q17581",
+   "title": "Sydney Airport",
+   "pageid": 266313,
+   "lang": "en",
+   "revision": 1392311876,
+   "checked": "2026-12-23T05:57:51.453426+00:00",
+   "hashes": [
+    "d04e913420b0c386f764e589037cef80d62b12f7fd681a301d8a22205d90dd39",
+    "d479c14da8ece7973d693e5625b0574fd65b39ac31169cfdaf990145af70300e",
+    "9e65562b4f5e0a015dbc420910e201dc515a474dc75a6b883a2b07577edcc915",
+    "529a4f5e3c63584d651d694104195ff21270e1273df9893f429c5c38596865c5",
+    "16cb7e8ab3ad49272123c58ff3b585f07f4b34818ce723dac476ee8c6d981df0",
+    "e0caa99038b71fee7736abbe80c30018ea8c55d1a667b57f77c47d04f0ea2514"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q18459",
+  "old": {
+   "name": "Yongin",
+   "countries": [
+    "KR"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    37.2361,
+    127.2011
+   ],
+   "facts": {
+    "shortDescription": "city in Gyeonggi Province, South Korea",
+    "areaSquareKm": 591.4
+   }
+  },
+  "known": {
+   "cityLinks": [
+    {
+     "id": "wd:Q494673",
+     "name": "Everland",
+     "subtype": "theme_park",
+     "city": "Yongin",
+     "countryCodes": [
+      "KR"
+     ]
+    }
+   ],
+   "wd.description": "city in Gyeonggi Province, South Korea",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q4249901 special-status city"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+591.36",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/KR",
+    "Страна и площадь города указаны, но отсутствуют конкретные культурные, исторические или природные особенности самостоятельной цели поездки.",
+    "Не хватает конкретной особенности Everland, обосновывающей самостоятельную остановку в Ёнъине при поездке по Южной Корее."
+   ],
+   [
+    "/rps",
+    "Площадь и принадлежность к провинции характеризуют город, но его особенности как самостоятельной цели поездки не раскрыты.",
+    "Не указано, чем тематический парк Everland отличается от других парков."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1388202069",
+  "metadata": {
+   "qid": "Q18459",
+   "title": "Yongin",
+   "pageid": 386377,
+   "lang": "en",
+   "revision": 1388202069,
+   "checked": "2026-12-23T05:57:51.454004+00:00",
+   "hashes": [
+    "af82c4f955518b4db1beadf0a08dbdd790b4a6726d3a3229b1ea961d9b1b8664",
+    "fdf33323b1c0da474fa4f758225e3b6934dcdf1023e89d8c0b5232de3be5ed3e",
+    "db54d6e96e178847192a1d304832255f3366931c2bed2ae3dfd0d266c486682f",
+    "2c3b6d0dbd4fade4b1ff3a349d440086b303eda8e3f97dbdc447c424fe66f323",
+    "c6e1d56e091ad2ae3ce7f760bdcbd1f4e8d0e4d3ad1fd8dc5c7d5b0bd5e93fd3",
+    "8e6b1a26b81c18222a38eec9520f875ddcaf15633921e41d304cf3f88ac85ef6",
+    "eb71129d641703c5729fc27cfd4a59e8ff829faef39d8998fd8efcac5b244647",
+    "eac076247ccbc7c91b4478ba81d9fe6c8ea3e73c956c42e78d1b8062b0974516",
+    "0f3e8e562b0d18f0c5a6bb3c42a2c3259e7225336a0a49635c9cf2fb1e1122db",
+    "90bb99a197c1dbfed2585661ffc2644bf4cbf7e9f9565acdbc1d3165fd940914",
+    "a40b5c59ee65e87efacb737f37d236350f5e81c4a0424afbb75d6816f745b9a1",
+    "781bce8941cbe6b7aa6e3b49bddbc44ffa08950b9313db5f16944fe8c17525dc"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q19841",
+  "old": {
+   "name": "Knebworth House",
+   "countries": [
+    "GB"
+   ],
+   "groups": [
+    "filmLocations",
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "landmark",
+   "coordinates": [
+    51.8728,
+    -0.2148
+   ],
+   "facts": {
+    "shortDescription": "country house in Knebworth, Hertfordshire, England, UK",
+    "architect": "John Rebecca",
+    "architecturalStyle": "Gothic art"
+   }
+  },
+  "known": {
+   "wd.description": "country house in Knebworth, Hertfordshire, England, UK",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q2087181 historic house museum"
+     ],
+     [
+      "Q1343246 English country house"
+     ],
+     [
+      "Q16884952 country house"
+     ]
+    ]
+   ],
+   "P1435": [
+    "heritage designation",
+    [
+     [
+      "Q15700831 Grade II* listed building",
+      {
+       "P580": [
+        [
+         "+1952-06-09T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P912": [
+    "has facility",
+    [
+     [
+      "Q2775009 accessible toilet"
+     ]
+    ]
+   ],
+   "P149": [
+    "architectural style",
+    [
+     [
+      "Q46825 Gothic art"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_interest/filmLocations",
+    "Указаны архитектурные характеристики загородного дома. Отсутствуют сведения о съёмках конкретных фильмов или сериалов.",
+    "Не хватает названия конкретного фильма и сцены, снятой в этом доме."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1384631949",
+  "metadata": {
+   "qid": "Q19841",
+   "title": "Knebworth House",
+   "pageid": 1135131,
+   "lang": "en",
+   "revision": 1384631949,
+   "checked": "2026-12-23T05:57:51.454272+00:00",
+   "hashes": [
+    "536476dfa66a76e542aa9790891caeec27bcab75b45fcf111f8a607268a5207f",
+    "315e2f3c73ce50de88815b57fbacc927f034336f91268d30e8d29e7a4b6d295a",
+    "d848690cf030a694619c08dcdb3682579a61a74c67ca3d4a0fe905d7b91b6231",
+    "7c5e1d10ece04862895a70b67fe393b7d09a4887a1ce91e6c77107344febadef",
+    "bea2a9da73a145cc46953bce8809520f8215f9fd2e9990b3fc2b553ca326bbc8",
+    "a661c60129e6556ce8cbf68540881e668ac0c36453f119d78fa35816a669c19b",
+    "ca8888fccbb419df9fb4d8d2730c3a522b752a6ef84eba94d8ff5da18367ddbe"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q20932",
+  "old": {
+   "name": "Incheon International Airport",
+   "countries": [
+    "KR"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    37.4625,
+    126.4392
+   ],
+   "facts": {
+    "shortDescription": "international airport, near Seoul in South Korea",
+    "elevationMeters": 7.0,
+    "openedYear": 2001,
+    "managedBy": "Incheon International Airport Corporation",
+    "namedAfter": "Incheon"
+   }
+  },
+  "known": {
+   "wd.description": "international airport, near Seoul in South Korea",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q1248784 airport"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+23",
+       "Q3710",
+       "foot"
+      ]
+     ]
+    ]
+   ],
+   "P1619": [
+    "date of official opening",
+    [
+     [
+      [
+       "+2001-03-29T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Подтверждён тип международного аэропорта. Не указана его конкретная особенность как самостоятельной цели поездки.",
+    "Не указана отличительная инженерная или архитектурная особенность пассажирских терминалов."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392867363",
+  "metadata": {
+   "qid": "Q20932",
+   "title": "Incheon International Airport",
+   "pageid": 165522,
+   "lang": "en",
+   "revision": 1392867363,
+   "checked": "2026-12-23T05:57:51.454582+00:00",
+   "hashes": [
+    "0ca78afaf21582ee2fb666f0dbcbe4ad644da60e54f008ced44ef0873ae4ed29",
+    "8188de82833a903e8dab7f62392f392f4d6f196710c1c4cd71e6504922d5f1a3",
+    "355aa23077784c8eccdc7a4715677e572170c96142622306115dd85e43d519c6",
+    "6af3db14720bfbf5087f296928e984f1dc3fc88f07f5bd3d76822ab00218f897",
+    "6bfcdbece03db4053f88a0a54b7ebb2e1be2e2b4c00576b5e24a859367640655",
+    "9cc42127f02cfecdc043d18b47421e9e0c7bf614ed6a70acd111bc711b649d86",
+    "90db7e48c0d378bb6473f6f290cb5782315d21d6b45ab39a312391d0b72f70b4",
+    "c1c8493092a6cc4a6e5f9a8098c03c46354983600cdac9c2d74d56e5f027debd",
+    "5a64610a08150ff32018c7846e44778fd6a873aa31831f54a737607384070e9b"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q25732",
+  "old": {
+   "name": "Örebro",
+   "countries": [
+    "SE"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    59.2669,
+    15.1965
+   ],
+   "facts": {
+    "shortDescription": "urban area in Örebro Municipality, Sweden",
+    "inceptionYear": 1200,
+    "areaSquareKm": 55.8,
+    "elevationMeters": 34.0
+   }
+  },
+  "known": {
+   "wd.description": "urban area in Örebro Municipality, Sweden",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q12813115 urban area in Sweden"
+     ],
+     [
+      "Q1549591 big city"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+34",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+5575",
+       "Q35852",
+       "hectare"
+      ],
+      "preferred",
+      {
+       "P585": [
+        [
+         "+2023-12-31T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      [
+       "+4927",
+       "Q35852",
+       "hectare"
+      ],
+      {
+       "P585": [
+        [
+         "+2010-12-31T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      [
+       "+4312",
+       "Q35852",
+       "hectare"
+      ],
+      {
+       "P585": [
+        [
+         "+2005-12-31T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      [
+       "+5063.550",
+       "Q35852",
+       "hectare"
+      ],
+      {
+       "P585": [
+        [
+         "+2015-12-31T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      [
+       "+5061.260",
+       "Q35852",
+       "hectare"
+      ],
+      {
+       "P585": [
+        [
+         "+2015-12-31T00:00:00Z",
+         11
+        ]
+       ],
+       "P518": [
+        "Q297718"
+       ]
+      }
+     ],
+     [
+      [
+       "+2.297",
+       "Q35852",
+       "hectare"
+      ],
+      {
+       "P585": [
+        [
+         "+2015-12-31T00:00:00Z",
+         11
+        ]
+       ],
+       "P518": [
+        "Q504988"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1200-00-00T00:00:00Z",
+       9
+      ],
+      {
+       "P518": [
+        "Q486972"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q395816 Örebro"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/SE",
+    "Год основания и площадь характеризуют городскую территорию Швеции, но отсутствуют конкретные особенности города как самостоятельной цели поездки.",
+    "Не хватает сведений о сохранившемся историческом архитектурном ансамбле Эребру."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1387966732",
+  "metadata": {
+   "qid": "Q25732",
+   "title": "Örebro",
+   "pageid": 1016778,
+   "lang": "en",
+   "revision": 1387966732,
+   "checked": "2026-12-23T05:57:51.454841+00:00",
+   "hashes": [
+    "1a57faa416f846625a706a844e2ae897807ae6a28c2583fcfa2a92ab7d1a6f3d",
+    "b5a55d3d7547cf5b6a1278970289598b7781e0d53a1fb89afb48db5b54214a84",
+    "381076b8ece07c44b543754fa7553c05e08d35503e878ccce37063737075e30a",
+    "0705396a64c8ab390b8c4f4a247556623c57b138579def8c7d6b9c53a8b4188f",
+    "18ba3ba1be09a5f45b1b83012b3415faa92ab396c6354d355f41b864f9624c0e",
+    "f4abebc6f50d2a2e4d64a069818fa4970a2b8f83c329c2b404c34452c73c38ea"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q26082",
+  "old": {
+   "name": "Ishtar Gate",
+   "countries": [
+    "IQ"
+   ],
+   "groups": [
+    "historicSites"
+   ],
+   "kind": "landmark",
+   "subtype": "gate",
+   "coordinates": [
+    32.5433,
+    44.4222
+   ],
+   "facts": {
+    "shortDescription": "eighth gate to the inner city of Babylon",
+    "inceptionYear": -575,
+    "namedAfter": "Ishtar"
+   }
+  },
+  "known": {
+   "wd.description": "eighth gate to the inner city of Babylon",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q82117 city gate"
+     ],
+     [
+      "Q12277 arch"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "-0575-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P361": [
+    "part of",
+    [
+     [
+      "Q5684 Babylon"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Историческая функция и датировка указаны, но отсутствует характеристика современного состояния объекта как самостоятельной цели поездки.",
+    "Не хватает описания сохранившихся на месте материальных элементов ворот."
+   ],
+   [
+    "/rps_country/IQ",
+    "Страна указана, но историческое описание не раскрывает современное состояние объекта как самостоятельной цели поездки в Ираке.",
+    "Необходимо установить, какие подлинные элементы ворот сохранились на территории Ирака."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1390712686",
+  "metadata": {
+   "qid": "Q26082",
+   "title": "Ishtar Gate",
+   "pageid": 582837,
+   "lang": "en",
+   "revision": 1390712686,
+   "checked": "2026-12-23T05:57:51.455070+00:00",
+   "hashes": [
+    "698ec1c7e43a0f5860b6926cf0874c210af744a3469870a32d4063f4029a2a5d",
+    "e6e4c6d672de0548e87fb2234797256af14c99cba1659cef2709e22b05f9b4aa",
+    "ff1479e863ed81d7013e222337f9595cbc0a157a7b379117940e42fc2c2c31f4",
+    "a42a6eddba55493a482e335b9da98dcd7602c64b9483a06c871cfb4785974bb9",
+    "9933d14a5303273b89bba50ec43a40bf518355a6d6150decbf4b6790c2bc9e19",
+    "f3b6e278feb1bf83826e71d6eb2ceb1da38e02c20df21d5814ab7c3fee827282",
+    "ca4c661eed1e5e982c77c3d42022660b7a3acf3738c804a714a26a82f80f7647",
+    "40d3fcb24908379142f24e4d9f593bfb655a7c715813f2b0060e659fc426120b",
+    "430371cfe8f63a298feff23559b321ccf6b87c6fc71c3b53aa3151732322090f",
+    "a0f15e642b54c92634d23a627f8fa71d6b295c847236e1eaaa4fbbfb6ca57089",
+    "97ad90896686ab0cb3c53bcd193c9903ba1042961a8fcf448f2eaa465e3dc8c3",
+    "99bb8ba3ac9de8029aee48e384acbaac3fc57de5445bc284547efbac0cfbab45"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q26155",
+  "old": {
+   "name": "Jounieh",
+   "countries": [
+    "LB"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    33.9697,
+    35.6156
+   ],
+   "facts": {
+    "shortDescription": "city in Lebanon",
+    "elevationMeters": 20.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Lebanon",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city"
+     ],
+     [
+      "Q1549591 big city"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+20",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Указаны страна и высота города, но отсутствуют конкретные характеристики, существенные для самостоятельной поездки.",
+    "Не хватает конкретной особенности местной городской архитектуры, характеризующей Джунию как самостоятельную цель поездки."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1378456274",
+  "metadata": {
+   "qid": "Q26155",
+   "title": "Jounieh",
+   "pageid": 381114,
+   "lang": "en",
+   "revision": 1378456274,
+   "checked": "2026-12-23T05:57:51.455252+00:00",
+   "hashes": [
+    "2a1d8a44d46fbd1c15cccb00b545647f94d9014cdc455300b956723d58fc477e",
+    "2622b780cb2e198ba9dd7d0db0d709ae6a8feae3c009b3bf08c613b447789b4d",
+    "fbf3a046ce8ba9fcee57a4b177e14a7d64f2a5fe0c4b511cfe2114c6dd18e1b3",
+    "39f1ed41e715e9bfd3488fef7ebae6cfe00891dd0909ce572bc5bbd127753bb4",
+    "36b89b33702dcd07519f4f085800e90f4c5fa688041f0981d21446c160e40eea",
+    "70a7d794d652498aaa4ee3798dd05ae5b9fedd79fdf843b952ad1b28d5ab3550"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q26837",
+  "old": {
+   "name": "Sorong",
+   "countries": [
+    "ID"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    -0.8796,
+    131.261
+   ],
+   "facts": {
+    "shortDescription": "city in Southwest Papua Province, Indonesia",
+    "inceptionYear": 2000,
+    "areaSquareKm": 1105.0,
+    "elevationMeters": 7.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Southwest Papua Province, Indonesia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q3199141 city of Indonesia"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+1105",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+7",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+2000-02-28T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P1365": [
+    "replaces",
+    [
+     [
+      "Q26761520 Sorong"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/ID",
+    "Известны региональная принадлежность и площадь города, но отсутствуют конкретные сведения о его достопримечательностях или городской среде.",
+    "Недостаёт сведений о характерной городской архитектуре Соронга."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1390069929",
+  "metadata": {
+   "qid": "Q26837",
+   "title": "Sorong",
+   "pageid": 6320901,
+   "lang": "en",
+   "revision": 1390069929,
+   "checked": "2026-12-23T05:57:51.455462+00:00",
+   "hashes": [
+    "be9325d7be0ca5756dfd4f3ae80fa18958addee7e0e2347cd6c92f3a5816763a",
+    "c8e48681804445758604cd2cdbf8b47eb7aa0c6396beba58699e4afeb59111eb",
+    "b5229bf36997ec39a5538a723a38c978daffbf46b3ada7f860e63a871ade6141",
+    "2300650b5677f5011dfc7f49a07d1dbfdf240362088d6218de947f447cc149cf",
+    "437b2c887d200f1793fdf06cb68d619e73ae8105eb27b45d0d90090781edb891",
+    "4d4250250fcfde71eb3a6bddccafbd7b95a8e65e3e4f589afe3b86dd5413f95e",
+    "0a7c467dc248b381708232a5e7f083548fd4e42cedc3a7fbdce15d34aea21c63"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q27157",
+  "old": {
+   "name": "Kebili",
+   "countries": [
+    "TN"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    33.705,
+    8.965
+   ],
+   "facts": {
+    "shortDescription": "Tunisian town"
+   }
+  },
+  "known": {
+   "wd.description": "Tunisian town",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q41067667 municipality of Tunisia"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_interest/regionalCities",
+    "Описание подтверждает городской характер населённого пункта, однако отсутствуют сведения о его региональной роли или особенностях.",
+    "Недостаёт сведений о местной архитектуре, отражающей характер региона."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1391942445",
+  "metadata": {
+   "qid": "Q27157",
+   "title": "Kebili",
+   "pageid": 3866733,
+   "lang": "en",
+   "revision": 1391942445,
+   "checked": "2026-12-23T05:57:51.455604+00:00",
+   "hashes": [
+    "68334ad7ceb1064dd91f9f4b9cde4c9547deca9c486296353ca0c763482a0244",
+    "86d52440cd0971da47b161f3602c0b163a47dae93b6e675c0121ed61b9f4221f",
+    "aee610a4370eb7a23821c5cb1df7d9e4b3b357d2b90517ed116ebf5daf30e865"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q28303",
+  "old": {
+   "name": "Campo de' Fiori",
+   "countries": [
+    "IT"
+   ],
+   "groups": [
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "landmark",
+   "coordinates": [
+    41.8957,
+    12.472
+   ],
+   "facts": {
+    "shortDescription": "square in Rome, Italy"
+   }
+  },
+  "known": {
+   "wd.description": "square in Rome, Italy",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q174782 square"
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q112052955 Campo di Fiori"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/IT/landmarks",
+    "Указаны тип площади и её местоположение; отсутствуют конкретные архитектурные, исторические или культурные особенности.",
+    "Недостаёт характерного архитектурного элемента площади для сравнения с итальянскими достопримечательностями."
+   ],
+   [
+    "/rps_country/IT",
+    "Отсутствуют характеристики площади, обосновывающие её сравнение как самостоятельной цели поездки по Италии.",
+    "Недостаёт конкретного исторического значения площади как самостоятельной цели поездки."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1385062358",
+  "metadata": {
+   "qid": "Q28303",
+   "title": "Campo de' Fiori",
+   "pageid": 2423260,
+   "lang": "en",
+   "revision": 1385062358,
+   "checked": "2026-12-23T05:57:51.455743+00:00",
+   "hashes": [
+    "f0977cafe0fd271fb4acc117f0f4fc12dcaee3b212a73e1f6bdab9e81d81d701",
+    "d636e99c8ceea23030c5c2863781c7d406850721394bcbb13b4f3f912b905cb2",
+    "c324186070aae3a74ad1e5e933da3fc904d805e36eafff5f77fcbce47071ae0c"
+   ]
+  }
+ }
+]

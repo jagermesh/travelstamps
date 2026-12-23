@@ -12,8 +12,11 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalog_io
+
 ROOT = Path(__file__).resolve().parent.parent
-CAT = json.loads((ROOT / "Roampass/Resources/catalog.json").read_text(encoding="utf-8"))["places"]
+CAT = catalog_io.load_places()
 ART = {re.sub(r"^wd_", "wd:", f.stem) for f in (ROOT / "Roampass/Resources/PlaceArt/places").glob("*.heic")}
 GENERIC = {"the", "of", "and", "de", "la", "le", "du", "des", "del", "di", "von", "der", "und", "national", "park", "site",
            "historic", "historical", "state", "monument", "memorial", "world", "heritage", "old", "town", "city", "centre",

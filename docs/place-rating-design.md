@@ -1,6 +1,6 @@
 # Roampass: composite place rating and editorial curation
 
-**Status:** proposed design for discussion and dry-run experiments; not an implementation task or approval to alter the catalog or user data. See [the catalog/art audit](art-catalog-audit.md) for the current selection algorithm and concrete classification findings, and [ranking probe](ranking-probe.md) for the earlier featured-score experiment.
+**Status:** proposed design for discussion and dry-run experiments; not an implementation task or approval to alter the catalog or user data. See [the catalog/art audit](art-catalog-audit.md) for the current selection algorithm and concrete classification findings.
 
 ## 1. Goal
 

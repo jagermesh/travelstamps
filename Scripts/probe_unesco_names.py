@@ -2,9 +2,10 @@
 """Read-only: famous monuments that may exist in the catalog only under a long UNESCO name. Prints candidates."""
 import json
 import build_catalog as bc
+import catalog_io
 NAMES = ["Acropolis of Athens","Parthenon","Old City of Jerusalem","Dome of the Rock","Western Wall","Colosseum","Roman Forum","Machu Picchu","Petra","Angkor Wat","Chichen Itza","Taj Mahal","Great Wall of China","Palace of Versailles","Mont-Saint-Michel","Alhambra","Sagrada Família","Tower of London","Statue of Liberty","Moscow Kremlin","Red Square","Great Pyramid of Giza","Hagia Sophia","Cologne Cathedral","Borobudur","Pompeii","Leaning Tower of Pisa","Forbidden City","Potala Palace","Himeji Castle","Persepolis","Mesa Verde","Independence Hall","Edinburgh Castle","Brandenburg Gate","Vatican City","St. Peter's Basilica","Notre-Dame de Paris","Eiffel Tower","Easter Island","Sydney Opera House","Kiyomizu-dera","Itsukushima Shrine","Prambanan","Bagan","Ephesus","Abu Simbel","Valley of the Kings","Karnak","Teotihuacan","Tikal","Chartres Cathedral","Bamiyan","Hampi","Konark Sun Temple","Red Fort","Sigiriya","Ajanta Caves","Lalibela","Great Zimbabwe","Robben Island","Fatehpur Sikri","Bodh Gaya","Meteora","Delphi","Olympia"]
 def main():
-    cat = {p["id"]: p for p in json.load(open(bc.ROOT / "Roampass/Resources/catalog.json"))["places"]}
+    cat = {p["id"]: p for p in catalog_io.load_places()}
     byname = {}
     for p in cat.values(): byname.setdefault(p["name"].lower(), p)
     for n in NAMES:

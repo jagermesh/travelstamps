@@ -24,7 +24,7 @@ struct FilmYearsTests {
         let y = years.map { ",\"filmYears\":\($0)" } ?? ""
         return """
         {"id":"\(id)","name":"\(name ?? "Name \(id)")","countryCodes":["US"],"kind":"landmark","subtype":"x","biome":"city","latitude":10,"longitude":20,\
-        "pop":10,"ai_featured":true,"interests":["filmLocations"],"films":\(films)\(y)}
+        "pop":10,"rps_featured":true,"interests":["filmLocations"],"films":\(films)\(y)}
         """
     }
 

@@ -141,7 +141,7 @@ struct AwardsTests {
     @Test func countsAreWorldwideAndIgnoreFeaturedFlags() throws {
         // Non-featured places and places of any country count.
         let nf = "{\"id\":\"nf\",\"name\":\"N\",\"countryCodes\":[\"FR\"],\"kind\":\"regional\",\"subtype\":\"x\",\"biome\":\"forest\","
-            + "\"latitude\":1,\"longitude\":1,\"feat\":false}"
+            + "\"latitude\":1,\"longitude\":1,\"rps_featured\":false}"
         let c = try TestFixtures.catalog(places: [nf])
         let r = Awards.compute(visits: [A.visit("nf", day: 1)], catalog: c, homeCountry: "US")
         #expect(try A.series(r, .places).earned.map(\.id) == ["places.1"])

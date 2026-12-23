@@ -12,6 +12,7 @@ import urllib.parse
 import urllib.request
 
 import build_catalog as bc
+import catalog_io
 
 API = "https://www.wikidata.org/w/api.php"
 CACHE = bc.CACHE / "facts"
@@ -98,7 +99,7 @@ def trim(entity):
 
 def main(limit=None):
     CACHE.mkdir(parents=True, exist_ok=True)
-    ids = sorted((p["id"][3:] for p in json.load(open(bc.ROOT / "Roampass/Resources/catalog.json"))["places"] if p["id"].startswith("wd:")), key=lambda q: int(q[1:]))
+    ids = sorted((p["id"][3:] for p in catalog_io.load_places() if p["id"].startswith("wd:")), key=lambda q: int(q[1:]))
     batches = [ids[k:k + BATCH] for k in range(0, len(ids), BATCH)]
     if limit:
         batches = batches[:limit]

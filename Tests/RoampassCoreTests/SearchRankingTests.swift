@@ -4,15 +4,16 @@ import Foundation
 
 /// Exercises `Catalog.places(in:homeCountry:kind:query:...)` and `Catalog.places(in:homeCountry:group:query:...)`.
 /// Ranking of a non-empty query: tier 1 the whole name starts with it, tier 2 a later word starts with it, tier 3 it
-/// only occurs inside a word, tier 4 region only. Within a tier: FEATURED places first, then popularity descending, then
-/// folded name, then id (owner decision; applies to every place, not only the Cities layer).
+/// only occurs inside a word, tier 4 region only. Within a tier (owner decisions 2026-12-22/23, replacing "featured first, then popularity"):
+/// the place's rating in the active context, score descending, unscored last, then folded name, then id. The JSON fixtures of this file
+/// carry no ratings, so inside a tier they are ordered by folded name, then id; the rating rules are in ExploreRatingOrderTests.
 /// An empty query keeps the existing order (folded name, then id).
 struct SearchRankingTests {
     private static func place(_ id: String, _ name: String, pop: Int = 0, codes: [String] = ["US"], kind: String = "national",
                               subtype: String = "national_park", region: String? = nil, feat: Bool = true) -> String {
         (region.map { _ in "" } ?? "") + "{\"id\":\"\(id)\",\"name\":\"\(name)\",\"countryCodes\":[\(codes.map { "\"\($0)\"" }.joined(separator: ","))],"
         + "\"kind\":\"\(kind)\",\"subtype\":\"\(subtype)\",\"biome\":\"forest\",\"latitude\":10,\"longitude\":20,\"pop\":\(pop)"
-        + (region.map { ",\"region\":\"\($0)\"" } ?? "") + (feat ? "" : ",\"feat\":false") + "}"
+        + (region.map { ",\"region\":\"\($0)\"" } ?? "") + (feat ? "" : ",\"rps_featured\":false") + "}"
     }
 
     private func catalog(_ places: [String]) throws -> Catalog { try TestFixtures.catalog(places: places) }
@@ -38,9 +39,9 @@ struct SearchRankingTests {
 
     // MARK: Tiers
 
-    @Test func prefixBeatsWordStartBeatsMidWordAndPopularityOrdersEachTier() throws {
+    @Test func prefixBeatsWordStartBeatsMidWordAndNameOrdersEachTier() throws {
         let r = search(try yoCatalog(), "yo")
-        #expect(names(r) == ["Yosemite Valley", "Yoho National Park", "Mount Yonder", "Old Yorkshire Abbey",
+        #expect(names(r) == ["Yoho National Park", "Yosemite Valley", "Mount Yonder", "Old Yorkshire Abbey",
                              "Bayonne Cathedral", "Black Canyon of the Gunnison"])
     }
 
@@ -60,7 +61,7 @@ struct SearchRankingTests {
     @Test func aLongerQueryStillRanksByTier() throws {
         let c = try catalog([Self.place("x", "Yoho National Park", pop: 90), Self.place("y", "National Park of Yo", pop: 1),
                              Self.place("z", "Grand National Parks", pop: 50)])
-        #expect(names(search(c, "national park")) == ["National Park of Yo", "Yoho National Park", "Grand National Parks"])
+        #expect(names(search(c, "national park")) == ["National Park of Yo", "Grand National Parks", "Yoho National Park"])
         #expect(names(search(c, "Yoho")) == ["Yoho National Park"])
     }
 
@@ -105,14 +106,14 @@ struct SearchRankingTests {
         ])
         #expect(names(search(c, "yo", scope: .home, home: "CH")) == ["Yoga Peak", "Old Yonder", "Bayonne"])
         #expect(names(search(c, "yo", scope: .home, home: "US")) == ["Yosemite"])
-        #expect(names(search(c, "yo", scope: .global, home: "CH")) == ["Yosemite", "Yoga Peak", "Old Yonder", "Bayonne"])
+        #expect(names(search(c, "yo", scope: .global, home: "CH")) == ["Yoga Peak", "Yosemite", "Old Yonder", "Bayonne"])
     }
 
     @Test func theSameRankingHoldsWithAKindFilter() throws {
         let r = search(try yoCatalog(), "yo", kind: .landmark)
         #expect(names(r) == ["Old Yorkshire Abbey", "Bayonne Cathedral"])
         let national = search(try yoCatalog(), "yo", kind: .national)
-        #expect(names(national) == ["Yosemite Valley", "Yoho National Park", "Black Canyon of the Gunnison"])
+        #expect(names(national) == ["Yoho National Park", "Yosemite Valley", "Black Canyon of the Gunnison"])
     }
 
     @Test func theSameRankingHoldsWithAGroupFilterAndFeaturedOnly() throws {
@@ -164,13 +165,15 @@ struct SearchRankingTests {
 
     // MARK: Featured places rank first inside a tier
 
-    @Test func aFeaturedLowPopularityPlaceBeatsANonFeaturedHighPopularityOneInTheSameTier() throws {
+    @Test func theFeaturedFlagAndPopularityNoLongerRankAPlaceInATier() throws {
         let c = try catalog([Self.place("a", "Yoshkar-Ola", pop: 94, kind: "landmark", subtype: "city", feat: false),
-                             Self.place("b", "Yosemite National Park", pop: 87)])
+                             Self.place("b", "Yosemite National Park", pop: 87),
+                             Self.place("c", "Yoa Hut", pop: 0, feat: false)])
         #expect(names(search(c, "Yos")) == ["Yosemite National Park", "Yoshkar-Ola"])
+        #expect(names(search(c, "Yo")) == ["Yoa Hut", "Yosemite National Park", "Yoshkar-Ola"], "the non-featured, unpopular Yoa Hut leads by name")
     }
 
-    @Test func featuredBeatsNonFeaturedInEveryTier() throws {
+    @Test func theFeaturedFlagDoesNotRankInAnyTier() throws {
         let c = try catalog([
             // tier 1
             Self.place("t1n", "Alpha Zone", pop: 90, feat: false), Self.place("t1f", "Alpha Park", pop: 1),
@@ -181,7 +184,7 @@ struct SearchRankingTests {
             // tier 4 (region only)
             Self.place("t4n", "Zed", pop: 60, region: "Alpha County", feat: false), Self.place("t4f", "Zee", pop: 4, region: "Alpha Shire"),
         ])
-        #expect(search(c, "alpha").map(\.id) == ["t1f", "t1n", "t2f", "t2n", "t3f", "t3n", "t4f", "t4n"])
+        #expect(search(c, "alpha").map(\.id) == ["t1f", "t1n", "t2n", "t2f", "t3n", "t3f", "t4n", "t4f"], "inside each tier by folded name")
     }
 
     @Test func aBetterTierNonFeaturedPlaceStillBeatsALowerTierFeaturedOne() throws {
@@ -191,19 +194,19 @@ struct SearchRankingTests {
         #expect(search(c, "yo").map(\.id) == ["p", "w", "m"], "tier 1 (non-featured), tier 2, tier 3")
     }
 
-    @Test func tiesInsideTheFeaturedClassStillUsePopularityThenNameThenId() throws {
+    @Test func insideATierTheOrderIsFoldedNameThenIdWhateverThePopularityAndFlag() throws {
         let c = try catalog([Self.place("2", "Yotz", pop: 7), Self.place("1", "Yotz", pop: 7), Self.place("3", "Yacht", pop: 7),
                              Self.place("4", "Yaaa", pop: 9), Self.place("5", "Yzzz", pop: 100, feat: false),
                              Self.place("6", "Yaab", pop: 7, feat: false), Self.place("7", "Yaaa", pop: 7, feat: false)])
-        #expect(search(c, "y").map(\.id) == ["4", "3", "1", "2", "5", "7", "6"])
+        #expect(search(c, "y").map(\.id) == ["4", "7", "6", "3", "1", "2", "5"])
     }
 
-    @Test func aFeaturedPlaceWithZeroPopularityBeatsAMillionPopularNonFeaturedOne() throws {
+    @Test func aMillionPopularNonFeaturedPlaceDoesNotBeatAFeaturedOneByPopularity() throws {
         let c = try catalog([Self.place("n", "Yoyo Big", pop: 1_000_000, feat: false), Self.place("f", "Yoyo Small", pop: 0)])
-        #expect(search(c, "yoyo").map(\.id) == ["f", "n"])
+        #expect(search(c, "yoyo").map(\.id) == ["n", "f"], "yoyo big before yoyo small")
     }
 
-    @Test func lonFindsFeaturedLondonPlacesBeforeLongyearbyen() throws {
+    @Test func lonListsTheLondonPlacesAndLongyearbyenByNameInsideTheirTier() throws {
         let c = try catalog([
             Self.place("lhr", "London Heathrow Airport", pop: 98, kind: "landmark", subtype: "airport"),
             Self.place("lbr", "London Bridge", pop: 60, kind: "landmark", subtype: "bridge"),
@@ -212,17 +215,17 @@ struct SearchRankingTests {
             Self.place("old", "Old London Wall", pop: 90, kind: "landmark", subtype: "landmark"),
         ])
         let r = search(c, "Lon")
-        #expect(r.map(\.id) == ["lhr", "lbr", "leye", "lyb", "old"], "tier 1 featured, then tier 1 non-featured, then tier 2")
+        #expect(r.map(\.id) == ["lbr", "leye", "lhr", "lyb", "old"], "tier 1 by name (bridge, eye, heathrow, longyearbyen), then tier 2")
     }
 
-    @Test func theRuleAppliesToEveryKindAndToGroupKindAndScopeVariants() throws {
+    @Test func theNameOrderAppliesToEveryKindAndToGroupKindAndScopeVariants() throws {
         let c = try catalog([
             Self.place("rn", "Zeta Reserve", pop: 50, kind: "regional", subtype: "regional_park", feat: false),
             Self.place("nf", "Zeta Park", pop: 1),
             Self.place("fr", "Zeta Cité", pop: 5, codes: ["FR"], kind: "landmark", subtype: "landmark"),
             Self.place("frn", "Zeta Ville", pop: 99, codes: ["FR"], kind: "landmark", subtype: "landmark", feat: false),
         ])
-        #expect(search(c, "zeta").map(\.id) == ["fr", "nf", "frn", "rn"])
+        #expect(search(c, "zeta").map(\.id) == ["fr", "nf", "rn", "frn"])
         #expect(search(c, "zeta", scope: .home, home: "FR").map(\.id) == ["fr", "frn"])
         #expect(search(c, "zeta", kind: .landmark).map(\.id) == ["fr", "frn"])
         #expect(c.places(in: .global, homeCountry: "US", group: .landmarks, query: "zeta").map(\.id) == ["fr", "frn"])
@@ -234,26 +237,31 @@ struct SearchRankingTests {
         #expect(search(c, "").map(\.id) == ["a", "b", "c"])
     }
 
-    @Test func inEveryRealTierFeaturedPlacesComeBeforeNonFeaturedOnes() throws {
-        let c = try CatalogDataTests.load()
+    /// The bundled database carries the ratings (the JSON catalog has none), so the real-data ordering checks use it.
+    private static func rated() throws -> Catalog { try ExploreRatingOrderRealDataTests.catalog() }
+
+    @Test func inEveryRealTierThePlacesFollowTheWorldwideRatingUnscoredLast() throws {
+        let c = try Self.rated()
         for q in ["yo", "yos", "lon", "par", "new", "san", "st"] {
-            var byTier: [Int: [Bool]] = [:]
-            for p in search(c, q) { if let t = Self.tier(p, q) { byTier[t, default: []].append(p.isFeatured) } }
+            var byTier: [Int: [Double?]] = [:]
+            for p in search(c, q) { if let t = Self.tier(p, q) { byTier[t, default: []].append(p.rps?.global) } }
             #expect(!byTier.isEmpty, "\(q)")
-            for (t, flags) in byTier {
-                let firstNon = flags.firstIndex(of: false) ?? flags.count
-                #expect(!flags[firstNon...].contains(true), "\(q) tier \(t): a featured place follows a non-featured one")
+            for (t, scores) in byTier {
+                let firstUnscored = scores.firstIndex { $0 == nil } ?? scores.count
+                #expect(!scores[firstUnscored...].contains { $0 != nil }, "\(q) tier \(t): a scored place follows an unscored one")
+                let known = scores[..<firstUnscored].compactMap { $0 }
+                #expect(known == known.sorted(by: >), "\(q) tier \(t): scores must not increase")
             }
         }
     }
 
-    @Test func lonFindsALondonPlaceFirstInTheRealCatalog() throws {
-        let r = search(try CatalogDataTests.load(), "Lon")
+    @Test func lonListsANamePrefixHitFirstInTheRealCatalog() throws {
+        let r = search(try Self.rated(), "Lon")
         let first = try #require(r.first)
-        #expect(first.isFeatured && first.name.hasPrefix("London"), "first: \(first.name)")
-        let featuredLondon = r.firstIndex { $0.isFeatured && $0.name.hasPrefix("London") }
-        let longyearbyen = r.firstIndex { $0.name == "Longyearbyen" }
-        if let featuredLondon, let longyearbyen { #expect(featuredLondon < longyearbyen) }
+        #expect(Self.fold(first.name).hasPrefix("lon"), "first: \(first.name)")
+        let tierOne = r.filter { Self.tier($0, "Lon") == 1 }
+        let best = tierOne.compactMap { $0.rps?.global }.max()
+        #expect(first.rps?.global == best, "the first hit has the best worldwide score of tier 1")
     }
 
     @Test func yoListsYosemiteBeforeBlackCanyonInTheRealCatalog() throws {
@@ -274,17 +282,16 @@ struct SearchRankingTests {
         #expect(Self.fold(try #require(search(c, q).first).name).hasPrefix(Self.fold(q)))
     }
 
-    /// Final catalog: the featured city Yoshkar-Ola (pop 94) legitimately outranks Yosemite National Park (pop 87) under the
-    /// rule "tier, featured first, popularity": both are tier 1 and featured. So the test pins the RULE: whatever comes before
-    /// Yosemite is a featured name-prefix hit at least as popular, and Yosemite is still within the first three results.
-    @Test func yosFindsYosemiteAmongTheFirstHitsAndOnlyMorePopularFeaturedPlacesRankAhead() throws {
-        let r = search(try CatalogDataTests.load(), "Yos")
+    /// Under the rating rule, whatever comes before Yosemite National Park is a tier-1 "yos" name hit that is scored at least as high.
+    @Test func yosFindsYosemiteAndOnlyBetterRatedTierOneHitsRankAhead() throws {
+        let r = search(try Self.rated(), "Yos")
         let i = try #require(r.firstIndex { $0.id == "wd:Q180402" }, "Yosemite National Park is missing")
-        #expect(i <= 2, "Yosemite is hit \(i + 1): \(r.prefix(5).map(\.name))")
+        let own = r[i].rps?.global
         for p in r[..<i] {
-            #expect(p.isFeatured && p.popularity >= r[i].popularity && p.name.lowercased().hasPrefix("yos"), "\(p.name) ranks ahead of Yosemite")
+            #expect(Self.tier(p, "Yos") == 1, "\(p.name) ranks ahead of Yosemite in an other tier")
+            if let mine = own { #expect((p.rps?.global ?? -1) >= mine, "\(p.name) ranks ahead of Yosemite with a lower score") }
+            else { #expect(p.rps?.global != nil || Catalog.fold(p.name) < Catalog.fold(r[i].name), "\(p.name)") }
         }
-        #expect(r.first { $0.name.hasPrefix("Yosemite") }?.id == "wd:Q180402", "the national park is the first Yosemite hit")
     }
 
     @Test func realRankingHoldsUnderScopeKindAndGroup() throws {

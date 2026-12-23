@@ -1,0 +1,71 @@
+[
+ {
+  "id": "wd:Q26799668",
+  "old": {
+   "name": "National Park Brijuni",
+   "countries": [
+    "HR"
+   ],
+   "groups": [
+    "nationalParks"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "coordinates": [
+    44.9167,
+    13.7667
+   ],
+   "facts": {
+    "shortDescription": "national park",
+    "areaSquareKm": 33.9
+   }
+  },
+  "known": {
+   "wd.description": "national park",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q46169 national park"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+33.9",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/HR",
+    "Известна площадь национального парка в Хорватии, но его конкретные природные особенности как цели поездки не описаны.",
+    "Не описан характерный природный комплекс, создающий самостоятельную причину поездки."
+   ]
+  ],
+  "url": "https://nl.wikipedia.org/w/index.php?oldid=71925261",
+  "metadata": {
+   "qid": "Q26799668",
+   "title": "Nationaal Park Brijuni",
+   "pageid": 4601340,
+   "lang": "nl",
+   "revision": 71925261,
+   "checked": "2026-12-23T06:02:25.096747+00:00",
+   "hashes": [
+    "c114590ab4958472010efbebe0af8c475957c87acd01504a80813eae88513faa",
+    "94f53f9d72df49fad2079d213cb41953070ef37cea73d29440c4c75b9f415304",
+    "16dcdbf2c44530f3c9d06589cc1aaae63d24f3da200363ea4113171977d05635",
+    "788f5d46f1e211db57ee2cb5f8e95c84007912c69bcb6c2485702dd40e3e6efd",
+    "24f9db2924e0b483160633420d11259978e83138a2115dd69176c8a972fd9085",
+    "be781a6bda38601701322019be004abaf7631ab06d9dd712053c0b4958f78566"
+   ]
+  }
+ }
+]

@@ -23,7 +23,7 @@ struct CheckInMatchTests {
                       feat: Bool = true, kind: String = "landmark", retired: Bool = false) -> String {
         "{\"id\":\"\(id)\",\"name\":\"Name \(id)\",\"countryCodes\":[\"US\"],\"kind\":\"\(kind)\",\"subtype\":\"\(subtype)\","
         + "\"biome\":\"forest\",\"latitude\":\(lat),\"longitude\":\(lon),\"pop\":\(pop)"
-        + (feat ? "" : ",\"feat\":false") + (retired ? ",\"retired\":true" : "") + "}"
+        + (feat ? "" : ",\"rps_featured\":false") + (retired ? ",\"retired\":true" : "") + "}"
     }
 
     /// Latitude `meters` north of `lat`.

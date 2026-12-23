@@ -1,39 +1,6 @@
 import SwiftUI
 
-// MARK: Geometry model
-
-/// One outline: polygons (each an outer ring plus hole rings) in a 0...quant box normalised to the
-/// shape's bounding box, y from the north. `ar` is width / height.
-struct OutlineShape: Codable, Sendable, Equatable {
-    let ar: Double
-    let p: [[[Int]]]
-    let tiny: Bool?
-    let c: [Double]?
-
-    var isTiny: Bool { tiny ?? false }
-}
-
-/// The bundled `outlines.json` (built by `Scripts/build_outlines.py`).
-struct OutlineGeometry: Codable, Sendable {
-    let version: Int
-    let quant: Int
-    let countries: [String: OutlineShape]
-    let continents: [String: OutlineShape]
-    let subdivisions: [String: [String: OutlineShape]]
-
-    /// Decoded once on first use. A missing or malformed file gives nil, never a crash.
-    static let shared: OutlineGeometry? = load()
-
-    static func load(bundle: Bundle = .main) -> OutlineGeometry? {
-        guard let url = bundle.url(forResource: "outlines", withExtension: "json"),
-              let data = try? Data(contentsOf: url) else { return nil }
-        return try? JSONDecoder().decode(OutlineGeometry.self, from: data)
-    }
-
-    func country(_ iso2: String) -> OutlineShape? { countries[iso2.uppercased()] }
-    func continent(_ name: String) -> OutlineShape? { continents[name] }
-    func subdivision(country: String, region: String) -> OutlineShape? { subdivisions[country.uppercased()]?[region] }
-}
+// The data model (OutlineShape, OutlineGeometry) lives in Core/OutlineGeometry.swift; this file keeps the views.
 
 // MARK: Shape
 

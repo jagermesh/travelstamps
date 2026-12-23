@@ -321,7 +321,7 @@ struct AwardsExtendedTests {
     // MARK: Interests
 
     private func interestCatalog(_ i: Interest, tagged n: Int, extra: [String] = []) throws -> Catalog {
-        try I.catalog((1...max(n, 1)).prefix(n).map { I.place(String(format: "t%03d", $0), ["US"], "landmark", "x", feat: $0 % 2 == 0,
+        try I.catalog((1...max(n, 1)).prefix(n).map { I.place(String(format: "t%03d", $0), ["US"], "landmark", "x", feat: true,
                                                               interests: [i.rawValue]) } + extra + [I.place("n1")])
     }
 
@@ -382,13 +382,18 @@ struct AwardsExtendedTests {
         }
     }
 
-    @Test func retiredTaggedPlacesAreNotCountedAndAnyFeaturedFlagCounts() throws {
-        let c = try interestCatalog(.mountains, tagged: 3, extra: [I.place("old", ["US"], "landmark", "x", feat: false,
-                                                                          interests: ["mountains"], retired: true)])
+    @Test func retiredTaggedPlacesAreNotCountedAndAVisitedNonFeaturedOneJoinsTheTotal() throws {
+        let c = try interestCatalog(.mountains, tagged: 3, extra: [
+            I.place("old", ["US"], "landmark", "x", feat: false, interests: ["mountains"], retired: true),
+            I.place("nfx", ["US"], "landmark", "x", feat: false, interests: ["mountains"]),
+            I.place("nfy", ["US"], "landmark", "x", feat: false, interests: ["mountains"])])
         let v = tagged(3) + [Self.visit("old", day: 99)]
         let s = try Self.interest(Self.compute(v, c), .mountains)
-        #expect(s.earned.map(\.id) == ["interest.mountains.1", "interest.mountains.all"], "ALL is 3: the retired one is outside")
+        #expect(s.earned.map(\.id) == ["interest.mountains.1", "interest.mountains.all"], "ALL is 3: the retired and the unvisited non-featured ones are outside")
         #expect(s.earned.last?.earnedAt == A.date(3))
+        let withNonFeatured = try Self.interest(Self.compute(v + [Self.visit("nfx", day: 50)], c), .mountains)
+        #expect(withNonFeatured.earned.map(\.id) == ["interest.mountains.1", "interest.mountains.all"], "ALL is 4: the visited nfx joins; nfy does not")
+        #expect(withNonFeatured.earned.last?.progress == Award.Progress(current: 4, target: 4) && withNonFeatured.earned.last?.earnedAt == A.date(50))
     }
 
     @Test func aPlaceWithTwoInterestsCountsForBothTotalsAndCompletions() throws {

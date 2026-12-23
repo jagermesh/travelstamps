@@ -147,7 +147,7 @@ struct PlaceBoundary: Sendable {
     }
 }
 
-/// Optional bundled boundaries (`geo.json`, a GeoJSON FeatureCollection keyed by the feature `id` = place id).
+/// Optional bundled boundaries (the `geo` table of `roampass.sqlite`; `geo.json` is the same data as a GeoJSON FeatureCollection keyed by the feature `id` = place id).
 struct GeoBoundaries: Sendable {
     private let boundaries: [String: PlaceBoundary]
 
@@ -177,6 +177,43 @@ struct GeoBoundaries: Sendable {
             if let b = PlaceBoundary(polygons: polygons) { result[id] = b }
         }
         return GeoBoundaries(result)
+    }
+
+    /// Reads the `geo` table of the bundled database (`place_id`, `geometry` = the GeoJSON geometry as JSON text). Same polygon rules
+    /// as `parse`, but a row the JSON reader would skip is a damaged database: `invalidValue(placeID:column: "geometry")`.
+    init(databaseAt url: URL) throws {
+        let reader = try CatalogDatabaseReader.open(url, requiring: ["geo"])
+        var result: [String: PlaceBoundary] = [:]
+        try reader.forEachRow("SELECT place_id, geometry FROM geo") { s in
+            guard let id = CatalogDatabaseReader.text(s, 0), !id.isEmpty else {
+                throw CatalogDatabaseError.invalidValue(placeID: CatalogDatabaseReader.text(s, 0) ?? "", column: "place_id")
+            }
+            guard let text = CatalogDatabaseReader.text(s, 1), let boundary = Self.boundary(fromGeometryText: text) else {
+                throw CatalogDatabaseError.invalidValue(placeID: id, column: "geometry")
+            }
+            result[id] = boundary
+        }
+        self.init(result)
+    }
+
+    /// nil unless the text is a Polygon or MultiPolygon with at least one polygon and every polygon and ring valid.
+    private static func boundary(fromGeometryText text: String) -> PlaceBoundary? {
+        guard let geometry = (try? JSONSerialization.jsonObject(with: Data(text.utf8))) as? [String: Any],
+              let type = geometry["type"] as? String else { return nil }
+        var polygons: [PlaceBoundary.Polygon] = []
+        switch type {
+        case "Polygon":
+            guard let p = polygon(geometry["coordinates"]) else { return nil }
+            polygons.append(p)
+        case "MultiPolygon":
+            guard let list = geometry["coordinates"] as? [Any] else { return nil }
+            for item in list {
+                guard let p = polygon(item) else { return nil }
+                polygons.append(p)
+            }
+        default: return nil
+        }
+        return PlaceBoundary(polygons: polygons)
     }
 
     private static func polygon(_ value: Any?) -> PlaceBoundary.Polygon? {

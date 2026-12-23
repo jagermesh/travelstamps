@@ -1,0 +1,568 @@
+[
+ {
+  "id": "wd:Q19842286",
+  "old": {
+   "name": "Semmering",
+   "countries": [
+    "AT"
+   ],
+   "groups": [
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "ski_resort",
+   "coordinates": [
+    47.6435,
+    15.8315
+   ],
+   "facts": {
+    "shortDescription": "Austrian ski resort"
+   }
+  },
+  "known": {
+   "wd.description": "Austrian ski resort",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q130003 ski resort"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/AT",
+    "Страна и горнолыжная специализация согласованы, но отсутствуют конкретные характеристики курорта для сравнения самостоятельных целей поездки.",
+    "Недостаёт отличительной характеристики горнолыжных трасс курорта."
+   ]
+  ],
+  "url": "https://de.wikipedia.org/w/index.php?oldid=273286081",
+  "metadata": {
+   "qid": "Q19842286",
+   "title": "Schiregion Semmering",
+   "pageid": 8835022,
+   "lang": "de",
+   "revision": 273286081,
+   "checked": "2026-12-23T06:02:44.584385+00:00",
+   "hashes": [
+    "3091c1d40b7b269f9403619419cf68af66dfb81909ad3d443aaa94927b763988",
+    "4784f480baee655ab209d698ef3ac22505f8188c80de19f15a92ec46bebd555b",
+    "082d14a7e06cfb897f4f0df56865623d099079b3cb15a13aa97ad9a1c98b4a12",
+    "7d3e0b5e40319833f9b14e74327537e6305acaea416ff2d43e6e8a02354daf55",
+    "d68dca69f45c67d4deb6df441a5f7448071fc342d37746728731e4adb67085c0"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q20523298",
+  "old": {
+   "name": "Notranjski regijski park",
+   "countries": [
+    "SI"
+   ],
+   "groups": [
+    "stateAndRegionalParks"
+   ],
+   "kind": "regional",
+   "subtype": "regional_park",
+   "coordinates": [
+    45.7963,
+    14.3626
+   ],
+   "facts": {
+    "shortDescription": "protected area in Slovenia",
+    "areaSquareKm": 222.8
+   }
+  },
+  "known": {
+   "wd.description": "protected area in Slovenia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q6063204 regional park"
+     ],
+     [
+      "Q473972 protected area"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+22284.24901",
+       "Q35852",
+       "hectare"
+      ]
+     ]
+    ]
+   ],
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545646 IUCN category V: Protected Landscape/Seascape"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/SI",
+    "Страна и площадь известны, характерные природные особенности цели поездки не описаны.",
+    "Недостаёт природной особенности, выделяющей парк среди целей поездки в Словении."
+   ],
+   [
+    "/rps",
+    "Площадь характеризует масштаб территории, сведений о её конкретных природных особенностях нет.",
+    "Недостаёт описания характерного природного ландшафта, обосновывающего самостоятельную поездку."
+   ]
+  ],
+  "url": "https://it.wikipedia.org/w/index.php?oldid=152819308",
+  "metadata": {
+   "qid": "Q20523298",
+   "title": "Parco regionale della Carniola interna",
+   "pageid": 10746422,
+   "lang": "it",
+   "revision": 152819308,
+   "checked": "2026-12-23T06:02:49.194303+00:00",
+   "hashes": [
+    "75a85eb0e53b043e0ef012f490d96fbd6bc640d55c2b17dd844519575af46c78",
+    "648c121c6632108e6252acb4c0e4b4a7758bc10ccf51f3b07a5807a82e0acc7d",
+    "fc556cbb28c3c842b8f79767476f61a411915e8f5d912d6e25681b2bfc967155",
+    "ec40686eb2f2713db78250b0c5441ea899fbc37c36f51c36f09bafe3ae427a36",
+    "edf4ab3eaf57b0dd7c78440b71eba94f257a94031bbeab8b4d4d5a02e4ce92d2",
+    "f541fd4e6353a0a8f21f63c882182d578381091d8081f9c505d862d948d91632",
+    "a418654382ccfe4746ca67a498140393eed9f642ce3418aa373d78b163d175d4",
+    "739fa55c00c732c0e8d93ef69084a99e6a26d1f7ab857430461d2fabc0ed5781",
+    "6c6a71fc25f7cb41311d67c0e3e4bf6eebd14e298d5bf51cfb675ce35bf7f1f1",
+    "c43d7eee1f1d4f9d68a0089b31d0ed50840c33bd49e7354fdc97ab28f2d3f037"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q3364736",
+  "old": {
+   "name": "French River Provincial Park",
+   "countries": [
+    "CA"
+   ],
+   "groups": [
+    "stateAndRegionalParks"
+   ],
+   "kind": "regional",
+   "subtype": "nature_park",
+   "coordinates": [
+    45.9656,
+    -80.8708
+   ],
+   "facts": {
+    "shortDescription": "provincial park of Ontario, Canada",
+    "inceptionYear": 1989,
+    "areaSquareKm": 735.3
+   }
+  },
+  "known": {
+   "wd.description": "provincial park of Ontario, Canada",
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545628 IUCN category II: National Park"
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q2006279 provincial park of Canada"
+     ]
+    ]
+   ],
+   "P361": [
+    "part of",
+    [
+     [
+      "Q14875152 Georgian Bay Littoral"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+735.3",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1989-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q691791 French River"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Площадь и возраст парка известны, отсутствует конкретное описание природных особенностей как самостоятельной цели поездки.",
+    "Не описан характерный природный ландшафт самого парка."
+   ],
+   [
+    "/rps_country/CA",
+    "Канадский контекст и площадь известны, недостаточно сведений о характерных природных особенностях объекта.",
+    "Не указана природная особенность, отличающая парк от других парков Канады."
+   ]
+  ],
+  "url": "https://fr.wikipedia.org/w/index.php?oldid=226939933",
+  "metadata": {
+   "qid": "Q3364736",
+   "title": "Parc provincial de la Rivière-des-Français",
+   "pageid": 4270259,
+   "lang": "fr",
+   "revision": 226939933,
+   "checked": "2026-12-23T06:02:54.208270+00:00",
+   "hashes": [
+    "782c2ec98aa2e5417441dd0880dc140bf9ee1eadb61631c1342100f20a77c240",
+    "9aa1a03a99e3c517ee37062072566d9367a702ab5b353d1111bb8dbd768da3d7",
+    "4e13a8aeef495b6cd042ef9129d50f7994a9fe26868df510343b9e9693a57e9c",
+    "43d258c89dd2e2f93fc8d86f77b69db1189d249f312eda178cf06a5596a42edf",
+    "5a1ed4a819912672d3bc640b56815e0111066db42ed062a260fbd3e4831d7ed7",
+    "d635090d4f3de19d2a62df78c535a5378220679f5e90b17832c82d603d4c40de",
+    "306b506f4ad0f6ab86e421a180e7ec196100a80587e749ab9d72e0eaf5da2dbf",
+    "31e5319b53d510c074af7519e1a4c2d7ca1197216649880aa4c564afa29446d2",
+    "e45669108c9694d22e231e2630f97f2cc0d8bcd30df2c54ffcc6e6b814ee6e90"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q3575594",
+  "old": {
+   "name": "Zion Wilderness",
+   "countries": [
+    "US"
+   ],
+   "groups": [
+    "natureReserves"
+   ],
+   "kind": "protected",
+   "subtype": "wilderness",
+   "coordinates": [
+    37.3333,
+    -113.05
+   ],
+   "facts": {
+    "shortDescription": "wilderness area in Zion National Park in Washington County, Utah, United States",
+    "inceptionYear": 2009,
+    "areaSquareKm": 503.5
+   }
+  },
+  "known": {
+   "wd.description": "wilderness area in Zion National Park in Washington County, Utah, United States",
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545620 IUCN category Ib: Wilderness Area"
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q27995042 United States Wilderness Area"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+2009-03-30T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+124406",
+       "Q81292",
+       "acre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/US",
+    "Страна и площадь установлены, но отсутствуют особенности самой территории, обосновывающие самостоятельную цель поездки.",
+    "Не описана характерная экосистема самой охраняемой территории."
+   ]
+  ],
+  "url": "https://fr.wikipedia.org/w/index.php?oldid=181691884",
+  "metadata": {
+   "qid": "Q3575594",
+   "title": "Zion Wilderness",
+   "pageid": 4564755,
+   "lang": "fr",
+   "revision": 181691884,
+   "checked": "2026-12-23T06:02:59.779488+00:00",
+   "hashes": [
+    "2b1a77e228d4826ede6a8c94edc7849289b8c4f586251da0567842e37641e4e3",
+    "9aa1a03a99e3c517ee37062072566d9367a702ab5b353d1111bb8dbd768da3d7",
+    "bcfd660f66c6bac431b85920f537cc93e41409b3643d458c5d1ae215755fda6c",
+    "46763d12024451002e93bc17fb330548e25046127812eb4396ef462467bc2066",
+    "41554daa2181b693104d21dba507a4984d386014bd43ebbe4c01f28139bf0b51",
+    "bc4a7fe3525b866aa8ec9879a7d61bb3624f43e3da165831f5efd7d0a0a7329a",
+    "810b351888e16317528e7796f3167f2c37dbef783824396ee0965aa3dae8d9a7"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q4133141",
+  "old": {
+   "name": "Sable Island National Park Reserve",
+   "countries": [
+    "CA"
+   ],
+   "groups": [
+    "nationalParks"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "coordinates": [
+    43.9353,
+    -59.8581
+   ],
+   "facts": {
+    "shortDescription": "national park in Nova Scotia, Canada",
+    "inceptionYear": 2013,
+    "areaSquareKm": 29.8,
+    "managedBy": "Parks Canada",
+    "namedAfter": "Sable Island"
+   }
+  },
+  "known": {
+   "wd.description": "national park in Nova Scotia, Canada",
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+2013-12-01T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545628 IUCN category II: National Park"
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q1896949 national park of Canada"
+     ],
+     [
+      "Q46169 national park"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+29.84",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P706": [
+    "located in/on physical feature",
+    [
+     [
+      "Q1336091 Sable Island"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Тип национального парка, площадь и управляющая организация известны, но конкретные природные особенности самостоятельного направления отсутствуют.",
+    "Не описана отличительная особенность островной экосистемы парка."
+   ]
+  ],
+  "url": "https://de.wikipedia.org/w/index.php?oldid=254786540",
+  "metadata": {
+   "qid": "Q4133141",
+   "title": "Sable-Island-Nationalpark",
+   "pageid": 7761792,
+   "lang": "de",
+   "revision": 254786540,
+   "checked": "2026-12-23T06:03:06.290456+00:00",
+   "hashes": [
+    "b764b84fe8d328c418bc34741c0e81c19b04ae5694dfc99e2be41694cc1723bc",
+    "52228e87439f4c648065e2032ebace4330339f3c2f27b6fbbd81de0c10a367e8",
+    "46e53f76226f4e0be3b9706165ca40e84c72bdf436b9f62f59baa9031391e1cb",
+    "0376395a1b59ab91ba23c153ced825eb022311817a59532aed12c156444f7c73",
+    "d3e2058b79dd062c49679c86e8c4022a1a34c01a0faa8997d2943cb05a381e54",
+    "aba5b2147cbf861da3e0f520f5752115811903e97640f09b060a48ccd456c85c",
+    "1786084fd548800e68ec360ca5eb53c094c0130e6a1d53e88b98856a8eeb51e1",
+    "c07bafd21c6ce4b13c2a70f6895b4e7d93d3ed8c092c23169c40ea8deff5e4a9",
+    "615a14267c3046015c9c668bcade581b9abd7f91f7cbdf57fdb2dc0d286861a6",
+    "b029f89d2f0f9238e4a2cc99da783611bd23126bb9945a8fb92c3bd78973d9b6",
+    "561ca2dc6634b66fba2b3d11eafc86809cb18aec8f8172b2c02cb8d3acde3bdb",
+    "88379c6e97ac79a3e71b9d6fbc063c13cbb2ddbbf39755d83a448ab4b696f569",
+    "7b1b8b206c634115b7243dc6edfa34c42e166866e1cf7e409bd57b99e2ed413c",
+    "e59e131896f28e51cad1b1262ebf626fe164806ce1501b089068f1c4bf1b7e3f",
+    "8dea89783b12db676dc01682be7d1688466be99c74b228682b8ec2e3be04583b",
+    "05ff6e41cfd9d9da5e2ce813aeb2431ee12bd6545aaf25e08f29ff1044578794",
+    "dd141f80e610541f75afa322df9dfe66ad94df78c815089c79824e21c26db44a",
+    "9f78547485e1fee401eac0f468360f76f6103b817b04d3c07b2b7e7dee4f6335",
+    "b71fef95dd9ac8367a1d65ecc1952919c1553466d141d00faace7bd1f2326e03",
+    "e1ca33a4fe6a9afd7254e77de2834a4024eb2fdff95077c931990d3a38708bf4",
+    "f55a1b5a3628bb2f82a52beb8b84671d65d50b425d6844b492a73f1d27d16c76",
+    "4d70899b2acefeeeed5881b41575657e74cecc33019b10e4fa1b40c6bb642067",
+    "6c8afd8f78b466635921bbe8d1c2d6a6e5dfa52a904f82c7facc5ac7688cfce3",
+    "aa3eaa7e511d5fe0f7775fae97d9868bbf36ce83acfe0f113503f0006e2cd4ce",
+    "c22b5166946cf352b19633a5a134f6bf8e02ba7f9c1784be53417f1e370299a8",
+    "9493027d4388b6e7ca746102edebc29f62e392ada1581ba8032ff1264aab18f6",
+    "dfd7c8fc1ebd380105faf1a7eb41162825abbcef5d2d7dd4ab3a4a82674b307f",
+    "58b5a10b4f1ab069e468f75ca80ccd341bf37b84b3d704052060fd51c9cf51c0",
+    "798ea1d43883ee2da75c4174454c52aea7397b00022aec89a3f6eb572d8ff905",
+    "99549f9f1b19010728b7671c2ccf1b7caa0da50cc318b1e418cc64063c57bf65",
+    "550ec93178b032d0cef187c787864a0610ca3f06d76a207ff10506cc0d6321dd"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q4841007",
+  "old": {
+   "name": "Badlands Wilderness",
+   "countries": [
+    "US"
+   ],
+   "groups": [
+    "natureReserves"
+   ],
+   "kind": "protected",
+   "subtype": "wilderness",
+   "coordinates": [
+    43.8356,
+    -102.351
+   ],
+   "facts": {
+    "inceptionYear": 1976,
+    "areaSquareKm": 259.6,
+    "managedBy": "National Park Service"
+   }
+  },
+  "known": {
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545620 IUCN category Ib: Wilderness Area"
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q27995042 United States Wilderness Area"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1976-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+64144",
+       "Q81292",
+       "acre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Категория территории, площадь и управляющая организация указаны, но отсутствуют природные особенности, обосновывающие самостоятельную поездку.",
+    "Не описана конкретная особенность природного ландшафта, способная обосновать самостоятельную поездку."
+   ],
+   [
+    "/rps_country/US",
+    "Указаны страна, категория и масштаб территории, однако её конкретная природная специфика для сравнения направлений отсутствует.",
+    "Не хватает отличительной геологической характеристики территории для сравнения с другими природными направлениями США."
+   ]
+  ],
+  "url": "https://fr.wikipedia.org/w/index.php?oldid=170908369",
+  "metadata": {
+   "qid": "Q4841007",
+   "title": "Badlands Wilderness",
+   "pageid": 12864960,
+   "lang": "fr",
+   "revision": 170908369,
+   "checked": "2026-12-23T06:03:10.895864+00:00",
+   "hashes": [
+    "02b7aeea2df27e43532dc5746c422c677b06d1111ef27a984fd2b90a8916cd39",
+    "9aa1a03a99e3c517ee37062072566d9367a702ab5b353d1111bb8dbd768da3d7",
+    "cd94b68680c5d7d9887e2a951f58334fd3d2a49d376209fffb314f807d13404c",
+    "282c1b3ec3963caef0e76e3ca99ad65e51e8543685a29d773a96ef49ed311fd9",
+    "fd4171dd0f60cb0e224c56505c52ff66ead0503249aad9506de13e14b0cf2c8e"
+   ]
+  }
+ }
+]

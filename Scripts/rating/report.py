@@ -34,7 +34,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(lib.ROOT, "docs", "rating-prototype-report.md"))
     args = ap.parse_args()
 
-    cat = lib.load_json(args.catalog)
+    cat = lib.load_catalog(args.catalog)
     places = sorted(cat["places"], key=lambda p: p["id"])
     byid = {p["id"]: p for p in places}
     details = lib.load_details(args.details)
@@ -171,7 +171,7 @@ def main():
         table("%s (Home, по crating)" % cc, lst, lambda p, cc=cc: (-cr_for(p["id"], cc), -(p.get("pop") or 0), p["id"]), cc=cc)
     lists = [
         ("Landmarks (monument, tower, bridge, skyscraper, waterfall, landmark, tourist_attraction)", lambda p: bd[p["id"]]["family"] == "attraction", nk, False),
-        ("Historic sites (archaeological_site, castle, temple, mosque, cathedral, basilica, gate)", lambda p: bd[p["id"]]["family"] == "historic", nk, False),
+        ("Historic sites (historic_town, archaeological_site, historical_park, historical_monument, castle, temple, mosque, cathedral, basilica, gate)", lambda p: bd[p["id"]]["family"] == "historic", nk, False),
         ("World Heritage (world_heritage)", lambda p: p["subtype"] == "world_heritage", nk, False),
         ("National parks", lambda p: p["subtype"] == "national_park", nk, False),
         ("Airports (skey, затем rating)", lambda p: p["subtype"] == "airport",
@@ -295,43 +295,6 @@ def main():
         for i, c in enumerate(bins):
             w("  %d-%d | %-50s %d" % (i, i + 1, "#" * int(round(50.0 * c / len(vals) / 2.0 * 2)) if c else "", c))
     w("```\n")
-
-    # ---------------------------------------------------------------- 7 featured
-    w("## 7. Что изменилось бы в featured, если бы вместо score использовался rating (только счёт, ничего не применено)\n")
-    try:
-        import featured_lib as fl
-        base = {p["id"]: p for p in cat["places"]}
-
-        def run(scorefn):
-            ps = [copy.deepcopy(p) for p in cat["places"]]
-            old = fl.score
-            fl.score = scorefn
-            try:
-                fl.annotate(ps, details)
-            finally:
-                fl.score = old
-            return {p["id"]: p["_feat"] for p in ps}
-        cur = {p["id"]: p.get("feat", True) is not False for p in cat["places"]}
-        sim_old = run(fl.score)
-        sim_new = run(lambda p, det: rat[p["id"]]["rating"])
-        agree = sum(1 for k in cur if cur[k] == sim_old[k])
-        kept = sum(1 for k in cur if cur[k] and sim_new[k])
-        added = [k for k in cur if not cur[k] and sim_new[k]]
-        dropped = [k for k in cur if cur[k] and not sim_new[k]]
-        w("Для оценки взят тот же селектор, что у `apply_featured.py` (`featured_lib.annotate`: верхние 35%% по стране, ЮНЕСКО, малые страны, минимум 40), score заменён на `rating`. Воспроизведение текущего featured прежним score совпало на %d из %d мест (расхождения: каталог пересобирается, `feat` в снимке мог быть посчитан раньше).\n" % (agree, N))
-        w(md([["featured сейчас (в снимке)", sum(cur.values())], ["featured при rating вместо score", sum(sim_new.values())],
-              ["остались", kept], ["добавились", len(added)], ["выпали", len(dropped)]], ["Показатель", "Мест"]))
-        for title, ids in (("Добавились", added), ("Выпали", dropped)):
-            c1 = collections.Counter(byid[x]["subtype"] for x in ids).most_common(8)
-            c2 = collections.Counter(byid[x]["countryCodes"][0] for x in ids).most_common(8)
-            w("\n%s: по subtype %s; по странам %s." % (title, c1, c2))
-        # per kind
-        kinds = collections.Counter()
-        for k in cur:
-            kinds[(byid[k]["kind"], cur[k], sim_new[k])] += 1
-        w("\nПо kind (kind, было, стало: мест): %s.\n" % {"%s,%s,%s" % k: v for k, v in sorted(kinds.items())})
-    except Exception as e:  # report must still be produced
-        w("Симуляция не выполнена: %s\n" % e)
 
     pvp = os.path.join(lib.RATINGS, "pv", "ratings.json")
     if os.path.exists(pvp):

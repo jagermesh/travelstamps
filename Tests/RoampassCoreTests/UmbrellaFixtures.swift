@@ -16,7 +16,7 @@ enum UmbrellaFixture {
         let i = interests.isEmpty ? "" : ",\"interests\":[\(interests.map { "\"\($0)\"" }.joined(separator: ","))]"
         return """
         {"id":"\(id)","name":"\(name)","countryCodes":[\(cc)],"kind":"\(kind)","subtype":"x","biome":"forest",\
-        "latitude":10,"longitude":20,"pop":\(pop),"ai_featured":\(featured)\(i)\(u)\(x)}
+        "latitude":10,"longitude":20,"pop":\(pop),"rps_featured":\(featured)\(i)\(u)\(x)}
         """
     }
 

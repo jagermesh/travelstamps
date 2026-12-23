@@ -65,7 +65,7 @@ struct MuseumsTests {
     // MARK: Awards
 
     private func museums(_ n: Int, extra: [String] = []) throws -> Catalog {
-        try I.catalog((1...n).map { I.place(String(format: "mu%03d", $0), ["FR"], "landmark", "museum", feat: $0 % 2 == 0, interests: ["museums"]) } + extra)
+        try I.catalog((1...n).map { I.place(String(format: "mu%03d", $0), ["FR"], "landmark", "museum", feat: true, interests: ["museums"]) } + extra)
     }
     private func visits(_ n: Int) -> [Visit] { (1...n).map { A.visit(String(format: "mu%03d", $0), day: Double($0)) } }
 

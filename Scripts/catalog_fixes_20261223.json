@@ -1,0 +1,397 @@
+{
+ "version": 1,
+ "description": "Owner catalog corrections of 2026-12-23 (packages catalog-final-20261223 and catalog-second-20261223), applied by Scripts/catalog_fixes.py at the END of build_catalog.build() and by Scripts/apply_catalog_fixes.py on catalog.json. Final-state values per stable id: `after` replaces the field (null = the key is absent); `before` is the expected old value (null = absent) and is only checked, never restored. Ids, visits, user settings, feat / ai_featured, art and every field not listed here are never touched.",
+ "catalog_sha256_before": "98b29da6f8d30fffadef7ab284c7732a6d38918182b35935d0728e19141ea57c",
+ "places": {
+  "wd:Q155246": {
+   "package": "catalog-second-20261223",
+   "fields": {
+    "subtype": {
+     "before": "waterfall",
+     "after": "landmark"
+    },
+    "interests": {
+     "before": [
+      "waterfalls"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q185672": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "subtype": {
+     "before": "city",
+     "after": "historic_town"
+    },
+    "interests": {
+     "before": [
+      "regionalCities"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q207680": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "countryCodes": {
+     "before": [
+      "RU"
+     ],
+     "after": [
+      "GE"
+     ]
+    },
+    "region": {
+     "before": "North Ossetia–Alania",
+     "after": "Mtskheta-Mtianeti"
+    },
+    "regions": {
+     "before": [
+      "North Ossetia–Alania",
+      "Mtskheta-Mtianeti"
+     ],
+     "after": [
+      "Mtskheta-Mtianeti"
+     ]
+    }
+   }
+  },
+  "wd:Q216993": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "subtype": {
+     "before": "city",
+     "after": "landmark"
+    },
+    "interests": {
+     "before": [
+      "regionalCities"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q225060": {
+   "package": "catalog-second-20261223",
+   "fields": {
+    "subtype": {
+     "before": "beach",
+     "after": "landmark"
+    }
+   }
+  },
+  "wd:Q527809": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "subtype": {
+     "before": "city",
+     "after": "landmark"
+    },
+    "interests": {
+     "before": [
+      "regionalCities"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q654866": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "kind": {
+     "before": "national",
+     "after": "landmark"
+    },
+    "subtype": {
+     "before": "national_park",
+     "after": "temple"
+    }
+   }
+  },
+  "wd:Q658437": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "subtype": {
+     "before": "city",
+     "after": "landmark"
+    },
+    "interests": {
+     "before": [
+      "regionalCities"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q700606": {
+   "package": "catalog-second-20261223",
+   "fields": {
+    "name": {
+     "before": "Museum of Sarajevo 1878–1918",
+     "after": "Museum of Sarajevo"
+    }
+   }
+  },
+  "wd:Q753162": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "subtype": {
+     "before": "cathedral",
+     "after": "world_heritage"
+    }
+   }
+  },
+  "wd:Q804144": {
+   "package": "catalog-second-20261223",
+   "fields": {
+    "subtype": {
+     "before": "landmark",
+     "after": "city"
+    },
+    "interests": {
+     "before": null,
+     "after": [
+      "regionalCities"
+     ]
+    },
+    "biome": {
+     "before": "monument",
+     "after": "city"
+    }
+   }
+  },
+  "wd:Q1340624": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "subtype": {
+     "before": "archaeological_site",
+     "after": "mountain"
+    },
+    "biome": {
+     "before": "historic",
+     "after": "volcano"
+    },
+    "interests": {
+     "before": null,
+     "after": [
+      "mountains"
+     ]
+    }
+   }
+  },
+  "wd:Q1360456": {
+   "package": "catalog-second-20261223",
+   "fields": {
+    "subtype": {
+     "before": "landmark",
+     "after": "archaeological_site"
+    }
+   }
+  },
+  "wd:Q1516096": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "subtype": {
+     "before": "ski_resort",
+     "after": "mountain"
+    },
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": [
+      "mountains"
+     ]
+    }
+   }
+  },
+  "wd:Q1626072": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "kind": {
+     "before": "protected",
+     "after": "landmark"
+    },
+    "subtype": {
+     "before": "national_monument",
+     "after": "historical_park"
+    }
+   }
+  },
+  "wd:Q2895643": {
+   "package": "catalog-second-20261223",
+   "fields": {
+    "subtype": {
+     "before": "beach",
+     "after": "landmark"
+    }
+   }
+  },
+  "wd:Q3545006": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "subtype": {
+     "before": "dive_site",
+     "after": "museum"
+    },
+    "biome": {
+     "before": "coast",
+     "after": "historic"
+    },
+    "interests": {
+     "before": null,
+     "after": [
+      "museums"
+     ]
+    }
+   }
+  },
+  "wd:Q5027451": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "kind": {
+     "before": "protected",
+     "after": "landmark"
+    },
+    "subtype": {
+     "before": "national_monument",
+     "after": "historical_monument"
+    }
+   }
+  },
+  "wd:Q5944942": {
+   "package": "catalog-second-20261223",
+   "fields": {
+    "kind": {
+     "before": "protected",
+     "after": "landmark"
+    },
+    "subtype": {
+     "before": "national_monument",
+     "after": "historical_monument"
+    },
+    "biome": {
+     "before": "lake",
+     "after": "historic"
+    }
+   }
+  },
+  "wd:Q6978237": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "kind": {
+     "before": "protected",
+     "after": "landmark"
+    },
+    "subtype": {
+     "before": "nature_reserve",
+     "after": "museum"
+    },
+    "biome": {
+     "before": "forest",
+     "after": "historic"
+    },
+    "interests": {
+     "before": null,
+     "after": [
+      "museums"
+     ]
+    }
+   }
+  },
+  "wd:Q7458146": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "kind": {
+     "before": "protected",
+     "after": "landmark"
+    },
+    "subtype": {
+     "before": "national_monument",
+     "after": "historical_monument"
+    }
+   }
+  },
+  "wd:Q7590832": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "subtype": {
+     "before": "historic_town",
+     "after": "castle"
+    }
+   }
+  },
+  "wd:Q12367079": {
+   "package": "catalog-second-20261223",
+   "fields": {
+    "retired": {
+     "before": null,
+     "after": true
+    }
+   }
+  },
+  "wd:Q29641897": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "kind": {
+     "before": "protected",
+     "after": "landmark"
+    },
+    "subtype": {
+     "before": "national_monument",
+     "after": "historical_monument"
+    }
+   }
+  },
+  "wd:Q42171362": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "kind": {
+     "before": "national",
+     "after": "landmark"
+    },
+    "subtype": {
+     "before": "national_park",
+     "after": "archaeological_site"
+    }
+   }
+  },
+  "wd:Q73122275": {
+   "package": "catalog-final-20261223",
+   "fields": {
+    "kind": {
+     "before": "protected",
+     "after": "landmark"
+    },
+    "subtype": {
+     "before": "national_monument",
+     "after": "historical_monument"
+    }
+   }
+  }
+ },
+ "keep": {
+  "wd:Q393878": "catalog-second-20261223",
+  "wd:Q1430185": "catalog-final-20261223",
+  "wd:Q7021532": "catalog-second-20261223"
+ },
+ "deferred": {
+  "wd:Q1621383": {
+   "package": "catalog-second-20261223",
+   "reason": "owner must check the point on the map first; coordinates are NOT changed",
+   "fields": {
+    "latitude": {
+     "before": 64.105,
+     "after": 64.116
+    },
+    "longitude": {
+     "before": -19.8369,
+     "after": -19.8497
+    }
+   }
+  }
+ }
+}

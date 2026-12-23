@@ -1,0 +1,989 @@
+[
+ {
+  "id": "wd:Q3838",
+  "old": {
+   "name": "Kinshasa",
+   "countries": [
+    "CD"
+   ],
+   "groups": [
+    "capitals",
+    "cities"
+   ],
+   "kind": "landmark",
+   "subtype": "capital",
+   "coordinates": [
+    -4.3219,
+    15.3119
+   ],
+   "facts": {
+    "shortDescription": "capital and the largest city of the Democratic Republic of the Congo having the status of a province",
+    "inceptionYear": 1881,
+    "areaSquareKm": 9965.0,
+    "elevationMeters": 240.0,
+    "namedAfter": "Leopold II of Belgium"
+   }
+  },
+  "known": {
+   "wd.description": "capital and the largest city of the Democratic Republic of the Congo having the status of a province",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q10864048 first-level administrative division",
+      {
+       "P580": [
+        [
+         "+1964-08-01T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      "Q902814 border city"
+     ],
+     [
+      "Q174844 megacity"
+     ],
+     [
+      "Q51929311 largest city"
+     ],
+     [
+      "Q1422929 primate city"
+     ],
+     [
+      "Q108178728 national capital"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1881-01-01T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+240",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P206": [
+    "located in or next to body of water",
+    [
+     [
+      "Q3503 Congo River"
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q3091458 Kinshasa (commune)"
+     ],
+     [
+      "Q137883923 Leopoldville Province"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+9965",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P2670": [
+    "has part(s) of the class",
+    [
+     [
+      "Q117209621 commune of the Democratic Republic of the Congo"
+     ]
+    ]
+   ],
+   "P1365": [
+    "replaces",
+    [
+     [
+      "Q137883923 Leopoldville Province",
+      {
+       "P580": [
+        [
+         "+1964-00-00T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/CD",
+    "Столичный статус и положение крупнейшего города страны установлены, но конкретные особенности для самостоятельной поездки не описаны.",
+    "Необходим конкретный городской объект, раскрывающий историю Демократической Республики Конго."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392225634",
+  "metadata": {
+   "qid": "Q3838",
+   "title": "Kinshasa",
+   "pageid": 45773,
+   "lang": "en",
+   "revision": 1392225634,
+   "checked": "2026-12-23T06:08:23.956171+00:00",
+   "hashes": [
+    "93c4deaa17b4701844928927761fcb04851ef884936798102157ef637f09a8b1",
+    "baf1dc878506437d362a5223ccc8e6110bbdfbfc0b57642f42e0b6c599ec03c1",
+    "c132a82168f4d4164002c79adeee5988d80c768a027b135dc75b1f9c31923dc0",
+    "36982ac9c479d77c71180566d018a0756e1a00f55328454f62b40b22e92e2550",
+    "8ada68464a1ff64ce80da9f8b42145e2dc0f72d65e4d2a0ae1b736486a0bc776",
+    "d62a0ab42146be33425636640db6faa14ba9e9f9a74436ad47634e8e0dcd74e4",
+    "e5b1966d1767d3c3413b31cf2282782fb6d4d97f9bf94b2d91ec472e31cff672",
+    "f56a8eff12e866f591ce8b468b4ca09c5640d2bb942c8576084e3b5f9a83462a",
+    "1f8b307e7b669fd15c06ba0040af25d35f7a67f731b9597edb75cfb793dcaf1d",
+    "1f4bf36c81088eeae7888e638efe2ffe55d53d214b2269d9e813876535f83a0a",
+    "a6c408195b43fc5ff4a2235a4f9cf5a050ad46df3036a4c53c64b71e3930214e",
+    "bc0a927b0ced779b672b49b7b35804faa13322befb27771ecddc2025ddb1cf63",
+    "27cb855916bf0b8857fef074e5cdeabad82f62b8d83c0ac95a01f3e571a74899",
+    "09ccd87f901078afa199478c8bbe4fb386f543db718f61f59bef7314c508bedb",
+    "d87baab5d71c9928803682502ab87e339956fec986473660041a7bc8abe216a3",
+    "c8bc30ff44a30437e1e758d57d6badd20a89607d6b70676fd01d3a9588de0b65",
+    "c9931fdc6eb82ef65e4b51ceb11b2182c01526795cd8b863793e4fcf48883e8d",
+    "6ec7af34b90477ec170d278e3b66162b1fd6282007befa8a1dcf35c27d2ea906",
+    "34fd8a12a2649d09cdbe004d40a8823a08fba272f7c6225560089545cb66cd52",
+    "89ff9b5e4f5ff892bbd99f7f1d20a05b3ae165627488612fe45c8ad7b7e87967",
+    "e2361850421dd4424e945995ec379224689404f44dbd07783608ae0de83dbc7a",
+    "5a13dfcab0799b2cbd4aea86b58f8a0459a46cdd13a1d3a1723589cde14f7165",
+    "a2cba8454b4cb31d88e7f760ee90ffb7ab8418f1a6f0460b036fbaf7e3b61915",
+    "a080a613284271368fff9670f03eeb8e23be4695b232989db264bacd70513308",
+    "90a6f3bcf96dc6ab535e85bbd2f1165002b9fc28d38a4c3323237039ec5816a8"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q4045",
+  "old": {
+   "name": "Fujairah",
+   "countries": [
+    "AE"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    25.1222,
+    56.3344
+   ],
+   "facts": {
+    "shortDescription": "capital of the Emirate of Fujairah"
+   }
+  },
+  "known": {
+   "wd.description": "capital of the Emirate of Fujairah",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/AE",
+    "Указана административная роль города, отсутствуют конкретные характеристики его самостоятельной привлекательности в пределах указанной страны.",
+    "Необходим конкретный объект исторического или культурного наследия города."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1390978197",
+  "metadata": {
+   "qid": "Q4045",
+   "title": "Fujairah",
+   "pageid": 58033142,
+   "lang": "en",
+   "revision": 1390978197,
+   "checked": "2026-12-23T06:08:25.114576+00:00",
+   "hashes": [
+    "198b59be3353f21fef6f263b536f6ed1dec22f084b95f264d3055e67c3887f7c",
+    "41d1e628ee88b16218bdff6557c7b5f04d25962053aca490d82fe3aad85ff42d",
+    "475fdddc55f287b8ce674bd6b4d85e9cabb5925e2f56f98ca9bed2f6a9555258",
+    "64626035b41b79f0490f1a7291abfea09d7c98863b9a5f82edd6ecdef46270e2",
+    "445749963a4c6742ac8464df30b7d9b63f8706a81840b8ee67bbfd8ff5015d9c",
+    "51f4081ec3aa60784b20975edf80f2092a75c4295ae9acc328977df78de14667",
+    "1b716d23f8b5cf1cdd8644f0eec4106c9b45434fa39767c4ea564b933e94c2ab",
+    "9e58a301aaf7aa6f4c2de3a0e07e5e70a4a5359a9f51effff8f22345ba6d4010",
+    "e337537a443410a821743e5eb69155291502c8ed0df1241c7463023db42f079c",
+    "5aa023552f3df5710ad4daa07b65bd0d0af8d79de0870f4f24e1e9dbd6b7d2d9",
+    "99f4f1294a3b979d4375aabee5c864c37d4cb7c7542f9a64287df2d59ce465ba",
+    "18128ba0c071ba12a8ec48a1f488d6b4b75921feb453119bbea544180a911879",
+    "6fd20947874a6fcdf118d0468486862bb6eb18955fc5602e7d1c92a921b0e73f",
+    "e4c4dd21d2aae1cb6f31d4821b8b0e909c5a20adde1053350a0b3d42fb992c3f",
+    "5338e7fd64fbfba07586f18a3eeed9f4df61cf6eed0db7b65af01adad5b3f9d2",
+    "f010af19961ea7f3871e7977e16a8e0521fb1e60e36c1d0dae0df041bc124379",
+    "a4a32d33d43a6b9a5778aa54a6f74a66bccd5dcff456a42ac1106e639d45c55b",
+    "f89242964ab887273ed64ec7b505c4497017e60a3b95be34fda17ebaf9877a9a",
+    "e9cf949f5d789dd31a7a37afa297359e81d30d2b489c7073d3adf5273377fd42",
+    "1119c14fb70f30baa6baeb0e04b21fbb60e1167562b79a205e110f70ae10fc82",
+    "8f1a22ae616b2b8fd8585a8620b9015ce70f11e358ba82aa4c36c49213350806",
+    "816e9019040681074f81dd6aeb29afc062e92f2b1ea999fd4981e137e4b9e9fe",
+    "eccb422b1e6e30af72a9b6618a7d57ac4fa5dd9cec94300ac6f52f39ab6400e1",
+    "0bb0e00f199a8e3fbc6fb904a74028a56f37db5e528d23bdf369e6f2fe77901e",
+    "fd3635696f4839a3f7a6d371ef7d8fb962aa8904f25290eb947fcaf30a8d7c55",
+    "f26e740deecf99962cf6f60b079cf22784c6f78b3a29c2346359cee2da6d19ad",
+    "dc3ac478fc3bb4b87e92c6f1f3708ab71955dc79b3632a6e1ea639139cb56ffa",
+    "2362a464872036ef7c3a3b3fc5534eec4ed44fd31c512e7282757479e436f57b",
+    "768d42a4d732dc6cff5969e34c159b51901fcdde6bca3fca7b6f57fccf5f04d3",
+    "ecb05c2e45c2f5dae1ef304bdfbc948e3a0c2c9b37361a3dbc8401c56d560cb6",
+    "8294de0f692b0b36a7eff5089a64186d01b2f2482ca1e9bc1e456c44f8453ddc",
+    "1011858cc77f453a1945cea2110c1b36100777ccf28d527c36bc1eac99bc0b1c",
+    "3cbdf265352ef32e28d26a3000ce327916973eae2a13a9752272672931c1ab40",
+    "3c729ccc07fa12318a1426105ad527f33bc035a6dbe5ebe861580791469df839",
+    "570c424e9a2fb31d29471279e60a6938e25418975eeaa22688a0a5425417535c",
+    "e3f85768a28bd6330e8b35808bb9022a938a218de0ae4518cf546b12f94f8aa2",
+    "1a065b2500958ab0ed61c45a11fbe6900c0acd2f56bf09503d1cfdeffe0b0a61",
+    "28fac9d5bd1f931d85ec74feb34be93f443de92ca94fef5d94e82acd6f3237e1",
+    "6b95194c1bdfd5bce095473cbb0e4b7b9b1de0d3cb7481fc18594b2894cfafe8",
+    "e21cc7e8cddf69690061350f059423692d68876caa5cc0596dcf213bb4ef8639"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q5087",
+  "old": {
+   "name": "Siliguri",
+   "countries": [
+    "IN"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    26.72,
+    88.42
+   ],
+   "facts": {
+    "shortDescription": "City in West Bengal, India",
+    "areaSquareKm": 41.9,
+    "elevationMeters": 400.0
+   }
+  },
+  "known": {
+   "wd.description": "City in West Bengal, India",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q105074756 municipal corporation of West Bengal"
+     ],
+     [
+      "Q1549591 big city"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+400",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+41.90",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/IN",
+    "Принадлежность к Индии согласована, но площадь и высота города не раскрывают конкретных оснований для самостоятельной поездки.",
+    "Не описана характерная городская архитектура, способная обосновать самостоятельную поездку."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1391108266",
+  "metadata": {
+   "qid": "Q5087",
+   "title": "Siliguri",
+   "pageid": 1129032,
+   "lang": "en",
+   "revision": 1391108266,
+   "checked": "2026-12-23T06:08:26.294281+00:00",
+   "hashes": [
+    "b32fcedd2f007b410b2375273321e58981747e53f6543de0979ccc4a5b97a00b",
+    "8ca4050c1a012781d22078bf86e991c187f2e05cbe182ffdbecdcce15ab14319",
+    "19aa2e479f8beef5ec632109d2c22bafb5ee1a34547a8a6afcaab42219960bc6",
+    "abb4d1d332f30fad12cd264ff63103a2f6ceb57ea960d16e1d0a9a42f003ee57",
+    "bf2d5338cf54f787d1219f710b9bca4a51048bcecc31fef5a8efdaec4c3f9773",
+    "ac62473c2e7886a405310daedb1c82fb4b175c57ce16487a2bb7ec2a0e3f63c1",
+    "b1ea5eb2718dadd49d561fef60bfe45cf91704a1227833ba1915d329b5dd8a1a",
+    "9151b0952f30347075c413f58ece936840d1718fb846036f3a8cd57b97182571",
+    "80dbae10e534fc0441e545bdd857e02697b833d6197762bfa392020dbad537c6",
+    "afc9296744aa2005a9bfc502e262ba4dc05535141caebb929a5a21966b44f8a2",
+    "2746aa72e922611e1d9367c286781d01a2e6e671a7a1571d64c3f664008970cd",
+    "79d2b06dd263578b1c70591ec09a6969f0481973496e9aafba267e3837c5aa2f",
+    "90455f279c7d343b9277988969cb7e0db9937fd84a32baa22207ad2866ead5ce",
+    "3c40b3cc90b3a1e2a0109a6fd969caaf88d84911a6df720c771eca7d610f4f5e",
+    "e4650ad3f91114fafedca6108fb0a70771651b1b6c39d141853dc32847f31ccb",
+    "43bee96450e3c95ef61f29e88b1f6d428ac572c77e2580482c02a1378b35592c",
+    "da4a1c988df60c95fd13077c13ff27ecdf650721906088101cd9eb99170fe03c",
+    "44e6ef7a9d6f32919fa08c415706230f4ae7af78a7a08999c5873313349ab48f",
+    "5d5f918463bdf6350581eda682bc23e54567e25281fe4fc7ce8e973504339d31",
+    "d87cb6f59f1482e6f4d85fb4b4a51248552f01ebaa9dd1bd9791dabf08f7784c",
+    "068b963997221f9e46d42dd2160226dbca25a8fa74416c8a0ffcd34399ba9386",
+    "01a0555f8caba73dd686eee0f2901b594daeb40d3aec83b31eb792e513056d2c",
+    "b3328db17b91a37e8612f0a7183d7789375c34f53e20c1d15bc517aec2dc4b37",
+    "d77fe6e02efd45b50a96f7272472740d69f6bdeed2760933f5767f0f5eb28663",
+    "fc477360db514363f02c0e490b812d322de8e88623954db9b274a9b9559906f9",
+    "faa46389d657118f50f7a2d0eca0281849655a85030b29f6b53da89362bd9ca9",
+    "41efac41ddb9f1bd056d89ab72bf5a2e3ea7c80f6444693000ad4117f18b3413",
+    "a362a2671be4b273923cf9dbbb4f2e083fde526bf54ef0ccc7ba81e713dcba2c",
+    "29f72ef00eeec8c6ba312cfb65bd5328f681780ebef4964e2625f385583e421d",
+    "0df570328c599ea233f63d6489907ebb052512ee8cc1d7917b56550ad963500a",
+    "a590d23d263eca31bbaee37c446902ff5468d271a967c6844fc67f8cb10094e4",
+    "9fbf86713f0df467f703847df1ca594e0436f738ff3bfe713515090ac1acc125",
+    "8eb13ddcf2f2486eba13989c00a83da43835494bb7c708f3182b641403c38bea",
+    "744b5a560b0617b499ab5efdee2623d036f6622e81f729bafdf443513a864cad",
+    "87f1cba61f0bc02556b1b06d4af9c3814c8ab8d1c244e29ab549d7516cb4b867",
+    "e6d54b96432ad8f39824882da34c90793bffafca4975e97cfcb16d7845009753",
+    "35b42df7d4dc15d4f128b3ca4acd36a36fcca21815f1d0c67b9b4f280de42978",
+    "694669a16bb800f07c85547036a24eca1e83b61de7a40c4897d6ecd963993eee",
+    "eed460aeae46024d996e69a77a64738e9d84820a13a50be5a0705488f52e0ecd"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q7253",
+  "old": {
+   "name": "Padang",
+   "countries": [
+    "ID"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    -0.9556,
+    100.3606
+   ],
+   "facts": {
+    "shortDescription": "city in West Sumatra Province, Indonesia",
+    "inceptionYear": 1669,
+    "areaSquareKm": 694.0,
+    "elevationMeters": 928.0
+   }
+  },
+  "known": {
+   "wd.description": "city in West Sumatra Province, Indonesia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q3199141 city of Indonesia",
+      "preferred"
+     ],
+     [
+      "Q19943591 Kotapraja",
+      {
+       "P580": [
+        [
+         "+1957-01-18T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      "Q137890005 Kota Besar",
+      {
+       "P580": [
+        [
+         "+1956-03-23T00:00:00Z",
+         11
+        ]
+       ],
+       "P582": [
+        [
+         "+1957-01-18T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+694000000",
+       "Q25343",
+       "square metre"
+      ]
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+3",
+       "Q11573",
+       "metre"
+      ]
+     ],
+     [
+      [
+       "+1853",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1669-08-07T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/ID",
+    "Страна, возраст и площадь города известны, отсутствуют конкретные культурные или природные особенности самостоятельной цели поездки.",
+    "Не описана местная гастрономическая традиция, способная стать самостоятельной причиной поездки."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1390061150",
+  "metadata": {
+   "qid": "Q7253",
+   "title": "Padang",
+   "pageid": 1201458,
+   "lang": "en",
+   "revision": 1390061150,
+   "checked": "2026-12-23T06:08:27.468577+00:00",
+   "hashes": [
+    "e916bc03d73d4bfe2447bea3892e180b4d56f24b049fcf04cb8d85597b765bdd",
+    "0e77bd37300037bbc7b83a1667636ab3fa8dc6638188972d97b77bbe81052e8e",
+    "a5dc87a250eb5da935a6d4eb6eb3334391d24be398e04327506d5eebfce64449",
+    "6e536dfe1b0ed3a1e00c89d310a3f6dc339a85e5cd9b9ff1a48ff9918a53664e",
+    "877bafa9f5bd4cbf5f61477774f55a24c3a0b967635da7424a56c363c170ca69",
+    "e8c68851379201650e81688d07492de90db74a09449b7d4b27a5fb0ced9547d2",
+    "6eb1269506b77dd87d0f5b8ac22e5bbee21b9d8e3a7ce36c41335ec6551e3190",
+    "8b64d7d92f1514bc2bb2cd566abe5150ac002ac097921fd8d9f02f57f472de12",
+    "46d8ca8ebe4ea25e26c67be11301b8e32304db54165f45afd713af9ae0a2f4a6",
+    "0b4886e0f9fad6e6207c8b58e5159e92f8ad052777c61cf7e76bc1871d3ae435",
+    "da907ccc51f047b79d05a5b24603d4588e1be8888448cec8b0d525575bb428d6",
+    "354afd9734e1dcc98387edbd3a55bf0367839a2b2130700173d257bf18ef02cf",
+    "2cc13e27f035330a48838c979e6734a87f34084f13451028a608ce52b729ce87",
+    "af61dea9bc41071865e41ae379002eeb7e5d86f8f6ae0ea005e7550135e1c0b3",
+    "ed5cae4a13b0f8a1b512fb5a5f9af22e4cb719fdb6c69c94645d798ad9e137bc",
+    "551d9ee11a2215d9afaa6c8e725cfa82f4c1add2898bbf129b5abd566871a448",
+    "0e312b7735ac69fc4ecff403f55e01d2abfbab3c5f5fd52cd5a1ad93305c75c4",
+    "957c2bdc850a6f4d94037756118a21181fa7a9f48536ce0d80ede078dde61e39",
+    "ebabf7651802aff979dd6d85bb796f47a81ea7a3fda0ce601487ffab35806a32",
+    "e9e4988dc1de397f07355a9d9bd83be06ac9d8113aeb377860b7104f659c16bf",
+    "c8b41aaad9219422c19fcc37da65dbcc31ec9081f5e9ca38733b6118f3086502",
+    "5dec4214b0c71d4904d658267e49e2f53c3f980ff3fde59ef0643f0fd6115dd7",
+    "3d29dfd34570dddd68b8cba6c301511043e96f18d8c3d239c694d7c3ae8da097",
+    "c487e1d76f46dd7d65e769d60866472a30f299416ede8783365a1ddfd8558c90",
+    "2d354cfc38aaa9ce17a6f1db9929b30cd0dc90559e77239c2f6b4a97b92e6ea3",
+    "d3448085725d9fd765664534326add3f688759e3eea9dee161650fc5cd219d3f",
+    "23d3b9d55c37fa9c95f167486397a84ccc79ca2cb5ea963c11b7110a2f7a9ab9",
+    "5860762dcc4eabbb4e599353fede5e3a080cbd2c5d7e5d103ade22c3c85f3cdb",
+    "1516c1431fb69629ba809e860593c8d1b34c6e49178f734a06bf12f11570f506",
+    "780ab492feedd9cc8452f6d3fde115629bc4dfd8eb04b6c74081d78dec81a759",
+    "51c03cad1a37d6083409ae1c018dd9c82623f187de86da14e3fc51b55bfc5ee7",
+    "782cec48a6894a163cdfb121b7e919b95a202a2448aef19c692f580ed889bd59",
+    "0ecb2ab43098d2fd828bebb5475576b8f97bd89c0cd88aa7ece3c3b0c04f160f",
+    "a0534dd8cfb13dd69171cac9e543ef36409fe5511ba0e989118ef949d7be86e3"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q11585",
+  "old": {
+   "name": "Tulcea",
+   "countries": [
+    "RO"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    45.1775,
+    28.8036
+   ],
+   "facts": {
+    "shortDescription": "capital of the county of Tulcea, Romania",
+    "inceptionYear": 1506,
+    "areaSquareKm": 200.0,
+    "elevationMeters": 30.0
+   }
+  },
+  "known": {
+   "wd.description": "capital of the county of Tulcea, Romania",
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+199.990000",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+30.000000",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q640364 municipality of Romania"
+     ],
+     [
+      "Q34843301 county seat in Romania"
+     ],
+     [
+      "Q902814 border city"
+     ],
+     [
+      "Q2264924 port city"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1506-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/RO",
+    "Административная роль и дата основания города известны, но отсутствует характеристика его привлекательности как самостоятельной цели поездки.",
+    "Не установлено наличие сохранившегося османского архитектурного наследия."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1390098328",
+  "metadata": {
+   "qid": "Q11585",
+   "title": "Tulcea",
+   "pageid": 381177,
+   "lang": "en",
+   "revision": 1390098328,
+   "checked": "2026-12-23T06:08:28.848842+00:00",
+   "hashes": [
+    "2be286e9889004af7ad76859a6896d321037103484cd2af67862536ee792a058",
+    "916eb0976347724f0bd4173e91fddd21b3aa48d88be9d4672ad2e7012ac5f76e",
+    "cfc7c66f4ce3309b01d92f4af4e47919e5c9ffb8a4209843e937b827677d608c",
+    "46393d3810abd3ccdb33e6197ba57e5fa8b3d55fd33204863b4610ec2505422e",
+    "0e366f7f04c8df792bbff4d84d050f0fbbec23cc6a691eadd2c4df919838ad22",
+    "0f7f98626f710a00dcd59b22be43c29f97061cde05f5ab37ec90cdb4b95d614b",
+    "ebdd3133bff0f0e49426c255569d59427184083ba40262497e366a4d5d371ae7",
+    "5e63a2a55566abb63aa5acae03a9c97d3119a41372fd782d6980586b8c0ce33c",
+    "5ee5c3f2929cdf04767c7ba7728f69156168657f4745a768d0349d5090e7d3fb",
+    "83e5710edf0904f3c5bcd2aeed15411c7f6f9fd697a2667afc85e9953d632a45",
+    "f940f482cd4190cf99993f13498f6b7f9b635c430f4294b49194005ab73d9aa4",
+    "9483acfdb92180dde28d09adfa417b181a40072ab3a47e6b847967d2e94b9878",
+    "c48d2a3a07b23937d4e3c66821f03084480245a994bfea8dba91bb8b4e114249",
+    "0fe08252b3c8f5bb0e9dedced669f2a10b549777419b277d92253ea0a9dc5ef5",
+    "1f4fcb007ed4cb931673310183d8586a572223789ca69b54ed16d6a96b8bc930",
+    "ab985b016e664b2c79080ccb87d6f4e05c357cadf43de21c3d0bdf531b4a2bfe",
+    "a502b365df3f923be11c880138a382a9f7370e8a2243435e73c8c21b4d34f0aa",
+    "77d0697ea335a3fcaa9023fc88d611dd101965afd0237162c4ca5320e8492aa9",
+    "da2097403098144e172bf4f3f5be888af24edea7361498aad033750e1a356c53",
+    "34460f779bcece6ffa91c59a8d8517882cb1773153f4eb944043030cb3b2b121",
+    "38f5bd1ca427c5d8b05b99a5851a78380e515f1938c4ecb47b985fa8db879480",
+    "3ea6304d9319747c07ff7f25bfca9417482190ba913ded679d532240d6b03d35",
+    "d78f559832d4de29582b8e412a5b6f15cfcbb7ae9b3afe30c240c90f54906076",
+    "31391cfdc0bbced9ed2fd39a2c4305dac27ac9dc7ace9d2a89002e6b47005030",
+    "3092e6721de77ee195eb7bc9ab6aefeb03da44c867323dc9b6929d86592c8add",
+    "1e1fb56c2da8802e004e8547fcd05e670d760f5885b4836d230b4bfb2b672929",
+    "08c302a7745bc1f4b1580a5d87114bad219c4bf95afd03d109f43e57a0c6233e",
+    "a410b2b84305eb1dc4d63ac92b6a5ede0d9202c55e00e7dfb485a2dc0e344fb0",
+    "7c48fcc0285e3c85160a463f052eb7cfa97570198dd649531de9971f15e0a9a3",
+    "fd21b3fb9e9a31d79034c12d2ef718c7b600ae948695e0b5122fe536d7360fd5",
+    "2fcc7ab9da123b7a73c2464d7e268d923c4850ed4db70d5cfe9beb3c2db85031",
+    "76ff8436ed494742cdcc1f9668309ecc868d81598598bfd15f76a191a433c400",
+    "1342c8aa32e00bf4724add009fba1eb45dd4d43a95b8b87cc802cc4b066bc107"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q13689",
+  "old": {
+   "name": "The Battery",
+   "countries": [
+    "US"
+   ],
+   "groups": [
+    "filmLocations",
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "landmark",
+   "coordinates": [
+    40.7036,
+    -74.0161
+   ],
+   "facts": {
+    "shortDescription": "public park in Manhattan, New York City, New York, United States",
+    "inceptionYear": 1823,
+    "areaSquareKm": 0.1
+   }
+  },
+  "known": {
+   "wd.description": "public park in Manhattan, New York City, New York, United States",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q22746 urban park"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+10",
+       "Q35852",
+       "hectare"
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1823-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P361": [
+    "part of",
+    [
+     [
+      "Q34723294 The Battery"
+     ]
+    ]
+   ],
+   "P706": [
+    "located in/on physical feature",
+    [
+     [
+      "Q137413809 Copsey Rocks",
+      {
+       "P518": [
+        "Q152810"
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/US",
+    "Отсутствует описание характерных исторических, архитектурных или природных особенностей парка как самостоятельной цели поездки.",
+    "Не описан отличительный элемент ландшафтного оформления парка."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1387423974",
+  "metadata": {
+   "qid": "Q13689",
+   "title": "The Battery (Manhattan)",
+   "pageid": 33018826,
+   "lang": "en",
+   "revision": 1387423974,
+   "checked": "2026-12-23T06:08:30.042955+00:00",
+   "hashes": [
+    "9e34dd82f323864ab020ed14c0493dbf9ce667effad6c3c4fe702deab7cd3482",
+    "9e6547bd997bdd4af3eb8126bd11501c257077e4bcc59c325749e08fbaa835ed",
+    "40f55710ec3469e5991676347a696215fef2e7569bcee6c622dee04a00ce605d",
+    "0314ce490f32668bda5f7f84a362301ed0e267a5cf3d6cd0e98e0298a223ab90",
+    "aea37669b6f563a9ec33f9536e758c4a50c04eaba673d635edecc76bd92b7f77",
+    "3bf9a5305664842cdc48b6250416705d37b833c2de265ca19cb9d934447f2c53",
+    "333de928f767685eddbfa78c526a47b9edb415f43ebd628255303f7018de0930",
+    "5fdbf82ce57bbb44af03c9f02984736caf659fbd0701b538d3a21dc358051e32",
+    "55e581a3ab3e6d9bd672f2d059f5e51ea79824efdd9d91da4702aaabe9142ce4",
+    "56162381807b7c7ad172e29c6815546065b39f76abf73dca7cb70ee86a694084",
+    "6f4d31eb1024e601fb5e6ef7401bfec901c095ba68cd9211f4bf9fb6284c509b",
+    "1e35d3d980ebd4dfd4fa51f40d784984e6a8d765fcdd5235d1fe23150fdb5e64",
+    "d6b5b618ec4c40441414decf6edd5fca7a718a2635ba3645f0f735ad4900bd70",
+    "614d78c0cc76c71fedd88dd835a21d42671ea803afa157c96dfe7c4c4e226d4f",
+    "2072371a600afc87752ec80526b333af86da6805c91f304750d506bfcf48019f",
+    "e122222c276c1b8966af6dec220c5163cd2f73370e03e7d722a22e143d81bb09",
+    "3dfb9306101d665ab602cf6b4fb2743b9b8e55ea642686c60b9d3736f8ff286f",
+    "6abfb147f355655eb2372865edc7dd2d24191290e7135b9669d0c207fd702148",
+    "ae2c79c3dcebb03485de3ca03bbb853f3eda7bd1206dc1fc8044fb45ef614e8e",
+    "fbb0545db71292b319956d869a4dd03fea3ac00b16a9fa559427705742bdcf48",
+    "c19190ea3ab988a6d3635015ab433e05df26ec1d694b2b562aab6862e79f9b66",
+    "71a73f64d04a551aa5da2130d53fb25c2dcb9fb54769f87f2a8eb8d698b91a5a",
+    "310b20e6f313e49f7829d308e8ba7bc2c01868e2cf860cd84a2c35a288b40d84",
+    "62be1fbe3deeda4f16aea2e85aaf222689234467bfdd73ccd35088564169b49d",
+    "9cd32efa628c44b845bc082ed567e6785b138c04ada02c8ad7f8f86a985ea992",
+    "90545e4f40ebdffe09c1500bae16e327171fa737c8b3a3c44c462e81c21c35a4",
+    "b09e2d65a4bede041f42fe8c201936c91b8c83a24238b4547076872147e15ecc",
+    "cb790e1496ef574e49683c18252b0f550f04808cd1546b1cf14d1b39340247de",
+    "bf217caaf30bc57f2cbc081aa03e77fe8bc5799107316cf3dcd4d707a46d7bee",
+    "ed0fd1c7c2dd1112a6705d53ff4a5aebcad2cd8e30156aa7a9c5206d92c3d8b5",
+    "5393b4228d35cf5b3e00976ebcce2f71c7fab1a54e98a75fc7296bae4a7489ea",
+    "1756841996cfe6dc6fda018153f33355053a0548cf75375239d8e7353f8eb296",
+    "3b970c6e18ee48263051c827763c48fabf8c28b2a5f8b48772c2b356397df742",
+    "683b941fee840561b15a0f747b47ef3358d1be5a9d892a6453b791798294cd69",
+    "df002e927f47ebb3ade4f4b68534c6c3cb05da3d2e28e2cf2af78e673ad0d45a",
+    "1dece006f2b92bdb90735fbc654811e6d8ad63ba06142e7b83bcf61ee5ba5e5b"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q14465",
+  "old": {
+   "name": "Lake Hallwil",
+   "countries": [
+    "CH"
+   ],
+   "groups": [
+    "lakes",
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "lake",
+   "coordinates": [
+    47.2842,
+    8.2161
+   ],
+   "facts": {
+    "shortDescription": "lake in Switzerland",
+    "areaSquareKm": 10.2,
+    "elevationMeters": 449.0
+   }
+  },
+  "known": {
+   "wd.description": "lake in Switzerland",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q23397 lake"
+     ],
+     [
+      "Q14811181 area not part of a municipality of Switzerland"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+449",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P4511": [
+    "vertical depth",
+    [
+     [
+      [
+       "+48",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+10.2",
+       "Q712226",
+       "square kilometre"
+      ]
+     ],
+     [
+      [
+       "+8.69",
+       "Q712226",
+       "square kilometre"
+      ],
+      {
+       "P585": [
+        [
+         "+2007-01-01T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ],
+     [
+      [
+       "+1.52",
+       "Q712226",
+       "square kilometre"
+      ],
+      {
+       "P585": [
+        [
+         "+2007-01-01T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P2049": [
+    "width",
+    [
+     [
+      [
+       "+1.5",
+       "Q828224",
+       "kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P2043": [
+    "length",
+    [
+     [
+      [
+       "+8.4",
+       "Q828224",
+       "kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P2234": [
+    "volume as quantity",
+    [
+     [
+      [
+       "+0.285",
+       "Q4243638",
+       "cubic kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P2053": [
+    "watershed area",
+    [
+     [
+      [
+       "+128",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/CH",
+    "Географические параметры озера известны, однако отсутствуют сведения о ландшафтных или иных особенностях, характеризующих самостоятельную цель поездки.",
+    "Недостаёт конкретной ландшафтной особенности берегов озера."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1366213404",
+  "metadata": {
+   "qid": "Q14465",
+   "title": "Lake Hallwil",
+   "pageid": 6057101,
+   "lang": "en",
+   "revision": 1366213404,
+   "checked": "2026-12-23T06:08:31.182315+00:00",
+   "hashes": [
+    "7e15e2cc18ac79ec1f0a336684ef3cf0ea56297f01e47b07a7a3c142ea63134a",
+    "1a80125a3836f15b072223bf03d96ea641510f20ab3d5b395a563cfe0e041344",
+    "bdba6d99b7d72ad5019372d7c45d31c5f3be8ac013b99c385435e71b627a5ebd",
+    "0ec202cec7e79d73e8d819d71f8fddb00c963afd9fe09fcca546293fce3782d9",
+    "2822bc27e48f6f0c5baf07c2a900cf05edc9aa0a320f574c404aaf450c072fc5",
+    "1acbe883774447a82e021ef334817dbc8b7475ec72ac9baa071dc748180d361f",
+    "396bbc0aa2b4abf81177f877a23716f348e7ef81958d21537ec7fa36bd72c565"
+   ]
+  }
+ }
+]

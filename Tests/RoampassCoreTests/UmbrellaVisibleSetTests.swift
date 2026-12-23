@@ -78,7 +78,7 @@ struct UmbrellaVisibleSetTests {
         #expect(c.featuredCount(in: .global, homeCountry: "US", group: .landmarks, visitedIDs: seen) == 3)
         #expect(c.groups(in: .home, homeCountry: "IT", visitedIDs: seen) == [.landmark])
         let pop = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [], visitedIDs: seen)
-        #expect(U.ids(pop) == ["wd:um", "wd:part1", "wd:part2", "wd:norm"], "pop 100, 50, 40, 30")
+        #expect(U.ids(pop) == ["wd:norm", "wd:part2", "wd:part1", "wd:um"], "nothing is rated: folded name (Normal, Part French, Part German, Series)")
         let rest = c.restOfPlaces(in: .global, homeCountry: "US", kind: nil, interests: Self.all, hiddenBase: [], excluding: [],
                                   offset: 0, limit: 10, visitedIDs: seen)
         #expect(Set(U.ids(rest)) == ["wd:um", "wd:part1", "wd:part2", "wd:norm"])

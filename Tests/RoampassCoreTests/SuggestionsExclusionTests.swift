@@ -27,7 +27,8 @@ struct SuggestionsExclusionTests {
               createdAt: Date(timeIntervalSince1970: 1), updatedAt: Date(timeIntervalSince1970: 1))
     }
 
-    private static let nonRussian = ["wd:kz", "wd:us1", "wd:us2", "wd:fr"]
+    /// Nothing in this fixture is rated, so `popular` lists by folded name (Altai, Border, Kremlin, Louvre, Steppe, Yosemite, Zion).
+    private static let nonRussian = ["wd:kz", "wd:fr", "wd:us1", "wd:us2"]
 
     @Test func globalSuggestionsSkipEveryPlaceWithRU() throws {
         let c = try catalog()
@@ -38,7 +39,7 @@ struct SuggestionsExclusionTests {
     @Test func aNonRussianPlaceTakesTheFreedSlot() throws {
         let c = try catalog()
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 3, excluding: [])
-        #expect(R.ids(r) == ["wd:kz", "wd:us1", "wd:us2"])
+        #expect(R.ids(r) == ["wd:kz", "wd:fr", "wd:us1"])
     }
 
     @Test func sharedPlacesAreExcludedWhateverTheCodeOrder() throws {
@@ -48,7 +49,7 @@ struct SuggestionsExclusionTests {
         #expect(!ids.contains("wd:shared2"))
     }
 
-    @Test(arguments: [("RU", ["wd:ru1", "wd:shared", "wd:shared2"]), ("KZ", ["wd:shared", "wd:shared2", "wd:kz"]),
+    @Test(arguments: [("RU", ["wd:shared2", "wd:ru1", "wd:shared"]), ("KZ", ["wd:kz", "wd:shared2", "wd:shared"]),
                       ("US", ["wd:us1", "wd:us2"]), ("FR", ["wd:fr"])])
     func homeScopeListsExactlyThePlacesOfTheHomeCountryRussianOnesIncluded(_ c: (String, [String])) throws {
         let cat = try catalog()
@@ -62,12 +63,12 @@ struct SuggestionsExclusionTests {
     func everyKindFilterListsExactlyThePlacesOfThatKindGloballyWithoutRussianOnes(_ c: (PlaceKind, [String])) throws {
         let cat = try catalog()
         #expect(R.ids(cat.popular(in: .global, homeCountry: "US", kind: c.0, limit: 10, excluding: [])) == c.1)
-        // Home RU lists the Russian places of that kind (popularity order); US home keeps the US places of that kind.
-        let ru: [PlaceKind: [String]] = [.national: ["wd:shared", "wd:shared2"], .landmark: ["wd:ru1"]]
+        // Home RU lists the Russian places of that kind (folded name order); US home keeps the US places of that kind.
+        let ru: [PlaceKind: [String]] = [.national: ["wd:shared2", "wd:shared"], .landmark: ["wd:ru1"]]
         #expect(R.ids(cat.popular(in: .home, homeCountry: "RU", kind: c.0, limit: 10, excluding: [])) == ru[c.0, default: []])
         let us = c.1.filter { $0.hasPrefix("wd:us") }
         #expect(R.ids(cat.popular(in: .home, homeCountry: "US", kind: c.0, limit: 10, excluding: [])) == us)
-        let kzAll: [PlaceKind: [String]] = [.national: ["wd:shared", "wd:shared2", "wd:kz"]]
+        let kzAll: [PlaceKind: [String]] = [.national: ["wd:kz", "wd:shared2", "wd:shared"]]
         #expect(R.ids(cat.popular(in: .home, homeCountry: "KZ", kind: c.0, limit: 10, excluding: [])) == kzAll[c.0, default: []])
     }
 
@@ -99,7 +100,7 @@ struct SuggestionsExclusionTests {
     @Test func excludingSetStillWorksAlongsideTheRule() throws {
         let c = try catalog()
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 2, excluding: ["wd:kz"])
-        #expect(R.ids(r) == ["wd:us1", "wd:us2"])
+        #expect(R.ids(r) == ["wd:fr", "wd:us1"])
     }
 
     // MARK: nothing else changes

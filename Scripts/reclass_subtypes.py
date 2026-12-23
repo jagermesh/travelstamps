@@ -11,6 +11,7 @@ import json
 import sys
 
 import build_catalog as bc
+import catalog_io
 
 STRONG_SEEDS = ["Q2977", "Q163687", "Q120560"]  # cathedral, basilica, minor basilica (their subclasses include co-cathedral)
 CATHEDRAL_SEEDS = ["Q16970", "Q108325"]  # church building, abbey church (weak match: not for monasteries, not when a tower)
@@ -73,7 +74,7 @@ def apply(places, refresh=False):
 
 if __name__ == "__main__":
     import collections
-    places = json.load(open(bc.ROOT / "Roampass/Resources/catalog.json"))["places"]
+    places = catalog_io.load_places()
     ch = compute(places, False)
     names = {p["id"]: p["name"] for p in places}
     print(collections.Counter(ch.values()))

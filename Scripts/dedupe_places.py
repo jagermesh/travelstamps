@@ -164,10 +164,6 @@ def apply(places, old_ids=None, prev_aliases=None):
             REPORT["art_conflicts"].append((d, k))
         elif d in art:
             REPORT["art_lost"].append((d, k))
-        if pd.get("feat") is False and pk.get("feat") is not False:
-            pass
-        if pd.get("feat") is not False and pk.get("feat") is False:
-            pk.pop("feat", None)
     ALIASES.clear()
     ALIASES.update(dict(sorted(drop_to.items(), key=lambda kv: int(kv[0][4:]))))
     places[:] = [p for p in places if p["id"] not in drop_to]

@@ -226,7 +226,7 @@ struct CatalogMultiRegionTests {
         #expect(Self.ids(Self.search(c, "")) == ["wd:a", "wd:g", "wd:s", "wd:n", "wd:y", "wd:z"])
     }
 
-    @Test func popularIgnoresRegions() throws {
+    @Test func popularIgnoresRegionsAndPopularity() throws {
         let c = try F.catalog(places: [
             Self.place("wd:1", "Multi", region: "Alpha", regions: ["Alpha", "Beta"])
                 .replacingOccurrences(of: "\"latitude\"", with: "\"pop\":5,\"latitude\""),
@@ -234,7 +234,7 @@ struct CatalogMultiRegionTests {
                 .replacingOccurrences(of: "\"latitude\"", with: "\"pop\":9,\"latitude\""),
         ])
         let got = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [])
-        #expect(Self.ids(got) == ["wd:2", "wd:1"])
+        #expect(Self.ids(got) == ["wd:1", "wd:2"], "nothing is rated: folded name (Multi, Single); the higher popularity of Single does not rank")
     }
 }
 
@@ -275,6 +275,12 @@ struct CatalogMultiRegionDataTests {
         var problems: [String] = []
         for p in c.places where !p.regions.isEmpty {
             let r = p.regions
+            // Owner decision 2026-12-23 (catalog-final-20261223): Mount Kazbek is Georgian only, its single region is
+            // Mtskheta-Mtianeti. The 2...6 count rule stays for every other place.
+            if p.id == "wd:Q207680" {
+                if r != ["Mtskheta-Mtianeti"] || p.region != "Mtskheta-Mtianeti" { problems.append("\(p.id) regions \(r), region \(p.region ?? "nil")") }
+                continue
+            }
             if !(2...6).contains(r.count) { problems.append("\(p.id) count \(r.count)") }
             if r.first != p.region { problems.append("\(p.id) first \(r.first ?? "-") != region \(p.region ?? "nil")") }
             if Set(r).count != r.count { problems.append("\(p.id) duplicates \(r)") }

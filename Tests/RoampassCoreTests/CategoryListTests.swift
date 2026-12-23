@@ -2,6 +2,10 @@ import Testing
 import Foundation
 @testable import RoampassCore
 
+// UPDATED for owner decisions 2026-12-22/23 (ExploreRatingOrderTests has the rating rules): a category list is ALL the places of the group,
+// ordered by the place's rating in the active context, not "featured first". The JSON fixtures here carry no ratings, so the order in this
+// file is folded name, then id (one chip: the group axis; two or more chips: ASSUMED no group axis; either way unrated = name order).
+// The text below is the old description, kept for history where it does not contradict that.
 // Category lists (the list behind a group such as Waterfalls or National Parks) end after the featured places today. Owner: "category listings:
 // featured first, then all the others; no limit".
 //
@@ -36,7 +40,7 @@ struct CategoryListTests {
         let iv = interests.isEmpty ? "" : ",\"interests\":[\(interests.map { "\"\($0)\"" }.joined(separator: ","))]"
         return "{\"id\":\"\(id)\",\"name\":\"\(name)\",\"countryCodes\":[\(cc)],\"kind\":\"\(kind)\",\"subtype\":\"\(subtype)\","
             + "\"biome\":\"forest\",\"latitude\":10,\"longitude\":20,\"pop\":\(pop)"
-            + (feat ? "" : ",\"feat\":false") + (retired ? ",\"retired\":true" : "") + iv + "}"
+            + (feat ? "" : ",\"rps_featured\":false") + (retired ? ",\"retired\":true" : "") + iv + "}"
     }
 
     /// Landmarks (featured and not, two countries, a Russian one, a retired one), national parks, and castles (an interest group) that are also landmarks.
@@ -62,15 +66,18 @@ struct CategoryListTests {
 
     private static func ids(_ places: [Place]) -> [String] { places.map(\.id) }
 
-    /// Today's lists, spelled out: the featured ones, then the non-featured rest of the group's full list.
+    /// Folded name (byte order), then id: the order of unrated places.
+    private static func byName(_ ps: [Place]) -> [Place] {
+        ps.sorted { a, b in
+            let x = Catalog.fold(a.name), y = Catalog.fold(b.name)
+            return x == y ? a.id < b.id : x.utf8.lexicographicallyPrecedes(y.utf8)
+        }
+    }
+
+    /// The list of one group, spelled out: every place of the group's full list, in the order of unrated places.
     private static func oracle(_ c: Catalog, _ scope: Scope, _ home: String, _ group: PlaceGroup, interests: Set<Interest> = [], hidden: Set<PlaceGroup> = []) -> [Place] {
         if hidden.contains(group) && PlaceGroup.baseGroups.contains(group) { return [] }   // the owner switched the category off
-        let featured = c.places(in: scope, homeCountry: home, group: group, query: "", featuredOnly: true, interests: interests, hiddenBase: hidden)
-        let all = c.places(in: scope, homeCountry: home, group: group, query: "", featuredOnly: false, interests: interests, hiddenBase: hidden)
-        // "Featured" in today's `featuredOnly: true` list also covers the places an enabled interest shows (counted places), so the rest is
-        // everything of the full list that the featured list does not already contain.
-        let have = Set(featured.map(\.id))
-        return featured + all.filter { !have.contains($0.id) }
+        return byName(c.places(in: scope, homeCountry: home, group: group, query: "", featuredOnly: false, interests: interests, hiddenBase: hidden))
     }
 
     private static func oracleUnion(_ c: Catalog, _ scope: Scope, _ home: String, _ groups: Set<PlaceGroup>, interests: Set<Interest> = [], hidden: Set<PlaceGroup> = []) -> [Place] {
@@ -78,26 +85,21 @@ struct CategoryListTests {
         for g in PlaceGroup.allCases where groups.contains(g) && !(hidden.contains(g) && PlaceGroup.baseGroups.contains(g)) {
             for p in c.places(in: scope, homeCountry: home, group: g, query: "", featuredOnly: false, interests: interests, hiddenBase: hidden) where seen.insert(p.id).inserted { union.append(p) }
         }
-        func order(_ a: Place, _ b: Place) -> Bool {
-            if a.popularity != b.popularity { return a.popularity > b.popularity }
-            let (x, y) = (Catalog.fold(a.name), Catalog.fold(b.name))
-            return x != y ? x < y : a.id < b.id
-        }
-        return union.filter(\.isFeatured).sorted(by: order) + union.filter { !$0.isFeatured }.sorted(by: order)
+        return byName(union)
     }
 
     // MARK: One group
 
-    @Test func theListIsTheFeaturedPlacesThenEveryOtherPlaceOfTheGroup() throws {
+    @Test func theListIsEveryPlaceOfTheGroupNotOnlyTheFeaturedOnesAndNotFeaturedFirst() throws {
         let c = try Self.catalog()
         let list = c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks)
         let featured = c.places(in: .global, homeCountry: "US", group: .landmarks, query: "", featuredOnly: true)
         let all = c.places(in: .global, homeCountry: "US", group: .landmarks, query: "", featuredOnly: false)
         #expect(!featured.isEmpty && all.count > featured.count, "the fixture has featured and other landmarks (today's list stops after \(featured.count))")
         #expect(Self.ids(list) == Self.ids(Self.oracle(c, .global, "US", .landmarks)))
-        #expect(Self.ids(Array(list.prefix(featured.count))) == Self.ids(featured), "the featured part is the exact prefix")
         #expect(list.count == all.count && Set(Self.ids(list)) == Set(Self.ids(all)), "every place of the group is listed")
-        #expect(list.dropFirst(featured.count).allSatisfy { !$0.isFeatured } && list.prefix(featured.count).allSatisfy(\.isFeatured), "base group: featured part, then the others")
+        let firstNonFeatured = try #require(list.firstIndex { !$0.isFeatured })
+        #expect(list[firstNonFeatured...].contains { $0.isFeatured }, "the featured flag does not group the list: a non-featured place precedes a featured one")
     }
 
     @Test func noDuplicatesAndNoRetiredPlaces() throws {
@@ -109,13 +111,11 @@ struct CategoryListTests {
         }
     }
 
-    @Test func theNonFeaturedPartKeepsTheOrderOfTheFullListToday() throws {
+    @Test func withoutRatingsTheListIsTheFullListInNameOrder() throws {
         let c = try Self.catalog()
         let all = c.places(in: .global, homeCountry: "US", group: .landmarks, query: "", featuredOnly: false)
         let list = c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks)
-        let tail = list.filter { !$0.isFeatured }
-        #expect(Self.ids(tail) == Self.ids(all.filter { !$0.isFeatured }), "the same relative order as today's full list")
-        #expect(Self.ids(Array(list.suffix(tail.count))) == Self.ids(tail), "and they are the end of the list")
+        #expect(Self.ids(list) == Self.ids(all), "unrated places: the order of the full (name ordered) list")
     }
 
     @Test(arguments: [Scope.global, Scope.home])
@@ -129,7 +129,7 @@ struct CategoryListTests {
         // Russian places stay out of Global and appear when Russia is the home.
         #expect(!Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks)).contains("ru"))
         #expect(Set(Self.ids(c.categoryPlaces(in: .home, homeCountry: "RU", group: .landmarks))) == ["ru", "ru2"])
-        #expect(Self.ids(c.categoryPlaces(in: .home, homeCountry: "RU", group: .landmarks)) == ["ru", "ru2"], "featured first")
+        #expect(Self.ids(c.categoryPlaces(in: .home, homeCountry: "RU", group: .landmarks)) == ["ru2", "ru"], "by name (Kremlin Gate, Kremlin Walls), not featured first")
     }
 
     @Test func interestGroupsListAllTheirPlacesOnlyWhileTheInterestIsEnabled() throws {
@@ -137,8 +137,8 @@ struct CategoryListTests {
         // Interest off: nothing extra is shown for the group (the same as today's list, whatever it holds).
         #expect(Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .castles)) == Self.ids(Self.oracle(c, .global, "US", .castles)))
         #expect(Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks)) == Self.ids(Self.oracle(c, .global, "US", .landmarks)))
-        // Interest on: every castle (c3 is also a national park), the featured one first, then the rest by popularity (Abbey 95, Fox 80, Hill 25 are not featured).
-        #expect(Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .castles, interests: [.castles])) == ["c1", "c0", "c2", "c3"])
+        // Interest on: every castle (c3 is also a national park) by name.
+        #expect(Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .castles, interests: [.castles])) == ["c0", "c1", "c2", "c3"])
     }
 
     /// A base group in hiddenBase gives [] (the owner switched it off), whatever its non-featured places. The other groups are unaffected.
@@ -180,7 +180,7 @@ struct CategoryListTests {
         let global = Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks))
         let homeGB = Self.ids(c.categoryPlaces(in: .home, homeCountry: "GB", group: .landmarks))
         let homeUS = Self.ids(c.categoryPlaces(in: .home, homeCountry: "US", group: .landmarks))
-        #expect(global != homeUS && homeGB == ["g1", "g2"] && homeUS != homeGB, "home matters for the home scope")
+        #expect(global != homeUS && homeGB == ["g2", "g1"] && homeUS != homeGB, "home matters for the home scope")
         #expect(Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks)) == global)
         #expect(Self.ids(c.categoryPlaces(in: .home, homeCountry: "GB", group: .landmarks)) == homeGB)
         #expect(Self.ids(c.categoryPlaces(in: .home, homeCountry: "US", group: .landmarks)) == homeUS)
@@ -206,37 +206,36 @@ struct CategoryListTests {
         let c = try Self.catalog()
         let single = Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .castles, interests: [.castles]))
         let union = Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", groups: [.castles], interests: [.castles]))
-        #expect(single == ["c1", "c0", "c2", "c3"], "featured c1 (60) first although c0 (95) and c2 (80) are more popular and c0 sorts first by name; then the rest by popularity")
+        #expect(single == ["c0", "c1", "c2", "c3"], "by name: Abbey, Delta, Fox, Hill; the featured c1 does not lead")
         #expect(union == single)
-        #expect(Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .castles, interests: [.castles], offset: 1, limit: 1)) == ["c0"])
+        #expect(Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .castles, interests: [.castles], offset: 1, limit: 1)) == ["c1"])
     }
 
     // MARK: Hand-written expected orders (not derived from the same rules as the code)
 
-    /// The fixture's landmarks by folded name (accents folded, ties by id): Alpha, Delta Castle, Eagle, Etoile (e2 is "Étoile", e9 is "Etoile": the same
-    /// folded name, so the id decides), Fox Tower, Mike, Tie (t1 before t9), Union Pier, Zulu; then the non-featured ones by name: Abbey Castle, Bravo, Echo, Fox Castle,
-    /// Union Bridge, Yankee. Retired places and the Russian ones are absent; the pop-7 places show that the order is by NAME, not popularity.
+    /// The fixture's landmarks by folded name (accents folded, ties by id), featured or not: Abbey Castle, Alpha, Bravo, Delta Castle, Eagle, Echo, Etoile
+    /// (e2 is "Étoile", e9 is "Etoile": the same folded name, so the id decides), Fox Castle, Fox Tower, Mike, Tie (t1 before t9), Union Bridge, Union Pier,
+    /// Yankee, Zulu. Retired places and the Russian ones are absent; nothing is rated, so neither the featured flag nor popularity ranks.
     @Test func globalLandmarksAreListedInTheHandWrittenOrder() throws {
         let c = try Self.catalog()
         #expect(Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks))
-                == ["l2", "c1", "e3", "e2", "e9", "e4", "l3", "t1", "t9", "g1", "l1", "c0", "l4", "l6", "c2", "g2", "l5"])
+                == ["c0", "l2", "l4", "c1", "e3", "l6", "e2", "e9", "c2", "e4", "l3", "t1", "t9", "g2", "g1", "l5", "l1"])
     }
 
     @Test func usHomeLandmarksAreListedInTheHandWrittenOrder() throws {
         let c = try Self.catalog()
         #expect(Self.ids(c.categoryPlaces(in: .home, homeCountry: "US", group: .landmarks))
-                == ["l2", "c1", "e3", "e2", "e9", "e4", "l3", "t1", "t9", "l1", "c0", "l4", "l6", "c2", "l5"], "the Global list without the two GB places")
-        #expect(Self.ids(c.categoryPlaces(in: .home, homeCountry: "GB", group: .landmarks)) == ["g1", "g2"])
-        #expect(Self.ids(c.categoryPlaces(in: .home, homeCountry: "RU", group: .landmarks)) == ["ru", "ru2"])
+                == ["c0", "l2", "l4", "c1", "e3", "l6", "e2", "e9", "c2", "e4", "l3", "t1", "t9", "l5", "l1"], "the Global list without the two GB places")
+        #expect(Self.ids(c.categoryPlaces(in: .home, homeCountry: "GB", group: .landmarks)) == ["g2", "g1"])
+        #expect(Self.ids(c.categoryPlaces(in: .home, homeCountry: "RU", group: .landmarks)) == ["ru2", "ru"])
     }
 
-    /// Union of landmarks and national parks: featured by popularity (Delta Castle 60, Union Pier 40, Alpha and Mike 30 by name, Some Park 20, Third Park 15,
-    /// Zulu 10, then the five popularity-7 places by FOLDED name: Eagle, Étoile (e2), Etoile (e9), Fox, then Tie t1 before t9), then the others by popularity
-    /// (Abbey Castle 95, Bravo and Echo 90 by name, Fox Castle 80, Other Park 70, Hill Castle 25, Union Bridge 20, Yankee 5).
+    /// Union of landmarks and national parks, all by folded name (ASSUMED context for two chips: no group axis; unrated either way): the landmarks of the list
+    /// above with Hill Castle (c3), Other Park (n2), Some Park (n1) and Third Park (n3) in their places.
     @Test func theUnionIsListedInTheHandWrittenOrder() throws {
         let c = try Self.catalog()
         #expect(Self.ids(c.categoryPlaces(in: .global, homeCountry: "US", groups: [.landmarks, .nationalParks]))
-                == ["c1", "g1", "l2", "l3", "n1", "n3", "l1", "e3", "e2", "e9", "e4", "t1", "t9", "c0", "l4", "l6", "c2", "n2", "c3", "g2", "l5"])
+                == ["c0", "l2", "l4", "c1", "e3", "l6", "e2", "e9", "c2", "e4", "c3", "l3", "n2", "n1", "n3", "t1", "t9", "g2", "g1", "l5", "l1"])
     }
 
     /// Equal popularity and equal folded name: only the id decides (t1 before t9 although t9 comes first in the file). "Étoile" and "Etoile" fold to the
@@ -278,19 +277,15 @@ struct CategoryListTests {
 
     // MARK: Several groups
 
-    @Test func theUnionIsFeaturedFirstByPopularityThenTheRestByPopularityWithoutDuplicates() throws {
+    @Test func theUnionIsOneListInRatingOrderWithoutDuplicatesAndNotFeaturedFirst() throws {
         let c = try Self.catalog()
         let groups: Set<PlaceGroup> = [.landmarks, .nationalParks]
         let list = c.categoryPlaces(in: .global, homeCountry: "US", groups: groups)
         #expect(Self.ids(list) == Self.ids(Self.oracleUnion(c, .global, "US", groups)))
         let ids = Self.ids(list)
         #expect(Set(ids).count == ids.count)
-        let featuredCount = list.filter(\.isFeatured).count
-        #expect(list.prefix(featuredCount).allSatisfy(\.isFeatured) && list.dropFirst(featuredCount).allSatisfy { !$0.isFeatured }, "featured first")
-        let pops = list.prefix(featuredCount).map(\.popularity)
-        #expect(pops == pops.sorted(by: >), "featured by popularity: \(pops)")
-        let restPops = list.dropFirst(featuredCount).map(\.popularity)
-        #expect(restPops == restPops.sorted(by: >), "the rest by popularity: \(restPops)")
+        let firstNonFeatured = try #require(list.firstIndex { !$0.isFeatured })
+        #expect(list[firstNonFeatured...].contains { $0.isFeatured }, "the featured flag does not group the union")
     }
 
     @Test func aPlaceInTwoSelectedGroupsAppearsOnce() throws {
@@ -337,20 +332,11 @@ struct CategoryListTests {
         let c = try CatalogDataTests.load()
         for (group, interests) in [(PlaceGroup.waterfalls, Set<Interest>([.waterfalls])), (.landmarks, []), (.nationalParks, []), (.historicSites, [])] {
             let list = c.categoryPlaces(in: scope, homeCountry: home, group: group, interests: interests)
-            let isBase = PlaceGroup.baseGroups.contains(group)
             let featured = c.places(in: scope, homeCountry: home, group: group, query: "", featuredOnly: true, interests: interests)
             let all = c.places(in: scope, homeCountry: home, group: group, query: "", featuredOnly: false, interests: interests)
-            if isBase { #expect(Self.ids(Array(list.prefix(featured.count))) == Self.ids(featured), "\(group) \(scope) \(home): starts with exactly the featured places") }
-            else {
-                // Interest group: featured places first by popularity, then the others by popularity.
-                let nf = list.firstIndex { !$0.isFeatured } ?? list.count
-                #expect(list[..<nf].allSatisfy(\.isFeatured) && list[nf...].allSatisfy { !$0.isFeatured }, "\(group) \(scope) \(home): featured first")
-                #expect(list[..<nf].map(\.popularity) == list[..<nf].map(\.popularity).sorted(by: >) && list[nf...].map(\.popularity) == list[nf...].map(\.popularity).sorted(by: >), "\(group) \(scope) \(home): popularity order in both parts")
-            }
-            #expect(list.count == all.count && Set(Self.ids(list)) == Set(Self.ids(all)), "\(group) \(scope) \(home): lists all \(all.count), not only the \(featured.count) featured")
+            // The JSON catalog carries no ratings: the list is the full list in name order (not featured first, not by popularity).
+            #expect(Self.ids(list) == Self.ids(all), "\(group) \(scope) \(home): lists all \(all.count), not only the \(featured.count) featured, in name order")
             #expect(Set(Self.ids(list)).count == list.count && list.allSatisfy { !$0.retired })
-            // An enabled interest group already shows all its places in today's featured list (measured: waterfalls 415 of 415); only base groups have a tail.
-            if isBase { #expect(list.dropFirst(featured.count).allSatisfy { !$0.isFeatured }, "\(group) \(scope) \(home): the tail is non-featured") }
         }
     }
 

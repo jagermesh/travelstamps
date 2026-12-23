@@ -1,0 +1,940 @@
+[
+ {
+  "id": "wd:Q389241",
+  "old": {
+   "name": "Bologna Guglielmo Marconi Airport",
+   "countries": [
+    "IT"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    44.5354,
+    11.2887
+   ],
+   "facts": {
+    "shortDescription": "international airport serving Bologna, Italy",
+    "elevationMeters": 38.0,
+    "openedYear": 1931,
+    "managedBy": "Aeroporto Guglielmo Marconi di Bologna (company)",
+    "namedAfter": "Guglielmo Marconi, Bologna"
+   }
+  },
+  "known": {
+   "wd.description": "international airport serving Bologna, Italy",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q1248784 airport"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+38",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P1619": [
+    "date of official opening",
+    [
+     [
+      [
+       "+1931-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ],
+   "P527": [
+    "has part(s)",
+    [
+     [
+      "Q35245440 Aeroporto di Bologna \"Guglielmo Marconi\" - Terminal A"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Указаны транспортная функция аэропорта и год открытия. Отсутствует характеристика самостоятельной привлекательности для поездки.",
+    "Недостаёт отличительной архитектурной или инженерной характеристики терминала."
+   ],
+   [
+    "/rps_country/IT",
+    "Расположение аэропорта в Италии согласовано. Отсутствуют сведения о его значимости как самостоятельной цели поездки.",
+    "Недостаёт конкретной особенности аэропорта, выделяющей его среди самостоятельных целей поездки по Италии."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1389201341",
+  "metadata": {
+   "qid": "Q389241",
+   "title": "Bologna Guglielmo Marconi Airport",
+   "pageid": 3565861,
+   "lang": "en",
+   "revision": 1389201341,
+   "checked": "2026-12-23T06:03:42.370597+00:00",
+   "hashes": [
+    "537878323157193f746e9effdced195e430295ee63455eb8a0826d43bf680760",
+    "3593f6bb7b91ebaa011e71408c627960c8a1afdefd9c63258b6664e17a91c1aa",
+    "c7de6a2c6cf548a402c191baf21479dcab10c303db97cc558e7ed3057b9f84f3",
+    "75b4de5ce98144e566fe775bda098f0e94af93d6efa6d616f4ade1a064275c10",
+    "bdaae187e09d2973d78c0eabd2701fbc0d9d0a3cf49f901319e3871525dae775",
+    "2d129469c5b2301838d97fb5f3163f6cdf7faf9b782fc2661a24dcc20f13f021",
+    "3341c9b1e39d93e981b092eb8ed2cf6e6f30303660a827dfea72a488c57fd805",
+    "d102c39ee8ef25b016ae65c40a5520613450e797ef0a436d328063bc01a98c34",
+    "deb42ad6daa6e1e8890bb3f8c41c20481b0f5688564e9de4537447b7ce577d0e",
+    "48a3bfbc5759d75a6e31e74165e447dcedc381643b0e29e19c6190b7c02c70dc",
+    "ee6c3e17c1a709ffd9a2a1f391fcbf33fe03111cee2184bea4e88a50c2504395",
+    "ed42deaba6157eed7fd79ee5b7ab1f0153bdb359f8e816b837962aefac28534d",
+    "b744b6760f40c490ef034a13dc8b8917886012032f4428ec41f1e579e5a565ed",
+    "c0130c218c0cb9f34db11cccff9a93539edf473943e13b4b36bc01275a08ec49",
+    "408917852486a888b90178d5ec4890593351c69fcc984696b8132ae07d4bda92",
+    "d286756a70316887e2eeb9a2176c51b7f723fabb6698c6418c0beea38613a2e1",
+    "5cb54989accf11ad4aa005224ce21a6867f1ae69d73df9a58ac33ad35e261eab",
+    "58188c74d403c5c9c983a70459f02a15e554dfb29185e3a870b4a86c1f654611",
+    "01ea34dcea15da13facd0561141e4bbfbc49befaf18122b444ba36a3dafa0493",
+    "91d86356a12f1c539fdf5d51d3219045ddcab1ad80c017a37453b07b5fb09a22",
+    "08cb259da76763eed00557361992491dbdf042e5b2b571d439b0689e331656dc",
+    "4cb1938d5c37ca711c930f0b4246b9861ac0a9d1a8d5785739435c256b467075",
+    "62dec7f6d4efffc489a7ddcb6df92d50b97790b2f2439f7c09f5ff2e6b64d611",
+    "7f509ca8a9adf99a0fdfcabeb525d60a1b6bca7d8a6a478e090080a20d8b9ab5",
+    "790bbedbea70542d2eb5789d77a964b452eea949b40c95dcc202287f55204340",
+    "a16430908d7ae4379a409e872d6579439c6316e959d435b681616fde87aea9c2",
+    "55d2f7647247a2f116b3cabb96eebf73cdcb9fb1448f9d52e467dd869d38dc74",
+    "6648583433556786971357a5906906d8b2597c122ab3302d9c97f731501ba8fa",
+    "f270ad10eded5d20980526de97628124e220454e70507f1479379157230e95fc"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q482497",
+  "old": {
+   "name": "Jeju International Airport",
+   "countries": [
+    "KR"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    33.5122,
+    126.4928
+   ],
+   "facts": {
+    "shortDescription": "international airport serving Jeju Island, South Korea",
+    "elevationMeters": 36.0,
+    "managedBy": "Korea Airports Corporation"
+   }
+  },
+  "known": {
+   "wd.description": "international airport serving Jeju Island, South Korea",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q1248784 airport"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+118",
+       "Q3710",
+       "foot"
+      ]
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/KR",
+    "Страна и транспортная функция согласованы, но самостоятельная туристическая значимость аэропорта не раскрыта.",
+    "Не указана отличительная архитектурная особенность терминала среди аэропортов Южной Кореи."
+   ],
+   [
+    "/rps",
+    "Указаны транспортное назначение и управляющая организация, отсутствуют характеристики аэропорта как самостоятельной цели поездки.",
+    "Не описано необычное инженерное решение аэропорта, представляющее самостоятельный интерес."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392199904",
+  "metadata": {
+   "qid": "Q482497",
+   "title": "Jeju International Airport",
+   "pageid": 1783616,
+   "lang": "en",
+   "revision": 1392199904,
+   "checked": "2026-12-23T06:03:43.530108+00:00",
+   "hashes": [
+    "9cfc532ceabf448069c8d29405162a8ac111a8901c8a55b979fb8a8dd1355864",
+    "455740310f5d8304274dd26ae9944872b730bb9d40bd50a0f4bc808310d84a9f",
+    "0ac1e78f6349b261511c50fd9daf4dcfe1ad22a9848c505c15fb883e38c28bbf",
+    "6e564c0c037c7d97f5226e8cbc5d60533bbfd12128a00fb214dad050ac51ad97",
+    "ed96425febc41be70e518868ea5f4ec6765ae5000c21bbd8eb27f5d24602bc41",
+    "7f6e45a5bd0507bae3bd99d7cbfa50197bcc5460586a447c569d3e268c6883dc",
+    "7dac78a286490caa850bd1197185af6c4e1514bca8d865cb329cdd0fbc3ffc36",
+    "7b338aa951aee8e237ef40d0363b0b7ef30c37425a72672ffc212999c80b4a7b",
+    "845e26cba53932ddc7ca37fa510845c7fb0bc398348c5ac3234acd0586cff69d",
+    "14f1d670a15f2e52eed278f8b1f3c99845db72365d98fc57546c1ff07980917c",
+    "1fb0f294205eb5d8097d7af2f7d2f7cd2a1463c8be91340ec6cea47e6d6d57d8",
+    "7b7a732ed23e6640875456dceae719ea0a28d845f74f21128cf0071d409a8cc9",
+    "0ded1e275731405dfa0a2ccbe2617865ee494f67e3054758eb0a5adcd96e4e80",
+    "79a7fe3ac335e7e35adab35265be71a09625ca5641eb071da4cc913545b1df18",
+    "0d7f8b9e1455c52079712c532550ce4e5ac18233fc2f442e7598635846eed074",
+    "ddea5863a104df9cabe2987008d6849fd2e658b8e1135e2392a218bca2e4f71b",
+    "2a6607a6c10521a7fe6e550b9bf0cef272791b897d31d39d602a1a1c70d5eef5",
+    "2841cc1e6e1fed2cbe61e1a90c6338cf0bb23b3ff53acccc550e8b207499772d",
+    "7f027531c50449c7fe72630e85f1c66df293b0a6b765c6c6a96dd03a089d21d9",
+    "0ac1db79da93de97945d90c1c1e385c5a727f765d241568748864bf973f52af0"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q500253",
+  "old": {
+   "name": "Kuala Lumpur International Airport",
+   "countries": [
+    "MY"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    2.7456,
+    101.7097
+   ],
+   "facts": {
+    "shortDescription": "international airport in Selangor, Malaysia",
+    "inceptionYear": 1998,
+    "elevationMeters": 21.6,
+    "openedYear": 1998,
+    "managedBy": "Malaysia Airports",
+    "namedAfter": "Kuala Lumpur"
+   }
+  },
+  "known": {
+   "wd.description": "international airport in Selangor, Malaysia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q1248784 airport"
+     ],
+     [
+      "Q62447 aerodrome"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+71",
+       "Q3710",
+       "foot"
+      ]
+     ]
+    ]
+   ],
+   "P1619": [
+    "date of official opening",
+    [
+     [
+      [
+       "+1998-06-27T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P527": [
+    "has part(s)",
+    [
+     [
+      "Q56071888 Kuala Lumpur International Airport Main Terminal"
+     ],
+     [
+      "Q17052332 Terminal 2"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1998-01-01T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Тип аэропорта и дата открытия известны; отсутствуют характеристики, обосновывающие самостоятельный интерес к нему как цели поездки.",
+    "Не хватает сведений об уникальном инженерном решении аэропорта."
+   ],
+   [
+    "/rps_country/MY",
+    "Принадлежность к Малайзии согласована; отсутствуют конкретные архитектурные, музейные или иные особенности аэропорта как самостоятельной цели поездки.",
+    "Не описана отличительная архитектурная особенность терминалов для сравнения аэропортов Малайзии."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392481861",
+  "metadata": {
+   "qid": "Q500253",
+   "title": "Kuala Lumpur International Airport",
+   "pageid": 105963,
+   "lang": "en",
+   "revision": 1392481861,
+   "checked": "2026-12-23T06:03:44.761062+00:00",
+   "hashes": [
+    "601697612d60a140f626e1e2b733272dbb915258c26b3555401bbb69099e3f4e",
+    "9a53aaf2e3163305787661437391e175df722ff82616f153506e128e503f2361",
+    "a5df5315c8450e841471686a79785f9fd1c8c35f071ca6641e4cefdcf6420287",
+    "f6a1472f3775f0469ee79041dc6e0e1307b407a7dece7a1ec67ad39c06895484",
+    "e1fb1c2030f085b0758c25be24132106a143a4c3fb9d1b0677529d357f1d2779",
+    "a853df4b36d17cea1c009a22a8c7e561eb8347b8107f17735dd2a4eef7e99bf8",
+    "94b6e9594a3758a9af527c5910bc63e55a7883e29f68d659e3e8199281d0154f",
+    "ac114c6d5eeb4388860b39d3ef514c2df83e383734c997cfc68139fd965a781f",
+    "009eb926f1c6f6c1f2099cb33319e072f61b9738b7267465dcf154d4cf0eeda6",
+    "e40caffac5f91c8bbde52c01d6526f23a5b358e4440611282821f6d37cc9baaa",
+    "638fd0f75116f452f3314c5d0528165b52aba565aaa2d06f15197a5a82c01cc3",
+    "a8b1a3c79636920c9e1b1bc6d958172d854909de7d0010bce4d88cd54d61d70c",
+    "81db44dfde4eda328df9486a885699db1e2957e91328a2514537808e7a3123b6",
+    "c6831cb2c74b9531e21ae82af5356d9b8745cbe97098796b163ff0424271c9c9",
+    "44de1483d61055359342a1efca1db4a199e25ffc10a8fd9a9336e4745b81e798",
+    "5b3ae2c49ff4f7790c7f4d9c32e7330d8493f25f64854059e6eb2cdd760df71c",
+    "2a7e790571b4e429ab02079b9017aadf2f7995ad5e5b7b985d0c338c6ea2285f",
+    "0c31e64d5d96f6789998eff0f5764a864933bec511734e641cac928bac49b8f9",
+    "c3f618631050ac6d8eaf48b51f4db61b8ad775dbd434cb82a1bb03247846644b",
+    "0008a9e4a9a3fddd1c40387be9b8ca2038dab218db3d5261eadc8709555d07cc",
+    "1d9bd73b791873419b732e23c93b4b31bedffcd123014d37823ee52e73aa0f07",
+    "0f899df4d1b340186dd5809b42a89be5a519b380928a744765f371d9b5fa88ec",
+    "3c76d09ce48d2e1ea1a444c5908fdc03a967afe4f682c4f9f932326395eec798",
+    "9bc6fc4cab782df33c555ba9b7aeb2d7f80b8b494d0ab401fc466b1e2fc73efb",
+    "f4f3d8bf74bd25aea41a18d29708989a24d30ea70ab9677624386129a89a67e9",
+    "fa29db5c2572dcb5b60132c13b5899248c89c2af5ab67d41d6280df5dbef0a2f",
+    "f6af57e825294cd72333f7815ff61694e61ad1afd3a65192c2cd78cbdd3a6c41",
+    "737ff36694b09bb1b40742bf1fb8cd2f23c48adb3d049ea92bd144b2712eab6a",
+    "e01c878feaf108c490031fe94afcf523a68c90529cfaaab677310fc6c9a7e071"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q605142",
+  "old": {
+   "name": "Dezful",
+   "countries": [
+    "IR"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    32.3811,
+    48.4058
+   ],
+   "facts": {
+    "shortDescription": "city in Khuzestan Province, Iran",
+    "elevationMeters": 143.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Khuzestan Province, Iran",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q56557504 city of Iran"
+     ],
+     [
+      "Q1549591 big city"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+143",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Известны расположение и высота города, однако конкретные культурные, исторические или природные основания для самостоятельной поездки отсутствуют.",
+    "Не указан характерный историко-архитектурный объект города."
+   ],
+   [
+    "/rps_country/IR",
+    "Принадлежность города к Ирану согласована, но особенности города как самостоятельной цели поездки не описаны.",
+    "Не описана архитектурная особенность Дезфула, отличающая его от других городов Ирана."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1381882797",
+  "metadata": {
+   "qid": "Q605142",
+   "title": "Dezful",
+   "pageid": 1173585,
+   "lang": "en",
+   "revision": 1381882797,
+   "checked": "2026-12-23T06:03:46.110731+00:00",
+   "hashes": [
+    "c3944fc431d79e2773005b4aa4df6064fba8b4cf780c56e462ba8084aa42f5bc",
+    "690c7615c3f42cb82b0b7ddab520d2bc1735f952eda8ae94226d4e75e5d2cb89",
+    "3e3ca8154e60560e02a8885b2808a21fb884fdb2435e739e537c8113f1ab3b5d",
+    "fe43522fd086e8620c704b7f017cd70c81b68cc488ae3160ca67782440f96e30",
+    "f72be28d41b9eef2dc4fa9cf918a1c9e4a04b8e9aea59b0e5e10ebbf53370c9b",
+    "c3fed62e0ecf0f0041af9bbccab1672451d33f4b305711f2394b3e6244510ce7",
+    "d5cdc47ac9d36808055bb25ac50a87400442f3cbe3a0638cde4cda8357d0881d",
+    "b3e7a24893955bddc16daaeae59f5e9197f225ae10b36ffc8b60b3277cf8cb05",
+    "4dafb1c6d5c113c8c6507ba6064750a86e43eb640df7cee18ce1aa11a56719a4",
+    "c8586bdd4ace956ce81ede184d558d9c235cfc504a3374ead32670264d507d6f",
+    "4b6496a39e8615345eb602e9f4321ffbba7a57b9c25b12c5098bf75cb4625784",
+    "d75f35815e692a2f079a8d199525c248e8dd3a2a34300bc4e736d85e4421afb7",
+    "9d6428c0c893bac6d8f63e2755c07bbf4cda2f5f931d85e7142d2f9fba686511",
+    "eab678fd5953e54f690392aa62419ad9b285e48e89dec9c372caac5ace1a6d1d",
+    "b88b626192cafcd86eb78aa596eb3fd7814d2bafd0dc8b4fd4d4cc43a5d9c81f",
+    "f9f071d5b3f8256081880fcc2b35a6742315bc32e2f8b4718d4b5c6b1c94743d",
+    "bee410dddf69ba2f6587fb001ccde311a4b56531cf13357ebbc9c54f35ff7954",
+    "51e350d8c3410b34350d0a59cccecd900cd0084631f238f02197f6855db16f78",
+    "6e00cf49cb8ed8e5bcc6914332efd2ade415b59a56ac1bdddacb6e56aaa8402f",
+    "849195f35e0c783a2871b7340e428603d4a52a9b5da18f51b1ee399c9db8a472",
+    "c3a0c61f67b242f42a02aee0025ede8ce512067e07a90c8aa72c730024e8ac22",
+    "083e1b1ab46a5742ce6421db36abedd1b2c4f662b07d4002a50311b032e9ac35",
+    "45f6483ed0e5dd1fde28c69133e432c5ce419cf07c25bd270c4bad136889e04b",
+    "a5ff04dc6360895c61fdf775f960f742db40506514c2b7ad1caf1f775e30af0d",
+    "a6e2999b239e7a6846cb40f4b6596c9b8844be1544de6fc5749ddb008178cfb6",
+    "46bb77e7e0993e50b82cd9bac557cfadb71040696c5363757cece226eb395102",
+    "6bc6a716f21192f749b9a61b5925555ead3ecd2bbf73138ca2d84fb0ef5acb25",
+    "3b6b6dea09b0ce06d5b590e0837eb58ce02e46b235d852ff62bfaafcf35d7e54",
+    "b28f136850e1d9c1b3a56abe5f8ac0fada9f4d4754b462d01248f89119d591db",
+    "cbc35f2e5ddd4b4db5bf77413a70f678c13cb5f762cc3bc272b2e02b023274a6",
+    "7a14fb243963c3c5190b7ae28881cdec64d461c548d5cd6487483ecb1009542d",
+    "963960e165d32f8476d7318d294e00ef56e27c052d5d97634bf96b0eabb9dac6",
+    "156b6177ea36c211f38bfbd11a0c5c10098129982717d898068e41b0869a6076",
+    "caa274d875a1b0c8162012b2dd1797b46d33255c4e1b4eebe38ad57a2fecf772",
+    "06bb5518892a5112c58f6d57c0208068bfca37461f9496b7cd3f70117edb15f7"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q641967",
+  "old": {
+   "name": "Cancún International Airport",
+   "countries": [
+    "MX"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    21.0367,
+    -86.8769
+   ],
+   "facts": {
+    "shortDescription": "commercial airport serving Cancún, Quintana Roo, Mexico",
+    "elevationMeters": 6.0,
+    "openedYear": 1975,
+    "managedBy": "Grupo Aeroportuario del Sureste",
+    "namedAfter": "Cancún"
+   }
+  },
+  "known": {
+   "wd.description": "commercial airport serving Cancún, Quintana Roo, Mexico",
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+6",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P1619": [
+    "date of official opening",
+    [
+     [
+      [
+       "+1975-03-30T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q1248784 airport"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Описана транспортная функция аэропорта, отсутствуют характеристики самостоятельной цели поездки.",
+    "Не описана исключительная инженерная особенность аэропорта."
+   ],
+   [
+    "/rps_country/MX",
+    "Мексиканский контекст согласован, но самостоятельная туристическая значимость аэропорта не раскрыта.",
+    "Не раскрыта уникальная особенность терминалов аэропорта."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392597102",
+  "metadata": {
+   "qid": "Q641967",
+   "title": "Cancún International Airport",
+   "pageid": 1599031,
+   "lang": "en",
+   "revision": 1392597102,
+   "checked": "2026-12-23T06:03:47.311281+00:00",
+   "hashes": [
+    "596241dba9b0d2406a25a26198a10cc1f1c55bcad75c2daf2d1a6a7500bf936e",
+    "1400892b0705692e08dd6c677f227e513fd97ed77bc2100c904b691a1f28423a",
+    "75b140f63a9f77cc1d8125aa6322a00d84279b9df0442ee8e96adafaf72f5610",
+    "d18303ff0fc0a4ef318ab3f1ecc877ef0e20ba62659367571ac1e7f524f3690e",
+    "08b30b025dab429d307ae36425651b275ca08c75cc3d62750f92f7e0f3ad5114",
+    "4965398db0a4f5b3f7e8ce45c6aa5963c3ec49334324f73aeb3a1887b3662958",
+    "69dc6d2aaafec7bd9d426d8217ab59216987616703ceaa004c6ddabb4654bd24",
+    "30605ece2631f188bb078f60be604c7b7ba40ed8b92fd394d0823c96f21ef2c7",
+    "3a35d8beb8fbe31edf2501cf51fd250a562f3ec0998cddbe666d65948e2512f3",
+    "470ce7ffb4b4a4539877ca603baa9acd0bd3f7402d15695b624ffd242edf6d23",
+    "8fdca14aa8b760c9bf0eaeb41f4a25c3c2fc272ab64f3668eb17193137f3c869",
+    "7b815cf07f9bbb09e4a068537f4f9c80ad3705c3ff15df369930a9878efda46f",
+    "cf3aa1108f5a78ed3cc27237e255bc8a3313b7c1d1aa8aea8eed2b8d24ea3754",
+    "f313eb577218a8e66a6fdd8fba9a79b83728eaf9e441f538c1cfeed821a9f642",
+    "6f3a67359bdfd6fdd9d89d51474d1d1f18befce6da1c3894a028c13f385e26d8",
+    "297653cdf528e5ebc2f77d18089130622aa608ceb00aa920e2f251a18ea1d717",
+    "e67164e90f8c576bcfc57ea64a3f17f4e18dade1c10be77a7566f9ad3194c125",
+    "6aa24edba0c2a322517a1810e71398db78ede45e6bbae7e379f6beca44a9d616",
+    "fd1b53184cb7bc9aee67dadcdee9173caf3437d0a41e7c502793ea67f94de78b",
+    "435100805b5cef2681ee392d7081fe51ee22073afc1ed52286f87de3ee9d157c",
+    "369738a5a4522f4fe673d12262402e877f1da54a81a9b2d36fe6ad56266bad42",
+    "6689781df781c073780ae18d92297efd1d0fcd50caf723e1cfce27e3c073ff80",
+    "2bcd1c3917a836bccd099722be39211f0c66bf6e83ddc760248999cb6037de85",
+    "3eeef2259389513c1de5ad4f9b8264e4b57c2dd62e07f27b3f658fdbf42fc315",
+    "8452b613332d5c6d44daccb96cdd053c9beea049b9264f4ee31e8a9d49e5e5eb",
+    "1774272d06c98f66dae3bc6a716c0ba27d56578303ec67a4f77c3fcbae4ebf51",
+    "12a3c5cf9ad27739f470c94295d26fea07f8f0ab20d81feab0a54d2f3ca6a821"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q729447",
+  "old": {
+   "name": "Dobele",
+   "countries": [
+    "LV"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    56.6258,
+    23.2811
+   ],
+   "facts": {
+    "shortDescription": "city and capital of Dobele Municipality, Latvia",
+    "inceptionYear": 1917,
+    "areaSquareKm": 8.03
+   }
+  },
+  "known": {
+   "wd.description": "city and capital of Dobele Municipality, Latvia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q15584664 city under municipality jurisdiction in Latvia"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+8.03",
+       "Q712226",
+       "square kilometre"
+      ],
+      "preferred",
+      {
+       "P585": [
+        [
+         "+2026-01-01T00:00:00Z",
+         11
+        ]
+       ],
+       "P518": [
+        "Q16868672"
+       ]
+      }
+     ],
+     [
+      [
+       "+7.88",
+       "Q712226",
+       "square kilometre"
+      ],
+      "preferred",
+      {
+       "P585": [
+        [
+         "+2026-01-01T00:00:00Z",
+         11
+        ]
+       ],
+       "P518": [
+        "Q11081619"
+       ]
+      }
+     ],
+     [
+      [
+       "+8",
+       "Q712226",
+       "square kilometre"
+      ]
+     ],
+     [
+      [
+       "+8.027869",
+       "Q712226",
+       "square kilometre"
+      ]
+     ],
+     [
+      [
+       "+7.91",
+       "Q712226",
+       "square kilometre"
+      ],
+      {
+       "P585": [
+        [
+         "+2025-01-01T00:00:00Z",
+         11
+        ]
+       ],
+       "P518": [
+        "Q11081619"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1917-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P206": [
+    "located in or next to body of water",
+    [
+     [
+      "Q2930203 Bērze"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/LV",
+    "Известны расположение, административная роль и площадь города, но отсутствуют характеристики его самостоятельной туристической привлекательности.",
+    "Не хватает характерной особенности городской застройки, обосновывающей самостоятельную остановку в Латвии."
+   ],
+   [
+    "/rps",
+    "Административная роль, год основания и площадь не раскрывают содержание самостоятельной поездки.",
+    "Не хватает конкретного городского объекта, представляющего самостоятельный интерес для поездки."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1383953932",
+  "metadata": {
+   "qid": "Q729447",
+   "title": "Dobele",
+   "pageid": 3848174,
+   "lang": "en",
+   "revision": 1383953932,
+   "checked": "2026-12-23T06:03:48.667810+00:00",
+   "hashes": [
+    "737ac41d8f56390964254e0fe41de8e8b035b9388ca47d5ca75f30d5c7114559",
+    "8228a59882d4fd661883d747d6b37c950c50808fa7b2e3e903bb58277e77185a",
+    "3c2c63ee4b2be68b21134e33d72861b2a94cec9c39f6489b6a09ad15b45fa157",
+    "76b61a9071403f896480090bc61e7bb31c9d31f52f5defb08319c71c25ca933b",
+    "5bb336f290cd7ce9a7bc3276cfb14fb12c96be1ccd5bb3268600cfe0f47e3800",
+    "c01cf6bb339051f34a124ac16bfd37ea508fcd421bf0ac0c20ce68d1089f3737",
+    "c9dc66802852f188f8fa295f950a068280548dbfd5e27e2cbd87dfdcf263a65f",
+    "6c6fb0264316a9242955f60aa03ba46127ee63dea400db89073470c387c59af6",
+    "1be65a1467e43172f41c201b540440002cdcb4c4a458df97c5357c546d021ea6",
+    "d2d890c711bce39396c7582644c8e81282f428626123442808f30533ff91254e",
+    "efb6c1e9dbca88a3a32ee985647c8baeb07ee0b601ac8f3deabb7f3faa00966a",
+    "5fdcd381b570eacc40ced47d75ba6be51f6fb73d80d79cef15fdf78730212273",
+    "de51d28bd57e1ab08a8397d779033ecb7d2b35718082d32a589356d4fd41ec9c",
+    "267881c45f9913fd7fd6602c2649575af3d600ff7415f6b099cfd8c3ebcc9031",
+    "99c2224c0c47084632227feb793b0dbc94bbcf63c5a15a00a03d47994ed741a2",
+    "0a4f05ca6b7a953fa144c8d170fec59207517dac1e27efddb68526a0e174ac16",
+    "38c03e2ed0d4832c5ae2a99d0ac2fae93ef84cee11fe2f2512f9ec92eb2a7d73",
+    "36cc433250b27d4446a77b703f20ebeaa596ce33d7b8a4a2f78b0c1205aa545a",
+    "9ee6889591e0f5f0b9668014361f89e826e262e533312c543041f4b8d41f88f3",
+    "75ffc6df3cfa997afb750280f2e967f70bdda1d807860ca35b8355a159b5b2c7",
+    "fa8e69c14c5815e5db538cb4724f6e6e9f7fdbeebb6f3d3db01a5c008a223a30",
+    "465dbc2b03ba17e4a5ec55c500a4f2d735dffbaf27a440ed6395178e2ee66644"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q733998",
+  "old": {
+   "name": "Rio de Janeiro/Galeão – Antonio Carlos Jobim International Airport",
+   "countries": [
+    "BR"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    -22.81,
+    -43.2506
+   ],
+   "facts": {
+    "shortDescription": "international airport in Rio de Janeiro, Brazil",
+    "elevationMeters": 9.0,
+    "openedYear": 1952,
+    "managedBy": "Changi Airport Group",
+    "namedAfter": "Antônio Carlos Jobim, Rio de Janeiro"
+   }
+  },
+  "known": {
+   "wd.description": "international airport in Rio de Janeiro, Brazil",
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+9",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P1619": [
+    "date of official opening",
+    [
+     [
+      [
+       "+1952-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q1248784 airport"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ],
+     [
+      "Q62447 aerodrome"
+     ],
+     [
+      "Q1777138 race track",
+      {
+       "P580": [
+        [
+         "+2022-00-00T00:00:00Z",
+         9
+        ]
+       ],
+       "P582": [
+        [
+         "+2022-00-00T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/BR",
+    "Бразильское расположение, дата открытия и происхождение названия не раскрывают самостоятельную туристическую привлекательность аэропорта.",
+    "Не хватает отличительной инженерной особенности аэропорта, обосновывающей самостоятельную остановку в Бразилии."
+   ],
+   [
+    "/rps",
+    "Отсутствуют конкретные архитектурные, культурные или иные характеристики аэропорта, представляющие самостоятельный интерес для поездки.",
+    "Не хватает конкретного объекта авиационного интереса, представляющего самостоятельную ценность поездки."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392553574",
+  "metadata": {
+   "qid": "Q733998",
+   "title": "Rio de Janeiro/Galeão International Airport",
+   "pageid": 1317775,
+   "lang": "en",
+   "revision": 1392553574,
+   "checked": "2026-12-23T06:03:49.848760+00:00",
+   "hashes": [
+    "a9da1b0e6e11883f4dba6ee11ede0c6019549d540d4e0abcfd5443df64d33fa3",
+    "cb36f9a66e484033301748e220965ffd616fcbedc177f5f49d7fe054ca727686",
+    "0a9272e0296a648e4f78bbe96946cd292a24ccbe29df963bb8063af23febc9d2",
+    "758363a2e44628f698c417493650a0c6d545339ffaaa76b70d518161abcd41fd",
+    "0db5dc61a637edc362b78cae7bd5d00da1341dd75fd5f560eb31811e17e58e06",
+    "7a741585578b455c98daf6ff8cfe7c3cf8c0d33519d17785410727cacb266ef9",
+    "6c44335b866215f7087bd3cdd262888db6da2f1cd8c62756fd1d78b6269b48d7",
+    "38f01b6ec678d2bb653424a305f2451eeec78b7d68c92078f5deb6039e5e96d4",
+    "c6b2c8f1a32e1f96de3f2dd31f212868a36af571b0db4a417fc14a91b287716d",
+    "7193e595cfa20e56a207dfca119a548cdf6cb61cd550bdd5f6a32bf6da626638",
+    "d2b25b05123f8e79ca0d7302f5d87aeb090176f8fdcecf02988462e73e84ae96",
+    "ca8762b864e8ca8d92edfc5fa9fe5a3870800d8d4a94bc21ff4e78a55089662e",
+    "148d7e2bc564e697a045df526101c9bb9ce65620713944ac4d45ef2c75396151",
+    "f9706d5f6d40a22de686b00750c18b59a71577ab831bb4fd1445861520aee123",
+    "cf95bc070330d0f8abad5182f89083ce9bbad1312c1a6ed0c9ab57b3c3df6926",
+    "a89065f7522c7065a045a11c75b191647e0379f2759a35c2ed64ba9a5fe1b07e",
+    "3c4b24689bea74489e0b80316cb97bc74f076ac4847c9f8a773c9cadfbefa7fc",
+    "4ff33c6bfdfd66553f797c8b5424e0fdaec06894d1f3c88eaef1aafda08e720f",
+    "1c212b0f1de61a16d3300d1d6e0f2c5cef4fa28b19b5d18ad0b184946333f01c",
+    "ed594f656d8b64c23cb8e85ebc89acb4d31f595ad076fe49789df83542d23a96",
+    "4279ab44911db13d7a4e06f884ccb17e329978fe8665adb08f870f9df9c45fb3",
+    "6e98922441494c2205198022d3fc419555c95bee485a639b53796bcc12010ded",
+    "cc9383c5b96b292b6aec28ba349ab0b8b309182cdb266a812125c8800adb9236",
+    "527541aba2469618d6fd25a9bfa951918210d5267bc37157d9273ca222512269",
+    "a58f1d43f49f6049a21c4627c35d4e538e31e6a62b1c89ec31250f7f47e6b0eb",
+    "de4d4357fb5dbccb25709fa224cdaef2850dfa0bb1cc80add41fc2efe03b66c3",
+    "04071f12103db3b442eef7c54211610a12b65286124efea7a67a07a928dd57c6",
+    "8d0910c4d602ca544b75012e1e92f6b96ae96ae19ffee179ff8d58388e579518",
+    "fc83cc3ca854f20d1a0d802dc753c71442e37ad905a207a4a59bd1e123b18c1d",
+    "7c1517bb0ad54e85c93e0b30770e3a059227d6218b78caf1102fe18fb6d1119a",
+    "6b935f76dd0afcc4d8a72fcbd92f20d995bd2bfc88f0d7d6a4e2529d2e32c11f",
+    "893264b2001b2afb9afa6a13a558e76c8c11e05282c062e1e0e837f596581dc5",
+    "a03178a8bb9c117b9df8fee53b9a88dbe432be8132f7ee9ff13bf88754a87ef4"
+   ]
+  }
+ }
+]

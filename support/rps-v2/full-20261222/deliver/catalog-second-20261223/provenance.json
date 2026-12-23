@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-23",
+  "decisions": [
+    "RPS1-31",
+    "RPS1-32",
+    "RPS1-33"
+  ],
+  "fields": [
+    "id",
+    "name",
+    "countryCodes",
+    "city",
+    "region",
+    "regions",
+    "regionCountries",
+    "latitude",
+    "longitude",
+    "kind",
+    "subtype",
+    "biome",
+    "interests",
+    "interest",
+    "countryOnly",
+    "umbrella",
+    "retired",
+    "feat",
+    "ai_featured"
+  ],
+  "sha256": {
+    "Roampass/Resources/catalog.json": "98b29da6f8d30fffadef7ab284c7732a6d38918182b35935d0728e19141ea57c",
+    "support/rps-v2/full-20261222/results/01R-local/review1160/scope68/report/SHA256SUMS": "5d027c7523a39a3a6ad6cd60610749ee77490bde0cf92addd831d27c8b374de8",
+    "support/rps-v2/full-20261222/deliver/catalog-final-20261223/SHA256SUMS": "58e6766081435070a9afcf9b6b569ebd4663ae2d0891a59452e8675084bc3c39",
+    "support/rps-v2/full-20261222/results/01R-local/review1160/tulecheck/wiki.json": "9535c95c1fb1c5f3df547d8645e1323550c0d284a0637ff59b828fd10c7a757a",
+    "support/rps-v2/full-20261222/results/01R-local/review1160/tulecheck/part000.json": "67f192f7bd37b78f3e34f74968e3806363ecb8f951b60dc037e6f5f061db7f69",
+    "support/rps-v2/full-20261222/deliver/catalog-second-20261223/generate.py": "92fba633766c3af1f117764692ba18d13e72882086f859b4e4f3c796c6da918f"
+  },
+  "sources": "Local catalog snapshot, structured Wikidata CC0, editorial decisions, revision links only. No scores."
+}

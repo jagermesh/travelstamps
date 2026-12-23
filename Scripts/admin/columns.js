@@ -25,12 +25,12 @@ const COLS = [];
 function def(group, key, label, type, extra) { COLS.push({ key, label, group, type, ...(extra || {}) }); }
 const G = {
   cat: 'Catalog', det: 'Details', sig: 'Wikidata signals', pv: 'Pageviews', v1: 'Rating v1 (Wikidata only)',
-  v1pv: 'Rating v1 + pageviews', v2: 'Rating v2', flags: 'Builder flags', fs: 'Featured logic', ai: 'AI opinions',
+  v1pv: 'Rating v1 + pageviews', v2: 'Rating v2', flags: 'Builder flags', ai: 'AI opinions',
 };
 
-// Catalog (the first two, art and feat, are rendered specially by the client)
+// Catalog (the first, art, is rendered specially by the client)
 def(G.cat, 'art', 'Art', 'bool', { dflt: true, dord: 1 });
-def(G.cat, 'feat', 'AI featured (editable; override wins)', 'bool', { dflt: true, dord: 2 });
+def(G.cat, 'aiFeatured', 'ai_featured (data only, the app ignores it)', 'bool');
 def(G.cat, 'name', 'Name', 'text', { dflt: true, dord: 6 });
 def(G.cat, 'id', 'Id', 'text', { dflt: true, dord: 7 });
 def(G.cat, 'countries', 'Country', 'text', { dflt: true, dord: 8 });
@@ -45,7 +45,6 @@ def(G.cat, 'regions', 'Regions (all)', 'text');
 def(G.cat, 'regionCountries', 'Region countries', 'text');
 def(G.cat, 'latitude', 'Latitude (deg)', 'num', { dec: 4, plain: true });
 def(G.cat, 'longitude', 'Longitude (deg)', 'num', { dec: 4, plain: true });
-def(G.cat, 'featCatalog', 'Old featured in catalog (feat key: absent = yes)', 'bool');
 def(G.cat, 'isCapital', 'Capital (capitals tag or capital subtype)', 'bool');
 def(G.cat, 'isUnesco', 'UNESCO (unesco tag or world_heritage subtype)', 'bool');
 def(G.cat, 'hasBoundary', 'Has boundary polygon (geo.json)', 'bool');
@@ -198,24 +197,12 @@ def(G.flags, 'fUnescoFlags', 'unesco_layout.csv: flags', 'text');
 def(G.flags, 'fIconicWhy', 'Iconic cities review: why tagged', 'text');
 def(G.flags, 'fIconicProposal', 'Iconic cities review: proposal', 'text');
 
-// Featured logic (Scripts/ratings/featured-scores.json, written by the catalog owner; read lazily, skipped when missing)
-def(G.fs, 'fsScore', 'Featured importance score', 'num', { dec: 2 });
-def(G.fs, 'fsRank', 'Rank in country (1 = best)', 'num', { dec: 0 });
-def(G.fs, 'fsPct', 'Percentile in country (0-1, lower = better)', 'num', { dec: 3 });
-def(G.fs, 'fsCountry', 'Ranking country', 'text');
-def(G.fs, 'fsFeatured', 'Featured by the rules', 'bool');
-def(G.fs, 'fsRule', 'Rule that decided featured (decided_by)', 'text');
-def(G.fs, 'fsGroup', 'Group', 'text');
-def(G.fs, 'fsOverride', 'Override applied', 'bool');
-
 // AI opinions (Scripts/opinions/*.json, read-only, reloaded when the file changes)
-def(G.ai, 'aiOldF', 'Old featured (catalog feat)', 'tri', { dflt: true, dord: 3 });
 def(G.ai, 'aiClaudeF', 'Claude: featured opinion', 'tri', { dflt: true, dord: 4 });
 def(G.ai, 'aiGptF', 'GPT-6.2: featured opinion', 'tri', { dflt: true, dord: 5 });
 def(G.ai, 'aiRating', 'AI rating (0-10)', 'num', { dec: 1 });
 def(G.ai, 'aiConf', 'AI confidence (0-1)', 'num', { dec: 2 });
 def(G.ai, 'aiReview', 'Needs review (reason)', 'text');
-def(G.ai, 'aiDiffers', 'AI featured differs from old featured', 'tri');
 def(G.ai, 'aiAgree', 'Models agree on featured', 'text');
 for (const [m, label] of [['Claude', 'Claude'], ['Gpt', 'GPT-6.2']]) {
   def(G.ai, `ai${m}Rg`, `${label}: global rating (0-10)`, 'num', { dec: 1 });
@@ -380,40 +367,6 @@ function loadStatic() {
   console.log(`columns: ${COLS.length}, static rows ${ST.size}, loaded ${info.loaded.length} sources, missing: ${info.missing.join(', ') || 'none'}`);
 }
 
-// ---------- featured scores (lazy, reloaded when the file changes) ----------
-const FS_PATH = path.join(RATINGS_DIR, 'featured-scores.json');
-const fsState = { mtime: -1, map: new Map(), status: 'missing' };
-function pick(o, names) { for (const n of names) if (o[n] !== undefined && o[n] !== null) return o[n]; return undefined; }
-function featuredScores() {
-  let st;
-  try { st = fs.statSync(FS_PATH); } catch { fsState.mtime = -1; fsState.map = new Map(); fsState.status = 'missing'; return fsState.map; }
-  if (st.mtimeMs === fsState.mtime) return fsState.map;
-  fsState.mtime = st.mtimeMs;
-  const m = new Map();
-  try {
-    let j = JSON.parse(fs.readFileSync(FS_PATH, 'utf8'));
-    if (j && !Array.isArray(j) && typeof j === 'object') j = j.places || j.scores || j;
-    const entries = Array.isArray(j) ? j.filter((x) => x && x.id).map((x) => [x.id, x]) : Object.entries(j);
-    for (const [id, x] of entries) {
-      if (!x || typeof x !== 'object' || !/^wd:Q\d+$/.test(id)) continue;
-      const r = {};
-      put(r, 'fsScore', num(pick(x, ['score', 'importance', '_score'])));
-      put(r, 'fsRank', num(pick(x, ['rank', '_rank'])));
-      put(r, 'fsPct', num(pick(x, ['percentile', 'pct', '_pct'])));
-      put(r, 'fsCountry', pick(x, ['country']));
-      const rule = pick(x, ['decided_by', 'decidedBy', 'rule']);
-      put(r, 'fsRule', rule === undefined ? undefined : String(rule));
-      if (rule !== undefined) { if (rule !== 'not featured') r.fsFeatured = true; } else if (pick(x, ['featured', 'feat']) === true) r.fsFeatured = true;
-      put(r, 'fsGroup', pick(x, ['group']));
-      if (pick(x, ['override']) === true) r.fsOverride = true;
-      m.set(id, r);
-    }
-    fsState.status = `loaded (${m.size} places)`;
-  } catch (e) { fsState.status = 'unreadable: ' + e.message; }
-  fsState.map = m;
-  return m;
-}
-
 // ---------- AI featured (final): catalog keys ai_featured/ai_rating/ai_confidence/ai_review, else Scripts/opinions/ai_featured-preview.json ----------
 const PREVIEW_PATH = path.join(process.env.OPINIONS_DIR || path.join(SCRIPTS, 'opinions'), 'ai_featured-preview.json');
 const pvState = { mtime: -1, places: {}, checked: 0 };
@@ -431,12 +384,12 @@ function preview(id) {
   }
   return pvState.places[id];
 }
-// Final AI featured flag of a place (before overrides): catalog ai_featured wins, then the preview file, then the old feat.
+// Final AI featured flag of a place (before overrides): catalog ai_featured wins, then the preview file, else false.
 function aiFinal(p) {
   if (typeof p.ai_featured === 'boolean') return p.ai_featured;
   const v = preview(p.id);
   if (v && typeof v.ai_featured === 'boolean') return v.ai_featured;
-  return p.feat !== false;
+  return false;
 }
 function aiInfo(p) {
   const v = preview(p.id) || {};
@@ -483,7 +436,7 @@ function value(key, ctx) {
   const { p, det, eff } = ctx;
   switch (key) {
     case 'art': return ctx.hasArt ? true : undefined;
-    case 'feat': return eff.feat;
+    case 'aiFeatured': return aiFinal(p);
     case 'name': return eff.name;
     case 'id': return p.id;
     case 'countries': return p.countryCodes.join(', ');
@@ -498,7 +451,6 @@ function value(key, ctx) {
     case 'regionCountries': return p.regionCountries ? Object.entries(p.regionCountries).map(([k, v]) => `${k}: ${v}`).join('; ') : undefined;
     case 'latitude': return p.latitude;
     case 'longitude': return p.longitude;
-    case 'featCatalog': return p.feat !== false;
     case 'isCapital': return (p.interests || []).includes('capitals') || p.subtype === 'capital' ? true : undefined;
     case 'isUnesco': return (p.interests || []).includes('unesco') || p.subtype === 'world_heritage' ? true : undefined;
     case 'hasBoundary': return GEO.has(p.id) ? true : undefined;
@@ -513,20 +465,17 @@ function value(key, ctx) {
     case 'sourcesN': return det && det.sources ? det.sources.length : undefined;
     case 'sourcesText': return det && det.sources ? det.sources.map((s) => s.name).join(', ') : undefined;
     default: {
-      if (key === 'aiOldF') return p.feat !== false;
       if (key === 'aiRating') return aiInfo(p).rating;
       if (key === 'aiConf') return aiInfo(p).conf;
       if (key === 'aiReview') { const i = aiInfo(p); return i.review ? '\u2713' + (i.reason ? ' ' + i.reason : '') : undefined; }
-      if (key === 'aiDiffers') { const i = aiInfo(p); return i.hasData ? aiFinal(p) !== (p.feat !== false) : undefined; }
       if (key === 'aiAgree') return agree(p.id);
       if (key === 'aiClaudeF' || key === 'aiGptF') { const o = opinionFor(key === 'aiClaudeF' ? 'Claude' : 'Gpt', p.id); return o && (o.f === 0 || o.f === 1) ? o.f === 1 : undefined; }
       const am = /^ai(Claude|Gpt)(Rg|Rgc|Rc|Rcc|Conf)$/.exec(key);
       if (am) { const o = opinionFor(am[1], p.id); return o ? num(o[am[2].toLowerCase()]) : undefined; }
-      if (key.startsWith('fs')) { const f = featuredScores().get(p.id); return f ? f[key] : undefined; }
       const r = ST.get(p.id); return r ? r[key] : undefined;
     }
   }
 }
 
-function status() { featuredScores(); return { ...info, featuredScores: fsState.status }; }
+function status() { return { ...info }; }
 module.exports = { aiFinal, aiInfo, opinionsFor, agree, opinionFor, COLS, COL_KEYS, COL_BY_KEY, loadStatic, value, info, status };

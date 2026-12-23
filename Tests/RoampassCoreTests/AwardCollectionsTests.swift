@@ -289,7 +289,7 @@ struct AwardCollectionsTests {
     // MARK: Independence, aliases
 
     @Test func aliasesResolveAndHomeScopeFlagsAndInterestsDoNotMatter() throws {
-        let hidden = ",\"feat\":false,\"ai_featured\":false,\"interests\":[\"castles\"]"
+        let hidden = ",\"rps_featured\":false,\"interests\":[\"castles\"]"
         let c = try catalog([Self.json("fr", codes: ["FR"]), Self.json("de", codes: ["DE"], extra: hidden)], aliases: "{\"wd:oldfr\":\"fr\"}")
         let v = [A.visit("wd:oldfr", day: 1), A.visit("fr", day: 2), A.visit("de", day: 3)]
         let reference = try coll(.europe, v, c, home: "FR")

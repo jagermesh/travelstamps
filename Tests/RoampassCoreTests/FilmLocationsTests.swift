@@ -34,7 +34,7 @@ struct FilmLocationsTests {
         if let filmsRaw { f = ",\"films\":\(filmsRaw)" }
         return """
         {"id":"\(id)","name":"\(name ?? "Name \(id)")","countryCodes":[\(cc)],"kind":"landmark","subtype":"\(subtype)",\
-        "biome":"city","latitude":10,"longitude":20,"pop":\(pop),"ai_featured":\(feat)\(ints)\(f)\(countryOnly ? ",\"countryOnly\":true" : "")}
+        "biome":"city","latitude":10,"longitude":20,"pop":\(pop),"rps_featured":\(feat)\(ints)\(f)\(countryOnly ? ",\"countryOnly\":true" : "")}
         """
     }
 
@@ -166,7 +166,7 @@ struct FilmLocationsTests {
         let c = try catalog([
             Self.place("film", "Zeta", films: ["Oxford Murders"], pop: 99),
             "{\"id\":\"reg\",\"name\":\"Plain\",\"countryCodes\":[\"US\"],\"kind\":\"landmark\",\"subtype\":\"x\",\"biome\":\"city\","
-                + "\"latitude\":10,\"longitude\":20,\"pop\":1,\"ai_featured\":true,\"region\":\"Oxford\",\"interests\":[\"filmLocations\"]}",
+                + "\"latitude\":10,\"longitude\":20,\"pop\":1,\"rps_featured\":true,\"region\":\"Oxford\",\"interests\":[\"filmLocations\"]}",
         ])
         #expect(find(c, "oxford") == ["reg", "film"])
     }
@@ -207,7 +207,7 @@ struct FilmLocationsTests {
     // MARK: Awards and progress
 
     private func films(_ n: Int, extra: [String] = []) throws -> Catalog {
-        try catalog((1...n).map { Self.place(String(format: "fl%03d", $0), films: ["Film \($0)"], feat: $0 % 2 == 0) } + extra)
+        try catalog((1...n).map { Self.place(String(format: "fl%03d", $0), films: ["Film \($0)"], feat: true) } + extra)
     }
     private func visits(_ n: Int) -> [Visit] { (1...n).map { A.visit(String(format: "fl%03d", $0), day: Double($0)) } }
 
@@ -251,8 +251,10 @@ struct FilmLocationsTests {
         let s = Progress.summary(catalog: c, visits: [A.visit("lm", day: 1)], scope: .global, homeCountry: "US")
         let film = try #require(s.groups.first { $0.group == .filmLocations })
         let base = try #require(s.groups.first { $0.group == .landmarks })
-        #expect(film.visited == 1 && film.total == 2, "ring counted whatever is enabled, like the other award interests")
+        #expect(film.visited == 1 && film.total == 1, "ring counted whatever is enabled; nf is not featured and unvisited")
         #expect(base.visited == 1 && base.total == 1)
+        let both = Progress.summary(catalog: c, visits: [A.visit("lm", day: 1), A.visit("nf", day: 2)], scope: .global, homeCountry: "US")
+        #expect(both.groups.first { $0.group == .filmLocations } == GroupProgress(group: .filmLocations, visited: 2, total: 2), "a visited non-featured film place joins both sides")
     }
 
     @Test func curiosityNeedsTheFilmLocationsGroupToo() throws {

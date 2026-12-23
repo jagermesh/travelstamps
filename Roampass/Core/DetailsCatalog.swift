@@ -4,22 +4,35 @@ import SQLite3
 /// A details record that breaks a data rule; the whole catalog is rejected.
 public enum DetailsError: Error, Equatable {
     case invalid(id: String, reason: String)
-    /// The database `meta` row `schema` is missing (`found` nil) or is not "1".
+    /// The database `meta` row `schema` is missing (`found` nil) or is not the one the opener expects ("1" for `details.sqlite`, "2" for `roampass.sqlite`).
     case unsupportedSchema(found: String?)
     /// The database file is missing, not a database, or has no `meta` or `details` table.
     case unreadable
 }
 
-/// A read-only, immutable connection to the bundled `details.sqlite` (schema 1: `meta(key, value)` and `details(id, json)`).
+/// A read-only, immutable connection to the bundled details: the old `details.sqlite` (schema 1: `meta(key, value)` and
+/// `details(id, json)`) or the combined `roampass.sqlite` (schema 2: `details(place_id, json)`).
 /// The connection is opened with SQLITE_OPEN_FULLMUTEX and every lookup uses its own prepared statement, so concurrent
 /// lookups from several threads are safe.
 final class SQLiteDetailsStore: @unchecked Sendable {
     private let db: OpaquePointer
+    private let idColumn: String
     private let countLock = NSLock()
     private var cachedCount: Int?
     private static let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
 
-    init(url: URL) throws {
+    /// The old `details.sqlite` (schema 1, column `id`).
+    convenience init(url: URL) throws {
+        try self.init(url: url, schema: "1", idColumn: "id")
+    }
+
+    /// The combined `roampass.sqlite` (schema 2, column `place_id`).
+    convenience init(combinedDatabaseAt url: URL) throws {
+        try self.init(url: url, schema: "2", idColumn: "place_id")
+    }
+
+    private init(url: URL, schema: String, idColumn: String) throws {
+        self.idColumn = idColumn
         // Immutable read-only open through a `file:` URI: no journal, WAL or lock files are ever created.
         var allowed = CharacterSet.urlPathAllowed
         allowed.remove(charactersIn: "?#%")
@@ -30,23 +43,19 @@ final class SQLiteDetailsStore: @unchecked Sendable {
             sqlite3_close(handle)
             throw DetailsError.unreadable
         }
+        // From here a thrown error runs `deinit`, which closes the handle (closing it here too would be a double close).
         db = handle
-        do {
-            guard let stmt = prepare("SELECT value FROM meta WHERE key = 'schema'") else { throw DetailsError.unreadable }
-            defer { sqlite3_finalize(stmt) }
-            let found: String?
-            switch sqlite3_step(stmt) {
-            case SQLITE_ROW: found = sqlite3_column_text(stmt, 0).map { String(cString: $0) }
-            case SQLITE_DONE: found = nil
-            default: throw DetailsError.unreadable
-            }
-            guard found == "1" else { throw DetailsError.unsupportedSchema(found: found) }
-            guard let probe = prepare("SELECT json FROM details WHERE id = ?1") else { throw DetailsError.unreadable }
-            sqlite3_finalize(probe)
-        } catch {
-            sqlite3_close(handle)
-            throw error
+        guard let stmt = prepare("SELECT value FROM meta WHERE key = 'schema'") else { throw DetailsError.unreadable }
+        defer { sqlite3_finalize(stmt) }
+        let found: String?
+        switch sqlite3_step(stmt) {
+        case SQLITE_ROW: found = sqlite3_column_text(stmt, 0).map { String(cString: $0) }
+        case SQLITE_DONE: found = nil
+        default: throw DetailsError.unreadable
         }
+        guard found == schema else { throw DetailsError.unsupportedSchema(found: found) }
+        guard let probe = prepare("SELECT json FROM details WHERE \(idColumn) = ?1") else { throw DetailsError.unreadable }
+        sqlite3_finalize(probe)
     }
 
     deinit { sqlite3_close(db) }
@@ -65,14 +74,14 @@ final class SQLiteDetailsStore: @unchecked Sendable {
     }
 
     func details(for id: String) -> PlaceDetails? {
-        guard let stmt = prepare("SELECT json FROM details WHERE id = ?1") else { return nil }
+        guard let stmt = prepare("SELECT json FROM details WHERE \(idColumn) = ?1") else { return nil }
         defer { sqlite3_finalize(stmt) }
         guard sqlite3_bind_text(stmt, 1, id, -1, Self.transient) == SQLITE_OK, sqlite3_step(stmt) == SQLITE_ROW else { return nil }
         return Self.decode(stmt, column: 0)
     }
 
     func forEachRecord(_ body: (String, PlaceDetails?) -> Void) {
-        guard let stmt = prepare("SELECT id, json FROM details") else { return }
+        guard let stmt = prepare("SELECT \(idColumn), json FROM details") else { return }
         defer { sqlite3_finalize(stmt) }
         while sqlite3_step(stmt) == SQLITE_ROW {
             guard let idText = sqlite3_column_text(stmt, 0) else { continue }
@@ -112,6 +121,12 @@ public struct DetailsCatalog: Sendable {
     public init(sqliteURL: URL) throws {
         self.records = [:]
         self.store = try SQLiteDetailsStore(url: sqliteURL)
+    }
+
+    /// Opens the combined `roampass.sqlite` read-only and immutable. Checks `meta.schema == "2"` and the `details(place_id, json)` table.
+    public init(combinedDatabaseURL: URL) throws {
+        self.records = [:]
+        self.store = try SQLiteDetailsStore(combinedDatabaseAt: combinedDatabaseURL)
     }
 
     /// The number of records (database rows, or in-memory records).

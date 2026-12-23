@@ -1,0 +1,930 @@
+[
+ {
+  "id": "wd:Q1018484",
+  "old": {
+   "name": "Haw Par Villa",
+   "countries": [
+    "SG"
+   ],
+   "groups": [
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "theme_park",
+   "coordinates": [
+    1.2842,
+    103.7822
+   ],
+   "facts": {
+    "shortDescription": "theme park in Singapore"
+   }
+  },
+  "known": {
+   "wd.description": "theme park in Singapore",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q2416723 theme park"
+     ],
+     [
+      "Q7801387 Tiger Balm Garden"
+     ]
+    ]
+   ],
+   "P793": [
+    "significant event",
+    [
+     [
+      "Q385378 construction",
+      {
+       "P585": [
+        [
+         "+1937-00-00T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P1552": [
+    "has characteristic",
+    [
+     [
+      "Q570116 tourist attraction"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_interest/landmarks",
+    "Подтверждается тип тематического парка, но отсутствуют сведения о его тематике, оформлении или других отличительных особенностях.",
+    "Не раскрыто конкретное художественное оформление тематического парка."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1390213346",
+  "metadata": {
+   "qid": "Q1018484",
+   "title": "Haw Par Villa",
+   "pageid": 2583855,
+   "lang": "en",
+   "revision": 1390213346,
+   "checked": "2026-12-23T05:59:03.797390+00:00",
+   "hashes": [
+    "833e5a08d3a2c1bcd317807f306004a57d438cd7f12e0af1f3577d865b68dc0a",
+    "5a1881c2f861a4e5cdf9dfc6f443c40167ed7b4f0482fbe86d33dff35e82eafb",
+    "b0ef158103a0af5583633a18eca516627e3dc4ff26ad466d864fd6e9ef7a701f",
+    "920566bab7017cc1ea5275131cd6856176a26c23934f2b57918aae5df08b99c5",
+    "919c3dd8728d99634af331a55795a550a0f699849820fc6c92c45555d8057df6"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q1020087",
+  "old": {
+   "name": "Sviatohirsk",
+   "countries": [
+    "UA"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    49.0358,
+    37.5658
+   ],
+   "facts": {
+    "shortDescription": "city of Ukraine",
+    "inceptionYear": 1571,
+    "areaSquareKm": 8.4,
+    "elevationMeters": 66.0
+   }
+  },
+  "known": {
+   "wd.description": "city of Ukraine",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q12131624 city of Ukraine"
+     ],
+     [
+      "Q515 city"
+     ],
+     [
+      "Q7930989 city or town"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+66",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+8.4",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1571-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Год основания и географические параметры города известны, но отсутствуют конкретные особенности, характеризующие самостоятельную цель поездки.",
+    "Не хватает конкретной исторической достопримечательности города."
+   ],
+   [
+    "/rps_country/UA",
+    "Страна согласована, однако год основания и площадь не раскрывают конкретных особенностей города как цели поездки по Украине.",
+    "Не описана архитектурная особенность города, выделяющая его среди городов Украины."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392677306",
+  "metadata": {
+   "qid": "Q1020087",
+   "title": "Sviatohirsk",
+   "pageid": 6863582,
+   "lang": "en",
+   "revision": 1392677306,
+   "checked": "2026-12-23T05:59:03.798472+00:00",
+   "hashes": [
+    "10f67b773ed3456871d56f61188cb38b10c7e4e326b2c6c8b9e9f352c8f05f15",
+    "03686ebbf22c21f09caab91b98c52954aa3a9f42b51b5c96791361ac1e63e308",
+    "4d16aaa31679da3709801ed5ad246b3429253b44341eb0a9d450d37968ae94f1",
+    "d29d03d3bc6b76348c2aaf358f9e3a8b317688d4b8403446a43e4dce09533ecc",
+    "8c40b1d5c49f996a5eeb7f5ed119fd1506f51a7a32834f6ea35c9c0e43c60600"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q1026191",
+  "old": {
+   "name": "Caladesi Island State Park",
+   "countries": [
+    "US"
+   ],
+   "groups": [
+    "stateAndRegionalParks"
+   ],
+   "kind": "regional",
+   "subtype": "state_park",
+   "coordinates": [
+    28.02,
+    -82.8211
+   ],
+   "facts": {
+    "shortDescription": "state park of a state of the United States"
+   }
+  },
+  "known": {
+   "wd.description": "state park of a state of the United States",
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545620 IUCN category Ib: Wilderness Area"
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q37989229 Florida state park"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_interest/stateAndRegionalParks",
+    "Тип парка согласован, но отсутствуют сведения о площади, природных особенностях или других характеристиках для сравнения региональных парков.",
+    "Не описана отличительная ландшафтная особенность парка."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1381064192",
+  "metadata": {
+   "qid": "Q1026191",
+   "title": "Caladesi Island State Park",
+   "pageid": 3647084,
+   "lang": "en",
+   "revision": 1381064192,
+   "checked": "2026-12-23T05:59:03.798944+00:00",
+   "hashes": [
+    "e61fa36af4f9bd62c5c1ff740dd439412e8dea0e5a95af1cc7849e0ece6c1ad5",
+    "38ce54de74fac9cd1ff45b47674eefd2eb47c6f6414fcbfd7645f7d78cda9a9d",
+    "9a3b36cf8d796daa616b81c00cbbb551c0a890b36931c97f0d9089e9ea22760c",
+    "9366e2b46dee28f5847e3a038bb0596f1503976f9a00a861e71b46b8f2864018",
+    "ef7b137f2a4181623e220d81a7e8e5821f196f870765c6c3ca23387fe43c1283",
+    "7bf323cb84810c7255f8826a8f821a2a9c13eb2a6de2986f2f7c42eca0b810b3",
+    "88c51bf8b0cf9b1b9a9636b6bf7137ecd840df7aa6a0162831b56f7147f5c6ef",
+    "bd2214fb2c211611b836981041a680104da5f385f45cc15569a16d23688a3da6"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q1034039",
+  "old": {
+   "name": "Canyon de Chelly National Monument",
+   "countries": [
+    "US"
+   ],
+   "groups": [
+    "natureReserves"
+   ],
+   "kind": "protected",
+   "subtype": "national_monument",
+   "coordinates": [
+    36.1553,
+    -109.509
+   ],
+   "facts": {
+    "shortDescription": "national monument in Apache County, Arizona",
+    "inceptionYear": 1931,
+    "areaSquareKm": 339.3,
+    "managedBy": "National Park Service",
+    "namedAfter": "Canyon de Chelly"
+   }
+  },
+  "known": {
+   "wd.description": "national monument in Apache County, Arizona",
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545633 IUCN category III: Natural Monument or Feature"
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q839954 archaeological site"
+     ],
+     [
+      "Q893775 National Monument of the United States"
+     ],
+     [
+      "Q30304302 National Park System unit"
+     ],
+     [
+      "Q893745 national monument"
+     ]
+    ]
+   ],
+   "P1435": [
+    "heritage designation",
+    [
+     [
+      "Q19558910 National Register of Historic Places listed place",
+      {
+       "P580": [
+        [
+         "+1970-08-25T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1931-04-01T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P706": [
+    "located in/on physical feature",
+    [
+     [
+      "Q41679118 Canyon de Chelly"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+33930",
+       "Q35852",
+       "hectare"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/US/natureReserves",
+    "Страна и тип национального памятника согласованы, однако площадь территории не раскрывает природоохранные характеристики, значимые для указанного интереса.",
+    "Не указана характерная охраняемая экосистема каньона, выделяющая его среди природоохранных территорий США."
+   ],
+   [
+    "/rps_interest/natureReserves",
+    "Известны категория национального памятника и площадь, но отсутствуют сведения об охраняемых природных объектах или экосистемах.",
+    "Не указана особенность природной среды, определяющая природоохранную ценность территории."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1384982350",
+  "metadata": {
+   "qid": "Q1034039",
+   "title": "Canyon de Chelly National Monument",
+   "pageid": 1250742,
+   "lang": "en",
+   "revision": 1384982350,
+   "checked": "2026-12-23T05:59:03.799438+00:00",
+   "hashes": [
+    "d9f352160e64eca298abd84b5a79931bfe391d99745d3ee22ce94df45c5573e1",
+    "969baa024a9511260255c296e78eaa4f84adc77410cc637c7f67ed02cbaf6451",
+    "0bbc288bbea15d4f1feedad6cab78f2bea0c00ff6af225a6a22a4992f28fa3ec",
+    "1d51fdbbef35ada181f2e27a2bccf226f0ed43d1567ee7962b7c731ed08871ad",
+    "98f8ca3fb9f29e03b43570a5ad0a552b93c1ab8a90400bf84691a471ad595a57",
+    "c569a2b2ba5d8533537e70e121f2aa917ed0df62e3b0ca814c0e80ce78e57ab2",
+    "8c42000bb881f92f3483b9252a348384c6f245aba66f42fdf804a2fc1f523c3e"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q1034248",
+  "old": {
+   "name": "Cape Melville National Park",
+   "countries": [
+    "AU"
+   ],
+   "groups": [
+    "nationalParks"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "coordinates": [
+    -14.2764,
+    144.516
+   ],
+   "facts": {
+    "shortDescription": "national park of Australia",
+    "inceptionYear": 1973,
+    "areaSquareKm": 1.714,
+    "elevationMeters": 39.0,
+    "managedBy": "Queensland Parks and Wildlife Service"
+   }
+  },
+  "known": {
+   "wd.description": "national park of Australia",
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545628 IUCN category II: National Park"
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q18618819 national park of Australia"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1973-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+39",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+1.714",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Площадь и отметка высоты известны, отсутствуют характеристики природных объектов, определяющих самостоятельную цель поездки.",
+    "Не описан природный объект, способный служить самостоятельной причиной поездки."
+   ],
+   [
+    "/rps_country/AU",
+    "Австралийский парк идентифицирован, но отсутствует описание его характерных природных особенностей.",
+    "Не описана особенность природного комплекса, выделяющая парк среди мест Австралии."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1381918862",
+  "metadata": {
+   "qid": "Q1034248",
+   "title": "Cape Melville National Park (Cape York Peninsula Aboriginal Land)",
+   "pageid": 103222,
+   "lang": "en",
+   "revision": 1381918862,
+   "checked": "2026-12-23T05:59:03.799774+00:00",
+   "hashes": [
+    "ff2bab6bba8338da5a7bb033ad98b5d90800bf2568255a14010e941cf3f3b3b5",
+    "be86f754ef00f691567bd3fcbcc547a65b0b8fad6e8f2dceb41f83aac15d5ed4"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q1043463",
+  "old": {
+   "name": "Velika Polana",
+   "countries": [
+    "SI"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    46.5719,
+    16.3469
+   ],
+   "facts": {
+    "shortDescription": "town in Velika Polana municipality, Slovenia",
+    "elevationMeters": 165.0
+   }
+  },
+  "known": {
+   "wd.description": "town in Velika Polana municipality, Slovenia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q486972 human settlement"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+165",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/SI/regionalCities",
+    "Описание населённого пункта в Словении согласуется с категорией, но его индивидуальные городские или культурные особенности не представлены.",
+    "Не указана местная архитектурная традиция, отличающая поселение среди населённых пунктов Словении."
+   ],
+   [
+    "/rps_country/SI",
+    "Словенская принадлежность установлена, но отсутствуют характеристики населённого пункта как самостоятельной цели поездки.",
+    "Не назван конкретный культурный объект поселения как причина поездки по Словении."
+   ],
+   [
+    "/rps_interest/regionalCities",
+    "Тип населённого пункта и высотная отметка известны, но отсутствуют конкретные городские или культурные характеристики.",
+    "Не описано характерное местное ремесло."
+   ],
+   [
+    "/rps",
+    "Описание населённого пункта и его высотная отметка не раскрывают индивидуальные особенности самостоятельной цели поездки.",
+    "Не указана самостоятельная достопримечательность поселения."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1379300282",
+  "metadata": {
+   "qid": "Q1043463",
+   "title": "Velika Polana",
+   "pageid": 4180631,
+   "lang": "en",
+   "revision": 1379300282,
+   "checked": "2026-12-23T05:59:03.801115+00:00",
+   "hashes": [
+    "c8ff32cacfa64751b577618ce9a624868c7e68a81104a8d75102de49f77239c7",
+    "729d0d3c98d4e68b07062a1546e0090da7cb72721b9eb91910b6dee817d2e911",
+    "cb66ecc54b7d11a71a85e0000b7953d9e0bfac88a43cd9f33cc052457a88fae4",
+    "31fcf44ffbfb7ae3e9643a7459a35dd53ddfb637132d697bbbe613cea36bd382",
+    "dac1b6725841089649627fa6ff64641402d9049183b6d1d6190f6d711d81de7d",
+    "eefa7b6ee2d26e7cddc9ef4dc7ae70f9e29c0c404b41facd2ab50f6d8ff36c12",
+    "0fe6c8833eb5e2818a0a3b93e21970dd7ce24ea33a7fcccdcede27dc52d1af82"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q1048147",
+  "old": {
+   "name": "Kampong Chhnang",
+   "countries": [
+    "KH"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    12.25,
+    104.6667
+   ],
+   "facts": {
+    "shortDescription": "city in Cambodia"
+   }
+  },
+  "known": {
+   "wd.description": "city in Cambodia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city"
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q877468 Kampong Chhnang Province"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/KH/regionalCities",
+    "Тип и страна согласованы, отсутствуют конкретные характеристики города.",
+    "Не описана культурная особенность, выделяющая город среди региональных городов Камбоджи."
+   ],
+   [
+    "/rps_country/KH",
+    "Не описаны культурные, исторические или другие особенности города как цели поездки.",
+    "Не названа конкретная достопримечательность города как цель поездки по Камбодже."
+   ],
+   [
+    "/rps_interest/regionalCities",
+    "Отсутствуют сведения о масштабе, истории или функциях города.",
+    "Не указано характерное для самого города ремесло."
+   ],
+   [
+    "/rps",
+    "Указаны только тип населённого пункта и страна.",
+    "Не указан объект самостоятельного туристического интереса в городе."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1377803120",
+  "metadata": {
+   "qid": "Q1048147",
+   "title": "Kampong Chhnang (city)",
+   "pageid": 6659687,
+   "lang": "en",
+   "revision": 1377803120,
+   "checked": "2026-12-23T05:59:03.801579+00:00",
+   "hashes": [
+    "baa65f9d56cc87de160c4128566fc11de9057470088a4a8415a7da8c78c919cf",
+    "a95c8c39a071d0a44773d6293bbc4b5c19e339dc170f70a8cc8d707aebcfbf8f",
+    "f65e7b38c6d497d583b10588902dcdf9bfe06fe23617f85bbeb91e04d28b3980",
+    "8699f0c9716eb040ee62dffc88390d574afd5b40fe5b680322ff5d6cc343a87f",
+    "52d811bb62669f89698641bec66267a2349b40b8890dc1f8d63fd0ee21ca33d8",
+    "193869de95856923830713435847ab553436d34cecf75dbc59fdf0da4e58989a",
+    "8448daab17a4bc23cfc1648d9d8dfc30b7e4f40d922bbb8fa38b1e053b049f6c"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q1048704",
+  "old": {
+   "name": "Mactan–Cebu International Airport",
+   "countries": [
+    "PH"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    10.3167,
+    123.9833
+   ],
+   "facts": {
+    "shortDescription": "airport located on Mactan Island, Philippines",
+    "elevationMeters": 22.9
+   }
+  },
+  "known": {
+   "wd.description": "airport located on Mactan Island, Philippines",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q1248784 airport"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+75",
+       "Q3710",
+       "foot"
+      ]
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/PH/airports",
+    "Аэропорт расположен на Филиппинах, но отсутствуют характеристики его инфраструктуры, истории или авиационной роли.",
+    "Не описано инженерное решение, выделяющее аэропорт среди аэропортов Филиппин."
+   ],
+   [
+    "/rps_interest/airports",
+    "Указаны островное расположение и высота, но отсутствуют конкретные характеристики аэропортовой инфраструктуры или истории.",
+    "Не указана конкретная архитектурная особенность терминала."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392288739",
+  "metadata": {
+   "qid": "Q1048704",
+   "title": "Mactan–Cebu International Airport",
+   "pageid": 54082290,
+   "lang": "en",
+   "revision": 1392288739,
+   "checked": "2026-12-23T05:59:03.802043+00:00",
+   "hashes": [
+    "69eb0d473d08e0f5dbe1cd6669d8bf73264c625856c4554f944456234264543a",
+    "d68d06ae6e37072717d3e32815f9da8063d3f20d12b385dff9fd6cd8345ee5e2",
+    "5fe06be018f6fc31b824d365ba0bb58930309f5d3055d04a637c525edfb66544",
+    "fc35426bd7d8c8654e8c7aaee7695a7f5697568fe50b5b0defc0e8e9593742dd",
+    "3ba2587d363370e4326e02e31aca1613b2bd7c38511562d5d92f739374f5a797",
+    "6dee74093b6b37e5711a18e1d4be68b804f583252025624c15100a100a877f28"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q1054191",
+  "old": {
+   "name": "Centre de Flacq",
+   "countries": [
+    "MU"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    -20.2002,
+    57.7177
+   ],
+   "facts": {
+    "shortDescription": "city",
+    "elevationMeters": 53.0
+   }
+  },
+  "known": {
+   "wd.description": "city",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city"
+     ],
+     [
+      "Q486972 human settlement"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+53",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/MU/regionalCities",
+    "Городской тип согласован, но отсутствуют сведения об административной роли, масштабе или особенностях города.",
+    "Не хватает сведений о характерной местной архитектуре города для сравнения городов Маврикия."
+   ],
+   [
+    "/rps_country/MU",
+    "Тип населённого пункта и высота не раскрывают его особенности как самостоятельной цели поездки по Маврикию.",
+    "Не хватает конкретной городской достопримечательности, характеризующей населённый пункт."
+   ],
+   [
+    "/rps",
+    "Отсутствуют конкретные культурные, исторические или природные особенности города.",
+    "Не хватает сведений об индивидуальной культурной особенности города."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1377144013",
+  "metadata": {
+   "qid": "Q1054191",
+   "title": "Centre de Flacq",
+   "pageid": 4727360,
+   "lang": "en",
+   "revision": 1377144013,
+   "checked": "2026-12-23T05:59:03.802550+00:00",
+   "hashes": [
+    "cdf705bb295593aa8cc9a88a633d683b2e37cc15fc356423c16b90ee26276b91",
+    "9b1c7977a71325c33daddbf7a4513687ac59d655338f53e13e33570fb366deec",
+    "fae93e4ca5b77cdb29f14360f188bd95a2a591609c66de86816114f950cc1798",
+    "9b60b80265480e900ceca2b4f07fe12a3ae60a494ad940dd14725e78a31127a0",
+    "259b14c405e6e6b97669d9546415fc977b2ef3b8b211a389e632a782c3d54cad",
+    "0b26b107091b7da50b580c98e91e8c64680fb698968c6d16d630aacb15f64fed"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q1061846",
+  "old": {
+   "name": "I Gusti Ngurah Rai International Airport",
+   "countries": [
+    "ID"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    -8.7481,
+    115.1675
+   ],
+   "facts": {
+    "shortDescription": "international airport serving Denpasar, Indonesia",
+    "elevationMeters": 4.3,
+    "openedYear": 1931,
+    "managedBy": "InJourney Airports",
+    "namedAfter": "I Gusti Ngurah Rai",
+    "architect": "HST Architects"
+   }
+  },
+  "known": {
+   "wd.description": "international airport serving Denpasar, Indonesia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q1248784 airport"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+14",
+       "Q3710",
+       "foot"
+      ]
+     ]
+    ]
+   ],
+   "P1619": [
+    "date of official opening",
+    [
+     [
+      [
+       "+1931-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/ID",
+    "Назначение аэропорта, год открытия и архитектор указаны, но не раскрыты особенности объекта как самостоятельной цели поездки по Индонезии.",
+    "Не хватает описания отличительного архитектурного решения аэропорта."
+   ],
+   [
+    "/rps",
+    "Отсутствуют конкретные характеристики аэропорта, обосновывающие его сравнение с самостоятельными целями поездок.",
+    "Не хватает конкретного достижения аэропорта в истории авиации."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1391665066",
+  "metadata": {
+   "qid": "Q1061846",
+   "title": "Ngurah Rai International Airport",
+   "pageid": 47784998,
+   "lang": "en",
+   "revision": 1391665066,
+   "checked": "2026-12-23T05:59:03.804309+00:00",
+   "hashes": [
+    "99e7f50ff72db66aae0b44c11dd4588fc034eab7aed2d9e03caf12e54804d5d9",
+    "5ecf8e059b79b651c8aff87a36b08a2ed520f18f4bc41504699cb78c1f56bf3d",
+    "38dd670df891506457f5a586da9423f05a2b28e68f7bc3407a73d899065550c9",
+    "1b516ce3c5071a046c7932cf0c3953f750914258bdad068b9ed52c1d1154dd8e",
+    "a0af2d2aedb746862aaee50534dfd4acfcfb4dfdb8008fe091cb9092acb01f80",
+    "4ab36c547a9145cd48b2898dce09f2bec56b7b10d6a7b4f61a836a85545dd895",
+    "781650181cdbd4c77be2fbce053ea7d8d8e62e30931d5eb1e03f72f12cdd787b",
+    "757e31932064f97018d440462a7781df658587bd9d842c2db12a385b28280833",
+    "61e186abbb0ce3db452e7322c0a94fa52256438a13551ae6d390a057e27b7474",
+    "843b59c6ff0993317d1080876c6cfc26e47af5e101aab9debceef4a9bab25eeb"
+   ]
+  }
+ }
+]

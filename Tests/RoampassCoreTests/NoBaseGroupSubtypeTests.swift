@@ -124,11 +124,15 @@ struct NoBaseGroupSubtypeTests {
         let s = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US")
         #expect(s.groups.first { $0.group == .landmarks }?.total == 2, "lm and the case decoy")
         let ring = try #require(PlaceGroup.allCases.first { $0.rawValue == r.tag })
-        #expect(s.groups.first { $0.group == ring }?.total == 2, "t and n; the untagged one is in no ring")
+        #expect(s.groups.first { $0.group == ring }?.total == 1, "t only: n is not featured and unvisited, the untagged one is in no ring")
         let v = Progress.summary(catalog: c, visits: [A.visit("t", day: 1), A.visit("u", day: 2)], scope: .global, homeCountry: "US")
         #expect(v.groups.first { $0.group == .landmarks }?.visited == 0)
         #expect(v.groups.first { $0.group == ring }?.visited == 1)
         #expect(v.extraVisited == 1, "the untagged one is outside every list")
+        // A visit to the non-featured tagged place joins the ring on both sides.
+        let w = Progress.summary(catalog: c, visits: [A.visit("n", day: 3)], scope: .global, homeCountry: "US")
+        #expect(w.groups.first { $0.group == ring } == GroupProgress(group: ring, visited: 1, total: 2))
+        #expect(w.groups.first { $0.group == .landmarks }?.visited == 0 && w.extraVisited == 0)
     }
 
     @Test(arguments: rows) func curiosityAndFirstsAreNotEarnedByThisVisit(_ r: Row) throws {

@@ -15,6 +15,7 @@ import re
 import sys
 
 import build_catalog as bc
+import catalog_io
 
 
 def names_of(p):
@@ -97,7 +98,7 @@ def main():
     full, part, gaps = apply(doc["places"], a.refresh)
     for g in gaps:
         print("gap", g)
-    bc.OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    catalog_io.save_catalog(doc, bc.OUT)
 
 
 if __name__ == "__main__":

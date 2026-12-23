@@ -2,14 +2,16 @@ import Testing
 import Foundation
 @testable import RoampassCore
 
-// The app moves from the old featured flag to the AI featured flag (preset balanced-7500).
+// History: the app moved from the old featured flag to the AI featured flag (preset balanced-7500). Owner decisions 2026-12-23: the old
+// `feat` flag is deleted, and `ai_featured` / `ai_rating` / `ai_confidence` stay in the data but nothing uses them: `Place.isFeatured`
+// is the per-place `rps_featured` flag only (JSON key absent = featured). This file now pins (a) that the AI fields are still read
+// but never decide anything, and (b) the AI data itself (real catalog), read through `Place.aiIsFeatured` below.
 // Catalog keys on every place: "ai_featured" (bool, always present), "ai_rating" (number, 2 decimals), "ai_confidence" (0...1),
 // "ai_review" (true only when the place needs review; omitted otherwise). The old "feat" key is unchanged and means "old featured"
 // (absent = true).
 // Assumed Core API (names are mine):
 //   Place.isFeatured: Bool        // the single flag all screens use: ai_featured when present and a Bool, else the old feat
 //                                 // (legacy catalogs without ai_featured keep working)
-//   Place.oldFeatured: Bool       // the old "feat" key, absent = true
 //   Place.aiRating: Double?       // "ai_rating"; nil when absent or not a number
 //   Place.aiConfidence: Double?   // "ai_confidence"; nil when absent, not a number or outside 0...1
 //   Place.needsReview: Bool       // "ai_review" == true; false when absent or malformed
@@ -33,22 +35,23 @@ struct AIFeaturedFlagTests {
 
     // MARK: Flag resolution
 
+    /// (extra JSON, expected isFeatured): only `rps_featured` decides; `feat` and every `ai_*` key are ignored for the status.
     @Test(arguments: [
-        (",\"ai_featured\":true,\"feat\":false", true, false), (",\"ai_featured\":true", true, true), (",\"ai_featured\":false,\"feat\":true", false, true),
-        (",\"ai_featured\":false", false, true), (",\"ai_featured\":true,\"feat\":true", true, true), (",\"ai_featured\":false,\"feat\":false", false, false),
-        ("", true, true), (",\"feat\":false", false, false), (",\"feat\":true", true, true)])
-    func theNewFlagWinsAndTheOldKeyIsKept(_ row: (String, Bool, Bool)) throws {
+        (",\"ai_featured\":true,\"feat\":false", true), (",\"ai_featured\":true", true), (",\"ai_featured\":false,\"feat\":true", true),
+        (",\"ai_featured\":false", true), (",\"feat\":false", true), ("", true), (",\"rps_featured\":true,\"ai_featured\":false", true),
+        (",\"rps_featured\":false,\"ai_featured\":true", false), (",\"rps_featured\":false,\"feat\":true,\"ai_rating\":9.9", false),
+        (",\"rps_featured\":false", false)])
+    func onlyTheRpsFlagDecidesTheFeaturedStatus(_ row: (String, Bool)) throws {
         let p = try one(row.0)
         #expect(p.isFeatured == row.1, "isFeatured for \(row.0)")
-        #expect(p.oldFeatured == row.2, "oldFeatured for \(row.0)")
     }
 
     @Test(arguments: [",\"ai_featured\":\"yes\"", ",\"ai_featured\":1", ",\"ai_featured\":0", ",\"ai_featured\":null", ",\"ai_featured\":[]", ",\"ai_featured\":{}", ",\"ai_featured\":\"true\""])
-    func aMalformedAfeatIsAbsentAndTheOldFlagDecides(_ bad: String) throws {
-        let withOldFalse = try one(bad + ",\"feat\":false")
-        #expect(!withOldFalse.isFeatured && !withOldFalse.oldFeatured, "\(bad)")
-        let withOldAbsent = try one(bad)
-        #expect(withOldAbsent.isFeatured && withOldAbsent.oldFeatured, "\(bad)")
+    func aMalformedAfeatIsAbsentAndNeverFailsThePlace(_ bad: String) throws {
+        let notFeatured = try one(bad + ",\"rps_featured\":false")
+        #expect(!notFeatured.isFeatured && notFeatured.aiFeatured == nil, "\(bad)")
+        let absent = try one(bad)
+        #expect(absent.isFeatured && absent.aiFeatured == nil, "\(bad)")
     }
 
     // MARK: ai_rating, ai_confidence, ai_review
@@ -91,24 +94,24 @@ struct AIFeaturedFlagTests {
     }
 
     @Test func theNewKeysSurviveAnEncodeDecodeRoundTrip() throws {
-        let p = try one(",\"ai_featured\":true,\"feat\":false,\"ai_rating\":7.25,\"ai_confidence\":0.85,\"ai_review\":true")
+        let p = try one(",\"ai_featured\":true,\"rps_featured\":false,\"ai_rating\":7.25,\"ai_confidence\":0.85,\"ai_review\":true")
         let back = try JSONDecoder().decode(Place.self, from: JSONEncoder().encode(p))
-        #expect(back == p && back.isFeatured && !back.oldFeatured && back.aiRating == 7.25 && back.aiConfidence == 0.85 && back.needsReview)
-        let legacy = try one(",\"feat\":false")
+        #expect(back == p && !back.isFeatured && back.aiFeatured == true && back.aiRating == 7.25 && back.aiConfidence == 0.85 && back.needsReview)
+        let legacy = try one(",\"rps_featured\":false")
         let legacyBack = try JSONDecoder().decode(Place.self, from: JSONEncoder().encode(legacy))
-        #expect(!legacyBack.isFeatured && !legacyBack.oldFeatured)
+        #expect(!legacyBack.isFeatured)
     }
 
     // MARK: Everything that depends on featured follows the new flag
 
-    /// n1 ai_featured true (old false), n2 ai_featured false (old true), n3 legacy (no ai_featured, old feat false), n4 legacy featured.
+    /// n1 rps_featured true although ai_featured is false, n2 not rps_featured although ai_featured is true, n3 not rps_featured, n4 no keys (featured), n5 rps_featured true.
     private func catalog() throws -> Catalog {
         try TestFixtures.catalog(places: [
-            Self.place("n1", name: "Zed New", codes: ["US"], pop: 10, extra: ",\"ai_featured\":true,\"feat\":false"),
-            Self.place("n2", name: "Zed Old", codes: ["US"], pop: 99, extra: ",\"ai_featured\":false"),
-            Self.place("n3", name: "Zed Legacy Off", codes: ["US"], pop: 80, extra: ",\"feat\":false"),
+            Self.place("n1", name: "Zed New", codes: ["US"], pop: 10, extra: ",\"rps_featured\":true,\"ai_featured\":false"),
+            Self.place("n2", name: "Zed Old", codes: ["US"], pop: 99, extra: ",\"rps_featured\":false,\"ai_featured\":true"),
+            Self.place("n3", name: "Zed Legacy Off", codes: ["US"], pop: 80, extra: ",\"rps_featured\":false"),
             Self.place("n4", name: "Zed Legacy On", codes: ["FR"], pop: 20),
-            Self.place("n5", name: "Zed Park", codes: ["US"], kind: "national", subtype: "national_park", pop: 5, extra: ",\"ai_featured\":true"),
+            Self.place("n5", name: "Zed Park", codes: ["US"], kind: "national", subtype: "national_park", pop: 5, extra: ",\"rps_featured\":true"),
         ])
     }
 
@@ -128,27 +131,28 @@ struct AIFeaturedFlagTests {
         #expect(Set(I.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: ""))) == ["n1", "n2", "n3", "n4", "n5"])
     }
 
-    @Test func suggestionsAndTheRestFollowTheNewFlag() throws {
+    @Test func suggestionsFollowTheNewFlagAndTheRestListsEveryPlace() throws {
         let c = try catalog()
         #expect(I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [])) == ["n4", "n1", "n5"])
         let rest = c.restOfPlaces(in: .global, homeCountry: "US", kind: nil, interests: [], hiddenBase: [], excluding: ["n4"], offset: 0, limit: 10).map(\.id)
-        #expect(rest == ["n1", "n5"], "featured by the new flag only, ordered by popularity: \(rest)")
+        // Owner decisions 2026-12-22/23: "More places" is not limited to the featured places; nothing here is rated, so folded name, then id:
+        // Zed Legacy Off (n3), Zed New (n1), Zed Old (n2), Zed Park (n5); n4 is excluded.
+        #expect(rest == ["n3", "n1", "n2", "n5"], "every listed place, by name: \(rest)")
     }
 
-    @Test func theFeaturedFlagStillRanksAheadOfPopularityInSearch() throws {
+    @Test func theFeaturedFlagDoesNotRankInSearchAnyMore() throws {
         let c = try catalog()
         let r = I.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "Zed"))
-        #expect(Array(r.prefix(3)) == ["n4", "n1", "n5"], "featured (new flag) first, then popularity: \(r)")
-        #expect(Array(r.suffix(2)) == ["n2", "n3"], "non-featured by popularity: \(r)")
+        #expect(r == ["n3", "n4", "n1", "n2", "n5"], "all one tier, nothing rated: folded name (legacy off, legacy on, new, old, park): \(r)")
     }
 
-    @Test func progressTotalsUseTheNewFlagAndVisitsToNonFeaturedPlacesStillCount() throws {
+    @Test func progressTotalsUseTheNewFlagAndVisitsToNonFeaturedPlacesJoinBothSides() throws {
         let c = try catalog()
         let none = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US")
         #expect(none.total == 3, "n1, n4, n5 are featured")
         let v = [A.visit("n1", day: 1), A.visit("n2", day: 2), A.visit("n3", day: 3)]
         let s = Progress.summary(catalog: c, visits: v, scope: .global, homeCountry: "US")
-        #expect(s.visited == 1 && s.total == 3 && s.extraVisited == 2, "n2 and n3 are extra visits, never dropped")
+        #expect(s.visited == 3 && s.total == 5 && s.extraVisited == 0, "n2 and n3 join the numerator and the denominator, never dropped")
         // The Journey and the awards still see all three visits.
         #expect(Set(ActivityJournal.build(visits: v, catalog: c, homeCountry: "US").map(\.id)).isSuperset(of: ["visited:n1", "visited:n2", "visited:n3"]))
         let places = try A.series(Awards.compute(visits: v, catalog: c, homeCountry: "US"), .places)
@@ -188,11 +192,10 @@ struct AIFeaturedFlagTests {
     @Test func theRealCatalogCountsMatchThePreset() throws {
         let c = try CatalogDataTests.load()
         let live = c.places.filter { !$0.retired }
-        let featured = live.filter { $0.isFeatured }.count
+        let featured = live.filter { $0.aiIsFeatured }.count
         #expect((9_030...9_580).contains(featured), "ai_featured true: \(featured)")   // measured 9,303 after audit phase 3 (8,871 after phase 2; 8,364 after phase 1). Owner 2026-12-22: no limits, all good places are in Explore; the old 7,000..8,000 bound is lifted.
         let review = live.filter { $0.needsReview }.count
         #expect((3_900...4_150).contains(review), "needs review: \(review)")      // measured 4,019
-        #expect((9_690...9_730).contains(live.filter { $0.oldFeatured }.count), "old feat count: \(live.filter { $0.oldFeatured }.count)")   // measured 9,709 after audit phase 3 (9,385 after phase 1; places without a feat key count as old-featured)
     }
 
     /// Owner decision 2026-12-15: every place with named art (Art/places/wd_Q<id>.png) is featured. A named-art place that the score
@@ -231,10 +234,10 @@ struct AIFeaturedFlagTests {
         #expect(exceptions == ["wd:Q134279"], "art_not_featured.json must list exactly Luhansk: \(exceptions.sorted())")
         for id in exceptions {
             #expect(named.contains(id), "exception \(id) has no named art")
-            #expect(c.place(id: id) != nil && c.place(id: id)?.isFeatured == false, "exception \(id) must exist and not be featured")
+            #expect(c.place(id: id) != nil && c.place(id: id)?.aiIsFeatured == false, "exception \(id) must exist and not be featured")
             #expect((o[id]?["feat"] as? Bool) != true, "exception \(id) must have no feat:true override")
         }
-        let notFeatured = named.subtracting(exceptions).filter { c.place(id: $0)?.isFeatured != true }.sorted()
+        let notFeatured = named.subtracting(exceptions).filter { c.place(id: $0)?.aiIsFeatured != true }.sorted()
         #expect(notFeatured.isEmpty, "named-art places not featured: \(notFeatured.prefix(5)) (\(notFeatured.count))")
 
         // 2. The ones the score leaves out are overridden to featured.
@@ -253,7 +256,7 @@ struct AIFeaturedFlagTests {
         #expect(stray.isEmpty, "overrides that are neither named art, a forced include nor an editorial audit entry: \(stray.prefix(5))")
         for id in Self.ownerForcedIncludes {
             #expect((o[id]?["feat"] as? Bool) == true, "forced include \(id) has no feat:true override")
-            #expect(c.place(id: id)?.isFeatured == true, "forced include \(id) is not a featured catalog place")
+            #expect(c.place(id: id)?.aiIsFeatured == true, "forced include \(id) is not a featured catalog place")
         }
 
         // 4. The expected count follows from the data.
@@ -288,20 +291,20 @@ struct AIFeaturedFlagTests {
             }
             if Self.scoredNotFeatured.contains(id) {   // blog canyons scored by the model, not featured on merit
                 if p.retired || p.name != item.name || p.kind != .landmark || p.subtype != "landmark" || !p.interests.isEmpty || p.opinions == PlaceOpinions() {
-                    bad.append("\(id) \(p.name): expected a plain scored landmark; kind \(p.kind) subtype \(p.subtype) interests \(p.interests) featured \(p.isFeatured)")
+                    bad.append("\(id) \(p.name): expected a plain scored landmark; kind \(p.kind) subtype \(p.subtype) interests \(p.interests) featured \(p.aiIsFeatured)")
                 }
                 continue
             }
             let expectedSubtype = Self.fourLandmarks.first { $0.id == id }?.subtypes ?? ["landmark"]   // Chichen Itza, Persepolis, Teotihuacan are archaeological sites
-            if p.retired || p.kind != .landmark || !expectedSubtype.contains(p.subtype) || !p.interests.isEmpty || !p.isFeatured || p.opinions == PlaceOpinions() {
-                bad.append("\(id) \(p.name): kind \(p.kind) subtype \(p.subtype) interests \(p.interests) featured \(p.isFeatured)")
+            if p.retired || p.kind != .landmark || !expectedSubtype.contains(p.subtype) || !p.interests.isEmpty || !p.aiIsFeatured || p.opinions == PlaceOpinions() {
+                bad.append("\(id) \(p.name): kind \(p.kind) subtype \(p.subtype) interests \(p.interests) featured \(p.aiIsFeatured)")
             }
         }
         #expect(bad.isEmpty, "\(bad.count) owner landmarks off: \(bad.prefix(3))")
         let redSquare = try #require(c.place(id: "wd:Q41116"))
-        #expect(redSquare.countryCodes == ["RU"] && redSquare.isFeatured && (redSquare.aiRating ?? 0) > 9, "Red Square: RU only, featured on merit (9.52)")
+        #expect(redSquare.countryCodes == ["RU"] && redSquare.aiIsFeatured && (redSquare.aiRating ?? 0) > 9, "Red Square: RU only, featured on merit (9.52)")
         for id in ["wd:Q11259", "wd:Q160409", "wd:Q11277"] {
-            #expect(c.place(id: id)?.isFeatured == true, "\(id) is featured by score")
+            #expect(c.place(id: id)?.aiIsFeatured == true, "\(id) is featured by score")
             #expect(o[id] != nil, "\(id) stays an owner override")
         }
     }
@@ -327,7 +330,7 @@ struct AIFeaturedFlagTests {
             let p = try #require(c.place(id: id), "\(name) \(id) missing")
             #expect(!p.retired && p.kind == .landmark && subtypes.contains(p.subtype) && p.interests.isEmpty, "\(name): expected one of \(subtypes.sorted()); kind \(p.kind) subtype \(p.subtype) interests \(p.interests)")
             #expect(p.countryCodes.contains(country), "\(name): countries \(p.countryCodes), expected \(country)")
-            #expect(p.isFeatured, "\(name) is featured (ai_featured, or a feat:true override)")
+            #expect(p.aiIsFeatured, "\(name) is featured (ai_featured, or a feat:true override)")
             #expect(p.opinions != PlaceOpinions() && p.opinions.claude != nil, "\(name) has an opinion")
         }
         #expect(c.places.allSatisfy { $0.opinions != PlaceOpinions() }, "every place has ai")
@@ -343,14 +346,6 @@ struct AIFeaturedFlagTests {
         #expect(c.place(id: "wd:Q168548")?.name == "Palm forest of Vai", "Vai keeps its capital")
     }
 
-    @Test func tokyoAndAlKhaznehAreNewlyFeaturedAndWereNotOld() throws {
-        let c = try CatalogDataTests.load()
-        for (id, name) in [("wd:Q7473516", "Tokyo"), ("wd:Q1259626", "Al Khazneh")] {
-            let p = try #require(c.place(id: id), "\(name) missing")
-            #expect(p.isFeatured && !p.oldFeatured, "\(name): ai_featured \(p.isFeatured), old \(p.oldFeatured)")
-        }
-    }
-
     /// Owner rule (reversed): Russian places are scored like every other place. No manual rule excludes them: the share of
     /// featured places among RU places is of the same order as elsewhere, and at least 150 of them are featured.
     @Test func russianPlacesAreScoredOnMeritLikeTheRest() throws {
@@ -358,7 +353,7 @@ struct AIFeaturedFlagTests {
         let russian = c.places.filter { !$0.retired && $0.countryCodes.contains("RU") }
         try #require((450...480).contains(russian.count), "places listing RU: \(russian.count)")   // measured 462 after audit phase 2 (428 before)
         try #require(russian.contains { $0.countryCodes.count > 1 }, "no multi-country RU place found (10 expected)")
-        let featured = russian.filter(\.isFeatured)
+        let featured = russian.filter(\.aiIsFeatured)
         #expect((180...230).contains(featured.count), "featured Russian places: \(featured.count)")   // measured 202 after audit phase 1 (174 before)
         // Merit, not a rule: every RU place has a rating, and the featured ones rate at least as high as the non-featured ones (a
         // manual override aside), so no place is held back by its country.
@@ -366,10 +361,8 @@ struct AIFeaturedFlagTests {
         let skip = Set(try overrides().keys)
         let lowestFeatured = featured.filter { !skip.contains($0.id) }.compactMap(\.aiRating).min() ?? 0
         #expect(lowestFeatured > 4, "the featured floor of RU places (no override): \(lowestFeatured)")   // measured 4.9, so the check below has teeth
-        let held = russian.filter { !$0.isFeatured && ($0.aiRating ?? 0) > lowestFeatured + 0.5 }
+        let held = russian.filter { !$0.aiIsFeatured && ($0.aiRating ?? 0) > lowestFeatured + 0.5 }
         #expect(held.isEmpty, "RU places rated well above the featured floor but not featured: \(held.prefix(5).map(\.name))")
-        // Of the 174 featured, 89 were not featured by the old flag: the AI flag now adds Russian places the old one missed.
-        #expect(featured.filter { !$0.oldFeatured }.count >= 60, "RU places newly featured: \(featured.filter { !$0.oldFeatured }.count)")   // measured 89
     }
 
     @Test(arguments: [("wd:Q5484", "Caspian Sea"), ("wd:Q5595", "Curonian Spit"), ("wd:Q19253", "Lake Peipus"), ("wd:Q81150", "Uvs Lake"),
@@ -378,7 +371,7 @@ struct AIFeaturedFlagTests {
     func namedRussianPlacesAreAIFeaturedOnMerit(_ row: (String, String)) throws {
         let p = try #require(try CatalogDataTests.load().place(id: row.0), "\(row.1) missing")
         // Measured: all nine are featured (the nine rows were the ones the old Russia exclusion held back).
-        #expect(p.countryCodes.contains("RU") && p.isFeatured, "\(row.1): countries \(p.countryCodes), featured \(p.isFeatured)")
+        #expect(p.countryCodes.contains("RU") && p.aiIsFeatured, "\(row.1): countries \(p.countryCodes), featured \(p.aiIsFeatured)")
     }
 
     // MARK: Overrides and the preview source
@@ -398,13 +391,13 @@ struct AIFeaturedFlagTests {
         let c = try CatalogDataTests.load()
         let values = Set(o.values.compactMap { $0["feat"] as? Bool })
         #expect(values == [true, false], "override feat values: \(values) (feat:true named art and editorial promotes, feat:false editorial demotes: each must win)")
-        let wrongTrue = o.filter { ($0.value["feat"] as? Bool) == true }.keys.filter { c.place(id: $0)?.isFeatured != true }
+        let wrongTrue = o.filter { ($0.value["feat"] as? Bool) == true }.keys.filter { c.place(id: $0)?.aiIsFeatured != true }
         #expect(wrongTrue.isEmpty, "feat:true overrides that are not ai_featured: \(wrongTrue.sorted())")
-        let wrongFalse = o.filter { ($0.value["feat"] as? Bool) == false }.keys.filter { c.place(id: $0)?.isFeatured != false }
+        let wrongFalse = o.filter { ($0.value["feat"] as? Bool) == false }.keys.filter { c.place(id: $0)?.aiIsFeatured != false }
         #expect(wrongFalse.isEmpty, "feat:false overrides that are ai_featured: \(wrongFalse.sorted())")
         // Editorial promotes can sit in Russia (it is scored like any country): a Russian override still wins, true or false.
         let inRussia = o.filter { c.place(id: $0.key)?.countryCodes.contains("RU") == true && $0.value["feat"] is Bool }
-        let russiaWrong = inRussia.filter { c.place(id: $0.key)?.isFeatured != ($0.value["feat"] as? Bool) }.keys.sorted()
+        let russiaWrong = inRussia.filter { c.place(id: $0.key)?.aiIsFeatured != ($0.value["feat"] as? Bool) }.keys.sorted()
         #expect(russiaWrong.isEmpty, "overrides inside Russia that do not win: \(russiaWrong)")
     }
 
@@ -426,7 +419,7 @@ struct AIFeaturedFlagTests {
         for id in retiredOverrides {
             let p = c.place(id: id)
             #expect(p?.retired == true, "\(id) is retired by an override")
-            #expect(p?.isFeatured != true, "\(id) is retired and not featured")
+            #expect(p?.aiIsFeatured != true, "\(id) is retired and not featured")
         }
         let live = c.places.filter { !$0.retired }
         #expect(live.allSatisfy { !retiredOverrides.contains($0.id) }, "no retired place is live")
@@ -465,7 +458,7 @@ struct AIFeaturedFlagTests {
         #expect(withoutAI.isEmpty, "places without `ai`: \(withoutAI.count), e.g. \(withoutAI.prefix(3).map(\.id))")
         for p in c.places {
             guard let r = preview.places[p.id] else { missing.append(p.id); continue }
-            if !skip.contains(p.id) && p.isFeatured != r.ai_featured { feat.append(p.id) }
+            if !skip.contains(p.id) && p.aiIsFeatured != r.ai_featured { feat.append(p.id) }
             if let v = p.aiRating { if abs(v - r.ai_rating) > 0.0051 { rate.append(p.id) } } else { rate.append(p.id) }
             if let v = p.aiConfidence { if abs(v - r.ai_confidence) > 0.0051 { conf.append(p.id) } } else { conf.append(p.id) }
             if p.needsReview != r.needs_review { review.append(p.id) }
@@ -480,7 +473,7 @@ struct AIFeaturedFlagTests {
         let demoted = Set(try overrides().filter { ($0.value["feat"] as? Bool) == false }.keys)
         let scoreOnly = preview.places.filter { $0.value.score_featured && !$0.value.ai_featured }.keys.filter { !demoted.contains($0) }.sorted()
         #expect(scoreOnly.isEmpty, "score_featured but not ai_featured, and not demoted by an override: \(scoreOnly.prefix(3)) (\(scoreOnly.count))")
-        #expect(demoted.allSatisfy { c.place(id: $0)?.isFeatured == false }, "every demoted place is not featured in the catalog")
+        #expect(demoted.allSatisfy { c.place(id: $0)?.aiIsFeatured == false }, "every demoted place is not featured in the catalog")
         // The generator reads the live catalog, so the preview holds exactly the catalog's places; the 4 duplicates that were aliased away are in neither.
         #expect(preview.places.count == c.places.count && Set(preview.places.keys) == Set(c.places.map(\.id)), "preview \(preview.places.count) vs catalog \(c.places.count)")
         for id in ["wd:Q23696223", "wd:Q33707919", "wd:Q64617589", "wd:Q65130425"] {

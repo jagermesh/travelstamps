@@ -2,7 +2,7 @@
 """Roampass catalog database (schema 2): build, verify, export.
 
 Stage 1 of support/sqlite-migration-plan.md. Builds ONE SQLite file from
-Roampass/Resources/catalog.json + Roampass/Resources/details.sqlite and proves that
+Roampass/Resources/catalog.json + Roampass/Resources/details.sqlite (+ geo.json, outlines.json, stories.json, stage 8) and proves that
 reading it back gives exactly the same data. Stdlib only. Nothing here touches the
 bundled files; the default output is Scripts/build/roampass.sqlite.
 
@@ -13,16 +13,22 @@ bundled files; the default output is Scripts/build/roampass.sqlite.
 Module helpers for the later script migration: load_places(db) / save_places(db, places).
 """
 import argparse
+import hashlib
 import json
+import math
 import os
 import sqlite3
 import sys
 import unicodedata
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "Roampass", "Resources")
 DEFAULT_CATALOG = os.path.join(RES, "catalog.json")
 DEFAULT_DETAILS = os.path.join(RES, "details.sqlite")
+DEFAULT_GEO = os.path.join(RES, "geo.json")
+DEFAULT_STORIES = os.path.join(RES, "stories.json")
+DEFAULT_OUTLINES = os.path.join(RES, "outlines.json")
 DEFAULT_DB = os.path.join(ROOT, "Scripts", "build", "roampass.sqlite")
 DEFAULT_EXPORT = os.path.join(ROOT, "Scripts", "build", "catalog-export.jsonl")
 
@@ -35,10 +41,15 @@ COLUMNS = [
     ("name", "name", "s"), ("kind", "kind", "s"), ("subtype", "subtype", "s"), ("biome", "biome", "s"),
     ("latitude", "lat", "r"), ("longitude", "lon", "r"), ("pop", "pop", "i"), ("region", "city_region", "s"),
     ("city", "city", "s"),
-    ("feat", "feat", "b"), ("ai_featured", "ai_featured", "b"), ("ai_rating", "ai_rating", "r"),
+    ("ai_featured", "ai_featured", "b"), ("ai_rating", "ai_rating", "r"),
     ("ai_confidence", "ai_confidence", "r"), ("ai_review", "ai_review", "b"), ("retired", "retired", "b"),
     ("umbrella", "umbrella", "b"), ("countryOnly", "country_only", "b"),
 ]
+# The one threshold of the `rps_featured` flag (owner decision 2026-12-23: `rps_progress_threshold` = 7, inclusive): a place is featured
+# when its BEST score over all its rows in table `rps` (any of the four contexts) is >= this value. Mirrored in the Core doc comment of
+# `Place.isFeatured` (Roampass/Core/Place.swift) and in docs/architecture.md. Never change it in one place only.
+RPS_PROGRESS_THRESHOLD = 7.0
+
 # Keys with their own tables / columns, everything else goes to the `extra` JSON text.
 LIST_KEYS = {"id", "countryCodes", "interests"}
 KNOWN_KEYS = LIST_KEYS | {k for k, _, _ in COLUMNS}
@@ -56,7 +67,8 @@ CREATE TABLE places(
   city_region TEXT,                -- JSON key "region" (NULL = absent)
   city TEXT,
   country TEXT,                    -- primary country = countryCodes[0]
-  feat INTEGER, ai_featured INTEGER, ai_rating REAL, ai_confidence REAL, ai_review INTEGER,
+  rps_featured INTEGER NOT NULL DEFAULT 0,  -- 1 = best `rps` score >= RPS_PROGRESS_THRESHOLD (refresh_rps_featured); NOT a catalog.json key
+  ai_featured INTEGER, ai_rating REAL, ai_confidence REAL, ai_review INTEGER,
   retired INTEGER, umbrella INTEGER, country_only INTEGER,
   extra TEXT                       -- JSON object with the rare keys (regions, regionCountries, films, filmYears, ai)
 ) WITHOUT ROWID;
@@ -79,6 +91,15 @@ CREATE TABLE rps(
   PRIMARY KEY (scope, country, grp, score DESC, place_id)
 ) WITHOUT ROWID;
 CREATE TABLE details(place_id TEXT PRIMARY KEY, json TEXT NOT NULL) WITHOUT ROWID;
+CREATE TABLE geo(place_id TEXT PRIMARY KEY, geometry TEXT NOT NULL) WITHOUT ROWID;
+CREATE TABLE stories(
+  place_id TEXT NOT NULL, ord INTEGER NOT NULL, title TEXT NOT NULL, author TEXT, url TEXT NOT NULL, lang TEXT,
+  PRIMARY KEY (place_id, ord)
+) WITHOUT ROWID;
+CREATE TABLE outlines(
+  kind TEXT NOT NULL, country TEXT NOT NULL, name TEXT NOT NULL, ar REAL NOT NULL, p TEXT NOT NULL, tiny INTEGER, c TEXT,
+  PRIMARY KEY (kind, country, name)
+) WITHOUT ROWID;
 """
 PLACE_TABLES = ("places", "place_country", "place_interest")
 
@@ -95,6 +116,14 @@ def fold(s):
 
 def _json(obj):
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def refresh_rps_featured(conn):
+    """Recompute `places.rps_featured` from the `rps` table: 1 iff the place's best score over all its rows is >= RPS_PROGRESS_THRESHOLD
+    (inclusive), else 0 (a place with no rows is 0). Called whenever the places or the ratings change: build, save_places, rps_import."""
+    conn.execute(
+        "UPDATE places SET rps_featured = CASE WHEN id IN "
+        "(SELECT place_id FROM rps GROUP BY place_id HAVING MAX(score) >= ?) THEN 1 ELSE 0 END", (RPS_PROGRESS_THRESHOLD,))
 
 
 def _to_sql(value, kind):
@@ -181,6 +210,7 @@ def save_places(db_path, places):
         for t in PLACE_TABLES:
             conn.execute(f"DELETE FROM {t}")
         _insert_places(conn, places)
+        refresh_rps_featured(conn)
         conn.execute("INSERT OR REPLACE INTO meta VALUES('places', ?)", (str(len(places)),))
         conn.execute("COMMIT")
     except BaseException:
@@ -190,11 +220,176 @@ def save_places(db_path, places):
         conn.close()
 
 
+# ---------------------------------------------------------------- geo / stories / outlines (stage 8)
+
+class DataError(Exception):
+    """A row the Swift readers (GeoBoundaries / StoryIndex / OutlineGeometry) would skip or reject: the build fails instead."""
+
+
+MAX_STORIES_PER_PLACE = 5  # StoryIndex.maxPerPlace
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _load_json(path, what):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        raise DataError(f"{what}: cannot read {path}: {e}")
+
+
+def _polygon_ok(poly):
+    if not isinstance(poly, list) or not poly:
+        return False
+    for ring in poly:
+        if not isinstance(ring, list) or len(ring) < 3:
+            return False
+        for pt in ring:
+            if not (isinstance(pt, list) and len(pt) >= 2 and _num(pt[0]) and _num(pt[1])):
+                return False
+    return True
+
+
+def geo_rows(path):
+    """[(place_id, geometry JSON text)] of every feature of geo.json, in place id order."""
+    root = _load_json(path, "geo")
+    features = root.get("features") if isinstance(root, dict) else None
+    if not isinstance(features, list):
+        raise DataError(f"geo: {path} has no features list")
+    out = {}
+    for i, f in enumerate(features):
+        fid = f.get("id") if isinstance(f, dict) else None
+        if not isinstance(fid, str) or not fid:
+            raise DataError(f"geo: feature {i} has no string id")
+        if fid in out:
+            raise DataError(f"geo: duplicate id {fid}")
+        g = f.get("geometry")
+        ok = isinstance(g, dict) and g.get("type") in ("Polygon", "MultiPolygon") and isinstance(g.get("coordinates"), list)
+        if ok and g["type"] == "Polygon":
+            ok = _polygon_ok(g["coordinates"])
+        elif ok:
+            ok = bool(g["coordinates"]) and all(_polygon_ok(p) for p in g["coordinates"])
+        if not ok:
+            raise DataError(f"geo: {fid} has no valid Polygon / MultiPolygon geometry")
+        out[fid] = _json({"type": g["type"], "coordinates": g["coordinates"]})
+    return sorted(out.items())
+
+
+def _story_url_ok(url):
+    if any(c.isspace() or ord(c) < 32 for c in url):
+        return False
+    try:
+        parts = urllib.parse.urlsplit(url)
+        host = parts.hostname
+    except ValueError:
+        return False
+    return parts.scheme.lower() == "https" and bool(host) and bool(urllib.parse.unquote(host).strip())
+
+
+def story_rows(path):
+    """[(place_id, ord, title, author, url, lang)] of every entry of stories.json (values as written in the file)."""
+    root = _load_json(path, "stories")
+    places = root.get("stories") if isinstance(root, dict) else None
+    if not isinstance(root, dict) or root.get("version") != 1 or isinstance(root.get("version"), bool) or not isinstance(places, dict):
+        raise DataError(f"stories: {path} is not version 1 with a stories object")
+    rows = []
+    for pid in sorted(places):
+        entries = places[pid]
+        if not isinstance(entries, list) or not entries:
+            raise DataError(f"stories: {pid} has no list of entries")
+        if len(entries) > MAX_STORIES_PER_PLACE:
+            raise DataError(f"stories: {pid} has {len(entries)} stories, at most {MAX_STORIES_PER_PLACE}")
+        seen = set()
+        for i, e in enumerate(entries):
+            if not isinstance(e, dict):
+                raise DataError(f"stories: {pid} entry {i} is not an object")
+            title, url = e.get("title"), e.get("url")
+            if not isinstance(title, str) or not title.strip():
+                raise DataError(f"stories: {pid} entry {i} has no title")
+            if not isinstance(url, str) or not _story_url_ok(url.strip()):
+                raise DataError(f"stories: {pid} entry {i} has no valid https url")
+            if url.strip() in seen:
+                raise DataError(f"stories: {pid} lists {url.strip()} twice")
+            seen.add(url.strip())
+            for k in ("author", "lang"):
+                if k in e and not isinstance(e[k], str):
+                    raise DataError(f"stories: {pid} entry {i}: {k} is not a string")
+            rows.append((pid, i, title, e.get("author"), url, e.get("lang")))
+    return rows
+
+
+def _shape_row(label, shape):
+    if not isinstance(shape, dict):
+        raise DataError(f"outlines: {label} is not an object")
+    ar, p, tiny, c = shape.get("ar"), shape.get("p"), shape.get("tiny"), shape.get("c")
+    if not _num(ar):
+        raise DataError(f"outlines: {label} has no numeric ar")
+    ok = isinstance(p, list) and all(
+        isinstance(poly, list) and all(
+            isinstance(ring, list) and all(isinstance(v, int) and not isinstance(v, bool) for v in ring) for ring in poly)
+        for poly in p)
+    if not ok:
+        raise DataError(f"outlines: {label} has a malformed p")
+    if "tiny" in shape and not isinstance(tiny, bool):
+        raise DataError(f"outlines: {label} has a non-boolean tiny")
+    if "c" in shape and not (isinstance(c, list) and len(c) == 2 and all(_num(v) for v in c)):
+        raise DataError(f"outlines: {label} has a malformed c")
+    return (float(ar), _json(p), None if "tiny" not in shape else int(tiny), _json(c) if "c" in shape else None)
+
+
+def outline_rows(path):
+    """([(kind, country, name, ar, p, tiny, c)], {meta key: value}) of outlines.json."""
+    root = _load_json(path, "outlines")
+    if not isinstance(root, dict):
+        raise DataError(f"outlines: {path} is not an object")
+    for k in ("version", "quant"):
+        if not isinstance(root.get(k), int) or isinstance(root.get(k), bool):
+            raise DataError(f"outlines: {k} is not an integer")
+    groups = {k: root.get(k) for k in ("countries", "continents", "subdivisions")}
+    if not all(isinstance(v, dict) for v in groups.values()):
+        raise DataError("outlines: countries, continents and subdivisions must be objects")
+    rows = []
+    for code, shape in groups["countries"].items():
+        rows.append(("country", code, "") + _shape_row(f"country {code}", shape))
+    for name, shape in groups["continents"].items():
+        rows.append(("continent", "", name) + _shape_row(f"continent {name}", shape))
+    for code, regions in groups["subdivisions"].items():
+        if not isinstance(regions, dict):
+            raise DataError(f"outlines: subdivisions of {code} is not an object")
+        for name, shape in regions.items():
+            rows.append(("subdivision", code, name) + _shape_row(f"{code} {name}", shape))
+    rows.sort(key=lambda r: r[:3])
+    return rows, {"outlines_version": str(root["version"]), "outlines_quant": str(root["quant"])}
+
+
 # ---------------------------------------------------------------- build
 
-def build(catalog_path, details_path, out_path):
+# meta key -> which input file it fingerprints (content SHA-256 of the file as it was built in; catalog_io compares it instead of mtimes).
+SOURCE_HASH_KEYS = ("catalog_sha256", "details_sha256", "geo_sha256", "stories_sha256", "outlines_sha256")
+
+
+def file_sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def _source_hashes(catalog_path, details_path, geo_path, stories_path, outlines_path):
+    return dict(zip(SOURCE_HASH_KEYS, (file_sha256(p) for p in (catalog_path, details_path, geo_path, stories_path, outlines_path))))
+
+
+def build(catalog_path, details_path, out_path, geo_path=DEFAULT_GEO, stories_path=DEFAULT_STORIES, outlines_path=DEFAULT_OUTLINES):
     with open(catalog_path, encoding="utf-8") as f:
         cat = json.load(f)
+    # Validate the three data files first: a bad one fails the build before anything is written (DataError).
+    geo = geo_rows(geo_path)
+    stories = story_rows(stories_path)
+    outlines, outline_meta = outline_rows(outlines_path)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     for suffix in ("", "-journal", "-wal", "-shm"):
         if os.path.exists(out_path + suffix):
@@ -211,6 +406,8 @@ def build(catalog_path, details_path, out_path):
         "built": cat["generatedAt"],
         "counts": _json(cat["counts"]),
         "places": str(len(cat["places"])),
+        **outline_meta,
+        **_source_hashes(catalog_path, details_path, geo_path, stories_path, outlines_path),
     }
     conn.executemany("INSERT INTO meta VALUES(?,?)", sorted(meta.items()))
     _insert_places(conn, cat["places"])
@@ -221,6 +418,10 @@ def build(catalog_path, details_path, out_path):
     src = sqlite3.connect(f"file:{details_path}?mode=ro", uri=True)
     conn.executemany("INSERT INTO details VALUES(?,?)", src.execute("SELECT id, json FROM details ORDER BY id"))
     src.close()
+    conn.executemany("INSERT INTO geo VALUES(?,?)", geo)
+    conn.executemany("INSERT INTO stories VALUES(?,?,?,?,?,?)", stories)
+    conn.executemany("INSERT INTO outlines VALUES(?,?,?,?,?,?,?)", outlines)
+    refresh_rps_featured(conn)
     conn.execute("COMMIT")
     conn.execute("VACUUM")
     conn.close()
@@ -233,7 +434,7 @@ def _canon(obj):
     return json.dumps(obj, ensure_ascii=False, sort_keys=True)
 
 
-def verify(catalog_path, details_path, db_path):
+def verify(catalog_path, details_path, db_path, geo_path=DEFAULT_GEO, stories_path=DEFAULT_STORIES, outlines_path=DEFAULT_OUTLINES):
     """Return a list of difference messages (empty = identical)."""
     errs = []
     with open(catalog_path, encoding="utf-8") as f:
@@ -250,6 +451,10 @@ def verify(catalog_path, details_path, db_path):
         errs.append(f"meta.built = {meta.get('built')!r}, catalog generatedAt {cat['generatedAt']!r}")
     if json.loads(meta.get("counts", "null")) != cat["counts"]:
         errs.append("meta.counts differ from catalog counts")
+
+    for k, v in _source_hashes(catalog_path, details_path, geo_path, stories_path, outlines_path).items():
+        if meta.get(k) != v:
+            errs.append(f"meta.{k} = {meta.get(k)!r}, the input file has {v!r}")
 
     # Places: same ids in the same order, every field equal.
     want, got = cat["places"], _read_places(conn)
@@ -289,13 +494,56 @@ def verify(catalog_path, details_path, db_path):
     bad = [i for i in want_d if i in got_d and want_d[i] != got_d[i]]
     if bad:
         errs.append(f"details json differs for {len(bad)} ids, first {bad[:5]}")
+    # Retired places carry no details record; every non-retired place that has one is in the table (expected count derived from the files).
+    retired_ids = {p["id"] for p in want if p.get("retired")}
+    live_ids = {p["id"] for p in want} - retired_ids
+    with_record = len(live_ids & want_d.keys())
+    retired_with_record = sorted(retired_ids & got_d.keys())
+    if retired_with_record:
+        errs.append(f"{len(retired_with_record)} retired places have a details record, first {retired_with_record[:5]}")
+    if len(got_d) != with_record:
+        errs.append(f"details count {len(got_d)} (expected {with_record}: non-retired places with a record in details.sqlite)")
 
-    # Expected counts from the task.
-    n = {t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
-         for t in ("places", "countries", "aliases", "details", "rps")}
-    for t, expect in (("places", 22634), ("countries", 216), ("aliases", 59), ("details", 22513)):
+    # geo, stories, outlines: the rows are exactly the three JSON files (and nothing the readers would skip).
+    # Expected counts come from the files themselves, so a legitimate data edit needs no code edit.
+    try:
+        outline_want, outline_want_meta = outline_rows(outlines_path)
+        story_want = story_rows(stories_path)
+        for name, want_rows, sql in (
+                ("geo", geo_rows(geo_path), "SELECT place_id, geometry FROM geo ORDER BY place_id"),
+                ("stories", story_want, "SELECT place_id, ord, title, author, url, lang FROM stories ORDER BY place_id, ord"),
+                ("outlines", outline_want, "SELECT kind, country, name, ar, p, tiny, c FROM outlines ORDER BY kind, country, name")):
+            got_rows = [tuple(r) for r in conn.execute(sql)]
+            if len(got_rows) != len(want_rows):
+                errs.append(f"{name} count {len(got_rows)} (the file has {len(want_rows)})")
+            if got_rows != want_rows:
+                errs.append(f"{name} rows differ from the JSON file")
+        for k, v in outline_want_meta.items():
+            if meta.get(k) != v:
+                errs.append(f"meta.{k} = {meta.get(k)!r}, outlines.json has {v!r}")
+        want_kinds = {}
+        for r in outline_want:
+            want_kinds[r[0]] = want_kinds.get(r[0], 0) + 1
+        by_kind = dict(conn.execute("SELECT kind, count(*) FROM outlines GROUP BY kind"))
+        if by_kind != want_kinds:
+            errs.append(f"outlines per kind {by_kind} (the file has {want_kinds})")
+        n_story_places = conn.execute("SELECT count(DISTINCT place_id) FROM stories").fetchone()[0]
+        if n_story_places != len({r[0] for r in story_want}):
+            errs.append(f"stories cover {n_story_places} places (the file covers {len({r[0] for r in story_want})})")
+    except (DataError, sqlite3.Error) as e:
+        errs.append(f"geo / stories / outlines: {e}")
+
+    # Counts of the catalog tables against the catalog file.
+    n = {t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in ("places", "countries", "aliases")}
+    for t, expect in (("places", len(cat["places"])), ("countries", len(cat["countries"])), ("aliases", len(cat["aliases"]))):
         if n[t] != expect:
-            errs.append(f"{t} count {n[t]} (expected {expect})")
+            errs.append(f"{t} count {n[t]} (catalog.json has {expect})")
+    # rps_featured is derived: exactly the places whose best rps score reaches the threshold (independent query, not the build's UPDATE).
+    best = dict(conn.execute("SELECT place_id, MAX(score) FROM rps GROUP BY place_id"))
+    bad_flag = [i for i, f in conn.execute("SELECT id, rps_featured FROM places")
+                if f not in (0, 1) or (f == 1) != (best.get(i, -1.0) >= RPS_PROGRESS_THRESHOLD)]
+    if bad_flag:
+        errs.append(f"rps_featured disagrees with the best rps score >= {RPS_PROGRESS_THRESHOLD} for {len(bad_flag)} places, first {bad_flag[:5]}")
     # rps accepts any count (Scripts/rps_import.py fills it) but every row must be well-formed.
     bad_ref = conn.execute(
         "SELECT count(*) FROM rps r LEFT JOIN places p ON p.id = r.place_id WHERE p.id IS NULL").fetchone()[0]
@@ -345,22 +593,30 @@ def main(argv=None):
     v.add_argument("--catalog", default=DEFAULT_CATALOG)
     v.add_argument("--details", default=DEFAULT_DETAILS)
     v.add_argument("--db", default=DEFAULT_DB)
+    for sp in (b, v):
+        sp.add_argument("--geo", default=DEFAULT_GEO)
+        sp.add_argument("--stories", default=DEFAULT_STORIES)
+        sp.add_argument("--outlines", default=DEFAULT_OUTLINES)
     e = sub.add_parser("export", help="deterministic text export for review diffs")
     e.add_argument("--db", default=DEFAULT_DB)
     e.add_argument("out", nargs="?", default=DEFAULT_EXPORT)
     a = ap.parse_args(argv)
 
     if a.cmd == "build":
-        build(a.catalog, a.details, a.out)
+        try:
+            build(a.catalog, a.details, a.out, a.geo, a.stories, a.outlines)
+        except DataError as err:
+            print(f"build FAILED: {err}")
+            return 1
         print(f"built {a.out} ({os.path.getsize(a.out):,} bytes)")
     elif a.cmd == "verify":
-        errs = verify(a.catalog, a.details, a.db)
+        errs = verify(a.catalog, a.details, a.db, a.geo, a.stories, a.outlines)
         if errs:
             print(f"verify FAILED, {len(errs)} difference(s):")
             for m in errs:
                 print("  -", m)
             return 1
-        print("verify OK: database equals catalog.json + details.sqlite")
+        print("verify OK: database equals catalog.json + details.sqlite + geo.json + stories.json + outlines.json")
     else:
         export(a.db, a.out)
         print(f"exported to {a.out}")

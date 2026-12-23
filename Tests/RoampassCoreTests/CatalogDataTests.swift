@@ -11,10 +11,19 @@ struct CatalogDataTests {
         .deletingLastPathComponent()  // package root
         .appendingPathComponent("Roampass/Resources/catalog.json")
 
-    static func load() throws -> Catalog {
+    /// catalog.json decoded as is: it has no `rps_featured`, so every place counts as featured (JSON default).
+    static func loadRaw() throws -> Catalog {
         let data = try Data(contentsOf: fileURL)
         return try Catalog.decode(from: data)
     }
+
+    private static let aiView = Result { try loadRaw().aiFeaturedView }
+
+    /// catalog.json as the AI opinion flag saw it: a place is featured exactly when `ai_featured` is true (owner decision 2026-12-23:
+    /// the app's featured status is the per-place `rps_featured` of roampass.sqlite; nothing uses `ai_featured` any more). The many
+    /// data tests that read the JSON catalog keep their meaning through this view; they check classification and AI data, and the real
+    /// featured status is tested on the database (RpsFeatured*Tests, FeaturedRpsDataTests).
+    static func load() throws -> Catalog { try aiView.get() }
 
     @Test func fileExistsAndIsUnder12MB() throws {
         let attrs = try FileManager.default.attributesOfItem(atPath: Self.fileURL.path)

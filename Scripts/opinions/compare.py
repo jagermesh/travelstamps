@@ -9,11 +9,13 @@ Scripts/overrides.json (named-art overrides) read-only.
 Fields: f (featured 0/1), rg (global), rgc (global within category), rc (country), rcc (country within category),
 conf (1-3). v2 ratings: globalRating~rg, categoryRating~rgc, countryRating~rc; rcc has no v2 counterpart.
 """
-import argparse, json, os, sys, math
+import argparse, json, os, sqlite3, sys, math
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # Scripts/ for catalog_io
+import catalog_io
 
 
 def ranks(xs):
@@ -74,13 +76,22 @@ def main():
     ap.add_argument("--out", default=HERE)
     a = ap.parse_args()
 
-    cat = json.load(open(os.path.join(ROOT, "Roampass", "Resources", "catalog.json")))
+    cat = catalog_io.load_catalog()
     names = {c["countryCode"]: c["name"] for c in cat["countries"]}
+    # The app's featured flag: places.rps_featured of the built database (0 for every place when the database is missing).
+    rpsf = {}
+    db = os.path.join(ROOT, "Roampass", "Resources", "roampass.sqlite")
+    if os.path.exists(db):
+        c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        try:
+            rpsf = {i: int(f) for i, f in c.execute("SELECT id, rps_featured FROM places")}
+        finally:
+            c.close()
     info = {}
     for p in cat["places"]:
         code = (p.get("countryCodes") or [""])[0]
         info[p["id"]] = {"name": p["name"], "country": names.get(code, code or "Unknown"), "subtype": p["subtype"],
-                         "feat": 0 if p.get("feat") is False else 1}
+                         "rpsf": rpsf.get(p["id"], 0)}
     art = set()
     ov = os.path.join(ROOT, "Scripts", "overrides.json")
     if os.path.exists(ov):
@@ -150,19 +161,19 @@ def main():
 
     # vs catalog
     md += ["", "## Agreement with our current data", "",
-           "Catalog feat: a place is featured unless `feat` is false. 'Art' = the named-art overrides in Scripts/overrides.json.",
+           "rps_featured: the app's flag (`places.rps_featured` of roampass.sqlite). 'Art' = the named-art overrides in Scripts/overrides.json.",
            "Spearman of each rating against the v2 ratings (rg~globalRating, rgc~categoryRating, rc~countryRating; rcc has no v2 counterpart).", ""]
     for m in names_m:
         P = M[m]["places"]
         cm = Counter()
         for k, v in P.items():
             if k in info:
-                cm[(v["f"], info[k]["feat"])] += 1
+                cm[(v["f"], info[k]["rpsf"])] += 1
         n = sum(cm.values())
         agree = cm[(1, 1)] + cm[(0, 0)]
         ids = [k for k in P if k in info]
         ent = {"compared": n, "agreementPct": pct(agree, n),
-               "kappa": r(kappa([P[k]["f"] for k in ids], [info[k]["feat"] for k in ids])),
+               "kappa": r(kappa([P[k]["f"] for k in ids], [info[k]["rpsf"] for k in ids])),
                "confusion": {f"opinion{o}_feat{c}": cm[(o, c)] for o in (0, 1) for c in (0, 1)}}
         artids = [k for k in ids if k in art]
         ent["art"] = {"count": len(artids), "opinionYes": sum(P[k]["f"] for k in artids)}
@@ -173,7 +184,7 @@ def main():
                 ent["spearmanVsV2"][fld] = {"v2": v2, "n": len(both), "spearman": r(spearman([P[k][fld] for k in both], [rat[k][v2] for k in both]))}
         res["vsCatalog"][m] = ent
         md += [f"### {m}", "", f"Compared: {n}; agreement on f {f_(ent['agreementPct'])}%; Cohen kappa {f_(ent['kappa'])}", "",
-               "| | catalog feat=1 | catalog feat=0 |", "|---|---|---|",
+               "| | rps_featured=1 | rps_featured=0 |", "|---|---|---|",
                f"| opinion f=1 | {cm[(1,1)]} | {cm[(1,0)]} |", f"| opinion f=0 | {cm[(0,1)]} | {cm[(0,0)]} |", ""]
         md.append(f"Named-art overrides among this model's places: {len(artids)}; opinion says yes for {ent['art']['opinionYes']}.")
         if rat:
@@ -191,14 +202,14 @@ def main():
     dis = []
     for k in allids:
         ops = {m: M[m]["places"][k] for m in names_m if k in M[m]["places"]}
-        votes = [o["f"] for o in ops.values()] + [info[k]["feat"]]
+        votes = [o["f"] for o in ops.values()] + [info[k]["rpsf"]]
         ones = sum(votes)
         minority = min(ones, len(votes) - ones)
         rgs = [o["rg"] for o in ops.values()]
         v2g = rat.get(k, {}).get("globalRating")
         spread = max(rgs) - min(rgs)
         vs2 = (sum(abs(x - v2g) for x in rgs) / len(rgs)) if v2g is not None else 0.0
-        cf = info[k]["feat"]
+        cf = info[k]["rpsf"]
         fdis = 0.0
         for o in ops.values():
             if o["f"] == 1 and cf == 0:
@@ -212,13 +223,13 @@ def main():
     dis.sort(key=lambda t: (t[0], t[1], t[2]))
     top = dis[:60]
     res["disputed"] = [{"id": k, "name": info[k]["name"], "country": info[k]["country"], "subtype": info[k]["subtype"],
-                        "catalogFeat": info[k]["feat"], "art": k in art, "v2GlobalRating": v2g, "opinions": ops} for _, _, k, ops, v2g in top]
+                        "rpsFeatured": info[k]["rpsf"], "art": k in art, "v2GlobalRating": v2g, "opinions": ops} for _, _, k, ops, v2g in top]
     md += ["## 60 most disputed places", "",
            "Order: share of dissenting f votes (models and catalog), then strength = rg spread between models + mean |rg - v2 globalRating| + confidence-weighted f dissent against the catalog.", "",
-           "| id | name | country | subtype | catalog feat | v2 global | " + " | ".join(f"{m} f/rg/conf" for m in names_m) + " |", "|---|---|---|---|---|---|" + "---|" * len(names_m)]
+           "| id | name | country | subtype | rps_featured | v2 global | " + " | ".join(f"{m} f/rg/conf" for m in names_m) + " |", "|---|---|---|---|---|---|" + "---|" * len(names_m)]
     for _, _, k, ops, v2g in top:
         cells = [(f"{o['f']}/{o['rg']}/{o['conf']}" if (o := ops.get(m)) else "-") for m in names_m]
-        md.append(f"| {k} | {info[k]['name'].replace('|','/')} | {info[k]['country']} | {info[k]['subtype']} | {info[k]['feat']}{' (art)' if k in art else ''} | {f_(v2g)} | " + " | ".join(cells) + " |")
+        md.append(f"| {k} | {info[k]['name'].replace('|','/')} | {info[k]['country']} | {info[k]['subtype']} | {info[k]['rpsf']}{' (art)' if k in art else ''} | {f_(v2g)} | " + " | ".join(cells) + " |")
 
     # groups
     def share(keyfn, label, limit):
@@ -229,18 +240,18 @@ def main():
         out = []
         md.extend(["", f"## Agreement by {label}", "",
                    "Share of places where all models and the catalog flag give the same f verdict" + ("" if len(names_m) > 1 else " (one model: opinion vs catalog)") + ".", "",
-                   f"| {label} | places | all agree | opinion f=1 | catalog feat=1 |", "|---|---|---|---|---|"])
+                   f"| {label} | places | all agree | opinion f=1 | rps_featured=1 |", "|---|---|---|---|---|"])
         for key, ks in sel:
             ag = 0
             f1 = 0
             for k in ks:
-                v = {M[m]["places"][k]["f"] for m in names_m if k in M[m]["places"]} | {info[k]["feat"]}
+                v = {M[m]["places"][k]["f"] for m in names_m if k in M[m]["places"]} | {info[k]["rpsf"]}
                 ag += len(v) == 1
                 f1 += sum(M[m]["places"][k]["f"] for m in names_m if k in M[m]["places"]) / max(1, sum(k in M[m]["places"] for m in names_m))
-            cf = sum(info[k]["feat"] for k in ks)
-            e = {"key": key, "places": len(ks), "agreePct": pct(ag, len(ks)), "opinionF1Pct": pct(f1, len(ks)), "catalogFeatPct": pct(cf, len(ks))}
+            cf = sum(info[k]["rpsf"] for k in ks)
+            e = {"key": key, "places": len(ks), "agreePct": pct(ag, len(ks)), "opinionF1Pct": pct(f1, len(ks)), "rpsFeaturedPct": pct(cf, len(ks))}
             out.append(e)
-            md.append(f"| {key} | {len(ks)} | {e['agreePct']}% | {e['opinionF1Pct']}% | {e['catalogFeatPct']}% |")
+            md.append(f"| {key} | {len(ks)} | {e['agreePct']}% | {e['opinionF1Pct']}% | {e['rpsFeaturedPct']}% |")
         return out
     res["bySubtype"] = share(lambda k: info[k]["subtype"], "subtype", 25)
     res["byCountry"] = share(lambda k: info[k]["country"], "country", 15)
@@ -248,11 +259,11 @@ def main():
     # unknown
     unk = [k for k in allids if all(M[m]["places"][k]["conf"] == 1 for m in names_m if k in M[m]["places"]) and any(k in M[m]["places"] for m in names_m)]
     res["unknownToModels"] = {"count": len(unk), "sample": unk[:200]}
-    md += ["", "## Unknown to models (conf=1 for every model)", "", f"{len(unk)} places. Showing up to 200 (catalog feat, then g per model).", "",
+    md += ["", "## Unknown to models (conf=1 for every model)", "", f"{len(unk)} places. Showing up to 200 (rps_featured, then g per model).", "",
            "| id | name | country | subtype | catalog | " + " | ".join(f"{m} f/rg" for m in names_m) + " |", "|---|---|---|---|---|" + "---|" * len(names_m)]
     for k in unk[:200]:
         cells = [(f"{M[m]['places'][k]['f']}/{M[m]['places'][k]['rg']}" if k in M[m]["places"] else "-") for m in names_m]
-        md.append(f"| {k} | {info[k]['name'].replace('|','/')} | {info[k]['country']} | {info[k]['subtype']} | {info[k]['feat']} | " + " | ".join(cells) + " |")
+        md.append(f"| {k} | {info[k]['name'].replace('|','/')} | {info[k]['country']} | {info[k]['subtype']} | {info[k]['rpsf']} | " + " | ".join(cells) + " |")
 
     with open(os.path.join(a.out, "compare.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1, sort_keys=True)

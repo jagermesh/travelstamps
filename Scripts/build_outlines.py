@@ -374,6 +374,13 @@ if __name__ == '__main__':
         sys.exit(0)
     o, meta = build()
     data = json.dumps(o, separators=(',', ':'), ensure_ascii=False, sort_keys=True) + '\n'
-    open(OUT, 'w', encoding='utf-8').write(data)
+    changed = True
+    if os.path.exists(OUT):
+        with open(OUT, 'r', encoding='utf-8') as f_old:
+            changed = f_old.read() != data
+    with open(OUT, 'w', encoding='utf-8') as f_out:
+        f_out.write(data)
     verify(o)
     simferopol()
+    import catalog_io
+    catalog_io.refresh_after("outlines.json", changed)

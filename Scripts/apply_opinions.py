@@ -4,9 +4,11 @@
 Reads ONLY Scripts/opinions/claude-sonnet.json and Scripts/opinions/gpt-6.2.json (each: "places": id -> {f, rg, rgc, rc, rcc, conf, n}).
 Every place found in a file gets  "ai": {"claude": [f, rg, rgc, rc, rcc], "gpt": [f, rg, rgc, rc, rcc]}  in exactly that order, f as 0/1,
 ratings as in the source; conf and n are not copied. A missing model file is skipped; a place without an opinion from a model omits that
-key, from neither omits "ai". Deterministic and idempotent (an existing "ai" is replaced). Run after apply_featured.py (which calls it).
+key, from neither omits "ai". Deterministic and idempotent (an existing "ai" is replaced). Run after build_catalog.py.
 Usage: python3 Scripts/apply_opinions.py"""
-import json, os, sys, tempfile
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog_io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CATALOG = os.path.join(os.path.dirname(HERE), 'Roampass', 'Resources', 'catalog.json')
@@ -85,7 +87,7 @@ def excluded(p, rules):
 
 def apply_ai_featured(places):
     """ai_featured / ai_rating / ai_confidence / ai_review from Scripts/opinions/ai_featured.py (recomputed here, never read from the preview file).
-    Manual overrides (Scripts/overrides.json feat true/false) win for ai_featured. UNESCO is not special-cased."""
+    There is no manual override of ai_featured (removed 2026-12-23). UNESCO is not special-cased."""
     sys.path.insert(0, os.path.join(HERE, 'opinions'))
     import ai_featured as af
     C = json.load(open(os.path.join(HERE, 'opinions', 'ai_featured.config.json')))
@@ -107,10 +109,10 @@ def apply_ai_featured(places):
         scored = i in res['rating']
         # every place gets an explicit bool: no opinion = false unless a manual override says true
         p['ai_featured'] = (i in res['featured']) if scored else over.get(i) is True
-        if p['ai_featured'] and over.get(i) is not True and excluded(p, rules):  # after the score, before manual overrides (true wins)
+        if p['ai_featured'] and over.get(i) is not True and excluded(p, rules):  # after the score
             p['ai_featured'] = False
             EXCLUDED.append(i)
-        if p.get('retired') and p['ai_featured']:  # a retired place is never featured (as apply_featured.py does for feat)
+        if p.get('retired') and p['ai_featured']:  # a retired place is never featured (retired places are never featured)
             p['ai_featured'] = False
             RETIRED_FORCED.append(i)
         if not scored:
@@ -144,20 +146,11 @@ def main():
     apply_ai_featured(cat['places'])
     n_country_only = apply_country_only(cat['places'])
     P0 = cat['places']
-    if isinstance(cat.get('counts'), dict) and any('ai_featured' in p for p in P0):
-        cat['counts']['oldFeaturedCount'] = sum(1 for p in P0 if p.get('feat') is not False)   # old-algorithm flag (feat)
-        cat['counts']['featuredCount'] = sum(1 for p in P0 if p.get('ai_featured'))            # the AI featured flag
+    if isinstance(cat.get('counts'), dict):
+        cat['counts'].pop('featuredCount', None)   # removed 2026-12-23: the app's featured flag is rps_featured (database column)
     data = (json.dumps(cat, separators=(',', ':'), ensure_ascii=False) + '\n').encode('utf-8')
-    if data != raw:
-        fd, tmp = tempfile.mkstemp(dir=os.path.dirname(CATALOG), prefix='.catalog.', suffix='.tmp')
-        try:
-            with os.fdopen(fd, 'wb') as f:
-                f.write(data)
-            os.chmod(tmp, os.stat(CATALOG).st_mode & 0o777)
-            os.replace(tmp, CATALOG)
-        except BaseException:
-            if os.path.exists(tmp): os.unlink(tmp)
-            raise
+    # catalog.json is the database build input: written atomically only when the bytes change, then roampass.sqlite is refreshed
+    catalog_io.save_catalog(cat, CATALOG)
     P = cat['places']
     print(f'opinions: {counts}, places with ai {anyai}/{len(P)}; ai_featured {sum(1 for p in P if p.get("ai_featured"))}, ai_review {sum(1 for p in P if p.get("ai_review"))}, overrides {STATS.get("forced")}, excluded by rule {len(EXCLUDED)}, retired forced {len(RETIRED_FORCED)}, no opinion {len(NO_OPINION)}, countryOnly {n_country_only}; catalog.json {len(data)} bytes')
 

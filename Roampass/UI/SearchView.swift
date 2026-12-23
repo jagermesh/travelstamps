@@ -12,7 +12,7 @@ import os
 enum ExploreLog {
     nonisolated static let logger = Logger(subsystem: "com.jagermesh.roampass", category: "explore")
     static let enabled: Bool = UserDefaults.standard.object(forKey: "exploreLog") as? Bool ?? true
-    /// Row counts of the lists on screen, kept by the list views from `onChange`: "popular" (visible set), "category", "more".
+    /// Row counts of the lists on screen, kept by the list views from `onChange`: "category", "more".
     static var rows: [String: Int] = [:]
     private static var lastJump = Date.distantPast
     private static var lastMark = Date.distantPast
@@ -35,7 +35,7 @@ enum ExploreLog {
     }
 
     static func rowsLine() -> String {
-        "rows popular=\(rows["popular"] ?? -1) category=\(rows["category"] ?? -1) more=\(rows["more"] ?? -1)"
+        "rows category=\(rows["category"] ?? -1) more=\(rows["more"] ?? -1)"
     }
 
     /// The offset the list shows now, and the offset at the last mark (nil outside the 1 s that follow a mark).
@@ -113,7 +113,7 @@ struct SearchView: View {
     /// The category filter chosen with a plate (nil = none). It survives scope changes and tab switches; it is cleared when
     /// the category stops being listed.
     @State private var selectedGroups: Set<PlaceGroup> = []
-    /// What the places list was computed for; suggestions stay pinned while the user marks places (see `refreshToken`).
+    /// What the places list was computed for; the list stays pinned while the user marks places (see `refreshToken`).
     private struct FilterKey: Hashable { let groups: Set<PlaceGroup>; let scope: Scope; let home: String; let interests: Set<Interest>
         let hiddenBase: Set<PlaceGroup>; let refresh: Int; let umbrellas: Set<String> }
     @State private var filtered: (key: FilterKey, suggestions: [Place])?
@@ -127,14 +127,11 @@ struct SearchView: View {
     @State private var mapLoaded = false
     @Environment(AppRouter.self) private var router
     @Environment(\.openSettings) private var openSettings
-    @State private var summary: (id: SummaryID, value: ProgressSummary, suggestions: [Place])?
+    @State private var summary: (id: SummaryID, value: ProgressSummary)?
     /// Compact rows (several places on the first screen) by default; the toggle switches to the large cards.
     @AppStorage("explore.listCompact.v2") private var listCompact = false
     /// The map's chip groups (worldwide, see `worldwideGroups`), refreshed when the enabled groups change.
     @State private var mapGroups: [PlaceGroup] = []
-    /// Suggested places stay as they are while the user marks some of them (so a mistaken tap can be undone); they are
-    /// recomputed when the scope, groups or interests change, or when the screen disappears and comes back.
-    @State private var suggestionsStale = false
     @State private var refreshToken = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -205,7 +202,7 @@ struct SearchView: View {
                 let groups = selectedGroups
                 if let found, found.request == request, found.groups == groups { ExploreLog.note("search task skipped: unchanged"); return }  // back from a place page: same results
                 if groups.count > 1 {
-                    // The union of the selected categories: per-group results merged and deduplicated, most popular first.
+                    // The union of the selected categories: per-group results merged and deduplicated, by the rating of the scope (no group axis).
                     try? await Task.sleep(for: .milliseconds(250))
                     if Task.isCancelled { return }
                     let (catalog, q) = (catalog, request)
@@ -216,7 +213,7 @@ struct SearchView: View {
                                                     interests: q.interests, hiddenBase: q.hiddenBase,
                                                     visitedIDs: q.visitedUmbrellas) where seen.insert(p.id).inserted { all.append(p) }
                         }
-                        let sorted = all.sorted { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
+                        let sorted = RatingOrder.ordered(all, context: RatingContext(country: q.scope == .home ? q.home : nil))
                         return (sorted, BundledPlaceArt.computeListPicks(sorted))
                     }.value
                     if !Task.isCancelled { BundledPlaceArt.publishListPicks(mergedPicks, owner: "search"); found = (request, groups, merged) }
@@ -246,49 +243,23 @@ struct SearchView: View {
             // page is opened and closed or the tab is left and re-entered. The snapshot is rebuilt by pull-to-refresh, a change of
             // category / country / interests, or the search (which replaces the lists while it is used).
             .refreshable {
-                suggestionsStale = true
                 refreshToken += 1
                 try? await Task.sleep(for: .milliseconds(700))
             }
             .task(id: "\(summaryID.hashValue)|\(refreshToken)") {
                 ExploreLog.note("summary task fired (visits \(visitList.count), refresh \(refreshToken))")
                 let catalog = catalog
-                let previous = summary
-                let keepSuggestions = !suggestionsStale && previous.map {
-                    $0.id.scope == summaryID.scope && $0.id.home == summaryID.home && $0.id.interests == summaryID.interests
-                        && $0.id.hiddenBase == summaryID.hiddenBase
-                } == true
-                if keepSuggestions { ExploreLog.note("suggestions kept") } else {
-                    var why: [String] = []
-                    if suggestionsStale { why.append("refresh") }
-                    if let p = previous {
-                        if p.id.scope != summaryID.scope { why.append("scope") }
-                        if p.id.home != summaryID.home { why.append("home") }
-                        if p.id.interests != summaryID.interests { why.append("interests") }
-                        if p.id.hiddenBase != summaryID.hiddenBase { why.append("hiddenBase") }
-                    } else { why.append("first") }
-                    let reasons = why.joined(separator: ",")
-                    ExploreLog.note("suggestions rebuilt: \(reasons)")
-                }
-                let (value, suggested, suggestedPicks) = await Task.detached(priority: .userInitiated) { () -> (ProgressSummary, [Place], [String: GenericArtChoice]) in
-                    let value = Progress.summary(catalog: catalog, visits: visitList, scope: summaryID.scope, homeCountry: summaryID.home,
-                                              interests: summaryID.interests, hiddenBase: summaryID.hiddenBase)
-                    // Popular (featured) places not yet visited, for the selected country.
-                    let top = catalog.popular(in: summaryID.scope, homeCountry: summaryID.home, kind: nil, limit: Self.suggestionPool,
-                                              excluding: Set(visitList.map(\.placeID)), interests: summaryID.interests,
-                                              hiddenBase: summaryID.hiddenBase, visitedIDs: Set(visitList.map(\.placeID)))
-                    let spread = ArtSpread.spread(top, key: BundledPlaceArt.genericGroup(for:))
-                    return (value, spread, BundledPlaceArt.computeListPicks(spread))
+                let value = await Task.detached(priority: .userInitiated) {
+                    Progress.summary(catalog: catalog, visits: visitList, scope: summaryID.scope, homeCountry: summaryID.home,
+                                     interests: summaryID.interests, hiddenBase: summaryID.hiddenBase)
                 }.value
                 if !Task.isCancelled {
-                    if !keepSuggestions { BundledPlaceArt.publishListPicks(suggestedPicks, owner: "popular") }
-                    summary = (summaryID, value, keepSuggestions ? (previous?.suggestions ?? suggested) : suggested)
-                    suggestionsStale = false
+                    summary = (summaryID, value)
                     let listed = Set(value.groups.filter { $0.isListed && settings.enabledGroups.contains($0.group) }.map(\.group))
                     if !selectedGroups.isSubset(of: listed) { selectedGroups.formIntersection(listed) }
                 }
             }
-            // The places of the selected category: the pinned suggestions and the whole category by popularity.
+            // The places of the selected category: the whole category by rating, pinned until the screen is refreshed.
             .task(id: filterKey(t)) {
                 guard let key = filterKey(t) else { filtered = nil; return }
                 ExploreLog.note("category task fired")
@@ -307,11 +278,11 @@ struct SearchView: View {
                 }
                 let catalog = catalog
                 let owned = Set(visitList.map(\.placeID))
-                // Every unvisited place of the category: the featured ones first, then all the others (`Catalog.categoryPlaces`, cached
-                // order); pinned until the screen is refreshed. The list below is windowed, so thousands of places are never all built
+                // Every unvisited place of the category, best rated first (`Catalog.categoryPlaces`, cached order; featured or not);
+                // pinned until the screen is refreshed. The list below is windowed, so thousands of places are never all built
                 // at once. Same-looking generic pictures are spread locally (`ArtSpread`), deterministic by the order.
                 let (result, resultPicks) = await Task.detached(priority: .userInitiated) { () -> ([Place], [String: GenericArtChoice]) in
-                    // The union overload also serves one group: popularity order, featured first (the order the list always had).
+                    // The union overload also serves one group: the rating order of the chip's context.
                     let all = catalog.categoryPlaces(in: key.scope, homeCountry: key.home, groups: key.groups, interests: key.interests,
                                                      hiddenBase: key.hiddenBase, visitedIDs: key.umbrellas)
                     let spread = ArtSpread.spread(all.filter { !owned.contains($0.id) }, key: BundledPlaceArt.genericGroup(for:))
@@ -419,15 +390,16 @@ struct SearchView: View {
         CategoryChipRow(groups: groups, selection: $selectedGroups, onMap: onMap)
     }
 
-    /// "Suggested places" with the compact / large toggle. A selected category lists all its unvisited places by popularity.
+    /// The places list with the compact / large toggle: one endless list by the rating of the current context
+    /// (a selected category lists all its unvisited places by rating).
     @ViewBuilder
-    private func placesSection(summary: (id: SummaryID, value: ProgressSummary, suggestions: [Place]),
+    private func placesSection(summary: (id: SummaryID, value: ProgressSummary),
                                visits: [String: Visit], t: (scope: Scope, home: String)) -> some View {
         let group: Bool? = selectedGroups.isEmpty ? nil : true
         let ready = filtered.flatMap { f in filterKey(t).map { Self.sameList($0, f.key) } == true ? f : nil }
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
-                Text("Popular places").font(.title3.bold()).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
+                Text("Places").font(.title3.bold()).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button { listCompact.toggle() } label: {
                     Image(systemName: listCompact ? "rectangle.grid.1x2" : "list.bullet")
@@ -445,48 +417,15 @@ struct SearchView: View {
                     EmptyStateView(title: "You have visited every place here", message: "Pick another category or country for more.",
                                    systemImage: "checkmark.seal")
                 } else { PagedPlaceGrid(places: places, visits: visits, catalog: catalog, compact: listCompact) }
-            } else if summary.suggestions.isEmpty {
-                Text("Nothing to suggest here yet. Switch to Worldwide or search for a place.").font(.subheadline).foregroundStyle(Theme.slate)
-            } else {
-                let shownSuggestions = Self.visibleSuggestions(summary.suggestions, visited: Set(visits.keys))
-                suggestedList(shownSuggestions, visits: visits)
             }
             if group == nil {
                 MorePlacesSection(catalog: catalog, scope: t.scope, home: t.home, interests: summary.id.interests,
-                                  hiddenBase: summary.id.hiddenBase, pool: summary.suggestions, refresh: refreshToken,
+                                  hiddenBase: summary.id.hiddenBase, refresh: refreshToken,
                                   visits: visits, compact: listCompact)
             }
         }
         // Row counts for the diagnostics log, recorded here and not while the body is evaluated.
         .onChange(of: ready?.suggestions.count, initial: true) { _, n in ExploreLog.rows["category"] = n ?? -1 }
-        .onChange(of: visits.count, initial: true) { _, _ in
-            ExploreLog.rows["popular"] = Self.visibleSuggestions(summary.suggestions, visited: Set(visits.keys)).count
-        }
-    }
-
-    /// How many popular unvisited places are fetched; the list shows the first `suggestionCount` unvisited ones.
-    private static let suggestionPool = 40
-    private static let suggestionCount = 6
-
-    /// The pool places in popularity order up to the sixth unvisited one. A place marked since the pool was fetched stays in
-    /// its position (with its Visited state, so a mistaken tap can be undone) and the next popular place is pulled in at the end:
-    /// always six unvisited places while the pool lasts.
-    static func visibleSuggestions(_ pool: [Place], visited: Set<String>) -> [Place] {
-        var shown: [Place] = [], unvisited = 0
-        for p in pool {
-            shown.append(p)
-            if !visited.contains(p.id) {
-                unvisited += 1
-                if unvisited == suggestionCount { break }
-            }
-        }
-        return shown
-    }
-
-    @ViewBuilder
-    private func suggestedList(_ places: [Place], visits: [String: Visit]) -> some View {
-        if listCompact { PagedPlaceGrid(places: places, visits: visits, catalog: catalog, compact: true) }
-        else { PlaceList(places: places, visits: visits, catalog: catalog) }
     }
 
     /// Every group is switched off: nothing to browse until at least one is turned on in Settings.
@@ -544,24 +483,23 @@ struct SearchView: View {
 
 
 
-/// "More places": everything the Suggested list does not show, for the current scope, loaded in pages of 40 as the user
-/// scrolls. The excluded set (Suggested ids and visited places) is fixed when the list starts, so marking a place from the
-/// list does not move the rows under the finger; the place leaves the list the next time it is rebuilt (scope, interests,
-/// refresh token or Suggested pool change, or the screen coming back).
+/// The Explore list without a category: every unvisited place of the current scope by rating, loaded in pages of 40 as the user
+/// scrolls. The excluded set (visited places) is fixed when the list starts, so marking a place from the list does not move
+/// the rows under the finger; the place leaves the list the next time it is rebuilt (scope, interests or refresh token change,
+/// or the screen coming back).
 private struct MorePlacesSection: View {
     let catalog: Catalog
     let scope: Scope
     let home: String
     let interests: Set<Interest>
     let hiddenBase: Set<PlaceGroup>
-    let pool: [Place]
     let refresh: Int
     let visits: [String: Visit]
     let compact: Bool
 
     private struct Key: Hashable {
         let scope: Scope; let home: String; let interests: Set<Interest>; let hiddenBase: Set<PlaceGroup>
-        let refresh: Int; let pool: [String]; let umbrellas: Set<String>
+        let refresh: Int; let umbrellas: Set<String>
     }
     @State private var places: [Place] = []
     @State private var excluded: Set<String> = []
@@ -574,15 +512,16 @@ private struct MorePlacesSection: View {
     private static let pageSize = 40
 
     private var key: Key {
-        Key(scope: scope, home: home, interests: interests, hiddenBase: hiddenBase, refresh: refresh, pool: pool.map(\.id),
+        Key(scope: scope, home: home, interests: interests, hiddenBase: hiddenBase, refresh: refresh,
             umbrellas: catalog.hasUmbrellas ? catalog.visitedUmbrellaIDs(visits.keys) : [])
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
+            if places.isEmpty && done && !loading && !replacing {
+                Text("Nothing to show here yet. Switch to Worldwide or search for a place.").font(.subheadline).foregroundStyle(Theme.slate)
+            }
             if !places.isEmpty {
-                Text("More places").font(.title3.bold()).foregroundStyle(Theme.ink)
-                    .accessibilityAddTraits(.isHeader).padding(.top, 8)
                 LazyVStack(alignment: .leading, spacing: compact ? 12 : 16) {
                     ForEach(places) { place in
                         Group {
@@ -609,7 +548,6 @@ private struct MorePlacesSection: View {
 
     private func restart() async {
         let k = key
-        // The whole Suggested pool, not only the visible rows: marking a suggestion pulls the next pool place into Suggested.
         // The shown rows stay until the first new page arrives (replacing = true), so a refresh never collapses the list.
         if let old = started {
             var why: [String] = []
@@ -618,12 +556,11 @@ private struct MorePlacesSection: View {
             if old.interests != k.interests { why.append("interests") }
             if old.hiddenBase != k.hiddenBase { why.append("hiddenBase") }
             if old.refresh != k.refresh { why.append("refresh") }
-            if old.pool != k.pool { why.append("pool") }
             let reasons = why.joined(separator: ",")
             ExploreLog.note("more places rebuilt: \(reasons) rows=\(places.count)")
         }
         replacing = true; done = false; loading = false; consumed = 0
-        excluded = Set(pool.map(\.id)).union(visits.keys)
+        excluded = Set(visits.keys)
         started = k
         await loadNext()
     }

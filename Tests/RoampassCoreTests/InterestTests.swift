@@ -7,7 +7,7 @@ enum InterestFixture {
                       feat: Bool = true, interest: String? = nil, interests: [String]? = nil, retired: Bool = false) -> String {
         let c = codes.map { "\"\($0)\"" }.joined(separator: ",")
         var extra = ""
-        if !feat { extra += ",\"feat\":false" }
+        if !feat { extra += ",\"rps_featured\":false" }
         if let interest { extra += ",\"interest\":\"\(interest)\"" }
         if let interests { extra += ",\"interests\":[\(interests.map { "\"\($0)\"" }.joined(separator: ","))]" }
         if retired { extra += ",\"retired\":true" }

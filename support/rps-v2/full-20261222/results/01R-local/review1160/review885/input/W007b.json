@@ -1,0 +1,1350 @@
+[
+ {
+  "id": "wd:Q181376",
+  "old": {
+   "name": "Hrodna",
+   "countries": [
+    "BY"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    53.6667,
+    23.8167
+   ],
+   "facts": {
+    "shortDescription": "city in Belarus, capital of Hrodna Region",
+    "inceptionYear": 1000,
+    "areaSquareKm": 142.0,
+    "elevationMeters": 128.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Belarus, capital of Hrodna Region",
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+137",
+       "Q11573",
+       "metre"
+      ]
+     ],
+     [
+      [
+       "+119",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+142",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1000-00-00T00:00:00Z",
+       7
+      ]
+     ]
+    ]
+   ],
+   "P206": [
+    "located in or next to body of water",
+    [
+     [
+      "Q5622 Neman"
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q1965697 Grodno District"
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q7930989 city or town"
+     ],
+     [
+      "Q1549591 big city"
+     ],
+     [
+      "Q79323854 city of oblast subordinance"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Год основания и административная роль города указаны, отсутствуют сведения о конкретных исторических и культурных объектах.",
+    "Не указан конкретный сохранившийся памятник, отражающий историческую смену государств."
+   ],
+   [
+    "/rps_country/BY",
+    "Страна и региональная административная роль согласованы, конкретные особенности города как цели поездки не раскрыты.",
+    "Не описана отличительная особенность исторической городской застройки."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1390949858",
+  "metadata": {
+   "qid": "Q181376",
+   "title": "Grodno",
+   "pageid": 160977,
+   "lang": "en",
+   "revision": 1390949858,
+   "checked": "2026-12-23T05:57:58.438674+00:00",
+   "hashes": [
+    "7eba8e45e0b3749ded57e634fede3aa1559794bcbb079d8555b51e0c7e79461d",
+    "a4a7117e5e79253091481a8ccca595ecd8672f47eece004dba081e0ccc2a3054",
+    "585a7e9d97affa0ae4cb288bb170c126888d4c9e6bd29c9f253d2deb6524b73a",
+    "0d6911bedf8b75f559455c2d66901051558c53dee231229899981e054f3f0914",
+    "171c25effdee63b399fbd89e20fa8a16027e1cb5400c22e8a8f5c8e7f7dba900",
+    "249204d0a694a43a99e5ca713d93a75b22e5f9bbc69c048679c75421d67854b3",
+    "b40f877f55298f16ddbe437d71b8f0986f4e3c14deb21585b17f0b7f187b0623",
+    "e16ae4cdd3ff201116396a7871cde682017ead5aac3275c74fa9c40a01673830",
+    "768cb360183f62646a28552e731abe3db44227afb6eb2235a992dea8afeb3376",
+    "7fae973409a7d912a1608d8a60429ea5987aff0ac77f459f40aca83431b14b32",
+    "390e5f7bff20f60abf41c40f4ffe7fbfa1bc7c687d4e3ed7769e746d43a81dc2",
+    "cbb875b5bf5625f2e44483c3611d1aede48d7749f583afc3f54cec582cc25cd4",
+    "65f51c85342c92b41a9987dd77fa9596b0986e115a5acbcb3c5bd038100749bd",
+    "2fd86cea91f861105d96a36d71932cd69c3aeeb3856560f6bdac4d6ac555079a",
+    "430b82eaf573bdb1d19fc3026f4e835447e8168a4ff3528cafb6a8089781ee6b",
+    "0d6d46d0e8eb1b8f4cc2cc823ecf457cb5595698072babce59f25a4f61be1512",
+    "ba2c560253fee4853fe9548f46bbbcf3e868a8c6fd2a3454ce5b9c6b88159af9",
+    "88aa0fea4eea5e58938a6c2b223607ef8ce5d25e6028b423a8340ba385e53a76",
+    "a563454829f51ca58530332459770deca7d90351e21394d9c83a5acf31d8aa15",
+    "7c6d0393918f327c7a821a2acb98866651f63c6065e560138030b19d2184343b"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q181479",
+  "old": {
+   "name": "Ben Gurion Airport",
+   "countries": [
+    "IL"
+   ],
+   "groups": [
+    "airports"
+   ],
+   "kind": "landmark",
+   "subtype": "airport",
+   "coordinates": [
+    32.0094,
+    34.8828
+   ],
+   "facts": {
+    "shortDescription": "main international airport of Israel",
+    "inceptionYear": 1937,
+    "elevationMeters": 41.1,
+    "managedBy": "Israel Airports Authority",
+    "namedAfter": "David Ben-Gurion, Lod"
+   }
+  },
+  "known": {
+   "wd.description": "main international airport of Israel",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q644371 international airport"
+     ],
+     [
+      "Q94993988 commercial traffic aerodrome"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+135",
+       "Q3710",
+       "foot"
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1937-04-00T00:00:00Z",
+       10
+      ]
+     ]
+    ]
+   ],
+   "P5817": [
+    "state of use",
+    [
+     [
+      "Q55654238 in use"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/IL",
+    "Транспортная функция аэропорта и дата основания установлены. Недостаёт конкретной характеристики, значимой для самостоятельной цели поездки.",
+    "Не указана уникальная инженерная особенность аэропорта."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392650224",
+  "metadata": {
+   "qid": "Q181479",
+   "title": "Ben Gurion Airport",
+   "pageid": 113149,
+   "lang": "en",
+   "revision": 1392650224,
+   "checked": "2026-12-23T05:57:58.441167+00:00",
+   "hashes": [
+    "6f53b2acee82b5287d4085663283ab9b84c5b24da45ea89ae1aa843c7101ec53",
+    "82ab432848d0ffc8e8ea14eec665fa295ba95189c7628b4ee56fea0494aeeea6",
+    "f7ce810faaba093318c3b8d2060c01a2bfc73ab00ed08f8ecc61ba60921e52c9",
+    "4566d2232a1b7ac709019ee4b7df9f36ec1868701d545025b4aaa368c860fb7b",
+    "fb09a999354f31f7fa72168502aa900d53f774662faeed9c4d73fcf4cbf0c4bc",
+    "617bba90d1398af91e129401967f3de9fa7e9994c9e21a7307aaca498df2cb3c",
+    "66b4b8a8412c9bc2cdef3949ca3fd44f5bf74441e3c8446c6d8aca4e63488d33",
+    "a76c508f050e2fe6cf59f99c7ebc0286b112b05395cac3335bdc8c2c5acf2f45",
+    "efd56e3ce5e1ab139d5ca70a98b50b887ad44f328c9c2b5c4c9be5f9ffb502d6",
+    "b3a1a856c5e40b0fe717960db2dd62edcf5501564a8f94d92f3a356224615bae",
+    "309e288e8f8bcae2f66834e60cc4f980f3b7dc46e3f6ac5ce6331d065b68723e",
+    "f3b10ec210d672a8c9ac3e2c735cfeab618a43cab4b2cab9584f336b6083c5d6",
+    "1cdf4c8975d081ed6263a98e44fe6cdbaa264b7f5f62f683c7573e348a3fabdf",
+    "ead87a1245901c59eeae5eb372c20155b888182632e5dfbad16418c098f243a8",
+    "32d8dc1ad57c4681e8bd9311da91ccf4327267c6109a2ceeef78601b3e37f752",
+    "d914f8b2996d2b144af635a6ca880555bd3e6f89fe4fc9dd877b6e7dfd03e391"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q182521",
+  "old": {
+   "name": "Rustavi",
+   "countries": [
+    "GE"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    41.5436,
+    45.0117
+   ],
+   "facts": {
+    "shortDescription": "city in Kvemo Kartli, Georgia",
+    "inceptionYear": 1948,
+    "areaSquareKm": 60.0,
+    "elevationMeters": 350.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Kvemo Kartli, Georgia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city",
+      {
+       "P580": [
+        [
+         "+1961-00-00T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ],
+     [
+      "Q4313794 populated place in Georgia"
+     ],
+     [
+      "Q1549591 big city"
+     ],
+     [
+      "Q141223668 self-governing city of Georgia"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+350",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+60",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P206": [
+    "located in or next to body of water",
+    [
+     [
+      "Q156557 Kura River"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1948-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/GE",
+    "Основные параметры города известны, конкретные культурные или исторические особенности цели поездки не описаны.",
+    "Не описана отличительная особенность городской среды вдоль Куры."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1389048793",
+  "metadata": {
+   "qid": "Q182521",
+   "title": "Rustavi",
+   "pageid": 934986,
+   "lang": "en",
+   "revision": 1389048793,
+   "checked": "2026-12-23T05:57:58.443561+00:00",
+   "hashes": [
+    "ced6e3756d3f7a42cf50fd32f9c3e624426caa83958ebf1ad31ce77b5de69dd2",
+    "59d0f806f1909b67260ebf14c665bb0667f35835c5acdb2e65452133a7973d41",
+    "e82cb46282d3e904965f87c175c7a49d146ca48cc25e3a3b2d3303864fbeb225"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q182984",
+  "old": {
+   "name": "Kano",
+   "countries": [
+    "NG"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    12.0022,
+    8.592
+   ],
+   "facts": {
+    "shortDescription": "city in Nigeria",
+    "areaSquareKm": 499.0,
+    "elevationMeters": 488.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Nigeria",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city"
+     ],
+     [
+      "Q1549591 big city"
+     ],
+     [
+      "Q2221906 geographic location"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+488",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+499",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P361": [
+    "part of",
+    [
+     [
+      "Q1033 Nigeria"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/NG",
+    "Известны расположение в Нигерии, площадь и высота города, однако его конкретные туристические особенности не описаны.",
+    "Не указан конкретный историко-культурный объект, характеризующий город."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392878038",
+  "metadata": {
+   "qid": "Q182984",
+   "title": "Kano (city)",
+   "pageid": 508782,
+   "lang": "en",
+   "revision": 1392878038,
+   "checked": "2026-12-23T05:57:58.446369+00:00",
+   "hashes": [
+    "e7a416d906ff2136dc5cfb6e149a1c9c371792d606052523b0d5afe4070f49a1",
+    "b918ec0f52c08933ac5836e14f81f11720e33e7a9c09374e2eb95c596db6af58",
+    "b37f507ea7d665ed2d45b6b3cc28992ee4dfd1b3638b12b27a3a333757550235",
+    "abdd60a78622febd8a1ee589f45bce7ca74c0ee08176f0181542ec4d56917aa3",
+    "42b54a2c0d304f14123e8fe2287d67cf98a4c7e719c9bb36a6a6142d3db914d4",
+    "d9addcded19995ab072aeca3b6c352d86e8cde1ab4a625b054822371d6e0acda",
+    "b0fa18fb45928f8f5e29065debae3ee903098b70f40c72ab84985a0cab6a33aa",
+    "ee361b6c7a7716ba73f790d311c1ff9d8d75e652799087db3986bcb96011d83a",
+    "4c3f3820604d6270e19f6a631e1f881c72cc2bd301927b66127af053afe7ef76",
+    "f04d74cf1d2fd04733e04c37b5890a29cdeaa25ffed0ef9b5067e070d460af46"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q188754",
+  "old": {
+   "name": "Himeji Castle",
+   "countries": [
+    "JP"
+   ],
+   "groups": [
+    "castles",
+    "filmLocations",
+    "historicSites"
+   ],
+   "kind": "landmark",
+   "subtype": "castle",
+   "coordinates": [
+    34.8394,
+    134.6936
+   ],
+   "facts": {
+    "shortDescription": "Japanese castle complex",
+    "inceptionYear": 1347,
+    "areaSquareKm": 1.07,
+    "unescoYear": 1993,
+    "architecturalStyle": "Japanese castle architecture"
+   }
+  },
+  "known": {
+   "wd.description": "Japanese castle complex",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q92026 Japanese castle"
+     ],
+     [
+      "Q11482498 hirayamajiro"
+     ],
+     [
+      "Q751876 château"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1347-00-00T00:00:00Z",
+       9
+      ],
+      "preferred"
+     ],
+     [
+      [
+       "+1609-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+107",
+       "Q35852",
+       "hectare"
+      ],
+      {
+       "P518": [
+        "Q9259"
+       ]
+      }
+     ],
+     [
+      [
+       "+143",
+       "Q35852",
+       "hectare"
+      ],
+      {
+       "P518": [
+        "Q64364418"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P361": [
+    "part of",
+    [
+     [
+      "Q10311489 three great castles"
+     ],
+     [
+      "Q1139439 100 Fine Castles of Japan"
+     ],
+     [
+      "Q10312216 Japan's Top 100 Cherry Blossom Spots"
+     ]
+    ]
+   ],
+   "P706": [
+    "located in/on physical feature",
+    [
+     [
+      "Q11498732 Harima Plain"
+     ]
+    ]
+   ],
+   "P527": [
+    "has part(s)",
+    [
+     [
+      "Q6426700 Kōko-en"
+     ],
+     [
+      "Q107020429 Ni Watariyagura"
+     ],
+     [
+      "Q107020430 Ha Watariyagura"
+     ],
+     [
+      "Q107020431 I Watariyagura"
+     ],
+     [
+      "Q107020432 Ro Watariyagura"
+     ]
+    ]
+   ],
+   "P206": [
+    "located in or next to body of water",
+    [
+     [
+      "Q11614017 Senba River"
+     ]
+    ]
+   ],
+   "P366": [
+    "has use",
+    [
+     [
+      "Q11625075 domain office"
+     ]
+    ]
+   ],
+   "P149": [
+    "architectural style",
+    [
+     [
+      "Q24871653 Japanese castle architecture"
+     ]
+    ]
+   ],
+   "P793": [
+    "significant event",
+    [
+     [
+      "Q385378 construction",
+      {
+       "P585": [
+        [
+         "+1580-00-00T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ],
+     [
+      "Q19841649 expansion",
+      {
+       "P585": [
+        [
+         "+1601-00-00T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ],
+     [
+      "Q217102 restoration",
+      {
+       "P580": [
+        [
+         "+2010-04-00T00:00:00Z",
+         10
+        ]
+       ],
+       "P582": [
+        [
+         "+2015-03-27T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P1435": [
+    "heritage designation",
+    [
+     [
+      "Q1139795 National Treasure of Japan",
+      {
+       "P518": [
+        "Q49144",
+        "Q603192"
+       ]
+      }
+     ],
+     [
+      "Q30834580 Historic Site of Japan",
+      {
+       "P580": [
+        [
+         "+1928-09-20T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      "Q26764449 Special Historic Site",
+      {
+       "P580": [
+        [
+         "+1956-11-26T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      "Q9259 World Heritage Site",
+      {
+       "P580": [
+        [
+         "+1993-01-01T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/JP/filmLocations",
+    "Страна согласована, но отсутствуют сведения о фильмах или съёмках, связанных именно с этим замковым комплексом.",
+    "Не указана конкретная сцена фильма, снятая в замковом комплексе."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1388925608",
+  "metadata": {
+   "qid": "Q188754",
+   "title": "Himeji Castle",
+   "pageid": 180542,
+   "lang": "en",
+   "revision": 1388925608,
+   "checked": "2026-12-23T05:57:58.447475+00:00",
+   "hashes": [
+    "38c1fbfc9e76020b3406a3caf8f17eaf9699adf7eaeaaa0c9e3578ecd562c7a1",
+    "6e00d8b3a466f1110664f41eb700f2bd89efd7f6323bb5ea182268ad6dd22376",
+    "cdb027dfe2ffcce501ca2dfc719fc1a24f78e1791e73ff4d322fccff2661e46f",
+    "9648d892f63904270b2f5a86a69b23d9ed5422200d343b24cbfe3c88c4a18bbc",
+    "1f1837651ce3f796a45144deddafa304136437156130396658a97a51611edf44",
+    "de17223f691c50bba3bf959e4e8feb908464032a42cdf07f9d4bc55b2701ac93",
+    "49babce2b5ceaa8a6b64026c81ad5b1759e056a6cf6331ef471449e664dbedbb",
+    "27b7c16754fc9b532d471dbb8b1bc3a716a05ce8ba5f43987478ce3b0b8283cf",
+    "108fa053962acaff90cbd341629982f702b3691d3e7fee0137c0824f9db778c2",
+    "5e419c44492893a182212d6fda5bfe57a0fc79ae02faec47b041e57122b1c066",
+    "23bd54a2aaabab1305750e82ae77088d823f186995a602d214e39a3e44c54b33",
+    "f98fcf6b9471c34b8bd6340d34915aef4d38ea8d6d9e67b8193793708d83bf0a",
+    "a8adb11fc6abc477769fe93c98e3da22e5c12a4ec6ddd7e59522f5d8678653ea",
+    "e02a53f99434f1d21d14bf7bae60b560d95cf89a3314d721a586689793ab3db7",
+    "cc7e0f13ed428e79f2c8d8a9796f35dee371774f4e1cd9b7ebf419af9cae6216"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q189657",
+  "old": {
+   "name": "Kakadu National Park",
+   "countries": [
+    "AU"
+   ],
+   "groups": [
+    "filmLocations",
+    "nationalParks"
+   ],
+   "kind": "national",
+   "subtype": "national_park",
+   "coordinates": [
+    -13.0055,
+    132.5195
+   ],
+   "facts": {
+    "shortDescription": "protected area in the Northern Territory of Australia",
+    "inceptionYear": 1979,
+    "areaSquareKm": 19804.0,
+    "elevationMeters": 53.0,
+    "managedBy": "Director of National Parks"
+   }
+  },
+  "known": {
+   "wd.description": "protected area in the Northern Territory of Australia",
+   "P814": [
+    "IUCN protected areas category",
+    [
+     [
+      "Q14545628 IUCN category II: National Park"
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q18618819 national park of Australia"
+     ],
+     [
+      "Q38048753 natural cultural heritage site"
+     ],
+     [
+      "Q61457040 Ramsar site in Australia"
+     ],
+     [
+      "Q19683138 Ramsar site"
+     ]
+    ]
+   ],
+   "P1435": [
+    "heritage designation",
+    [
+     [
+      "Q20747146 listed on the Australian National Heritage List",
+      {
+       "P580": [
+        [
+         "+2007-05-21T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      "Q19683138 Ramsar site",
+      {
+       "P580": [
+        [
+         "+1980-12-06T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      "Q9259 World Heritage Site"
+     ],
+     [
+      "Q43113623 part of UNESCO World Heritage Site",
+      {
+       "P582": [
+        [
+         "+1981-00-00T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1979-04-05T00:00:00Z",
+       11
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+19804",
+       "Q712226",
+       "square kilometre"
+      ],
+      "preferred"
+     ],
+     [
+      [
+       "+1909496.9944042",
+       "Q35852",
+       "hectare"
+      ]
+     ],
+     [
+      [
+       "+1976094.92",
+       "Q35852",
+       "hectare"
+      ],
+      {
+       "P518": [
+        "Q9259"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+53",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P361": [
+    "part of",
+    [
+     [
+      "Q65096742 Kakadu National Park"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/AU/filmLocations",
+    "Охраняемая территория находится в Австралии, но ее связь с конкретными съемками не указана.",
+    "Не указана конкретная сцена фильма, снятая на территории этого парка в Австралии."
+   ],
+   [
+    "/rps_interest/filmLocations",
+    "Отсутствуют сведения о кинопроизведениях или съемках на территории парка.",
+    "Не установлена связь конкретного места на территории парка с киносъёмками."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1388044443",
+  "metadata": {
+   "qid": "Q189657",
+   "title": "Kakadu National Park",
+   "pageid": 101655,
+   "lang": "en",
+   "revision": 1388044443,
+   "checked": "2026-12-23T05:57:58.447914+00:00",
+   "hashes": [
+    "d15cfd7be49d4c4b4490c0120f9d2eb6908ad8f4734602b3477747f1c949abee",
+    "324c2ac0764c002958e8f7417516b6ec6e684b14b98523d8163475e95562100d",
+    "622b60e63c32eabebd998f8fe4235ca7b67a88e1feaadeae89f012b4e4be92a6",
+    "132fd4e1bc2f6bdc3f7fcf63f5eb4ceb24348d4791a2220d6cf1e0def1cb9b40",
+    "f7c141b4fcdfc222f5429a14c63ad7a82bdab982e4df34ac26f07747c689d404",
+    "88e866436aa3d30a6e7ca4dbd888ec8e642bd0c2770b950d1d0463d217c71197",
+    "b65d16ecee6be37adf72a385ec14ef0fd4f0fd39e519856013f4ce09ff44c2cd",
+    "ee46fc8663da28889b213418f4fde6914f2067dff69e4253592ce24afe4f22d6",
+    "c2bfe2f3690c717bf4382bee687dba7f8162b42b131f84f47f05810867b76a53",
+    "f7118dc8d65be80d4edf97f6a1781da8ac26e4d329fa6d8175ee6fed11bb8c18",
+    "ecfc5edd3881e6de9c5f65949aa86b1dc09480f52d59498759c933e3eaa505b5",
+    "3c116fa70e3023dbb24dcc97b06ed5a1459e5fb4915848ea4838678bce50f9c3",
+    "77cbced5c0fbee2b119ee22a955814e9588a2898bf710561a763f74d9743d265",
+    "4ef7af8a9ae9e31dc39ddab010f62461b5818746c1fc8c30d900513b49b34b53",
+    "d0b0217948b74cd57b94c6ba82ea06f2de4b03fd995137585970fa0e5d7a4a52",
+    "3540ff1b368b40db19968d162ee67a3910fa41c0ee5a00302f9fcec122248c27",
+    "fddfb7181beefed6d8d924bcb548f015dbdbe7f0721917b1a533c3bfcc4592f5"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q192888",
+  "old": {
+   "name": "Smolyan",
+   "countries": [
+    "BG"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    41.5753,
+    24.7128
+   ],
+   "facts": {
+    "shortDescription": "city in Smolyan municipality, Smolyan oblast, Bulgaria",
+    "areaSquareKm": 134.6,
+    "elevationMeters": 1002.0
+   }
+  },
+  "known": {
+   "cityLinks": [
+    {
+     "id": "wd:Q2048727",
+     "name": "Pamporovo",
+     "subtype": "ski_resort",
+     "city": "Smolyan",
+     "countryCodes": [
+      "BG"
+     ]
+    }
+   ],
+   "wd.description": "city in Smolyan municipality, Smolyan oblast, Bulgaria",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q15344922 oblast seat"
+     ],
+     [
+      "Q15303838 municipality seat"
+     ],
+     [
+      "Q89487741 city in Bulgaria"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+1002",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q1749684 Smolyan"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+134.59",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/BG",
+    "Не указаны культурные или природные особенности города, существенные для сравнения самостоятельных целей поездки по Болгарии.",
+    "Не описана характерная архитектура самого Смоляна."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1386667631",
+  "metadata": {
+   "qid": "Q192888",
+   "title": "Smolyan",
+   "pageid": 862902,
+   "lang": "en",
+   "revision": 1386667631,
+   "checked": "2026-12-23T05:57:58.448379+00:00",
+   "hashes": [
+    "fa913745545c5aaea5dd0c74081d06c45f1480197bce5738c944e6ac5207f383",
+    "a29de0fa615edb66016ceb97e3cead7f0c142a640f50c8876b500f18cb070dfa",
+    "7fafd78b2380d4088f47cf5a6be49e55ccd08e447576064266bd09a3087bf6c4",
+    "bba40c54ae38ddc81fcd31d9b5f1e8a4f3860d87b169e4ef74679a8b4eceef81",
+    "760d61d12bf4251a9fb678a899c07fe7fcf1e65eeeb6c7b05df26f2fd0b1c00a",
+    "6cd84bfb78db752ea304653bf1abdf73ee21cc5dd68051efdacf0d57d1f6f384"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q193420",
+  "old": {
+   "name": "Miercurea Ciuc",
+   "countries": [
+    "RO"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    46.3594,
+    25.8039
+   ],
+   "facts": {
+    "shortDescription": "capital of the county of Harghita, Romania",
+    "inceptionYear": 1427,
+    "areaSquareKm": 118.8,
+    "elevationMeters": 662.0
+   }
+  },
+  "known": {
+   "wd.description": "capital of the county of Harghita, Romania",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q640364 municipality of Romania"
+     ],
+     [
+      "Q34843301 county seat in Romania"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+662.000000",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q47542582 Szereda"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1427-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+118.850000",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/RO",
+    "Указаны административная роль города в Румынии и год основания. Не описаны конкретные исторические или культурные особенности самостоятельной цели поездки.",
+    "Не указано сохранившееся архитектурное наследие исторических периодов города."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392712832",
+  "metadata": {
+   "qid": "Q193420",
+   "title": "Miercurea Ciuc",
+   "pageid": 779678,
+   "lang": "en",
+   "revision": 1392712832,
+   "checked": "2026-12-23T05:57:58.448745+00:00",
+   "hashes": [
+    "76af26277482c50236bdc87d3e8d80ff8f32cb680602ad4da01642043f842247",
+    "9c345b7805750098537e3b5c5220d0eef413d255d38ae40bc8ef1ef559803028",
+    "311a1ea3fe4ddae4f1ab92c053cd11233149f561bbb6e1cde0b08f02e669b13d"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q195215",
+  "old": {
+   "name": "Changhua City",
+   "countries": [
+    "TW"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    24.0667,
+    120.5333
+   ],
+   "facts": {
+    "shortDescription": "A county-administered city in Changhua County, Taiwan",
+    "inceptionYear": 1951,
+    "areaSquareKm": 65.7
+   }
+  },
+  "known": {
+   "wd.description": "A county-administered city in Changhua County, Taiwan",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q713146 county-administered city",
+      {
+       "P580": [
+        [
+         "+1951-00-00T00:00:00Z",
+         9
+        ]
+       ]
+      }
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+65.68",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P610": [
+    "highest point",
+    [
+     [
+      "Q15919704 Yinhangshan"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1951-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Административный тип, год основания и площадь города указаны. Конкретные особенности для самостоятельной поездки отсутствуют.",
+    "Не указана отличительная природная особенность Yinhangshan, способная придать городу самостоятельную туристическую ценность."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392167096",
+  "metadata": {
+   "qid": "Q195215",
+   "title": "Changhua",
+   "pageid": 30874356,
+   "lang": "en",
+   "revision": 1392167096,
+   "checked": "2026-12-23T05:57:58.449547+00:00",
+   "hashes": [
+    "41e5a5d97fbe42e22147f936aa462ec19418c5efa86e050be205259e2f81f1c0",
+    "acea73ade3901a047d7f4df3396b8bba292248a3fca403e016e0d0f7c7638743",
+    "2939aa59aff6f30a313e4da6687cd1d3d35055f603afeaf087b7a9c94a83e9b2",
+    "9ce87c5201f94b0fd290a5dc31a4f325443fb903cbf15ad8ffaa4110a431dda9",
+    "0009a682bc2d739836df7143b0f5a50ea385d67f50f56f1d6bcf47a672e11c7d",
+    "0216f7a50e0fc6d0ccab16a42e632edff7bdc43e0d59e3eda9568d8a80516dcf",
+    "44b29db2347816d656243e38c22ef97c590f15b8fbfdb7e6bf9a4d65204b4bb4",
+    "70b35b15dbdf00bf95656f05e76ce75aa4586e631bbbee613189251f35fad053",
+    "7a15258e9376f1c1d59ef089ed8d8f8f0417053c07b9db5d414ca68f9a54372e",
+    "75caee1271b9659fd4eabb63a09101274175f8d224924db5e0e105d6b0fc966c"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q196786",
+  "old": {
+   "name": "Uglich",
+   "countries": [
+    "RU"
+   ],
+   "groups": [
+    "historicSites"
+   ],
+   "kind": "landmark",
+   "subtype": "historic_town",
+   "coordinates": [
+    57.5333,
+    38.3333
+   ],
+   "facts": {
+    "shortDescription": "human settlement in Uglichsky District, Yaroslavl Oblast, Russia",
+    "areaSquareKm": 27.0,
+    "elevationMeters": 120.0
+   }
+  },
+  "known": {
+   "wd.description": "human settlement in Uglichsky District, Yaroslavl Oblast, Russia",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q192287 administrative divisions of Russia"
+     ],
+     [
+      "Q7930989 city or town"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+0937-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+120",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+27",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Историческая категория указана в каталоге, конкретные исторические памятники или особенности поселения не описаны.",
+    "Не указан сохранившийся исторический памятник города."
+   ],
+   [
+    "/rps_country/RU",
+    "Страна согласована, отсутствуют конкретные сведения об исторических особенностях города как цели поездки.",
+    "Не описан конкретный памятник, раскрывающий значение Углича в истории России."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1384473408",
+  "metadata": {
+   "qid": "Q196786",
+   "title": "Uglich",
+   "pageid": 459668,
+   "lang": "en",
+   "revision": 1384473408,
+   "checked": "2026-12-23T05:57:58.449974+00:00",
+   "hashes": [
+    "a48f106d36e185ac531168092e098b2c068d4d7b361ad91a4357b35352198eaa",
+    "d587e3d80f135181744bb6f0ac44f36f19d122f5e0b6de25d34a5e70d5867383"
+   ]
+  }
+ }
+]

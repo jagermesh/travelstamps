@@ -28,7 +28,7 @@ extension Story {
     }
 }
 
-/// The bundled `stories.json` (`{"version": 1, "stories": {"wd:Q123": [{"title", "author", "url", "lang"}], ...}}`) read into a lookup by
+/// The bundled stories (the `stories` table of `roampass.sqlite`; `stories.json` is the same data as a file) (`{"version": 1, "stories": {"wd:Q123": [{"title", "author", "url", "lang"}], ...}}`) read into a lookup by
 /// place id. Lenient: anything unexpected gives an empty index or skips just the bad entry; never a crash. Alias resolution is the
 /// caller's job (pass `Catalog.canonicalID`).
 struct StoryIndex: Sendable, Equatable {
@@ -54,6 +54,27 @@ struct StoryIndex: Sendable, Equatable {
                 kept.append(story)
             }
             if !kept.isEmpty { out[placeID] = kept }
+        }
+        self.init(byPlace: out)
+    }
+
+    /// Reads the `stories` table of the bundled database (`place_id`, `ord`, `title`, `author`, `url`, `lang`). The rules of the
+    /// JSON reader apply (trim, at most `maxPerPlace`, duplicate URLs dropped, `ord` order); a row the JSON reader would skip
+    /// is a damaged database: `invalidValue(placeID:column:)` with `title` or `url`.
+    init(databaseAt url: URL) throws {
+        let reader = try CatalogDatabaseReader.open(url, requiring: ["stories"])
+        var out: [String: [Story]] = [:]
+        var seen: [String: Set<String>] = [:]
+        try reader.forEachRow("SELECT place_id, title, author, url, lang FROM stories ORDER BY place_id, ord") { s in
+            guard let placeID = CatalogDatabaseReader.text(s, 0) else { throw CatalogDatabaseError.notADatabase }
+            var entry: [String: Any] = [:]
+            for (key, column) in [("title", Int32(1)), ("author", 2), ("url", 3), ("lang", 4)] {
+                if let value = CatalogDatabaseReader.text(s, column) { entry[key] = value }
+            }
+            guard Self.trimmed(entry["title"]) != nil else { throw CatalogDatabaseError.invalidValue(placeID: placeID, column: "title") }
+            guard let story = Self.story(from: entry) else { throw CatalogDatabaseError.invalidValue(placeID: placeID, column: "url") }
+            guard out[placeID, default: []].count < Self.maxPerPlace, seen[placeID, default: []].insert(story.id).inserted else { return }
+            out[placeID, default: []].append(story)
         }
         self.init(byPlace: out)
     }

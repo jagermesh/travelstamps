@@ -397,7 +397,7 @@ def main():
     pvd = load_pageviews(args.pageviews_file, args.titles, args.country_langs) if pv_on else None
     if pv_on and pvd is None:
         sys.exit("--pageviews on needs pageviews.json and titles.json")
-    cat = lib.load_json(args.catalog)
+    cat = lib.load_catalog(args.catalog)
     places = sorted(cat["places"], key=lambda p: p["id"])
     details = lib.load_details(args.details)
     sigfile = lib.load_json(args.signals)

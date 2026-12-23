@@ -30,8 +30,9 @@ extension Catalog {
     }
 }
 
-/// One read-only connection and the single-pass readers of schema 2.
-private final class CatalogDatabaseReader {
+/// One read-only connection and the single-pass readers of schema 2. The readers of the other bundled tables (geo, stories,
+/// outlines) share the open, the table check and the schema check through `open(_:requiring:)`.
+final class CatalogDatabaseReader {
     private var db: OpaquePointer?
 
     init(url: URL) throws {
@@ -49,6 +50,30 @@ private final class CatalogDatabaseReader {
 
     deinit { sqlite3_close(db) }
 
+    /// Opens `url` read-only and immutable and checks that `meta` and the `tables` exist and that `meta.schema` is "2".
+    /// Order of the errors: `fileMissing`, `notADatabase`, `missingTable` (meta first), `schemaMissing`, `unsupportedSchema`.
+    static func open(_ url: URL, requiring tables: [String]) throws -> CatalogDatabaseReader {
+        guard FileManager.default.fileExists(atPath: url.path) else { throw CatalogDatabaseError.fileMissing }
+        let reader = try CatalogDatabaseReader(url: url)
+        let existing = try reader.tableNames()
+        for required in ["meta"] + tables where !existing.contains(required) { throw CatalogDatabaseError.missingTable(required) }
+        try reader.checkSchema()
+        return reader
+    }
+
+    func tableNames() throws -> Set<String> {
+        var tables = Set<String>()
+        try forEachRow("SELECT name FROM sqlite_master WHERE type = 'table'") { if let n = Self.text($0, 0) { tables.insert(n) } }
+        return tables
+    }
+
+    /// The `meta` value of `key`, nil when there is no such row.
+    func metaValue(_ key: String) throws -> String? {
+        var found: String?
+        try forEachRow("SELECT value FROM meta WHERE key = '\(key)'") { found = Self.text($0, 0) }
+        return found
+    }
+
     // MARK: Statement helpers
 
     private func prepare(_ sql: String) throws -> OpaquePointer {
@@ -61,7 +86,7 @@ private final class CatalogDatabaseReader {
     }
 
     /// Runs `body` for every row; anything but a clean end of the result is a damaged database.
-    private func forEachRow(_ sql: String, _ body: (OpaquePointer) throws -> Void) throws {
+    func forEachRow(_ sql: String, _ body: (OpaquePointer) throws -> Void) throws {
         let stmt = try prepare(sql)
         defer { sqlite3_finalize(stmt) }
         while true {
@@ -73,15 +98,15 @@ private final class CatalogDatabaseReader {
         }
     }
 
-    private static func text(_ s: OpaquePointer, _ i: Int32) -> String? {
+    static func text(_ s: OpaquePointer, _ i: Int32) -> String? {
         sqlite3_column_text(s, i).map { String(cString: $0) }
     }
 
-    private static func isNull(_ s: OpaquePointer, _ i: Int32) -> Bool { sqlite3_column_type(s, i) == SQLITE_NULL }
+    static func isNull(_ s: OpaquePointer, _ i: Int32) -> Bool { sqlite3_column_type(s, i) == SQLITE_NULL }
 
-    private static func double(_ s: OpaquePointer, _ i: Int32) -> Double? { isNull(s, i) ? nil : sqlite3_column_double(s, i) }
+    static func double(_ s: OpaquePointer, _ i: Int32) -> Double? { isNull(s, i) ? nil : sqlite3_column_double(s, i) }
 
-    private static func bool(_ s: OpaquePointer, _ i: Int32) -> Bool? { isNull(s, i) ? nil : sqlite3_column_int64(s, i) != 0 }
+    static func bool(_ s: OpaquePointer, _ i: Int32) -> Bool? { isNull(s, i) ? nil : sqlite3_column_int64(s, i) != 0 }
 
     // MARK: Rare keys (`places.extra`)
 
@@ -113,8 +138,7 @@ private final class CatalogDatabaseReader {
     // MARK: Reading
 
     func readAll() throws -> (places: [Place], countries: [CountryProfile], aliases: [String: String]) {
-        var tables = Set<String>()
-        try forEachRow("SELECT name FROM sqlite_master WHERE type = 'table'") { if let n = Self.text($0, 0) { tables.insert(n) } }
+        let tables = try tableNames()
         for required in ["meta", "places", "place_country", "place_interest", "countries", "aliases"] where !tables.contains(required) {
             throw CatalogDatabaseError.missingTable(required)
         }
@@ -127,7 +151,7 @@ private final class CatalogDatabaseReader {
         return (places, try readCountries(), try readAliases())
     }
 
-    private func checkSchema() throws {
+    func checkSchema() throws {
         var found: String?
         try forEachRow("SELECT value FROM meta WHERE key = 'schema'") { found = Self.text($0, 0) }
         guard let found else { throw CatalogDatabaseError.schemaMissing }
@@ -170,7 +194,7 @@ private final class CatalogDatabaseReader {
     private func readPlaces(codes: [String: [String]], interests: [String: [String]],
                             ratings: [String: PlaceRatings]) throws -> [Place] {
         let sql = """
-        SELECT id, name, kind, subtype, biome, lat, lon, pop, city_region, city, feat, ai_featured, ai_rating, ai_confidence,
+        SELECT id, name, kind, subtype, biome, lat, lon, pop, city_region, city, rps_featured, ai_featured, ai_rating, ai_confidence,
                ai_review, retired, umbrella, country_only, extra FROM places ORDER BY ord
         """
         var places: [Place] = []

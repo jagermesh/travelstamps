@@ -6,8 +6,8 @@ import Foundation
 /// search for the tier): the ORDERED id list of `Catalog.places(in:query:)` must equal a naive reference built here from the public
 /// `Place` data and the documented ranking rules, for a spread of queries on the real catalog, in Global and Home scope, with and without
 /// enabled interests and hidden base groups. The reference is `CatalogPerformanceTests.referencePlaces` (filter, then tier 1 name
-/// prefix / 2 prefix of a later word / 3 inside a word / 4 region only / 5 film title only, then shown-or-featured first, then
-/// popularity descending, then folded name, then id); it was derived from the documented rules and the previous implementation.
+/// prefix / 2 prefix of a later word / 3 inside a word / 4 region only / 5 film title only, then the rating of the place in the active
+/// context (score descending, unscored last), then folded name, then id; with `featuredOnly: true` the old featured / popularity order).
 struct SearchRankingEquivalenceTests {
     /// The 13 prefixes of "national park", trimmed like the search trims them (so "national" and "national " are one query), then a spread of
     /// others. Every non-empty query returns several places on the real catalog (see `everyQueryReturnsSeveralPlaces`).
@@ -137,7 +137,7 @@ struct SearchRankingEquivalenceTests {
             let r = region.map { ",\"region\":\"\($0)\"" } ?? ""
             return """
             {"id":"\(id)","name":"\(name)","countryCodes":[\(cc)],"kind":"landmark","subtype":"x","biome":"city","latitude":10,"longitude":20,\
-            "pop":\(pop),"ai_featured":\(feat)\(ints)\(f)\(r)}
+            "pop":\(pop),"rps_featured":\(feat)\(ints)\(f)\(r)}
             """
         }
     }
@@ -228,14 +228,15 @@ struct SearchRankingEquivalenceTests {
 
     /// (4) All-equal popularity with a mix of featured and interest-shown places over more than 256 matches of the same tier:
     /// only the counted flag and the position (folded name, id) order them.
-    @Test func equalPopularityWithMixedFlagsIsOrderedByFlagThenPosition() throws {
+    @Test func equalPopularityWithMixedFlagsIsOrderedByPositionOnly() throws {
         var rng = CatalogPerformanceTests.SeededGenerator(state: 4)
         let specs = (0..<420).map { i -> Spec in
             Spec(id: "b\(i)", name: "Beta \(Int.random(in: 0..<40, using: &rng)) \(i % 13)", feat: i % 5 == 0, pop: 5,
                  interests: i % 3 == 0 ? ["castles"] : [])
         }
         let c = try Self.catalog(specs)
-        #expect(ids(c, .global, "US", "beta", [.castles], []) != ids(c, .global, "US", "beta", [], []), "the interest set really changes the order")
+        // Search no longer ranks by the featured / interest-shown flag: the interest set does not change the order (no scores here: folded name, id).
+        #expect(ids(c, .global, "US", "beta", [.castles], []) == ids(c, .global, "US", "beta", [], []), "the interest set does not change the order")
         expectEquivalent(c, queries: ["beta", "bet", "b"], label: "equal pop",
                          sets: [([], []), ([.castles], []), ([.castles], [.landmarks]), ([.lighthouses], [])])
     }
@@ -268,11 +269,12 @@ struct SearchRankingEquivalenceTests {
         let c = try Self.catalog(specs)
         expectEquivalent(c, queries: ["ana", "anabelle park", "anabelle park extra", "an", "a", "ana ", " ana", "ANA", "cafe ana", "café", "ångström", "angstrom-ana", "zurich", "ürich"], label: "tier edges (\(filler))",
                          sets: [([], [])])
-        // Tier 1 (featured first), tier 2 (popularity 99 first, then folded name: angstrom-ana, cafe ana, sana-ana, xanadu anabel), tier 3
-        // (popularity 10 ties by folded name: "banana island", then the "qana" fillers, then "zurichana").
+        // No place has a score, so inside a tier the order is the folded name, then id (neither the featured flag nor popularity decides):
+        // tier 1 "ana", "anabelle park"; tier 2 "angstrom-ana", "cafe ana", "dante's ana cove", "sana-ana", "xanadu anabel"; tier 3
+        // "banana island", then the "qana" fillers, then "zurichana".
         let got = ids(c, .global, "US", "ana", [], [])
-        #expect(Array(got.prefix(8)) == ["t4", "t1", "t7", "t9", "t8", "t6", "t2", "t3"], "\(Array(got.prefix(10)))")
-        if filler == 0 { #expect(got == ["t4", "t1", "t7", "t9", "t8", "t6", "t2", "t3", "t10"], "\(got)") }
+        #expect(Array(got.prefix(8)) == ["t1", "t4", "t9", "t8", "t7", "t6", "t2", "t3"], "\(Array(got.prefix(10)))")
+        if filler == 0 { #expect(got == ["t1", "t4", "t9", "t8", "t7", "t6", "t2", "t3", "t10"], "\(got)") }
         #expect(!got.contains("t5"), "a name shorter than the needle does not match")
     }
 }

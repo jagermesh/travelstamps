@@ -80,7 +80,7 @@ struct WaterfallsTests {
     // MARK: Awards
 
     private func waterfalls(_ n: Int, extra: [String] = []) throws -> Catalog {
-        try I.catalog((1...n).map { I.place(String(format: "wf%03d", $0), ["FR"], "landmark", "waterfall", feat: $0 % 2 == 0, interests: ["waterfalls"]) } + extra)
+        try I.catalog((1...n).map { I.place(String(format: "wf%03d", $0), ["FR"], "landmark", "waterfall", feat: true, interests: ["waterfalls"]) } + extra)
     }
     private func visits(_ n: Int) -> [Visit] { (1...n).map { A.visit(String(format: "wf%03d", $0), day: Double($0)) } }
 

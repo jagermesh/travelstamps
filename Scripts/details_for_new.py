@@ -49,3 +49,5 @@ import details_blocklist
 details_blocklist.apply(D)
 _, changed = details_store.save(D)
 print("added", add, "records; total", len(D), "details.sqlite", "written" if changed else "unchanged", "missing", len(ids_cat - set(D)))
+import catalog_io
+catalog_io.refresh_after("details.sqlite", changed)

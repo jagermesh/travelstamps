@@ -56,10 +56,22 @@ struct DetailsDataTests {
 
     // MARK: coverage thresholds
 
-    /// 22,513 records after audit phase 3 (22,468 after phase 2); 21,752 after phase 1; retired and aliased places carry no record.
+    /// 22,512 records after audit phase 3 and the retirement of Stone Bridge wd:Q12367079 (22,513 before; 22,468 after phase 2; 21,752 after phase 1);
+    /// retired and aliased places carry no record.
     @Test func theDetailsDatabaseHasTheExpectedRecordCount() throws {
         let n = try Self.records().count
-        #expect(n == 22_513, "records = \(n)")
+        #expect(n == 22_512, "records = \(n)")
+    }
+
+    /// The archived Stone Bridge has no details record; the 22,512 others are all still there (one record fewer than the 22,513 before).
+    @Test func theRetiredStoneBridgeHasNoDetailsRecordAndNoOtherRecordIsLost() throws {
+        let recs = try Self.records()
+        #expect(recs["wd:Q12367079"] == nil)
+        #expect(recs.count == 22_513 - 1)
+        let catalog = try CatalogDataTests.load()
+        #expect(catalog.place(id: "wd:Q12367079")?.retired == true)
+        // Every record belongs to an active place, so exactly the retired card's record is gone.
+        #expect(Set(recs.keys).isSubset(of: Set(catalog.places.filter { !$0.retired }.map(\.id))))
     }
 
     /// The four owner landmarks (Chichen Itza, Persepolis, Teotihuacan, Hagia Sophia) each have Wikidata (CC0 1.0) and Wikipedia

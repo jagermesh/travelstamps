@@ -1,0 +1,23 @@
+{
+  "catalog_sha256": "efa421de7dc2468d9720de482cddfeb28b5b41312c4ebf05bff9c0f349eed4f2",
+  "db_sha256": "71eb69321490e010663b9fca84046206af16d46dd0054546a237a4bdae0c0314",
+  "stage01_inputs": "26467ace4650fa5ba2add3f59423cf938bccca4d2808b3cc3b8f8f84b3c81267",
+  "active_places": 22610,
+  "previous_paths": 100106,
+  "current_paths": 100106,
+  "previous_only": 46,
+  "current_only": 46,
+  "actions": {
+    "recheck": 72,
+    "retire": 46,
+    "new": 46,
+    "preserve": 17,
+    "wait_map_check": 6
+  },
+  "csv_sha256": "69f1255f3ed46f2e0477f21f6161ff0bcbd62047accdc38de2163fb2d87f731d",
+  "source_hashes": {
+    "catalog-final-20261223": "01f87bf3d6add24f696784a4fc2b614f70c0725eddd08b964f694b8ac0336656",
+    "catalog-second-20261223": "7659f7571c3039c5508cd02af3917fec5934ca28fe4f4ec670d71ccd2fc87dfa"
+  },
+  "note": "Offline audit of assignments 1 and 2 only. Not a score import. New and recheck need fresh facts and scoring separately. Do not migrate retired scores. Map check is pending."
+}

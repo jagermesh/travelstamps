@@ -90,7 +90,7 @@ struct InterestCapitalsTests {
 
     private func capitalsCatalog(_ n: Int) throws -> Catalog {
         try I.catalog((1...n).map { I.place(String(format: "cap%03d", $0), ["FR"], "landmark", "capital",
-                                              feat: $0 % 2 == 0, interest: "capitals") } + [I.place("n1")])
+                                              feat: true, interest: "capitals") } + [I.place("n1")])
     }
 
     private func visits(_ n: Int) -> [Visit] { (1...n).map { A.visit(String(format: "cap%03d", $0), day: Double($0)) } }

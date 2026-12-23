@@ -27,7 +27,7 @@ def main():
     ap.add_argument("--catalog", default=lib.DEFAULT_CATALOG)
     ap.add_argument("--pace", type=float, default=2.5)
     args = ap.parse_args()
-    cat = lib.load_json(args.catalog)
+    cat = lib.load_catalog(args.catalog)
     places = cat["places"]
     ids = sorted(p["id"][3:] for p in places)
     countries = sorted({c for p in places for c in p.get("countryCodes", [])})

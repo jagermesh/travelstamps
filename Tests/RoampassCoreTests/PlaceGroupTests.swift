@@ -6,7 +6,7 @@ enum GroupFixture {
     static func place(_ id: String, _ name: String, _ codes: [String], _ kind: String, _ subtype: String,
                       feat: Bool = true, retired: Bool = false) -> String {
         let c = codes.map { "\"\($0)\"" }.joined(separator: ",")
-        let extra = (feat ? "" : ",\"feat\":false") + (retired ? ",\"retired\":true" : "")
+        let extra = (feat ? "" : ",\"rps_featured\":false") + (retired ? ",\"retired\":true" : "")
         return "{\"id\":\"\(id)\",\"name\":\"\(name)\",\"countryCodes\":[\(c)],\"kind\":\"\(kind)\","
             + "\"subtype\":\"\(subtype)\",\"biome\":\"forest\",\"latitude\":10,\"longitude\":20\(extra)}"
     }
@@ -206,14 +206,14 @@ struct PlaceGroupProgressTests {
         #expect(global.groups.map(\.total) == [1, 1, 1, 2, 3])
     }
 
-    @Test func visitsCountOncePerFeaturedPlaceAndNonFeaturedGoToExtra() throws {
+    @Test func visitsCountOncePerPlaceAndNonFeaturedVisitsCountOnBothSides() throws {
         let c = try G.mixed()
         let s = summary(c, ["n1", "n1", "n2", "h2", "gone", "wd:unknown", "mb"], .home)
-        #expect(entry(s, .nationalParks)?.visited == 1)
-        #expect(entry(s, .historicSites)?.visited == 0)
+        #expect(entry(s, .nationalParks) == GroupProgress(group: .nationalParks, visited: 2, total: 2))   // n1 and the non-featured n2
+        #expect(entry(s, .historicSites)?.visited == 1)       // h2 (not featured, visited) counts; h1 does not
         #expect(entry(s, .landmarks)?.visited == 0)      // mb is not in US scope
-        #expect(s.extraVisited == 2)                          // n2 and h2
-        #expect(s.visited == 1)
+        #expect(s.extraVisited == 0)                          // n2 and h2 count, they are not extra any more
+        #expect(s.visited == 3)
     }
 
     @Test func multiCountryPlaceCountsInEachOfItsHomeScopes() throws {

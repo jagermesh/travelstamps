@@ -1,0 +1,6137 @@
+[
+  {
+    "id": "wd:Q207680",
+    "action": "change",
+    "current": {
+      "id": "wd:Q207680",
+      "name": "Mount Kazbek",
+      "countryCodes": [
+        "RU"
+      ],
+      "region": "North Ossetia–Alania",
+      "regions": [
+        "North Ossetia–Alania",
+        "Mtskheta-Mtianeti"
+      ],
+      "latitude": 42.6969,
+      "longitude": 44.5189,
+      "kind": "landmark",
+      "subtype": "mountain",
+      "biome": "mountain",
+      "interests": [
+        "mountains"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q207680",
+      "name": "Mount Kazbek",
+      "countryCodes": [
+        "GE"
+      ],
+      "region": "Mtskheta-Mtianeti",
+      "regions": [
+        "Mtskheta-Mtianeti"
+      ],
+      "latitude": 42.6969,
+      "longitude": 44.5189,
+      "kind": "landmark",
+      "subtype": "mountain",
+      "biome": "mountain",
+      "interests": [
+        "mountains"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {
+      "countryCodes": {
+        "changed": true,
+        "before_present": true,
+        "before": [
+          "RU"
+        ],
+        "proposed_present": true,
+        "proposed": [
+          "GE"
+        ]
+      },
+      "region": {
+        "changed": true,
+        "before_present": true,
+        "before": "North Ossetia–Alania",
+        "proposed_present": true,
+        "proposed": "Mtskheta-Mtianeti"
+      },
+      "regions": {
+        "changed": true,
+        "before_present": true,
+        "before": [
+          "North Ossetia–Alania",
+          "Mtskheta-Mtianeti"
+        ],
+        "proposed_present": true,
+        "proposed": [
+          "Mtskheta-Mtianeti"
+        ]
+      }
+    },
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "mountains"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/RU",
+        "/rps_interest/landmarks",
+        "/rps_interest/mountains",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_country_interest/RU/mountains"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": true,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "mountains"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "mountains"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "mountains"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GE",
+        "/rps_interest/landmarks",
+        "/rps_interest/mountains",
+        "/rps_country_interest/GE/landmarks",
+        "/rps_country_interest/GE/mountains"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "mountains"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "GE"
+        ],
+        "home_no_interests": [
+          "GE"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "mountains"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "GE"
+        ],
+        "home_no_interests": [
+          "GE"
+        ]
+      }
+    },
+    "removed": [
+      "/rps_country/RU",
+      "/rps_country_interest/RU/landmarks",
+      "/rps_country_interest/RU/mountains"
+    ],
+    "added": [
+      "/rps_country/GE",
+      "/rps_country_interest/GE/landmarks",
+      "/rps_country_interest/GE/mountains"
+    ],
+    "recheck": [
+      "/rps",
+      "/rps_interest/landmarks",
+      "/rps_interest/mountains"
+    ]
+  },
+  {
+    "id": "wd:Q216993",
+    "action": "change",
+    "current": {
+      "id": "wd:Q216993",
+      "name": "Ios",
+      "countryCodes": [
+        "GR"
+      ],
+      "region": "Decentralized Administration of the Aegean",
+      "latitude": 36.7167,
+      "longitude": 25.3167,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "coast",
+      "interests": [
+        "regionalCities"
+      ],
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q216993",
+      "name": "Ios",
+      "countryCodes": [
+        "GR"
+      ],
+      "region": "Decentralized Administration of the Aegean",
+      "latitude": 36.7167,
+      "longitude": 25.3167,
+      "kind": "landmark",
+      "subtype": "landmark",
+      "biome": "coast",
+      "interests": [],
+      "ai_featured": true
+    },
+    "delta": {
+      "subtype": {
+        "changed": true,
+        "before_present": true,
+        "before": "city",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "biome": {
+        "changed": false,
+        "before_present": true,
+        "before": "coast",
+        "proposed_present": true,
+        "proposed": "coast"
+      },
+      "interests": {
+        "changed": true,
+        "before_present": true,
+        "before": [
+          "regionalCities"
+        ],
+        "proposed_present": true,
+        "proposed": []
+      }
+    },
+    "before": {
+      "base": null,
+      "interests": [
+        "regionalCities"
+      ],
+      "rps_groups": [
+        "regionalCities"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GR",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/GR/regionalCities"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "GR"
+        ],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "GR"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [],
+      "rps_groups": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GR",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/GR/landmarks"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "GR"
+        ],
+        "home_no_interests": [
+          "GR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "GR"
+        ],
+        "home_no_interests": [
+          "GR"
+        ]
+      }
+    },
+    "removed": [
+      "/rps_interest/regionalCities",
+      "/rps_country_interest/GR/regionalCities"
+    ],
+    "added": [
+      "/rps_interest/landmarks",
+      "/rps_country_interest/GR/landmarks"
+    ],
+    "recheck": [
+      "/rps",
+      "/rps_country/GR"
+    ]
+  },
+  {
+    "id": "wd:Q527809",
+    "action": "change",
+    "current": {
+      "id": "wd:Q527809",
+      "name": "Kalymnos",
+      "countryCodes": [
+        "GR"
+      ],
+      "region": "Decentralized Administration of the Aegean",
+      "latitude": 36.9959,
+      "longitude": 26.995,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "coast",
+      "interests": [
+        "regionalCities"
+      ],
+      "feat": false,
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q527809",
+      "name": "Kalymnos",
+      "countryCodes": [
+        "GR"
+      ],
+      "region": "Decentralized Administration of the Aegean",
+      "latitude": 36.9959,
+      "longitude": 26.995,
+      "kind": "landmark",
+      "subtype": "landmark",
+      "biome": "coast",
+      "interests": [],
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {
+      "subtype": {
+        "changed": true,
+        "before_present": true,
+        "before": "city",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "biome": {
+        "changed": false,
+        "before_present": true,
+        "before": "coast",
+        "proposed_present": true,
+        "proposed": "coast"
+      },
+      "interests": {
+        "changed": true,
+        "before_present": true,
+        "before": [
+          "regionalCities"
+        ],
+        "proposed_present": true,
+        "proposed": []
+      }
+    },
+    "before": {
+      "base": null,
+      "interests": [
+        "regionalCities"
+      ],
+      "rps_groups": [
+        "regionalCities"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GR",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/GR/regionalCities"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "GR"
+        ],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "GR"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [],
+      "rps_groups": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GR",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/GR/landmarks"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "GR"
+        ],
+        "home_no_interests": [
+          "GR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "removed": [
+      "/rps_interest/regionalCities",
+      "/rps_country_interest/GR/regionalCities"
+    ],
+    "added": [
+      "/rps_interest/landmarks",
+      "/rps_country_interest/GR/landmarks"
+    ],
+    "recheck": [
+      "/rps",
+      "/rps_country/GR"
+    ]
+  },
+  {
+    "id": "wd:Q654866",
+    "action": "change",
+    "current": {
+      "id": "wd:Q654866",
+      "name": "Saint Peter Church, Capernaum",
+      "countryCodes": [
+        "IL"
+      ],
+      "region": "Northern District",
+      "latitude": 32.8806,
+      "longitude": 35.5754,
+      "kind": "national",
+      "subtype": "national_park",
+      "biome": "historic",
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q654866",
+      "name": "Saint Peter Church, Capernaum",
+      "countryCodes": [
+        "IL"
+      ],
+      "region": "Northern District",
+      "latitude": 32.8806,
+      "longitude": 35.5754,
+      "kind": "landmark",
+      "subtype": "temple",
+      "biome": "historic",
+      "ai_featured": true
+    },
+    "delta": {
+      "kind": {
+        "changed": true,
+        "before_present": true,
+        "before": "national",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "changed": true,
+        "before_present": true,
+        "before": "national_park",
+        "proposed_present": true,
+        "proposed": "temple"
+      }
+    },
+    "before": {
+      "base": "nationalParks",
+      "interests": [],
+      "rps_groups": [
+        "nationalParks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IL",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/IL/nationalParks"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "nationalParks"
+        ],
+        "groups_no_interests": [
+          "nationalParks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IL"
+        ],
+        "home_no_interests": [
+          "IL"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "nationalParks"
+        ],
+        "groups_no_interests": [
+          "nationalParks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IL"
+        ],
+        "home_no_interests": [
+          "IL"
+        ]
+      }
+    },
+    "after": {
+      "base": "historicSites",
+      "interests": [],
+      "rps_groups": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IL",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/IL/historicSites"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "historicSites"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IL"
+        ],
+        "home_no_interests": [
+          "IL"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "historicSites"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IL"
+        ],
+        "home_no_interests": [
+          "IL"
+        ]
+      }
+    },
+    "removed": [
+      "/rps_interest/nationalParks",
+      "/rps_country_interest/IL/nationalParks"
+    ],
+    "added": [
+      "/rps_interest/historicSites",
+      "/rps_country_interest/IL/historicSites"
+    ],
+    "recheck": [
+      "/rps",
+      "/rps_country/IL"
+    ]
+  },
+  {
+    "id": "wd:Q658437",
+    "action": "change",
+    "current": {
+      "id": "wd:Q658437",
+      "name": "Imbros",
+      "countryCodes": [
+        "TR"
+      ],
+      "region": "Çanakkale Province",
+      "latitude": 40.2331,
+      "longitude": 25.903,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "coast",
+      "interests": [
+        "regionalCities"
+      ],
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q658437",
+      "name": "Imbros",
+      "countryCodes": [
+        "TR"
+      ],
+      "region": "Çanakkale Province",
+      "latitude": 40.2331,
+      "longitude": 25.903,
+      "kind": "landmark",
+      "subtype": "landmark",
+      "biome": "coast",
+      "interests": [],
+      "ai_featured": false
+    },
+    "delta": {
+      "subtype": {
+        "changed": true,
+        "before_present": true,
+        "before": "city",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "biome": {
+        "changed": false,
+        "before_present": true,
+        "before": "coast",
+        "proposed_present": true,
+        "proposed": "coast"
+      },
+      "interests": {
+        "changed": true,
+        "before_present": true,
+        "before": [
+          "regionalCities"
+        ],
+        "proposed_present": true,
+        "proposed": []
+      }
+    },
+    "before": {
+      "base": null,
+      "interests": [
+        "regionalCities"
+      ],
+      "rps_groups": [
+        "regionalCities"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/TR",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/TR/regionalCities"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "TR"
+        ],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "TR"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [],
+      "rps_groups": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/TR",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/TR/landmarks"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "TR"
+        ],
+        "home_no_interests": [
+          "TR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "removed": [
+      "/rps_interest/regionalCities",
+      "/rps_country_interest/TR/regionalCities"
+    ],
+    "added": [
+      "/rps_interest/landmarks",
+      "/rps_country_interest/TR/landmarks"
+    ],
+    "recheck": [
+      "/rps",
+      "/rps_country/TR"
+    ]
+  },
+  {
+    "id": "wd:Q753162",
+    "action": "change",
+    "current": {
+      "id": "wd:Q753162",
+      "name": "Sacri Monti of Piedmont and Lombardy",
+      "countryCodes": [
+        "IT"
+      ],
+      "region": "Lombardy",
+      "regions": [
+        "Lombardy",
+        "Piedmont"
+      ],
+      "latitude": 45.9746,
+      "longitude": 9.1696,
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "biome": "monument",
+      "interests": [
+        "unesco"
+      ],
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q753162",
+      "name": "Sacri Monti of Piedmont and Lombardy",
+      "countryCodes": [
+        "IT"
+      ],
+      "region": "Lombardy",
+      "regions": [
+        "Lombardy",
+        "Piedmont"
+      ],
+      "latitude": 45.9746,
+      "longitude": 9.1696,
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "biome": "monument",
+      "interests": [
+        "unesco"
+      ],
+      "ai_featured": true
+    },
+    "delta": {
+      "subtype": {
+        "changed": true,
+        "before_present": true,
+        "before": "cathedral",
+        "proposed_present": true,
+        "proposed": "world_heritage"
+      }
+    },
+    "before": {
+      "base": "historicSites",
+      "interests": [
+        "unesco"
+      ],
+      "rps_groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IT",
+        "/rps_interest/historicSites",
+        "/rps_interest/unesco",
+        "/rps_country_interest/IT/historicSites",
+        "/rps_country_interest/IT/unesco"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "historicSites",
+          "unesco"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IT"
+        ],
+        "home_no_interests": [
+          "IT"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "historicSites",
+          "unesco"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IT"
+        ],
+        "home_no_interests": [
+          "IT"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "unesco"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IT",
+        "/rps_interest/landmarks",
+        "/rps_interest/unesco",
+        "/rps_country_interest/IT/landmarks",
+        "/rps_country_interest/IT/unesco"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "unesco"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IT"
+        ],
+        "home_no_interests": [
+          "IT"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "unesco"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IT"
+        ],
+        "home_no_interests": [
+          "IT"
+        ]
+      }
+    },
+    "removed": [
+      "/rps_interest/historicSites",
+      "/rps_country_interest/IT/historicSites"
+    ],
+    "added": [
+      "/rps_interest/landmarks",
+      "/rps_country_interest/IT/landmarks"
+    ],
+    "recheck": [
+      "/rps",
+      "/rps_country/IT",
+      "/rps_interest/unesco",
+      "/rps_country_interest/IT/unesco"
+    ]
+  },
+  {
+    "id": "wd:Q1340624",
+    "action": "change",
+    "current": {
+      "id": "wd:Q1340624",
+      "name": "Rano Kau",
+      "countryCodes": [
+        "CL"
+      ],
+      "region": "Valparaíso Region",
+      "city": "Isla de Pascua",
+      "latitude": -27.1864,
+      "longitude": -109.4353,
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "biome": "historic",
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q1340624",
+      "name": "Rano Kau",
+      "countryCodes": [
+        "CL"
+      ],
+      "region": "Valparaíso Region",
+      "city": "Isla de Pascua",
+      "latitude": -27.1864,
+      "longitude": -109.4353,
+      "kind": "landmark",
+      "subtype": "mountain",
+      "biome": "volcano",
+      "feat": false,
+      "ai_featured": true,
+      "interests": [
+        "mountains"
+      ]
+    },
+    "delta": {
+      "subtype": {
+        "changed": true,
+        "before_present": true,
+        "before": "archaeological_site",
+        "proposed_present": true,
+        "proposed": "mountain"
+      },
+      "biome": {
+        "changed": true,
+        "before_present": true,
+        "before": "historic",
+        "proposed_present": true,
+        "proposed": "volcano"
+      },
+      "interests": {
+        "changed": true,
+        "before_present": false,
+        "before": null,
+        "proposed_present": true,
+        "proposed": [
+          "mountains"
+        ]
+      }
+    },
+    "before": {
+      "base": "historicSites",
+      "interests": [],
+      "rps_groups": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CL",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/CL/historicSites"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "historicSites"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "CL"
+        ],
+        "home_no_interests": [
+          "CL"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "historicSites"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "CL"
+        ],
+        "home_no_interests": [
+          "CL"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "mountains"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CL",
+        "/rps_interest/landmarks",
+        "/rps_interest/mountains",
+        "/rps_country_interest/CL/landmarks",
+        "/rps_country_interest/CL/mountains"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "mountains"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "CL"
+        ],
+        "home_no_interests": [
+          "CL"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "mountains"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "CL"
+        ],
+        "home_no_interests": [
+          "CL"
+        ]
+      }
+    },
+    "removed": [
+      "/rps_interest/historicSites",
+      "/rps_country_interest/CL/historicSites"
+    ],
+    "added": [
+      "/rps_interest/landmarks",
+      "/rps_interest/mountains",
+      "/rps_country_interest/CL/landmarks",
+      "/rps_country_interest/CL/mountains"
+    ],
+    "recheck": [
+      "/rps",
+      "/rps_country/CL"
+    ]
+  },
+  {
+    "id": "wd:Q1516096",
+    "action": "change",
+    "current": {
+      "id": "wd:Q1516096",
+      "name": "Tochal",
+      "countryCodes": [
+        "IR"
+      ],
+      "region": "Tehran Province",
+      "latitude": 35.8842,
+      "longitude": 51.4197,
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "biome": "mountain",
+      "interests": [
+        "skiResorts"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q1516096",
+      "name": "Tochal",
+      "countryCodes": [
+        "IR"
+      ],
+      "region": "Tehran Province",
+      "latitude": 35.8842,
+      "longitude": 51.4197,
+      "kind": "landmark",
+      "subtype": "mountain",
+      "biome": "mountain",
+      "interests": [
+        "mountains"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {
+      "subtype": {
+        "changed": true,
+        "before_present": true,
+        "before": "ski_resort",
+        "proposed_present": true,
+        "proposed": "mountain"
+      },
+      "interests": {
+        "changed": true,
+        "before_present": true,
+        "before": [
+          "skiResorts"
+        ],
+        "proposed_present": true,
+        "proposed": [
+          "mountains"
+        ]
+      }
+    },
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "skiResorts"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IR",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts",
+        "/rps_country_interest/IR/landmarks",
+        "/rps_country_interest/IR/skiResorts"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IR"
+        ],
+        "home_no_interests": [
+          "IR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IR"
+        ],
+        "home_no_interests": [
+          "IR"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "mountains"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IR",
+        "/rps_interest/landmarks",
+        "/rps_interest/mountains",
+        "/rps_country_interest/IR/landmarks",
+        "/rps_country_interest/IR/mountains"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "mountains"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IR"
+        ],
+        "home_no_interests": [
+          "IR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "mountains"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IR"
+        ],
+        "home_no_interests": [
+          "IR"
+        ]
+      }
+    },
+    "removed": [
+      "/rps_interest/skiResorts",
+      "/rps_country_interest/IR/skiResorts"
+    ],
+    "added": [
+      "/rps_interest/mountains",
+      "/rps_country_interest/IR/mountains"
+    ],
+    "recheck": [
+      "/rps",
+      "/rps_country/IR",
+      "/rps_interest/landmarks",
+      "/rps_country_interest/IR/landmarks"
+    ]
+  },
+  {
+    "id": "wd:Q3545006",
+    "action": "change",
+    "current": {
+      "id": "wd:Q3545006",
+      "name": "USS Cairo",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Mississippi",
+      "latitude": 32.3758,
+      "longitude": -90.8667,
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "biome": "coast",
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q3545006",
+      "name": "USS Cairo",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Mississippi",
+      "latitude": 32.3758,
+      "longitude": -90.8667,
+      "kind": "landmark",
+      "subtype": "museum",
+      "biome": "historic",
+      "ai_featured": false,
+      "interests": [
+        "museums"
+      ]
+    },
+    "delta": {
+      "subtype": {
+        "changed": true,
+        "before_present": true,
+        "before": "dive_site",
+        "proposed_present": true,
+        "proposed": "museum"
+      },
+      "biome": {
+        "changed": true,
+        "before_present": true,
+        "before": "coast",
+        "proposed_present": true,
+        "proposed": "historic"
+      },
+      "interests": {
+        "changed": true,
+        "before_present": false,
+        "before": null,
+        "proposed_present": true,
+        "proposed": [
+          "museums"
+        ]
+      }
+    },
+    "before": {
+      "base": "landmarks",
+      "interests": [],
+      "rps_groups": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/US/landmarks"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "museums"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "museums"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/landmarks",
+        "/rps_interest/museums",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/museums"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "museums"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "museums"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [
+      "/rps_interest/museums",
+      "/rps_country_interest/US/museums"
+    ],
+    "recheck": [
+      "/rps",
+      "/rps_country/US",
+      "/rps_interest/landmarks",
+      "/rps_country_interest/US/landmarks"
+    ]
+  },
+  {
+    "id": "wd:Q6978237",
+    "action": "change",
+    "current": {
+      "id": "wd:Q6978237",
+      "name": "National Reserve \"Sophia of Kyiv\"",
+      "countryCodes": [
+        "UA"
+      ],
+      "region": "Kyiv",
+      "latitude": 50.45,
+      "longitude": 30.5167,
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "biome": "forest",
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q6978237",
+      "name": "National Reserve \"Sophia of Kyiv\"",
+      "countryCodes": [
+        "UA"
+      ],
+      "region": "Kyiv",
+      "latitude": 50.45,
+      "longitude": 30.5167,
+      "kind": "landmark",
+      "subtype": "museum",
+      "biome": "historic",
+      "feat": false,
+      "ai_featured": true,
+      "interests": [
+        "museums"
+      ]
+    },
+    "delta": {
+      "kind": {
+        "changed": true,
+        "before_present": true,
+        "before": "protected",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "changed": true,
+        "before_present": true,
+        "before": "nature_reserve",
+        "proposed_present": true,
+        "proposed": "museum"
+      },
+      "biome": {
+        "changed": true,
+        "before_present": true,
+        "before": "forest",
+        "proposed_present": true,
+        "proposed": "historic"
+      },
+      "interests": {
+        "changed": true,
+        "before_present": false,
+        "before": null,
+        "proposed_present": true,
+        "proposed": [
+          "museums"
+        ]
+      }
+    },
+    "before": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/UA",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/UA/natureReserves"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "UA"
+        ],
+        "home_no_interests": [
+          "UA"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "UA"
+        ],
+        "home_no_interests": [
+          "UA"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "museums"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "museums"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/UA",
+        "/rps_interest/landmarks",
+        "/rps_interest/museums",
+        "/rps_country_interest/UA/landmarks",
+        "/rps_country_interest/UA/museums"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "museums"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "UA"
+        ],
+        "home_no_interests": [
+          "UA"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "museums"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "UA"
+        ],
+        "home_no_interests": [
+          "UA"
+        ]
+      }
+    },
+    "removed": [
+      "/rps_interest/natureReserves",
+      "/rps_country_interest/UA/natureReserves"
+    ],
+    "added": [
+      "/rps_interest/landmarks",
+      "/rps_interest/museums",
+      "/rps_country_interest/UA/landmarks",
+      "/rps_country_interest/UA/museums"
+    ],
+    "recheck": [
+      "/rps",
+      "/rps_country/UA"
+    ]
+  },
+  {
+    "id": "wd:Q7590832",
+    "action": "change",
+    "current": {
+      "id": "wd:Q7590832",
+      "name": "St. Nicholas Fortress",
+      "countryCodes": [
+        "HR"
+      ],
+      "region": "Adriatic Croatia",
+      "city": "Šibenik",
+      "latitude": 43.7216,
+      "longitude": 15.8545,
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "biome": "historic",
+      "interests": [
+        "unesco"
+      ],
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q7590832",
+      "name": "St. Nicholas Fortress",
+      "countryCodes": [
+        "HR"
+      ],
+      "region": "Adriatic Croatia",
+      "city": "Šibenik",
+      "latitude": 43.7216,
+      "longitude": 15.8545,
+      "kind": "landmark",
+      "subtype": "castle",
+      "biome": "historic",
+      "interests": [
+        "unesco"
+      ],
+      "ai_featured": true
+    },
+    "delta": {
+      "subtype": {
+        "changed": true,
+        "before_present": true,
+        "before": "historic_town",
+        "proposed_present": true,
+        "proposed": "castle"
+      }
+    },
+    "before": {
+      "base": "historicSites",
+      "interests": [
+        "unesco"
+      ],
+      "rps_groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/HR",
+        "/rps_interest/historicSites",
+        "/rps_interest/unesco",
+        "/rps_country_interest/HR/historicSites",
+        "/rps_country_interest/HR/unesco"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "historicSites",
+          "unesco"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "HR"
+        ],
+        "home_no_interests": [
+          "HR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "historicSites",
+          "unesco"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "HR"
+        ],
+        "home_no_interests": [
+          "HR"
+        ]
+      }
+    },
+    "after": {
+      "base": "historicSites",
+      "interests": [
+        "unesco"
+      ],
+      "rps_groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/HR",
+        "/rps_interest/historicSites",
+        "/rps_interest/unesco",
+        "/rps_country_interest/HR/historicSites",
+        "/rps_country_interest/HR/unesco"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "historicSites",
+          "unesco"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "HR"
+        ],
+        "home_no_interests": [
+          "HR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "historicSites",
+          "unesco"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "HR"
+        ],
+        "home_no_interests": [
+          "HR"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": [
+      "/rps",
+      "/rps_country/HR",
+      "/rps_interest/historicSites",
+      "/rps_interest/unesco",
+      "/rps_country_interest/HR/historicSites",
+      "/rps_country_interest/HR/unesco"
+    ]
+  },
+  {
+    "id": "wd:Q42171362",
+    "action": "change",
+    "current": {
+      "id": "wd:Q42171362",
+      "name": "Gallipoli Peninsula Historic Site",
+      "countryCodes": [
+        "TR"
+      ],
+      "region": "Çanakkale Province",
+      "latitude": 40.1703,
+      "longitude": 26.3677,
+      "kind": "national",
+      "subtype": "national_park",
+      "biome": "historic",
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q42171362",
+      "name": "Gallipoli Peninsula Historic Site",
+      "countryCodes": [
+        "TR"
+      ],
+      "region": "Çanakkale Province",
+      "latitude": 40.1703,
+      "longitude": 26.3677,
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "biome": "historic",
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {
+      "kind": {
+        "changed": true,
+        "before_present": true,
+        "before": "national",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "changed": true,
+        "before_present": true,
+        "before": "national_park",
+        "proposed_present": true,
+        "proposed": "archaeological_site"
+      }
+    },
+    "before": {
+      "base": "nationalParks",
+      "interests": [],
+      "rps_groups": [
+        "nationalParks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/TR",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/TR/nationalParks"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "nationalParks"
+        ],
+        "groups_no_interests": [
+          "nationalParks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "TR"
+        ],
+        "home_no_interests": [
+          "TR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "nationalParks"
+        ],
+        "groups_no_interests": [
+          "nationalParks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "TR"
+        ],
+        "home_no_interests": [
+          "TR"
+        ]
+      }
+    },
+    "after": {
+      "base": "historicSites",
+      "interests": [],
+      "rps_groups": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/TR",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/TR/historicSites"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "historicSites"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "TR"
+        ],
+        "home_no_interests": [
+          "TR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "historicSites"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "TR"
+        ],
+        "home_no_interests": [
+          "TR"
+        ]
+      }
+    },
+    "removed": [
+      "/rps_interest/nationalParks",
+      "/rps_country_interest/TR/nationalParks"
+    ],
+    "added": [
+      "/rps_interest/historicSites",
+      "/rps_country_interest/TR/historicSites"
+    ],
+    "recheck": [
+      "/rps",
+      "/rps_country/TR"
+    ]
+  },
+  {
+    "id": "wd:Q25304",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q25304",
+      "name": "Pichilemu",
+      "countryCodes": [
+        "CL"
+      ],
+      "region": "O'Higgins Region",
+      "latitude": -34.385,
+      "longitude": -72.005,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q25304",
+      "name": "Pichilemu",
+      "countryCodes": [
+        "CL"
+      ],
+      "region": "O'Higgins Region",
+      "latitude": -34.385,
+      "longitude": -72.005,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CL",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/CL/landmarks",
+        "/rps_country_interest/CL/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "CL"
+        ],
+        "home_no_interests": [
+          "CL"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "CL"
+        ],
+        "home_no_interests": [
+          "CL"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CL",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/CL/landmarks",
+        "/rps_country_interest/CL/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "CL"
+        ],
+        "home_no_interests": [
+          "CL"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "CL"
+        ],
+        "home_no_interests": [
+          "CL"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q240247",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q240247",
+      "name": "San Juan del Sur",
+      "countryCodes": [
+        "NI"
+      ],
+      "region": "Rivas Department",
+      "latitude": 11.2542,
+      "longitude": -85.8723,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q240247",
+      "name": "San Juan del Sur",
+      "countryCodes": [
+        "NI"
+      ],
+      "region": "Rivas Department",
+      "latitude": 11.2542,
+      "longitude": -85.8723,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/NI",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/NI/landmarks",
+        "/rps_country_interest/NI/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "NI"
+        ],
+        "home_no_interests": [
+          "NI"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "NI"
+        ],
+        "home_no_interests": [
+          "NI"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/NI",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/NI/landmarks",
+        "/rps_country_interest/NI/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "NI"
+        ],
+        "home_no_interests": [
+          "NI"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "NI"
+        ],
+        "home_no_interests": [
+          "NI"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q685318",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q685318",
+      "name": "Mactan",
+      "countryCodes": [
+        "PH"
+      ],
+      "region": "Central Visayas",
+      "latitude": 10.3,
+      "longitude": 123.9667,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "coast",
+      "interests": [
+        "regionalCities"
+      ],
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q685318",
+      "name": "Mactan",
+      "countryCodes": [
+        "PH"
+      ],
+      "region": "Central Visayas",
+      "latitude": 10.3,
+      "longitude": 123.9667,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "coast",
+      "interests": [
+        "regionalCities"
+      ],
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": null,
+      "interests": [
+        "regionalCities"
+      ],
+      "rps_groups": [
+        "regionalCities"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PH",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/PH/regionalCities"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "PH"
+        ],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "PH"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": null,
+      "interests": [
+        "regionalCities"
+      ],
+      "rps_groups": [
+        "regionalCities"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PH",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/PH/regionalCities"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "PH"
+        ],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "PH"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q748028",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q748028",
+      "name": "Puerto Madryn",
+      "countryCodes": [
+        "AR"
+      ],
+      "region": "Chubut Province",
+      "latitude": -42.773,
+      "longitude": -65.0366,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q748028",
+      "name": "Puerto Madryn",
+      "countryCodes": [
+        "AR"
+      ],
+      "region": "Chubut Province",
+      "latitude": -42.773,
+      "longitude": -65.0366,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/AR",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/AR/landmarks",
+        "/rps_country_interest/AR/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "AR"
+        ],
+        "home_no_interests": [
+          "AR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "AR"
+        ],
+        "home_no_interests": [
+          "AR"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/AR",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/AR/landmarks",
+        "/rps_country_interest/AR/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "AR"
+        ],
+        "home_no_interests": [
+          "AR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "AR"
+        ],
+        "home_no_interests": [
+          "AR"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q827202",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q827202",
+      "name": "Lake Karachay",
+      "countryCodes": [
+        "RU"
+      ],
+      "region": "Chelyabinsk Oblast",
+      "latitude": 55.6772,
+      "longitude": 60.7994,
+      "kind": "landmark",
+      "subtype": "lake",
+      "biome": "lake",
+      "interests": [
+        "lakes"
+      ],
+      "feat": false,
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q827202",
+      "name": "Lake Karachay",
+      "countryCodes": [
+        "RU"
+      ],
+      "region": "Chelyabinsk Oblast",
+      "latitude": 55.6772,
+      "longitude": 60.7994,
+      "kind": "landmark",
+      "subtype": "lake",
+      "biome": "lake",
+      "interests": [
+        "lakes"
+      ],
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "lakes"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "lakes"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/RU",
+        "/rps_interest/landmarks",
+        "/rps_interest/lakes",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_country_interest/RU/lakes"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": true,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "lakes"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "lakes"
+        ],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "lakes"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "lakes"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/RU",
+        "/rps_interest/landmarks",
+        "/rps_interest/lakes",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_country_interest/RU/lakes"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": true,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "lakes"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "lakes"
+        ],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q909059",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q909059",
+      "name": "Ramla Bay",
+      "countryCodes": [
+        "MT"
+      ],
+      "region": "Gozo Region",
+      "latitude": 36.062,
+      "longitude": 14.283,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "cave",
+      "interests": [
+        "beaches"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q909059",
+      "name": "Ramla Bay",
+      "countryCodes": [
+        "MT"
+      ],
+      "region": "Gozo Region",
+      "latitude": 36.062,
+      "longitude": 14.283,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "cave",
+      "interests": [
+        "beaches"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/MT",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/MT/landmarks",
+        "/rps_country_interest/MT/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "MT"
+        ],
+        "home_no_interests": [
+          "MT"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "MT"
+        ],
+        "home_no_interests": [
+          "MT"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/MT",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/MT/landmarks",
+        "/rps_country_interest/MT/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "MT"
+        ],
+        "home_no_interests": [
+          "MT"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "MT"
+        ],
+        "home_no_interests": [
+          "MT"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q924537",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q924537",
+      "name": "Sheregesh",
+      "countryCodes": [
+        "RU"
+      ],
+      "region": "Kemerovo Oblast",
+      "latitude": 52.9205,
+      "longitude": 87.9954,
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "biome": "mountain",
+      "interests": [
+        "skiResorts"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q924537",
+      "name": "Sheregesh",
+      "countryCodes": [
+        "RU"
+      ],
+      "region": "Kemerovo Oblast",
+      "latitude": 52.9205,
+      "longitude": 87.9954,
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "biome": "mountain",
+      "interests": [
+        "skiResorts"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "skiResorts"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/RU",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_country_interest/RU/skiResorts"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": true,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "skiResorts"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/RU",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_country_interest/RU/skiResorts"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": true,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q1001134",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q1001134",
+      "name": "Hilton Head Island",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "South Carolina",
+      "latitude": 32.1789,
+      "longitude": -80.7431,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q1001134",
+      "name": "Hilton Head Island",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "South Carolina",
+      "latitude": 32.1789,
+      "longitude": -80.7431,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q1787284",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q1787284",
+      "name": "Siesta Key",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Florida",
+      "latitude": 27.2762,
+      "longitude": -82.5643,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q1787284",
+      "name": "Siesta Key",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Florida",
+      "latitude": 27.2762,
+      "longitude": -82.5643,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q1799011",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q1799011",
+      "name": "La Pedrera",
+      "countryCodes": [
+        "UY"
+      ],
+      "region": "Rocha Department",
+      "latitude": -34.5985,
+      "longitude": -54.1341,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q1799011",
+      "name": "La Pedrera",
+      "countryCodes": [
+        "UY"
+      ],
+      "region": "Rocha Department",
+      "latitude": -34.5985,
+      "longitude": -54.1341,
+      "kind": "landmark",
+      "subtype": "beach",
+      "biome": "coast",
+      "interests": [
+        "beaches"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/UY",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/UY/landmarks",
+        "/rps_country_interest/UY/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "UY"
+        ],
+        "home_no_interests": [
+          "UY"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "UY"
+        ],
+        "home_no_interests": [
+          "UY"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "beaches"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "beaches"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/UY",
+        "/rps_interest/landmarks",
+        "/rps_interest/beaches",
+        "/rps_country_interest/UY/landmarks",
+        "/rps_country_interest/UY/beaches"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "UY"
+        ],
+        "home_no_interests": [
+          "UY"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "beaches"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "UY"
+        ],
+        "home_no_interests": [
+          "UY"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q2336295",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q2336295",
+      "name": "Farasan Islands",
+      "countryCodes": [
+        "SA"
+      ],
+      "region": "Jazan Province",
+      "latitude": 16.8,
+      "longitude": 41.85,
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "biome": "coast",
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q2336295",
+      "name": "Farasan Islands",
+      "countryCodes": [
+        "SA"
+      ],
+      "region": "Jazan Province",
+      "latitude": 16.8,
+      "longitude": 41.85,
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "biome": "coast",
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/SA",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/SA/natureReserves"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "SA"
+        ],
+        "home_no_interests": [
+          "SA"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "SA"
+        ],
+        "home_no_interests": [
+          "SA"
+        ]
+      }
+    },
+    "after": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/SA",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/SA/natureReserves"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "SA"
+        ],
+        "home_no_interests": [
+          "SA"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "SA"
+        ],
+        "home_no_interests": [
+          "SA"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q13190693",
+    "action": "hold",
+    "current": {
+      "id": "wd:Q13190693",
+      "name": "San Rafael Falls",
+      "countryCodes": [
+        "EC"
+      ],
+      "region": "Sucumbíos Province",
+      "regions": [
+        "Sucumbíos Province",
+        "Napo Province"
+      ],
+      "latitude": -0.1045,
+      "longitude": -77.5813,
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "biome": "canyon",
+      "interests": [
+        "waterfalls"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q13190693",
+      "name": "San Rafael Falls",
+      "countryCodes": [
+        "EC"
+      ],
+      "region": "Sucumbíos Province",
+      "regions": [
+        "Sucumbíos Province",
+        "Napo Province"
+      ],
+      "latitude": -0.1045,
+      "longitude": -77.5813,
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "biome": "canyon",
+      "interests": [
+        "waterfalls"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "waterfalls"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/EC",
+        "/rps_interest/landmarks",
+        "/rps_interest/waterfalls",
+        "/rps_country_interest/EC/landmarks",
+        "/rps_country_interest/EC/waterfalls"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "waterfalls"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "EC"
+        ],
+        "home_no_interests": [
+          "EC"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "waterfalls"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "EC"
+        ],
+        "home_no_interests": [
+          "EC"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "waterfalls"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/EC",
+        "/rps_interest/landmarks",
+        "/rps_interest/waterfalls",
+        "/rps_country_interest/EC/landmarks",
+        "/rps_country_interest/EC/waterfalls"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "waterfalls"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "EC"
+        ],
+        "home_no_interests": [
+          "EC"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "waterfalls"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "EC"
+        ],
+        "home_no_interests": [
+          "EC"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q185672",
+    "action": "policy",
+    "current": {
+      "id": "wd:Q185672",
+      "name": "Grytviken",
+      "countryCodes": [
+        "AR",
+        "GB"
+      ],
+      "latitude": -54.2815,
+      "longitude": -36.508,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "city",
+      "interests": [
+        "regionalCities"
+      ],
+      "feat": false,
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q185672",
+      "name": "Grytviken",
+      "countryCodes": [
+        "AR",
+        "GB"
+      ],
+      "latitude": -54.2815,
+      "longitude": -36.508,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "city",
+      "interests": [
+        "regionalCities"
+      ],
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {},
+    "before": {
+      "base": null,
+      "interests": [
+        "regionalCities"
+      ],
+      "rps_groups": [
+        "regionalCities"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/AR",
+        "/rps_country/GB",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/AR/regionalCities",
+        "/rps_country_interest/GB/regionalCities"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "AR",
+          "GB"
+        ],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "AR",
+          "GB"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": null,
+      "interests": [
+        "regionalCities"
+      ],
+      "rps_groups": [
+        "regionalCities"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/AR",
+        "/rps_country/GB",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/AR/regionalCities",
+        "/rps_country_interest/GB/regionalCities"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "AR",
+          "GB"
+        ],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "AR",
+          "GB"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q1430185",
+    "action": "policy",
+    "current": {
+      "id": "wd:Q1430185",
+      "name": "Rockefeller Museum",
+      "countryCodes": [
+        "IL",
+        "PS"
+      ],
+      "region": "West Bank",
+      "regions": [
+        "West Bank",
+        "Jerusalem District"
+      ],
+      "regionCountries": {
+        "Jerusalem District": "IL"
+      },
+      "city": "Jerusalem",
+      "latitude": 31.7844,
+      "longitude": 35.2358,
+      "kind": "landmark",
+      "subtype": "museum",
+      "biome": "city",
+      "interests": [
+        "museums"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q1430185",
+      "name": "Rockefeller Museum",
+      "countryCodes": [
+        "IL",
+        "PS"
+      ],
+      "region": "West Bank",
+      "regions": [
+        "West Bank",
+        "Jerusalem District"
+      ],
+      "regionCountries": {
+        "Jerusalem District": "IL"
+      },
+      "city": "Jerusalem",
+      "latitude": 31.7844,
+      "longitude": 35.2358,
+      "kind": "landmark",
+      "subtype": "museum",
+      "biome": "city",
+      "interests": [
+        "museums"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "museums"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "museums"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IL",
+        "/rps_country/PS",
+        "/rps_interest/landmarks",
+        "/rps_interest/museums",
+        "/rps_country_interest/IL/landmarks",
+        "/rps_country_interest/IL/museums",
+        "/rps_country_interest/PS/landmarks",
+        "/rps_country_interest/PS/museums"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "museums"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IL",
+          "PS"
+        ],
+        "home_no_interests": [
+          "IL",
+          "PS"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "museums"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IL",
+          "PS"
+        ],
+        "home_no_interests": [
+          "IL",
+          "PS"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "museums"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "museums"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IL",
+        "/rps_country/PS",
+        "/rps_interest/landmarks",
+        "/rps_interest/museums",
+        "/rps_country_interest/IL/landmarks",
+        "/rps_country_interest/IL/museums",
+        "/rps_country_interest/PS/landmarks",
+        "/rps_country_interest/PS/museums"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "museums"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IL",
+          "PS"
+        ],
+        "home_no_interests": [
+          "IL",
+          "PS"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "museums"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "IL",
+          "PS"
+        ],
+        "home_no_interests": [
+          "IL",
+          "PS"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q1626072",
+    "action": "policy",
+    "current": {
+      "id": "wd:Q1626072",
+      "name": "Homestead National Historical Park",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Nebraska",
+      "latitude": 40.2853,
+      "longitude": -96.8219,
+      "kind": "protected",
+      "subtype": "national_monument",
+      "biome": "historic",
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q1626072",
+      "name": "Homestead National Historical Park",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Nebraska",
+      "latitude": 40.2853,
+      "longitude": -96.8219,
+      "kind": "protected",
+      "subtype": "national_monument",
+      "biome": "historic",
+      "ai_featured": false
+    },
+    "delta": {},
+    "before": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q5027451",
+    "action": "policy",
+    "current": {
+      "id": "wd:Q5027451",
+      "name": "Camp Nelson National Monument",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Kentucky",
+      "latitude": 37.7878,
+      "longitude": -84.5981,
+      "kind": "protected",
+      "subtype": "national_monument",
+      "biome": "forest",
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q5027451",
+      "name": "Camp Nelson National Monument",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Kentucky",
+      "latitude": 37.7878,
+      "longitude": -84.5981,
+      "kind": "protected",
+      "subtype": "national_monument",
+      "biome": "forest",
+      "ai_featured": false
+    },
+    "delta": {},
+    "before": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q7458146",
+    "action": "policy",
+    "current": {
+      "id": "wd:Q7458146",
+      "name": "Belmont–Paul Women's Equality National Monument",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "District of Columbia",
+      "latitude": 38.8922,
+      "longitude": -77.0036,
+      "kind": "protected",
+      "subtype": "national_monument",
+      "biome": "forest",
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q7458146",
+      "name": "Belmont–Paul Women's Equality National Monument",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "District of Columbia",
+      "latitude": 38.8922,
+      "longitude": -77.0036,
+      "kind": "protected",
+      "subtype": "national_monument",
+      "biome": "forest",
+      "ai_featured": false
+    },
+    "delta": {},
+    "before": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q29641897",
+    "action": "policy",
+    "current": {
+      "id": "wd:Q29641897",
+      "name": "Medgar and Myrlie Evers Home National Monument",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Mississippi",
+      "city": "Jackson",
+      "latitude": 32.3408,
+      "longitude": -90.2125,
+      "kind": "protected",
+      "subtype": "national_monument",
+      "biome": "forest",
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q29641897",
+      "name": "Medgar and Myrlie Evers Home National Monument",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Mississippi",
+      "city": "Jackson",
+      "latitude": 32.3408,
+      "longitude": -90.2125,
+      "kind": "protected",
+      "subtype": "national_monument",
+      "biome": "forest",
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      }
+    },
+    "after": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q73122275",
+    "action": "policy",
+    "current": {
+      "id": "wd:Q73122275",
+      "name": "Fort McHenry National Monument and Historic Shrine",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Maryland",
+      "city": "Baltimore",
+      "latitude": 39.2631,
+      "longitude": -76.5797,
+      "kind": "protected",
+      "subtype": "national_monument",
+      "biome": "historic",
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q73122275",
+      "name": "Fort McHenry National Monument and Historic Shrine",
+      "countryCodes": [
+        "US"
+      ],
+      "region": "Maryland",
+      "city": "Baltimore",
+      "latitude": 39.2631,
+      "longitude": -76.5797,
+      "kind": "protected",
+      "subtype": "national_monument",
+      "biome": "historic",
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      }
+    },
+    "after": {
+      "base": "natureReserves",
+      "interests": [],
+      "rps_groups": [
+        "natureReserves"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "natureReserves"
+        ],
+        "groups_no_interests": [
+          "natureReserves"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "US"
+        ],
+        "home_no_interests": [
+          "US"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q63724",
+    "action": "keep",
+    "current": {
+      "id": "wd:Q63724",
+      "name": "Stećak",
+      "countryCodes": [
+        "BA",
+        "HR",
+        "ME",
+        "RS"
+      ],
+      "latitude": 43.655,
+      "longitude": 18.2369,
+      "kind": "landmark",
+      "subtype": "monument",
+      "biome": "monument",
+      "umbrella": true,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q63724",
+      "name": "Stećak",
+      "countryCodes": [
+        "BA",
+        "HR",
+        "ME",
+        "RS"
+      ],
+      "latitude": 43.655,
+      "longitude": 18.2369,
+      "kind": "landmark",
+      "subtype": "monument",
+      "biome": "monument",
+      "umbrella": true,
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [],
+      "rps_groups": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BA",
+        "/rps_country/HR",
+        "/rps_country/ME",
+        "/rps_country/RS",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/BA/landmarks",
+        "/rps_country_interest/HR/landmarks",
+        "/rps_country_interest/ME/landmarks",
+        "/rps_country_interest/RS/landmarks"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": true,
+      "hidden_until_visited": true,
+      "full_category": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [],
+      "rps_groups": [
+        "landmarks"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BA",
+        "/rps_country/HR",
+        "/rps_country/ME",
+        "/rps_country/RS",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/BA/landmarks",
+        "/rps_country_interest/HR/landmarks",
+        "/rps_country_interest/ME/landmarks",
+        "/rps_country_interest/RS/landmarks"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": true,
+      "hidden_until_visited": true,
+      "full_category": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q266071",
+    "action": "keep",
+    "current": {
+      "id": "wd:Q266071",
+      "name": "Krasnaya Polyana",
+      "countryCodes": [
+        "RU"
+      ],
+      "region": "Krasnodar Krai",
+      "city": "Resort Town of Sochi",
+      "latitude": 43.6786,
+      "longitude": 40.2053,
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "biome": "mountain",
+      "interests": [
+        "skiResorts"
+      ],
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q266071",
+      "name": "Krasnaya Polyana",
+      "countryCodes": [
+        "RU"
+      ],
+      "region": "Krasnodar Krai",
+      "city": "Resort Town of Sochi",
+      "latitude": 43.6786,
+      "longitude": 40.2053,
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "biome": "mountain",
+      "interests": [
+        "skiResorts"
+      ],
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "skiResorts"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/RU",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_country_interest/RU/skiResorts"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": true,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "skiResorts"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/RU",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_country_interest/RU/skiResorts"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": true,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [
+          "RU"
+        ],
+        "home_no_interests": [
+          "RU"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q470400",
+    "action": "keep",
+    "current": {
+      "id": "wd:Q470400",
+      "name": "SMS Kronprinz",
+      "countryCodes": [
+        "GB"
+      ],
+      "region": "Scotland",
+      "latitude": 58.8937,
+      "longitude": -3.1654,
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "biome": "coast",
+      "interests": [
+        "diveSites"
+      ],
+      "feat": false,
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q470400",
+      "name": "SMS Kronprinz",
+      "countryCodes": [
+        "GB"
+      ],
+      "region": "Scotland",
+      "latitude": 58.8937,
+      "longitude": -3.1654,
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "biome": "coast",
+      "interests": [
+        "diveSites"
+      ],
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "diveSites"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "diveSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB",
+        "/rps_interest/landmarks",
+        "/rps_interest/diveSites",
+        "/rps_country_interest/GB/landmarks",
+        "/rps_country_interest/GB/diveSites"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "diveSites"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "GB"
+        ],
+        "home_no_interests": [
+          "GB"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "diveSites"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "GB"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "diveSites"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "diveSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB",
+        "/rps_interest/landmarks",
+        "/rps_interest/diveSites",
+        "/rps_country_interest/GB/landmarks",
+        "/rps_country_interest/GB/diveSites"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "diveSites"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "GB"
+        ],
+        "home_no_interests": [
+          "GB"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "diveSites"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "GB"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q481485",
+    "action": "keep",
+    "current": {
+      "id": "wd:Q481485",
+      "name": "SMS Markgraf",
+      "countryCodes": [
+        "GB"
+      ],
+      "region": "Scotland",
+      "latitude": 58.8912,
+      "longitude": -3.1669,
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "biome": "coast",
+      "interests": [
+        "diveSites"
+      ],
+      "feat": false,
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q481485",
+      "name": "SMS Markgraf",
+      "countryCodes": [
+        "GB"
+      ],
+      "region": "Scotland",
+      "latitude": 58.8912,
+      "longitude": -3.1669,
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "biome": "coast",
+      "interests": [
+        "diveSites"
+      ],
+      "feat": false,
+      "ai_featured": false
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "diveSites"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "diveSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB",
+        "/rps_interest/landmarks",
+        "/rps_interest/diveSites",
+        "/rps_country_interest/GB/landmarks",
+        "/rps_country_interest/GB/diveSites"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "diveSites"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "GB"
+        ],
+        "home_no_interests": [
+          "GB"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "diveSites"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "GB"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "diveSites"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "diveSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB",
+        "/rps_interest/landmarks",
+        "/rps_interest/diveSites",
+        "/rps_country_interest/GB/landmarks",
+        "/rps_country_interest/GB/diveSites"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "diveSites"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "GB"
+        ],
+        "home_no_interests": [
+          "GB"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "diveSites"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "GB"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q702125",
+    "action": "keep",
+    "current": {
+      "id": "wd:Q702125",
+      "name": "Nangan Township",
+      "countryCodes": [
+        "TW"
+      ],
+      "region": "Lienchiang County",
+      "latitude": 26.1598,
+      "longitude": 119.9432,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "city",
+      "interests": [
+        "regionalCities"
+      ],
+      "ai_featured": false
+    },
+    "proposed": {
+      "id": "wd:Q702125",
+      "name": "Nangan Township",
+      "countryCodes": [
+        "TW"
+      ],
+      "region": "Lienchiang County",
+      "latitude": 26.1598,
+      "longitude": 119.9432,
+      "kind": "landmark",
+      "subtype": "city",
+      "biome": "city",
+      "interests": [
+        "regionalCities"
+      ],
+      "ai_featured": false
+    },
+    "delta": {},
+    "before": {
+      "base": null,
+      "interests": [
+        "regionalCities"
+      ],
+      "rps_groups": [
+        "regionalCities"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/TW",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/TW/regionalCities"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "TW"
+        ],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "TW"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": null,
+      "interests": [
+        "regionalCities"
+      ],
+      "rps_groups": [
+        "regionalCities"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/TW",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/TW/regionalCities"
+      ],
+      "isFeatured": false,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "TW"
+        ],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "regionalCities"
+        ],
+        "groups_no_interests": [],
+        "global_all": true,
+        "global_no_interests": false,
+        "home_all": [
+          "TW"
+        ],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q910370",
+    "action": "keep",
+    "current": {
+      "id": "wd:Q910370",
+      "name": "Mineirão",
+      "countryCodes": [
+        "BR"
+      ],
+      "region": "Minas Gerais",
+      "city": "Belo Horizonte",
+      "latitude": -19.8658,
+      "longitude": -43.9708,
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "biome": "historic",
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q910370",
+      "name": "Mineirão",
+      "countryCodes": [
+        "BR"
+      ],
+      "region": "Minas Gerais",
+      "city": "Belo Horizonte",
+      "latitude": -19.8658,
+      "longitude": -43.9708,
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "biome": "historic",
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "historicSites",
+      "interests": [],
+      "rps_groups": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BR",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/BR/historicSites"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "historicSites"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "BR"
+        ],
+        "home_no_interests": [
+          "BR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "historicSites"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "BR"
+        ],
+        "home_no_interests": [
+          "BR"
+        ]
+      }
+    },
+    "after": {
+      "base": "historicSites",
+      "interests": [],
+      "rps_groups": [
+        "historicSites"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BR",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/BR/historicSites"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "historicSites"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "BR"
+        ],
+        "home_no_interests": [
+          "BR"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "historicSites"
+        ],
+        "groups_no_interests": [
+          "historicSites"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "BR"
+        ],
+        "home_no_interests": [
+          "BR"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q1011157",
+    "action": "keep",
+    "current": {
+      "id": "wd:Q1011157",
+      "name": "Hakuba",
+      "countryCodes": [
+        "JP"
+      ],
+      "region": "Nagano Prefecture",
+      "latitude": 36.6981,
+      "longitude": 137.8619,
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "biome": "mountain",
+      "interests": [
+        "skiResorts"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q1011157",
+      "name": "Hakuba",
+      "countryCodes": [
+        "JP"
+      ],
+      "region": "Nagano Prefecture",
+      "latitude": 36.6981,
+      "longitude": 137.8619,
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "biome": "mountain",
+      "interests": [
+        "skiResorts"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "skiResorts"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/JP",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts",
+        "/rps_country_interest/JP/landmarks",
+        "/rps_country_interest/JP/skiResorts"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "JP"
+        ],
+        "home_no_interests": [
+          "JP"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "JP"
+        ],
+        "home_no_interests": [
+          "JP"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "skiResorts"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/JP",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts",
+        "/rps_country_interest/JP/landmarks",
+        "/rps_country_interest/JP/skiResorts"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "JP"
+        ],
+        "home_no_interests": [
+          "JP"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "JP"
+        ],
+        "home_no_interests": [
+          "JP"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q1204586",
+    "action": "keep",
+    "current": {
+      "id": "wd:Q1204586",
+      "name": "Niseko",
+      "countryCodes": [
+        "JP"
+      ],
+      "latitude": 42.805,
+      "longitude": 140.6879,
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "biome": "mountain",
+      "interests": [
+        "skiResorts"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q1204586",
+      "name": "Niseko",
+      "countryCodes": [
+        "JP"
+      ],
+      "latitude": 42.805,
+      "longitude": 140.6879,
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "biome": "mountain",
+      "interests": [
+        "skiResorts"
+      ],
+      "feat": false,
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "landmarks",
+      "interests": [
+        "skiResorts"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/JP",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts",
+        "/rps_country_interest/JP/landmarks",
+        "/rps_country_interest/JP/skiResorts"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "JP"
+        ],
+        "home_no_interests": [
+          "JP"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "JP"
+        ],
+        "home_no_interests": [
+          "JP"
+        ]
+      }
+    },
+    "after": {
+      "base": "landmarks",
+      "interests": [
+        "skiResorts"
+      ],
+      "rps_groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/JP",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts",
+        "/rps_country_interest/JP/landmarks",
+        "/rps_country_interest/JP/skiResorts"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": false,
+      "hidden_until_visited": false,
+      "full_category": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "JP"
+        ],
+        "home_no_interests": [
+          "JP"
+        ]
+      },
+      "featured_or_interest": {
+        "groups_all": [
+          "landmarks",
+          "skiResorts"
+        ],
+        "groups_no_interests": [
+          "landmarks"
+        ],
+        "global_all": true,
+        "global_no_interests": true,
+        "home_all": [
+          "JP"
+        ],
+        "home_no_interests": [
+          "JP"
+        ]
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  },
+  {
+    "id": "wd:Q8032604",
+    "action": "keep",
+    "current": {
+      "id": "wd:Q8032604",
+      "name": "Wooden Tserkvas of the Carpathian Region in Poland and Ukraine",
+      "countryCodes": [
+        "PL",
+        "UA"
+      ],
+      "region": "Lesser Poland Voivodeship",
+      "regions": [
+        "Lesser Poland Voivodeship",
+        "Ivano-Frankivsk Oblast",
+        "Lviv Oblast",
+        "Podkarpackie Voivodeship"
+      ],
+      "regionCountries": {
+        "Ivano-Frankivsk Oblast": "UA",
+        "Lesser Poland Voivodeship": "PL",
+        "Lviv Oblast": "UA",
+        "Podkarpackie Voivodeship": "PL"
+      },
+      "latitude": 49.5339,
+      "longitude": 21.0322,
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "biome": "monument",
+      "interests": [
+        "unesco"
+      ],
+      "umbrella": true,
+      "ai_featured": true
+    },
+    "proposed": {
+      "id": "wd:Q8032604",
+      "name": "Wooden Tserkvas of the Carpathian Region in Poland and Ukraine",
+      "countryCodes": [
+        "PL",
+        "UA"
+      ],
+      "region": "Lesser Poland Voivodeship",
+      "regions": [
+        "Lesser Poland Voivodeship",
+        "Ivano-Frankivsk Oblast",
+        "Lviv Oblast",
+        "Podkarpackie Voivodeship"
+      ],
+      "regionCountries": {
+        "Ivano-Frankivsk Oblast": "UA",
+        "Lesser Poland Voivodeship": "PL",
+        "Lviv Oblast": "UA",
+        "Podkarpackie Voivodeship": "PL"
+      },
+      "latitude": 49.5339,
+      "longitude": 21.0322,
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "biome": "monument",
+      "interests": [
+        "unesco"
+      ],
+      "umbrella": true,
+      "ai_featured": true
+    },
+    "delta": {},
+    "before": {
+      "base": "historicSites",
+      "interests": [
+        "unesco"
+      ],
+      "rps_groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PL",
+        "/rps_country/UA",
+        "/rps_interest/historicSites",
+        "/rps_interest/unesco",
+        "/rps_country_interest/PL/historicSites",
+        "/rps_country_interest/PL/unesco",
+        "/rps_country_interest/UA/historicSites",
+        "/rps_country_interest/UA/unesco"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": true,
+      "hidden_until_visited": true,
+      "full_category": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "after": {
+      "base": "historicSites",
+      "interests": [
+        "unesco"
+      ],
+      "rps_groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PL",
+        "/rps_country/UA",
+        "/rps_interest/historicSites",
+        "/rps_interest/unesco",
+        "/rps_country_interest/PL/historicSites",
+        "/rps_country_interest/PL/unesco",
+        "/rps_country_interest/UA/historicSites",
+        "/rps_country_interest/UA/unesco"
+      ],
+      "isFeatured": true,
+      "isCountryOnly": false,
+      "umbrella": true,
+      "hidden_until_visited": true,
+      "full_category": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      },
+      "featured_or_interest": {
+        "groups_all": [],
+        "groups_no_interests": [],
+        "global_all": false,
+        "global_no_interests": false,
+        "home_all": [],
+        "home_no_interests": []
+      }
+    },
+    "removed": [],
+    "added": [],
+    "recheck": []
+  }
+]

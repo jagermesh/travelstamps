@@ -1,0 +1,161 @@
+{
+ "description": "Official designations of US places reclassified to historical_park / historical_monument (owner package catalog-final-20261223, 2026-12-23). The legal status is NOT derived from the app group. Homestead: National Monument ended and National Historical Park began in 2021 (precision year). Reference data only, never bundled or shown.",
+ "source": "Wikidata structured records (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/), P31 statements with P580 start / P582 end qualifiers of the cited revision",
+ "retrieved": "2026-12-23",
+ "places": {
+  "wd:Q1626072": {
+   "name": "Homestead National Historical Park",
+   "designation": "National Historical Park",
+   "designation_type": "Q15836337",
+   "source_revision": 2535914425,
+   "P31": [
+    [
+     "Q893775",
+     "normal",
+     {
+      "P582": [
+       [
+        "+2021-00-00T00:00:00Z",
+        9
+       ]
+      ]
+     }
+    ],
+    [
+     "Q30304302",
+     "normal",
+     {}
+    ],
+    [
+     "Q15836337",
+     "normal",
+     {
+      "P580": [
+       [
+        "+2021-00-00T00:00:00Z",
+        9
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "wd:Q5027451": {
+   "name": "Camp Nelson National Monument",
+   "designation": "National Monument",
+   "designation_type": "Q893775",
+   "source_revision": 2540351134,
+   "P31": [
+    [
+     "Q893775",
+     "normal",
+     {}
+    ],
+    [
+     "Q30304302",
+     "normal",
+     {}
+    ],
+    [
+     "Q893745",
+     "normal",
+     {}
+    ]
+   ]
+  },
+  "wd:Q7458146": {
+   "name": "Belmont–Paul Women's Equality National Monument",
+   "designation": "National Monument",
+   "designation_type": "Q893775",
+   "source_revision": 2570694231,
+   "P31": [
+    [
+     "Q3947",
+     "normal",
+     {}
+    ],
+    [
+     "Q893775",
+     "normal",
+     {
+      "P580": [
+       [
+        "+2016-04-12T00:00:00Z",
+        11
+       ]
+      ]
+     }
+    ],
+    [
+     "Q30304302",
+     "normal",
+     {}
+    ],
+    [
+     "Q893745",
+     "normal",
+     {}
+    ],
+    [
+     "Q22698",
+     "normal",
+     {}
+    ]
+   ]
+  },
+  "wd:Q29641897": {
+   "name": "Medgar and Myrlie Evers Home National Monument",
+   "designation": "National Monument",
+   "designation_type": "Q893775",
+   "source_revision": 2540349280,
+   "P31": [
+    [
+     "Q893775",
+     "normal",
+     {}
+    ],
+    [
+     "Q3947",
+     "normal",
+     {}
+    ],
+    [
+     "Q893745",
+     "normal",
+     {}
+    ]
+   ]
+  },
+  "wd:Q73122275": {
+   "name": "Fort McHenry National Monument and Historic Shrine",
+   "designation": "National Monument and Historic Shrine",
+   "designation_type": "Q893775",
+   "source_revision": 2540342237,
+   "P31": [
+    [
+     "Q30304302",
+     "normal",
+     {}
+    ],
+    [
+     "Q893775",
+     "normal",
+     {}
+    ],
+    [
+     "Q893745",
+     "normal",
+     {}
+    ]
+   ]
+  },
+  "wd:Q5944942": {
+   "name": "Tule Lake National Monument",
+   "designation": "National Monument",
+   "designation_type": "Q893775",
+   "source_revision": 2529485931,
+   "source_url": "https://www.wikidata.org/w/index.php?title=Q5944942&oldid=2529485931",
+   "note": "Stays an official National Monument; the app subtype historical_monument only drives the group. Distinct from wd:Q2593865 (former World War II Valor in the Pacific National Monument, unchanged) and wd:Q3423298 (wildlife refuge). Second package tule.md, retrieved 2026-12-23."
+  }
+ }
+}

@@ -14,6 +14,7 @@ import sys
 import urllib.parse
 
 import build_catalog as bc
+import catalog_io
 import build_geo as bg
 
 
@@ -116,7 +117,7 @@ def apply(places, refresh=False):
 
 
 if __name__ == "__main__":
-    places = json.load(open(bc.ROOT / "Roampass/Resources/catalog.json"))["places"]
+    places = catalog_io.load_places()
     by = {p["id"]: p for p in places}
     ch, und, n = compute(places, False)
     print(n, "multi-region;", len(ch), "changes;", len(und), "undecided")

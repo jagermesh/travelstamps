@@ -135,7 +135,7 @@ struct Catalog: Sendable {
         countries.first { $0.countryCode == countryCode }
     }
 
-    /// The single scope / kind / text filter (name or region). Retired places are excluded. Empty query: folded name, then id. Non-empty: tier (name prefix, later-word prefix, inside a word, region only), then popularity descending, folded name, id.
+    /// The single scope / kind / text filter (name or region). Retired places are excluded. Empty query: folded name, then id. Non-empty: tier (name prefix, later-word prefix, inside a word, region only, film title), then (unless `featuredOnly`) the rating of the scope's context (worldwide in Global, the home country at home; a group adds its axis; score descending, unscored last), then folded name, id. With `featuredOnly`: featured / shown first, popularity descending, folded name, id.
     func places(in scope: Scope, homeCountry: String, kind: PlaceKind?, query: String,
                 featuredOnly: Bool = false, interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = [],
                 includingCountryOnly: Bool = false, visitedIDs: Set<String> = []) -> [Place] {
@@ -145,7 +145,16 @@ struct Catalog: Sendable {
             ? lookup.bucketIncludingCountryOnly(kind: kind, featuredOnly: featuredOnly, interests: interests, hiddenBase: hiddenBase)
             : lookup.bucket(scope: scope, home: homeCountry, kind: kind, featuredOnly: featuredOnly, interests: interests,
                             hiddenBase: hiddenBase)
-        return lookup.select(bucket, needle: needle, interests: interests, hiddenBase: hiddenBase)
+        return lookup.select(bucket, needle: needle, interests: interests, hiddenBase: hiddenBase,
+                             ratingContext: searchContext(needle, featuredOnly, scope, homeCountry, group: nil))
+    }
+
+    /// The rating context of a text search: only a typed query that is not featured-only is ranked by rating (inside its text tier);
+    /// the empty query (name order) and the featured-only lists (map, counts) keep their order. Global: worldwide axis, home: the
+    /// country; a group chip adds the group axis.
+    private func searchContext(_ needle: [UInt8], _ featuredOnly: Bool, _ scope: Scope, _ home: String, group: PlaceGroup?) -> RatingContext? {
+        guard !needle.isEmpty, !featuredOnly else { return nil }
+        return RatingContext(country: scope == .home ? home : nil, group: group)
     }
 
     /// Same filter as the kind variant, for a `PlaceGroup`: shared scope buckets and text search, so results are the
@@ -157,16 +166,17 @@ struct Catalog: Sendable {
         let lookup = index(for: visitedIDs)
         return lookup.select(lookup.bucket(scope: scope, home: homeCountry, group: group, featuredOnly: featuredOnly,
                                            interests: interests, hiddenBase: hiddenBase),
-                             needle: needle, interests: interests, hiddenBase: hiddenBase)
+                             needle: needle, interests: interests, hiddenBase: hiddenBase,
+                             ratingContext: searchContext(needle, featuredOnly, scope, homeCountry, group: group))
     }
 
-    /// Number of non-retired featured places of `group` in scope.
+    /// Number of non-retired featured places of `group` in scope
     func featuredCount(in scope: Scope, homeCountry: String, group: PlaceGroup, interests: Set<Interest> = [],
                        hiddenBase: Set<PlaceGroup> = [], visitedIDs: Set<String> = []) -> Int {
         index(for: visitedIDs).count(scope: scope, home: homeCountry, group: group, featuredOnly: true, interests: interests, hiddenBase: hiddenBase)
     }
 
-    /// Non-retired places featured only, by popularity descending, then folded name, then id; scope / kind as `places`.
+    /// Non-retired places featured only, by the worldwide RPS descending (a stored 0 is a score, unscored last), then folded name, then id; scope / kind as `places`.
     func popular(in scope: Scope, homeCountry: String, kind: PlaceKind?, limit: Int,
                  excluding: Set<String>, interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = [],
                  visitedIDs: Set<String> = []) -> [Place] {
@@ -177,9 +187,10 @@ struct Catalog: Sendable {
                        hiddenBase: hiddenBase)
     }
 
-    /// The places Suggested does not list: every shown place of the scope / kind (same rules as the category lists, Russian
-    /// places included), minus `excluding` (visited and Suggested ids, alias-aware), featured first, then popularity
-    /// descending, folded name, id. `offset` / `limit` page through the result; the order is cached per query.
+    /// The Explore list without a category: every place of the scope / kind that has a base group not in `hiddenBase` or carries an
+    /// enabled interest (the featured flag is not consulted; Russian places included at home), minus `excluding` (visited ids,
+    /// alias-aware), by the scope's rating (worldwide in Global, the home country at home; score descending, unscored last), then
+    /// folded name, id. `offset` / `limit` page through the result; the order is cached per query.
     func restOfPlaces(in scope: Scope, homeCountry: String, kind: PlaceKind? = nil, interests: Set<Interest> = [],
                       hiddenBase: Set<PlaceGroup> = [], excluding: Set<String> = [], offset: Int, limit: Int,
                       visitedIDs: Set<String> = []) -> [Place] {
@@ -199,7 +210,7 @@ struct Catalog: Sendable {
         index(for: visitedIDs).count(scope: scope, home: homeCountry, kind: kind)
     }
 
-    /// Number of non-retired featured places of `kind` in scope.
+    /// Number of non-retired featured places of `kind` in scope
     func featuredCount(in scope: Scope, homeCountry: String, kind: PlaceKind, interests: Set<Interest> = [],
                        hiddenBase: Set<PlaceGroup> = [], visitedIDs: Set<String> = []) -> Int {
         index(for: visitedIDs).count(scope: scope, home: homeCountry, kind: kind, featuredOnly: true, interests: interests, hiddenBase: hiddenBase)
@@ -287,7 +298,7 @@ final class UmbrellaLookupCache: @unchecked Sendable {
     }
 }
 
-// MARK: Category lists (featured first, then every other place)
+// MARK: Category lists (every member, in rating order)
 
 /// The ordered category lists, built once per (scope, home, groups, interests, hiddenBase) and shared by copies of the catalog.
 /// Bounded: the least recently used list is dropped beyond `capacity` entries (a list can hold thousands of places).
@@ -331,30 +342,19 @@ extension Catalog {
                               umbrellas: umbrellas)
     }
 
-    /// One group in scope. A base group switched off in `hiddenBase` gives []. A base group: the featured places in the order of
-    /// `places(group:featuredOnly: true)` (today's name order), then every other non-retired place in the order of the full list. An interest
-    /// group is the one-element union (featured first by popularity, then the rest by popularity). `offset` / `limit` page through it.
+    /// One group in scope: every member (a base group's places or an enabled interest's places; the featured flag is not consulted),
+    /// ordered by the rating of the chip's context (worldwide group axis in Global, country + group axis at home; score descending,
+    /// unscored last, then folded name, then id). A base group switched off in `hiddenBase` gives []. `offset` / `limit` page through it.
     func categoryPlaces(in scope: Scope, homeCountry: String, group: PlaceGroup, interests: Set<Interest> = [],
                         hiddenBase: Set<PlaceGroup> = [], offset: Int = 0, limit: Int = Int.max,
                         visitedIDs: Set<String> = []) -> [Place] {
-        let isBase = PlaceGroup.baseGroups.contains(group)
-        if isBase, hiddenBase.contains(group) { return [] }
-        if !isBase { return categoryPlaces(in: scope, homeCountry: homeCountry, groups: [group], interests: interests, hiddenBase: hiddenBase,
-                                           offset: offset, limit: limit, visitedIDs: visitedIDs) }
-        let key = listKey(scope, homeCountry, [group.rawValue], interests, hiddenBase, visibleUmbrellas(visitedIDs: visitedIDs).map(\.id))
-        let list = categoryLists.list(key) {
-            let featured = places(in: scope, homeCountry: homeCountry, group: group, query: "", featuredOnly: true,
-                                  interests: interests, hiddenBase: hiddenBase, visitedIDs: visitedIDs)
-            let all = places(in: scope, homeCountry: homeCountry, group: group, query: "", featuredOnly: false,
-                             interests: interests, hiddenBase: hiddenBase, visitedIDs: visitedIDs)
-            let have = Set(featured.map(\.id))
-            return featured + all.filter { !have.contains($0.id) }
-        }
-        return Self.page(list, offset: offset, limit: limit)
+        categoryPlaces(in: scope, homeCountry: homeCountry, groups: [group], interests: interests, hiddenBase: hiddenBase,
+                       offset: offset, limit: limit, visitedIDs: visitedIDs)
     }
 
-    /// Several groups (multi-select): the union without duplicates, the featured places first, then all the others; each part by popularity
-    /// descending, then folded name, then id. A base group switched off in `hiddenBase` contributes nothing.
+    /// Several groups (multi-select): the union without duplicates, ordered by the rating of the scope's context without a group
+    /// axis (worldwide in Global, the home country at home), same order rules as one group. A base group switched off in `hiddenBase`
+    /// contributes nothing; a union that is left with one group is that group's list.
     func categoryPlaces(in scope: Scope, homeCountry: String, groups: Set<PlaceGroup>, interests: Set<Interest> = [],
                         hiddenBase: Set<PlaceGroup> = [], offset: Int = 0, limit: Int = Int.max,
                         visitedIDs: Set<String> = []) -> [Place] {
@@ -362,18 +362,8 @@ extension Catalog {
         let key = listKey(scope, homeCountry, shown.map(\.rawValue).sorted(), interests, hiddenBase,
                           visibleUmbrellas(visitedIDs: visitedIDs).map(\.id))
         let list = categoryLists.list(key) {
-            var seen = Set<String>(), union: [(place: Place, name: String)] = []
-            for g in PlaceGroup.allCases where shown.contains(g) {
-                for p in places(in: scope, homeCountry: homeCountry, group: g, query: "", featuredOnly: false,
-                                interests: interests, hiddenBase: hiddenBase, visitedIDs: visitedIDs) where seen.insert(p.id).inserted {
-                    union.append((p, Catalog.fold(p.name)))
-                }
-            }
-            union.sort {
-                if $0.place.popularity != $1.place.popularity { return $0.place.popularity > $1.place.popularity }
-                return $0.name != $1.name ? $0.name < $1.name : $0.place.id < $1.place.id
-            }
-            return union.filter { $0.place.isFeatured }.map(\.place) + union.filter { !$0.place.isFeatured }.map(\.place)
+            index(for: visitedIDs).chipList(scope: scope, home: homeCountry, groups: PlaceGroup.allCases.filter(shown.contains),
+                                            interests: interests, hiddenBase: hiddenBase)
         }
         return Self.page(list, offset: offset, limit: limit)
     }

@@ -1,0 +1,11 @@
+﻿id,name,gate,store,field,before_present,before,target_present,target,acceptance
+wd:Q492185,River Gambia National Park,field,details,areaSquareKm,True,585.0,False,null,Поле отсутствует. Не заменять площадью островов. Проверить радиус CheckIn и отсутствие старого значения при повторной сборке.
+wd:Q692174,San Basilio de Palenque,field,catalog,interests,True,"[""unesco""]",False,null,Остаются historic_town и historicSites. Отсутствуют оба пути unesco. Старый тег не возвращается при повторной сборке.
+wd:Q2044535,City Gate,field,details,architect,True,"""Francesco Laparelli, Tumas Dingli""",True,"""Renzo Piano""","Автор указан только для нынешних ворот 2014 года. Проверить P84, Q190148, подпись, источник и порядок после apply_facts."
+wd:Q3312744,Sea Life London Aquarium,field,details,inceptionYear,True,2026,False,null,"Нет inceptionYear, inceptionPrecision и подстановки 1997 в openedYear. Проверить скрытие строки основания."
+wd:Q5661721,John Tanner State Park,field,catalog,name,True,"""John Tanner State Park""",True,"""John Tanner Park""",Найти по обеим формам имени и прежнему ID. Не менять state_park до подтверждения уровня управления. Сохранить stateAndRegionalParks.
+wd:Q116155241,Raine Island National Park (Scientific),field,details,areaSquareKm,True,0.36,False,null,"Поле отсутствует. Не ставить 1,31 км² без подтверждённых границ. Не обещать доступ."
+wd:Q63751,Rubin Museum of Art,conditional,catalog,retired,False,null,True,true,Подтвердить прекращение работы постоянной площадки в Нью-Йорке и идентичность прежней точки. Передвижные выставки не заменяют адрес.
+wd:Q1625335,Holy Land Experience,conditional,catalog,retired,False,null,True,true,Подтвердить окончательное закрытие и снос Holy Land Experience. Новый объект на участке не наследует ID.
+wd:Q1898465,Marineland,conditional,catalog,retired,False,null,True,true,Подтвердить окончательное закрытие и отдельно решить судьбу filmLocations. До решения не выводить карточку и не снимать интерес.
+wd:Q8031892,Wonderland Amusement Park,conditional,catalog,retired,False,null,True,true,Подтвердить демонтаж недостроенного парка и отсутствие прежнего объекта. Не подменять его новым использованием территории.

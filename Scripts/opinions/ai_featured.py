@@ -4,16 +4,17 @@
   python3 Scripts/opinions/ai_featured.py [--config FILE] [--root DIR]
 
 Reads Scripts/opinions/<model>.json for the models in the config, Roampass/Resources/catalog.json and
-Scripts/overrides.json (feat true/false wins when applyOverrides). UNESCO, named art and the old feat are NOT inputs
-(only reported). Writes ai_featured-report.md and ai_featured-preview.json (recommended preset) next to this script.
+Scripts/overrides.json is no longer read here (there is no featured override). UNESCO, named art and the app's `rps_featured` flag are NOT inputs
+(only reported; the flag is read from the built roampass.sqlite). Writes ai_featured-report.md and ai_featured-preview.json (recommended preset) next to this script.
 Everything is tunable in ai_featured.config.json. Deterministic, standard library only.
 """
-import argparse, copy, json, os, sys
+import argparse, copy, json, os, re, sqlite3, sys
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import snapshot  # category mapping
+import catalog_io
 
 KEYS = ("rg", "rgc", "rc", "rcc")
 
@@ -137,18 +138,33 @@ def guess(i, w, models):
     return "unclear", "no signal"
 
 
+def rps_featured_flags(root):
+    """{place id: 0/1} of places.rps_featured in the built database of `root` (empty when the database is missing or older)."""
+    db = os.path.join(root, "Roampass", "Resources", "roampass.sqlite")
+    if not os.path.exists(db):
+        return {}
+    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        return {i: int(f) for i, f in conn.execute("SELECT id, rps_featured FROM places")}
+    except sqlite3.Error:
+        return {}
+    finally:
+        conn.close()
+
+
 def load_world(root, cfg):
-    cat = json.load(open(os.path.join(root, "Roampass", "Resources", "catalog.json")))
+    cat = catalog_io.load_catalog_in(root)
+    rpsf = rps_featured_flags(root)
     names = {c["countryCode"]: c["name"] for c in cat["countries"]}
     world = {}
     for p in cat["places"]:
         code = (p.get("countryCodes") or [""])[0]
         world[p["id"]] = {"id": p["id"], "name": p["name"], "country": names.get(code, code or "Unknown"), "kind": p["kind"],
-                          "subtype": p["subtype"], "category": snapshot.category(p), "oldFeat": 0 if p.get("feat") is False else 1,
+                          "subtype": p["subtype"], "category": snapshot.category(p), "rpsFeat": rpsf.get(p["id"], 0),
                           "unesco": "unesco" in (p.get("interests") or [])}
-    ov = json.load(open(os.path.join(root, "Scripts", "overrides.json")))["places"]
-    over = {k: bool(v["feat"]) for k, v in ov.items() if "feat" in v}
-    art = {k for k, v in ov.items() if "named art" in v.get("note", "")}
+    over = {}   # no manual featured override any more (removed 2026-12-23)
+    art_dir = os.path.join(root, "Art", "places")   # named art: Art/places/wd_Q<digits>.png (seasonal variants ignored); information only
+    art = {"wd:" + mm.group(1) for f in (os.listdir(art_dir) if os.path.isdir(art_dir) else []) if (mm := re.fullmatch(r"wd_(Q\d+)\.png", f))}
     models = {}
     for m in cfg["models"]:
         models[m] = json.load(open(os.path.join(HERE, m + ".json")))["places"]
@@ -276,9 +292,9 @@ def report(res, world, art, models, ids):
     un = [i for i in ids if world[i]["unesco"]]
     md += [f"- Information only: UNESCO places {len(un)}, left out by this preset {sum(1 for i in un if i not in f)}; "
            f"named-art places {len(art)}, left out by score alone (before overrides) {sum(1 for i in art if i not in res['base'] and i not in res['guaranteed'])}, left out finally {sum(1 for i in art if i not in f)}"]
-    of = [i for i in ids if world[i]["oldFeat"]]
-    both = sum(1 for i in f if world[i]["oldFeat"])
-    md += [f"- Overlap with old feat (information only): old {len(of)}; both {both}; only new {len(f) - both}; only old {len(of) - both}", ""]
+    of = [i for i in ids if world[i]["rpsFeat"]]
+    both = sum(1 for i in f if world[i]["rpsFeat"])
+    md += [f"- Overlap with the app's rps_featured (information only): rps_featured {len(of)}; both {both}; only new {len(f) - both}; only rps_featured {len(of) - both}", ""]
 
     for key, label in (("country", "country"), ("category", "category"), ("kind", "kind")):
         tot, fe = Counter(world[i][key] for i in ids), Counter(world[i][key] for i in f)
@@ -297,8 +313,8 @@ def report(res, world, art, models, ids):
         for i in items:
             w = world[i]
             sc = " / ".join(f"{res['score'][m][i]:.1f}" if i in res["score"][m] else "-" for m in nm)
-            rows.append((i, w["name"], w["country"], w["category"], f"{r[i]:.2f}", sc, f"{res['conf'][i]:.2f}", w["oldFeat"]))
-        return [f"### {title}", ""] + table(rows, ["id", "name", "country", "category", "ai_rating", "model scores (" + "/".join(nm) + ")", "ai_conf", "old feat"]) + [""]
+            rows.append((i, w["name"], w["country"], w["category"], f"{r[i]:.2f}", sc, f"{res['conf'][i]:.2f}", w["rpsFeat"]))
+        return [f"### {title}", ""] + table(rows, ["id", "name", "country", "category", "ai_rating", "model scores (" + "/".join(nm) + ")", "ai_conf", "rps_featured"]) + [""]
     byr = sorted(ids, key=lambda i: (-r[i], i))
     md += lst("50 highest-rated excluded places", [i for i in byr if i not in f][:50])
     md += lst("50 lowest-rated included places", [i for i in reversed(byr) if i in f][:50])
@@ -308,10 +324,10 @@ def report(res, world, art, models, ids):
         md += lst(f"50 places where the models differ most ({nm[0]} vs {nm[1]} score)", dif[:50])
     rv = sorted(res["review"], key=lambda i: (-r[i], i))
     md += [f"Needs review: {len(rv)} places (examples below, highest rated first)", ""] + lst("Needs review, 30 examples", rv[:30])
-    on = sorted((i for i in f if not world[i]["oldFeat"]), key=lambda i: (-r[i], i))
-    oo = sorted((i for i in ids if world[i]["oldFeat"] and i not in f), key=lambda i: (-r[i], i))
-    md += lst("30 only-new (featured now, not in old feat), highest rated", on[:30])
-    md += lst("30 only-old (old feat, not featured now), highest rated", oo[:30])
+    on = sorted((i for i in f if not world[i]["rpsFeat"]), key=lambda i: (-r[i], i))
+    oo = sorted((i for i in ids if world[i]["rpsFeat"] and i not in f), key=lambda i: (-r[i], i))
+    md += lst("30 only-new (featured now, not rps_featured), highest rated", on[:30])
+    md += lst("30 only-old (rps_featured, not featured now), highest rated", oo[:30])
     return md
 
 
@@ -403,9 +419,9 @@ def boundary_section(res, world, models, ids):
             sc = " / ".join(f"{res['score'][m][i]:.1f}" if i in res["score"][m] else "-" for m in nm)
             cf = " / ".join(str(models[m][i]["conf"]) if i in models[m] else "-" for m in nm)
             notes = " | ".join((models[m][i].get("n") or "") for m in nm if i in models[m]).strip(" |")
-            out.append((i, w["name"], w["country"], w["category"], f"{r[i]:.3f}", sc, cf, "review" if i in res["review"] else "", "forced" if i in res["forcedSet"] else "", w["oldFeat"], notes or "-"))
+            out.append((i, w["name"], w["country"], w["category"], f"{r[i]:.3f}", sc, cf, "review" if i in res["review"] else "", "forced" if i in res["forcedSet"] else "", w["rpsFeat"], notes or "-"))
         return out
-    head = ["id", "name", "country", "category", "ai_rating", "scores " + "/".join(nm), "conf", "review", "override", "old feat", "notes n"]
+    head = ["id", "name", "country", "category", "ai_rating", "scores " + "/".join(nm), "conf", "review", "override", "rps_featured", "notes n"]
     md = [f"## Boundary of preset `{res['name']}` (threshold {res['threshold']})", "",
           "Ranked by ai_rating rounded to 2 decimals; ids order places inside a tie group for display only. The cut-off never splits a tie group, so the two lists are the groups on either side of it. Review places (no model knows them) are never featured by score.", "",
           "### 40 just above the threshold (lowest rated that are featured by score)", ""]
@@ -427,9 +443,9 @@ def review_section(results, world, ids, models, rec):
     ct = Counter(world[i]["country"] for i in ids)
     top = sorted(cc, key=lambda g: (-cc[g], g))[:30]
     md += ["### Per country (30 with the most review places)", ""] + table([(g, f"{cc[g]} / {ct[g]}") for g in top], ["country", "review / total"]) + [""]
-    old = sum(1 for i in ra if world[i]["oldFeat"])
-    md += [f"Overlap with the old feat: **{old}** of the {len(ra)} review places were featured before (old feat), {len(ra) - old} were not. "
-           f"In terms of the old set ({sum(1 for i in ids if world[i]['oldFeat'])} places) that is {100*old/max(1,sum(1 for i in ids if world[i]['oldFeat'])):.1f}% of it now waiting for review.", ""]
+    old = sum(1 for i in ra if world[i]["rpsFeat"])
+    md += [f"Overlap with rps_featured: **{old}** of the {len(ra)} review places are rps_featured, {len(ra) - old} are not. "
+           f"In terms of the rps_featured set ({sum(1 for i in ids if world[i]['rpsFeat'])} places) that is {100*old/max(1,sum(1 for i in ids if world[i]['rpsFeat'])):.1f}% of it now waiting for review.", ""]
     return md
 
 
@@ -463,7 +479,7 @@ def main():
     world, over, art, models = load_world(a.root, C)
     ids = sorted(world)
     md = ["# ai_featured preview", "", "Analysis only. Inputs: " + ", ".join(f"{m} ({len(p)} places)" for m, p in models.items()) +
-          ". UNESCO, named art and old feat are not inputs; manual overrides (feat true/false) win.", ""]
+          ". UNESCO, named art and rps_featured are not inputs; there is no manual override.", ""]
     summary = []
     results = {}
     zero_lists = {}
@@ -472,8 +488,8 @@ def main():
         res = run_preset(name, cfg, world, over, art, models)
         results[name] = res
         un = [i for i in ids if world[i]["unesco"]]
-        of = [i for i in ids if world[i]["oldFeat"]]
-        both = sum(1 for i in res["featured"] if world[i]["oldFeat"])
+        of = [i for i in ids if world[i]["rpsFeat"]]
+        both = sum(1 for i in res["featured"] if world[i]["rpsFeat"])
         cz = Counter(world[i]["country"] for i in ids); fz = Counter(world[i]["country"] for i in res["featured"])
         kz = Counter(world[i]["category"] for i in ids); fk = Counter(world[i]["category"] for i in res["featured"])
         zc = sorted(g for g in cz if fz[g] == 0); zk = sorted(g for g in kz if fk[g] == 0)
@@ -482,7 +498,7 @@ def main():
                         sum(1 for i in un if i not in res["featured"]), sum(1 for i in art if i not in res["base"] and i not in res["guaranteed"]),
                         both, len(res["featured"]) - both, len(of) - both, res["oneOnly"], len(zc), len(zk)))
         zero_lists[name] = (zc, zk)
-    md += ["## Summary", ""] + table(summary, ["preset", "target", "real count", "threshold", "needs review", "UNESCO left out", "named art left out by score", "both (old+new)", "only new", "only old", "decided by one model", "countries with 0", "categories with 0"]) + [""]
+    md += ["## Summary", ""] + table(summary, ["preset", "target", "real count", "threshold", "needs review", "UNESCO left out", "named art left out by score", "both (rps_featured+new)", "only new", "only rps_featured", "decided by one model", "countries with 0", "categories with 0"]) + [""]
     # agreement between presets
     names = list(results)
     md += ["Overlap between presets (places featured in both / smaller preset size):", ""]
@@ -513,7 +529,7 @@ def main():
     with open(os.path.join(a.out, "ai_featured-preview.json"), "w", encoding="utf-8") as f:
         json.dump({"preset": rec, "places": prev}, f, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         f.write("\n")
-    print("preset | featured | threshold | review | UNESCO out | art out by score | both | only new | only old | one-model-only | zero countries | zero categories")
+    print("preset | featured | threshold | review | UNESCO out | art out by score | both | only new | only rps_featured | one-model-only | zero countries | zero categories")
     for s in summary:
         print(" | ".join(str(x) for x in s))
     print("recommended:", rec)

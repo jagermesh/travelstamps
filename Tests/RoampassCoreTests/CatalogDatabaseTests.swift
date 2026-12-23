@@ -38,7 +38,7 @@ private let schemaStatements: [(name: String, sql: String)] = [
       id TEXT PRIMARY KEY, ord INTEGER NOT NULL, name TEXT NOT NULL, name_fold TEXT NOT NULL,
       kind TEXT NOT NULL, subtype TEXT NOT NULL, biome TEXT NOT NULL,
       lat REAL NOT NULL, lon REAL NOT NULL, pop INTEGER, city_region TEXT, city TEXT, country TEXT,
-      feat INTEGER, ai_featured INTEGER, ai_rating REAL, ai_confidence REAL, ai_review INTEGER,
+      rps_featured INTEGER NOT NULL, ai_featured INTEGER, ai_rating REAL, ai_confidence REAL, ai_review INTEGER,
       retired INTEGER, umbrella INTEGER, country_only INTEGER, extra TEXT
     ) WITHOUT ROWID
     """),
@@ -81,7 +81,8 @@ private struct Row {
     var pop: Int?
     var cityRegion: String?
     var city: String?
-    var feat: Int?
+    /// Column `rps_featured` (NOT NULL; 1 = featured, the JSON default).
+    var rpsFeatured = 1
     var aiFeatured: Int?
     var aiRating: Double?
     var aiConfidence: Double?
@@ -165,7 +166,7 @@ private final class Fixture {
                 try exec(db, """
                 INSERT INTO places VALUES(\(sqlText(r.id)), \(r.ord), \(sqlText(r.name)), \(sqlText(r.name.lowercased())),
                 \(sqlText(r.kind)), \(sqlText(r.subtype)), \(sqlText(r.biome)), \(r.lat), \(r.lon), \(sqlNum(r.pop)),
-                \(sqlText(r.cityRegion)), \(sqlText(r.city)), \(sqlText(r.codes.first)), \(sqlNum(r.feat)), \(sqlNum(r.aiFeatured)),
+                \(sqlText(r.cityRegion)), \(sqlText(r.city)), \(sqlText(r.codes.first)), \(r.rpsFeatured), \(sqlNum(r.aiFeatured)),
                 \(sqlNum(r.aiRating)), \(sqlNum(r.aiConfidence)), \(sqlNum(r.aiReview)), \(sqlNum(r.retired)),
                 \(sqlNum(r.umbrella)), \(sqlNum(r.countryOnly)), \(sqlText(r.extra)))
                 """)
@@ -225,7 +226,7 @@ struct CatalogDatabaseFixtureTests {
     @Test func databaseCatalogEqualsJSONCatalogForEveryColumnAndExtraKey() throws {
         var rich = Row(id: "wd:Q100", ord: 0, name: "Boston", kind: "landmark", subtype: "city", biome: "city",
                        lat: 42.3603, lon: -71.0578, pop: 218, cityRegion: "Massachusetts", city: "  Boston ",
-                       feat: 0, aiFeatured: 1, aiRating: 8.62, aiConfidence: 1.0, aiReview: 1,
+                       rpsFeatured: 0, aiFeatured: 1, aiRating: 8.62, aiConfidence: 1.0, aiReview: 1,
                        retired: 1, umbrella: 1, countryOnly: 1, codes: ["US", "CH"], interests: ["cities", "capitals"])
         rich.extra = """
         {"ai":\(opinionsJSON),"films":["Game of Thrones"," "],"filmYears":[2011,0],\
@@ -240,7 +241,7 @@ struct CatalogDatabaseFixtureTests {
         let fromJSON = try jsonCatalog(places: [
             """
             {"id":"wd:Q100","name":"Boston","countryCodes":["US","CH"],"kind":"landmark","subtype":"city","biome":"city",\
-            "latitude":42.3603,"longitude":-71.0578,"pop":218,"region":"Massachusetts","city":"  Boston ","feat":false,\
+            "latitude":42.3603,"longitude":-71.0578,"pop":218,"region":"Massachusetts","city":"  Boston ","rps_featured":false,\
             "ai_featured":true,"ai_rating":8.62,"ai_confidence":1.0,"ai_review":true,"retired":true,"umbrella":true,\
             "countryOnly":true,"interests":["cities","capitals"],"regions":["Massachusetts","Vaud"],\
             "regionCountries":{"Massachusetts":"us","Vaud":"ch"},"films":["Game of Thrones"," "],"filmYears":[2011,0],\
@@ -261,7 +262,7 @@ struct CatalogDatabaseFixtureTests {
         #expect(p.countryCodes == ["US", "CH"])
         #expect(p.regionCountries == ["Massachusetts": "US", "Vaud": "CH"])
         #expect(p.city == "Boston")
-        #expect(p.oldFeatured == false && p.aiFeatured == true && p.needsReview && p.retired && p.umbrella && p.countryOnly)
+        #expect(!p.isFeatured && p.aiFeatured == true && p.needsReview && p.retired && p.umbrella && p.countryOnly)
         #expect(p.films == ["Game of Thrones"] && p.filmYears == [2011])
         #expect(p.region == "Massachusetts" && p.regions == ["Massachusetts", "Vaud"] && p.popularity == 218)
     }
@@ -270,7 +271,7 @@ struct CatalogDatabaseFixtureTests {
         let fixture = try Fixture(Spec(rows: [Row(id: "wd:1")]))
         defer { fixture.remove() }
         let p = try #require(try Catalog(databaseAt: fixture.url).place(id: "wd:1"))
-        #expect(p.oldFeatured == true && p.isFeatured)
+        #expect(p.isFeatured)
         #expect(p.aiFeatured == nil && p.aiRating == nil && p.aiConfidence == nil)
         #expect(p.needsReview == false && p.retired == false && p.umbrella == false && p.countryOnly == false)
         #expect(p.popularity == 0 && p.region == nil && p.city == nil)
@@ -664,7 +665,8 @@ struct CatalogDatabaseRealDataTests {
     /// Both catalogs, loaded once for all tests of this suite.
     private static let loaded: Result<(json: Catalog, db: Catalog), any Error> = Result {
         let json = try CatalogDataTests.load()
-        return (json, try Catalog(databaseAt: databaseURL))
+        // Both sides in the AI-flag view: `rps_featured` is computed from ratings when the app database is built, the JSON has no such key.
+        return (json, try Catalog(databaseAt: databaseURL).aiFeaturedView)
     }
 
     private static func both() throws -> (json: Catalog, db: Catalog) {
@@ -706,7 +708,7 @@ struct CatalogDatabaseRealDataTests {
             [c.places.filter { !$0.opinions.isEmpty }.count, c.places.filter { !$0.regions.isEmpty }.count,
              c.places.filter { !$0.regionCountries.isEmpty }.count, c.places.filter { !$0.films.isEmpty }.count,
              c.places.filter { $0.filmYears.contains { $0 > 0 } }.count, c.places.filter { $0.aiFeatured != nil }.count,
-             c.places.filter { !$0.oldFeatured }.count, c.places.filter(\.retired).count, c.places.filter(\.umbrella).count,
+             c.places.filter(\.retired).count, c.places.filter(\.umbrella).count,
              c.places.filter(\.countryOnly).count, c.places.filter { $0.city != nil }.count, c.places.filter { $0.region != nil }.count,
              c.places.filter { $0.interests.count > 1 }.count, c.places.filter { $0.countryCodes.count > 1 }.count,
              c.places.filter { $0.popularity > 0 }.count, c.places.filter { $0.aiRating != nil }.count,
@@ -817,6 +819,9 @@ struct CatalogDatabaseRealRatingsTests {
         let rps_country: [String: Double?]?
         let rps_interest: [String: Double?]?
         let rps_country_interest: [String: [String: Double?]?]?
+        var asPreviewEntry: PreviewRPS.Entry {
+            PreviewRPS.Entry(rps: rps, rps_country: rps_country, rps_interest: rps_interest, rps_country_interest: rps_country_interest)
+        }
     }
 
     private static let loaded: Result<Catalog, any Error> = Result { try Catalog(databaseAt: databaseURL) }
@@ -848,7 +853,10 @@ struct CatalogDatabaseRealRatingsTests {
             guard let place = catalog.place(id: id) else { missingPlace.append(id); continue }
             let want = Self.expected(entry)
             if want != nil { withRatings += 1 }
-            if place.rps != want { wrong.append(id) }
+            // Catalog packages of 2026-12-23: the rows whose country or group is no longer valid for the card (new classification,
+            // derived by PreviewRPS.isValid) and every row of a retired place are gone; nothing else differs from the preview.
+            let validRows = PreviewRPS.expected(entry.asPreviewEntry, for: place)
+            if PreviewRPS.rows(place.rps) != validRows { wrong.append(id) }
         }
         #expect(missingPlace.isEmpty, "ids not in the catalog: \(missingPlace.prefix(5))")
         #expect(wrong.isEmpty, "\(wrong.count) places with other ratings than the JSON, first: \(wrong.sorted().prefix(5))")

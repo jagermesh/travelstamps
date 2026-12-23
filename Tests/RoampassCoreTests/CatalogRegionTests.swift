@@ -88,10 +88,10 @@ struct CatalogRegionTests {
         ])
     }
 
-    @Test func popularOrdersByPopularityDescendingGlobal() throws {
+    @Test func popularOrdersByFoldedNameWhenNothingIsRatedGlobal() throws {
         let c = try Self.popularCatalog()
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 100, excluding: [])
-        #expect(Self.ids(r) == ["wd:r", "wd:l", "wd:q", "wd:a", "wd:b", "wd:c", "wd:d"])
+        #expect(Self.ids(r) == ["wd:a", "wd:b", "wd:c", "wd:d", "wd:q", "wd:l", "wd:r"], "folded names: Alder, Birch, Cedar, Dune, Ice, Lake, Redwood; popularity does not rank")
     }
 
     @Test func popularTieBreaksByFoldedNameThenID() throws {
@@ -106,14 +106,14 @@ struct CatalogRegionTests {
         #expect(Self.ids(r) == ["wd:0", "wd:1", "wd:2", "wd:3"])
     }
 
-    @Test func popularPlacesWithoutPopularityComeLastSortedByName() throws {
+    @Test func popularPlacesWithoutARatingAreSortedByNameWhateverTheirPopularity() throws {
         let c = try F.catalog(places: [
             Self.place("wd:1", "Zed"),
             Self.place("wd:2", "Abe"),
             Self.place("wd:3", "Mid", pop: 1),
         ])
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [])
-        #expect(Self.ids(r) == ["wd:3", "wd:2", "wd:1"])
+        #expect(Self.ids(r) == ["wd:2", "wd:3", "wd:1"], "Abe, Mid, Zed")
     }
 
     @Test func popularLimitZeroIsEmpty() throws {
@@ -121,16 +121,16 @@ struct CatalogRegionTests {
         #expect(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 0, excluding: []).isEmpty)
     }
 
-    @Test func popularLimitOneReturnsTheMostPopular() throws {
+    @Test func popularLimitOneReturnsTheFirstOfTheOrder() throws {
         let c = try Self.popularCatalog()
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 1, excluding: [])
-        #expect(Self.ids(r) == ["wd:r"])
+        #expect(Self.ids(r) == ["wd:a"])
     }
 
     @Test func popularLimitIsAPrefixOfTheFullOrder() throws {
         let c = try Self.popularCatalog()
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 3, excluding: [])
-        #expect(Self.ids(r) == ["wd:r", "wd:l", "wd:q"])
+        #expect(Self.ids(r) == ["wd:a", "wd:b", "wd:c"])
     }
 
     @Test func popularLimitOverCountReturnsAllNonRetired() throws {
@@ -148,7 +148,7 @@ struct CatalogRegionTests {
     @Test func popularSkipsExcludedIDsAndStillFillsTheLimit() throws {
         let c = try Self.popularCatalog()
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 3, excluding: ["wd:r", "wd:q"])
-        #expect(Self.ids(r) == ["wd:l", "wd:a", "wd:b"])
+        #expect(Self.ids(r) == ["wd:a", "wd:b", "wd:c"])
     }
 
     @Test func popularExcludingEverythingIsEmpty() throws {
@@ -167,7 +167,7 @@ struct CatalogRegionTests {
     @Test func popularHomeScopeKeepsOnlyHomeCountry() throws {
         let c = try Self.popularCatalog()
         let r = c.popular(in: .home, homeCountry: "US", kind: nil, limit: 100, excluding: [])
-        #expect(Self.ids(r) == ["wd:r", "wd:a", "wd:b", "wd:c", "wd:d"])
+        #expect(Self.ids(r) == ["wd:a", "wd:b", "wd:c", "wd:d", "wd:r"])
         let ch = c.popular(in: .home, homeCountry: "CH", kind: nil, limit: 100, excluding: [])
         #expect(Self.ids(ch) == ["wd:l"])
     }

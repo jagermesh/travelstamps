@@ -12,6 +12,8 @@ import argparse, glob, hashlib, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # Scripts/ for catalog_io
+import catalog_io
 CATALOG = os.path.join(ROOT, "Roampass", "Resources", "catalog.json")
 INPUT = os.path.join(HERE, "input")
 MANIFEST = os.path.join(INPUT, "MANIFEST.json")
@@ -26,7 +28,7 @@ CATEGORY = {
     "nature_reserve": "Nature reserve", "wildlife_refuge": "Nature reserve", "wilderness": "Nature reserve",
     "national_forest": "Nature reserve", "national_recreation_area": "Nature reserve",
     "marine_protected_area": "Marine protected area",
-    "archaeological_site": "Historic site", "industrial_heritage": "Historic site", "historic_town": "Historic site",
+    "archaeological_site": "Historic site", "industrial_heritage": "Historic site", "historic_town": "Historic site", "historical_park": "Historic site", "historical_monument": "Historic site",
     "cultural_landscape": "Historic site", "world_heritage": "Historic site",
     "landmark": "Landmark", "monument": "Landmark", "national_monument": "Landmark", "tower": "Landmark",
     "skyscraper": "Landmark", "bridge": "Landmark", "gate": "Landmark", "tourist_attraction": "Landmark",
@@ -110,7 +112,7 @@ def main():
 
     raw = open(a.catalog, "rb").read()
     sha = hashlib.sha256(raw).hexdigest()
-    cat = json.loads(raw)
+    cat = catalog_io.load_catalog(a.catalog)   # same structure from catalog.json or roampass.sqlite; the sha above is of the file given
     rows = build_rows(cat)
     os.makedirs(INPUT, exist_ok=True)
 

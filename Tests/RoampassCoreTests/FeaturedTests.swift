@@ -7,7 +7,7 @@ private enum FeatFixture {
                       feat: Bool? = nil, pop: Int? = nil, region: String? = nil,
                       retired: Bool = false, subtype: String = "x") -> String {
         var extra = ""
-        if let feat { extra += ",\"feat\":\(feat)" }
+        if let feat { extra += ",\"rps_featured\":\(feat)" }   // owner decision 2026-12-23: the flag is `rps_featured` (the legacy `feat` is gone)
         if let pop { extra += ",\"pop\":\(pop)" }
         if let region { extra += ",\"region\":\"\(region)\"" }
         if retired { extra += ",\"retired\":true" }
@@ -73,9 +73,15 @@ struct FeaturedPlaceCodingTests {
         #expect(try encodedObject(explicit)["feat"] == nil)
     }
 
-    @Test func nonFeaturedPlaceWritesFeatFalse() throws {
+    @Test func nonFeaturedPlaceNeverWritesTheLegacyFeatKey() throws {
         let p = try decode(FeatFixture.place("wd:1", "A", ["US"], "national", feat: false))
-        #expect(try encodedObject(p)["feat"] as? Bool == false)
+        #expect(try encodedObject(p)["feat"] == nil)
+    }
+
+    @Test func legacyFeatKeyIsIgnoredWhenDecoding() throws {
+        let json = "{\"id\":\"wd:1\",\"name\":\"A\",\"countryCodes\":[\"US\"],\"kind\":\"national\",\"subtype\":\"x\","
+            + "\"biome\":\"forest\",\"latitude\":10,\"longitude\":20,\"feat\":false}"
+        #expect(try decode(json).isFeatured == true)
     }
 
     @Test func nonFeaturedRoundTripKeepsFlagAndOtherFields() throws {
@@ -175,7 +181,7 @@ struct FeaturedPlacesTests {
     @Test func searchMixedResultsFilterOnlyNonFeatured() throws {
         let c = try FeatFixture.mixed()
         let all = c.places(in: .home, homeCountry: "US", kind: nil, query: "national")
-        #expect(FeatFixture.ids(all) == ["wd:1", "wd:2"], "both are word-start matches: the featured place (pop 50) ranks before the non-featured one (pop 90)")
+        #expect(FeatFixture.ids(all) == ["wd:1", "wd:2"], "both are word-start matches: by folded name (Alpha, Beta); the featured flag and popularity do not rank")
         let feat = c.places(in: .home, homeCountry: "US", kind: nil, query: "national", featuredOnly: true)
         #expect(FeatFixture.ids(feat) == ["wd:1"])
     }
@@ -254,7 +260,8 @@ struct FeaturedPopularTests {
     @Test func popularReturnsOnlyFeatured() throws {
         let c = try FeatFixture.mixed()
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: [])
-        #expect(FeatFixture.ids(r) == ["wd:1", "wd:9", "wd:7", "wd:5"])
+        // Nothing is rated, so the order is the folded name (Alpha, Echo, Golf, Zurich); popularity does not rank any more (2026-12-23).
+        #expect(FeatFixture.ids(r) == ["wd:1", "wd:5", "wd:7", "wd:9"])
     }
 
     @Test func popularSkipsHigherPopularityNonFeatured() throws {
@@ -266,13 +273,13 @@ struct FeaturedPopularTests {
     @Test func popularLimitCountsOnlyFeatured() throws {
         let c = try FeatFixture.mixed()
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 2, excluding: [])
-        #expect(FeatFixture.ids(r) == ["wd:1", "wd:9"])
+        #expect(FeatFixture.ids(r) == ["wd:1", "wd:5"])
     }
 
     @Test func popularExcludingStillWorksWithFeatured() throws {
         let c = try FeatFixture.mixed()
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: ["wd:9"])
-        #expect(FeatFixture.ids(r) == ["wd:1", "wd:7", "wd:5"])
+        #expect(FeatFixture.ids(r) == ["wd:1", "wd:5", "wd:7"])
     }
 
     @Test func popularEmptyWhenOnlyNonFeaturedInScope() throws {
@@ -287,7 +294,7 @@ struct FeaturedPopularTests {
         #expect(c.popular(in: .home, homeCountry: "US", kind: .national, limit: -1, excluding: []).isEmpty)
     }
 
-    @Test func popularTieOnEqualPopularityFollowsNameThenId() throws {
+    @Test func popularUnratedPlacesFollowFoldedNameThenIdNotPopularity() throws {
         let c = try TestFixtures.catalog(places: [
             FeatFixture.place("wd:3", "Same", ["US"], "national", pop: 50),
             FeatFixture.place("wd:2", "Same", ["US"], "national", pop: 50),
@@ -296,7 +303,8 @@ struct FeaturedPopularTests {
             FeatFixture.place("wd:5", "Top", ["US"], "national", pop: 60),
         ])
         let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [])
-        #expect(FeatFixture.ids(r) == ["wd:5", "wd:4", "wd:2", "wd:3", "wd:1"])
+        // No ratings: folded name (aardvark, same, same by id, top, zulu); the higher popularity of wd:5 no longer puts it first.
+        #expect(FeatFixture.ids(r) == ["wd:4", "wd:2", "wd:3", "wd:5", "wd:1"])
     }
 
     @Test func popularStillExcludesRetiredFeatured() throws {
@@ -338,28 +346,34 @@ struct FeaturedProgressTests {
         #expect(s.kinds.first { $0.kind == .landmark }?.visited == 1)
     }
 
-    @Test func visitsToNonFeaturedGoToExtraVisitedOnly() throws {
+    @Test func visitsToNonFeaturedPlacesCountInTheNumeratorAndTheDenominator() throws {
+        // Owner decision 2026-12-23: a visited place below the featured threshold still counts, on both sides (was: extraVisited only).
         let c = try FeatFixture.mixed()
         let s = summary(c, ["wd:2", "wd:4"], .home)
-        #expect(s.visited == 0)
-        #expect(s.extraVisited == 2)
-        #expect(s.total == 3)
-        #expect(s.kinds.allSatisfy { $0.visited == 0 })
+        #expect(s.visited == 2)
+        #expect(s.extraVisited == 0)
+        #expect(s.total == 5, "wd:1, wd:5, wd:7 featured, plus the two visited non-featured places")
+        #expect(s.kinds.map(\.kind) == [.national, .regional, .landmark])
+        #expect(s.kinds.map(\.visited) == [1, 1, 0])
+        #expect(s.kinds.map(\.total) == [2, 2, 1])
     }
 
-    @Test func mixedVisitsSplitBetweenVisitedAndExtra() throws {
+    @Test func mixedFeaturedAndNonFeaturedVisitsAllCountOnBothSides() throws {
         let c = try FeatFixture.mixed()
         let s = summary(c, ["wd:1", "wd:2", "wd:6"], .home)
-        #expect(s.visited == 1)
-        #expect(s.extraVisited == 2)
-        #expect(s.kinds.first { $0.kind == .national }?.visited == 1)
+        #expect(s.visited == 3)
+        #expect(s.extraVisited == 0)
+        #expect(s.total == 5, "3 featured + wd:2 + wd:6")
+        #expect(s.kinds.first { $0.kind == .national }?.visited == 2)
+        #expect(s.kinds.first { $0.kind == .protected } == KindProgress(kind: .protected, visited: 1, total: 1))
     }
 
-    @Test func extraVisitedCountsDistinctPlaces() throws {
+    @Test func visitedPlacesCountOnceWhateverTheirFlagAndHowManyVisits() throws {
         let c = try FeatFixture.mixed()
         let s = summary(c, ["wd:2", "wd:2", "wd:2", "wd:1", "wd:1"], .home)
-        #expect(s.extraVisited == 1)
-        #expect(s.visited == 1)
+        #expect(s.extraVisited == 0)
+        #expect(s.visited == 2, "each distinct place once: wd:2 (non-featured) and wd:1")
+        #expect(s.total == 4)
     }
 
     @Test func retiredAndUnknownVisitsAreNotExtra() throws {
@@ -376,35 +390,41 @@ struct FeaturedProgressTests {
         #expect(s2.total == 1)
     }
 
-    @Test func extraVisitedRespectsScope() throws {
+    @Test func nonFeaturedVisitsRespectScope() throws {
         let c = try FeatFixture.mixed()
         // Mont Blanc (non-featured, CH/FR) and Ice Reserve (non-featured, AQ) are out of US home scope.
         let home = summary(c, ["wd:8", "wd:10"], .home)
         #expect(home.extraVisited == 0)
+        #expect(home.visited == 0)
         let global = summary(c, ["wd:8", "wd:10"], .global)
-        #expect(global.extraVisited == 2)
-        #expect(global.visited == 0)
+        #expect(global.extraVisited == 0)
+        #expect(global.visited == 2)
+        #expect(global.total == 6, "the 4 featured places of Global plus the two visited ones")
     }
 
-    @Test func visitedRatioUsesFeaturedDenominatorAndIgnoresNonFeaturedVisits() throws {
+    @Test func aVisitedNonFeaturedPlaceJoinsTheNumeratorAndTheDenominatorOfTheRatio() throws {
         let c = try FeatFixture.mixed()
         // Home US: 3 featured places (wd:1, wd:5, wd:7). Two of them visited: ratio 2/3.
         let plain = summary(c, ["wd:1", "wd:5"], .home)
         #expect(plain.total == 3)
         #expect(abs(Double(plain.visited) / Double(plain.total) - 2.0 / 3.0) < 1e-12)
-        // Visits to non-featured places (wd:2, wd:4, wd:6) must not move the ratio.
+        // Visits to non-featured places (wd:2, wd:4, wd:6) join both sides: 5 of 3 + 3, never above 100%.
         let withExtra = summary(c, ["wd:1", "wd:5", "wd:2", "wd:4", "wd:6"], .home)
-        #expect(withExtra.extraVisited == 3)
-        #expect(Double(withExtra.visited) / Double(withExtra.total) == Double(plain.visited) / Double(plain.total))
+        #expect(withExtra.extraVisited == 0)
+        #expect(withExtra.visited == 5 && withExtra.total == 6)
+        #expect(abs(Double(withExtra.visited) / Double(withExtra.total) - 5.0 / 6.0) < 1e-12)
+        #expect(withExtra.visited <= withExtra.total)
     }
 
-    @Test func extraVisitedCountsInScopeMultiCountryNonFeaturedPlace() throws {
+    @Test func aVisitedMultiCountryNonFeaturedPlaceCountsForEachOfItsCountriesOnce() throws {
         let c = try FeatFixture.mixed()
-        // Mont Blanc (wd:8, non-featured, CH/FR) counts for either of its countries, once.
-        #expect(summary(c, ["wd:8"], .home, "FR").extraVisited == 1)
-        #expect(summary(c, ["wd:8", "wd:8"], .home, "CH").extraVisited == 1)
-        #expect(summary(c, ["wd:8"], .home, "US").extraVisited == 0)
-        #expect(summary(c, ["wd:8"], .home, "FR").visited == 0)
+        // Mont Blanc (wd:8, non-featured, CH/FR) counts for either of its countries, once, on both sides.
+        let fr = summary(c, ["wd:8"], .home, "FR")
+        #expect(fr.visited == 1 && fr.total == 1 && fr.extraVisited == 0)
+        let ch = summary(c, ["wd:8", "wd:8"], .home, "CH")
+        #expect(ch.visited == 1 && ch.total == 2 && ch.extraVisited == 0, "Zurich (featured) and the visited Mont Blanc")
+        let us = summary(c, ["wd:8"], .home, "US")
+        #expect(us.visited == 0 && us.total == 3 && us.extraVisited == 0)
     }
 
     @Test func allFeaturedCatalogHasZeroExtraAndOldMeaning() throws {
@@ -416,11 +436,12 @@ struct FeaturedProgressTests {
         #expect(s.extraVisited == 0)
     }
 
-    @Test func kindWithoutFeaturedPlacesIsNotListedInKinds() throws {
+    @Test func kindWithoutFeaturedPlacesIsListedOnlyOnceAPlaceOfItIsVisited() throws {
         let c = try FeatFixture.mixed()
+        #expect(!summary(c, [], .home).kinds.contains { $0.kind == .protected })
         let s = summary(c, ["wd:6"], .home)
-        #expect(!s.kinds.contains { $0.kind == .protected })
-        #expect(s.extraVisited == 1)
+        #expect(s.kinds.first { $0.kind == .protected } == KindProgress(kind: .protected, visited: 1, total: 1))
+        #expect(s.extraVisited == 0)
     }
 
     @Test func kindTotalsSumToOverallTotals() throws {

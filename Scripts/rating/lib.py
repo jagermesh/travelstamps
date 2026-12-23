@@ -27,7 +27,8 @@ for _s in ("state_park", "nature_park", "provincial_park", "regional_park"):
 for _s in ("nature_reserve", "wilderness", "wildlife_refuge", "national_forest", "marine_protected_area",
            "national_monument", "national_recreation_area", "national_preserve", "national_seashore"):
     FAMILY[_s] = "protected_other"
-for _s in ("archaeological_site", "castle", "temple", "mosque", "cathedral", "basilica", "gate"):
+for _s in ("historic_town", "archaeological_site", "historical_park", "historical_monument", "castle", "temple", "mosque",
+           "cathedral", "basilica", "gate"):   # same set as Place.baseGroup historicSites in Roampass/Core/Place.swift
     FAMILY[_s] = "historic"
 for _s in ("monument", "tower", "bridge", "skyscraper", "waterfall", "landmark", "tourist_attraction"):
     FAMILY[_s] = "attraction"
@@ -67,6 +68,14 @@ def sha256_file(path):
 def load_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_catalog(path):
+    """The catalog from catalog.json or from a roampass.sqlite path (same structure; see Scripts/catalog_io.py)."""
+    if SCRIPTS not in sys.path:
+        sys.path.insert(0, SCRIPTS)
+    import catalog_io
+    return catalog_io.load_catalog(path)
 
 
 def load_details(path):

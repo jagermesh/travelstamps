@@ -71,8 +71,14 @@ struct InterestAllTests {
 
     // MARK: Membership, queries, progress (synthetic catalog, one tagged place per interest)
 
-    private func tagged(_ i: Interest, featured: Bool = false) -> String {
-        I.place("p_\(i.rawValue)", ["US"], "landmark", "x", feat: featured, interests: [i.rawValue])
+    private func tagged(_ i: Interest, featured: Bool = false, subtype: String = "x") -> String {
+        I.place("p_\(i.rawValue)", ["US"], "landmark", subtype, feat: featured, interests: [i.rawValue])
+    }
+
+    /// One FEATURED place per interest with no base group (subtype "city": it belongs to its interest only), plus a featured and a
+    /// non-featured national park. Unvisited non-featured places no longer count anywhere, so the ring tests use featured places.
+    private func interestOnlyCatalog() throws -> Catalog {
+        try I.catalog(Interest.allCases.map { tagged($0, featured: true, subtype: "city") } + [I.place("base"), I.place("hidden", feat: false)])
     }
 
     private func catalog(featured: Bool = false) throws -> Catalog {
@@ -117,7 +123,7 @@ struct InterestAllTests {
     }
 
     @Test func ringsAlwaysCoverEveryGroupWhateverIsEnabled() throws {
-        let c = try catalog()
+        let c = try interestOnlyCatalog()
         // The award interests; the browsing-only regionalCities ring follows its own toggle (see RegionalCitiesTests).
         let all = Set(Interest.awardInterests)
         let ref = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", interests: all)
@@ -134,7 +140,7 @@ struct InterestAllTests {
 
     @Test(arguments: Interest.awardInterests)
     func aVisitToAPlaceOfADisabledInterestCountsInItsRing(_ i: Interest) throws {
-        let c = try catalog()
+        let c = try catalog()      // the tagged places are NOT featured: the visit alone brings the place into progress
         let g = try #require(PlaceGroup(rawValue: i.rawValue))
         let visits = [A.visit("p_\(i.rawValue)", day: 1)]
         for enabled in [Set<Interest>(), [i], Set(Interest.awardInterests)] {
@@ -143,14 +149,16 @@ struct InterestAllTests {
             let ring = try #require(s.groups.first { $0.group == g }, "\(enabled)")
             #expect(ring.visited == 1 && ring.total == 1)
             #expect(s.visited == 1 && s.extraVisited == 0)
-            #expect(s.total == Interest.awardInterests.count + 1)
+            #expect(s.total == 2, "the featured national park plus the visited non-featured place; the other 17 tagged places are not featured")
+            #expect(s.groups.first { $0.group == .landmarks } == GroupProgress(group: .landmarks, visited: 1, total: 1), "it is also a landmark")
         }
     }
 
     // MARK: Awards and journal
 
     private func many(_ i: Interest, _ n: Int) throws -> Catalog {
-        try I.catalog((1...n).map { I.place(String(format: "\(i.rawValue)%03d", $0), ["US"], "landmark", "x", feat: $0 % 2 == 0,
+        // All featured: the medal ladder counts featured places (non-featured ones join the total only when visited, see FeaturedCategoriesProgressTests).
+        try I.catalog((1...n).map { I.place(String(format: "\(i.rawValue)%03d", $0), ["US"], "landmark", "x", feat: true,
                                               interests: [i.rawValue]) })
     }
 

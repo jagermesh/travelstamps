@@ -1,0 +1,1269 @@
+[
+ {
+  "id": "wd:Q172822",
+  "old": {
+   "name": "Hoover Dam",
+   "countries": [
+    "US"
+   ],
+   "groups": [
+    "filmLocations",
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "landmark",
+   "coordinates": [
+    36.0158,
+    -114.7378
+   ],
+   "facts": {
+    "shortDescription": "hydroelectric dam on the Colorado River, United States",
+    "inceptionYear": 1931,
+    "openedYear": 1936,
+    "namedAfter": "Herbert Hoover, Boulder Canyon",
+    "heightMeters": 376,
+    "architect": "Gordon Kaufmann",
+    "architecturalStyle": "Art Deco architecture"
+   }
+  },
+  "known": {
+   "wd.description": "hydroelectric dam on the Colorado River, United States",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q357679 arch-gravity dam"
+     ],
+     [
+      "Q15911738 hydroelectric power station"
+     ],
+     [
+      "Q1244922 embankment dam"
+     ]
+    ]
+   ],
+   "P1435": [
+    "heritage designation",
+    [
+     [
+      "Q624232 National Historic Landmark",
+      {
+       "P580": [
+        [
+         "+1985-08-20T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      "Q19558910 National Register of Historic Places listed place",
+      {
+       "P580": [
+        [
+         "+1981-04-08T00:00:00Z",
+         11
+        ]
+       ]
+      }
+     ],
+     [
+      "Q56637937 Historic Civil Engineering Landmark"
+     ]
+    ]
+   ],
+   "P706": [
+    "located in/on physical feature",
+    [
+     [
+      "Q723581 Black Canyon of the Colorado"
+     ]
+    ]
+   ],
+   "P1619": [
+    "date of official opening",
+    [
+     [
+      [
+       "+1936-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P149": [
+    "architectural style",
+    [
+     [
+      "Q12720942 Art Deco architecture"
+     ]
+    ]
+   ],
+   "P2048": [
+    "height",
+    [
+     [
+      [
+       "+221.4",
+       "Q11573",
+       "metre"
+      ],
+      {
+       "P518": [
+        "Q12323"
+       ]
+      }
+     ],
+     [
+      [
+       "+376",
+       "Q11573",
+       "metre"
+      ],
+      {
+       "P518": [
+        "Q56099012"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P2049": [
+    "width",
+    [
+     [
+      [
+       "+14",
+       "Q11573",
+       "metre"
+      ],
+      {
+       "P518": [
+        "Q56099012"
+       ]
+      }
+     ],
+     [
+      [
+       "+200",
+       "Q11573",
+       "metre"
+      ],
+      {
+       "P518": [
+        "Q56425045"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P2043": [
+    "length",
+    [
+     [
+      [
+       "+379",
+       "Q11573",
+       "metre"
+      ],
+      {
+       "P518": [
+        "Q12323"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P2234": [
+    "volume as quantity",
+    [
+     [
+      [
+       "+2480000",
+       "Q25517",
+       "cubic metre"
+      ],
+      {
+       "P518": [
+        "Q12323"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P2053": [
+    "watershed area",
+    [
+     [
+      [
+       "+435000",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P2670": [
+    "has part(s) of the class",
+    [
+     [
+      "Q911379 spillway"
+     ],
+     [
+      "Q644997 water turbine"
+     ]
+    ]
+   ],
+   "P4511": [
+    "vertical depth",
+    [
+     [
+      [
+       "+181",
+       "Q11573",
+       "metre"
+      ],
+      {
+       "P518": [
+        "Q131681"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1931-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P366": [
+    "has use",
+    [
+     [
+      "Q80638 hydroelectricity"
+     ],
+     [
+      "Q1187968 flood control"
+     ],
+     [
+      "Q7973769 water storage"
+     ],
+     [
+      "Q484937 recreational sport"
+     ]
+    ]
+   ],
+   "P206": [
+    "located in or next to body of water",
+    [
+     [
+      "Q1265 Colorado River"
+     ]
+    ]
+   ],
+   "P527": [
+    "has part(s)",
+    [
+     [
+      "Q116740261 Hoover Dam (AZ)"
+     ],
+     [
+      "Q116740240 Hoover Dam (NV)"
+     ],
+     [
+      "Q55935118 Winged Figures of the Republic"
+     ],
+     [
+      "Q138796755 Hoover Dam Star Map"
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q48991862 Lake Mead Dam"
+     ]
+    ]
+   ],
+   "P1552": [
+    "has characteristic",
+    [
+     [
+      "Q570116 tourist attraction"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/US/filmLocations",
+    "Американский контекст согласован, но описание плотины и архитектурного стиля не содержит конкретных сведений о связи с кинематографом.",
+    "Не указана конкретная сцена фильма, связанная с плотиной Гувера или её составными частями."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1391585680",
+  "metadata": {
+   "qid": "Q172822",
+   "title": "Hoover Dam",
+   "pageid": 14308,
+   "lang": "en",
+   "revision": 1391585680,
+   "checked": "2026-12-23T05:57:58.401561+00:00",
+   "hashes": [
+    "14cb8ad07b86f17e2a25d36283ef7493999a6586cf989733f627f9e005817cd2",
+    "8dee65521d403588904558977d029139c52375ac570bc2d1ecd4bedf2f9c2441",
+    "09d018b52ab16b68735a76d8c3c5cbb837cbbbac354fa2a45105c51856c482fb",
+    "fcd59b41b394705db1f902cfa2fb52ac42656a6de68887f398f4fc56a92a9e8d",
+    "2b2230ecf27f9bc4f4fa10a614cc53812a35d455acad90f443837fe176fb5c73",
+    "b4bbf919fe11d05ef7e03c70137fa0b3f4c250918e4f72ee514c11159856e831",
+    "7fa4b0c2d7c63de8a4925f407f28b8614643f9afc96761d9ed64c684a43db248",
+    "320d691ec4975340ab64b1de76e98c3f4bfc436a1ec466d6f4dab16eebd328b6",
+    "ae49d7802050b8465d1a874dc7b3c523428bc2db7e467b3aa136ee24bcb7024a",
+    "fb971b403c5e39e09123319f0ec9b71b321422ea5bc96e6690d5bf02ae5dffb3",
+    "52515dff03d712ed34dfe3c3f8ea849d64a713777100b7c6d242c37d339cb0c1",
+    "f86be4f9dd925047fdb7144b70b37f65e13c6895f3e37013f16d289a4b3ee094",
+    "067ae46d2e4eddc079c713a9cc942750b4049ef009fd130a69f96e5ac98cff0a",
+    "3d367a1c0a84a7151ea44cda2f82f536348b941df159a2e59ddb6d3080d3345f",
+    "ef018f92832e8e6a8d9f3a13a55fde1b297a29173b2354ba98816d9543b38488",
+    "9a0bd59d7dca203fe86b6a73ec3619e5778110956ab1f84e3a156b46840f2776",
+    "699d845b62086fd022f64ff808be8866f77bedac694305a2ef97fe5ca4fa6968"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q172996",
+  "old": {
+   "name": "George Town",
+   "countries": [
+    "KY"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    19.2964,
+    -81.3817
+   ],
+   "facts": {
+    "shortDescription": "capital and largest city of the Cayman Islands",
+    "areaSquareKm": 29.0,
+    "elevationMeters": 10.0,
+    "namedAfter": "George III of Great Britain"
+   }
+  },
+  "known": {
+   "wd.description": "capital and largest city of the Cayman Islands",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+10",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+29",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Столичный статус и масштаб города известны, но отсутствуют конкретные достопримечательности, обосновывающие самостоятельную поездку.",
+    "Нужен конкретный архитектурный ансамбль, способный обосновать самостоятельную поездку."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392707932",
+  "metadata": {
+   "qid": "Q172996",
+   "title": "George Town, Cayman Islands",
+   "pageid": 494670,
+   "lang": "en",
+   "revision": 1392707932,
+   "checked": "2026-12-23T05:57:58.402755+00:00",
+   "hashes": [
+    "6a2a204dac1695f3937576f12109753adaf699e0657905e578ad649ebd0ca95a",
+    "e999f2001f02cdb774a68eeaacb42947d912f98073a190155f856e46b80c0153",
+    "7c34347173669f839a0aca076b291f0db5f0a48aa2658a1d365c2d278c2c246c",
+    "ae5902278c3dbe935ff8ade36cd6cb61c523d1a9a5278863103701938f2db975",
+    "8da48505b96158d4888d90fc1c2eeb66bb2aab0112b418e7b64b4de688daf4e9"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q173270",
+  "old": {
+   "name": "Veracruz",
+   "countries": [
+    "MX"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    19.1903,
+    -96.1533
+   ],
+   "facts": {
+    "shortDescription": "town in Veracruz Municipality, State of Veracruz, Mexico",
+    "inceptionYear": 1519,
+    "areaSquareKm": 78.8,
+    "elevationMeters": 10.0
+   }
+  },
+  "known": {
+   "wd.description": "town in Veracruz Municipality, State of Veracruz, Mexico",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city"
+     ],
+     [
+      "Q2264924 port city"
+     ],
+     [
+      "Q1549591 big city"
+     ],
+     [
+      "Q20202352 locality of Mexico"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+10",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+78.815",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1519-01-01T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q226187 Veracruz"
+     ],
+     [
+      "Q6160492 Veracruz"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Год основания и площадь характеризуют населённый пункт, но отсутствуют конкретные сведения о его достопримечательностях.",
+    "Нужен конкретный сохранившийся объект исторического портового наследия."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392273957",
+  "metadata": {
+   "qid": "Q173270",
+   "title": "Veracruz (city)",
+   "pageid": 652398,
+   "lang": "en",
+   "revision": 1392273957,
+   "checked": "2026-12-23T05:57:58.415401+00:00",
+   "hashes": [
+    "072f843fa1fe6cdaf46439881a20dbbbc3ecf08e18f3555c3f70ac4dca0a2e29",
+    "ba5ae6b0890d3938d175c2de1ee98beeac8f6fee29162ea228b347c0879ec7b9",
+    "a1b164a8a8e2292db7e4ebda4f0fdc63d0e2ae0479c87b64702cf1ee9eb99345",
+    "6f9fb5233162a450afa2b144d2dab1c75aae0b77d0346aecb9c23f32b4cc628b",
+    "2d0e830fee03e486de11ad8697d9eb2daaf76ec2198bf8df10a8c086f19f60b6",
+    "a0b82e1cb6989bb74e53afbda0247feb9db737052540dfef8c39c7c12b2911e4",
+    "3982b4b07927d25aaca6f4682b4aafe4bac3fb0c73b15e7b9f367813aff83404",
+    "89881f9ad5cfab331c4d4b46f07d5f99a43203e97cc882ab6ff1f549a9470f46",
+    "c23267a8573f70b8000e1014906e04cbd929529101c9c07c32837a1e16f2ce52",
+    "51e2269705758ee8c741cd435d3c4110b64ec2e95e3c8f5e52ad139ec3acb025",
+    "0a1a70bf5985d636c3c199463bc2f3f986ee70580b5ca6ff9524840c031dcf29",
+    "9e1cbfb31d4ae395f41d24dcccf677b9d61b72be07214ac3514bcc1ea14cc1ce",
+    "b59d6b55d816e3b8ca811244738aaf63fe1afa094b320a5c44b069f224ee9043",
+    "5ede6c51bf88845491f5bd9b0eb29974d0ba3d2725e7ac26693b0dc8f28c6ed9",
+    "dc282730701ad9cb92e48b8b74f588b75c436773c640f547997260646c3f1b66",
+    "d7c828d1f9df153814ced3b7486a2b53f39474c407305e627d8eb6e18d47216c"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q174461",
+  "old": {
+   "name": "Ranchi",
+   "countries": [
+    "IN"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    23.3556,
+    85.3347
+   ],
+   "facts": {
+    "shortDescription": "capital of East Indian state Jharkhand",
+    "areaSquareKm": 652.0,
+    "elevationMeters": 651.0
+   }
+  },
+  "known": {
+   "wd.description": "capital of East Indian state Jharkhand",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q1549591 big city"
+     ],
+     [
+      "Q11271835 state capital"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+651",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+652.02",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q864025 Ranchy"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Статус столицы штата и площадь города не раскрывают особенностей, значимых для самостоятельной поездки.",
+    "Нужен конкретный объект культурного наследия города, обосновывающий самостоятельную поездку."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392030439",
+  "metadata": {
+   "qid": "Q174461",
+   "title": "Ranchi",
+   "pageid": 315858,
+   "lang": "en",
+   "revision": 1392030439,
+   "checked": "2026-12-23T05:57:58.419294+00:00",
+   "hashes": [
+    "cdf34ecbafe4223caa7b786a53378b3915b87546d800f803db38e08c329eb729",
+    "e6f368c1904c238aecac096bffc1b98fbd1f1daf11f893776495b7b82f55eff1",
+    "9f6c61945318d2a8e0c33b152c35bbe1a27cf9bdd79a249f1f9350c0b43c3fcf",
+    "e3c3ddf0be2bec4d6be2fd5fa2099a672f1f1726a264ba5f68cd86c35a7e9843",
+    "dcd8b7e294e19f0b6f2aba848dd9564f84488acc765b4d04f7d7ae747dc01b63",
+    "fd63b2e6ed56bc8f79e00f5908c7bbb15b346e5174400d2d87cd5fb79909be81",
+    "551afaca400eed6530e8fda9cb6cf32ab68b033e1425db800520de19018b6b0b",
+    "a255c92c344a9e3bed6249b83e9b346c14a77a2ad6805f67056313806d3fa81c",
+    "cb37ce164dff0b0328a2fead692009472a0d778ceadc0727627bf985593d00ca"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q178373",
+  "old": {
+   "name": "Rasht",
+   "countries": [
+    "IR"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    37.2761,
+    49.5886
+   ],
+   "facts": {
+    "shortDescription": "city in Gilan Province, Iran",
+    "areaSquareKm": 180.0,
+    "elevationMeters": 4.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Gilan Province, Iran",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q56557504 city of Iran"
+     ],
+     [
+      "Q1549591 big city"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+180",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+4",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/IR",
+    "Местоположение, площадь и высота города указаны, но отсутствуют конкретные особенности, характеризующие его как самостоятельную цель поездки.",
+    "Нужна конкретная местная культурная достопримечательность, обосновывающая самостоятельную поездку по Ирану."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1391026768",
+  "metadata": {
+   "qid": "Q178373",
+   "title": "Rasht",
+   "pageid": 867128,
+   "lang": "en",
+   "revision": 1391026768,
+   "checked": "2026-12-23T05:57:58.423334+00:00",
+   "hashes": [
+    "14f955f0f543747c2ff80cbdfdc0a6d4c0897760bc1189ff5e29d36e674dde75",
+    "787e73c5825fdd7f1590b61d4b70d57cf106f63856fd5a4e2d7986207bd81f5e",
+    "6dca086edf789abd11c3b0274088688921b3adcc65457ba49bc8d60b96e0c979",
+    "3c85d30616d1d2880b7abfe11603f5692c7899e1203d26a8633a72105a3c7c48",
+    "386f00e53bb63d4df41346eb356dc733d433686c4eb0a9c4bac60997b104fb4c",
+    "702c460dfeeaecef5cee97f58cb4558d4594d63d09762c89d91a786358c7bd0a",
+    "73fefce3dae23797cdde4bc2dea551a500363b503ee54c37545a2224eca697a9",
+    "38f095662d6b5a8096ceb4f9bcbd2c32793a4e4edd3f67a36e9f9daf26cfd85e",
+    "586ee2bb2bce4d571b77c24b046e483a58cb68e32784b90ddd7ef66292ea86a0",
+    "775174f606f0446d4b120b66ec7760f570e4e68a224f6e5c19644eb562cbcc63",
+    "4483076cbdb34ce444b270fa1a912770b3a229a1f5e29eaae3cedc3dbd27f832",
+    "61f43805e86602c17bb1bbd179a19dfe7e55bf37c5fd6a7325c104988bf402f7"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q180078",
+  "old": {
+   "name": "Kermanshah",
+   "countries": [
+    "IR"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    34.3167,
+    47.0686
+   ],
+   "facts": {
+    "shortDescription": "city in Kermanshah Province, Iran",
+    "areaSquareKm": 83.9,
+    "elevationMeters": 1392.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Kermanshah Province, Iran",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q56557504 city of Iran"
+     ],
+     [
+      "Q1549591 big city"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+1392",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+83.87",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ],
+   "P206": [
+    "located in or next to body of water",
+    [
+     [
+      "Q26207299 Qarasu River"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps",
+    "Расположение, площадь и высота города не раскрывают его особенности как самостоятельной цели поездки.",
+    "Нужен конкретный городской объект или ансамбль, связанный с рекой Карасу."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1390419091",
+  "metadata": {
+   "qid": "Q180078",
+   "title": "Kermanshah",
+   "pageid": 1489244,
+   "lang": "en",
+   "revision": 1390419091,
+   "checked": "2026-12-23T05:57:58.424178+00:00",
+   "hashes": [
+    "dd385bec9dd0b3f5b01c82fcd31fc5b8d0e09f2a553746271ca4a36b00a46879",
+    "1524ed5f7a0ec13f60af942d11cdcf59db9903b9b5b4e89f35777fc6948f52f8",
+    "b9ebf7635eed5911f5832c3b6ca6ea259a370d3cd68875b6904bc057ee267738"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q180233",
+  "old": {
+   "name": "Pori",
+   "countries": [
+    "FI"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    61.4867,
+    21.7975
+   ],
+   "facts": {
+    "shortDescription": "city in the region of Satakunta in Finland",
+    "inceptionYear": 1558,
+    "areaSquareKm": 1156.2
+   }
+  },
+  "known": {
+   "wd.description": "city in the region of Satakunta in Finland",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city"
+     ],
+     [
+      "Q856076 municipality of Finland"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+1156.16",
+       "Q712226",
+       "square kilometre"
+      ],
+      "preferred",
+      {
+       "P585": [
+        [
+         "+2023-01-01T00:00:00Z",
+         11
+        ]
+       ],
+       "P518": [
+        "Q11081619"
+       ]
+      }
+     ],
+     [
+      [
+       "+2062",
+       "Q712226",
+       "square kilometre"
+      ],
+      {
+       "P585": [
+        [
+         "+2023-01-01T00:00:00Z",
+         11
+        ]
+       ],
+       "P518": [
+        "Q218005",
+        "Q16868672",
+        "Q1466128"
+       ]
+      }
+     ],
+     [
+      [
+       "+905.84",
+       "Q712226",
+       "square kilometre"
+      ],
+      {
+       "P585": [
+        [
+         "+2023-01-01T00:00:00Z",
+         11
+        ]
+       ],
+       "P518": [
+        "Q15324"
+       ]
+      }
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+1558-00-00T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q1219722 Pori"
+     ],
+     [
+      "Q1191453 Pori sub-region"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/FI",
+    "Финское местоположение согласовано, отсутствуют конкретные особенности города как самостоятельной цели поездки.",
+    "Нужен конкретный объект, отличающий Пори среди самостоятельных целей поездки по Финляндии."
+   ],
+   [
+    "/rps",
+    "Тип, площадь и год основания города установлены, конкретные культурные, исторические или природные особенности поездки не описаны.",
+    "Нужен конкретный сохранившийся архитектурный ансамбль города."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392756071",
+  "metadata": {
+   "qid": "Q180233",
+   "title": "Pori",
+   "pageid": 372509,
+   "lang": "en",
+   "revision": 1392756071,
+   "checked": "2026-12-23T05:57:58.427480+00:00",
+   "hashes": [
+    "98d1835b25e2fa86abfcebe7b69add76d196aa65c68e7662e91a310218d30587",
+    "dd10350b15bf8865d34d3edde8105dfd6cc5c7d05221825668ec1bab7ab46ecf",
+    "3ba01b015e7a3066afacf965011765e13aa84705b44687b06f7be29b3e99cb2b",
+    "e33150859599b5df0310a65cc0fdeeb0e1b599196c7c1c918cbfc6c236a0ea34",
+    "74d2f8e4cd09af3ae3cae7525dc5584e9b53ddae40cd53fddfa4bba3b3cd8242",
+    "3b12edb0b64f3d3bd20a5311816ec5a0a2b9a008b4439903e9fe4e6eebb6beb8",
+    "263908ef4c0c87ebcf6bf692b704694348a1a72ed31f305e9e9bb7e2051329bf",
+    "0b2fb41ee2ef7753b15fc134b3a80989c261dc071848c500ddb514c9384a091a",
+    "d11df557130d52ec77e898fdb5f6da7ccdd47c44de2e867d456712b70c12a3a3",
+    "1098a72a6d952c8ff520501d506f5781446da055bb6f81c0209dfc01335fec94",
+    "c4ceb944467baa00906b95c772c1821a5e93fb14b070e844b5123efab7306563",
+    "63f3b44982300a95a4c6d6954fbec83cc86ab07e26935953c89b40b4f5cadc6a",
+    "d52d4ee7aa712758b73e45851045b361441d500341ddb163446a0434288e8500",
+    "a53e1b5306f9e130586c31eda5903d7a265f7cced69be771e49420cf8ac10339",
+    "b84ea00be10e88c561a782e7ce25059fe54e16b7dc9493bf79b1022489be8204",
+    "11d718e08c20b662058feeae17d077c8b5b40c41940c3e197d7916b5744a470b",
+    "bdf93d19168b650c10c785db7d356a4d629f7d443753a6fc460e10917a177e56",
+    "f8b3451e0985996c4d940a4b11471641d6e31c309936f0f6f1658db2419ba4e5",
+    "4beba5d1ce8ede3856f0a3f36e9b596481e56695e76110c8e5ea021baf8f44f6"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q180522",
+  "old": {
+   "name": "Aqaba",
+   "countries": [
+    "JO"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    29.5322,
+    35.0061
+   ],
+   "facts": {
+    "shortDescription": "Jordanian coastal city",
+    "areaSquareKm": 37.5,
+    "elevationMeters": 6.0
+   }
+  },
+  "known": {
+   "wd.description": "Jordanian coastal city",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city"
+     ],
+     [
+      "Q902814 border city"
+     ],
+     [
+      "Q1549591 big city"
+     ],
+     [
+      "Q2264924 port city"
+     ]
+    ]
+   ],
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+6",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+3750",
+       "Q35852",
+       "hectare"
+      ]
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "-4000-00-00T00:00:00Z",
+       6
+      ]
+     ]
+    ]
+   ],
+   "P1889": [
+    "different from",
+    [
+     [
+      "Q413697 Akaba"
+     ]
+    ]
+   ],
+   "P206": [
+    "located in or next to body of water",
+    [
+     [
+      "Q81611 Gulf of Aqaba"
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/JO",
+    "Прибрежное положение в Иордании установлено, однако конкретные особенности города как самостоятельной цели поездки не раскрыты.",
+    "Нужен конкретный объект прибрежного или портового наследия, обосновывающий самостоятельную поездку в Иордании."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1392195845",
+  "metadata": {
+   "qid": "Q180522",
+   "title": "Aqaba",
+   "pageid": 328399,
+   "lang": "en",
+   "revision": 1392195845,
+   "checked": "2026-12-23T05:57:58.428136+00:00",
+   "hashes": [
+    "fafc9c0c9a2222f684b20e285bd24592a3b7a4050fee85beaf9319f5b25e2948",
+    "971c02b4eaf8bf6965c346aaca2668b065a1f83cf3da92e7ce228b863d8f1153",
+    "5d315164eb99675eb0cee3967882b6e26091e3999e53c39fb522f71e8434e423",
+    "c7de301ac06d41894ffe5df4b75f48744f26b63c5924978ce49b765311a8ac93",
+    "34fd06e2b87008783d836ec2b3a196adf2f681324b2932e08a017ce7ee01da52",
+    "d202259ed3780825377494409b69af87ad019ef4028c0106c622146ab5f61c4b",
+    "721cac7fee177d3465591c67733964f977e6fb31cb85dfb5641bb442ea8e0ca6",
+    "86ce4d4512a6c432b75dc360db390c3bb0c99e3c002bcfe06b6ac17723f4748f",
+    "050030fdc4c10d32271a7ea737d09d208a23760b79432671c8343c249275e34c",
+    "f9b6d107addaa75bb2b1683a462589b74c5f9a881dad2599de173bc1111e0839",
+    "5c8d85b05b26e1b012f5e1dcfbab1c1fe6b0f49cf42f561f50478b27e02052c5",
+    "ec1d148bcbfbe6f4c3c8c7bed6f21e29b14d04e64b619a75842d00f05083942a",
+    "6f753f18de7fdabf168375d66def5ff551ef5db9928f5e1031d609cb7245b07a",
+    "4cf82ec2844cefcf4887204f1e3bb302f521bf2e84922a7ad6a9386c636bb091",
+    "b5f06b3ea8075302798bdd47075428ddc57036cad20f5eb86689171c1512f94d",
+    "accd98a9f7f226bd14ca0a6b7148996fe7063a37401fcdde94b7560877b41b06"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q180921",
+  "old": {
+   "name": "Omdurman",
+   "countries": [
+    "SD"
+   ],
+   "groups": [
+    "regionalCities"
+   ],
+   "kind": "landmark",
+   "subtype": "city",
+   "coordinates": [
+    15.6835,
+    32.4629
+   ],
+   "facts": {
+    "shortDescription": "city in Sudan",
+    "areaSquareKm": 614.9,
+    "elevationMeters": 178.0
+   }
+  },
+  "known": {
+   "wd.description": "city in Sudan",
+   "P2044": [
+    "elevation above sea level",
+    [
+     [
+      [
+       "+178",
+       "Q11573",
+       "metre"
+      ]
+     ]
+    ]
+   ],
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q515 city"
+     ],
+     [
+      "Q1549591 big city"
+     ]
+    ]
+   ],
+   "P2046": [
+    "area",
+    [
+     [
+      [
+       "+614.9",
+       "Q712226",
+       "square kilometre"
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country/SD",
+    "Расположение в Судане и масштаб города известны, но содержание самостоятельной туристической поездки не раскрыто.",
+    "Нужен конкретный объект местной культуры, значимый среди самостоятельных целей поездки по Судану."
+   ],
+   [
+    "/rps",
+    "Площадь и высота города не характеризуют конкретные культурные, исторические или природные достопримечательности.",
+    "Нужен конкретный исторический или архитектурный ансамбль, обосновывающий самостоятельную поездку."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1384638246",
+  "metadata": {
+   "qid": "Q180921",
+   "title": "Omdurman",
+   "pageid": 100414,
+   "lang": "en",
+   "revision": 1384638246,
+   "checked": "2026-12-23T05:57:58.431056+00:00",
+   "hashes": [
+    "25fdf1ed7aba07f8ff630237cfe8c845757873086d2b161203cacd3156fac673",
+    "90d42355edd5b40ed66d32167d67e84a486eda6dbabf62a49f04a1e042bbd7a5",
+    "1be802bc1b0caad54b01efd16f9d44caa7bc12ab17bb8d65dc4c5c04d79e0afa",
+    "10b60d55a756d7a997974afee93e5b4fcdfafc775a1db2bac06f8f20a33dc389"
+   ]
+  }
+ },
+ {
+  "id": "wd:Q181016",
+  "old": {
+   "name": "Jungfrau Park",
+   "countries": [
+    "CH"
+   ],
+   "groups": [
+    "landmarks"
+   ],
+   "kind": "landmark",
+   "subtype": "theme_park",
+   "coordinates": [
+    46.6822,
+    7.8881
+   ],
+   "facts": {
+    "shortDescription": "Amusement park in Switzerland",
+    "inceptionYear": 2003
+   }
+  },
+  "known": {
+   "wd.description": "Amusement park in Switzerland",
+   "P31": [
+    "instance of",
+    [
+     [
+      "Q194195 amusement park"
+     ]
+    ]
+   ],
+   "P571": [
+    "inception",
+    [
+     [
+      [
+       "+2003-01-01T00:00:00Z",
+       9
+      ]
+     ]
+    ]
+   ]
+  },
+  "paths": [
+   [
+    "/rps_country_interest/CH/landmarks",
+    "Страна и тип парка согласованы, однако отсутствуют сведения о его тематике и аттракционах.",
+    "Неизвестна отличительная концепция парка развлечений."
+   ]
+  ],
+  "url": "https://en.wikipedia.org/w/index.php?oldid=1364352465",
+  "metadata": {
+   "qid": "Q181016",
+   "title": "Jungfrau Park",
+   "pageid": 28426753,
+   "lang": "en",
+   "revision": 1364352465,
+   "checked": "2026-12-23T05:57:58.435168+00:00",
+   "hashes": [
+    "c701276fcb6cb7b179059495db6d6fc4d7b6cc1af3fd825c17fef0280f209a4c",
+    "31017ed4ddbe5358de03f1fc527cde1ff7e9aa4ee986730ab28f687a56724017",
+    "d34cf1b25fc621bce0998fea7bd0c1934c2d1a6efb630252101be88d2527c3ae",
+    "41fa0beacd7572afafd58ccef2d285b6023f91902345886fdadb82fe9f7f4572",
+    "eba38d028322016d43cdb3d8ddba6c5919b4d6ee07f6f85510fdf1d62e65936c"
+   ]
+  }
+ }
+]

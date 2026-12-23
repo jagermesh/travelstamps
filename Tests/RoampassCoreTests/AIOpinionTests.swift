@@ -17,7 +17,7 @@ struct AIOpinionTests {
     private static func place(id: String = "p", ai: String?, feat: Bool = true) -> String {
         "{\"id\":\"\(id)\",\"name\":\"Name \(id)\",\"countryCodes\":[\"US\"],\"kind\":\"landmark\",\"subtype\":\"tower\","
             + "\"biome\":\"forest\",\"latitude\":10,\"longitude\":20,\"pop\":50"
-            + (feat ? "" : ",\"feat\":false") + (ai.map { ",\"ai\":\($0)" } ?? "") + "}"
+            + (feat ? "" : ",\"rps_featured\":false") + (ai.map { ",\"ai\":\($0)" } ?? "") + "}"
     }
     private func load(_ ai: String?, feat: Bool = true) throws -> Place {
         let c = try TestFixtures.catalog(places: [Self.place(ai: ai, feat: feat)])
@@ -76,7 +76,7 @@ struct AIOpinionTests {
     /// The same catalog with and without opinions (including opposite featured opinions) behaves identically.
     @Test func featuredSearchScopingAndStatsIgnoreTheOpinions() throws {
         let withAI = ["{\"id\":\"a\",\"name\":\"Alpha Tower\",\"countryCodes\":[\"US\"],\"kind\":\"landmark\",\"subtype\":\"tower\",\"biome\":\"forest\",\"latitude\":1,\"longitude\":2,\"pop\":90,\"ai\":{\"claude\":[0,1,1,1,1],\"gpt\":[0,1,1,1,1]}}",
-                      "{\"id\":\"b\",\"name\":\"Beta Park\",\"countryCodes\":[\"FR\"],\"kind\":\"national\",\"subtype\":\"national_park\",\"biome\":\"forest\",\"latitude\":3,\"longitude\":4,\"pop\":10,\"feat\":false,\"ai\":{\"claude\":[1,10,10,10,10],\"gpt\":[1,10,10,10,10]}}",
+                      "{\"id\":\"b\",\"name\":\"Beta Park\",\"countryCodes\":[\"FR\"],\"kind\":\"national\",\"subtype\":\"national_park\",\"biome\":\"forest\",\"latitude\":3,\"longitude\":4,\"pop\":10,\"rps_featured\":false,\"ai\":{\"claude\":[1,10,10,10,10],\"gpt\":[1,10,10,10,10]}}",
                       "{\"id\":\"c\",\"name\":\"Gamma Castle\",\"countryCodes\":[\"US\"],\"kind\":\"landmark\",\"subtype\":\"castle\",\"biome\":\"forest\",\"latitude\":5,\"longitude\":6,\"pop\":40}"]
         let withoutAI = withAI.map { s -> String in
             guard let r = s.range(of: ",\"ai\":") else { return s }

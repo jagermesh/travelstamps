@@ -8,6 +8,7 @@ import json, math, sys, urllib.parse
 import build_details as bd
 import details_blocklist
 import details_store
+import catalog_io
 
 CAT = json.load(open(bd.CATALOG, encoding="utf-8"))["places"]
 DET = {"details": details_store.load()}
@@ -93,7 +94,8 @@ def main():
         return
     DET["details"].update(new)
     details_blocklist.apply(DET["details"])
-    details_store.save(DET["details"])
+    _, changed = details_store.save(DET["details"])
+    catalog_io.refresh_after("details.sqlite", changed)
 
 if __name__ == "__main__":
     main()

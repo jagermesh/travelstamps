@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Import contextual ratings (RPS) into the `rps` table of a roampass.sqlite database. Stdlib only.
 
-    python3 Scripts/rps_import.py import --db F [--input J] [--out F | --in-place]
-    python3 Scripts/rps_import.py verify --db F [--input J]
+    python3 Scripts/rps_import.py import --db F [--input J] [--out F | --in-place] [--drop-invalid]
+    python3 Scripts/rps_import.py verify --db F [--input J] [--drop-invalid]
 
 Input JSON: place id -> {"rps": n|null, "rps_country": {CC: n|null}, "rps_interest": {group: n|null},
 "rps_country_interest": {CC: {group: n|null}}}. null or absent = unknown = NO row (never 0).
 Scopes: 0 global (country '', grp ''), 1 country, 2 group, 3 country + group.
 `import` copies the database to --out (default Scripts/build/roampass-rps.sqlite) and imports there; the source is
 never written unless --in-place is given. Exit code 1 on any ERROR class (nothing is imported then).
+
+--drop-invalid (import and verify): after a catalog correction an older ratings file can hold paths the place no longer has. With the
+flag exactly those rows are dropped and listed by place and path: a country key the place no longer lists, a group the place can no
+longer have (base group or interest), and every row of a retired place. Every other row is imported unchanged; no score is moved to
+another path and nothing is written as 0. Every other ERROR class (unknown id, bad score, malformed container, unknown group name)
+still stops the import. Without the flag any such row is an ERROR, as before.
 """
 import argparse
 import hashlib
@@ -19,6 +25,9 @@ import shutil
 import sqlite3
 import sys
 import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog_db  # noqa: E402  (refresh_rps_featured: the featured flag is recomputed with every ratings import)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_DB = os.path.join(ROOT, "Scripts", "build", "roampass.sqlite")
@@ -31,7 +40,7 @@ INTEREST_GROUPS = {"lighthouses", "castles", "mountains", "diveSites", "caves", 
                    "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums",
                    "lakes", "waterfalls", "unesco", "filmLocations", "regionalCities"}
 ALL_GROUPS = BASE_GROUPS | INTEREST_GROUPS
-HISTORIC_SUBTYPES = {"historic_town", "archaeological_site", "castle", "temple", "mosque", "cathedral", "basilica", "gate"}
+HISTORIC_SUBTYPES = {"historic_town", "archaeological_site", "historical_park", "historical_monument", "castle", "temple", "mosque", "cathedral", "basilica", "gate"}
 SCOPE_NAMES = {0: "global", 1: "country", 2: "group", 3: "country+group"}
 
 
@@ -126,10 +135,13 @@ def load_db_facts(conn):
     return places, aliases
 
 
-def resolve(data, places, aliases, findings):
+def resolve(data, places, aliases, findings, drop_invalid=False, dropped=None):
     """Resolve aliases and validate. Returns (rows, null_counts, scored_places): rows is a dict
-    (scope, country, grp, place_id) -> score of the valid keys only."""
+    (scope, country, grp, place_id) -> score of the valid keys only. With `drop_invalid` the rows whose country / group is no longer valid
+    for the place (and every row of a retired place) are left out and appended to the list `dropped` as (place_id, path, reason)."""
     rows, null_counts, scored = {}, {s: 0 for s in SCOPE_NAMES}, set()
+    if dropped is None:
+        dropped = []
     zero_rated = []
     kept_ids = {}  # kept id -> input id it came from
     for pid in data:
@@ -151,7 +163,7 @@ def resolve(data, places, aliases, findings):
         if not isinstance(entry, dict):
             findings.add("ERROR", "entry is not an object", src)
             continue
-        if info["retired"]:
+        if info["retired"] and not drop_invalid:
             findings.add("WARN", "retired place present", pid)
         for scope, cc, grp, v, path in iter_keys(entry):
             where = f"{src}:{path}"
@@ -166,21 +178,29 @@ def resolve(data, places, aliases, findings):
             if why:
                 findings.add("ERROR", f"score {why}", f"{where}={v!r}")
                 ok = False
+            stale = []   # reasons the key is no longer valid for the place (dropped with --drop-invalid, else ERROR)
+            if drop_invalid and info["retired"]:
+                stale.append("retired place")
             if scope in (1, 3) and cc not in info["countries"]:
-                findings.add("ERROR", "country key not in the place's country_codes", where)
-                ok = False
+                stale.append("country key not in the place's country_codes")
             if scope in (2, 3):
                 if grp not in ALL_GROUPS:
                     findings.add("ERROR", "group key is not a PlaceGroup", where)
                     ok = False
                 elif grp not in info["groups"]:
-                    findings.add("ERROR", "group the place cannot have", where)
-                    ok = False
+                    stale.append("group the place cannot have")
+            if stale and ok and drop_invalid:
+                dropped.append((pid, path, "; ".join(stale)))
+                continue
+            for reason in stale:
+                findings.add("ERROR", reason, where)
+                ok = False
             if ok:
                 rows[(scope, cc, grp, pid)] = float(v)
                 rated += 1
         if rated == 0:
-            zero_rated.append(pid)
+            if not (drop_invalid and info["retired"]):
+                zero_rated.append(pid)
         else:
             scored.add(pid)
     for pid in zero_rated:
@@ -196,20 +216,22 @@ def load_input(path):
         return json.load(f)
 
 
-def analyse(db_path, input_path):
+def analyse(db_path, input_path, drop_invalid=False):
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
         places, aliases = load_db_facts(conn)
     finally:
         conn.close()
     findings = Findings()
-    rows, nulls, scored = resolve(load_input(input_path), places, aliases, findings)
-    return rows, nulls, scored, findings
+    dropped = []
+    rows, nulls, scored = resolve(load_input(input_path), places, aliases, findings, drop_invalid, dropped)
+    return rows, nulls, scored, findings, dropped
 
 
 def cmd_import(a):
-    rows, nulls, scored, findings = analyse(a.db, a.input)
+    rows, nulls, scored, findings, dropped = analyse(a.db, a.input, a.drop_invalid)
     print_stats(rows, nulls, scored, findings)
+    print_dropped(dropped)
     if findings.has_errors():
         print("ERROR classes found: nothing imported")
         return 1
@@ -230,6 +252,7 @@ def cmd_import(a):
         conn.execute("DELETE FROM rps")
         conn.executemany("INSERT INTO rps(scope, country, grp, place_id, score) VALUES(?,?,?,?,?)",
                          ((s, c, g, p, v) for (s, c, g, p), v in rows.items()))
+        catalog_db.refresh_rps_featured(conn)   # the featured flag follows the ratings, always
         conn.execute("INSERT OR REPLACE INTO meta VALUES('ratings_version', ?)", (file_version(a.input),))
         conn.execute("INSERT OR REPLACE INTO meta VALUES('ratings_count', ?)", (str(len(rows)),))
         conn.execute("COMMIT")
@@ -254,8 +277,21 @@ def print_stats(rows, nulls, scored, findings):
     findings.report()
 
 
+def print_dropped(dropped):
+    """The rows --drop-invalid left out, by place and path (sorted, so the report is deterministic)."""
+    if not dropped:
+        return
+    by_place = {}
+    for pid, path, why in dropped:
+        by_place.setdefault(pid, []).append((path, why))
+    print(f"dropped {len(dropped)} rows of {len(by_place)} places (--drop-invalid; nothing is copied to another path):")
+    for pid in sorted(by_place):
+        for path, why in sorted(by_place[pid]):
+            print(f"  dropped {pid} {path}: {why}")
+
+
 def cmd_verify(a):
-    rows, _, _, findings = analyse(a.db, a.input)
+    rows, _, _, findings, dropped = analyse(a.db, a.input, a.drop_invalid)
     findings.classes = {k: v for k, v in findings.classes.items() if k[0] == "ERROR"}
     errs = []
     if findings.has_errors():
@@ -283,7 +319,8 @@ def cmd_verify(a):
         for e in errs:
             print("  -", e)
         return 1
-    print(f"verify OK: {len(rows):,} rows match {os.path.basename(a.input)} row for row")
+    extra = f" ({len(dropped)} invalid rows dropped by --drop-invalid)" if dropped else ""
+    print(f"verify OK: {len(rows):,} rows match {os.path.basename(a.input)} row for row{extra}")
     return 0
 
 
@@ -295,9 +332,11 @@ def main(argv=None):
     i.add_argument("--input", default=DEFAULT_INPUT)
     i.add_argument("--out", default=DEFAULT_OUT)
     i.add_argument("--in-place", action="store_true", help="write into --db itself (otherwise a copy is made)")
+    i.add_argument("--drop-invalid", action="store_true", help="drop rows whose country / group the place no longer has (and rows of retired places)")
     v = sub.add_parser("verify", help="check the table against the input, row for row")
     v.add_argument("--db", default=DEFAULT_OUT)
     v.add_argument("--input", default=DEFAULT_INPUT)
+    v.add_argument("--drop-invalid", action="store_true", help="expect the rows --drop-invalid leaves out")
     a = ap.parse_args(argv)
     return cmd_import(a) if a.cmd == "import" else cmd_verify(a)
 

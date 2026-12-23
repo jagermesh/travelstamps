@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_catalog as bc
+import catalog_io
 
 ROOT = bc.ROOT
 CACHE = Path(__file__).resolve().parent / ".cache-geo"
@@ -284,7 +285,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", action="store_true")
     args = ap.parse_args()
-    doc = json.loads(bc.OUT.read_text(encoding="utf-8"))
+    doc = catalog_io.load_catalog()
     places = [p for p in doc["places"] if not p.get("retired")]
     by_id = {p["id"]: p for p in places}
     shapes = wikidata_shapes(places)
@@ -315,8 +316,12 @@ def main():
         size += sizes[pid] + 1
     kept.sort(key=lambda pid: int(re.sub(r"\D", "", pid) or 0))
     fc = {"type": "FeatureCollection", "features": [feature_json(pid, *shapes[pid]) for pid in kept]}
-    OUT.write_text(json.dumps(fc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    data = (json.dumps(fc, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+    changed = not OUT.exists() or OUT.read_bytes() != data
+    if changed:
+        OUT.write_bytes(data)
     print(f"wrote {OUT} with {len(kept)} features ({OUT.stat().st_size / 1e6:.2f} MB), dropped {len(shapes) - len(kept)} for the budget")
+    catalog_io.refresh_after("geo.json", changed)
 
 
 if __name__ == "__main__":

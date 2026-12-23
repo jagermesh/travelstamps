@@ -136,14 +136,17 @@ struct CitiesNotLandmarksTests {
         let s = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US")
         let landmarks = try #require(s.groups.first { $0.group == .landmarks })
         #expect(landmarks.total == 3, "lm, Upper, UpperCap")
-        // Cities ring: city1 + cnf (tagged cities); capitals ring: cap1; the untagged city2 is in no ring and not in the total.
-        #expect(s.groups.first { $0.group == .cities }?.total == 2)
+        // Cities ring: city1 (cnf is tagged but not featured and unvisited); capitals ring: cap1; the untagged city2 is in no ring and not in the total.
+        #expect(s.groups.first { $0.group == .cities }?.total == 1)
         #expect(s.groups.first { $0.group == .capitals }?.total == 1)
         let withVisit = Progress.summary(catalog: c, visits: [A.visit("city1", day: 1), A.visit("city2", day: 2)], scope: .global, homeCountry: "US")
         #expect(withVisit.groups.first { $0.group == .landmarks }?.visited == 0)
         #expect(withVisit.groups.first { $0.group == .cities }?.visited == 1)
         #expect(withVisit.visited == 1 && withVisit.extraVisited == 1, "the untagged city is outside every list: an extra visit")
         #expect(s.total == Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", interests: [.cities]).total)
+        let nonFeaturedVisit = Progress.summary(catalog: c, visits: [A.visit("cnf", day: 1)], scope: .global, homeCountry: "US")
+        #expect(nonFeaturedVisit.groups.first { $0.group == .cities } == GroupProgress(group: .cities, visited: 1, total: 2))
+        #expect(nonFeaturedVisit.groups.first { $0.group == .landmarks }?.visited == 0 && nonFeaturedVisit.extraVisited == 0)
     }
 
     // MARK: Awards and visited counters

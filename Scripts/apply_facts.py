@@ -13,6 +13,7 @@ import re
 import sys
 
 import build_catalog as bc
+import catalog_io
 import details_store
 
 CACHE = bc.CACHE / "facts"
@@ -150,7 +151,7 @@ def facts_for(sub, f, labels, name):
 
 
 def main(dry=False):
-    cat = {p["id"]: p for p in json.load(open(bc.ROOT / "Roampass/Resources/catalog.json"))["places"]}
+    cat = {p["id"]: p for p in catalog_io.load_places()}
     labels = json.load(open(CACHE / "labels.json"))
     facts = {}
     for fp in sorted(CACHE.glob("entities-*.json")):
@@ -211,7 +212,9 @@ def main(dry=False):
     print(f"cities with population statements but none usable (no year, scoped or outside 1900..2027): {len(nodate_pop)}", file=sys.stderr)
     json.dump(nodate_pop, open(CACHE / "no_population.json", "w"))
     if not dry:
-        print(details_store.save(recs), file=sys.stderr)
+        path, changed = details_store.save(recs)
+        print((path, changed), file=sys.stderr)
+        catalog_io.refresh_after("details.sqlite", changed)
 
 
 if __name__ == "__main__":

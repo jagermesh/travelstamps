@@ -14,6 +14,7 @@ import collections, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
 import build_catalog as bc
+import catalog_io
 import probe_film_locations as pf
 from curated_seed import SEED as RAW_SEED
 SEED = [tuple(e) if len(e) == 5 else tuple(e) + (None,) for e in RAW_SEED]
@@ -113,7 +114,7 @@ def coords(wkt):
 def main():
     d = pf.load()
     C, L, F, pr = d["classes"], d["locs"], d["films"], d["pairs"]
-    cat = {x["id"]: x for x in json.load(open(CAT_PATH))["places"]}
+    cat = {x["id"]: x for x in catalog_io.load_places()}
     bucket = {i: pf.bucket(v, C) for i, v in L.items()}
     iso = iso_of({i for i, b in bucket.items() if b == "want"})
 

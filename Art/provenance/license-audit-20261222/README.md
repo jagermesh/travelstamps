@@ -2,6 +2,16 @@
 
 The initial SHA-256 check matched 5,255 files, including all 50 candidate PNGs, to the project inventory and subsequent generation and relocation logs. All 4,433 original hashes in the earlier source inventory were found locally. The first six new master files are byte-identical to their new outputs. Previous versions remain in `Art/rights-review/superseded-20261222/`. The app's optimized resources are outside this PNG review.
 
+## Completion snapshot, 2026-12-23
+
+The [generation ledger](../records/license-2026-12-22/generation.jsonl) contained 362 events for 352 distinct place IDs at this checkpoint. All 352 latest installed PNGs matched their latest recorded SHA-256 and the inventory. The hashes were unique. The [replacement queue](candidates.csv) had zero remaining entries. This checkpoint covers PNG masters only.
+
+The project orchestrator screened all 352 latest masters on preview sheets for visible problems, lettering and logo risks. The [thumbnail coverage log](thumbnail-screen-20261223.csv) records each screened ID, path and exact hash. The screen did not assess full-resolution details, factual accuracy or legal clearance. It did not change any acceptance status. Six latest versions already had individual pass records. The other 346 had no individual pass recorded. A subsequent replacement needs its own check.
+
+- The [Wikipedia prompt review](wikipedia-review.csv) has 550 distinct current masters excluded from the redraw scope and 34 historical versions. The overlap with the 352 latest hashes is zero.
+- All 22 [blocked drafts](blocked-moves.jsonl) remain archived outside staging. Their file hashes were rechecked. The [six modern architectural subjects](modern-design-review.csv) retain separate depiction cautions after redraw.
+- **Shipwreck compositions retained, 2026-12-23.** The optional close-ups for RMS Empress of Ireland (wd:Q1339472) and HMHS Britannic (wd:Q215692) were rejected because the nearly identical porthole views obscured the distinctive wreck scenes. The wider illustrations from isolated generation sessions remain installed at the hashes in the thumbnail log. No replacement is pending. The orientation of each wreck remains unverified.
+
 ## Reading the report
 
 - [Inventory](inventory.csv) covers 4,326 place masters, 724 generic masters, four tips, 96 badge faces, 21 ranks, nine asset catalog files, four wordmark source files, concepts, design proofs, archived rights cases and proposed-place illustrations. The role describes storage and intended use. Eight place filenames refer to aliases listed in catalog.json. A file in a source directory does not guarantee current UI use.

@@ -42,7 +42,7 @@ def main():
     ap.add_argument("--catalog", default=lib.DEFAULT_CATALOG)
     ap.add_argument("--doc", default=os.path.join(lib.ROOT, "docs", "rating-prototype-report.md"))
     args = ap.parse_args()
-    cat = lib.load_json(args.catalog)
+    cat = lib.load_catalog(args.catalog)
     places = cat["places"]
     byid = {p["id"]: p for p in places}
     alias = cat.get("aliases", {})

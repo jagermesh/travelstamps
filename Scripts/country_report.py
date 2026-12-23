@@ -4,6 +4,9 @@ Writes support/country-reports/<CC>-<Name>.md for every country plus INDEX.md. R
 Counts exclude hidden series umbrellas (`umbrella: true`). A place with several countries counts in each of them.
 "Own picture" = a named PNG `Art/places/<id with ':' -> '_'>.png` (or a seasonal variant) exists."""
 import json, os, re, collections
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog_io
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "support", "country-reports")
@@ -23,7 +26,7 @@ def label(sub):
 
 
 def main():
-    cat = json.load(open(os.path.join(ROOT, "Roampass", "Resources", "catalog.json"), encoding="utf-8"))
+    cat = catalog_io.load_catalog()
     art = set()
     for f in os.listdir(os.path.join(ROOT, "Art", "places")):
         m = re.match(r"(wd_Q\d+|tsp_[^.]+?)(?:_(?:spring|summer|fall|winter))?\.png$", f)

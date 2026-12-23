@@ -1,0 +1,160 @@
+[
+  {
+    "id": "wd:Q155246",
+    "gate": "apply",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "waterfall",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "interests": {
+        "before_present": true,
+        "before": [
+          "waterfalls"
+        ],
+        "proposed_present": false,
+        "proposed": null
+      }
+    }
+  },
+  {
+    "id": "wd:Q700606",
+    "gate": "apply",
+    "delta": {
+      "name": {
+        "before_present": true,
+        "before": "Museum of Sarajevo 1878–1918",
+        "proposed_present": true,
+        "proposed": "Museum of Sarajevo"
+      }
+    }
+  },
+  {
+    "id": "wd:Q804144",
+    "gate": "apply",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "landmark",
+        "proposed_present": true,
+        "proposed": "city"
+      },
+      "interests": {
+        "before_present": false,
+        "before": null,
+        "proposed_present": true,
+        "proposed": [
+          "regionalCities"
+        ]
+      },
+      "biome": {
+        "before_present": true,
+        "before": "monument",
+        "proposed_present": true,
+        "proposed": "city"
+      }
+    }
+  },
+  {
+    "id": "wd:Q1360456",
+    "gate": "apply",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "landmark",
+        "proposed_present": true,
+        "proposed": "archaeological_site"
+      }
+    }
+  },
+  {
+    "id": "wd:Q1621383",
+    "gate": "map_check",
+    "delta": {
+      "latitude": {
+        "before_present": true,
+        "before": 64.105,
+        "proposed_present": true,
+        "proposed": 64.116
+      },
+      "longitude": {
+        "before_present": true,
+        "before": -19.8369,
+        "proposed_present": true,
+        "proposed": -19.8497
+      }
+    }
+  },
+  {
+    "id": "wd:Q5944942",
+    "gate": "first_package",
+    "delta": {
+      "kind": {
+        "before_present": true,
+        "before": "protected",
+        "proposed_present": true,
+        "proposed": "landmark"
+      },
+      "subtype": {
+        "before_present": true,
+        "before": "national_monument",
+        "proposed_present": true,
+        "proposed": "historical_monument"
+      },
+      "biome": {
+        "before_present": true,
+        "before": "lake",
+        "proposed_present": true,
+        "proposed": "historic"
+      }
+    }
+  },
+  {
+    "id": "wd:Q225060",
+    "gate": "apply",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "beach",
+        "proposed_present": true,
+        "proposed": "landmark"
+      }
+    }
+  },
+  {
+    "id": "wd:Q393878",
+    "gate": "preserve",
+    "delta": {}
+  },
+  {
+    "id": "wd:Q2895643",
+    "gate": "apply",
+    "delta": {
+      "subtype": {
+        "before_present": true,
+        "before": "beach",
+        "proposed_present": true,
+        "proposed": "landmark"
+      }
+    }
+  },
+  {
+    "id": "wd:Q7021532",
+    "gate": "preserve",
+    "delta": {}
+  },
+  {
+    "id": "wd:Q12367079",
+    "gate": "apply",
+    "delta": {
+      "retired": {
+        "before_present": false,
+        "before": null,
+        "proposed_present": true,
+        "proposed": true
+      }
+    }
+  }
+]

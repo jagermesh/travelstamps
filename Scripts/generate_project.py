@@ -39,20 +39,14 @@ for file in root_files:
 add('entitlements', 'isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Roampass.entitlements; sourceTree = "<group>";')
 add('infoplist', 'isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";')
 add('assets', 'isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>";')
-add('catalog', 'isa = PBXFileReference; lastKnownFileType = text.json; path = catalog.json; sourceTree = "<group>";')
-add('outlines', 'isa = PBXFileReference; lastKnownFileType = text.json; path = outlines.json; sourceTree = "<group>";')
-add('stories', 'isa = PBXFileReference; lastKnownFileType = text.json; path = stories.json; sourceTree = "<group>";')
-add('details-sqlite', 'isa = PBXFileReference; lastKnownFileType = file; path = details.sqlite; sourceTree = "<group>";')
+add('app-db', 'isa = PBXFileReference; lastKnownFileType = file; path = roampass.sqlite; sourceTree = "<group>";')
 add('privacy', 'isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>";')
 add('badge-art', 'isa = PBXFileReference; lastKnownFileType = folder; path = BadgeArt; sourceTree = "<group>";')
 add('rank-art', 'isa = PBXFileReference; lastKnownFileType = folder; path = RankArt; sourceTree = "<group>";')
 add('place-art', 'isa = PBXFileReference; lastKnownFileType = folder; path = PlaceArt; sourceTree = "<group>";')
-# details.sqlite is the details store the app reads. details.json is no longer used by anything (the single source of truth is details.sqlite).
-# geo.json (place boundaries for check-in) is optional: it joins the bundle only when the file exists.
-has_geo = (app / 'Resources/geo.json').is_file()
-resource_keys = ['assets', 'privacy', 'catalog', 'details-sqlite', 'outlines', 'stories'] + (['geo'] if has_geo else []) + ['place-art', 'badge-art', 'rank-art']
-if has_geo:
-    add('geo', 'isa = PBXFileReference; lastKnownFileType = text.json; path = geo.json; sourceTree = "<group>";')
+# roampass.sqlite (catalog, details, ratings; built by Scripts/build_app_db.py) is the one database the app reads. catalog.json and details.sqlite stay on disk for the scripts but are not bundled.
+# geo, outlines and stories are tables of roampass.sqlite too (stage 8); geo.json, outlines.json and stories.json stay on disk for the scripts but are not bundled.
+resource_keys = ['assets', 'privacy', 'app-db', 'place-art', 'badge-art', 'rank-art']
 for key in resource_keys:
     add('build-'+key, f'isa = PBXBuildFile; fileRef = {uid(key)};')
 resource_children = ''.join(f'{uid(k)},' for k in resource_keys)

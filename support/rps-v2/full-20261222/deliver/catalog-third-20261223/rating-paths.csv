@@ -1,0 +1,111 @@
+﻿id,path,scope,action,gate,active_if_accepted,instruction,context
+wd:Q492185,/rps,outside,fix,field,True,outside_review,Оценивать отдельно охрану шимпанзе и условия знакомства с парком. Исключить спорную площадь и не обещать высадку или лодочную прогулку.
+wd:Q492185,/rps_country/GM,conflict,fix,field,True,hold_comparison,Оценивать отдельно охрану шимпанзе и условия знакомства с парком. Исключить спорную площадь и не обещать высадку или лодочную прогулку.
+wd:Q492185,/rps_interest/nationalParks,control,fix,field,True,unchanged_control,Оценивать отдельно охрану шимпанзе и условия знакомства с парком. Исключить спорную площадь и не обещать высадку или лодочную прогулку.
+wd:Q492185,/rps_country_interest/GM/nationalParks,control,fix,field,True,unchanged_control,Оценивать отдельно охрану шимпанзе и условия знакомства с парком. Исключить спорную площадь и не обещать высадку или лодочную прогулку.
+wd:Q692174,/rps,outside,fix,field,True,outside_review,До подтверждения не использовать контекст CO/unesco. После снятия тега пересобрать обе тематические оси. Исторические и культурные сведения сохранить.
+wd:Q692174,/rps_country/CO,ready,fix,field,True,separate_fact,До подтверждения не использовать контекст CO/unesco. После снятия тега пересобрать обе тематические оси. Исторические и культурные сведения сохранить.
+wd:Q692174,/rps_interest/historicSites,outside,fix,field,True,outside_review,До подтверждения не использовать контекст CO/unesco. После снятия тега пересобрать обе тематические оси. Исторические и культурные сведения сохранить.
+wd:Q692174,/rps_country_interest/CO/historicSites,ready,fix,field,True,separate_fact,До подтверждения не использовать контекст CO/unesco. После снятия тега пересобрать обе тематические оси. Исторические и культурные сведения сохранить.
+wd:Q692174,/rps_interest/unesco,outside,fix,field,False,remove_tag_path,До подтверждения не использовать контекст CO/unesco. После снятия тега пересобрать обе тематические оси. Исторические и культурные сведения сохранить.
+wd:Q692174,/rps_country_interest/CO/unesco,conflict,fix,field,False,remove_tag_path,До подтверждения не использовать контекст CO/unesco. После снятия тега пересобрать обе тематические оси. Исторические и культурные сведения сохранить.
+wd:Q2044535,/rps,outside,fix,field,True,outside_review,В мальтийском сравнении отличать историческую последовательность ворот от архитектуры современного сооружения.
+wd:Q2044535,/rps_country/MT,outside,fix,field,True,outside_review,В мальтийском сравнении отличать историческую последовательность ворот от архитектуры современного сооружения.
+wd:Q2044535,/rps_interest/historicSites,outside,fix,field,True,outside_review,В мальтийском сравнении отличать историческую последовательность ворот от архитектуры современного сооружения.
+wd:Q2044535,/rps_country_interest/MT/historicSites,conflict,fix,field,True,hold_comparison,В мальтийском сравнении отличать историческую последовательность ворот от архитектуры современного сооружения.
+wd:Q3312744,/rps,conflict,fix,field,True,hold_comparison,Исключить 2026 как основание оценки новизны. Проверить четыре спорных контекста по фактическим особенностям аквариума.
+wd:Q3312744,/rps_country/GB,conflict,fix,field,True,hold_comparison,Исключить 2026 как основание оценки новизны. Проверить четыре спорных контекста по фактическим особенностям аквариума.
+wd:Q3312744,/rps_interest/landmarks,conflict,fix,field,True,hold_comparison,Исключить 2026 как основание оценки новизны. Проверить четыре спорных контекста по фактическим особенностям аквариума.
+wd:Q3312744,/rps_country_interest/GB/landmarks,conflict,fix,field,True,hold_comparison,Исключить 2026 как основание оценки новизны. Проверить четыре спорных контекста по фактическим особенностям аквариума.
+wd:Q5661721,/rps,outside,fix,field,True,outside_review,Для обеих осей stateAndRegionalParks оценивать существующий парк округа. Не выдавать его за действующий парк штата.
+wd:Q5661721,/rps_country/US,outside,fix,field,True,outside_review,Для обеих осей stateAndRegionalParks оценивать существующий парк округа. Не выдавать его за действующий парк штата.
+wd:Q5661721,/rps_interest/stateAndRegionalParks,conflict,fix,field,True,hold_comparison,Для обеих осей stateAndRegionalParks оценивать существующий парк округа. Не выдавать его за действующий парк штата.
+wd:Q5661721,/rps_country_interest/US/stateAndRegionalParks,conflict,fix,field,True,hold_comparison,Для обеих осей stateAndRegionalParks оценивать существующий парк округа. Не выдавать его за действующий парк штата.
+wd:Q116155241,/rps,conflict,fix,field,True,hold_comparison,Для обеих осей исключить неподтверждённую площадь. Не делать выводов о доступе по названию научного парка.
+wd:Q116155241,/rps_country/AU,conflict,fix,field,True,hold_comparison,Для обеих осей исключить неподтверждённую площадь. Не делать выводов о доступе по названию научного парка.
+wd:Q116155241,/rps_interest/nationalParks,control,fix,field,True,unchanged_control,Для обеих осей исключить неподтверждённую площадь. Не делать выводов о доступе по названию научного парка.
+wd:Q116155241,/rps_country_interest/AU/nationalParks,control,fix,field,True,unchanged_control,Для обеих осей исключить неподтверждённую площадь. Не делать выводов о доступе по названию научного парка.
+wd:Q63751,/rps,conflict,retire,conditional,False,conditional_retire,Не оценивать выездные выставки по старым координатам. После одобрения исключить из активных списков.
+wd:Q63751,/rps_country/US,conflict,retire,conditional,False,conditional_retire,Не оценивать выездные выставки по старым координатам. После одобрения исключить из активных списков.
+wd:Q63751,/rps_interest/landmarks,outside,retire,conditional,False,conditional_retire,Не оценивать выездные выставки по старым координатам. После одобрения исключить из активных списков.
+wd:Q63751,/rps_country_interest/US/landmarks,outside,retire,conditional,False,conditional_retire,Не оценивать выездные выставки по старым координатам. После одобрения исключить из активных списков.
+wd:Q63751,/rps_interest/museums,conflict,retire,conditional,False,conditional_retire,Не оценивать выездные выставки по старым координатам. После одобрения исключить из активных списков.
+wd:Q63751,/rps_country_interest/US/museums,conflict,retire,conditional,False,conditional_retire,Не оценивать выездные выставки по старым координатам. После одобрения исключить из активных списков.
+wd:Q1625335,/rps,conflict,retire,conditional,False,conditional_retire,После одобрения исключить все активные контексты прежнего парка. Не назначать нулевой балл.
+wd:Q1625335,/rps_country/US,conflict,retire,conditional,False,conditional_retire,После одобрения исключить все активные контексты прежнего парка. Не назначать нулевой балл.
+wd:Q1625335,/rps_interest/landmarks,control,retire,conditional,False,conditional_retire,После одобрения исключить все активные контексты прежнего парка. Не назначать нулевой балл.
+wd:Q1625335,/rps_country_interest/US/landmarks,control,retire,conditional,False,conditional_retire,После одобрения исключить все активные контексты прежнего парка. Не назначать нулевой балл.
+wd:Q1898465,/rps,conflict,retire,conditional,False,conditional_retire,Не ранжировать как работающий зоопарк. Возможная роль съёмочной локации требует самостоятельного основания.
+wd:Q1898465,/rps_country/FR,conflict,retire,conditional,False,conditional_retire,Не ранжировать как работающий зоопарк. Возможная роль съёмочной локации требует самостоятельного основания.
+wd:Q1898465,/rps_interest/landmarks,control,retire,conditional,False,conditional_retire,Не ранжировать как работающий зоопарк. Возможная роль съёмочной локации требует самостоятельного основания.
+wd:Q1898465,/rps_country_interest/FR/landmarks,control,retire,conditional,False,conditional_retire,Не ранжировать как работающий зоопарк. Возможная роль съёмочной локации требует самостоятельного основания.
+wd:Q1898465,/rps_interest/filmLocations,outside,retire,conditional,False,conditional_retire,Не ранжировать как работающий зоопарк. Возможная роль съёмочной локации требует самостоятельного основания.
+wd:Q1898465,/rps_country_interest/FR/filmLocations,outside,retire,conditional,False,conditional_retire,Не ранжировать как работающий зоопарк. Возможная роль съёмочной локации требует самостоятельного основания.
+wd:Q8031892,/rps,conflict,retire,conditional,False,conditional_retire,После одобрения исключить из действующих сравнений. Снимки прежних построек не подтверждают наличие объекта.
+wd:Q8031892,/rps_country/CN,conflict,retire,conditional,False,conditional_retire,После одобрения исключить из действующих сравнений. Снимки прежних построек не подтверждают наличие объекта.
+wd:Q8031892,/rps_interest/landmarks,conflict,retire,conditional,False,conditional_retire,После одобрения исключить из действующих сравнений. Снимки прежних построек не подтверждают наличие объекта.
+wd:Q8031892,/rps_country_interest/CN/landmarks,conflict,retire,conditional,False,conditional_retire,После одобрения исключить из действующих сравнений. Снимки прежних построек не подтверждают наличие объекта.
+wd:Q181016,/rps,outside,policy,format,True,outside_review,До решения отложить швейцарский контекст. Не переносить прежний интерес на новый проект.
+wd:Q181016,/rps_country/CH,outside,policy,format,True,outside_review,До решения отложить швейцарский контекст. Не переносить прежний интерес на новый проект.
+wd:Q181016,/rps_interest/landmarks,outside,policy,format,True,outside_review,До решения отложить швейцарский контекст. Не переносить прежний интерес на новый проект.
+wd:Q181016,/rps_country_interest/CH/landmarks,conflict,policy,format,True,hold_comparison,До решения отложить швейцарский контекст. Не переносить прежний интерес на новый проект.
+wd:Q387771,/rps,conflict,policy,access,True,hold_comparison,Общий и страновой баллы отложить. Два тематических дополнения о геологии хранить отдельно от сведений о посещении.
+wd:Q387771,/rps_country/US,conflict,policy,access,True,hold_comparison,Общий и страновой баллы отложить. Два тематических дополнения о геологии хранить отдельно от сведений о посещении.
+wd:Q387771,/rps_interest/landmarks,ready,policy,access,True,separate_fact,Общий и страновой баллы отложить. Два тематических дополнения о геологии хранить отдельно от сведений о посещении.
+wd:Q387771,/rps_country_interest/US/landmarks,ready,policy,access,True,separate_fact,Общий и страновой баллы отложить. Два тематических дополнения о геологии хранить отдельно от сведений о посещении.
+wd:Q4953665,/rps,outside,policy,access,True,outside_review,Проверить условия наблюдения извне. Не делать вывод о доступном маршруте по сезонному присутствию птиц.
+wd:Q4953665,/rps_country/CA,conflict,policy,access,True,hold_comparison,Проверить условия наблюдения извне. Не делать вывод о доступном маршруте по сезонному присутствию птиц.
+wd:Q4953665,/rps_interest/stateAndRegionalParks,outside,policy,access,True,outside_review,Проверить условия наблюдения извне. Не делать вывод о доступном маршруте по сезонному присутствию птиц.
+wd:Q4953665,/rps_country_interest/CA/stateAndRegionalParks,outside,policy,access,True,outside_review,Проверить условия наблюдения извне. Не делать вывод о доступном маршруте по сезонному присутствию птиц.
+wd:Q5296018,/rps,conflict,policy,access,True,hold_comparison,Оставить открытыми общий и страновой вопросы. Научную значимость не использовать как доказательство возможности поездки.
+wd:Q5296018,/rps_country/TW,conflict,policy,access,True,hold_comparison,Оставить открытыми общий и страновой вопросы. Научную значимость не использовать как доказательство возможности поездки.
+wd:Q5296018,/rps_interest/nationalParks,control,policy,access,True,unchanged_control,Оставить открытыми общий и страновой вопросы. Научную значимость не использовать как доказательство возможности поездки.
+wd:Q5296018,/rps_country_interest/TW/nationalParks,control,policy,access,True,unchanged_control,Оставить открытыми общий и страновой вопросы. Научную значимость не использовать как доказательство возможности поездки.
+wd:Q5444446,/rps,conflict,policy,access,True,hold_comparison,Не использовать в глобальном сравнении как открытую экскурсионную пещеру. Не присваивать ноль за ограничение доступа.
+wd:Q5444446,/rps_country/US,outside,policy,access,True,outside_review,Не использовать в глобальном сравнении как открытую экскурсионную пещеру. Не присваивать ноль за ограничение доступа.
+wd:Q5444446,/rps_interest/natureReserves,outside,policy,access,True,outside_review,Не использовать в глобальном сравнении как открытую экскурсионную пещеру. Не присваивать ноль за ограничение доступа.
+wd:Q5444446,/rps_country_interest/US/natureReserves,outside,policy,access,True,outside_review,Не использовать в глобальном сравнении как открытую экскурсионную пещеру. Не присваивать ноль за ограничение доступа.
+wd:Q5872855,/rps,conflict,policy,split,True,hold_comparison,До выбора единицы учёта не сравнивать общий объект с его частями. Не делить старый балл между преемниками.
+wd:Q5872855,/rps_country/US,outside,policy,split,True,outside_review,До выбора единицы учёта не сравнивать общий объект с его частями. Не делить старый балл между преемниками.
+wd:Q5872855,/rps_interest/stateAndRegionalParks,outside,policy,split,True,outside_review,До выбора единицы учёта не сравнивать общий объект с его частями. Не делить старый балл между преемниками.
+wd:Q5872855,/rps_country_interest/US/stateAndRegionalParks,conflict,policy,split,True,hold_comparison,До выбора единицы учёта не сравнивать общий объект с его частями. Не делить старый балл между преемниками.
+wd:Q6914568,/rps,outside,policy,access,True,outside_review,Отложить оба тематических сравнения до решения об охвате недоступных резерватов. Не засчитывать научный допуск как туристический.
+wd:Q6914568,/rps_country/US,outside,policy,access,True,outside_review,Отложить оба тематических сравнения до решения об охвате недоступных резерватов. Не засчитывать научный допуск как туристический.
+wd:Q6914568,/rps_interest/natureReserves,conflict,policy,access,True,hold_comparison,Отложить оба тематических сравнения до решения об охвате недоступных резерватов. Не засчитывать научный допуск как туристический.
+wd:Q6914568,/rps_country_interest/US/natureReserves,conflict,policy,access,True,hold_comparison,Отложить оба тематических сравнения до решения об охвате недоступных резерватов. Не засчитывать научный допуск как туристический.
+wd:Q20898533,/rps,outside,policy,split,True,outside_review,Приостановить сравнение общего объекта как самостоятельного парка до выбора границ. Не переносить баллы или посещения на части.
+wd:Q20898533,/rps_country/CA,outside,policy,split,True,outside_review,Приостановить сравнение общего объекта как самостоятельного парка до выбора границ. Не переносить баллы или посещения на части.
+wd:Q20898533,/rps_interest/stateAndRegionalParks,conflict,policy,split,True,hold_comparison,Приостановить сравнение общего объекта как самостоятельного парка до выбора границ. Не переносить баллы или посещения на части.
+wd:Q20898533,/rps_country_interest/CA/stateAndRegionalParks,outside,policy,split,True,outside_review,Приостановить сравнение общего объекта как самостоятельного парка до выбора границ. Не переносить баллы или посещения на части.
+wd:Q35778579,/rps,outside,policy,split,True,outside_review,Не переносить площадь или расположение одного леса на оба. До решения не сравнивать объединение с отдельными лесами.
+wd:Q35778579,/rps_country/US,conflict,policy,split,True,hold_comparison,Не переносить площадь или расположение одного леса на оба. До решения не сравнивать объединение с отдельными лесами.
+wd:Q35778579,/rps_interest/natureReserves,outside,policy,split,True,outside_review,Не переносить площадь или расположение одного леса на оба. До решения не сравнивать объединение с отдельными лесами.
+wd:Q35778579,/rps_country_interest/US/natureReserves,outside,policy,split,True,outside_review,Не переносить площадь или расположение одного леса на оба. До решения не сравнивать объединение с отдельными лесами.
+wd:Q1018484,/rps,outside,hold,no_change,True,outside_review,Различать существующие композиции и доступные экспозиции. Не снижать балл автоматически из-за ремонта.
+wd:Q1018484,/rps_country/SG,outside,hold,no_change,True,outside_review,Различать существующие композиции и доступные экспозиции. Не снижать балл автоматически из-за ремонта.
+wd:Q1018484,/rps_interest/landmarks,conflict,hold,no_change,True,hold_comparison,Различать существующие композиции и доступные экспозиции. Не снижать балл автоматически из-за ремонта.
+wd:Q1018484,/rps_country_interest/SG/landmarks,outside,hold,no_change,True,outside_review,Различать существующие композиции и доступные экспозиции. Не снижать балл автоматически из-за ремонта.
+wd:Q1275123,/rps,conflict,hold,no_change,True,hold_comparison,Отложить четыре спорных контекста. Отделить историческую ценность коллекции и доступность здания.
+wd:Q1275123,/rps_country/IT,conflict,hold,no_change,True,hold_comparison,Отложить четыре спорных контекста. Отделить историческую ценность коллекции и доступность здания.
+wd:Q1275123,/rps_interest/landmarks,conflict,hold,no_change,True,hold_comparison,Отложить четыре спорных контекста. Отделить историческую ценность коллекции и доступность здания.
+wd:Q1275123,/rps_country_interest/IT/landmarks,outside,hold,no_change,True,outside_review,Отложить четыре спорных контекста. Отделить историческую ценность коллекции и доступность здания.
+wd:Q1275123,/rps_interest/museums,conflict,hold,no_change,True,hold_comparison,Отложить четыре спорных контекста. Отделить историческую ценность коллекции и доступность здания.
+wd:Q1275123,/rps_country_interest/IT/museums,outside,hold,no_change,True,outside_review,Отложить четыре спорных контекста. Отделить историческую ценность коллекции и доступность здания.
+wd:Q1850416,/rps,outside,hold,no_change,True,outside_review,Для BR не переносить на текущую экспозицию состав коллекций до пожара. Проверить доступное содержание после пожара.
+wd:Q1850416,/rps_country/BR,conflict,hold,no_change,True,hold_comparison,Для BR не переносить на текущую экспозицию состав коллекций до пожара. Проверить доступное содержание после пожара.
+wd:Q1850416,/rps_interest/landmarks,outside,hold,no_change,True,outside_review,Для BR не переносить на текущую экспозицию состав коллекций до пожара. Проверить доступное содержание после пожара.
+wd:Q1850416,/rps_country_interest/BR/landmarks,control,hold,no_change,True,unchanged_control,Для BR не переносить на текущую экспозицию состав коллекций до пожара. Проверить доступное содержание после пожара.
+wd:Q1850416,/rps_interest/museums,outside,hold,no_change,True,outside_review,Для BR не переносить на текущую экспозицию состав коллекций до пожара. Проверить доступное содержание после пожара.
+wd:Q1850416,/rps_country_interest/BR/museums,control,hold,no_change,True,unchanged_control,Для BR не переносить на текущую экспозицию состав коллекций до пожара. Проверить доступное содержание после пожара.
+wd:Q4904293,/rps,conflict,hold,no_change,True,hold_comparison,Рассматривать парк отдельно от дома. Не использовать утраченные интерьеры как современную причину поездки.
+wd:Q4904293,/rps_country/US,outside,hold,no_change,True,outside_review,Рассматривать парк отдельно от дома. Не использовать утраченные интерьеры как современную причину поездки.
+wd:Q4904293,/rps_interest/stateAndRegionalParks,control,hold,no_change,True,unchanged_control,Рассматривать парк отдельно от дома. Не использовать утраченные интерьеры как современную причину поездки.
+wd:Q4904293,/rps_country_interest/US/stateAndRegionalParks,control,hold,no_change,True,unchanged_control,Рассматривать парк отдельно от дома. Не использовать утраченные интерьеры как современную причину поездки.
+wd:Q26082,/rps,conflict,keep,preserve,True,hold_comparison,Учитывать местоположение и историю в Вавилоне. Не приписывать иракской точке экспозицию Берлина или доступ к подлинному фасаду.
+wd:Q26082,/rps_country/IQ,conflict,keep,preserve,True,hold_comparison,Учитывать местоположение и историю в Вавилоне. Не приписывать иракской точке экспозицию Берлина или доступ к подлинному фасаду.
+wd:Q26082,/rps_interest/historicSites,control,keep,preserve,True,unchanged_control,Учитывать местоположение и историю в Вавилоне. Не приписывать иракской точке экспозицию Берлина или доступ к подлинному фасаду.
+wd:Q26082,/rps_country_interest/IQ/historicSites,outside,keep,preserve,True,outside_review,Учитывать местоположение и историю в Вавилоне. Не приписывать иракской точке экспозицию Берлина или доступ к подлинному фасаду.
+wd:Q5137614,/rps,ready,keep,preserve,True,separate_fact,Для США учитывать разницу между природоохранной ролью и ограниченным маршрутом. Три соседних контекста не подтверждают доступ.
+wd:Q5137614,/rps_country/US,conflict,keep,preserve,True,hold_comparison,Для США учитывать разницу между природоохранной ролью и ограниченным маршрутом. Три соседних контекста не подтверждают доступ.
+wd:Q5137614,/rps_interest/natureReserves,ready,keep,preserve,True,separate_fact,Для США учитывать разницу между природоохранной ролью и ограниченным маршрутом. Три соседних контекста не подтверждают доступ.
+wd:Q5137614,/rps_country_interest/US/natureReserves,ready,keep,preserve,True,separate_fact,Для США учитывать разницу между природоохранной ролью и ограниченным маршрутом. Три соседних контекста не подтверждают доступ.

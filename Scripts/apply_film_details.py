@@ -7,13 +7,14 @@ import json
 import os
 
 import details_store
+import catalog_io
 import film_set
 
 CATALOG = os.path.join(details_store.ROOT, "Roampass", "Resources", "catalog.json")
 
 
 def main():
-    tagged = {p["id"] for p in json.load(open(CATALOG, encoding="utf-8"))["places"]
+    tagged = {p["id"] for p in catalog_io.load_places()
               if "filmLocations" in p.get("interests", []) and not p.get("retired")}
     films = {"wd:" + e["qid"]: e["films"][:film_set.MAX_TITLES] for e in film_set.load()}
     D = details_store.load()
@@ -33,6 +34,7 @@ def main():
     _, changed = details_store.save(D)
     print("filmTitles on", added, "records, removed from", removed, "others; details.sqlite", "written" if changed else "unchanged",
           "(%d records)" % len(D))
+    catalog_io.refresh_after("details.sqlite", changed)
 
 
 if __name__ == "__main__":

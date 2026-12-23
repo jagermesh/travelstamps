@@ -26,6 +26,7 @@ import urllib.request
 from collections import Counter
 
 import details_blocklist
+import catalog_io
 import details_store
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -685,8 +686,7 @@ GEO_SOURCES = load_geo_sources()
 
 
 def main_build():
-    with open(CATALOG, encoding="utf-8") as f:
-        places = [p for p in json.load(f)["places"] if not p.get("retired")]
+    places = [p for p in catalog_io.load_places() if not p.get("retired")]
     ids = [p["id"] for p in places if re.fullmatch(r"wd:Q\d+", p["id"])]
     print("catalog places: %d" % len(ids), flush=True)
 
@@ -761,6 +761,7 @@ def main_build():
         size = os.path.getsize(details_store.PATH)
         print("  details.sqlite: %d records (%d fresh), %.2f MB, %s" % (len(merged), len(records), size / 1048576,
                                                                        "written" if changed else "unchanged"), flush=True)
+        catalog_io.refresh_after("details.sqlite", changed)
         return merged, size
 
     pop = {p["id"]: p.get("pop", 0) for p in places}

@@ -2,7 +2,10 @@ import Testing
 import Foundation
 @testable import RoampassCore
 
-// Explore with an empty query: Suggested stay first, then ALL the other places of the scope follow and load page by page.
+// UPDATED for owner decisions 2026-12-22/23 (ExploreRatingOrderTests has the rule): "More places" lists EVERY place of the scope that is visible
+// under the other rules, whatever its featured flag (a place with a base group unless that group is hidden; a place of an enabled interest),
+// ordered by the place's rating in the active context. The JSON fixtures here carry no ratings, so the order below is folded name, then id.
+// Old text, kept for history, where it does not contradict that: Explore with an empty query: Suggested stay first, then ALL the other places of the scope follow and load page by page.
 // Assumed Core API (name is my pick):
 //   Catalog.restOfPlaces(in scope: Scope, homeCountry: String, kind: PlaceKind? = nil, interests: Set<Interest> = [],
 //                        hiddenBase: Set<PlaceGroup> = [], excluding: Set<String> = [], offset: Int, limit: Int) -> [Place]
@@ -18,7 +21,7 @@ struct RestOfPlacesTests {
         let iv = interests.isEmpty ? "" : ",\"interests\":[\(interests.map { "\"\($0)\"" }.joined(separator: ","))]"
         return "{\"id\":\"\(id)\",\"name\":\"\(name)\",\"countryCodes\":[\(cc)],\"kind\":\"\(kind)\",\"subtype\":\"\(subtype)\","
             + "\"biome\":\"forest\",\"latitude\":10,\"longitude\":20,\"pop\":\(pop)"
-            + (feat ? "" : ",\"feat\":false") + (retired ? ",\"retired\":true" : "") + iv + "}"
+            + (feat ? "" : ",\"rps_featured\":false") + (retired ? ",\"retired\":true" : "") + iv + "}"
     }
 
     /// A mix: featured and non-featured, several countries, a Russian place, a city, a capital, a retired place, interests.
@@ -48,19 +51,19 @@ struct RestOfPlacesTests {
 
     // MARK: Content and order
 
-    @Test func allShownPlacesAppearFeaturedFirstThenPopularityThenNameThenId() throws {
+    @Test func allListedPlacesAppearInFoldedNameThenIdOrderWhenNothingIsRated() throws {
         let c = try catalog()
-        // Default (no interests): the featured, non-city places; the Russian one is hidden in Global; retired and untagged city out.
-        #expect(rest(c) == ["f2", "f3", "u2", "f1", "np", "u1"], "pop 90 (Beta, Gamma), 70, 50, 20, 5")
+        // Default (no interests): every place with a base group, featured or not (n1, n2 included); the Russian one is hidden in Global;
+        // retired, cities and capitals (no base group, no enabled interest) out. No ratings: folded name, then id.
+        #expect(rest(c) == ["f1", "f2", "n1", "n2", "f3", "np", "u2", "u1"], "Alpha, Beta, Delta, Echo, Gamma, Some Park, Union Bridge, Union Pier")
     }
 
-    @Test func nonFeaturedPlacesOfEnabledInterestsFollowTheFeaturedOnesInTheirOwnOrder() throws {
+    @Test func placesOfEnabledInterestsAreListedAmongTheOthersInTheSameOrder() throws {
         let c = try catalog()
         let r = rest(c, interests: [.castles, .mountains, .cities, .capitals])
-        // The featured FLAG alone decides (like search): a featured city / capital (no base group) ranks with the featured
-        // places by popularity, ahead of every non-featured one: city 100, ru 95, f2 / f3 90, u2 70, cap 60, f1 50, np 20, u1 5;
-        // then the non-featured n1 99 and n2 10.
-        #expect(r == ["city", "f2", "f3", "u2", "cap", "f1", "np", "u1", "n1", "n2"])
+        // Neither the featured flag nor popularity ranks any more: one list by folded name, then id (the city and the capital, which have
+        // no base group, join through their enabled interests).
+        #expect(r == ["f1", "f2", "cap", "n1", "n2", "f3", "city", "np", "u2", "u1"])
     }
 
     @Test func theCityAndCapitalRuleHoldsShownOnlyThroughAnEnabledInterest() throws {
@@ -82,7 +85,7 @@ struct RestOfPlacesTests {
         let noLandmarks = rest(c, hidden: [.landmarks])
         #expect(noLandmarks == ["np"])
         #expect(rest(c, kind: .national) == ["np"])
-        #expect(Set(rest(c, kind: .landmark)) == ["f2", "f3", "u2", "f1", "u1"])
+        #expect(Set(rest(c, kind: .landmark)) == ["f1", "f2", "f3", "n1", "n2", "u1", "u2"], "n1 and n2 are listed through their base group although not featured")
         #expect(rest(c, interests: [.castles], hidden: Set(PlaceGroup.baseGroups)) == ["n1"], "an enabled interest shows even with every base group hidden")
     }
 
@@ -90,7 +93,7 @@ struct RestOfPlacesTests {
         let c = try catalog()
         #expect(Set(rest(c, .home, home: "GB")) == ["u1", "u2"])
         #expect(Set(rest(c, .home, home: "FR")) == ["u2"])
-        #expect(Set(rest(c, .home, home: "US")) == ["f1", "f2", "f3", "np"])
+        #expect(Set(rest(c, .home, home: "US")) == ["f1", "f2", "f3", "n1", "n2", "np"])
         #expect(rest(c, .home, home: "GB") != rest(c, .global, home: "GB"))
         #expect(Set(rest(c, .home, home: "GB", interests: [.capitals])) == ["u1", "u2", "cap"])
     }
@@ -174,9 +177,9 @@ struct RestOfPlacesTests {
         let suggested = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 4, excluding: visited, interests: interests).map(\.id)
         let r = rest(c, interests: interests, excluding: visited.union(suggested))
         #expect(Set(r).count == r.count && Set(r).isDisjoint(with: suggested))
-        let everything = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, interests: interests)
-            .map(\.id).filter { !visited.contains($0) }
-        #expect(Set(suggested + r) == Set(everything))
+        // Everything listed for [cities, castles] except the visited u1: the base-group places (featured or not), and the city (interest).
+        let everything: Set<String> = ["f1", "f2", "f3", "n1", "n2", "u2", "np", "city"]
+        #expect(Set(suggested + r) == everything)
         #expect(suggested.count + r.count == everything.count)
     }
 
@@ -220,6 +223,17 @@ struct RestOfPlacesTests {
     private static let appInterests: Set<Interest> = [.cities]
     private static let appHidden = Set(PlaceGroup.baseGroups).subtracting([.nationalParks, .landmarks])
 
+    /// Independent oracle of what "More places" lists for the app defaults (no featured requirement any more): the non-retired, non-umbrella
+    /// places of the scope with an enabled interest or with a base group that is not hidden.
+    private static func listedIDs(_ c: Catalog, home: String?, interests: Set<Interest>, hidden: Set<PlaceGroup>) -> Set<String> {
+        Set(c.places.filter { p in
+            guard !p.retired, !p.umbrella else { return false }
+            if let home { if !p.countryCodes.contains(home) { return false } } else if p.isCountryOnly { return false }
+            if p.interests.contains(where: interests.contains) { return true }
+            return p.hasBaseGroup && !hidden.contains(p.group)
+        }.map(\.id))
+    }
+
     @Test func realCatalogHomeGBWithAppDefaultsIsFullyCoveredBySuggestedAndTheRestHasNoDuplicates() throws {
         let c = try CatalogDataTests.load()
         let (interests, hidden) = (Self.appInterests, Self.appHidden)
@@ -227,10 +241,12 @@ struct RestOfPlacesTests {
         let ids = Set(suggested.map(\.id))
         let all = c.restOfPlaces(in: .home, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: [], offset: 0, limit: 100_000)
         let rest = c.restOfPlaces(in: .home, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 0, limit: 100_000)
-        // AI flag catalog: 187 shown places for GB with the app defaults (measured after the 64 named-art overrides; 168 before them; 146 before the film places and the owner's landmarks), bound with a margin.
-        #expect((190...240).contains(all.count), "shown places for GB with the app defaults: \(all.count)")   // measured 212 after audit phase 1 (187 before);
+        let expected = Self.listedIDs(c, home: "GB", interests: interests, hidden: hidden)
+        #expect(Set(all.map(\.id)) == expected && all.count == expected.count, "listed places for GB with the app defaults: \(all.count) vs \(expected.count)")
+        let featured = c.places(in: .home, homeCountry: "GB", kind: nil, query: "", featuredOnly: true, interests: interests, hiddenBase: hidden).count
+        #expect(all.count > featured, "the list is wider than the featured places (\(all.count) vs \(featured))")
         #expect(suggested.count <= 40 && Set(rest.map(\.id)).isDisjoint(with: ids) && Set(rest.map(\.id)).count == rest.count)
-        #expect(suggested.count + rest.count >= all.count - 1, "Suggested + rest cover the shown places (RU rule aside)")
+        #expect(suggested.count + rest.count >= all.count - 1, "Suggested + rest cover the listed places (RU rule aside)")
         #expect(all.allSatisfy { $0.countryCodes.contains("GB") && !$0.retired })
     }
 
@@ -241,15 +257,20 @@ struct RestOfPlacesTests {
         #expect(suggested.count == 40)
         let ids = Set(suggested.map(\.id))
         let rest = c.restOfPlaces(in: .global, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 0, limit: 100_000)
-        #expect((5_090...5_400).contains(rest.count), "worldwide rest with the app defaults: \(rest.count)")   // measured 5,243 after audit phase 3 (5,005 after phase 2; 4,704 after phase 1);   // measured 4,406 (4,216 before the 64 named-art overrides made more places featured, hence shown)
+        let expected = Self.listedIDs(c, home: nil, interests: interests, hidden: hidden).subtracting(ids)
+        #expect(Set(rest.map(\.id)) == expected && rest.count == expected.count, "worldwide rest with the app defaults: \(rest.count) vs \(expected.count)")
         #expect(Set(rest.map(\.id)).count == rest.count && Set(rest.map(\.id)).isDisjoint(with: ids))
         let page1 = c.restOfPlaces(in: .global, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 0, limit: 100)
         let page2 = c.restOfPlaces(in: .global, homeCountry: "GB", kind: nil, interests: interests, hiddenBase: hidden, excluding: ids, offset: 100, limit: 100)
         #expect(page1 + page2 == Array(rest.prefix(200)))
-        let featured = rest.prefix { $0.isFeatured }
-        let bad = zip(featured, featured.dropFirst()).first { $0.popularity < $1.popularity }
-        #expect(bad == nil, "rest \(rest.count); first order violation: \(String(describing: bad.map { ($0.0.id, $0.0.popularity, $0.1.id, $0.1.popularity) }))")
-        if let i = rest.firstIndex(where: { !$0.isFeatured }) { #expect(!rest[i...].contains { $0.isFeatured }) }
+        // The JSON catalog carries no ratings: one list by folded name (byte order), then id; the featured flag and popularity do not rank.
+        func before(_ a: Place, _ b: Place) -> Bool {
+            let x = Catalog.fold(a.name), y = Catalog.fold(b.name)
+            return x == y ? a.id < b.id : x.utf8.lexicographicallyPrecedes(y.utf8)
+        }
+        let bad = zip(rest, rest.dropFirst()).first { !before($0, $1) }
+        #expect(bad == nil, "first order violation: \(String(describing: bad.map { ($0.0.id, $0.0.name, $0.1.id, $0.1.name) }))")
+        #expect(rest.contains { !$0.isFeatured }, "non-featured places are listed")
     }
 
     // Owner decision: places listing RU are featured on merit again but hidden in every Global browse surface (RussiaScopeTests).

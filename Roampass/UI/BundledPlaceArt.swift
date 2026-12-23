@@ -69,7 +69,7 @@ enum BundledPlaceArt {
         return out
     }
 
-    /// Makes the picks of one list the pictures its cards show. `owner` names the list ("popular", "category", "more", "search"); a place
+    /// Makes the picks of one list the pictures its cards show. `owner` names the list ("category", "more", "search"); a place
     /// already pinned by another list keeps that picture.
     static func publishListPicks(_ picks: [String: GenericArtChoice], owner: String) {
         listPickLock.lock(); defer { listPickLock.unlock() }

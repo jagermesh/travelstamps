@@ -11,6 +11,10 @@ import json
 import os
 from urllib.parse import urlparse
 
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog_io
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.join(HERE, "details_blocklist.json")
 CATALOG = os.path.join(HERE, "..", "Roampass", "Resources", "catalog.json")
@@ -43,7 +47,7 @@ def apply(records, places=None):
             del rec["areaSquareKm"]
             n += 1
     if places is None:
-        places = json.load(open(CATALOG, encoding="utf-8"))["places"]
+        places = catalog_io.load_places()
     active = {p["id"] for p in places if not p.get("retired")}
     for pid in [k for k in records if k not in active]:   # aliased-away or retired places keep no details record
         del records[pid]

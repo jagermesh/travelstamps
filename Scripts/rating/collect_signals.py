@@ -228,7 +228,7 @@ def main():
     ap.add_argument("--max-requests", type=int, default=0, help="stop after N uncached HTTP requests (0 = no limit)")
     args = ap.parse_args()
 
-    cat = lib.load_json(args.catalog)
+    cat = lib.load_catalog(args.catalog)
     places = cat["places"]
     ids = sorted({p["id"][3:] for p in places if p["id"].startswith("wd:")})
     subtype = {p["id"][3:]: p["subtype"] for p in places}

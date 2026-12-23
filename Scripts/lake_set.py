@@ -7,6 +7,7 @@ import collections
 import sys
 
 import build_catalog as bc
+import catalog_io
 import museum_set as ms
 
 SEEDS = ["Q23397"]
@@ -14,7 +15,7 @@ MIN_SL = 22
 RESERVOIR_MIN_SL = 45
 PER_COUNTRY = 35
 LIMIT = 700
-FAMOUS_SL = 60   # new lake-only places are featured candidates only from here on (see apply_featured.py)
+FAMOUS_SL = 60   # new lake-only places are featured candidates only from here on (see apply_opinions.py)
 # owner 2026-12-14: items of class lake that are not lakes (harbour, bays, lagoons, salt flats, spa, pond)
 LAKE_EXCLUDE = {"Q127091", "Q76925", "Q207468", "Q926981", "Q1130771", "Q76122", "Q1142015", "Q886946", "Q161385", "Q1729043", "Q384811"}
 SELECTED = set()
@@ -81,7 +82,7 @@ def select(rows_, ccmap, existing_ids):
 
 if __name__ == "__main__":
     import json
-    prev = {p["id"]: p for p in json.load(open(bc.ROOT / "Roampass/Resources/catalog.json"))["places"]}
+    prev = {p["id"]: p for p in catalog_io.load_places()}
     out = collect(False, prev)
     print(len(SELECTED), "selected;", len(STATS["existing"]), "existing")
     print(STATS["per_country"].most_common(15))

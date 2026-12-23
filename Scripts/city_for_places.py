@@ -14,7 +14,7 @@ MAX_KM away (a sanity check against wrong chains).
 catalog); this script only fills places without one. Idempotent: re-running with a warm cache makes no request and no change.
 
 Standalone:  python3 Scripts/city_for_places.py [--refresh] [--report]
-Rewrites catalog.json (everything else kept). Run after apply_featured.py (it needs `ai_featured`). Network is used only here,
+Rewrites catalog.json (everything else kept). Run after apply_opinions.py (it needs `ai_featured`). Network is used only here,
 through build_catalog.sparql (cached in Scripts/.cache, 2 s pace, generic User-Agent without personal details).
 """
 import argparse
@@ -25,6 +25,7 @@ import re
 import sys
 
 import build_catalog as bc
+import catalog_io
 
 MAX_DEPTH = 5
 MAX_KM = 50.0
@@ -228,7 +229,7 @@ def main():
             per[p["subtype"]][1] += bool(p.get("city"))
         for k, (n, c) in sorted(per.items(), key=lambda kv: -kv[1][0]):
             print(f"{k}: {c}/{n}")
-    bc.OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    catalog_io.save_catalog(doc, bc.OUT)
 
 
 if __name__ == "__main__":

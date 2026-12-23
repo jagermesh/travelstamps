@@ -7,9 +7,10 @@ import collections, json, os, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_catalog as b
+import catalog_io
 
 OUT = Path(os.environ.get("PROBE_OUT", b.CACHE / "probe_interests.json"))
-CAT = {p["id"]: p for p in json.loads(b.OUT.read_text(encoding="utf-8"))["places"]}
+CAT = {p["id"]: p for p in catalog_io.load_places()}
 CCMAP = None
 THRESH = [3, 5, 8, 10, 15, 20, 30, 50]
 

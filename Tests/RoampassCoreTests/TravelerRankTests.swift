@@ -269,7 +269,7 @@ struct TravelerRankTests {
     }
 
     private static func row(_ id: String, _ codes: [String], featured: Bool? = nil, countryOnly: Bool = false, retired: Bool = false) -> String {
-        let f = featured.map { ",\"ai_featured\":\($0)" } ?? ""
+        let f = featured.map { ",\"rps_featured\":\($0)" } ?? ""
         let r = retired ? ",\"retired\":true" : ""
         let o = countryOnly ? ",\"countryOnly\":true" : ""
         return "{\"id\":\"\(id)\",\"name\":\"Place \(id)\",\"countryCodes\":[\(codes.map { "\"\($0)\"" }.joined(separator: ","))],\"kind\":\"landmark\",\"subtype\":\"x\",\"biome\":\"forest\",\"latitude\":10,\"longitude\":20\(f)\(r)\(o)}"

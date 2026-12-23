@@ -20,9 +20,9 @@ enum CheckInResult {
     case failed(CheckInFailure)
 }
 
-/// Check-in data and position. The boundaries (`geo.json`, optional) and the per-place areas (`areaSquareKm` from the shared
+/// Check-in data and position. The boundaries (the `geo` table of `roampass.sqlite`, optional) and the per-place areas (`areaSquareKm` from the shared
 /// details database,
-/// optional) load once, off the main thread, on first use. A missing file means no boundaries or areas, never a crash.
+/// optional) load once, off the main thread, on first use. A missing or damaged table means no boundaries or areas, never a crash.
 /// The position is one fix per tap, used on this device only and never stored or sent.
 @MainActor @Observable
 final class CheckInService {
@@ -42,8 +42,8 @@ final class CheckInService {
             task = Task.detached(priority: .userInitiated) {
                 let details = await detailsLoader?.catalog()
                 let areas = details.map { CheckInAreas.table(from: $0, placeIDs: ids) } ?? [:]
-                let boundaries = Bundle.main.url(forResource: "geo", withExtension: "json")
-                    .flatMap { try? Data(contentsOf: $0) }.map(GeoBoundaries.parse) ?? GeoBoundaries()
+                let boundaries = Bundle.main.url(forResource: "roampass", withExtension: "sqlite")
+                    .flatMap { try? GeoBoundaries(databaseAt: $0) } ?? GeoBoundaries()
                 return CheckInMatcher(catalog: catalog, boundaries: boundaries, areasKm2: areas)
             }
             matcherTask = task

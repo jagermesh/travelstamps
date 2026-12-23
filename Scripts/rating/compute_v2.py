@@ -100,7 +100,7 @@ def main():
     ap.add_argument("--out-dir", default=OUT)
     ap.add_argument("--reference", default=os.path.join(lib.RATINGS, "reference_pv_v1.json"))
     args = ap.parse_args()
-    cat = lib.load_json(args.catalog)
+    cat = lib.load_catalog(args.catalog)
     places = sorted(cat["places"], key=lambda p: p["id"])
     details = lib.load_details(args.details)
     sigfile = lib.load_json(lib.SIGNALS_PATH)

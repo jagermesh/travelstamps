@@ -6,14 +6,15 @@ struct InterestAwardsTests {
     typealias A = AwardFixture
     typealias I = InterestFixture
 
-    /// `n` places per interest "<prefix>NN"; every second one is base-featured.
+    /// `n` featured places per interest "<prefix>NN" (only featured places count in an interest total until they are visited).
     private func specs(_ prefix: String, _ interest: String, _ n: Int, subtype: String = "x") -> [String] {
-        (1...n).map { I.place(String(format: "\(prefix)%03d", $0), ["US"], "landmark", subtype, feat: $0 % 2 == 0, interest: interest) }
+        (1...n).map { I.place(String(format: "\(prefix)%03d", $0), ["US"], "landmark", subtype, feat: true, interest: interest) }
     }
 
     private func catalog() throws -> Catalog {
         try I.catalog(specs("lh", "lighthouses", 100, subtype: "lighthouse") + specs("ca", "castles", 12, subtype: "castle")
                       + specs("cv", "caves", 3) + [I.place("n1"), I.place("plain", ["US"], "landmark", "tower"),
+                                                  I.place("lhx001", ["US"], "landmark", "lighthouse", feat: false, interest: "lighthouses"),
                                                   I.place("gone", ["US"], "landmark", "lighthouse", feat: false,
                                                           interest: "lighthouses", retired: true)])
     }
@@ -119,12 +120,15 @@ struct InterestAwardsTests {
     }
 
     @Test func visitedPlacesCountRegardlessOfTheFeaturedFlag() throws {
-        // lh001 is not base-featured, lh002 is: both count.
-        let r = Awards.compute(visits: [A.visit("lh001", day: 1), A.visit("lh002", day: 2)], catalog: try catalog(),
+        // lh001 is featured, lhx001 is not: both count once visited, and the non-featured one joins the total (101).
+        let r = Awards.compute(visits: [A.visit("lh001", day: 1), A.visit("lhx001", day: 2)], catalog: try catalog(),
                                homeCountry: "US", interests: [.lighthouses])
         let s = try #require(interestSeries(r).first)
         #expect(s.earned.map(\.id) == ["interest.lighthouses.1"])
         #expect(s.next?.progress.current == 2)
+        let all = Awards.compute(visits: visits("lh", 100) + [A.visit("lhx001", day: 200)], catalog: try catalog(), homeCountry: "US")
+        let full = try #require(interestSeries(all).first)
+        #expect(full.earned.last?.id == "interest.lighthouses.all" && full.earned.last?.progress == Award.Progress(current: 101, target: 101))
     }
 
     @Test func onlyPlacesOfThatInterestCountAndSeriesAreIndependent() throws {

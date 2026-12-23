@@ -68,6 +68,22 @@ function loadDetails() {
   return det.map;
 }
 
+// The app's featured flag: places.rps_featured of the built roampass.sqlite (read-only; empty set when the database is missing).
+let rpsFeat = { mtime: -1, ids: new Set() };
+function rpsFeaturedIds() {
+  const file = path.join(ROOT, 'Roampass', 'Resources', 'roampass.sqlite');
+  let st;
+  try { st = fs.statSync(file); } catch { return new Set(); }
+  if (st.mtimeMs !== rpsFeat.mtime) {
+    const { DatabaseSync } = require('node:sqlite');
+    const db = new DatabaseSync(file, { readOnly: true });
+    try { rpsFeat = { mtime: st.mtimeMs, ids: new Set(db.prepare('SELECT id FROM places WHERE rps_featured = 1').all().map((r) => r.id)) }; }
+    catch { rpsFeat = { mtime: st.mtimeMs, ids: new Set() }; }
+    finally { db.close(); }
+  }
+  return rpsFeat.ids;
+}
+
 function artFile(id) { return 'wd_' + id.slice(3) + '.png'; }
 function artSet() {
   try { return new Set(fs.readdirSync(ART_DIR)); } catch { return new Set(); }
@@ -158,16 +174,14 @@ function runStoriesBuild(cb) {
   execFile('python3', [STORIES_BUILD], { cwd: ROOT, timeout: 60000 }, (err, stdout, stderr) => cb(err, stdout, stderr));
 }
 
-const FIELDS = ['name', 'subtype', 'interests', 'region', 'feat', 'retired', 'note'];
+const FIELDS = ['name', 'subtype', 'interests', 'region', 'retired', 'note'];
 function effective(p, ov) {
   const o = ov || {};
-  const catFeat = columns.aiFinal(p); // AI featured flag (ai_featured / preview); an override still wins
   return {
     name: o.name != null ? o.name : p.name,
     subtype: o.subtype != null ? o.subtype : p.subtype,
     interests: Array.isArray(o.interests) ? o.interests : (p.interests || []),
     region: o.region != null ? o.region : (p.region || ''),
-    feat: typeof o.feat === 'boolean' ? o.feat : catFeat,
     retired: o.retired === true,
   };
 }
@@ -192,8 +206,6 @@ function cleanOverride(b) {
     if (!Array.isArray(b.interests) || b.interests.some((x) => !INTERESTS.includes(x))) return { error: 'invalid interests' };
     out.interests = INTERESTS.filter((x) => b.interests.includes(x));
   }
-  if (b.feat === true || b.feat === false) out.feat = b.feat;
-  else if (b.feat != null) return { error: 'feat must be true, false or null' };
   if (b.retired === true) out.retired = true;
   else if (b.retired != null && b.retired !== false) return { error: 'retired must be true or null' };
   return { value: Object.keys(out).length ? out : null };
@@ -203,7 +215,7 @@ function storedShape(v) {
   return {
     name: v.name ?? null, subtype: v.subtype ?? null,
     interests: v.interests ?? null, region: v.region ?? null,
-    feat: v.feat ?? null, retired: v.retired ?? null, note: v.note ?? null,
+    retired: v.retired ?? null, note: v.note ?? null,
   };
 }
 
@@ -222,7 +234,6 @@ function buildDiff(ov) {
       add('interests', (p.interests || []).join(', ') || '(none)', o.interests.join(', ') || '(none)');
     }
     if (o.region != null && e.region !== (p.region || '')) add('region', p.region || '(none)', e.region);
-    if (typeof o.feat === 'boolean' && o.feat !== columns.aiFinal(p)) add('feat (AI featured)', String(columns.aiFinal(p)), String(o.feat));
     if (o.retired === true) add('retired', 'false', 'true (removed from catalog)');
     if (o.note) add('note', '', o.note);
   }
@@ -315,9 +326,9 @@ function summary(p, ov, arts, details, alias) {
   for (const c of columns.COLS) { const v = columns.value(c.key, ctx); if (v !== undefined && v !== null) r[c.key] = v; }
   return {
     id: p.id, name: e.name, catalogName: p.name, countryCodes: p.countryCodes, kind: p.kind, subtype: e.subtype,
-    interests: e.interests, region: e.region, pop: p.pop || 0, feat: e.feat, retired: e.retired,
+    interests: e.interests, region: e.region, pop: p.pop || 0, retired: e.retired,
     hasArt: ctx.hasArt, hasDetails: !!(details[p.id] && details[p.id].summary),
-    edited: !!ov, aliased: !!alias, featOverride: ov && typeof ov.feat === 'boolean' ? ov.feat : null, r,
+    edited: !!ov, aliased: !!alias, r,
   };
 }
 
@@ -338,7 +349,7 @@ app.get('/api/places', wrap((req, res) => {
   const ov = loadOverrides();
   const arts = artSet();
   const q = String(req.query.q || '').trim().toLowerCase();
-  const { country, kind, subtype, interest, feat, art, details: hasDet, edited } = req.query;
+  const { country, kind, subtype, interest, art, details: hasDet, edited } = req.query;
   const yn = (v, actual) => v !== 'yes' && v !== 'no' ? true : (v === 'yes') === actual;
   let list = [];
   for (const p of c.places) {
@@ -349,7 +360,6 @@ app.get('/api/places', wrap((req, res) => {
     const e = effective(p, o);
     if (subtype && e.subtype !== subtype) continue;
     if (interest === 'none' ? e.interests.length > 0 : (interest && !e.interests.includes(interest))) continue;
-    if (!yn(feat, e.feat)) continue;
     if (!yn(art, arts.has(artFile(p.id)))) continue;
     if (!yn(hasDet, !!(details[p.id] && details[p.id].summary))) continue;
     if (!yn(edited, !!o)) continue;
@@ -357,7 +367,6 @@ app.get('/api/places', wrap((req, res) => {
     if (req.query.aiGpt === 'yes' || req.query.aiGpt === 'no') { const x = columns.opinionFor('Gpt', p.id); if (!x || (x.f === 1) !== (req.query.aiGpt === 'yes')) continue; }
     if (req.query.aiReview === 'yes' || req.query.aiReview === 'no') { const i = columns.aiInfo(p); if (i.review !== (req.query.aiReview === 'yes')) continue; }
     if (req.query.aiReason && columns.aiInfo(p).reason !== req.query.aiReason) continue;
-    if (req.query.aiDiffers === 'yes' || req.query.aiDiffers === 'no') { const dv = columns.value('aiDiffers', { p, eff: e }); if ((dv === true) !== (req.query.aiDiffers === 'yes')) continue; }
     if (req.query.aiAgree) { const ag = columns.agree(p.id); if (ag !== ({ yes: 'both yes', no: 'both no', split: 'split' })[req.query.aiAgree]) continue; }
     list.push(p);
   }
@@ -510,7 +519,7 @@ function dupCard(it, c, ov, arts, details) {
   const ai = columns.aiInfo(p);
   Object.assign(out, {
     name: p.name, kind: p.kind, subtype: e.subtype, biome: p.biome, countryCodes: p.countryCodes, region: e.region || p.region || '', regions: p.regions || [],
-    latitude: p.latitude, longitude: p.longitude, interests: e.interests, pop: p.pop || 0, aiFeat: e.feat, oldFeat: p.feat !== false, aiRating: ai.rating, aiConf: ai.conf, aiReview: ai.review,
+    latitude: p.latitude, longitude: p.longitude, interests: e.interests, pop: p.pop || 0, aiFeat: columns.aiFinal(p), rpsFeat: rpsFeaturedIds().has(p.id), aiRating: ai.rating, aiConf: ai.conf, aiReview: ai.review,
     wikipediaUrl: d.wikipediaURL || '', shortDescription: d.shortDescription || '', summary: d.summary ? d.summary.slice(0, 300) : '',
     mapUrl: `https://www.google.com/maps/search/?api=1&query=${p.latitude},${p.longitude}`,
   });
@@ -598,12 +607,13 @@ function missingArt() {
   const c = loadCatalog();
   const ov = loadOverrides();
   const arts = artSet();
+  const rpsFeat = rpsFeaturedIds();
   const rows = [];
   for (const p of c.places) {
     const o = ov.places[p.id];
     const e = effective(p, o);
     if (e.retired || ov.aliases[p.id]) continue;
-    if (!(e.feat || e.interests.length)) continue;
+    if (!(rpsFeat.has(p.id) || e.interests.length)) continue;
     if (arts.has(artFile(p.id))) continue;
     rows.push({ id: p.id, name: e.name, countryCodes: p.countryCodes, kind: p.kind, subtype: e.subtype, interests: e.interests, pop: p.pop || 0 });
   }
@@ -620,7 +630,7 @@ app.post('/api/missing-art/export', wrap((req, res) => {
   const mdEsc = (s) => String(s).replace(/[|\\`*_{}[\]<>#]/g, (m) => '\\' + m);
   const lines = [
     '# Art wanted', '',
-    `Generated ${new Date().toISOString()} from catalog ${loadCatalog().generatedAt}. ${rows.length} places (featured or with interests, no Art/places PNG), most popular first.`,
+    `Generated ${new Date().toISOString()} from catalog ${loadCatalog().generatedAt}. ${rows.length} places (rps_featured or with interests, no Art/places PNG), most popular first.`,
     '', '| # | id | name | country |', '|---|----|------|---------|',
   ];
   rows.forEach((r, i) => lines.push(`| ${i + 1} | ${r.id} | ${mdEsc(r.name)} | ${r.countryCodes.join(', ')} |`));

@@ -140,12 +140,19 @@ struct InterestQueryTests {
 
     @Test func ringsAlwaysFollowEveryInterestInOrderAndOmitEmptyOnes() throws {
         let c = try I.mixed()
+        // Only featured places count when unvisited: the dive site (d1) and the cave (cv1) are not featured, so their rings are empty and omitted.
         let full: [PlaceGroup] = [.nationalParks, .natureReserves, .historicSites, .landmarks,
-                                  .lighthouses, .castles, .mountains, .diveSites, .caves]
+                                  .lighthouses, .castles, .mountains]
         for enabled in [Set<Interest>(), [.caves, .lighthouses], [.mountains], Set(Interest.allCases)] {
             #expect(summary(c, [], enabled).groups.map(\.group) == full, "\(enabled)")
         }
-        #expect(entry(summary(c, [], []), .mountains)?.total == 2)
+        #expect(entry(summary(c, [], []), .mountains)?.total == 1, "m2 only; m1 is not featured")
+        // A visit to the non-featured dive site and cave brings their rings in (both sides), still in the fixed order.
+        let visited = summary(c, ["d1", "cv1"], [])
+        #expect(visited.groups.map(\.group) == [.nationalParks, .natureReserves, .historicSites, .landmarks,
+                                               .lighthouses, .castles, .mountains, .diveSites, .caves])
+        #expect(entry(visited, .diveSites) == GroupProgress(group: .diveSites, visited: 1, total: 1))
+        #expect(entry(visited, .caves) == GroupProgress(group: .caves, visited: 1, total: 1))
         #expect(summary(c, [], [.castles], scope: .home, home: "FR").groups.isEmpty)
     }
 
@@ -154,11 +161,12 @@ struct InterestQueryTests {
         let visits = ["l1", "n1", "nf", "gone", "wd:nope", "l1"]
         for enabled in [Set<Interest>(), [.lighthouses], Set(Interest.allCases)] {
             let s = summary(c, visits, enabled)
-            #expect(entry(s, .nationalParks)?.visited == 1)
+            #expect(entry(s, .nationalParks)?.visited == 2, "n1 and the non-featured nf both count")
+            #expect(entry(s, .nationalParks)?.total == 2)
             #expect(entry(s, .lighthouses)?.visited == 1)
             #expect(entry(s, .lighthouses)?.total == 2)
-            #expect(s.extraVisited == 1, "only nf")
-            #expect(s.visited == 2)
+            #expect(s.extraVisited == 0, "a visited non-featured place counts, nothing is extra")
+            #expect(s.visited == 3)
         }
     }
 
@@ -198,7 +206,9 @@ struct InterestQueryTests {
 
     @Test func kindsCountEveryPlaceShownWithAllGroupsEnabled() throws {
         let c = try I.mixed()
-        let expected = c.places.filter { !$0.retired && $0.kind == .landmark && $0.isShown(enabled: Set(Interest.allCases), hiddenBase: []) }.count
+        // Featured landmarks with a category (l2, c2, plain) plus the visited non-featured l1.
+        let expected = c.places.filter { !$0.retired && $0.kind == .landmark && ($0.isFeatured || $0.id == "l1") && ($0.hasBaseGroup || !$0.interests.isEmpty) }.count
+        #expect(expected == 4)
         for enabled in [Set<Interest>(), [.lighthouses]] {
             let s = summary(c, ["l1"], enabled)
             #expect(s.kinds.first { $0.kind == .landmark }?.total == expected)

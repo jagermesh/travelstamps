@@ -6,6 +6,7 @@ Nothing here touches catalog.json or any bundled file. Usage: python3 Scripts/pr
 import collections, json, os, re, sys
 
 import build_catalog as bc
+import catalog_io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, ".cache-film")
@@ -109,7 +110,7 @@ def bucket(v, C):
 def report():
     d = load()
     C, L = d["classes"], d["locs"]
-    cat = {x["id"]: x for x in json.load(open(os.path.join(HERE, "..", "Roampass", "Resources", "catalog.json")))["places"]}
+    cat = {x["id"]: x for x in catalog_io.load_places()}
     pr = d["pairs"]
     b = {i: bucket(v, C) for i, v in L.items()}
     print("## total pairs", len(pr), "films", len({f for f, _, _ in pr}), "locs", len(L), "locs in catalog", sum("wd:" + i in cat for i in L))
@@ -157,7 +158,7 @@ def report():
 def report2():
     d, b, curated = report()
     C, L, F, pr = d["classes"], d["locs"], d["films"], d["pairs"]
-    cat = {x["id"]: x for x in json.load(open(os.path.join(HERE, "..", "Roampass", "Resources", "catalog.json")))["places"]}
+    cat = {x["id"]: x for x in catalog_io.load_places()}
     fsl, pf = {}, collections.defaultdict(list)
     for f, sl, l in pr:
         fsl[f] = sl; pf[f].append(l)

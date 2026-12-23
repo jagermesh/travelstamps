@@ -6,6 +6,7 @@ import json
 import sys
 
 import build_catalog as bc
+import catalog_io
 
 EU = set("AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO SM RS SK SI ES SE CH UA GB VA RU TR".split()) - {"TR"}
 POPS = [150000, 200000, 250000, 300000, 400000, 500000]
@@ -20,8 +21,8 @@ def grp(r):
 
 def main():
     rows = json.load(open(bc.CACHE / "probe_cities_pop.json"))
-    cat = {p["id"][3:]: p for p in json.load(open(bc.ROOT / "Roampass/Resources/catalog.json"))["places"]}
-    aliases = {k[3:] for k in json.load(open(bc.ROOT / "Roampass/Resources/catalog.json")).get("aliases", {})}
+    cat = {p["id"][3:]: p for p in catalog_io.load_places()}
+    aliases = {k[3:] for k in catalog_io.load_catalog().get("aliases", {})}
     all_new = [r for r in rows if r["id"] not in cat and r["id"] not in aliases and r["cc"]]
     new = [r for r in all_new if not ADMIN_NAME.search(r["name"])]
     print(f"Left out as administrative areas, not cities (metro areas, provinces, municipalities, districts, boroughs; by name): {len(all_new) - len(new)} of {len(all_new)}; e.g. " + "; ".join(r["name"] for r in sorted(all_new, key=lambda r: -r["pop"]) if ADMIN_NAME.search(r["name"]))[:400] + "\n")

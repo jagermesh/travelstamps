@@ -11,6 +11,7 @@ import collections
 import sys
 
 import build_catalog as bc
+import catalog_io
 import museum_set as ms
 
 EU_MIN_SL = 8          # the query floor (cached); the selection below uses EU_SELECT_SL
@@ -147,7 +148,7 @@ def select_new(refresh, prev_places):
 def probe(refresh=False):
     sets, ccmap = candidates(refresh)
     import json
-    existing = {p["id"][3:] for p in json.loads((bc.ROOT / "Roampass/Resources/catalog.json").read_text())["places"]}
+    existing = {p["id"][3:] for p in catalog_io.load_places()}
     for k, s in sets.items():
         new = {q: v for q, v in s.items() if q not in existing}
         print(k, "candidates", len(s), "not in catalog", len(new))

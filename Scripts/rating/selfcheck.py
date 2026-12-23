@@ -67,7 +67,7 @@ def main():
     except Exception as e:
         check("ratings/breakdown parse, no NaN/Infinity literals", False, str(e))
         return 1
-    cat = lib.load_json(args.catalog)
+    cat = lib.load_catalog(args.catalog)
     places = {p["id"]: p for p in cat["places"]}
     meta, recs = R["meta"], R["places"]
     check("meta hash equals catalog sha256", meta["catalogSha256"] == lib.sha256_file(args.catalog), meta["catalogSha256"][:12])

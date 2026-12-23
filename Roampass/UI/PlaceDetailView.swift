@@ -64,6 +64,7 @@ struct PlaceDetailView: View {
                             if visit?.checkedInAt == nil { checkInButton }
                         }
                         if let visit { dateCard }
+                        PlaceRatingCard(rows: ratingRows)
                         locationCard
                         // Order: Film locations, Travel story, About, Facts, Contact, then the visit Notes, then Sources.
                         let stories = storyLoader.index.stories(for: catalog.canonicalID(place.id))
@@ -153,6 +154,12 @@ struct PlaceDetailView: View {
     }
 
     private var home: String { settings.homeCountry(in: catalog) }
+
+    /// The place's known Roampass scores for the "Roampass rating" card (none: no card).
+    private var ratingRows: [PlaceRatingRow] {
+        PlaceRatingRows.make(for: place, homeCountry: home, groupName: { $0.title },
+                             countryName: { catalog.profile(for: $0)?.name ?? $0 })
+    }
     /// The country the header chips name: the one picked in the scope switcher when the place lists it. Display only.
     private var displayHome: String { settings.displayHome(for: place, in: catalog) }
 

@@ -33,7 +33,7 @@ struct RussiaScopeTests {
         let co = countryOnly.map { ",\"countryOnly\":\($0)" } ?? ""
         return """
         {"id":"\(id)","name":"\(name)","countryCodes":[\(cc)],"kind":"\(kind)","subtype":"x","biome":"forest",\
-        "latitude":10,"longitude":20,"pop":\(pop),"ai_featured":\(featured)\(co)}
+        "latitude":10,"longitude":20,"pop":\(pop),"rps_featured":\(featured)\(co)}
         """
     }
 
@@ -166,7 +166,7 @@ struct RussiaScopeTests {
         let c = try catalog()
         for interests in [Set<Interest>(), Set(Interest.allCases)] {
             let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: [], interests: interests)
-            #expect(ids(r) == ["kz", "us", "sa", "ua"], "pop 70, 60, 50, 30; interests \(interests.count)")
+            #expect(ids(r) == ["kz", "ua", "sa", "us"], "nothing is rated: folded name (Altai, Luhansk, Riyadh, Yosemite); interests \(interests.count)")
         }
     }
 
@@ -198,9 +198,9 @@ struct RussiaScopeTests {
         let c = try catalog()
         #expect(Set(ids(c.places(in: .home, homeCountry: "RU", kind: nil, query: ""))) == ["ru", "ruNF", "caspian", "np"])
         #expect(Set(ids(c.places(in: .home, homeCountry: "RU", kind: nil, query: "", featuredOnly: true))) == ["ru", "caspian", "np"])
-        #expect(ids(c.popular(in: .home, homeCountry: "RU", kind: nil, limit: 10, excluding: [])) == ["ru", "caspian", "np"])
-        #expect(Set(ids(c.restOfPlaces(in: .home, homeCountry: "RU", offset: 0, limit: 50))) == ["ru", "caspian", "np"], "ruNF is not featured and has no enabled interest")
-        #expect(Set(ids(c.restOfPlaces(in: .home, homeCountry: "RU", interests: Set(Interest.allCases), offset: 0, limit: 50))) == ["ru", "caspian", "np"])
+        #expect(ids(c.popular(in: .home, homeCountry: "RU", kind: nil, limit: 10, excluding: [])) == ["np", "caspian", "ru"])
+        #expect(Set(ids(c.restOfPlaces(in: .home, homeCountry: "RU", offset: 0, limit: 50))) == ["ru", "ruNF", "caspian", "np"], "ruNF is not featured but has a base group: listed (owner decisions 2026-12-22/23)")
+        #expect(Set(ids(c.restOfPlaces(in: .home, homeCountry: "RU", interests: Set(Interest.allCases), offset: 0, limit: 50))) == ["ru", "ruNF", "caspian", "np"])
         #expect(c.featuredCount(in: .home, homeCountry: "RU", kind: .landmark) == 2)
         #expect(c.featuredCount(in: .home, homeCountry: "RU", kind: .national) == 1)
         #expect(c.activeCount(in: .home, homeCountry: "RU", kind: .national) == 1)
@@ -212,7 +212,7 @@ struct RussiaScopeTests {
         let c = try catalog()
         #expect(ids(c.places(in: .home, homeCountry: "KZ", kind: nil, query: "Caspian")) == ["caspian"])
         #expect(Set(ids(c.places(in: .home, homeCountry: "KZ", kind: nil, query: ""))) == ["kz", "caspian"])
-        #expect(ids(c.popular(in: .home, homeCountry: "KZ", kind: nil, limit: 10, excluding: [])) == ["caspian", "kz"])
+        #expect(ids(c.popular(in: .home, homeCountry: "KZ", kind: nil, limit: 10, excluding: [])) == ["kz", "caspian"])
         // A country that is not one of its own still does not show it.
         #expect(c.places(in: .home, homeCountry: "US", kind: nil, query: "Caspian").isEmpty)
     }
@@ -289,9 +289,9 @@ struct RussiaScopeTests {
         // A visited multi-country Russian place counts once.
         let k = Progress.summary(catalog: c, visits: [visit("caspian")], scope: .global, homeCountry: "US")
         #expect(k.kinds.first { $0.kind == .landmark }.map { [$0.visited, $0.total] } == [1, 5])
-        // A hidden place that is not featured is not part of the progress at all (extra visit), as everywhere else.
+        // A hidden place that is not featured counts once visited, on both sides (owner decision 2026-12-23): nothing is an extra visit.
         let nf = Progress.summary(catalog: c, visits: [visit("ruNF")], scope: .global, homeCountry: "US")
-        #expect(nf.visited == 0 && nf.extraVisited == 1 && nf.kinds.first { $0.kind == .landmark }?.total == 4)
+        #expect(nf.visited == 1 && nf.extraVisited == 0 && nf.kinds.first { $0.kind == .landmark } == KindProgress(kind: .landmark, visited: 1, total: 5))
         // Duplicate visits of the same place count once.
         let dup = Progress.summary(catalog: c, visits: [visit("ru"), visit("ru")], scope: .global, homeCountry: "US")
         #expect(dup.kinds.first { $0.kind == .landmark }.map { [$0.visited, $0.total] } == [1, 5])

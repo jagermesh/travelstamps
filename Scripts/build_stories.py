@@ -15,6 +15,10 @@ import sys
 import tempfile
 from urllib.parse import urlsplit
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog_io
+from pathlib import Path
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(ROOT, "Scripts", "stories.json")
 CATALOG = os.path.join(ROOT, "Roampass", "Resources", "catalog.json")
@@ -87,7 +91,7 @@ def validate(source, catalog):
 
 def main():
     source = json.load(open(SOURCE, encoding="utf-8")) if os.path.exists(SOURCE) else {"version": 1, "stories": {}}
-    catalog = json.load(open(CATALOG, encoding="utf-8"))
+    catalog = catalog_io.load_catalog()
     result, errors, warnings = validate(source, catalog)
     for w in warnings:
         print("warning:", w, file=sys.stderr)
@@ -97,13 +101,16 @@ def main():
             print("  -", e, file=sys.stderr)
         return 1
     data = (json.dumps(result, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
-    if not os.path.exists(OUT) or open(OUT, "rb").read() != data:
+    changed = False
+    if not os.path.exists(OUT) or Path(OUT).read_bytes() != data:
+        changed = True
         fd, tmp = tempfile.mkstemp(dir=os.path.dirname(OUT), prefix=".stories.", suffix=".tmp")
         with os.fdopen(fd, "wb") as f:
             f.write(data)
         os.replace(tmp, OUT)
     n = sum(len(v) for v in result["stories"].values())
     print(f"stories: {n} stories on {len(result['stories'])} places -> Roampass/Resources/stories.json")
+    catalog_io.refresh_after("stories.json", changed)
     return 0
 
 
