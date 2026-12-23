@@ -1,0 +1,119 @@
+{
+  "packet": "H02",
+  "places": [
+    {
+      "id": "wd:Q1348082",
+      "name": "KV5",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ancient Egyptian tomb"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1348082",
+      "region": "Luxor Governorate",
+      "verified_context": "KV5 — многоуровневая гробница сыновей Рамсеса II. План задокументирован археологами. В опубликованном перечне доступных гробниц за июль 2026 года KV5 нет. Возможность обычного осмотра внутренних залов или входа снаружи не подтверждена.",
+      "paths": [
+        "/rps",
+        "/rps_country/EG",
+        "/rps_country_interest/EG/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2616711",
+      "name": "Antikythera wreck",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Roman shipwreck dating from the 2nd quarter of the 1st century BC"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2616711",
+      "region": "Decentralized Administration of Attica",
+      "verified_context": "Объект — античное судно на морском дне у Антикитеры. Подтверждены подводные археологические исследования. Часть находок представлена в музее в Афинах. Обычный доступ к обломкам не подтверждён.",
+      "paths": [
+        "/rps",
+        "/rps_country/GR",
+        "/rps_country_interest/GR/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q46605456",
+      "name": "Veryovkina Cave",
+      "countries": [
+        {
+          "code": "GE",
+          "name": "Georgia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "natural cave in Georgia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q46605456",
+      "region": "Autonomous Republic of Abkhazia",
+      "verified_context": "Пещера Верёвкина — глубокая вертикальная система массива Арабика. Документированы многодневные спелеологические экспедиции. Общедоступный экскурсионный спуск и самостоятельная обзорная точка не установлены.",
+      "paths": [
+        "/rps",
+        "/rps_country/GE",
+        "/rps_country_interest/GE/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1668658",
+      "name": "Marahoué National Park",
+      "countries": [
+        {
+          "code": "CI",
+          "name": "Ivory Coast"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected areas of Côte d'Ivoire"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1668658",
+      "coordinates": [
+        7.1,
+        -6.025
+      ],
+      "verified_context": "Парк Маруэ находится на переходе от леса к саванне. Администрация упоминает наблюдательные точки. В публикациях описаны утрата лесного покрова и восстановительные работы. Доступность конкретных маршрутов и современная встречаемость животных не установлены.",
+      "paths": [
+        "/rps_country_interest/CI/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    }
+  ]
+}

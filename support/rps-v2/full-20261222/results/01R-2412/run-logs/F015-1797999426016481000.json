@@ -1,0 +1,556 @@
+{
+  "packet": "F015",
+  "places": [
+    {
+      "id": "wd:Q6920692",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q6920692",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует охраняемой территории Mount Evans Wilderness."
+        },
+        {
+          "ref": "S2",
+          "url": "https://en.wikipedia.org/wiki/Mount_Evans_Wilderness",
+          "publisher": "Wikipedia",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Координаты совпадают с округлением. Территория расположена в Колорадо, США, и управляется Лесной службой."
+        },
+        {
+          "ref": "S3",
+          "url": "https://trails.colorado.gov/routes/164725",
+          "publisher": "Colorado Trail Explorer",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждён пеший маршрут через западный гребень к вершине Mount Blue Sky."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.govinfo.gov/content/pkg/CRPT-118srpt189/html/CRPT-118srpt189.htm",
+          "publisher": "United States Senate",
+          "checked_at": "2026-12-22",
+          "valid_for": "2024",
+          "license": "internal_only",
+          "support": "Заповедная территория учреждена в 1980 году. Гора переименована в сентябре 2023 года. Для территории подготовлен отдельный законопроект."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.govinfo.gov/content/pkg/CCAL-118hcal-2024-12-19/html/CCAL-118hcal-2024-12-19-pt13.htm",
+          "publisher": "United States House of Representatives",
+          "checked_at": "2026-12-22",
+          "valid_for": "2024-12-19",
+          "license": "internal_only",
+          "support": "Законопроект о переименовании территории находился на стадии рассмотрения."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "uncertain",
+          "fact": "Охраняемая территория категории wilderness в Скалистых горах США. Самостоятельная причина визита подтверждена: высокогорный пеший маршрут через каменистый гребень к Mount Blue Sky. Автомобильный доступ к началу маршрута обычно сезонный, с конца мая до начала сентября.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": "Окончательный юридический статус переименования всей территории после 2024 года."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q732838",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q732838",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, координаты, тип горы вулканического происхождения и обе страны совпадают."
+        },
+        {
+          "ref": "S2",
+          "url": "https://ugandawildlife.org/wp-content/uploads/2024/05/MENP-2018-4-4.pdf",
+          "publisher": "Uganda Wildlife Authority",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены восхождения на Wagagai, маршруты по кальдере и горным растительным поясам. Маршрут Sasa занимает три-четыре дня."
+        },
+        {
+          "ref": "S3",
+          "url": "https://ke.chm-cbd.net/en/protected-areas/mount-elgon-national-park",
+          "publisher": "Kenya Clearing-House Mechanism",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены пешие маршруты и посещение пещер на кенийских склонах вулкана."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Трансграничный вулкан Кении и Уганды, соответствующий категории природных достопримечательностей. Причина визита — многодневное восхождение к вершине Wagagai, осмотр кальдеры и высокогорной растительности. Более короткие прогулки возможны на нижних склонах. Предпочтительные сухие периоды — июнь–август и декабрь–март.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7405930",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q7405930",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Координаты, ID и расположение в национальном лесу Тонто совпадают."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.recreation.gov/permits/249275",
+          "publisher": "Recreation.gov",
+          "checked_at": "2026-12-22",
+          "valid_for": "Ежегодно с 1 марта по 15 мая для разрешительного периода сплава",
+          "license": "internal_only",
+          "support": "Подтверждены сплав через охраняемый каньон, сложные пороги, разрешительный режим и отсутствие оборудованных пешеходных троп."
+        },
+        {
+          "ref": "S3",
+          "url": "https://wilderness.net/visit-wilderness/?ID=518",
+          "publisher": "Wilderness Connect",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены федеральный статус wilderness, расположение в Аризоне и сложность доступа внутрь территории."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Охраняемый пустынный каньон в Аризоне, США. Основная причина визита — специализированный многодневный сплав по порогам реки Солт среди отвесных скал и пустынной растительности. С 1 марта по 15 мая требуется разрешение. Возможны несложившиеся в оборудованную сеть пешие маршруты по боковым ущельям.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7679522",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q7679522",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждено соответствие ID парку Talimena State Park."
+        },
+        {
+          "ref": "S2",
+          "url": "https://en.wikipedia.org/wiki/Talimena_State_Park",
+          "publisher": "Wikipedia",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены координаты, штат Оклахома и статус парка штата."
+        },
+        {
+          "ref": "S3",
+          "url": "https://web2.travelok.com/state-parks/talimena-state-park",
+          "publisher": "Oklahoma Tourism and Recreation Department",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В самом парке имеются кемпинг, пикниковая зона и начало пеших маршрутов. Места для ночёвки бронируются."
+        },
+        {
+          "ref": "S4",
+          "url": "https://web2.travelok.com/state-parks/robbers-cave-state-park?page=1",
+          "publisher": "Oklahoma Tourism and Recreation Department",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Robbers Cave State Park располагает лесными участками, скалами и инфраструктурой для кемпинга."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "verified",
+          "fact": "Парк штата в Оклахоме, США. Подходит для кемпинга, пикников и начала пеших походов. Ночёвка требует бронирования. Сопоставимая альтернатива в Оклахоме — Robbers Cave State Park.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "verified",
+          "fact": "Региональное место отдыха и остановки перед поездкой по Talimena Scenic Drive. Весенняя и осенняя окраска лесов относится преимущественно к окружающим горам и протяжённой дороге. Собственные возможности парка включают кемпинг и пешие прогулки. Альтернатива — Robbers Cave State Park.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q817149",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q817149",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, координаты и принадлежность города Тунису совпадают."
+        },
+        {
+          "ref": "S2",
+          "url": "https://geotourisme-dahar.com/musees-circuits-geologiques/",
+          "publisher": "GeoTourisme Dahar",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В городе расположены геологические экспозиции под открытым небом и музей региональной палеонтологии. Упомянуты работы по расширению музея."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "verified",
+          "fact": "Региональный город южного Туниса. Собственная причина посещения — городские геологические экспозиции, сад горных пород и палеонтологическое наследие. Открытые экспозиции можно осматривать снаружи. Актуальный вход в музей требует уточнения. Окрестные ксуры представляют отдельные объекты.",
+          "refs": ["S1", "S2"],
+          "missing": "Текущий режим работы музея Mémoire de la Terre после расширения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1004302",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q1004302",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены ID, координаты и статус города в Литве."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.pakruojomuziejus.lt/informacija/sinagoga",
+          "publisher": "Pakruojo krašto muziejus",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Действует платное посещение городской синагоги по установленному расписанию."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.lostshtetl.com/jewishsites/pakruojis-wooden-synagogue-(pakruojis-district)",
+          "publisher": "Lost Shtetl Museum",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены историческая деревянная синагога начала XIX века, её восстановление в 2017 году и выставка о местной еврейской общине."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.pakruojomuziejus.lt/apie-mus/stogine",
+          "publisher": "Pakruojo krašto muziejus",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Городская пожарная часть 1928 года реконструирована и используется для выставок. Сохранилась оригинальная стена."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.visitjoniskis.lt/joniskis-synagogue-complex/",
+          "publisher": "Joniškis Tourism and Business Information Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В Йонишкисе доступны музейные экспозиции в двух исторических синагогах."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/LT",
+          "status": "verified",
+          "fact": "Малый город северной Литвы с деревянной синагогой и музейным пространством бывшей пожарной части. Возможен платный музейный визит. Сопоставимый город — Йонишкис с историческими синагогами.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Самостоятельный интерес города связан с сохранившейся деревянной еврейской культовой архитектурой и историей местной общины. Экспозиция доступна внутри восстановленной синагоги.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/LT/regionalCities",
+          "status": "verified",
+          "fact": "Региональный город представляет интерес для знакомства с историей литовских малых городов, еврейским наследием и бывшими общественными зданиями. Сопоставимая альтернатива — Йонишкис.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1101379",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q1101379",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, координаты, тип водопада и расположение у границы Намибии и Анголы совпадают."
+        },
+        {
+          "ref": "S2",
+          "url": "https://visitnamibia.com.na/explore/omusati-region/",
+          "publisher": "Namibia Tourism Board",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "При полном разливе высота водопада около 120 м, ширина около 700 м. Наибольший поток обычно наблюдается в апреле и мае."
+        },
+        {
+          "ref": "S3",
+          "url": "https://nbcnews.na/node/108826",
+          "publisher": "Namibian Broadcasting Corporation",
+          "checked_at": "2026-12-22",
+          "valid_for": "2025",
+          "license": "internal_only",
+          "support": "Посещение со стороны Намибии предполагает прохождение через пограничный пост Ruacana."
+        },
+        {
+          "ref": "S4",
+          "url": "https://visitnamibia.com.na/wp-content/uploads/2022/03/OMULUNGA_PALM_DIGITAL_BROCHURE_FINAL.pdf",
+          "publisher": "Namibia Tourism Board",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Описан доступ к парковке водопада после уведомления сотрудников пограничного поста."
+        },
+        {
+          "ref": "S5",
+          "url": "https://visitnamibia.com.na/explore/kunene-region/",
+          "publisher": "Namibia Tourism Board",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждён альтернативный водопад Epupa на реке Кунене."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/NA/waterfalls",
+          "status": "uncertain",
+          "fact": "Крупный водопад на пограничной реке Кунене. Причина визита — широкий каскад при высоком уровне воды, обычно в апреле–мае. Работа гидроэлектростанции существенно уменьшает поток в другие периоды. Подтверждён подъезд со стороны Намибии через пограничный пост. Сопоставимая альтернатива — Epupa Falls.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": "Действующие требования к документам иностранных туристов и режим доступа к смотровой точке со стороны Намибии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1106554",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q1106554",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты относятся к кафедральному собору Макао."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.wh.mo/en/site/detail/15",
+          "publisher": "Cultural Affairs Bureau of Macao",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Собор представлен на официальном сайте всемирного наследия Макао. Подтверждены историческое происхождение и архитектура фасада."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/1110",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Исторический центр Макао включён в Список всемирного наследия в 2005 году, страна — Китай."
+        },
+        {
+          "ref": "S4",
+          "url": "https://content.macaotourism.gov.mo/uploads/mgto_brochures/23b61cd6a056dc811fd685232ca4fcb476e64be4.pdf",
+          "publisher": "Macao Government Tourism Office",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены исторические витражи, скульптуры, интерьер после реконструкции 1937 года и часы посещения 07:30–20:00."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Кафедральный собор Макао, Китай, входит в состав объекта ЮНЕСКО «Исторический центр Макао». Тематический интерес представляет конкретное здание с историческим интерьером и португальскими религиозными традициями. Предусмотрен вход внутрь.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Самостоятельная причина визита — архитектура кафедрального собора, парные колокольни, витражи и неоклассический интерьер. История учреждения восходит к XVII веку, существующий интерьер связан с реконструкцией 1937 года.",
+          "refs": ["S1", "S2", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q132892973",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q132892973",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, координаты и название соответствуют воротам Mariscal в Авиле, Испания."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/348",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Городские стены и ворота включены в состав объекта всемирного наследия Авилы."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.elturistatranquil.com/muralla-romanica-de-avila/",
+          "publisher": "El turista tranquilo",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Конкретные ворота расположены на северном участке стены и представляют собой стрельчатую арку между обычными башнями."
+        },
+        {
+          "ref": "S4",
+          "url": "https://cadenaser.com/castillayleon/2024/11/07/la-avila-monumental-tendra-importantes-modificaciones-en-su-recorrido-ser-avila/",
+          "publisher": "Cadena SER",
+          "checked_at": "2026-12-22",
+          "valid_for": "2024-11-07",
+          "license": "internal_only",
+          "support": "Арка Mariscal фигурирует как проход на городском спортивном маршруте 2024 года."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.spain.info/es/lugares-interes/murallas-avila/",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждено наличие девяти городских ворот, включая более монументальные ворота Alcázar."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/unesco",
+          "status": "verified",
+          "fact": "Ворота являются элементом городской стены в составе объекта ЮНЕСКО Авилы. Причина осмотра — сравнительно простая средневековая стрельчатая арка и её положение в системе укреплений. Сопоставимая альтернатива — Puerta del Alcázar.",
+          "refs": ["S1", "S2", "S3", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/ES",
+          "status": "verified",
+          "fact": "Отдельные исторические ворота на северной стороне стены Авилы. Подтверждён наружный осмотр и использование арки как городского прохода. Сопоставимый объект в том же городе — Puerta del Alcázar.",
+          "refs": ["S1", "S3", "S4", "S5"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1410343",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q1410343",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, координаты, страна, категория национального парка и управляющая организация совпадают."
+        },
+        {
+          "ref": "S2",
+          "url": "https://parks.qld.gov.au/parks/orpheus-island/visiting-safely",
+          "publisher": "Queensland Government",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Доступ на остров возможен на частном или арендованном судне. Дневное посещение не требует разрешения, кемпинг требует бронирования."
+        },
+        {
+          "ref": "S3",
+          "url": "https://parks.qld.gov.au/parks/orpheus-island/things-to-do",
+          "publisher": "Queensland Government",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены места для кемпинга, прогулок, наблюдения за природой и отдельный охранный режим окружающей акватории."
+        },
+        {
+          "ref": "S4",
+          "url": "https://parks.qld.gov.au/parks/orpheus-island/journeys/yanks-jetty-walking-track",
+          "publisher": "Queensland Government",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "На территории парка имеется маршрут длиной 450 м через лес к смотровой точке, проходящий мимо остатков сооружений Второй мировой войны."
+        },
+        {
+          "ref": "S5",
+          "url": "https://parks.qld.gov.au/parks/magnetic-island/journeys/walking-trails-summary",
+          "publisher": "Queensland Government",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Magnetic Island National Park располагает сетью прибрежных и горных пешеходных маршрутов."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "verified",
+          "fact": "Островной национальный парк Квинсленда, Австралия. Подтверждены прогулки через тропический лес, смотровые площадки и кемпинг. Доступ морским транспортом, ночёвка по разрешению. Сопоставимая альтернатива — Magnetic Island National Park.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "verified",
+          "fact": "Причина посещения национального парка — островная природа, маршрут Yanks Jetty и удалённые места для кемпинга. Доступны самостоятельные дневные визиты. Окружающие коралловые рифы относятся также к отдельным морским охраняемым территориям. Более сухой сезон длится с мая по сентябрь.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    }
+  ]
+}

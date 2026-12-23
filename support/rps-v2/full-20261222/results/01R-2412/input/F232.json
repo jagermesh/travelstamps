@@ -1,0 +1,66 @@
+{
+  "packet": "F232",
+  "places": [
+    {
+      "id": "wd:Q926536",
+      "name": "Lion of Belfort",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "sculpture by Auguste Bartholdi in Belfort, France",
+        "heightMeters": 11.0,
+        "architect": "Mathilde"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q926536",
+      "coordinates": [
+        47.6367,
+        6.8647
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q943839",
+      "name": "Loch Rannoch",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Perth and Kinross, Scotland, UK, outflows to the River Tummel"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q943839",
+      "coordinates": [
+        56.6883,
+        -4.3039
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

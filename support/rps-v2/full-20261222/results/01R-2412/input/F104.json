@@ -1,0 +1,297 @@
+{
+  "packet": "F104",
+  "places": [
+    {
+      "id": "wd:Q6728863",
+      "name": "Maduru Oya National Park",
+      "countries": [
+        {
+          "code": "LK",
+          "name": "Sri Lanka"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Sri Lanka"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6728863",
+      "coordinates": [
+        7.5758,
+        81.1428
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q679075",
+      "name": "Musée d’Art et d’Histoire Genève",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Geneva, Switzerland",
+        "openedYear": 1910
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q679075",
+      "coordinates": [
+        46.1993,
+        6.1516
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q680596",
+      "name": "San Pedro de Macorís",
+      "countries": [
+        {
+          "code": "DO",
+          "name": "Dominican Republic"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in the Dominican Republic"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q680596",
+      "coordinates": [
+        18.4572,
+        -69.3061
+      ],
+      "paths": [
+        "/rps_country/DO",
+        "/rps_country_interest/DO/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6815902",
+      "name": "Memphis Zoo",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "non-profit organization in the US"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6815902",
+      "coordinates": [
+        35.15,
+        -89.9943
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q686835",
+      "name": "Staubbach Falls",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Switzerland",
+        "heightMeters": 297
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q686835",
+      "coordinates": [
+        46.5896,
+        7.9055
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q688324",
+      "name": "Parakou",
+      "countries": [
+        {
+          "code": "BJ",
+          "name": "Benin"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Benin"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q688324",
+      "coordinates": [
+        9.35,
+        2.6167
+      ],
+      "paths": [
+        "/rps_country_interest/BJ/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q694747",
+      "name": "Vienna Volksoper",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Living Daylights"
+      ],
+      "facts": {
+        "shortDescription": "building in Vienna, Austria",
+        "architect": "Alexander Graf, Franz von Krauss"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q694747",
+      "coordinates": [
+        48.2245,
+        16.3504
+      ],
+      "paths": [
+        "/rps_country_interest/AT/filmLocations",
+        "/rps_interest/filmLocations"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7423371",
+      "name": "Saratoga Spa State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State Park In Saratoga Springs,New York"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7423371",
+      "coordinates": [
+        43.0511,
+        -73.8039
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7514591",
+      "name": "Silent Lake Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park in Ontario, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7514591",
+      "coordinates": [
+        44.9208,
+        -78.0697
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7577608",
+      "name": "Spinney Mountain State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Park County, Colorado"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7577608",
+      "coordinates": [
+        39.0022,
+        -105.631
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

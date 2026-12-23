@@ -1,0 +1,243 @@
+{
+  "packet": "L098",
+  "places": [
+    {
+      "id": "wd:Q4861485",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Островное расположение, площадь и управляющая организация дают конкретные основания для сравнения парков штатов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q488346",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка описывает город, но состав и границы объекта ЮНЕСКО не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49473591",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна и тип парка согласованы, но отсутствуют сведения о площади, природных или исторических особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49508799",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Расположение американского парка у водохранилища и указанная высота дают основания для тематического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q499552",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Археологический характер объекта, его площадь и указанный год признания ЮНЕСКО дают основания для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5019346",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и год основания парка указаны, но отсутствуют сведения о его природных особенностях или масштабе."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5050280",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Расположение в США и год основания известны, но отсутствуют особенности парка, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5101060",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Указана группа пещер, но отсутствуют сведения об их масштабе, строении или других отличительных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5127206",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Обозначены тип и расположение парка, но отсутствуют конкретные характеристики, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5179707",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Провинциальный парк Канады соответствует тематике, а указанная площадь позволяет сравнивать масштаб парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5192895",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Известны тип объекта и управляющая служба, но отсутствуют сведения о природных особенностях, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q525077",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Тип охраняемой территории, площадь национального леса и управляющая служба дают основания для тематического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q533156",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Подтип обозначает сад, тогда как факты описывают здание в Италии. Характеристики сада и связь двух объектов не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5350933",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип парка подтверждается описанием, а указанная площадь позволяет сравнивать его масштаб с другими парками."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Площадь, год основания и происхождение названия известны, но отсутствуют конкретные особенности, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5539",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Озеро описано как конкретный природный объект с указанными площадью и высотой, позволяющими сравнивать природные достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5568180",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна и провинциальный тип парка согласованы, но отсутствуют сведения о площади и природных особенностях."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Провинциальный тип соответствует интересу, но конкретные характеристики парка для тематического сравнения отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5619315",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Расположение в США подтверждено, но особенности парка как самостоятельной цели поездки не описаны."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип парка соответствует интересу, но отсутствуют данные о его масштабе и природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5636425",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна, тип и год основания парка указаны, но отсутствуют сведения о природных или исторических особенностях территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5684534",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны природоохранная и образовательная направленность объекта, но отсутствуют конкретные характеристики, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5940996",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка согласован с интересом, а указанная площадь даёт конкретное основание для сравнения."
+        }
+      ]
+    }
+  ]
+}

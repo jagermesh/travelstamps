@@ -1,0 +1,285 @@
+{
+  "packet": "L059",
+  "places": [
+    {
+      "id": "wd:Q2037477",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип пляжей и страна согласованы, однако отсутствуют сведения об особенностях побережья."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2044535",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MT/historicSites",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.architect"],
+          "reason": "Год создания и сведения об архитекторах не раскрывают историческую значимость сооружения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q209676",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Триумфальная арка высотой 60 метров обладает конкретной монументальной характеристикой для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2115661",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Ботанический сад в Великобритании основан в 1621 году и управляется Оксфордским университетом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q220109",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CH/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип зоопарка согласован, страна указана в каталоге, площадь и год основания позволяют сравнивать масштаб и историю объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2301819",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип и географический контекст парка согласованы, однако отсутствуют сведения об аттракционах, тематике или масштабе."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2468912",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SI/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота характеризуют населённый пункт в Словении, однако его городская и региональная роль не раскрыта."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известна площадь населённого пункта, однако отсутствуют сведения о его городских функциях или региональной значимости."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2485027",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Расположение и площадь островка известны, однако отсутствуют характеристики самого острова, обосновывающие самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q260911",
+      "findings": [
+        {
+          "path": "/rps_country/PE",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Город в Перу имеет конкретную региональную функцию столицы региона Ламбаеке и установленный год основания."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Статус столицы региона даёт конкретное основание для сравнения региональных городов."
+        },
+        {
+          "path": "/rps_country_interest/PE/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Принадлежность к Перу и административная функция столицы региона согласованы с выбранной категорией."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2700765",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Национальный парк в Австралии имеет указанную площадь, характеризующую масштаб самостоятельного природного объекта."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Тип национального парка подтверждается описанием, площадь и управляющая организация дают конкретные сравнительные характеристики."
+        },
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Страна и категория парка согласованы, площадь и год создания позволяют сравнивать австралийские национальные парки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q27157",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание подтверждает городской характер населённого пункта, однако отсутствуют сведения о его региональной роли или особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q273462",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RU/airports",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Международный аэропорт обслуживает Москву, а площадь и год открытия дают конкретные основания для сравнения аэропортов России."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q28041086",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Каталог указывает ОАЭ, описание устанавливает семейную направленность тематического парка, дополненную годом открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2828302",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Тип охраняемой территории, дата создания и происхождение названия не раскрывают природные или рекреационные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2899707",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GE/museums",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип музея и страна согласованы, открытие в 1852 году даёт основание для исторического сравнения музеев."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q292647",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание относится к островам, каталог обозначает природный резерват. Совпадение границ островной территории и резервата не установлено."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q29641822",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип парка штата согласован, однако отсутствуют сведения о площади, природных особенностях или рекреационной специализации."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна и категория парка согласованы, однако отсутствуют конкретные характеристики для сравнения парков США."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2990535",
+      "findings": [
+        {
+          "path": "/rps_country/UA",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Страна указана каталогом, описание идентифицирует водопад, высота 98 метров характеризует самостоятельный природный объект."
+        },
+        {
+          "path": "/rps_country_interest/UA/waterfalls",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Каталог задаёт страну сравнения, тип водопада согласован, высота служит конкретным сравнительным признаком."
+        },
+        {
+          "path": "/rps_country_interest/UA/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "В рамках страны, указанной каталогом, высота водопада даёт конкретное основание для сравнения природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3077988",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна и тип парка штата согласованы, площадь и год создания дают конкретные основания для сравнения."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает тип парка штата, площадь и год создания характеризуют его масштаб и историю."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q308807",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Описание относится к горному массиву, каталог обозначает археологический объект. Связь границ массива с территорией включения в ЮНЕСКО не установлена."
+        },
+        {
+          "path": "/rps_country/LY",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Страна согласована, однако не установлено, относится ли указанная характеристика ЮНЕСКО ко всему горному массиву или отдельному археологическому объекту."
+        }
+      ]
+    }
+  ]
+}

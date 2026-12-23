@@ -1,0 +1,319 @@
+{
+  "packet": "F065",
+  "places": [
+    {
+      "id": "wd:Q215661",
+      "name": "Gabès",
+      "countries": [
+        {
+          "code": "TN",
+          "name": "Tunisia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Tunisian town"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q215661",
+      "coordinates": [
+        33.8814,
+        10.0983
+      ],
+      "paths": [
+        "/rps_country/TN",
+        "/rps",
+        "/rps_country_interest/TN/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q220221",
+      "name": "Stazione Zoologica Anton Dohrn",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "research institute in Naples, Italy",
+        "namedAfter": "Anton Dohrn"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q220221",
+      "coordinates": [
+        40.8327,
+        14.2358
+      ],
+      "paths": [
+        "/rps_country/IT",
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2305375",
+      "name": "Bell Rock Lighthouse",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "groups": [
+        "landmarks",
+        "lighthouses"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lighthouse off the coast of Angus, Scotland, UK",
+        "heightMeters": 36.0,
+        "architect": "Robert Stevenson",
+        "managedBy": "Northern Lighthouse Board"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2305375",
+      "coordinates": [
+        56.4329,
+        -2.3881
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q2350498",
+      "name": "Ocean Beach",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach that runs adjacent to Golden Gate Park in San Francisco"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2350498",
+      "coordinates": [
+        37.7661,
+        -122.5107
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2449490",
+      "name": "SeaWorld Orlando",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "theme park and marine zoological park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2449490",
+      "coordinates": [
+        28.4108,
+        -81.4625
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2598142",
+      "name": "The Mariners' Museum",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum",
+        "openedYear": 1932
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2598142",
+      "coordinates": [
+        37.055,
+        -76.4878
+      ],
+      "paths": [
+        "/rps_interest/museums",
+        "/rps_country_interest/US/museums",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2740892",
+      "name": "Jacques Marchais Museum of Tibetan Art",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "NY location listed on National Register of Historic Places"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2740892",
+      "coordinates": [
+        40.5763,
+        -74.1383
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q29894",
+      "name": "Orava Castle",
+      "countries": [
+        {
+          "code": "SK",
+          "name": "Slovakia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Nosferatu"
+      ],
+      "facts": {
+        "shortDescription": "castle in Slovakia",
+        "architecturalStyle": "Romanesque architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q29894",
+      "coordinates": [
+        49.2617,
+        19.3581
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2993079",
+      "name": "Santimamiñe kobazuloa",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cave in Vizkay with prehistoric paintures in Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2993079",
+      "coordinates": [
+        43.3467,
+        -2.6367
+      ],
+      "paths": [
+        "/rps_country/ES",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q30963",
+      "name": "Kingston",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of Norfolk Island, Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q30963",
+      "coordinates": [
+        -29.05,
+        167.9667
+      ],
+      "paths": [
+        "/rps_country/AU",
+        "/rps_country_interest/AU/regionalCities"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "packet": "F034",
+  "places": [
+    {
+      "id": "wd:Q5314133",
+      "name": "Dunbar Cave State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Tennessee, United States",
+        "namedAfter": "Dunbar Cave"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5314133",
+      "coordinates": [
+        36.5503,
+        -87.3059
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q5395494",
+      "name": "Erratic Rock State Natural Site",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park near Salem, Oregon, United States",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5395494",
+      "coordinates": [
+        45.1401,
+        -123.293
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q636088",
+      "name": "Museum of Ethnography",
+      "countries": [
+        {
+          "code": "HU",
+          "name": "Hungary"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national ethnographic museum in Budapest, Hungary",
+        "openedYear": 1973
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q636088",
+      "coordinates": [
+        47.5116,
+        19.0809
+      ],
+      "paths": [
+        "/rps_country_interest/HU/landmarks"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q68986",
+      "name": "St. Moritz",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "resort town in the Engadine valley in Switzerland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q68986",
+      "coordinates": [
+        46.4972,
+        9.8378
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country_interest/CH/landmarks",
+        "/rps_country/CH"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q51684",
+      "name": "Gilbert",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Maricopa County, Arizona, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q51684",
+      "coordinates": [
+        33.35,
+        -111.7892
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/US/regionalCities",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q827202",
+      "name": "Lake Karachay",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "former lake in the southern Ural mountains in Russia, used as a disposal site for high-radioactive waste"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q827202",
+      "coordinates": [
+        55.6772,
+        60.7994
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country/RU",
+        "/rps_country_interest/RU/landmarks"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1060785",
+      "name": "HMS Hampshire",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "1903 Devonshire-class armored cruiser",
+        "managedBy": "Royal Navy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1060785",
+      "coordinates": [
+        59.1171,
+        -3.3959
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB",
+        "/rps_country_interest/GB/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1089516",
+      "name": "Mária Valéria Bridge",
+      "countries": [
+        {
+          "code": "HU",
+          "name": "Hungary"
+        },
+        {
+          "code": "SK",
+          "name": "Slovakia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bridge across the Danube",
+        "heightMeters": 14.0,
+        "architect": "János Feketeházy",
+        "lengthMeters": 518,
+        "namedAfter": "Archduchess Marie Valerie of Austria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1089516",
+      "coordinates": [
+        47.7953,
+        18.7303
+      ],
+      "paths": [
+        "/rps_country_interest/HU/landmarks",
+        "/rps_country_interest/SK/landmarks",
+        "/rps_country/HU",
+        "/rps_interest/landmarks",
+        "/rps_country/SK"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1311736",
+      "name": "Barabar Caves",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "rock-cut caves in Bihar, India"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1311736",
+      "coordinates": [
+        25.005,
+        85.063
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/IN/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q157055",
+      "name": "Cherkasy",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Ukraine"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q157055",
+      "coordinates": [
+        49.4444,
+        32.0597
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/UA/regionalCities",
+        "/rps_country/UA"
+      ],
+      "checks": []
+    }
+  ]
+}

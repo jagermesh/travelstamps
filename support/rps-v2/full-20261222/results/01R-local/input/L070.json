@@ -1,0 +1,495 @@
+{
+  "packet": "L070",
+  "places": [
+    {
+      "id": "wd:Q6078968",
+      "name": "Rodiles Beach",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        43.5325,
+        -5.3824
+      ],
+      "facts": {
+        "shortDescription": "beach in Villaviciosa, Asturias, Spain"
+      },
+      "paths": [
+        "/rps_country_interest/ES/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q610514",
+      "name": "Ferlach",
+      "countries": [
+        "AT"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        46.5269,
+        14.3019
+      ],
+      "facts": {
+        "shortDescription": "municipality in Klagenfurt-Land District, Carinthia, Austria",
+        "areaSquareKm": 117.2,
+        "elevationMeters": 466.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q631104",
+      "name": "Arc de Triomphe du Carrousel",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        48.8617,
+        2.3328
+      ],
+      "facts": {
+        "shortDescription": "triumphal arch in Paris",
+        "inceptionYear": 1808,
+        "elevationMeters": 38.9,
+        "namedAfter": "Grand Carrousel",
+        "architect": "Pierre-François-Léonard Fontaine",
+        "architecturalStyle": "Neoclassicism"
+      },
+      "paths": [
+        "/rps_country/FR"
+      ]
+    },
+    {
+      "id": "wd:Q631152",
+      "name": "Colonia",
+      "countries": [
+        "FM"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        9.5167,
+        138.1333
+      ],
+      "facts": {
+        "shortDescription": "urban area in Yap, Federated States of Micronesia"
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country/FM"
+      ]
+    },
+    {
+      "id": "wd:Q6454",
+      "name": "Calais",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        50.9475,
+        1.8556
+      ],
+      "facts": {
+        "shortDescription": "commune in Pas-de-Calais, France",
+        "areaSquareKm": 33.5,
+        "elevationMeters": 3.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q648655",
+      "name": "Lenin",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        68.9747,
+        33.0589
+      ],
+      "facts": {
+        "shortDescription": "Soviet nuclear-powered icebreaker",
+        "inceptionYear": 1957,
+        "openedYear": 1957,
+        "namedAfter": "Vladimir Lenin",
+        "heightMeters": 16.1
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q65117977",
+      "name": "Thomson Nature Park",
+      "countries": [
+        "SG"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        1.3865,
+        103.8211
+      ],
+      "facts": {
+        "shortDescription": "nature park in Singapore",
+        "inceptionYear": 2019,
+        "areaSquareKm": 0.5,
+        "managedBy": "National Parks Board"
+      },
+      "paths": [
+        "/rps_country_interest/SG/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q65118617",
+      "name": "Tr'ondëk-Klondike",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "cultural_landscape",
+      "coordinates": [
+        64.0,
+        -139.0
+      ],
+      "facts": {
+        "shortDescription": "World Heritage Site in Canada",
+        "unescoYear": 2023
+      },
+      "paths": [
+        "/rps_country_interest/CA/unesco",
+        "/rps_country/CA"
+      ]
+    },
+    {
+      "id": "wd:Q654866",
+      "name": "Saint Peter Church, Capernaum",
+      "countries": [
+        "IL"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        32.8806,
+        35.5754
+      ],
+      "facts": {
+        "shortDescription": "church",
+        "inceptionYear": 1990,
+        "namedAfter": "Saint Peter"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q66057620",
+      "name": "Migratory Bird Sanctuaries along the Coast of Yellow Sea-Bohai Gulf of China (Phase I)",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        32.9319,
+        121.0168
+      ],
+      "facts": {
+        "shortDescription": "world heritage site in China",
+        "areaSquareKm": 1886.4,
+        "unescoYear": 2019
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q6671269",
+      "name": "Lone Elk County Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "coordinates": [
+        38.5325,
+        -90.5414
+      ],
+      "facts": {
+        "shortDescription": "park in Western St. Louis county, Missouri"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q674801",
+      "name": "Schilthorn",
+      "countries": [
+        "CH"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        46.5572,
+        7.8353
+      ],
+      "facts": {
+        "shortDescription": "mountain",
+        "elevationMeters": 2970.0
+      },
+      "paths": [
+        "/rps_interest/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q677658",
+      "name": "Lubyanka",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        55.7592,
+        37.6272
+      ],
+      "facts": {
+        "shortDescription": "Moscow Metro station",
+        "inceptionYear": 1935,
+        "openedYear": 1935,
+        "namedAfter": "Lubyanka Square",
+        "architect": "Nikolai Ladovsky, Daniil Fridman"
+      },
+      "paths": [
+        "/rps_country/RU"
+      ]
+    },
+    {
+      "id": "wd:Q679169",
+      "name": "Comayagua",
+      "countries": [
+        "HN"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        14.4528,
+        -87.6379
+      ],
+      "facts": {
+        "shortDescription": "city in Honduras",
+        "inceptionYear": 1537,
+        "areaSquareKm": 834.2,
+        "elevationMeters": 594.0
+      },
+      "paths": [
+        "/rps_country/HN"
+      ]
+    },
+    {
+      "id": "wd:Q679345",
+      "name": "Chubu Centrair International Airport",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        34.8583,
+        136.8053
+      ],
+      "facts": {
+        "shortDescription": "airport on an artificial island in Ise Bay, Japan",
+        "inceptionYear": 2005,
+        "elevationMeters": 4.6,
+        "openedYear": 2005,
+        "managedBy": "Central Japan International Airport Company",
+        "namedAfter": "Chūbu region"
+      },
+      "paths": [
+        "/rps_country/JP"
+      ]
+    },
+    {
+      "id": "wd:Q685476",
+      "name": "Fagus Factory",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "industrial_heritage",
+      "coordinates": [
+        51.9837,
+        9.8126
+      ],
+      "facts": {
+        "shortDescription": "factory in Alfeld, Germany",
+        "inceptionYear": 1911,
+        "unescoYear": 2011
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q709319",
+      "name": "Bathinda",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        30.2133,
+        74.9519
+      ],
+      "facts": {
+        "shortDescription": "headquarter and city in Bathinda District, Punjab, India",
+        "elevationMeters": 210.0
+      },
+      "paths": [
+        "/rps_country/IN",
+        "/rps_country_interest/IN/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q733710",
+      "name": "Mount Aso",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        32.885,
+        131.1042
+      ],
+      "facts": {
+        "shortDescription": "volcano in Kumamoto Prefecture, Japan"
+      },
+      "paths": [
+        "/rps_country_interest/JP/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q735025",
+      "name": "Cabo Frio",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -22.8789,
+        -42.0189
+      ],
+      "facts": {
+        "shortDescription": "municipality of Rio de Janeiro state, Brazil",
+        "inceptionYear": 1615,
+        "areaSquareKm": 400.7,
+        "elevationMeters": 4.0
+      },
+      "paths": [
+        "/rps_country_interest/BR/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q7397704",
+      "name": "Saddle Mountain State Natural Area",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        45.9662,
+        -123.686
+      ],
+      "facts": {
+        "shortDescription": "state natural area in the Coast Range of Oregon, USA",
+        "inceptionYear": 1928,
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "paths": [
+        "/rps_country/US"
+      ]
+    }
+  ]
+}

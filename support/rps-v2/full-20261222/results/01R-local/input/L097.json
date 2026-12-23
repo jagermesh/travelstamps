@@ -1,0 +1,503 @@
+{
+  "packet": "L097",
+  "places": [
+    {
+      "id": "wd:Q3545006",
+      "name": "USS Cairo",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "coordinates": [
+        32.3758,
+        -90.8667
+      ],
+      "facts": {
+        "shortDescription": "1861 City-class ironclad",
+        "managedBy": "United States Navy"
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q3575761",
+      "name": "Archaeological Area and the Patriarchal Basilica of Aquileia",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        45.7683,
+        13.3675
+      ],
+      "facts": {
+        "shortDescription": "World Heritage site in Italy",
+        "unescoYear": 1998
+      },
+      "paths": [
+        "/rps_country_interest/IT/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q3622012",
+      "name": "Area marina protetta Penisola del Sinis - Isola Mal di Ventre",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "coordinates": [
+        39.89,
+        8.3939
+      ],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP0951)",
+        "inceptionYear": 1997,
+        "areaSquareKm": 256.7
+      },
+      "paths": [
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q370992",
+      "name": "Small Prespa lake",
+      "countries": [
+        "AL",
+        "GR"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        40.7661,
+        21.1
+      ],
+      "facts": {
+        "shortDescription": "lake in Greece and Albania",
+        "inceptionYear": 2000,
+        "areaSquareKm": 46.8,
+        "elevationMeters": 853.0
+      },
+      "paths": [
+        "/rps_country/GR",
+        "/rps_country_interest/GR/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q37831",
+      "name": "Āniwaniwa Falls",
+      "countries": [
+        "NZ"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -38.744,
+        177.161
+      ],
+      "facts": {
+        "shortDescription": "New Zealand waterfall in Wairoa District",
+        "elevationMeters": 600.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q38024",
+      "name": "Chute Sainte-Anne",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        47.0744,
+        -70.8767
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Saint-Joachim, Quebec, Canada",
+        "heightMeters": 74.0
+      },
+      "paths": [
+        "/rps_country_interest/CA/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q38536",
+      "name": "Florence Falls",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -13.0992,
+        130.783
+      ],
+      "facts": {
+        "shortDescription": "waterfall within Litchfield National Park, Northern Territory, Australia",
+        "elevationMeters": 64.0
+      },
+      "paths": [
+        "/rps_country_interest/AU/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q3867986",
+      "name": "Murano Glass Museum",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        45.4565,
+        12.3568
+      ],
+      "facts": {
+        "shortDescription": "museum on the history of glass located on the island of Murano, Italy",
+        "inceptionYear": 1861,
+        "openedYear": 1861
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q389241",
+      "name": "Bologna Guglielmo Marconi Airport",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        44.5354,
+        11.2887
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Bologna, Italy",
+        "elevationMeters": 38.0,
+        "openedYear": 1931,
+        "managedBy": "Aeroporto Guglielmo Marconi di Bologna (company)",
+        "namedAfter": "Guglielmo Marconi, Bologna"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/IT"
+      ]
+    },
+    {
+      "id": "wd:Q39984",
+      "name": "Cannes",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        43.5525,
+        7.0214
+      ],
+      "facts": {
+        "shortDescription": "French commune and city in Alpes-Maritimes, Provence-Alpes-Côte d'Azur",
+        "areaSquareKm": 19.6,
+        "elevationMeters": 44.0
+      },
+      "paths": [
+        "/rps_country_interest/FR/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q41963",
+      "name": "Sri Jayawardenepura Kotte",
+      "countries": [
+        "LK"
+      ],
+      "groups": [
+        "capitals"
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "coordinates": [
+        6.9,
+        79.9164
+      ],
+      "facts": {
+        "shortDescription": "administrative capital of Sri Lanka",
+        "areaSquareKm": 17.0,
+        "elevationMeters": 27.0
+      },
+      "paths": [
+        "/rps_country_interest/LK/capitals"
+      ]
+    },
+    {
+      "id": "wd:Q42057",
+      "name": "Geoje",
+      "countries": [
+        "KR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        34.8503,
+        128.5886
+      ],
+      "facts": {
+        "shortDescription": "city in Gyeongsangnam-do, South Korea",
+        "areaSquareKm": 401.6
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q43018",
+      "name": "Temple of Ephesian Artemis",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "historicSites",
+        "sacredPlaces"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        37.9497,
+        27.3639
+      ],
+      "facts": {
+        "shortDescription": "temple in Ephesus, one of the Seven Wonders of the Ancient World",
+        "inceptionYear": -323,
+        "areaSquareKm": 0.4582,
+        "architect": "Chersiphron, Paeonius of Ephesus"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q4532395",
+      "name": "Erebuni Reserve",
+      "countries": [
+        "AM"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        40.09,
+        44.38
+      ],
+      "facts": {
+        "shortDescription": "Protected area in Armenia",
+        "inceptionYear": 1981,
+        "areaSquareKm": 1.2,
+        "elevationMeters": 1375.0
+      },
+      "paths": [
+        "/rps_country_interest/AM/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q46033",
+      "name": "Frankfurt Airport",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        50.0333,
+        8.5705
+      ],
+      "facts": {
+        "shortDescription": "biggest airport of Germany, located in Frankfurt, Hesse",
+        "elevationMeters": 110.6,
+        "openedYear": 1936,
+        "managedBy": "Fraport",
+        "namedAfter": "Frankfurt"
+      },
+      "paths": [
+        "/rps_country/DE",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q466562",
+      "name": "Parc naturel de l'Our / Naturpark Our",
+      "countries": [
+        "LU"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        49.9934,
+        6.1003
+      ],
+      "facts": {
+        "shortDescription": "protected area",
+        "inceptionYear": 1965,
+        "areaSquareKm": 453.9
+      },
+      "paths": [
+        "/rps_country/LU"
+      ]
+    },
+    {
+      "id": "wd:Q4731236",
+      "name": "Allegany State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        42.115,
+        -78.72
+      ],
+      "facts": {
+        "shortDescription": "state park in New York, United States",
+        "inceptionYear": 1921,
+        "managedBy": "New York State Office of Parks, Recreation and Historic Preservation"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q4744643",
+      "name": "Cayambe Coca National Park",
+      "countries": [
+        "EC"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        0.05,
+        -77.8
+      ],
+      "facts": {
+        "shortDescription": "nature reserve in Ecuador located along the Equator about 38 km (24 mi) from Quito",
+        "inceptionYear": 1970,
+        "areaSquareKm": 4031.0,
+        "elevationMeters": 3195.0,
+        "namedAfter": "Cayambe, Coca River"
+      },
+      "paths": [
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q4746825",
+      "name": "Amistad National Recreation Area",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "coordinates": [
+        29.4367,
+        -101.05
+      ],
+      "facts": {
+        "shortDescription": "protected area in Val Verde County, Texas",
+        "inceptionYear": 1965,
+        "areaSquareKm": 236.7,
+        "elevationMeters": 349.0,
+        "managedBy": "National Park Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q4750910",
+      "name": "Anaho Island National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        39.9542,
+        -119.508
+      ],
+      "facts": {
+        "shortDescription": "national Wildlife Refuge in Nevada",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ]
+    }
+  ]
+}

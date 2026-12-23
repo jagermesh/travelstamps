@@ -1,0 +1,509 @@
+{
+  "packet": "L043",
+  "places": [
+    {
+      "id": "wd:Q3575594",
+      "name": "Zion Wilderness",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "coordinates": [
+        37.3333,
+        -113.05
+      ],
+      "facts": {
+        "shortDescription": "wilderness area in Zion National Park in Washington County, Utah, United States",
+        "inceptionYear": 2009,
+        "areaSquareKm": 503.5
+      },
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q3643226",
+      "name": "Chott Ech Chergui",
+      "countries": [
+        "DZ"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        34.35,
+        0.5
+      ],
+      "facts": {
+        "shortDescription": "large endorheic salt lake in Saïda Province",
+        "areaSquareKm": 2000.0,
+        "elevationMeters": 987.0
+      },
+      "paths": [
+        "/rps_country_interest/DZ/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q3703",
+      "name": "Bamako",
+      "countries": [
+        "ML"
+      ],
+      "groups": [
+        "capitals"
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "coordinates": [
+        12.6458,
+        -7.9922
+      ],
+      "facts": {
+        "shortDescription": "capital of Mali",
+        "areaSquareKm": 245.0,
+        "elevationMeters": 350.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3738170",
+      "name": "Ramat Gan National Park",
+      "countries": [
+        "IL"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        32.0492,
+        34.8258
+      ],
+      "facts": {
+        "shortDescription": "large urban park in Tel Aviv District, Israel",
+        "inceptionYear": 1953
+      },
+      "paths": [
+        "/rps_country_interest/IL/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q37689",
+      "name": "Lewis Falls",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        44.2674,
+        -110.6357
+      ],
+      "facts": {
+        "shortDescription": "waterfall located on the Lewis River in Yellowstone National Park, Wyoming, United States"
+      },
+      "paths": [
+        "/rps_country_interest/US/waterfalls",
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q38303",
+      "name": "Kuntala Waterfall",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        19.1333,
+        78.0667
+      ],
+      "facts": {
+        "shortDescription": "waterfall",
+        "heightMeters": 44.8
+      },
+      "paths": [
+        "/rps_interest/waterfalls"
+      ]
+    },
+    {
+      "id": "wd:Q3838",
+      "name": "Kinshasa",
+      "countries": [
+        "CD"
+      ],
+      "groups": [
+        "capitals",
+        "cities"
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "coordinates": [
+        -4.3219,
+        15.3119
+      ],
+      "facts": {
+        "shortDescription": "capital and the largest city of the Democratic Republic of the Congo having the status of a province",
+        "inceptionYear": 1881,
+        "areaSquareKm": 9965.0,
+        "elevationMeters": 240.0,
+        "namedAfter": "Leopold II of Belgium"
+      },
+      "paths": [
+        "/rps_country/CD",
+        "/rps_country_interest/CD/cities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3895400",
+      "name": "Parco Geominerario della Sardegna",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        39.3128,
+        8.5269
+      ],
+      "facts": {
+        "shortDescription": "geopark of UNESCO in Carbonia, Italy",
+        "inceptionYear": 2001,
+        "areaSquareKm": 3800.0
+      },
+      "paths": [
+        "/rps_country_interest/IT/stateAndRegionalParks",
+        "/rps_country/IT"
+      ]
+    },
+    {
+      "id": "wd:Q40758",
+      "name": "Mount Damavand",
+      "countries": [
+        "IR"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        35.9553,
+        52.1092
+      ],
+      "facts": {
+        "shortDescription": "potentially active stratovolcano, the highest peak in Iran",
+        "areaSquareKm": 11.9,
+        "elevationMeters": 5619.0,
+        "prominenceMeters": 4667
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q4133141",
+      "name": "Sable Island National Park Reserve",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        43.9353,
+        -59.8581
+      ],
+      "facts": {
+        "shortDescription": "national park in Nova Scotia, Canada",
+        "inceptionYear": 2013,
+        "areaSquareKm": 29.8,
+        "managedBy": "Parks Canada",
+        "namedAfter": "Sable Island"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q42142",
+      "name": "Jeju",
+      "countries": [
+        "KR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        33.5097,
+        126.5219
+      ],
+      "facts": {
+        "shortDescription": "city in South Korea",
+        "areaSquareKm": 977.8
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/KR",
+        "/rps_country_interest/KR/regionalCities",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q45523",
+      "name": "Brisbane Airport",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        -27.3833,
+        153.1183
+      ],
+      "facts": {
+        "shortDescription": "international airport in Brisbane, Australia",
+        "inceptionYear": 1988,
+        "elevationMeters": 4.0,
+        "openedYear": 1928,
+        "namedAfter": "Brisbane"
+      },
+      "paths": [
+        "/rps_country_interest/AU/airports"
+      ]
+    },
+    {
+      "id": "wd:Q462218",
+      "name": "Governador Valadares",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -18.8508,
+        -41.9489
+      ],
+      "facts": {
+        "shortDescription": "municipality in the state of Minas Gerais, Brazil",
+        "inceptionYear": 1818,
+        "areaSquareKm": 2342.3,
+        "elevationMeters": 170.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/BR/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q465022",
+      "name": "Enugu",
+      "countries": [
+        "NG"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        6.4403,
+        7.4942
+      ],
+      "facts": {
+        "shortDescription": "city in Nigeria",
+        "inceptionYear": 1909,
+        "areaSquareKm": 557.0,
+        "elevationMeters": 247.0
+      },
+      "paths": [
+        "/rps_country_interest/NG/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q46650",
+      "name": "Macquarie Island",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        -54.63,
+        158.86
+      ],
+      "facts": {
+        "shortDescription": "sub-Antarctic island of Australia",
+        "areaSquareKm": 128.0,
+        "elevationMeters": 260.0,
+        "namedAfter": "Lachlan Macquarie",
+        "unescoYear": 1997,
+        "highestPoint": "Mount Hamilton"
+      },
+      "paths": [
+        "/rps_country/AU",
+        "/rps_country_interest/AU/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q4841007",
+      "name": "Badlands Wilderness",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "coordinates": [
+        43.8356,
+        -102.351
+      ],
+      "facts": {
+        "inceptionYear": 1976,
+        "areaSquareKm": 259.6,
+        "managedBy": "National Park Service"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q4898101",
+      "name": "Bethpage State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        40.7525,
+        -73.4675
+      ],
+      "facts": {
+        "shortDescription": "state park in Bethpage, New York",
+        "inceptionYear": 1934,
+        "managedBy": "New York State Office of Parks, Recreation and Historic Preservation"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q49550396",
+      "name": "Ringing Rocks County Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "coordinates": [
+        40.5614,
+        -75.1267
+      ],
+      "facts": {
+        "shortDescription": "county park in Bucks County, Pennsylvania"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q5149398",
+      "name": "Colt Creek State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        28.3033,
+        -82.0558
+      ],
+      "facts": {
+        "shortDescription": "State park in Florida, United States"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q5194321",
+      "name": "Cunningham Falls State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        39.5992,
+        -77.4508
+      ],
+      "facts": {
+        "shortDescription": "state park in Maryland, United States",
+        "inceptionYear": 1954,
+        "areaSquareKm": 24.6
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    }
+  ]
+}

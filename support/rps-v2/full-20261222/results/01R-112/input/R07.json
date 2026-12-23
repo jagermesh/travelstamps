@@ -1,0 +1,234 @@
+{
+  "packet": "R07",
+  "places": [
+    {
+      "id": "wd:Q204821",
+      "name": "Île Saint-Paul",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "island in the southern Indian Ocean"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q204821",
+      "region": "Saint Paul and Amsterdam",
+      "verified_context": "TAAF выделяет Сен-Поль и Амстердам как острова с регулируемым доступом. ID относится к острову Сен-Поль, отдельная вершина не задана.",
+      "paths": [
+        "/rps",
+        "/rps_country/FR",
+        "/rps_country_interest/FR/landmarks",
+        "/rps_country_interest/FR/mountains",
+        "/rps_interest/landmarks",
+        "/rps_interest/mountains"
+      ]
+    },
+    {
+      "id": "wd:Q3885480",
+      "name": "Ordino",
+      "countries": [
+        {
+          "code": "AD",
+          "name": "Andorra"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {},
+      "region": "Ordino",
+      "coordinates": [
+        42.555,
+        1.5331
+      ],
+      "verified_context": "Дом-музей Арень-Пландолит находится в центре Ордино и представляет сохранившуюся историческую усадьбу.",
+      "paths": [
+        "/rps",
+        "/rps_country/AD",
+        "/rps_country_interest/AD/regionalCities",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1048704",
+      "name": "Mactan–Cebu International Airport",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport located on Mactan Island, Philippines"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1048704",
+      "region": "Central Visayas",
+      "verified_context": "В архитектурном описании второго терминала Мактан-Себу выделена волнообразная деревянная крыша, связанная с образом моря.",
+      "paths": [
+        "/rps_country_interest/PH/airports",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q387771",
+      "name": "Lechuguilla Cave",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cave in Eddy County, New Mexico, U.S."
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q387771",
+      "region": "New Mexico",
+      "verified_context": "Служба национальных парков США описывает Лечугилью как объект ограниченных исследований и спелеологических работ.",
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q3364014",
+      "name": "Upper Sioux Agency State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Minnesota, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364014",
+      "region": "Minnesota",
+      "verified_context": "Миннесота объявила о постоянном закрытии Upper Sioux Agency в качестве парка штата после передачи территории.",
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q6036112",
+      "name": "Innoko Wilderness",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "wilderness area in Alaska, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6036112",
+      "region": "Alaska",
+      "verified_context": "Innoko Wilderness занимает часть более крупного резервата Innoko. Служба охраны природы описывает бездорожье и водный либо воздушный доступ.",
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q81788",
+      "name": "Giza",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Egypt"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q81788",
+      "region": "Giza Governorate",
+      "verified_context": "ID относится к городу Гизе. В том же каталоге отдельно представлены комплекс пирамид Q12508 и Великая пирамида Q37200. Египетское ведомство выделяет плато как археологическую цель.",
+      "paths": [
+        "/rps",
+        "/rps_country/EG",
+        "/rps_country_interest/EG/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q53890063",
+      "name": "Veliki slap",
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Croatia",
+        "heightMeters": 78.0
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q53890063",
+      "region": "Adriatic Croatia",
+      "verified_context": "Координаты 44,9024 и 15,6089 совпадают с точкой Veliki slap на Плитвицких озёрах. Парк описывает тропу к водопаду.",
+      "paths": [
+        "/rps",
+        "/rps_country/HR",
+        "/rps_country_interest/HR/landmarks",
+        "/rps_country_interest/HR/waterfalls",
+        "/rps_interest/landmarks",
+        "/rps_interest/waterfalls"
+      ]
+    }
+  ]
+}

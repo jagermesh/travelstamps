@@ -1,0 +1,534 @@
+{
+  "packet": "L012",
+  "places": [
+    {
+      "id": "wd:Q5351808",
+      "name": "El Paso–Juárez",
+      "countries": [
+        "MX",
+        "US"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        31.7394,
+        -106.4869
+      ],
+      "facts": {
+        "shortDescription": "metropolitan Area",
+        "namedAfter": "Ciudad Juárez, El Paso"
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/US/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q641967",
+      "name": "Cancún International Airport",
+      "countries": [
+        "MX"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        21.0367,
+        -86.8769
+      ],
+      "facts": {
+        "shortDescription": "commercial airport serving Cancún, Quintana Roo, Mexico",
+        "elevationMeters": 6.0,
+        "openedYear": 1975,
+        "managedBy": "Grupo Aeroportuario del Sureste",
+        "namedAfter": "Cancún"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/MX",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q7680020",
+      "name": "Tallahassee-St. Marks Historic Railroad Trail State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        30.4,
+        -84.2811
+      ],
+      "facts": {
+        "shortDescription": "State park in Florida, United States"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q381653",
+      "name": "Viracopos International Airport",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        -23.0069,
+        -47.1344
+      ],
+      "facts": {
+        "shortDescription": "airport in Brazil",
+        "inceptionYear": 1960,
+        "elevationMeters": 661.0,
+        "openedYear": 1960,
+        "managedBy": "Infraero"
+      },
+      "paths": [
+        "/rps_country_interest/BR/airports"
+      ]
+    },
+    {
+      "id": "wd:Q1340624",
+      "name": "Rano Kau",
+      "countries": [
+        "CL"
+      ],
+      "groups": [
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        -27.1864,
+        -109.4353
+      ],
+      "facts": {
+        "shortDescription": "dormant volcano on Easter Island",
+        "elevationMeters": 187.0
+      },
+      "paths": [
+        "/rps_country_interest/CL/historicSites",
+        "/rps_interest/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q1646305",
+      "name": "Museum aan de Stroom",
+      "countries": [
+        "BE"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        51.2289,
+        4.4047
+      ],
+      "facts": {
+        "shortDescription": "museum in Antwerp, Belgium",
+        "inceptionYear": 2011,
+        "openedYear": 2011,
+        "namedAfter": "Scheldt"
+      },
+      "paths": [
+        "/rps_interest/museums",
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/BE/museums"
+      ]
+    },
+    {
+      "id": "wd:Q2487302",
+      "name": "Discovery Coast Atlantic Forest Reserves",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        -16.4424,
+        -39.0638
+      ],
+      "facts": {
+        "shortDescription": "nature reserve in Brazil",
+        "areaSquareKm": 1119.3,
+        "unescoYear": 1999
+      },
+      "paths": [
+        "/rps_interest/unesco",
+        "/rps_country_interest/BR/unesco",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/BR/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q257014",
+      "name": "Olonkinbyen",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        70.922,
+        -8.715
+      ],
+      "facts": {
+        "shortDescription": "settlement in Jan Mayen municipality, Norway",
+        "areaSquareKm": 0.3,
+        "elevationMeters": 8.0
+      },
+      "paths": [
+        "/rps_country/NO",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q271700",
+      "name": "Noshaq",
+      "countries": [
+        "AF",
+        "PK"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        36.4317,
+        71.8283
+      ],
+      "facts": {
+        "shortDescription": "mountain in Afghanistan/Pakistan",
+        "elevationMeters": 7492.0,
+        "prominenceMeters": 2024
+      },
+      "paths": [
+        "/rps_country_interest/AF/landmarks",
+        "/rps_country_interest/AF/mountains"
+      ]
+    },
+    {
+      "id": "wd:Q307675",
+      "name": "Öxarárfoss",
+      "countries": [
+        "IS"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        64.2658,
+        -21.118
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Iceland"
+      },
+      "paths": [
+        "/rps_country_interest/IS/waterfalls"
+      ]
+    },
+    {
+      "id": "wd:Q3117121",
+      "name": "Bruniquel Cave",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        44.062,
+        1.6762
+      ],
+      "facts": {
+        "shortDescription": "Cave in France, with prehistoric structures"
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/FR/landmarks",
+        "/rps_country/FR"
+      ]
+    },
+    {
+      "id": "wd:Q3423292",
+      "name": "Koyukuk National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        65.5833,
+        -156.501
+      ],
+      "facts": {
+        "shortDescription": "conservation area in Alaska",
+        "inceptionYear": 1980,
+        "areaSquareKm": 14.4,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q393878",
+      "name": "King Edward Point",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -54.2823,
+        -36.4871
+      ],
+      "facts": {
+        "shortDescription": "capital of South Georgia and the South Sandwich Islands",
+        "inceptionYear": 1906,
+        "elevationMeters": 106.0,
+        "namedAfter": "Edward VII"
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q489313",
+      "name": "Walibi Belgium",
+      "countries": [
+        "BE"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        50.6986,
+        4.5906
+      ],
+      "facts": {
+        "shortDescription": "Theme park in Belgium",
+        "inceptionYear": 1975,
+        "areaSquareKm": 0.62,
+        "namedAfter": "Wavre, Limal"
+      },
+      "paths": [
+        "/rps_country/BE"
+      ]
+    },
+    {
+      "id": "wd:Q586295",
+      "name": "Biblioteka Imeni Lenina",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        55.7522,
+        37.6087
+      ],
+      "facts": {
+        "shortDescription": "Moscow Metro station",
+        "inceptionYear": 1935,
+        "openedYear": 1935,
+        "namedAfter": "Russian State Library",
+        "architect": "Samuil Kravets"
+      },
+      "paths": [
+        "/rps_country/RU",
+        "/rps",
+        "/rps_country_interest/RU/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q605796",
+      "name": "Lake Toplitz",
+      "countries": [
+        "AT"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        47.6441,
+        13.9281
+      ],
+      "facts": {
+        "shortDescription": "lake in the Totes Gebirge in Styria",
+        "areaSquareKm": 0.54,
+        "elevationMeters": 718.0
+      },
+      "paths": [
+        "/rps_country_interest/AT/lakes",
+        "/rps_country/AT",
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/AT/landmarks",
+        "/rps_interest/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q637089",
+      "name": "Varna Archaeological Museum",
+      "countries": [
+        "BG"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        43.2075,
+        27.915
+      ],
+      "facts": {
+        "shortDescription": "archaeological museum",
+        "inceptionYear": 1906
+      },
+      "paths": [
+        "/rps_country_interest/BG/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q64495992",
+      "name": "Tulum National Park",
+      "countries": [
+        "MX"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        20.2158,
+        -87.431
+      ],
+      "facts": {
+        "shortDescription": "national park in Mexico",
+        "inceptionYear": 1981,
+        "areaSquareKm": 6.643,
+        "managedBy": "National Commission of Protected Natural Areas"
+      },
+      "paths": [
+        "/rps_country_interest/MX/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q83317",
+      "name": "Mosul",
+      "countries": [
+        "IQ"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        36.3417,
+        43.1292
+      ],
+      "facts": {
+        "shortDescription": "city in northern Iraq and capital of Nineveh Province",
+        "areaSquareKm": 180.0,
+        "elevationMeters": 223.0
+      },
+      "paths": [
+        "/rps_country/IQ",
+        "/rps_country_interest/IQ/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q912579",
+      "name": "Korab",
+      "countries": [
+        "AL",
+        "MK"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        41.7903,
+        20.5467
+      ],
+      "facts": {
+        "shortDescription": "mountain in North Macedonia and Albania",
+        "elevationMeters": 2764.0,
+        "prominenceMeters": 2169
+      },
+      "paths": [
+        "/rps_country_interest/MK/mountains",
+        "/rps",
+        "/rps_country/MK",
+        "/rps_country_interest/MK/landmarks",
+        "/rps_interest/mountains"
+      ]
+    }
+  ]
+}

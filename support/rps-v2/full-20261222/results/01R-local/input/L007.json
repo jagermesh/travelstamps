@@ -1,0 +1,531 @@
+{
+  "packet": "L007",
+  "places": [
+    {
+      "id": "wd:Q46280",
+      "name": "Paris-Charles de Gaulle Airport",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        49.0097,
+        2.5478
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Paris, France",
+        "inceptionYear": 1974,
+        "areaSquareKm": 32.6,
+        "elevationMeters": 119.0,
+        "openedYear": 1974,
+        "managedBy": "Groupe ADP",
+        "namedAfter": "Charles de Gaulle, Paris"
+      },
+      "paths": [
+        "/rps_country_interest/FR/airports"
+      ]
+    },
+    {
+      "id": "wd:Q4694847",
+      "name": "Ah-shi-sle-pah Wilderness",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "coordinates": [
+        36.1667,
+        -107.917
+      ],
+      "facts": {
+        "shortDescription": "protected wilderness area in New Mexico, United States",
+        "inceptionYear": 2019,
+        "areaSquareKm": 29.3,
+        "managedBy": "United States Bureau of Land Management"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q7122004",
+      "name": "Pacheco State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        37.0442,
+        -121.198
+      ],
+      "facts": {
+        "shortDescription": "state park in San Benito, Merced, and Santa Clara counties, California, United States",
+        "inceptionYear": 1997
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q7683812",
+      "name": "Tantalus Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        49.8417,
+        -123.283
+      ],
+      "facts": {
+        "shortDescription": "provincial park in British Columbia"
+      },
+      "paths": [
+        "/rps_country_interest/CA/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/CA",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1048147",
+      "name": "Kampong Chhnang",
+      "countries": [
+        "KH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        12.25,
+        104.6667
+      ],
+      "facts": {
+        "shortDescription": "city in Cambodia"
+      },
+      "paths": [
+        "/rps_country_interest/KH/regionalCities",
+        "/rps_country/KH",
+        "/rps_interest/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q193439",
+      "name": "Dubai International Airport",
+      "countries": [
+        "AE"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        25.2528,
+        55.3644
+      ],
+      "facts": {
+        "shortDescription": "international airport in Dubai, United Arab Emirates",
+        "areaSquareKm": 14.0,
+        "elevationMeters": 18.9,
+        "openedYear": 1960,
+        "managedBy": "Dubai Airports Company",
+        "namedAfter": "Dubai"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/AE"
+      ]
+    },
+    {
+      "id": "wd:Q30988",
+      "name": "Hagåtña",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        13.4833,
+        144.75
+      ],
+      "facts": {
+        "shortDescription": "capital city of Guam, United States",
+        "areaSquareKm": 2.45,
+        "elevationMeters": 0.0
+      },
+      "paths": [
+        "/rps_country_interest/US/regionalCities",
+        "/rps_country/US",
+        "/rps",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q369075",
+      "name": "Column of Phocas",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        41.8925,
+        12.4847
+      ],
+      "facts": {
+        "shortDescription": "Roman monumental column in the Roman Forum of Rome, Italy",
+        "inceptionYear": 608
+      },
+      "paths": [
+        "/rps_country/IT",
+        "/rps_country_interest/IT/landmarks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q447047",
+      "name": "Altyn-Emel National Park",
+      "countries": [
+        "KZ"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        44.0,
+        78.8
+      ],
+      "facts": {
+        "shortDescription": "national park",
+        "inceptionYear": 1996,
+        "areaSquareKm": 3076.5
+      },
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q470400",
+      "name": "SMS Kronprinz",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "coordinates": [
+        58.8937,
+        -3.1654
+      ],
+      "facts": {
+        "shortDescription": "König-class battleship",
+        "managedBy": "Imperial German Navy"
+      },
+      "paths": [
+        "/rps_country_interest/GB/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q492760",
+      "name": "Movile Cave",
+      "countries": [
+        "RO"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        43.8267,
+        28.5572
+      ],
+      "facts": {
+        "shortDescription": "cave in Romania"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/RO",
+        "/rps_country_interest/RO/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q503364",
+      "name": "Kempegowda International Airport",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        13.1989,
+        77.7056
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Bengaluru, Karnataka, India",
+        "areaSquareKm": 16.2,
+        "elevationMeters": 915.3,
+        "openedYear": 2008,
+        "namedAfter": "Kempe Gowda I"
+      },
+      "paths": [
+        "/rps_country_interest/IN/airports",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q535161",
+      "name": "José María Córdova International Airport",
+      "countries": [
+        "CO"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        6.1672,
+        -75.4267
+      ],
+      "facts": {
+        "shortDescription": "Colombian airport in Rionegro - Antioquia in the departamento of Antioquia",
+        "elevationMeters": 2141.8,
+        "openedYear": 1985,
+        "namedAfter": "José María Córdova"
+      },
+      "paths": [
+        "/rps_country_interest/CO/airports",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q623540",
+      "name": "Ar Men",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks",
+        "lighthouses"
+      ],
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "coordinates": [
+        48.0503,
+        -4.9972
+      ],
+      "facts": {
+        "shortDescription": "lighthouse in Finistère, France",
+        "inceptionYear": 1867,
+        "elevationMeters": 33.5,
+        "heightMeters": 37.0,
+        "architect": "Leonce Reynaud"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/FR",
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q770496",
+      "name": "Mount Saint Elias",
+      "countries": [
+        "CA",
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        60.2922,
+        -140.9314
+      ],
+      "facts": {
+        "shortDescription": "mountain on the Canada-United States border",
+        "elevationMeters": 5489.0,
+        "prominenceMeters": 3448
+      },
+      "paths": [
+        "/rps_country_interest/CA/landmarks",
+        "/rps_country/CA",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q861580",
+      "name": "Rosso",
+      "countries": [
+        "MR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        16.5128,
+        -15.805
+      ],
+      "facts": {
+        "shortDescription": "commune of Mauritania",
+        "areaSquareKm": 717.5,
+        "elevationMeters": 8.0
+      },
+      "paths": [
+        "/rps_country_interest/MR/regionalCities",
+        "/rps_country/MR",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q20523298",
+      "name": "Notranjski regijski park",
+      "countries": [
+        "SI"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "coordinates": [
+        45.7963,
+        14.3626
+      ],
+      "facts": {
+        "shortDescription": "protected area in Slovenia",
+        "areaSquareKm": 222.8
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/SI",
+        "/rps_country_interest/SI/stateAndRegionalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q182521",
+      "name": "Rustavi",
+      "countries": [
+        "GE"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        41.5436,
+        45.0117
+      ],
+      "facts": {
+        "shortDescription": "city in Kvemo Kartli, Georgia",
+        "inceptionYear": 1948,
+        "areaSquareKm": 60.0,
+        "elevationMeters": 350.0
+      },
+      "paths": [
+        "/rps_country_interest/GE/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps_country/GE"
+      ]
+    },
+    {
+      "id": "wd:Q196786",
+      "name": "Uglich",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "coordinates": [
+        57.5333,
+        38.3333
+      ],
+      "facts": {
+        "shortDescription": "human settlement in Uglichsky District, Yaroslavl Oblast, Russia",
+        "areaSquareKm": 27.0,
+        "elevationMeters": 120.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/RU"
+      ]
+    },
+    {
+      "id": "wd:Q202316",
+      "name": "Foz do Iguaçu",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -25.54,
+        -54.5875
+      ],
+      "facts": {
+        "shortDescription": "municipality of Paraná state, Brazil",
+        "inceptionYear": 1910,
+        "areaSquareKm": 617.7,
+        "elevationMeters": 164.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/BR"
+      ]
+    }
+  ]
+}

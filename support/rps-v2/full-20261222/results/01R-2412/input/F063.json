@@ -1,0 +1,316 @@
+{
+  "packet": "F063",
+  "places": [
+    {
+      "id": "wd:Q1154819",
+      "name": "Mausoleum of Mao Zedong",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "final resting place of Mao Zedong, former Chairman of the Chinese Communist Party, in Beijing, China",
+        "openedYear": 1977
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1154819",
+      "coordinates": [
+        39.901,
+        116.3916
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CN"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q11585",
+      "name": "Tulcea",
+      "countries": [
+        {
+          "code": "RO",
+          "name": "Romania"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of the county of Tulcea, Romania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q11585",
+      "coordinates": [
+        45.1775,
+        28.8036
+      ],
+      "paths": [
+        "/rps_country/RO",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/RO/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q11697959",
+      "name": "Collserola Natural Park",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q11697959",
+      "coordinates": [
+        41.4244,
+        2.1089
+      ],
+      "paths": [
+        "/rps_country_interest/ES/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q120306",
+      "name": "Mount Logan",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "highest mountain in Canada, in Yukon",
+        "prominenceMeters": 5250,
+        "namedAfter": "William Edmond Logan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q120306",
+      "coordinates": [
+        60.5672,
+        -140.4053
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CA/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1260267",
+      "name": "Nagelfluhkette Nature Park",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        },
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "German-Austrian nature park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1260267",
+      "coordinates": [
+        47.4892,
+        10.0375
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q13678",
+      "name": "Agrigento",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Italian comune in Sicily"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q13678",
+      "coordinates": [
+        37.3123,
+        13.5747
+      ],
+      "paths": [
+        "/rps_country_interest/IT/regionalCities",
+        "/rps_country/IT"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q1408428",
+      "name": "Jones-Confluence Point State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Missouri, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1408428",
+      "coordinates": [
+        38.8175,
+        -90.1197
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1427489",
+      "name": "Quebec Bridge",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Saint Lawrence River crossing bridge, between Quebec City and Levis, Quebec",
+        "heightMeters": 104,
+        "openedYear": 1917,
+        "architect": "Theodore Cooper",
+        "lengthMeters": 987
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1427489",
+      "coordinates": [
+        46.7456,
+        -71.2881
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q15127",
+      "name": "Finsteraarhorn",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "highest mountain of the Bernese Alps at the border of Berne and Valais in Switzerland",
+        "prominenceMeters": 2278
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15127",
+      "coordinates": [
+        46.5374,
+        8.1261
+      ],
+      "paths": [
+        "/rps_country/CH",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q157741",
+      "name": "Cologne Bonn Airport",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport of Germany's fourth-largest city Cologne, and also serves Bonn, the former capital of West Germany",
+        "openedYear": 1938,
+        "namedAfter": "Konrad Adenauer, Cologne"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q157741",
+      "coordinates": [
+        50.8659,
+        7.1427
+      ],
+      "paths": [
+        "/rps_country_interest/DE/airports"
+      ],
+      "checks": []
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "packet": "F011",
+  "places": [
+    {
+      "id": "wd:Q63724",
+      "name": "Stećak",
+      "countries": [
+        {
+          "code": "BA",
+          "name": "Bosnia and Herzegovina"
+        },
+        {
+          "code": "HR",
+          "name": "Croatia"
+        },
+        {
+          "code": "ME",
+          "name": "Montenegro"
+        },
+        {
+          "code": "RS",
+          "name": "Serbia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "monumental medieval tombstones from Bosnia and Herzegovina and neighboring countries"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q63724",
+      "coordinates": [
+        43.655,
+        18.2369
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q695774",
+      "name": "Georgetown",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital municipality of Ascension Island",
+        "namedAfter": "George III of Great Britain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q695774",
+      "coordinates": [
+        -7.9286,
+        -14.4117
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q7751872",
+      "name": "Sites of Japan’s Meiji Industrial Revolution: Iron and Steel, Shipbuilding and Coal Mining",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "industrial_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage Site in Japan",
+        "unescoYear": 2015
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7751872",
+      "coordinates": [
+        34.4306,
+        131.4122
+      ],
+      "paths": [
+        "/rps_country_interest/JP/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q7798933",
+      "name": "Thunder Bay National Marine Sanctuary",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "aquatic protected area in Michigan, USA",
+        "managedBy": "National Oceanic and Atmospheric Administration"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7798933",
+      "coordinates": [
+        45.0034,
+        -83.253
+      ],
+      "paths": [
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "geography",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q130775",
+      "name": "Gibraltar Museum",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national museum",
+        "openedYear": 1930
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q130775",
+      "coordinates": [
+        36.139,
+        -5.3544
+      ],
+      "paths": [
+        "/rps_country_interest/GB/landmarks",
+        "/rps_country_interest/GB/museums"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q1325866",
+      "name": "The Oa",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "peninsula in the southwest of Islay, Argyll and Bute, Scotland, UK",
+        "managedBy": "Royal Society for the Protection of Birds"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1325866",
+      "coordinates": [
+        55.6167,
+        -6.2833
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q156591",
+      "name": "Yad Vashem",
+      "countries": [
+        {
+          "code": "IL",
+          "name": "Israel"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Israel's official memorial to the Jewish victims of the Holocaust",
+        "openedYear": 1953,
+        "architect": "Moshe Safdie"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q156591",
+      "coordinates": [
+        31.7744,
+        35.1772
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q17704",
+      "name": "Hong Kong International Airport",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "main airport in Hong Kong",
+        "openedYear": 1998,
+        "namedAfter": "Hong Kong",
+        "managedBy": "Airport Authority Hong Kong"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q17704",
+      "coordinates": [
+        22.3089,
+        113.9144
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q292647",
+      "name": "Petite Terre Islands",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "islands in Guadeloupe, France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q292647",
+      "coordinates": [
+        16.1708,
+        -61.1153
+      ],
+      "paths": [
+        "/rps_country/FR"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q2990535",
+      "name": "Uchan-su",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Crimea",
+        "heightMeters": 98.0
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2990535",
+      "coordinates": [
+        44.4925,
+        34.0922
+      ],
+      "paths": [
+        "/rps_country/UA",
+        "/rps_country_interest/UA/waterfalls",
+        "/rps_country_interest/UA/landmarks"
+      ],
+      "checks": [
+        "access",
+        "evidence",
+        "geography"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "packet": "F079",
+  "places": [
+    {
+      "id": "wd:Q16895556",
+      "name": "Museum of Prehistoric Thera",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Greece"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q16895556",
+      "coordinates": [
+        36.4165,
+        25.4324
+      ],
+      "paths": [
+        "/rps_interest/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1702892",
+      "name": "Chiloé National Park",
+      "countries": [
+        {
+          "code": "CL",
+          "name": "Chile"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park of Chile"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1702892",
+      "coordinates": [
+        -42.5129,
+        -74.0341
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q181376",
+      "name": "Hrodna",
+      "countries": [
+        {
+          "code": "BY",
+          "name": "Belarus"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Belarus, capital of Hrodna Region"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q181376",
+      "coordinates": [
+        53.6667,
+        23.8167
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BY"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1866604",
+      "name": "Livingstone",
+      "countries": [
+        {
+          "code": "ZM",
+          "name": "Zambia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Zambia",
+        "namedAfter": "David Livingstone"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1866604",
+      "coordinates": [
+        -17.85,
+        25.8667
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/ZM",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1867505",
+      "name": "National Museum of Mali",
+      "countries": [
+        {
+          "code": "ML",
+          "name": "Mali"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Bamako, Mali"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1867505",
+      "coordinates": [
+        12.6586,
+        -7.9993
+      ],
+      "paths": [
+        "/rps_country_interest/ML/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q187284",
+      "name": "Hurghada",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Red Sea Governorate, Egypt"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q187284",
+      "coordinates": [
+        27.2578,
+        33.8117
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1888993",
+      "name": "Taoudenni",
+      "countries": [
+        {
+          "code": "ML",
+          "name": "Mali"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town and salt mine in Mali"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1888993",
+      "coordinates": [
+        22.6316,
+        -3.9536
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q191161",
+      "name": "30 St Mary Axe",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "skyscraper in London, England",
+        "heightMeters": 180,
+        "openedYear": 2004,
+        "architect": "Norman Foster, Foster and Partners",
+        "architecturalStyle": "Postmodernism",
+        "namedAfter": "Swiss Re"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q191161",
+      "coordinates": [
+        51.5144,
+        -0.0803
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q192888",
+      "name": "Smolyan",
+      "countries": [
+        {
+          "code": "BG",
+          "name": "Bulgaria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Smolyan municipality, Smolyan oblast, Bulgaria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q192888",
+      "coordinates": [
+        41.5753,
+        24.7128
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/BG/regionalCities",
+        "/rps_country/BG"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1946237",
+      "name": "SeaWorld San Diego",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "theme park",
+        "openedYear": 1964
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1946237",
+      "coordinates": [
+        32.7658,
+        -117.2273
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

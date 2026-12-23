@@ -1,0 +1,300 @@
+{
+  "packet": "F230",
+  "places": [
+    {
+      "id": "wd:Q805442",
+      "name": "Christ the King statue",
+      "countries": [
+        {
+          "code": "PL",
+          "name": "Poland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "in Świebodzin, Poland",
+        "heightMeters": 33.0
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q805442",
+      "coordinates": [
+        52.2367,
+        15.5464
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q815584",
+      "name": "Basilica of Our Lady of Peace of Yamoussoukro",
+      "countries": [
+        {
+          "code": "CI",
+          "name": "Ivory Coast"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Roman Catholic basilica minor in Yamoussoukro, Ivory Coast",
+        "heightMeters": 158,
+        "architect": "Pierre Fakhoury",
+        "namedAfter": "Mary"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q815584",
+      "coordinates": [
+        6.8111,
+        -5.2969
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q816669",
+      "name": "Benaki Museum",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Kolonaki, Athens, Greece",
+        "openedYear": 1931,
+        "namedAfter": "Antonis Benakis"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q816669",
+      "coordinates": [
+        37.9759,
+        23.7404
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/GR/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q829805",
+      "name": "El Leoncito National Park",
+      "countries": [
+        {
+          "code": "AR",
+          "name": "Argentina"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "paisaje"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q829805",
+      "coordinates": [
+        -31.7958,
+        -69.3337
+      ],
+      "paths": [
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q842143",
+      "name": "Petrolina",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality of Pernambuco State, Brazil"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q842143",
+      "coordinates": [
+        -9.3928,
+        -40.5078
+      ],
+      "paths": [
+        "/rps_country_interest/BR/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q845880",
+      "name": "Hornavan",
+      "countries": [
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Arjeplog Municipality, Norrbotten County, Sweden"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q845880",
+      "coordinates": [
+        66.2333,
+        17.5
+      ],
+      "paths": [
+        "/rps_country_interest/SE/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q856259",
+      "name": "Bibi Ka Maqbara",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Tomb in Chhatrapati Sambhajinagar, Maharashtra",
+        "architecturalStyle": "Mughal architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q856259",
+      "coordinates": [
+        19.9014,
+        75.3208
+      ],
+      "paths": [
+        "/rps_country_interest/IN/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q862200",
+      "name": "Fathom Five National Marine Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national marine park located in Northern Bruce Peninsula, Canadian",
+        "managedBy": "Parks Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q862200",
+      "coordinates": [
+        45.3214,
+        -81.6261
+      ],
+      "paths": [
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q869788",
+      "name": "Bahrain National Museum",
+      "countries": [
+        {
+          "code": "BH",
+          "name": "Bahrain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "public museum in Bahrain",
+        "openedYear": 1988
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q869788",
+      "coordinates": [
+        26.2414,
+        50.5975
+      ],
+      "paths": [
+        "/rps_country/BH"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q874270",
+      "name": "Pagadian",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city of the Philippines and capital of the province of Zamboanga del Sur"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q874270",
+      "coordinates": [
+        7.8272,
+        123.4364
+      ],
+      "paths": [
+        "/rps_country_interest/PH/regionalCities"
+      ],
+      "checks": []
+    }
+  ]
+}

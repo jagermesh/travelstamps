@@ -1,0 +1,318 @@
+{
+  "packet": "F088",
+  "places": [
+    {
+      "id": "wd:Q15640816",
+      "name": "Rio Dulce National Park",
+      "countries": [
+        {
+          "code": "GT",
+          "name": "Guatemala"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park in Izabal Department, Guatemala"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15640816",
+      "coordinates": [
+        15.6311,
+        -88.9457
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GT"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1584958",
+      "name": "Werrikimbe National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1584958",
+      "coordinates": [
+        -31.1983,
+        152.2261
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q15891821",
+      "name": "Xishan Forest Park",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "forest park in Yunnan, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15891821",
+      "coordinates": [
+        24.9587,
+        102.6351
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1652932",
+      "name": "Nordvest-Spitsbergen National Park",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Norway (Naturbase code: VV00002573)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1652932",
+      "coordinates": [
+        79.5833,
+        11.5
+      ],
+      "paths": [
+        "/rps_country/NO",
+        "/rps",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q174309",
+      "name": "Lake Tazawa",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "crater lake"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q174309",
+      "coordinates": [
+        39.725,
+        140.6614
+      ],
+      "paths": [
+        "/rps_country_interest/JP/landmarks",
+        "/rps",
+        "/rps_country/JP"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1783857",
+      "name": "Kootenai National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Forest in Idaho and Montana in the United States",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1783857",
+      "coordinates": [
+        48.5415,
+        -115.431
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1800487",
+      "name": "Lagodekhi Protected Areas",
+      "countries": [
+        {
+          "code": "GE",
+          "name": "Georgia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Protected nature reserves in Georgia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1800487",
+      "coordinates": [
+        41.82,
+        46.28
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q18207676",
+      "name": "Sihanoukville",
+      "countries": [
+        {
+          "code": "KH",
+          "name": "Cambodia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Preah Sihanouk Province, Cambodia",
+        "namedAfter": "Norodom Sihanouk"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q18207676",
+      "coordinates": [
+        10.6333,
+        103.5
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1850416",
+      "name": "Museu Nacional",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum of UFRJ in Rio de Janeiro, Brazil",
+        "openedYear": 1818,
+        "managedBy": "Federal University of Rio de Janeiro"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1850416",
+      "coordinates": [
+        -22.9058,
+        -43.2261
+      ],
+      "paths": [
+        "/rps_country_interest/BR/landmarks",
+        "/rps_country_interest/BR/museums",
+        "/rps_country/BR"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q188754",
+      "name": "Himeji Castle",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "filmLocations",
+        "historicSites"
+      ],
+      "films": [
+        "You Only Live Twice"
+      ],
+      "facts": {
+        "shortDescription": "Japanese castle complex",
+        "unescoYear": 1993,
+        "architecturalStyle": "Japanese castle architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q188754",
+      "coordinates": [
+        34.8394,
+        134.6936
+      ],
+      "paths": [
+        "/rps_country_interest/JP/filmLocations"
+      ],
+      "checks": []
+    }
+  ]
+}

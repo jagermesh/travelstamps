@@ -1,0 +1,502 @@
+[
+  {
+    "id": "wd:Q549376",
+    "rps": {"score": 9.1, "confidence": 3},
+    "rps_country": {"NO": {"score": 9.3, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": 7.5, "confidence": 2},
+      "landmarks": {"score": 9.1, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "NO": {
+        "filmLocations": {"score": 8.7, "confidence": 2},
+        "landmarks": {"score": 9.3, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q38525",
+    "rps": {"score": 5.8, "confidence": 3},
+    "rps_country": {"ZA": {"score": 6.7, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 5.9, "confidence": 2},
+      "waterfalls": {"score": 7.0, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "ZA": {
+        "landmarks": {"score": 6.6, "confidence": 2},
+        "waterfalls": {"score": 8.0, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q1018597",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"AU": {"score": 8.4, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 8.3, "confidence": 3}},
+    "rps_country_interest": {"AU": {"regionalCities": {"score": 9.0, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1638856",
+    "rps": {"score": 5.0, "confidence": 2},
+    "rps_country": {"GH": {"score": 7.0, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 5.8, "confidence": 2}},
+    "rps_country_interest": {"GH": {"nationalParks": {"score": 8.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q212205",
+    "rps": {"score": 9.2, "confidence": 3},
+    "rps_country": {"NO": {"score": 9.5, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 9.3, "confidence": 3}},
+    "rps_country_interest": {"NO": {"landmarks": {"score": 9.6, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q18576873",
+    "rps": {"score": 3.7, "confidence": 2},
+    "rps_country": {"QA": {"score": 5.4, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 4.2, "confidence": 2}},
+    "rps_country_interest": {"QA": {"regionalCities": {"score": 5.7, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "The city forms part of greater Doha. Experiences elsewhere in the wider municipality may fall outside this entry."}
+    ]
+  },
+  {
+    "id": "wd:Q1165185",
+    "rps": {"score": 3.7, "confidence": 1},
+    "rps_country": {"AU": {"score": 4.4, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 4.6, "confidence": 1}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 4.9, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of the rainforest trails, waterfall viewpoints and their condition."}
+    ]
+  },
+  {
+    "id": "wd:Q5873512",
+    "rps": {"score": 4.3, "confidence": 2},
+    "rps_country": {"MM": {"score": 5.7, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 4.0, "confidence": 2}},
+    "rps_country_interest": {"MM": {"nationalParks": {"score": 5.9, "confidence": 2}}},
+    "issues": [
+      {"path": "/rps_interest/nationalParks", "kind": "group", "note": "The visitor experience includes managed wildlife displays and recreational facilities alongside protected habitats."},
+      {"path": "/rps_country_interest/MM/nationalParks", "kind": "group", "note": "The park combines wildlife exhibits, recreation and habitat protection."}
+    ]
+  },
+  {
+    "id": "wd:Q715931",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"KP": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"KP": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of distinctive local heritage or a coherent visitor experience."},
+      {"path": "", "kind": "access", "note": "Lawful visitor access to this industrial city is unclear."}
+    ]
+  },
+  {
+    "id": "wd:Q64617320",
+    "rps": {"score": 8.4, "confidence": 3},
+    "rps_country": {"BG": {"score": 9.3, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 8.6, "confidence": 3},
+      "unesco": {"score": 8.4, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "BG": {
+        "historicSites": {"score": 9.3, "confidence": 3},
+        "unesco": {"score": 9.3, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q579556",
+    "rps": {"score": 4.1, "confidence": 2},
+    "rps_country": {"FJ": {"score": 5.9, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.5, "confidence": 2}},
+    "rps_country_interest": {"FJ": {"regionalCities": {"score": 7.0, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1544205",
+    "rps": {"score": 7.2, "confidence": 2},
+    "rps_country": {"AU": {"score": 7.9, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 8.3, "confidence": 2}},
+    "rps_country_interest": {"AU": {"natureReserves": {"score": 8.4, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Seasonal whale observation and coastal viewpoints provide limited perspectives on the offshore protected waters."},
+      {"path": "", "kind": "geography", "note": "The named protected areas have specific marine boundaries within the much larger Great Australian Bight."}
+    ]
+  },
+  {
+    "id": "wd:Q208499",
+    "rps": {"score": 6.7, "confidence": 3},
+    "rps_country": {"UA": {"score": 7.8, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 7.2, "confidence": 2}},
+    "rps_country_interest": {"UA": {"regionalCities": {"score": 8.0, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "Uman itself is in Cherkasy Oblast. The additional oblasts do not describe the city's ordinary location."},
+      {"path": "", "kind": "access", "note": "War-related restrictions and security conditions may affect visits."}
+    ]
+  },
+  {
+    "id": "wd:Q28121189",
+    "rps": {"score": 3.0, "confidence": 1},
+    "rps_country": {"ES": {"score": 3.4, "confidence": 1}},
+    "rps_interest": {"landmarks": {"score": 2.7, "confidence": 1}},
+    "rps_country_interest": {"ES": {"landmarks": {"score": 3.0, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of the beach's individual features beyond its urban coastal setting in Melilla."}
+    ]
+  },
+  {
+    "id": "wd:Q22392309",
+    "rps": {"score": 3.4, "confidence": 1},
+    "rps_country": {"CA": {"score": 4.0, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.3, "confidence": 1}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 4.6, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of surviving camp heritage and the quality of lakeshore trails."}
+    ]
+  },
+  {
+    "id": "wd:Q109849429",
+    "rps": {"score": 4.4, "confidence": 1},
+    "rps_country": {"AU": {"score": 5.2, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 6.0, "confidence": 1}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 6.6, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "The extent of public access to the remote, intermittently flooded wetlands is uncertain."},
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of permitted wildlife observation opportunities and visitor routes during inundation."}
+    ]
+  },
+  {
+    "id": "wd:Q4982404",
+    "rps": {"score": 3.6, "confidence": 2},
+    "rps_country": {"US": {"score": 3.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.2, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1244809",
+    "rps": {"score": 7.0, "confidence": 3},
+    "rps_country": {"VE": {"score": 8.1, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 7.4, "confidence": 2}},
+    "rps_country_interest": {"VE": {"nationalParks": {"score": 8.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q463937",
+    "rps": {"score": 7.7, "confidence": 3},
+    "rps_country": {"US": {"score": 8.0, "confidence": 2}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 7.1, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "US": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 7.5, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "The exact filming location, narrative importance and recognisability of the island's scenes are insufficiently established."},
+      {"path": "/rps_country_interest/US/filmLocations", "kind": "evidence", "note": "The specific filming location and its present visitor experience are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q728230",
+    "rps": {"score": 6.8, "confidence": 2},
+    "rps_country": {"NO": {"score": 7.4, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"NO": {"landmarks": {"score": 6.3, "confidence": 2}}},
+    "issues": [
+      {"path": "/rps_interest/landmarks", "kind": "group", "note": "Geilo's principal appeal is as a mountain resort and outdoor recreation base."},
+      {"path": "/rps_country_interest/NO/landmarks", "kind": "group", "note": "The resort settlement has stronger recreational appeal than individual landmark significance."}
+    ]
+  },
+  {
+    "id": "wd:Q18641306",
+    "rps": {"score": 7.3, "confidence": 3},
+    "rps_country": {"KR": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {"historicSites": {"score": 6.8, "confidence": 3}},
+    "rps_country_interest": {"KR": {"historicSites": {"score": 7.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q5522407",
+    "rps": {"score": 6.1, "confidence": 2},
+    "rps_country": {"US": {"score": 6.4, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 6.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 6.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1789966",
+    "rps": {"score": 7.6, "confidence": 3},
+    "rps_country": {"IT": {"score": 7.8, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.0, "confidence": 2}},
+    "rps_country_interest": {"IT": {"landmarks": {"score": 7.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q131127",
+    "rps": {"score": 6.1, "confidence": 2},
+    "rps_country": {"BA": {"score": 7.4, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {"BA": {"regionalCities": {"score": 8.0, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1194829",
+    "rps": {"score": 5.8, "confidence": 3},
+    "rps_country": {"GB": {"score": 6.5, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 7.1, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "GB": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 7.5, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "Uncertain which identifiable parts of the actual court building appeared in the film."},
+      {"path": "/rps_country_interest/GB/filmLocations", "kind": "evidence", "note": "The film's actual use of the building and recognisable surviving filming spaces are uncertain."},
+      {"path": "", "kind": "access", "note": "An operational criminal court with controlled entry and restrictions on access to interior spaces."}
+    ]
+  },
+  {
+    "id": "wd:Q3079142",
+    "rps": {"score": 4.1, "confidence": 2},
+    "rps_country": {"US": {"score": 4.5, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 5.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 5.0, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q16991658",
+    "rps": {"score": 5.3, "confidence": 2},
+    "rps_country": {"US": {"score": 5.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.5, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q893274",
+    "rps": {"score": 4.0, "confidence": 1},
+    "rps_country": {"SS": {"score": 5.7, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 5.0, "confidence": 1}},
+    "rps_country_interest": {"SS": {"regionalCities": {"score": 6.3, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Tentative judgments reflect the Nile setting and regional Dinka culture. Specific visitor experiences and surviving heritage are poorly established."},
+      {"path": "", "kind": "access", "note": "Security conditions and lawful opportunities for independent visitors are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q65070822",
+    "rps": {"score": 6.5, "confidence": 3},
+    "rps_country": {"US": {"score": 7.2, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 5.8, "confidence": 3},
+      "museums": {"score": 7.5, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "US": {
+        "landmarks": {"score": 6.6, "confidence": 3},
+        "museums": {"score": 7.9, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Judgments concern the museum and its exhibits, including the original torch, as an individual attraction."}
+    ]
+  },
+  {
+    "id": "wd:Q367943",
+    "rps": {"score": 9.6, "confidence": 3},
+    "rps_country": {
+      "AR": {"score": 9.7, "confidence": 3},
+      "CL": {"score": null, "confidence": 0}
+    },
+    "rps_interest": {"landmarks": {"score": 9.6, "confidence": 3}},
+    "rps_country_interest": {
+      "AR": {"landmarks": {"score": 9.8, "confidence": 3}},
+      "CL": {"landmarks": {"score": null, "confidence": 0}}
+    },
+    "issues": [
+      {"path": "/rps_country/CL", "kind": "geography", "note": "Perito Moreno Glacier is in Argentina; the supplied Chilean country association is erroneous."},
+      {"path": "/rps_country_interest/CL/landmarks", "kind": "geography", "note": "The named glacier has no established Chilean visitor side."}
+    ]
+  },
+  {
+    "id": "wd:Q31002",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"FR": {"score": 5.6, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"FR": {"regionalCities": {"score": 6.5, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "Mata-Utu is in the French overseas collectivity of Wallis and Futuna."}
+    ]
+  },
+  {
+    "id": "wd:Q46400",
+    "rps": {"score": 6.4, "confidence": 3},
+    "rps_country": {"RO": {"score": 7.5, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 7.0, "confidence": 3}},
+    "rps_country_interest": {"RO": {"regionalCities": {"score": 7.9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q29641836",
+    "rps": {"score": 3.8, "confidence": 2},
+    "rps_country": {"US": {"score": 4.0, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.9, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q16965374",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"LY": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"LY": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the park's habitats, landscape, distinguishing natural features and visitor routes."},
+      {"path": "", "kind": "access", "note": "Public visitor access is unestablished."}
+    ]
+  },
+  {
+    "id": "wd:Q33342",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"UA": {"score": 6.6, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.9, "confidence": 2}},
+    "rps_country_interest": {"UA": {"regionalCities": {"score": 6.9, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "War-related security conditions may affect visits."}
+    ]
+  },
+  {
+    "id": "wd:Q1420178",
+    "rps": {"score": 1.8, "confidence": 2},
+    "rps_country": {"PA": {"score": 2.1, "confidence": 2}},
+    "rps_interest": {"airports": {"score": 4.8, "confidence": 2}},
+    "rps_country_interest": {"PA": {"airports": {"score": 6.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q513450",
+    "rps": {"score": 7.6, "confidence": 3},
+    "rps_country": {"US": {"score": 7.9, "confidence": 3}},
+    "rps_interest": {"natureReserves": {"score": 8.1, "confidence": 3}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 8.2, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q38811",
+    "rps": {"score": 4.6, "confidence": 2},
+    "rps_country": {"IQ": {"score": 6.0, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.4, "confidence": 2}},
+    "rps_country_interest": {"IQ": {"regionalCities": {"score": 6.7, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "Nearby ancient Ur and the wider marshlands are separate destinations from the city itself."}
+    ]
+  },
+  {
+    "id": "wd:Q7207944",
+    "rps": {"score": 4.4, "confidence": 2},
+    "rps_country": {"US": {"score": 4.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q853945",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"IN": {"score": 6.1, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.5, "confidence": 2}},
+    "rps_country_interest": {"IN": {"regionalCities": {"score": 6.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q47492",
+    "rps": {"score": 6.2, "confidence": 1},
+    "rps_country": {"PS": {"score": 7.6, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 6.8, "confidence": 1}},
+    "rps_country_interest": {"PS": {"regionalCities": {"score": 8.0, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Conflict and severe movement restrictions preclude assuming an ordinary visitor experience."},
+      {"path": "", "kind": "evidence", "note": "Judgments reflect historical urban character. Extensive wartime destruction leaves surviving heritage and the future visitor experience uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q42135",
+    "rps": {"score": 3.9, "confidence": 2},
+    "rps_country": {"KR": {"score": 4.7, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 4.8, "confidence": 2}},
+    "rps_country_interest": {"KR": {"regionalCities": {"score": 5.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q135379",
+    "rps": {"score": 8.0, "confidence": 3},
+    "rps_country": {"FI": {"score": 9.0, "confidence": 3}},
+    "rps_interest": {
+      "entertainmentParks": {"score": 7.9, "confidence": 3},
+      "landmarks": {"score": 7.7, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "FI": {
+        "entertainmentParks": {"score": 9.1, "confidence": 3},
+        "landmarks": {"score": 8.7, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q1191885",
+    "rps": {"score": 8.0, "confidence": 3},
+    "rps_country": {"JP": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.5, "confidence": 3}},
+    "rps_country_interest": {"JP": {"landmarks": {"score": 7.8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1046736",
+    "rps": {"score": 6.3, "confidence": 3},
+    "rps_country": {"JP": {"score": 6.8, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.6, "confidence": 3}},
+    "rps_country_interest": {"JP": {"landmarks": {"score": 8.0, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q3364056",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"US": {"score": 5.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.5, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q937521",
+    "rps": {"score": 8.0, "confidence": 3},
+    "rps_country": {"NO": {"score": 9.0, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.7, "confidence": 3},
+      "museums": {"score": 8.7, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "NO": {
+        "landmarks": {"score": 8.6, "confidence": 3},
+        "museums": {"score": 9.4, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q7986719",
+    "rps": {"score": 3.9, "confidence": 1},
+    "rps_country": {"US": {"score": 4.3, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.9, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.8, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of local woodland and bluff trails and the park's distinctive viewpoints."}
+    ]
+  },
+  {
+    "id": "wd:Q162413",
+    "rps": {"score": 3.6, "confidence": 1},
+    "rps_country": {"LY": {"score": 4.8, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 4.6, "confidence": 1}},
+    "rps_country_interest": {"LY": {"regionalCities": {"score": 5.6, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The city's modern historical significance is established, but surviving historic fabric and accessible interpretation are uncertain following conflict."},
+      {"path": "", "kind": "access", "note": "Security restrictions and ordinary lawful visitor access are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q609383",
+    "rps": {"score": 7.7, "confidence": 3},
+    "rps_country": {"PL": {"score": 8.6, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.5, "confidence": 3}},
+    "rps_country_interest": {"PL": {"nationalParks": {"score": 9.2, "confidence": 3}}}
+  }
+]

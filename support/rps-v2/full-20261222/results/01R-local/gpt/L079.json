@@ -1,0 +1,243 @@
+{
+  "packet": "L079",
+  "places": [
+    {
+      "id": "wd:Q6987721",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны тип и площадь парка, но отсутствуют конкретные природные особенности, характеризующие его как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7041122",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CY/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и тип объекта согласованы, но отсутствуют конкретные особенности пляжа для сравнения с другими достопримечательностями."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7077089",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Принадлежность к провинциальным паркам согласована, но не указаны площадь, природные особенности или охраняемые экосистемы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q725108",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Музей под открытым небом и зоопарк представляют шведскую культуру доиндустриальной эпохи. Тематика и год открытия дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q732838",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Щитовой вулкан на границе двух стран характеризуется конкретной высотой и относительной высотой вершины, применимыми к горе в целом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7405930",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип охраняемой территории, площадь и высота установлены, но конкретные особенности природного объекта как самостоятельной цели поездки не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q740804",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка классифицирует объект как археологический памятник, тогда как описание относится к городу целиком. Возможна подмена масштаба сравниваемого объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q763854",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Древнеегипетское происхождение, датировка и история переноса обелиска в Константинополь дают конкретное историческое основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7679522",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и категория парка согласованы, но отсутствуют конкретные характеристики его территории и природных особенностей."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Расположение в США подтверждается описанием, но особенности парка как самостоятельной цели поездки не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7855841",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Указаны тип охраняемой территории и управляющая организация, но отсутствуют сведения о животных, экосистемах или других конкретных природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8024243",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Категория, местоположение, год создания и происхождение названия не раскрывают конкретных особенностей рекреационной территории как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q80299",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Рекордная высота непрерывного падения воды и указанная высота водопада дают конкретное основание для сравнения природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q816420",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CO/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна, городской тип и административная роль столицы департамента согласованы. Региональное значение и год основания позволяют сравнивать город с аналогичными центрами."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q817149",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Описание и год основания характеризуют населённый пункт, но его региональная роль и конкретные городские особенности не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q819729",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.areaSquareKm"],
+          "reason": "Музейная и мемориальная функции, год открытия и площадь дают конкретные основания для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.areaSquareKm"],
+          "reason": "Совмещение музейной и мемориальной функций, историческая датировка открытия и масштаб территории характеризуют самостоятельный объект поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q822808",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Административная роль столицы аймака и площадь города дают конкретное основание для сравнения региональных городских центров."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q844192",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание охватывает город и остров, тогда как каталог выделяет исторический город. Неясно, к какой части объекта относятся основания сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q880843",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear", "facts.lengthMeters"],
+          "reason": "Назначение моста, год открытия и длина известны, но отсутствуют конкретные архитектурные или исторические особенности для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear", "facts.lengthMeters"],
+          "reason": "Территориальный контекст согласован, однако характеристики моста не раскрывают его значение как самостоятельной цели поездки по стране."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8826",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Административная роль и площадь города известны, но конкретные культурные, исторические или природные особенности самостоятельной цели поездки отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q892711",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DK/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Ботанический сад соответствует категории достопримечательностей. Год основания, площадь и университетская принадлежность дают конкретные основания для сравнения в указанной стране."
+        }
+      ]
+    }
+  ]
+}

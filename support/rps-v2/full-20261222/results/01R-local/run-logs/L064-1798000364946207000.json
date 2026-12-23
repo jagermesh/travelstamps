@@ -1,0 +1,273 @@
+{
+  "packet": "L064",
+  "places": [
+    {
+      "id": "wd:Q1148460",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Аббатство в Великобритании имеет указанную дату основания и архитектурный стиль неоготики, позволяющие сравнивать исторические достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1155248",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Тип конструкции и длина моста характеризуют инженерное сооружение, но недостаточно раскрывают его привлекательность как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1165167",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Принадлежность к музеям и год основания указаны, однако отсутствуют конкретные архитектурные, исторические или экспозиционные особенности достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1165526",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Французский контекст согласован, но дата основания и управляющая организация не раскрывают отличительные особенности музея как достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1188798",
+      "findings": [
+        {
+          "path": "/rps_interest/museums",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Железнодорожная специализация, указанный исторический приоритет и открытие в 1896 году дают конкретные основания для сравнения музеев."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1265588",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка согласован, площадь 4316 квадратных километров даёт конкретное основание для сравнения масштаба парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1267646",
+      "findings": [
+        {
+          "path": "/rps_country/TH",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание относится к бывшему зоопарку в Таиланде. Возможна подмена характеристик существующего объекта характеристиками исторического зоопарка."
+        },
+        {
+          "path": "/rps_country_interest/TH/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория достопримечательностей и подтип зоопарка требуют разграничения бывшего зоопарка и объекта, рассматриваемого в нынешнем состоянии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12736098",
+      "findings": [
+        {
+          "path": "/rps_country/MD",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна, тип музея и год основания указаны, но отсутствуют характеристики, определяющие его привлекательность как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/MD/museums",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и музейная категория согласованы, однако отсутствуют конкретные характеристики коллекций, экспозиций или музейной специализации."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q131617",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Научно-техническая тематика и исторические даты указаны, но отсутствуют сведения об особенностях коллекций или экспозиций, значимых для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Подтверждена музейная специализация, однако недостаточно сведений об отличительных особенностях объекта для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q132676",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание характеризует коммуну во Франции, а категория относится к городам. Возможен перенос характеристик административной территории на городское поселение."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Французский контекст и географические параметры указаны, но отсутствуют конкретные особенности населённого пункта как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1332555",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IS/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна, тип озера и площадь указаны, однако отсутствуют отличительные природные или исторические характеристики для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1337651",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип поселения, островное расположение и высота указаны, но отсутствуют конкретные особенности городской среды."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1371636",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Объект определён как аэропорт. Существует риск подмены привлекательности самостоятельной цели поездки характеристиками транспортной инфраструктуры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1413838",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IS/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Исландский контекст и площадь озера указаны, но отсутствуют конкретные отличительные особенности природной достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1430185",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PS/museums",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Указаны две страны и отдельная управляющая музейная организация. Требуется разграничение странового контекста PS и характеристик управляющего музея."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1431801",
+      "findings": [
+        {
+          "path": "/rps_country/MT",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Расположение на Мальте и основание форта в 1670 году указаны, но недостаточно сведений о его отличительных исторических или архитектурных особенностях."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Категория кинолокаций указана, однако отсутствуют сведения о конкретных произведениях и связи форта с их съёмками."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14512",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CH/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Швейцарский контекст согласован, площадь и высота озера дают конкретные физико-географические основания для сравнения природных достопримечательностей."
+        },
+        {
+          "path": "/rps_country/CH",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота озера известны, однако недостаточно сведений об особенностях природного объекта, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14706084",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и тип парка штата согласованы, но отсутствуют сведения о площади, ландшафте или других отличительных особенностях парка."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка и дата основания указаны, однако недостаточно конкретных природных или территориальных характеристик для сравнения парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14708280",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип, площадь и дата основания парка известны, но отсутствуют сведения об особенностях природы, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1472498",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Расположение, возраст и площадь городского парка указаны, однако отсутствуют сведения об особенностях, определяющих его привлекательность для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/RU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Российский контекст согласован, основание городского парка в 1812 году и его площадь дают основания для исторического и пространственного сравнения."
+        }
+      ]
+    }
+  ]
+}

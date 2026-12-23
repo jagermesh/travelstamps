@@ -1,0 +1,339 @@
+{
+  "packet": "L034",
+  "places": [
+    {
+      "id": "wd:Q4663930",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и площадь водохранилища известны, но конкретные особенности самостоятельной цели поездки не описаны."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Описание относится к водохранилищу; соответствие его территории природному резервату требует уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q481485",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Факты описывают линейный корабль; его соответствие конкретному британскому месту погружения не установлено."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Исторические характеристики корабля могут быть ошибочно перенесены на место погружения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q491567",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны тип и масштаб парка, но отсутствует описание его характерных природных или культурных объектов."
+        },
+        {
+          "path": "/rps_country/KR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна указана, однако конкретные особенности парка как самостоятельной цели поездки не описаны."
+        },
+        {
+          "path": "/rps_country_interest/KR/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Страна и категория согласованы; площадь и год создания позволяют сравнивать национальные парки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q491879",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Древнее происхождение города известно, но сведения о сохранившихся исторических объектах отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49220",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Площадь и год основания характеризуют город, но его особенности как самостоятельной цели поездки не описаны."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна и тип населённого пункта согласованы, однако конкретные туристические особенности города не указаны."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Городской тип, площадь и год основания дают основания для сравнения региональных городов."
+        },
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Страна и городской контекст согласованы; известны площадь и год основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49504010",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна и категория парка согласованы, но особенности территории и рекреации не описаны."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Американский парк штата обозначен, но его характерные особенности как цели поездки неизвестны."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Тип парка согласован, однако отсутствуют конкретные характеристики территории для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q495276",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Серия из сорока династических гробниц описана конкретно; известны её площадь и год включения в список ЮНЕСКО."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5158246",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и площадь резервата известны, но характерные природные комплексы и виды животных не описаны."
+        },
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Страна и природоохранный профиль согласованы; площадь и управляющая организация позволяют сравнивать резерваты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q520675",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и год создания парка известны, но его отличительные тематические особенности и аттракционы не описаны."
+        },
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна указана, но конкретные особенности парка как достопримечательности отсутствуют."
+        },
+        {
+          "path": "/rps_country/DE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Известны категория и год создания парка, но его содержание как самостоятельной цели поездки не раскрыто."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5253242",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна, тип и год создания согласованы, но конкретные природные или рекреационные особенности парка не указаны."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и возраст парка известны, однако характеристики его территории отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5527661",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.areaSquareKm", "facts.namedAfter"],
+          "reason": "Известны масштаб территории и происхождение названия, но конкретные природные или рекреационные особенности не описаны."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Американский контекст и масштаб территории установлены, однако характерные особенности самостоятельной цели поездки отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5714816",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Карточка обозначена как парк штата, а описание относится к каналу; границы сравниваемого объекта требуют уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q579803",
+      "findings": [
+        {
+          "path": "/rps_country/CO",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Административное значение и год основания города известны, однако конкретные особенности самостоятельной цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q607533",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TZ/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Танзанийский контекст и категория национального парка согласованы; площадь и год создания дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q61320",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Статус столицы штата и исторический возраст известны, но конкретные достопримечательности города не представлены."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q631581",
+      "findings": [
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "scope",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Характеристики относятся ко всему острову; конкретная кинолокация и её связь с фильмом не указаны."
+        },
+        {
+          "path": "/rps_country_interest/IE/filmLocations",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Ирландский контекст согласован, но существует риск переноса характеристик целого острова на отдельную кинолокацию."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q64518271",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DK/historicSites",
+          "status": "consistent",
+          "fields": ["name", "countries", "groups", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Датский археологический комплекс кольцевых крепостей обозначен как группа объектов Всемирного наследия с известным годом включения."
+        },
+        {
+          "path": "/rps_country/DK",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание относится к нескольким объектам наследия; сравнение серии как единой самостоятельной цели поездки требует уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q662784",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка города содержит описание муниципалитета; возможна подмена населённого пункта административной территорией."
+        },
+        {
+          "path": "/rps_country/AT",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Австрийский контекст согласован, однако соответствие города и муниципальной территории требует уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6682766",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Страна, категория и управление согласованы, но конкретные характеристики территории парка отсутствуют."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Тип и управляющая организация известны, однако природные и рекреационные особенности парка не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6729649",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и тип пляжа согласованы, но его конкретные отличительные характеристики отсутствуют."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Указан тип объекта, однако отсутствуют сведения о физических или иных характерных особенностях пляжа."
+        }
+      ]
+    }
+  ]
+}

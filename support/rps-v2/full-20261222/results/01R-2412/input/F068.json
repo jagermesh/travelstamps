@@ -1,0 +1,315 @@
+{
+  "packet": "F068",
+  "places": [
+    {
+      "id": "wd:Q662784",
+      "name": "Keutschach am See",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality in Klagenfurt-Land District, Carinthia, Austria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q662784",
+      "coordinates": [
+        46.5931,
+        14.1878
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/AT"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q6682766",
+      "name": "Los Gatos Creek County Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "county park in Campbell, California, United States",
+        "namedAfter": "Los Gatos Creek",
+        "managedBy": "Santa Clara County Parks and Recreation Department"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6682766",
+      "coordinates": [
+        37.27,
+        -121.95
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6729649",
+      "name": "Magaluf Beach",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6729649",
+      "coordinates": [
+        39.5081,
+        2.5367
+      ],
+      "paths": [
+        "/rps_country_interest/ES/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q67842",
+      "name": "Trub",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality in the canton of Bern, Switzerland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q67842",
+      "coordinates": [
+        46.9331,
+        7.8831
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/CH/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps_country/CH"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6826662",
+      "name": "Meziadin Lake Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park in British Columbia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6826662",
+      "coordinates": [
+        56.068,
+        -129.279
+      ],
+      "paths": [
+        "/rps_country_interest/CA/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7206544",
+      "name": "Pocosin Lakes National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Wildlife Refuge in North Carolina, United States",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7206544",
+      "coordinates": [
+        35.751,
+        -76.5102
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7335222",
+      "name": "Rio Grande National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest in Colorado, United States",
+        "highestPoint": "Blanca Peak",
+        "namedAfter": "Rio Grande"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7335222",
+      "coordinates": [
+        37.74,
+        -106.835
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q7355451",
+      "name": "Rockland Lake State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in New York, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7355451",
+      "coordinates": [
+        41.135,
+        -73.923
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q751987",
+      "name": "Masmak Fort",
+      "countries": [
+        {
+          "code": "SA",
+          "name": "Saudi Arabia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "clay and mud-brick fort in the center of Riyadh"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q751987",
+      "coordinates": [
+        24.6311,
+        46.7133
+      ],
+      "paths": [
+        "/rps_country_interest/SA/castles",
+        "/rps_country/SA"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q794130",
+      "name": "Grassholm Island",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "island off Pembrokeshire",
+        "managedBy": "Royal Society for the Protection of Birds"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q794130",
+      "coordinates": [
+        51.7309,
+        -5.4797
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

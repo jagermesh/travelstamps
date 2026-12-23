@@ -1,0 +1,321 @@
+{
+  "packet": "L046",
+  "places": [
+    {
+      "id": "wd:Q1140980",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип горы согласован с описанием, высота 1516 метров даёт конкретную характеристику природного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11445",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота города не раскрывают его культурные, исторические или природные особенности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1194336",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, однако описание относится к площади, а подтип предполагает монумент, создавая риск подмены объекта."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание площади и подтип монумента создают неопределённость относительно объекта самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/RU/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Российский контекст согласован, однако необходимо различать площадь как достопримечательность и монумент, заявленный подтипом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11955121",
+      "findings": [
+        {
+          "path": "/rps_country/ME",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает национальный парк в Черногории, его площадь даёт основание для сравнения масштаба."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка согласован, площадь характеризует масштаб природной территории."
+        },
+        {
+          "path": "/rps_country_interest/ME/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и категория национального парка согласованы, площадь позволяет сравнивать территориальный масштаб."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1204533",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Тип национального парка согласован, площадь и указанная высшая точка характеризуют его природную территорию."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1275181",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.lengthMeters"],
+          "reason": "Вантовая конструкция, длина и высота моста дают конкретное основание для сравнения инженерных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1311497",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание подтверждает физическую галерею современного искусства с конкретным художественным профилем."
+        },
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и группа указаны в каталоге, физическая галерея в Челси имеет конкретную специализацию на современном искусстве."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1343833",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна согласована, однако тип национального монумента и его площадь не раскрывают природоохранную специализацию, необходимую для заявленного интереса."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория национального монумента создаёт риск подмены природоохранного интереса сравнением объектов иной специализации."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1365882",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Описание и подтип водопада согласованы, высота 133 метра даёт конкретное основание для сравнения природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1420178",
+      "findings": [
+        {
+          "path": "/rps_country/PA",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна и тип аэропорта согласованы, однако отсутствуют особенности, характеризующие сам аэропорт как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters", "facts.openedYear"],
+          "reason": "Тип аэропорта, высота и год открытия не раскрывают его самостоятельную туристическую привлекательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1435393",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IS/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Исландский контекст согласован, вулканическое кратерное происхождение и площадь озера характеризуют природную достопримечательность."
+        },
+        {
+          "path": "/rps_country/IS",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает расположение в Исландии, происхождение и площадь озера дают конкретное основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14711842",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип природной территории согласован с описанием, площадь и указанная высота характеризуют непосредственно эту территорию."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1492516",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Описание провинциального музея и год открытия не раскрывают особенности его коллекции или экспозиции."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Для сравнения музея как достопримечательности недостаёт конкретных характеристик коллекции, экспозиции или здания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1520257",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Горный характер национального парка и площадь территории дают конкретные основания для его сравнения."
+        },
+        {
+          "path": "/rps_country/RU",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Каталог указывает Россию, описание неоднозначно обозначает положение относительно Монголии, поэтому принадлежность описанных характеристик российской территории требует уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15274198",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TZ/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и категория национального парка согласованы, островное расположение на озере Виктория является конкретной природной особенностью."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15640816",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание сообщает о парке, однако отсутствуют характеристики его ландшафта, природных объектов или масштаба."
+        },
+        {
+          "path": "/rps_country/GT",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Расположение в Гватемале согласовано, однако конкретные природные особенности парка для сравнения отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1584958",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип национального парка согласован, указанные площадь и высота дают конкретные характеристики природной территории."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Категория национального парка подтверждается описанием, площадь и высота служат параметрами сравнения природных территорий."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15891821",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание указывает лесной парк, каталог относит его к национальным паркам, создавая риск сравнения в неподтверждённой категории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1652932",
+      "findings": [
+        {
+          "path": "/rps_country/NO",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Норвежский контекст согласован, площадь охраняемой территории даёт основание для сравнения её масштаба."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание охраняемой территории совместимо с подтипом национального парка, площадь характеризует её масштаб."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Каталожная категория национального парка совместима с описанием охраняемой территории, площадь позволяет сравнивать территориальный масштаб."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q174309",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Япония указана в каталоге, кратерное происхождение и площадь озера характеризуют природную достопримечательность."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип озера согласован с описанием, кратерное происхождение и площадь дают конкретное основание для сравнения."
+        },
+        {
+          "path": "/rps_country/JP",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Принадлежность к Японии указана в каталоге, происхождение и площадь озера служат конкретными характеристиками для сравнения."
+        }
+      ]
+    }
+  ]
+}

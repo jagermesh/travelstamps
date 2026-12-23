@@ -1,0 +1,363 @@
+{
+  "packet": "L026",
+  "places": [
+    {
+      "id": "wd:Q6899575",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.managedBy"],
+          "reason": "Название обозначает отдельную зону, подтип указывает парк штата, а сведения об управляющей организации не уточняют границы объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5349938",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Указаны тип парка и штат, но отсутствуют характеристики природных особенностей для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1015899",
+      "findings": [
+        {
+          "path": "/rps_country/TH",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Указаны город, провинция и высота расположения, но отсутствуют конкретные культурные или природные особенности города."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип населённого пункта согласуется с интересом, но сведения о городской истории, масштабе и региональной роли отсутствуют."
+        },
+        {
+          "path": "/rps_country_interest/TH/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна и тип населённого пункта согласованы, но нет конкретных характеристик для сравнения региональных городов Таиланда."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Описание города и его высота не раскрывают особенностей самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1072823",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны категория, площадь и год создания парка, но отсутствует описание его природных особенностей."
+        },
+        {
+          "path": "/rps_country_interest/JP/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Категория японского квазинационального парка, его площадь и год создания дают конкретные параметры сравнения."
+        },
+        {
+          "path": "/rps_country/JP",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и масштаб парка указаны, но отсутствуют сведения о характерных ландшафтах или природных объектах."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Категория парка согласуется с интересом, площадь и год создания позволяют сравнивать парки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11274",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle", "facts.architect", "facts.floors"],
+          "reason": "Тип небоскрёба, высота, этажность, архитектурный стиль и авторство дают конкретные основания для сравнения самостоятельных архитектурных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15278644",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Указаны тип исторического объекта и признание ЮНЕСКО, но отсутствуют характеристики сохранившейся застройки, архитектуры или культурного наследия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1547653",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Карстовая пещерная система в Италии соответствует типу природной достопримечательности и имеет конкретную геологическую характеристику."
+        },
+        {
+          "path": "/rps_country/IT",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Указаны страна и геологический тип объекта, но отсутствуют сведения о масштабе системы или особенностях пещерных образований."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1571753",
+      "findings": [
+        {
+          "path": "/rps_country/NO",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна, категория и площадь парка известны, но отсутствуют характеристики его природных ландшафтов."
+        },
+        {
+          "path": "/rps_country_interest/NO/nationalParks",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Категория национального парка Норвегии согласуется с интересом, площадь и год создания дают параметры сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Площадь и год создания характеризуют парк, но конкретные природные особенности самостоятельной цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1621383",
+      "findings": [
+        {
+          "path": "/rps_country/IS",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указаны страна и тип природного объекта, но отсутствуют сведения о масштабе или характерных особенностях водопада."
+        },
+        {
+          "path": "/rps_country_interest/IS/waterfalls",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Тип объекта соответствует интересу, но отсутствуют высота, ширина или другие конкретные характеристики водопада."
+        },
+        {
+          "path": "/rps_country_interest/IS/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Водопад соответствует категории природных достопримечательностей, но отсутствуют его индивидуальные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q162835",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Тип железной дороги согласуется с промышленным наследием, а год признания ЮНЕСКО даёт конкретную характеристику историко-культурного значения объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1640500",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Ледниковое происхождение, значительная площадь и высота расположения озера дают конкретные природные параметры сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q177174",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IS/landmarks",
+          "status": "consistent",
+          "fields": ["name", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Название обозначает фаллологическую тематику, описание подтверждает тип музея и страну, а год открытия характеризует историю учреждения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q190210",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/filmLocations",
+          "status": "scope",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка описывает греческий остров целиком, а принадлежность конкретных кинолокаций к этому объекту не раскрыта."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "scope",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Остров отнесён к кинолокациям без указания связанного фильма или конкретного места съёмок."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1971197",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BE/unesco",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Описание подтверждает тип башни и страну, но отсутствуют сведения о включении именно этого объекта в наследие ЮНЕСКО."
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Указана принадлежность к группе ЮНЕСКО, но отсутствуют сведения о признании объекта или составе соответствующего объекта наследия."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Средневековый период и назначение колокольной башни дают конкретные историко-архитектурные основания для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription"],
+          "reason": "Средневековая колокольная башня представляет конкретный архитектурный объект с указанным историческим периодом и назначением."
+        },
+        {
+          "path": "/rps_country/BE",
+          "status": "consistent",
+          "fields": ["facts.shortDescription"],
+          "reason": "Расположение в Бельгии, средневековый период и назначение башни дают основания для сравнения архитектурных целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/BE/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип башни, средневековое происхождение и расположение в Бельгии согласуются с категорией исторических достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q198963",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Подтип обозначает горнолыжный курорт, а описание относится к деревне, поэтому применимость площади и высоты ко всему курорту неясна."
+        },
+        {
+          "path": "/rps_country/PL",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Польская деревня и горнолыжный курорт могут представлять разные объекты сравнения, их соответствие не уточнено."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q202158",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Год основания и площадь характеризуют город, но отсутствуют сведения о его конкретных исторических, культурных или природных особенностях."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип города, год основания и площадь дают конкретные исторические и территориальные параметры сравнения региональных городов."
+        },
+        {
+          "path": "/rps_country_interest/FI/regionalCities",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Город расположен в указанной стране и регионе, год основания и площадь позволяют сравнивать региональные города Финляндии."
+        },
+        {
+          "path": "/rps_country/FI",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны региональная принадлежность, возраст и площадь города, но отсутствуют характеристики его особенностей как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2039160",
+      "findings": [
+        {
+          "path": "/rps_country/LT",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Страна, площадь и год создания парка указаны, но его конкретные природные особенности не описаны."
+        },
+        {
+          "path": "/rps_country_interest/LT/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Региональный парк расположен в Литве, площадь и год создания дают конкретные параметры сравнения парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q220063",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PT/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип зоопарка и расположение в Португалии согласованы, год основания даёт конкретную историческую характеристику учреждения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q223499",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Описаны транспортная функция, год открытия и управление аэропортом, но отсутствуют характеристики аэропорта как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/SE/airports",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Указаны международная функция аэропорта в Швеции, год открытия и управляющая организация, что даёт конкретные параметры сравнения аэропортов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q223920",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CG/regionalCities",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает тип города и страну, год основания и площадь дают конкретные параметры сравнения региональных городов."
+        }
+      ]
+    }
+  ]
+}

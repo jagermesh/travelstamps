@@ -1,0 +1,453 @@
+{
+  "packet": "L006",
+  "places": [
+    {
+      "id": "wd:Q3780",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SL/capitals",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Подтверждён статус столицы Сьерра-Леоне, указаны год основания и площадь для сравнения столиц."
+        },
+        {
+          "path": "/rps_country/SL",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Не описаны конкретные культурные, исторические или природные особенности города как самостоятельной цели поездки по стране."
+        },
+        {
+          "path": "/rps_interest/capitals",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Столичный статус подтверждён, год основания и площадь дают конкретные параметры сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Статус столицы и общие параметры города не раскрывают конкретных особенностей самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q504368",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IN/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип аэропорта и расположение в Индии подтверждены, площадь позволяет сравнивать масштаб аэропортов."
+        },
+        {
+          "path": "/rps_interest/airports",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает тип объекта, площадь характеризует масштаб аэропорта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5551507",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Факты характеризуют подводную лодку, тогда как карточка обозначает место погружения. Характеристики самого места не установлены."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание подводной лодки не устанавливает связь конкретного места погружения с самостоятельной целью поездки в Великобритании."
+        },
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Есть риск переноса характеристик подводной лодки на достопримечательность в Великобритании без описания соответствующего места."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Фактическое описание судна не характеризует заявленную достопримечательность как место."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q83063",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MY/filmLocations",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Расположение небоскрёбов в Малайзии подтверждено, отсутствуют сведения о конкретных съёмках или связи с кинопроизведениями."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Архитектурные характеристики известны, но конкретная связь объекта с кинематографом не указана."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15926",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SI/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Город в Словении соответствует категории, площадь и высота дают параметры сравнения городов."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городской тип подтверждён, указаны площадь и высота расположения."
+        },
+        {
+          "path": "/rps_country/SI",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Отсутствует описание особенностей города, значимых для сравнения самостоятельных целей поездки по Словении."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Географические параметры города не раскрывают его конкретных культурных или природных особенностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2566990",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Национальный лес отнесён к США, его масштаб и конкретная высшая точка характеризуют природный объект."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Значительная площадь леса и указанная высшая точка дают конкретные характеристики для сравнения природных целей поездки."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["kind", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Каталог относит национальный лес к охраняемым территориям, площадь и высшая точка характеризуют его природный масштаб."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3411109",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тематический парк расположен во Франции, год основания и площадь дают конкретные параметры сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип тематического парка подтверждён, указаны его возраст и площадь."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q386661",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Дата основания и площадь города не раскрывают конкретных особенностей самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/JP/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Подтверждён город в Японии, дата основания и площадь позволяют сравнивать его с другими региональными городами."
+        },
+        {
+          "path": "/rps_country/JP",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Не описаны конкретные особенности города, значимые при выборе самостоятельной цели поездки по Японии."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Городской тип подтверждён, год основания и площадь дают параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q492185",
+      "findings": [
+        {
+          "path": "/rps_country/GM",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Указаны тип и масштаб парка в стране, отсутствует описание его конкретных природных особенностей."
+        },
+        {
+          "path": "/rps_country_interest/GM/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Страна указана каталогом, тип национального парка подтверждён, площадь и год основания позволяют сравнивать парки."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип национального парка подтверждён, известны площадь и год основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49568202",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "countries", "facts.shortDescription"],
+          "reason": "Тип парка и страна согласованы, отсутствуют сведения о площади или природных особенностях для сравнения парков."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип парка подтверждён, конкретные характеристики территории или природных объектов отсутствуют."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Расположение и тип парка известны, но его особенности как самостоятельной цели поездки по США не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Отсутствуют конкретные сведения о природных или иных особенностях парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5457990",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Подтверждён прибрежный резерват дикой природы, указаны площадь и управляющая организация."
+        },
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Тип и расположение резервата в США подтверждены, площадь и прибрежное положение дают параметры сравнения."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Прибрежное положение и площадь известны, конкретные природные особенности резервата как цели поездки не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Отсутствуют сведения о конкретных природных объектах, видах животных или особенностях ландшафта резервата."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q821275",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters", "facts.namedAfter"],
+          "reason": "Не описаны особенности аэропорта, значимые для сравнения его как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/IN",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters", "facts.namedAfter"],
+          "reason": "Расположение аэропорта в Индии подтверждено, отсутствуют конкретные характеристики для сравнения самостоятельных целей поездки по стране."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1001901",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EG/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна согласована, городской тип указан каталогом, но описание не содержит конкретных характеристик города для сравнения."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Кроме высоты расположения отсутствуют сведения о размере, истории или иных характеристиках города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1006155",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Общие параметры города не раскрывают конкретных особенностей, значимых для самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/UY",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Город в Уругвае подтверждён, отсутствуют конкретные культурные или природные характеристики для сравнения целей поездки по стране."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1031986",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует крейсер, но не устанавливает свойства соответствующей достопримечательности в Австралии."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Принадлежность крейсера военно-морскому флоту не характеризует место погружения как самостоятельную цель поездки в Австралии."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Есть риск переноса характеристик исторического судна на достопримечательность, обозначенную как место погружения."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Факты описывают крейсер, тогда как для сравнения целей поездки требуются характеристики заявленного места погружения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q116943542",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Статус Всемирного наследия и площадь известны, конкретные археологические объекты и их особенности не описаны."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Археологический тип согласуется с категорией исторических мест, площадь и год включения во Всемирное наследие дают параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q152820",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Национальный парк расположен в США, площадь и год основания дают конкретные параметры сравнения парков."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Тип национального парка подтверждён, известны площадь, год основания и управляющая организация."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Отсутствует описание конкретных природных или исторических особенностей парка, значимых для самостоятельной поездки по США."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q207891",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FI/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает город в регионе Финляндии, год основания и площадь дают параметры сравнения региональных городов."
+        },
+        {
+          "path": "/rps_country/FI",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Не описаны конкретные исторические, культурные или природные особенности города для сравнения самостоятельных целей поездки по Финляндии."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Описание согласуется с городским типом, дата основания и площадь дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q225896",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Монументальный неолитический курган с указанной датировкой представляет конкретный исторический объект для сравнения целей поездки."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Расположение в Великобритании подтверждено, неолитическое происхождение и датировка характеризуют конкретную историческую цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q26898114",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Подтверждена морская охраняемая территория, площадь и год основания позволяют сравнивать природоохранные объекты."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Морской характер и масштаб территории известны, конкретные природные особенности самостоятельной цели поездки не описаны."
+        }
+      ]
+    }
+  ]
+}

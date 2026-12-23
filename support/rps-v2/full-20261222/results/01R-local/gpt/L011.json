@@ -1,0 +1,405 @@
+{
+  "packet": "L011",
+  "places": [
+    {
+      "id": "wd:Q37588",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Расположение в национальном парке Калифорнии и высота водопада дают конкретное основание для сравнения в США."
+        },
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Природная достопримечательность в Калифорнии характеризуется высотой падения воды 116 метров."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Высота водопада и его расположение в национальном парке характеризуют самостоятельную природную достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q482497",
+      "findings": [
+        {
+          "path": "/rps_country/KR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Страна и транспортная функция согласованы, но самостоятельная туристическая значимость аэропорта не раскрыта."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Указаны транспортное назначение и управляющая организация, отсутствуют характеристики аэропорта как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q733998",
+      "findings": [
+        {
+          "path": "/rps_country/BR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear", "facts.namedAfter"],
+          "reason": "Бразильское расположение, дата открытия и происхождение названия не раскрывают самостоятельную туристическую привлекательность аэропорта."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.namedAfter"],
+          "reason": "Отсутствуют конкретные архитектурные, культурные или иные характеристики аэропорта, представляющие самостоятельный интерес для поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q736006",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Наскальная живопись является конкретной культурной особенностью пещеры и основанием для самостоятельного туристического интереса."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Пещера с наскальной живописью на юго-западе Франции соответствует стране и имеет конкретную культурную характеристику."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q773704",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Место захоронения третьего имама ислама и исламская архитектура определяют религиозную и архитектурную специфику достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q797085",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Лондонская коммуникационная башня высотой 189 метров характеризуется современной архитектурой и соответствует страновому контексту."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.heightMeters", "facts.architecturalStyle", "facts.architect", "facts.floors"],
+          "reason": "Высота, этажность, архитектурный стиль и автор проекта дают конкретное основание для сравнения башни как архитектурного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8017366",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Указан пляж, но отсутствуют конкретные природные или рекреационные характеристики, значимые для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Расположение пляжа в США согласовано, его индивидуальные природные и рекреационные особенности не описаны."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание относится к пляжу, тогда как каталог относит его к паркам штата. Возникает риск подмены объекта при сравнении."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q819530",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Немецкий контекст указан в каталоге, тип парка развлечений согласован, площадь и год открытия дают основания для сравнения."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Тип парка развлечений, его площадь и год открытия определяют конкретные параметры сравнения рекреационных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q939766",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NL/lakes",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Озеро в центральной части Нидерландов имеет конкретную характеристику масштаба — площадь 700 квадратных километров."
+        },
+        {
+          "path": "/rps_country_interest/NL/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип природной достопримечательности и страна согласованы, площадь характеризует масштаб водного объекта."
+        },
+        {
+          "path": "/rps_country/NL",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Расположение в Нидерландах и значительная площадь озера дают конкретное основание для сравнения природных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q208006",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Административная роль города и высота над уровнем моря не раскрывают его конкретные туристические особенности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3397857",
+      "findings": [
+        {
+          "path": "/rps_country/IR",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип горнолыжного курорта и страна согласованы, отсутствуют характеристики склонов, инфраструктуры или масштаба курорта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q129677",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание относится к частично заброшенному городу, а подтип обозначает археологический объект. Единица сравнения требует уточнения."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Археологическая и историческая классификация создаёт риск оценки отдельного памятника по характеристикам целого города."
+        },
+        {
+          "path": "/rps_country_interest/UA/historicSites",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Украинский контекст согласован, однако описан город, а конкретный исторический или археологический объект не определён."
+        },
+        {
+          "path": "/rps_country/UA",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, но описание города и археологический подтип создают неоднозначность объекта самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q132892788",
+      "findings": [
+        {
+          "path": "/rps_country/ES",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Для расположенных в Испании ворот отсутствуют конкретные исторические или архитектурные характеристики самостоятельной достопримечательности."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["name", "facts.shortDescription"],
+          "reason": "Определены конкретные ворота городской стены, но их индивидуальные исторические и архитектурные особенности не раскрыты."
+        },
+        {
+          "path": "/rps_country_interest/ES/unesco",
+          "status": "scope",
+          "fields": ["countries", "name", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка описывает отдельные ворота. Их принадлежность к объекту всемирного наследия не раскрыта, возможен перенос характеристик всей стены."
+        },
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна и общий тип достопримечательности указаны, но отсутствуют конкретные архитектурные и исторические характеристики ворот."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Тип сооружения определён, отсутствуют сведения о возрасте, архитектуре или исторической роли конкретных ворот."
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "scope",
+          "fields": ["name", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание отдельной части стены не определяет её отношение к объекту всемирного наследия и границы соответствующей единицы сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15725130",
+      "findings": [
+        {
+          "path": "/rps_country/TH",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Таиландский контекст, площадь охраняемой территории и год включения во всемирное наследие дают конкретные основания для сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Масштаб охраняемой территории и принадлежность к всемирному наследию характеризуют самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1621256",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear", "facts.lengthMeters", "facts.namedAfter"],
+          "reason": "Парижский мост характеризуется датой открытия, длиной и мемориальным происхождением названия в согласованном страновом контексте."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.openedYear", "facts.namedAfter", "facts.lengthMeters"],
+          "reason": "Дата открытия, длина моста и связь названия с историческим событием дают основания для сравнения самостоятельного сооружения."
+        },
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.namedAfter", "facts.lengthMeters"],
+          "reason": "Французский контекст и тип сооружения согласованы, дата открытия, длина и происхождение названия характеризуют достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q194450",
+      "findings": [
+        {
+          "path": "/rps_country/GR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Древнее укреплённое горное прохождение в центральной Греции имеет конкретную историческую и географическую характеристику."
+        },
+        {
+          "path": "/rps_country_interest/GR/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Древний укреплённый проход в центральной Греции соответствует страновому и историческому контексту сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Древность и историческая оборонительная функция прохода дают конкретное основание для самостоятельного интереса к объекту."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Описание древнего укреплённого прохода раскрывает историческое назначение места и соответствует тематике исторических объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1994806",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Мадридский объект сочетает зоопарк и аквариум, имеет указанный год основания и соответствует страновому контексту."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q223649",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Высота 983 метра и указанное мировое положение по высоте характеризуют водопад как природную достопримечательность."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Высота водопада и его указанное положение среди высочайших водопадов мира дают конкретное основание для самостоятельного интереса."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3895714",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип национального парка и год основания указаны, отсутствуют конкретные природные характеристики самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/VN",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна согласована, но отсутствуют сведения о ландшафтах, экосистемах или масштабе парка."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Классификация национального парка согласована, однако его площадь, природные особенности и охраняемые экосистемы не описаны."
+        },
+        {
+          "path": "/rps_country_interest/VN/nationalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и тематическая категория согласованы, отсутствуют конкретные характеристики природы или масштаба для сравнения национальных парков Вьетнама."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5015969",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Парк штата в Иллинойсе соответствует стране и тематике, площадь и год основания дают конкретные параметры сравнения."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип парка штата согласован, площадь 57,9 квадратного километра и год основания позволяют сравнивать масштаб и историю территории."
+        }
+      ]
+    }
+  ]
+}

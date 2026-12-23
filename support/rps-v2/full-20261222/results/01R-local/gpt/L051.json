@@ -1,0 +1,315 @@
+{
+  "packet": "L051",
+  "places": [
+    {
+      "id": "wd:Q845891",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FI/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Озеро в Финляндии соответствует категории природных достопримечательностей, а его площадь позволяет сравнивать масштаб объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q848416",
+      "findings": [
+        {
+          "path": "/rps_country/HU",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Указаны расположение, площадь и год основания ботанического сада, но отсутствуют характеристики коллекций, важные для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q853364",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Карстовые ландшафты описаны обобщённо. Не уточнено, соответствует ли указанная площадь конкретному природному резервату или более широкому объекту наследия."
+        },
+        {
+          "path": "/rps_country_interest/CN/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Китайский контекст согласован, но границы и природоохранная категория сравниваемого объекта относительно карстовых ландшафтов не уточнены."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q864639",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Расположение и год основания зоопарка указаны, но отсутствуют характеристики его коллекции животных, важные для самостоятельной поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип учреждения и год основания не раскрывают особенностей зоопарка как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Зоопарк в Риме соответствует заявленной категории достопримечательностей, а основание в 1911 году характеризует продолжительность его истории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q865607",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["name", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Указаны музейный профиль, год открытия и управляющая организация, но отсутствует описание коллекций и экспозиции."
+        },
+        {
+          "path": "/rps_country/JP",
+          "status": "insufficient",
+          "fields": ["countries", "name", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Японская принадлежность указана в каталоге, но особенности музейной экспозиции, обосновывающие самостоятельную поездку, неизвестны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8987086",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Археологический характер объекта установлен, но отсутствуют сведения о его историческом периоде, находках и сохранившихся элементах."
+        },
+        {
+          "path": "/rps_country/CH",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Швейцарское расположение согласовано, но конкретные исторические особенности участка как самостоятельной цели поездки не раскрыты."
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Каталог относит археологический участок к объектам ЮНЕСКО, но структурированные факты не уточняют его включение в соответствующий объект наследия."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип соответствует историческим объектам, но отсутствуют датировка, сведения об археологических находках и сохранившихся элементах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q900",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Год основания и площадь характеризуют возраст и масштаб города, но отсутствуют сведения о конкретных культурных или природных особенностях самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q9047135",
+      "findings": [
+        {
+          "path": "/rps_country/ES",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Расположение музея в Испании и год основания известны, но содержание и особенности экспозиции не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип учреждения и год основания не раскрывают конкретных особенностей музейной коллекции как основания для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q92779096",
+      "findings": [
+        {
+          "path": "/rps_country/CH",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Расположение и высота вершины известны, но отсутствуют дополнительные природные особенности, характеризующие её как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country_interest/CH/mountains",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Швейцарская горная вершина соответствует тематике, а абсолютная высота служит конкретной характеристикой для сравнения гор."
+        },
+        {
+          "path": "/rps_country_interest/CH/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Горная вершина в Швейцарии соответствует категории природных достопримечательностей и имеет конкретную высотную характеристику."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q931881",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Указаны масштаб, расположение, история учреждения и управление лесом, но отсутствует описание его конкретных природных особенностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q936884",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SE/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.unescoYear"],
+          "reason": "Шведское металлургическое предприятие соответствует промышленному наследию. Год основания и включение в список ЮНЕСКО характеризуют историческую значимость объекта."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.unescoYear"],
+          "reason": "Промышленный профиль, основание в 1681 году и включение в список ЮНЕСКО дают конкретные основания для сравнения исторических достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q683110",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/caves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Канадский объект описан как археологический памятник, связанный с охотой на бизонов. Его соответствие пещерной тематике не установлено."
+        },
+        {
+          "path": "/rps_interest/caves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Пещерная категория создаёт риск подмены археологического памятника другим природным объектом. Сведения о пещере отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1009360",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Австралийский национальный парк соответствует стране и интересу, а указанная площадь позволяет сравнивать территориальный масштаб парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q10345031",
+      "findings": [
+        {
+          "path": "/rps_country/BR",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Бразильское расположение, площадь и год основания известны, но конкретные природные особенности территории для самостоятельной поездки не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота характеризуют территорию, но отсутствуют сведения о ландшафтах и других отличительных природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q10498496",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Название охватывает архитектурное наследие архитектора. Состав объекта ЮНЕСКО и его соотношение с отдельным памятником как целью поездки не уточнены."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Обобщённое архитектурное наследие представлено категорией отдельного памятника. Без уточнения состава возникает риск переноса характеристик отдельных сооружений на весь объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q106959880",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и австралийское расположение согласованы. Площадь является конкретной характеристикой для сравнения парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q107675480",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Культурный ландшафт Всемирного наследия в Мадриде имеет определённый профиль и территориальный масштаб, значимые для сравнения самостоятельных культурных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q109576",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Островная группа близ Сицилии соответствует итальянскому контексту природных достопримечательностей. Площадь характеризует масштаб всей группы островов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1121848",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Известны тип и расположение парка, но отсутствуют конкретные природные характеристики, важные для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страновой контекст согласован, но отсутствуют сведения о масштабе территории и отличительных природных особенностях парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1126279",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Известны тип, площадь, год основания и управляющая организация парка, но конкретные ландшафтные и природные особенности не описаны."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "packet": "F131",
+  "places": [
+    {
+      "id": "wd:Q674801",
+      "name": "Schilthorn",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "On Her Majesty's Secret Service"
+      ],
+      "facts": {
+        "shortDescription": "mountain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q674801",
+      "coordinates": [
+        46.5572,
+        7.8353
+      ],
+      "paths": [
+        "/rps_interest/filmLocations"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q679169",
+      "name": "Comayagua",
+      "countries": [
+        {
+          "code": "HN",
+          "name": "Honduras"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Honduras"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q679169",
+      "coordinates": [
+        14.4528,
+        -87.6379
+      ],
+      "paths": [
+        "/rps_country/HN"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q679345",
+      "name": "Chubu Centrair International Airport",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport on an artificial island in Ise Bay, Japan",
+        "openedYear": 2005,
+        "namedAfter": "Chūbu region",
+        "managedBy": "Central Japan International Airport Company"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q679345",
+      "coordinates": [
+        34.8583,
+        136.8053
+      ],
+      "paths": [
+        "/rps_country/JP"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q709319",
+      "name": "Bathinda",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "headquarter and city in Bathinda District, Punjab, India"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q709319",
+      "coordinates": [
+        30.2133,
+        74.9519
+      ],
+      "paths": [
+        "/rps_country/IN",
+        "/rps_country_interest/IN/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q733710",
+      "name": "Mount Aso",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "volcano in Kumamoto Prefecture, Japan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q733710",
+      "coordinates": [
+        32.885,
+        131.1042
+      ],
+      "paths": [
+        "/rps_country_interest/JP/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q735025",
+      "name": "Cabo Frio",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality of Rio de Janeiro state, Brazil"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q735025",
+      "coordinates": [
+        -22.8789,
+        -42.0189
+      ],
+      "paths": [
+        "/rps_country_interest/BR/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7397704",
+      "name": "Saddle Mountain State Natural Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state natural area in the Coast Range of Oregon, USA",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7397704",
+      "coordinates": [
+        45.9662,
+        -123.686
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7405951",
+      "name": "Salt Springs State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Pennsylvania, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7405951",
+      "coordinates": [
+        41.9139,
+        -75.8664
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7413416",
+      "name": "San Bernard National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Texas, United States",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7413416",
+      "coordinates": [
+        28.8667,
+        -95.5333
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q755871",
+      "name": "Atikaki Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park in Manitoba, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q755871",
+      "coordinates": [
+        51.473,
+        -95.438
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

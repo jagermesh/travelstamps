@@ -1,0 +1,303 @@
+{
+  "packet": "F137",
+  "places": [
+    {
+      "id": "wd:Q193420",
+      "name": "Miercurea Ciuc",
+      "countries": [
+        {
+          "code": "RO",
+          "name": "Romania"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of the county of Harghita, Romania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q193420",
+      "coordinates": [
+        46.3594,
+        25.8039
+      ],
+      "paths": [
+        "/rps_country/RO"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1938854",
+      "name": "Misol Há",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Chiapas, Mexico"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1938854",
+      "coordinates": [
+        17.3908,
+        -91.9985
+      ],
+      "paths": [
+        "/rps_country/MX"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1970614",
+      "name": "Rila Monastery Nature Park",
+      "countries": [
+        {
+          "code": "BG",
+          "name": "Bulgaria"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "nature park in Kyustendil, Bulgaria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1970614",
+      "coordinates": [
+        42.1479,
+        23.6272
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1970945",
+      "name": "Buffalo AKG Art Museum",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in New York, US",
+        "architect": "Augustus Saint-Gaudens, Edward Brodhead Green"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1970945",
+      "coordinates": [
+        42.9325,
+        -78.8756
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q19746970",
+      "name": "Pandawa Beach",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Bali, Indonesia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q19746970",
+      "coordinates": [
+        -8.8453,
+        115.1864
+      ],
+      "paths": [
+        "/rps_country_interest/ID/landmarks",
+        "/rps",
+        "/rps_country/ID"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q199551",
+      "name": "Urmia Lake",
+      "countries": [
+        {
+          "code": "IR",
+          "name": "Iran"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "lakes",
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "salt lake in Iran",
+        "namedAfter": "Urmia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q199551",
+      "coordinates": [
+        37.662,
+        45.405
+      ],
+      "paths": [
+        "/rps_country_interest/IR/lakes"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q202905",
+      "name": "Lake Okeechobee",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "freshwater lake in the state of Florida, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q202905",
+      "coordinates": [
+        26.95,
+        -80.8
+      ],
+      "paths": [
+        "/rps_country_interest/US/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q20473484",
+      "name": "Kula-Salihli Geopark",
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "geopark in Manisa, Turkey"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q20473484",
+      "coordinates": [
+        38.5964,
+        28.6625
+      ],
+      "paths": [
+        "/rps_country_interest/TR/stateAndRegionalParks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q205119",
+      "name": "Cajamarca",
+      "countries": [
+        {
+          "code": "PE",
+          "name": "Peru"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of Cajamarca, Peru"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q205119",
+      "coordinates": [
+        -7.1575,
+        -78.5175
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2097137",
+      "name": "Vashlovani National Park",
+      "countries": [
+        {
+          "code": "GE",
+          "name": "Georgia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Georgia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2097137",
+      "coordinates": [
+        41.2,
+        46.3833
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

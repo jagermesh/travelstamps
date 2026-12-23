@@ -1,0 +1,310 @@
+{
+  "packet": "F163",
+  "places": [
+    {
+      "id": "wd:Q6177128",
+      "name": "Jemez National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {},
+      "coordinates": [
+        35.7778,
+        -106.688
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q637187",
+      "name": "National Archaeological Museum of Athens",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Athens, Greece",
+        "openedYear": 1893
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q637187",
+      "coordinates": [
+        37.9892,
+        23.7322
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6378133",
+      "name": "Isla Contoy National Park",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Mexico",
+        "managedBy": "National Commission of Protected Natural Areas"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6378133",
+      "coordinates": [
+        21.4889,
+        -86.7917
+      ],
+      "paths": [
+        "/rps_country/MX",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q6476685",
+      "name": "Lake Louise State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Mower County, Minnesota, USA",
+        "namedAfter": "Lake Louise"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6476685",
+      "coordinates": [
+        43.5336,
+        -92.5255
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q650992",
+      "name": "El Kala National Park",
+      "countries": [
+        {
+          "code": "DZ",
+          "name": "Algeria"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Algeria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q650992",
+      "coordinates": [
+        36.8167,
+        8.4167
+      ],
+      "paths": [
+        "/rps_country_interest/DZ/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q655633",
+      "name": "Pernštejn Castle",
+      "countries": [
+        {
+          "code": "CZ",
+          "name": "Czech Republic"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Wanted",
+        "Nosferatu"
+      ],
+      "facts": {
+        "shortDescription": "castle in the Czech Republic",
+        "architecturalStyle": "Gothic architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q655633",
+      "coordinates": [
+        49.4508,
+        16.3189
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q664330",
+      "name": "Ischgl",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality in Landeck District, Tyrol, Austria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q664330",
+      "coordinates": [
+        47.0131,
+        10.2881
+      ],
+      "paths": [
+        "/rps_country_interest/AT/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q66815885",
+      "name": "Zona Central da Cidade de Angra do Heroísmo",
+      "countries": [
+        {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cultural heritage monument in Angra do Heroísmo, Azores, Portugal"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q66815885",
+      "coordinates": [
+        38.65,
+        -27.2167
+      ],
+      "paths": [
+        "/rps_country_interest/PT/unesco",
+        "/rps",
+        "/rps_country/PT",
+        "/rps_interest/unesco"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q680685",
+      "name": "Country Music Hall of Fame and Museum",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "hall of fame",
+        "openedYear": 1961
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q680685",
+      "coordinates": [
+        36.1583,
+        -86.7761
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6919427",
+      "name": "Mount Arapiles-Tooan State Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Victoria, Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6919427",
+      "coordinates": [
+        -36.776,
+        141.712
+      ],
+      "paths": [
+        "/rps_country/AU"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

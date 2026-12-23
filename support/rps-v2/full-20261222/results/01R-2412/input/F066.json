@@ -1,0 +1,307 @@
+{
+  "packet": "F066",
+  "places": [
+    {
+      "id": "wd:Q3364017",
+      "name": "Banning State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Minnesota, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364017",
+      "coordinates": [
+        46.1647,
+        -92.8544
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3571276",
+      "name": "Dinópolis",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "paleontological museum and theme park in Spain",
+        "openedYear": 2001
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3571276",
+      "coordinates": [
+        40.3329,
+        -1.0805
+      ],
+      "paths": [
+        "/rps_country_interest/ES/landmarks",
+        "/rps",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q387762",
+      "name": "Kartchner Caverns State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in the US state of Arizona"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q387762",
+      "coordinates": [
+        31.8375,
+        -110.3472
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q43421",
+      "name": "Richmond",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "independent city in and capital of the U.S. state of Virginia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q43421",
+      "coordinates": [
+        37.5408,
+        -77.4367
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q44923",
+      "name": "Addis Ababa Bole International Airport",
+      "countries": [
+        {
+          "code": "ET",
+          "name": "Ethiopia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Addis Ababa, Ethiopia",
+        "openedYear": 1961,
+        "namedAfter": "Bole, Addis Ababa"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q44923",
+      "coordinates": [
+        8.9778,
+        38.7994
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q4663930",
+      "name": "Abberton Reservoir",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "reservoir in the United Kingdom",
+        "managedBy": "Essex Wildlife Trust"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4663930",
+      "coordinates": [
+        51.82,
+        0.86
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q481485",
+      "name": "SMS Markgraf",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "1913 König-class battleship",
+        "managedBy": "Imperial German Navy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q481485",
+      "coordinates": [
+        58.8912,
+        -3.1669
+      ],
+      "paths": [
+        "/rps_country/GB",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q491567",
+      "name": "Gyeongju National Park",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q491567",
+      "coordinates": [
+        35.8675,
+        129.2225
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/KR",
+        "/rps_country_interest/KR/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q491879",
+      "name": "Termez",
+      "countries": [
+        {
+          "code": "UZ",
+          "name": "Uzbekistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Uzbekistan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q491879",
+      "coordinates": [
+        37.2242,
+        67.2783
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q49220",
+      "name": "Fremont",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Alameda County, California, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49220",
+      "coordinates": [
+        37.5486,
+        -121.9883
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/US/regionalCities"
+      ],
+      "checks": []
+    }
+  ]
+}

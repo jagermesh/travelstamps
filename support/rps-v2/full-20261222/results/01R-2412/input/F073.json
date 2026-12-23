@@ -1,0 +1,311 @@
+{
+  "packet": "F073",
+  "places": [
+    {
+      "id": "wd:Q2383378",
+      "name": "Hirkan National Park",
+      "countries": [
+        {
+          "code": "AZ",
+          "name": "Azerbaijan"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "one of the national parks of Azerbaijan country."
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2383378",
+      "coordinates": [
+        38.6306,
+        48.7117
+      ],
+      "paths": [
+        "/rps_country_interest/AZ/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q25004788",
+      "name": "Hartford Beach State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in South Dakota, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q25004788",
+      "coordinates": [
+        45.4027,
+        -96.6659
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2565876",
+      "name": "Salt Cathedral of Zipaquirá",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "underground Roman Catholic church in Colombia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2565876",
+      "coordinates": [
+        5.0188,
+        -74.0093
+      ],
+      "paths": [
+        "/rps_country_interest/CO/historicSites"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q262958",
+      "name": "Bash Bish Falls State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Massachusetts, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q262958",
+      "coordinates": [
+        42.1162,
+        -73.4963
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2660049",
+      "name": "Kuala Lumpur Bird Park",
+      "countries": [
+        {
+          "code": "MY",
+          "name": "Malaysia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "public aviary in Kuala Lumpur, Malaysia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2660049",
+      "coordinates": [
+        3.1424,
+        101.6885
+      ],
+      "paths": [
+        "/rps_country_interest/MY/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2807",
+      "name": "Madrid",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals",
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2807",
+      "coordinates": [
+        40.4169,
+        -3.7033
+      ],
+      "paths": [
+        "/rps_country_interest/ES/regionalCities",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2984229",
+      "name": "Colonial Creek Falls",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in North Cascades National Park, Washington; highest waterfall in the continental United States",
+        "heightMeters": 788
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2984229",
+      "coordinates": [
+        48.6702,
+        -121.14
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps",
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": [
+        "access",
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q3079100",
+      "name": "Arapaho National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest in north-central Colorado, United States",
+        "highestPoint": "Grays Peak"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3079100",
+      "coordinates": [
+        39.5886,
+        -105.643
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q3079162",
+      "name": "Tonto National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest in Arizona, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3079162",
+      "coordinates": [
+        33.8443,
+        -111.285
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q30970",
+      "name": "Jamestown",
+      "countries": [
+        {
+          "code": "SH",
+          "name": "Saint Helena, Ascension and Tristan da Cunha"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of Saint Helena",
+        "namedAfter": "James II of England"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q30970",
+      "coordinates": [
+        -15.9251,
+        -5.7179
+      ],
+      "paths": [
+        "/rps_country/SH",
+        "/rps_country_interest/SH/regionalCities"
+      ],
+      "checks": []
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "packet": "F180",
+  "places": [
+    {
+      "id": "wd:Q5050280",
+      "name": "Castle Rock State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Ogle County, Illinois, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5050280",
+      "coordinates": [
+        41.9689,
+        -89.3819
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5101060",
+      "name": "Chinhoyi Caves",
+      "countries": [
+        {
+          "code": "ZW",
+          "name": "Zimbabwe"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "group of caves in north central Zimbabwe"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5101060",
+      "coordinates": [
+        -17.35,
+        30.125
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q5127206",
+      "name": "Clark County Wetlands Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park in Las Vegas, Nevada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5127206",
+      "coordinates": [
+        36.1009,
+        -115.0233
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5179707",
+      "name": "Cowichan River Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park in British Columbia, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5179707",
+      "coordinates": [
+        48.7722,
+        -123.8958
+      ],
+      "paths": [
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5192895",
+      "name": "Culebra National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "unit of the U.S. Fish and Wildlife Service in Culebra, Puerto Rico",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5192895",
+      "coordinates": [
+        18.3383,
+        -65.2579
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q525077",
+      "name": "Wallowa–Whitman National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "United States national forest in Oregon",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q525077",
+      "coordinates": [
+        45.3333,
+        -117.001
+      ],
+      "paths": [
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q533156",
+      "name": "Villa Carlotta",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "building in Tremezzina, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q533156",
+      "coordinates": [
+        45.9864,
+        9.2308
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q5350933",
+      "name": "El Capitán State Beach",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in California, United States",
+        "namedAfter": "José Francisco Ortega"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5350933",
+      "coordinates": [
+        34.4606,
+        -120.024
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5539",
+      "name": "Great Slave Lake",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in the Northwest Territories of Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5539",
+      "coordinates": [
+        61.6667,
+        -114.0
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5568180",
+      "name": "Glenbow Ranch Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park of Alberta, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5568180",
+      "coordinates": [
+        51.167,
+        -114.393
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

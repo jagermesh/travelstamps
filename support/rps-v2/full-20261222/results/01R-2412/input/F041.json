@@ -1,0 +1,324 @@
+{
+  "packet": "F041",
+  "places": [
+    {
+      "id": "wd:Q500253",
+      "name": "Kuala Lumpur International Airport",
+      "countries": [
+        {
+          "code": "MY",
+          "name": "Malaysia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in Selangor, Malaysia",
+        "openedYear": 1998,
+        "namedAfter": "Kuala Lumpur",
+        "managedBy": "Malaysia Airports"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q500253",
+      "coordinates": [
+        2.7456,
+        101.7097
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/MY"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5060520",
+      "name": "Central Catchment Nature Reserve",
+      "countries": [
+        {
+          "code": "SG",
+          "name": "Singapore"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "nature reserve"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5060520",
+      "coordinates": [
+        1.3667,
+        103.8
+      ],
+      "paths": [
+        "/rps_country_interest/SG/natureReserves"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5137614",
+      "name": "Coachella Valley National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area located near Palm Desert, California",
+        "namedAfter": "Coachella Valley",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5137614",
+      "coordinates": [
+        33.7983,
+        -116.319
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q5224024",
+      "name": "Darlingtonia State Natural Site",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park and botanical preserve in Oregon, USA",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5224024",
+      "coordinates": [
+        44.046,
+        -124.096
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q537641",
+      "name": "Qasr Kharana",
+      "countries": [
+        {
+          "code": "JO",
+          "name": "Jordan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "desert castle located in present-day eastern Jordan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q537641",
+      "coordinates": [
+        31.7289,
+        36.4628
+      ],
+      "paths": [
+        "/rps_interest/castles",
+        "/rps_country_interest/JO/castles"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q543419",
+      "name": "Iron pillar of Delhi",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "7.2 m pillar in the Qutb complex, Mehrauli, Delhi, India, erected in the 5th century CE",
+        "heightMeters": 7.0,
+        "unescoYear": 1993
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q543419",
+      "coordinates": [
+        28.5247,
+        77.1851
+      ],
+      "paths": [
+        "/rps_country/IN",
+        "/rps",
+        "/rps_country_interest/IN/landmarks"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q616058",
+      "name": "Kjelfossen",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Aurland, Norway",
+        "heightMeters": 755
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q616058",
+      "coordinates": [
+        60.8741,
+        6.8521
+      ],
+      "paths": [
+        "/rps_country/NO",
+        "/rps_country_interest/NO/waterfalls"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6537216",
+      "name": "Lewis and Clark National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Wildlife refuge in Clatsop County, Oregon",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6537216",
+      "coordinates": [
+        46.2165,
+        -123.6346
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q658262",
+      "name": "Danilov Monastery",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "monastery"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q658262",
+      "coordinates": [
+        55.7108,
+        37.6306
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/RU",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/RU/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q692370",
+      "name": "Hagerman Fossil Beds National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national monument in the United States",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q692370",
+      "coordinates": [
+        42.7903,
+        -114.945
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

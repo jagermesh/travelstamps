@@ -1,0 +1,231 @@
+{
+  "packet": "L110",
+  "places": [
+    {
+      "id": "wd:Q48329",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны административная роль и год основания города, но отсутствуют конкретные культурные, исторические или природные особенности для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4876802",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип парка и страна согласованы. Высота над уровнем моря не раскрывает природные особенности парка как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q495",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Подтверждены городской тип и площадь, но отсутствуют конкретные культурные, архитектурные или природные особенности города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4953665",
+      "findings": [
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна, категория и площадь парка согласованы. Отсутствуют сведения о природных особенностях, определяющих самостоятельный интерес к поездке."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5032874",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Тип парка и территориальный контекст согласованы. Сведения об управляющей организации не раскрывают природные или рекреационные особенности объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5091016",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и категория парка согласованы, а указанная площадь позволяет сравнивать масштаб территории с другими парками."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q51100199",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Историческая часть города и статус объекта Всемирного наследия дают конкретное основание для сравнения культурно-исторических направлений."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q51103",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административная роль, год основания и площадь характеризуют город, но отсутствуют сведения о конкретных особенностях самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5120088",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Категория парка согласована, но отсутствуют сведения о площади, природных особенностях или характере рекреационной территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5176223",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка и территориальный контекст согласованы. Год основания не раскрывает особенности парка как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5192820",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна, тип и площадь парка согласованы. Отсутствуют конкретные природные или рекреационные характеристики для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q521155",
+      "findings": [
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "scope",
+          "fields": ["groups", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Сведения характеризуют театр и его архитектуру. Связь с конкретными съёмками отсутствует, поэтому возможна подмена кинематографического интереса архитектурным."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5241685",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и категория парка согласованы, но отсутствуют конкретные сведения о его территории, природных или исторических особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q526488",
+      "findings": [
+        {
+          "path": "/rps_interest/airports",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.elevationMeters"],
+          "reason": "Международный аэропорт соответствует интересу. Год открытия и высота над уровнем моря дают конкретные сравнительные характеристики."
+        },
+        {
+          "path": "/rps_country_interest/US/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.elevationMeters"],
+          "reason": "Страна и категория аэропорта подтверждены описанием. Год открытия и высота над уровнем моря позволяют сравнивать объект в указанной категории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5317",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Страна и тип сооружения согласованы. Назначение смотровой башни, высота и архитектурный стиль дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5352268",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует систему охраняемых территорий в Пуэрто-Рико. Принадлежность отдельного объекта к указанной стране и категории требует уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q536955",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.architect", "facts.inceptionYear"],
+          "reason": "Тип монумента согласован с описанием. Высота, авторство и год создания дают конкретные архитектурные и исторические основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5505",
+      "findings": [
+        {
+          "path": "/rps_country_interest/UG/lakes",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка охватывает озеро в нескольких странах. Общая площадь не характеризует отдельно угандийскую часть озера."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5576258",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Категория парка и территориальный контекст согласованы. Отсутствуют сведения о площади, ландшафте или рекреационных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5612362",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Подтверждены категория национального парка и год основания. Отсутствуют конкретные природные характеристики, обосновывающие самостоятельную цель поездки."
+        }
+      ]
+    }
+  ]
+}

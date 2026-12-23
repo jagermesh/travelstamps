@@ -1,0 +1,361 @@
+{
+  "packet": "F007",
+  "places": [
+    {
+      "id": "wd:Q244898",
+      "name": "New Taipei City",
+      "countries": [
+        {
+          "code": "TW",
+          "name": "Taiwan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Taiwan, and most populous municipality of Taiwan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q244898",
+      "coordinates": [
+        25.0125,
+        121.465
+      ],
+      "paths": [
+        "/rps_country/TW"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q46815",
+      "name": "Israel Museum",
+      "countries": [
+        {
+          "code": "IL",
+          "name": "Israel"
+        },
+        {
+          "code": "PS",
+          "name": "Palestine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national museum of the state of Israel in Jerusalem",
+        "openedYear": 1965,
+        "architect": "Alfred Mansfeld"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q46815",
+      "coordinates": [
+        31.7725,
+        35.2042
+      ],
+      "paths": [
+        "/rps_country_interest/IL/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q49472616",
+      "name": "Aniakchak National Preserve",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_preserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national preserve in Lake and Peninsula Borough, Alaska, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49472616",
+      "coordinates": [
+        56.865,
+        -157.7208
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q55619850",
+      "name": "The Architectural Work of Le Corbusier",
+      "countries": [
+        {
+          "code": "AR",
+          "name": "Argentina"
+        },
+        {
+          "code": "BE",
+          "name": "Belgium"
+        },
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        },
+        {
+          "code": "DE",
+          "name": "Germany"
+        },
+        {
+          "code": "FR",
+          "name": "France"
+        },
+        {
+          "code": "IN",
+          "name": "India"
+        },
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "serial World Heritage Site in seven countries around the world",
+        "architect": "Le Corbusier",
+        "unescoYear": 2016
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q55619850",
+      "coordinates": [
+        46.4684,
+        6.8293
+      ],
+      "paths": [
+        "/rps_country_interest/DE/unesco",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/DE/landmarks"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q593870",
+      "name": "Virgin Komi Forests",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area of Russia",
+        "unescoYear": 1995
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q593870",
+      "coordinates": [
+        65.0667,
+        60.15
+      ],
+      "paths": [
+        "/rps_interest/unesco",
+        "/rps_country_interest/RU/unesco"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q692174",
+      "name": "San Basilio de Palenque",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "human settlement"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q692174",
+      "coordinates": [
+        10.1033,
+        -75.199
+      ],
+      "paths": [
+        "/rps_country_interest/CO/unesco",
+        "/rps_country_interest/CO/historicSites",
+        "/rps_country/CO"
+      ],
+      "checks": [
+        "group",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q7680184",
+      "name": "Tallulah Gorge State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in northwest Georgia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7680184",
+      "coordinates": [
+        34.7398,
+        -83.3952
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q844430",
+      "name": "Phuket",
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Phuket province, Thailand"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q844430",
+      "coordinates": [
+        7.8881,
+        98.3975
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q1077596",
+      "name": "Lake Malawi National Park",
+      "countries": [
+        {
+          "code": "MW",
+          "name": "Malawi"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park",
+        "unescoYear": 1984
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1077596",
+      "coordinates": [
+        -14.0333,
+        34.8833
+      ],
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps"
+      ],
+      "checks": [
+        "evidence",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q1214318",
+      "name": "Longobards in Italy: Places of Power",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "world heritage site in Italy",
+        "unescoYear": 2011
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1214318",
+      "coordinates": [
+        46.0942,
+        13.4331
+      ],
+      "paths": [
+        "/rps_interest/unesco",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "series"
+      ]
+    }
+  ]
+}

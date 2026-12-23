@@ -1,0 +1,245 @@
+[
+  {
+    "id": "wd:Q183562",
+    "rps": {"score": 9.6, "confidence": 3},
+    "rps_country": {
+      "SY": {"score": 9.9, "confidence": 3}
+    },
+    "rps_interest": {
+      "landmarks": {"score": 9.7, "confidence": 3},
+      "sacredPlaces": {"score": 9.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "SY": {
+        "landmarks": {"score": 9.9, "confidence": 3},
+        "sacredPlaces": {"score": 9.9, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q64699201",
+    "rps": {"score": 8.7, "confidence": 3},
+    "rps_country": {
+      "TR": {"score": 9.1, "confidence": 3}
+    },
+    "rps_interest": {
+      "historicSites": {"score": 9.2, "confidence": 3},
+      "unesco": {"score": 9.1, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "TR": {
+        "historicSites": {"score": 9.4, "confidence": 3},
+        "unesco": {"score": 9.3, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q20963673",
+    "rps": {"score": 7.7, "confidence": 2},
+    "rps_country": {
+      "TR": {"score": 8.3, "confidence": 2}
+    },
+    "rps_interest": {
+      "historicSites": {"score": 8.5, "confidence": 2},
+      "unesco": {"score": 8.5, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "TR": {
+        "historicSites": {"score": 8.8, "confidence": 2},
+        "unesco": {"score": 8.8, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q632689",
+    "rps": {"score": 6.8, "confidence": 3},
+    "rps_country": {
+      "SG": {"score": 8.8, "confidence": 3}
+    },
+    "rps_interest": {
+      "landmarks": {"score": 6.5, "confidence": 3},
+      "museums": {"score": 7.4, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "SG": {
+        "landmarks": {"score": 8.2, "confidence": 3},
+        "museums": {"score": 9.1, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q924254",
+    "rps": {"score": 7.9, "confidence": 3},
+    "rps_country": {
+      "GB": {"score": 8.2, "confidence": 3}
+    },
+    "rps_interest": {
+      "landmarks": {"score": 7.8, "confidence": 3},
+      "museums": {"score": 8.5, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "GB": {
+        "landmarks": {"score": 8, "confidence": 3},
+        "museums": {"score": 8.6, "confidence": 3}
+      }
+    },
+    "issues": [
+      {
+        "path": "",
+        "kind": "evidence",
+        "note": "The convention center description omits the principal Titanic exhibition and its historic shipyard setting."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q12829733",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {
+      "BR": {"score": 8.8, "confidence": 3}
+    },
+    "rps_interest": {
+      "regionalCities": {"score": 8.9, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "BR": {
+        "regionalCities": {"score": 9.3, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q2443707",
+    "rps": {"score": 7, "confidence": 3},
+    "rps_country": {
+      "GB": {"score": 7.7, "confidence": 3}
+    },
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 7.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "GB": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 8, "confidence": 3}
+      }
+    },
+    "issues": [
+      {
+        "path": "/rps_interest/filmLocations",
+        "kind": "evidence",
+        "note": "The listed film does not establish the filmed spaces, narrative importance or recognisability of the location."
+      },
+      {
+        "path": "/rps_country_interest/GB/filmLocations",
+        "kind": "evidence",
+        "note": "Specific scenes and their surviving visitor-accessible settings are insufficiently established for comparison."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q21935129",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {
+      "AU": {"score": null, "confidence": 0}
+    },
+    "rps_interest": {
+      "nationalParks": {"score": null, "confidence": 0}
+    },
+    "rps_country_interest": {
+      "AU": {
+        "nationalParks": {"score": null, "confidence": 0}
+      }
+    },
+    "issues": [
+      {
+        "path": "",
+        "kind": "identity",
+        "note": "The coordinates suggest the Red Rock coastal area, but the specifically named national park and its boundaries cannot be established."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q5551507",
+    "rps": {"score": 1.4, "confidence": 2},
+    "rps_country": {
+      "GB": {"score": 1.6, "confidence": 2}
+    },
+    "rps_interest": {
+      "diveSites": {"score": null, "confidence": 0},
+      "landmarks": {"score": 1.8, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "GB": {
+        "diveSites": {"score": null, "confidence": 0},
+        "landmarks": {"score": 1.9, "confidence": 2}
+      }
+    },
+    "issues": [
+      {
+        "path": "",
+        "kind": "access",
+        "note": "This submerged wartime submarine wreck requires specialized access. Lawful diving availability and any war grave restrictions are unestablished."
+      },
+      {
+        "path": "/rps_interest/diveSites",
+        "kind": "evidence",
+        "note": "Insufficient knowledge of wreck condition, practical dive access and visibility."
+      },
+      {
+        "path": "/rps_country_interest/GB/diveSites",
+        "kind": "evidence",
+        "note": "Wreck condition and lawful diving arrangements are insufficiently established for comparison with British wreck dives."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q47037432",
+    "rps": {"score": 8, "confidence": 2},
+    "rps_country": {
+      "DE": {"score": 8.6, "confidence": 3}
+    },
+    "rps_interest": {
+      "historicSites": {"score": 8.5, "confidence": 2},
+      "unesco": {"score": 8.5, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "DE": {
+        "historicSites": {"score": 8.9, "confidence": 3},
+        "unesco": {"score": 8.9, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q700927",
+    "rps": {"score": 0.5, "confidence": 2},
+    "rps_country": {
+      "NO": {"score": 0.6, "confidence": 2}
+    },
+    "rps_interest": {
+      "diveSites": {"score": 0.7, "confidence": 2},
+      "landmarks": {"score": 0.8, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "NO": {
+        "diveSites": {"score": 0.7, "confidence": 2},
+        "landmarks": {"score": 0.9, "confidence": 2}
+      }
+    },
+    "issues": [
+      {
+        "path": "",
+        "kind": "access",
+        "note": "The deep submarine wreck is a wartime grave carrying hazardous mercury cargo, with no established ordinary visitor access."
+      },
+      {
+        "path": "/rps_interest/diveSites",
+        "kind": "group",
+        "note": "Extreme depth and mercury contamination severely undermine its suitability as a recreational dive destination."
+      },
+      {
+        "path": "/rps_country_interest/NO/diveSites",
+        "kind": "group",
+        "note": "The hazardous deep wreck offers negligible practical visitor diving value compared with established Norwegian wreck sites."
+      }
+    ]
+  }
+]

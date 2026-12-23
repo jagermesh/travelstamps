@@ -1,0 +1,237 @@
+{
+  "packet": "L111",
+  "places": [
+    {
+      "id": "wd:Q5641470",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Исторический храмовый комплекс на Гавайях представляет конкретную культурную характеристику регионального парка в США."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q56973",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип аэропорта и площадь характеризуют транспортный объект, но отсутствуют сведения о его привлекательности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5875351",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Природный парк соответствует категории охраняемых территорий Испании, указанная площадь позволяет сравнивать масштабы парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q593115",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Мечеть соответствует категории религиозных достопримечательностей, дата основания и аббасидский архитектурный стиль дают конкретные характеристики для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q593481",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Подтип определяет объект как водопад, тогда как описание идентифицирует его как каньон."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q605959",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CN/entertainmentParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна соответствует каталогу, тематический парк Disney соответствует интересу, год основания и площадь характеризуют конкретный объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6119176",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Пляжный характер прибрежного парка в Нью-Йорке и его площадь дают конкретное основание для сравнения целей поездки по США."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q63434023",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "groups", "kind", "subtype", "facts.shortDescription"],
+          "reason": "Охраняемый национальный памятник в Юте имеет конкретную палеонтологическую специализацию, значимую для сравнения природных территорий США."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "kind", "subtype", "facts.shortDescription"],
+          "reason": "Тип охраняемой территории и палеонтологический характер объекта дают основание для сравнения природоохранных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q64462328",
+      "findings": [
+        {
+          "path": "/rps_country/LT",
+          "status": "scope",
+          "fields": ["name", "subtype", "countries", "facts.shortDescription"],
+          "reason": "Название обозначает архитектурное наследие определённого периода, подтип предполагает исторический город. Границы объекта Всемирного наследия в Литве не уточнены."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q645157",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.unescoYear", "facts.architecturalStyle"],
+          "reason": "Исторический монастырь с датой основания, годом включения в список ЮНЕСКО и цистерцианской архитектурой обладает конкретными культурными характеристиками."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6477442",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка, расположение в Колорадо и год основания не раскрывают природные или рекреационные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6484242",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Для парка в Айдахо указана площадь, но отсутствуют конкретные исторические, природные или рекреационные особенности, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6514538",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны тип природной территории и год основания, отсутствуют сведения о характерных ландшафтах или других особенностях самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q655470",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Монументальный фонтан характеризуется конкретным авторством, датой создания и барочным архитектурным стилем."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q656587",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Нидерландская крепость XVII века в Парамарибо соответствует исторической достопримечательности Суринама и имеет конкретный культурно-исторический контекст."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6651812",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и категория парка определены каталогом, описание подтверждает общий тип объекта, площадь позволяет сравнивать масштаб парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6693088",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Каталог определяет объект как парк штата, тогда как описание идентифицирует его как лес штата в Иллинойсе."
+        },
+        {
+          "path": "/rps",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Подтип парка штата расходится с указанным в описании типом леса штата."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q671475",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.namedAfter"],
+          "reason": "Сведения характеризуют аэропорт, историю открытия и происхождение названия, но отсутствуют конкретные особенности, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q685790",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Культурная направленность тематического парка и его площадь дают конкретные характеристики для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q688964",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["name", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Название обозначает ледник, подтип и описание характеризуют горнолыжный курорт. Возникает риск переноса характеристик курорта на природную достопримечательность."
+        }
+      ]
+    }
+  ]
+}

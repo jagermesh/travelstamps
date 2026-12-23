@@ -1,0 +1,435 @@
+{
+  "packet": "L021",
+  "places": [
+    {
+      "id": "wd:Q3462692",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указан тип горнолыжного курорта, но отсутствуют характеристики горнолыжной зоны и масштаб курорта как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q391162",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NL/entertainmentParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Нидерландский парк развлечений соответствует стране и интересу, а указанная площадь позволяет сравнивать масштаб парков."
+        },
+        {
+          "path": "/rps_interest/entertainmentParks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип парка развлечений и его площадь дают конкретное основание для сравнения внутри категории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5027451",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, однако описание исторического музея и парка создаёт риск подмены природоохранного интереса историческим."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Историческая направленность национального памятника создаёт риск подмены интереса к природным территориям музейной тематикой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5038784",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NZ/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип курорта и страна согласованы, но отсутствуют сведения о масштабе или отличительных особенностях горнолыжного объекта."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Для сравнения достопримечательностей недостаёт конкретных характеристик горнолыжного курорта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5222739",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Парк штата Нью-Йорк с кемпингом и указанным региональным управляющим органом соответствует стране и интересу."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Описание крупного общественного парка с кемпингом в Нью-Йорке характеризует его как самостоятельную рекреационную цель в США."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5363986",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и год основания известны, но отсутствуют природные или рекреационные особенности парка как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Категория и страна согласованы, но недостаёт характеристик территории, ландшафта или рекреационного назначения парка."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и год основания парка известны, но его природные и рекреационные особенности не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Недостаёт конкретных особенностей парка, характеризующих его как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5484",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AZ/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Масштаб трансграничного водоёма описан целиком, bez характеристик достопримечательностей его азербайджанской стороны."
+        },
+        {
+          "path": "/rps_country/AZ",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Характеристики всего Каспийского моря создают риск подмены самостоятельной цели поездки в Азербайджане трансграничным объектом."
+        },
+        {
+          "path": "/rps_country_interest/AZ/lakes",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь относится ко всему озеру, а характеристики его азербайджанской части отсутствуют."
+        },
+        {
+          "path": "/rps_country_interest/IR/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Общие характеристики водоёма создают риск переноса особенностей всего Каспийского моря на его иранскую сторону."
+        },
+        {
+          "path": "/rps_country_interest/KZ/lakes",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Приведены характеристики трансграничного озера целиком, а сведения о его казахстанской части отсутствуют."
+        },
+        {
+          "path": "/rps_country_interest/IR/lakes",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Размер всего озера создаёт риск подмены характеристик водоёма в контексте Ирана общими трансграничными характеристиками."
+        },
+        {
+          "path": "/rps_country_interest/KZ/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Отсутствуют особенности казахстанской стороны, позволяющие сравнивать объект среди достопримечательностей Казахстана."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q65936861",
+      "findings": [
+        {
+          "path": "/rps_country/ZA",
+          "status": "scope",
+          "fields": ["name", "countries", "facts.shortDescription"],
+          "reason": "Название обозначает совокупность мемориальных мест в ЮАР, создавая риск сравнения серии как единой самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "facts.shortDescription"],
+          "reason": "Совокупность мест наследия создаёт риск переноса характеристик серии на отдельную самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country_interest/ZA/landmarks",
+          "status": "scope",
+          "fields": ["name", "countries", "subtype", "facts.shortDescription"],
+          "reason": "Карточка объединяет места наследия в ЮАР, создавая риск сравнения серии с отдельным памятником."
+        },
+        {
+          "path": "/rps_country_interest/ZA/unesco",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Объект Всемирного наследия в ЮАР и указанный год включения дают основание для сравнения самой записи ЮНЕСКО."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Название охватывает совокупность мест наследия, а подтип памятника создаёт риск подмены серии отдельной достопримечательностью."
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Описание объекта Всемирного наследия и год включения характеризуют серию непосредственно как объект сравнения ЮНЕСКО."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q663673",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Французская принадлежность карточки, тип замка и год основания 1340 дают конкретное историческое основание для сравнения целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/FR/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Замок с указанным годом основания соответствует историческому интересу и французскому контексту карточки."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип замка и основание в 1340 году дают конкретную историческую характеристику самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип замка и год основания позволяют сравнивать исторические объекты по характеру и времени возникновения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q68103",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CH/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Курортный город в швейцарском кантоне Берн соответствует категории, а площадь и высота конкретизируют его характеристики."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Курортный характер города, площадь и высота дают конкретные основания для сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6914568",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Охраняемая территория в США и профиль управляющего органа согласованы, но отсутствуют характеристики экосистем и охраняемых видов."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Природоохранный контекст согласован, но недостаёт сведений о средах обитания, охраняемых видах или природных особенностях территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q744748",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Обслуживание Хьюстона аэропортом создаёт риск подмены самостоятельной цели поездки в США транспортной функцией объекта."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Транспортное назначение аэропорта создаёт риск сравнения пересадочного объекта как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7653098",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Парк штата Мэриленд соответствует стране и категории, но отсутствуют конкретные природные и рекреационные характеристики."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип парка согласован, но недостаёт сведений о территории, природных объектах или рекреационных особенностях."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Местоположение в США указано, но отсутствуют особенности парка, характеризующие его как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Описание сообщает только тип и местоположение парка, без конкретных особенностей самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q776956",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера, площадь 19,4 квадратного километра и высота характеризуют масштаб и физические особенности природного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7960331",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NZ/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад в Новой Зеландии соответствует контексту достопримечательностей, а высота 153 метра конкретизирует его масштаб."
+        },
+        {
+          "path": "/rps_country/NZ",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад высотой 153 метра представляет конкретно охарактеризованный природный объект для сравнения самостоятельных целей поездки в Новой Зеландии."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип водопада и измеренная высота дают конкретную характеристику природной достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q806225",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Древний арочный мост-плотина длиной 500 метров имеет конкретные исторические, архитектурные и масштабные характеристики."
+        },
+        {
+          "path": "/rps_country/IR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Древний мост-плотина в Иране и указанная длина дают конкретное основание для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/IR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Иранский контекст, древняя арочная конструкция и длина сооружения согласуются со сравнением достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q828386",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Функция международного аэропорта создаёт риск подмены самостоятельной цели поездки транспортным обслуживанием."
+        },
+        {
+          "path": "/rps_country/IT",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Обслуживание Милана аэропортом создаёт риск переноса транспортной значимости на самостоятельную привлекательность цели поездки в Италии."
+        },
+        {
+          "path": "/rps_interest/airports",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Международный аэропорт и указанный год открытия дают конкретные основания для сравнения аэропортов по назначению и истории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q862401",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип аэропорта создаёт риск подмены самостоятельной цели поездки объектом транспортной инфраструктуры."
+        },
+        {
+          "path": "/rps_country/BR",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Аэропорт в Сан-Паулу создаёт риск подмены самостоятельной цели поездки в Бразилии транспортным объектом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8716",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Международный аэропорт в Великобритании создаёт риск подмены самостоятельной цели поездки транспортной функцией."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Транспортное назначение международного аэропорта создаёт риск сравнения инфраструктурного объекта как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q978805",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указаны тип населённого пункта и местоположение, но отсутствуют конкретные культурные, исторические или природные особенности города."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "packet": "R11",
+  "places": [
+    {
+      "id": "wd:Q3776436",
+      "name": "Cueva de La Pasiega",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cultural property in Puente Viesgo, Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3776436",
+      "region": "Cantabria",
+      "verified_context": "Туристический портал Испании указывает закрытие Ла-Пасьеги для широкой публики и отдельную процедуру обращения.",
+      "paths": [
+        "/rps",
+        "/rps_country/ES",
+        "/rps_country_interest/ES/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q742353",
+      "name": "The Gully Marine Protected Area",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "marine protected area in Nova Scotia, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q742353",
+      "region": "Nova Scotia",
+      "verified_context": "Канадское ведомство выделяет подводный каньон The Gully как место обитания китообразных с морским режимом охраны.",
+      "paths": [
+        "/rps",
+        "/rps_country/CA",
+        "/rps_country_interest/CA/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q1547",
+      "name": "Lyon–Saint-Exupéry Airport",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in Lyon, France",
+        "openedYear": 1975,
+        "namedAfter": "Antoine de Saint-Exupéry, Lyon"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1547",
+      "region": "Auvergne-Rhône-Alpes",
+      "regions": [
+        "Auvergne-Rhône-Alpes",
+        "departmental district of the Rhône"
+      ],
+      "verified_context": "Бюро Калатравы относит выразительное сооружение в Лионе к железнодорожной станции при аэропорте Сент-Экзюпери.",
+      "paths": [
+        "/rps_country_interest/FR/airports",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q14692644",
+      "name": "Hill Annex Mine State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Itasca County, Minnesota, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14692644",
+      "region": "Minnesota",
+      "verified_context": "Департамент природных ресурсов Миннесоты объявил постоянное закрытие Hill Annex Mine State Park.",
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q273834",
+      "name": "Longmen Grottoes",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "temple",
+      "groups": [
+        "caves",
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cave in People's Republic of China",
+        "unescoYear": 2000
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q273834",
+      "region": "Henan",
+      "verified_context": "Лунмэнь — ансамбль созданных человеком буддийских пещер и ниш со скульптурами в скале.",
+      "paths": [
+        "/rps_country_interest/CN/caves",
+        "/rps_interest/caves"
+      ]
+    },
+    {
+      "id": "wd:Q4345340",
+      "name": "Pripyat amusement park",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "amusement park closed down after Chernobyl disaster"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4345340",
+      "region": "Kyiv Oblast",
+      "verified_context": "Объект в Припяти — заброшенные аттракционы с колесом обозрения. Работающий парк развлечений здесь не подтверждён.",
+      "paths": [
+        "/rps_country_interest/UA/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ]
+    },
+    {
+      "id": "wd:Q2373648",
+      "name": "Santuario della Madonna del Divino Amore",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "filmLocations",
+        "historicSites"
+      ],
+      "films": [
+        "Nights of Cabiria"
+      ],
+      "facts": {
+        "shortDescription": "church in Rome, Italy",
+        "architect": "Filippo Raguzzini",
+        "architecturalStyle": "early Christian art",
+        "namedAfter": "Mary"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2373648",
+      "region": "Lazio",
+      "verified_context": "Киноведческий источник указывает съёмки у святилища Divino Amore и работу в студийной декорации для «Ночей Кабирии».",
+      "paths": [
+        "/rps_country_interest/IT/filmLocations",
+        "/rps_interest/filmLocations"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "packet": "F168",
+  "places": [
+    {
+      "id": "wd:Q1018701",
+      "name": "Thakhèk",
+      "countries": [
+        {
+          "code": "LA",
+          "name": "Laos"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Laos"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1018701",
+      "coordinates": [
+        17.4,
+        104.8
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1020087",
+      "name": "Sviatohirsk",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city of Ukraine"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1020087",
+      "coordinates": [
+        49.0358,
+        37.5658
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/UA"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1049842",
+      "name": "Kilmainham Gaol",
+      "countries": [
+        {
+          "code": "IE",
+          "name": "Ireland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "In the Name of the Father",
+        "The Wind That Shakes the Barley",
+        "The Italian Job",
+        "Michael Collins"
+      ],
+      "facts": {
+        "shortDescription": "former prison in Ireland",
+        "openedYear": 1796
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1049842",
+      "coordinates": [
+        53.3417,
+        -6.3094
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q10566",
+      "name": "Saskatoon",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "largest city in Saskatchewan, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q10566",
+      "coordinates": [
+        52.1352,
+        -106.6584
+      ],
+      "paths": [
+        "/rps_country/CA",
+        "/rps_country_interest/CA/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q108094935",
+      "name": "Nice, Winter Resort Town of the Riviera",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "world heritage site in France",
+        "unescoYear": 2021
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q108094935",
+      "coordinates": [
+        43.7017,
+        7.2723
+      ],
+      "paths": [
+        "/rps_country_interest/FR/historicSites",
+        "/rps_country_interest/FR/unesco"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1086670",
+      "name": "Les Orres",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "commune in Hautes-Alpes, France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1086670",
+      "coordinates": [
+        44.5139,
+        6.5508
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q11234584",
+      "name": "Museum of Modern Art",
+      "countries": [
+        {
+          "code": "SI",
+          "name": "Slovenia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art gallery in Ljubljana, Slovenia",
+        "openedYear": 1948,
+        "architect": "Edvard Ravnikar"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q11234584",
+      "coordinates": [
+        46.053,
+        14.4988
+      ],
+      "paths": [
+        "/rps_country_interest/SI/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1136204",
+      "name": "Camaçari",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality of Bahia State, Brazil"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1136204",
+      "coordinates": [
+        -12.6978,
+        -38.3239
+      ],
+      "paths": [
+        "/rps_country/BR"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q1140475",
+      "name": "Friendship Bridge",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        },
+        {
+          "code": "PY",
+          "name": "Paraguay"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "deck arch bridge between Brazil and Paraguay in South America",
+        "openedYear": 1965,
+        "lengthMeters": 552
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1140475",
+      "coordinates": [
+        -25.5096,
+        -54.6011
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1146881",
+      "name": "Palacio de La Moneda",
+      "countries": [
+        {
+          "code": "CL",
+          "name": "Chile"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "seat of the president of the Republic of Chile"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1146881",
+      "coordinates": [
+        -33.443,
+        -70.6539
+      ],
+      "paths": [
+        "/rps_country_interest/CL/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

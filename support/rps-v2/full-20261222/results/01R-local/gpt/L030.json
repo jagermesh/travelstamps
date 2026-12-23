@@ -1,0 +1,339 @@
+{
+  "packet": "L030",
+  "places": [
+    {
+      "id": "wd:Q2084457",
+      "findings": [
+        {
+          "path": "/rps_country/UA",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Исторический музей в Киеве с датой открытия в 1904 году имеет конкретный культурный и исторический контекст."
+        },
+        {
+          "path": "/rps_country_interest/UA/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Исторический профиль музея и дата его основания дают основания для сравнения культурных достопримечательностей Украины."
+        },
+        {
+          "path": "/rps_country_interest/UA/museums",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Подтверждены музейный тип, историческая специализация, украинский контекст и дата открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q220013",
+      "findings": [
+        {
+          "path": "/rps_country/ES",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Зоопарк в Испании имеет конкретные характеристики масштаба территории и времени основания."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип самостоятельной достопримечательности, площадь и дата основания дают предметные основания для сравнения."
+        },
+        {
+          "path": "/rps_interest/zoosAndGardens",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип зоопарка соответствует интересу, указанная площадь позволяет сравнивать масштаб объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q224124",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.architect", "facts.openedYear"],
+          "reason": "Художественный музей имеет конкретные архитектурные характеристики и установленную дату открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q226035",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.heightMeters", "facts.lengthMeters"],
+          "reason": "Конструкция и размеры моста описаны, но отсутствуют характеристики его роли как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Американский контекст и длина моста установлены, но самостоятельная туристическая значимость сооружения недостаточно раскрыта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2308606",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Монумент четвёртого века имеет конкретные характеристики возраста, материала и высоты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2654598",
+      "findings": [
+        {
+          "path": "/rps_interest/beaches",
+          "status": "scope",
+          "fields": ["subtype", "groups", "facts.shortDescription"],
+          "reason": "Описание относится к заливу, поэтому существует риск переноса характеристик всей акватории на отдельный пляж."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2687927",
+      "findings": [
+        {
+          "path": "/rps_country/MX",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Мексиканский национальный парк характеризуется конкретной природной формой, площадью и временем основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q272320",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Подтверждены французский контекст и площадь коммуны, но отсутствуют конкретные характеристики городского поселения."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота коммуны недостаточно раскрывают культурные, архитектурные или иные особенности регионального города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q295272",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Солёное озеро имеет конкретные природные характеристики площади и высоты расположения."
+        },
+        {
+          "path": "/rps_country/IR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Иранский контекст, солёный характер озера и площадь дают основания для сравнения природных объектов."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Солёный характер озера и его площадь характеризуют природную достопримечательность."
+        },
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Озёрный тип подтверждён, указаны солёный характер водоёма, площадь и высота расположения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q296799",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.lengthMeters", "facts.heightMeters"],
+          "reason": "Назначение моста и конкретные инженерные размеры позволяют сравнивать его с другими сооружениями."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.lengthMeters", "facts.heightMeters"],
+          "reason": "Описаны транспортное назначение и размеры сооружения, но недостаточно раскрыты его особенности как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/SE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Шведский контекст и инженерный масштаб подтверждены, но самостоятельная туристическая значимость моста недостаточно раскрыта."
+        },
+        {
+          "path": "/rps_country_interest/SE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.lengthMeters"],
+          "reason": "Шведский мост имеет конкретные характеристики назначения, протяжённости и времени открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3025692",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Королевское назначение дворца установлено, но отсутствуют конкретные архитектурные, исторические или масштабные характеристики."
+        },
+        {
+          "path": "/rps_country/YE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Йеменский контекст подтверждён, но описание дворца не раскрывает его индивидуальных архитектурных или исторических особенностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3523",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Факты описывают тематическую коллекцию находок, поэтому принадлежность характеристик самостоятельной музейной достопримечательности требует уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3739",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GW/capitals",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Столичный статус Гвинеи-Бисау подтверждён, указаны время основания и площадь города."
+        },
+        {
+          "path": "/rps_country/GW",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Столичный статус, возраст и площадь известны, но отсутствуют конкретные культурные, архитектурные или природные особенности города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q390819",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны тип территории, площадь и дата основания, но отсутствуют конкретные особенности природной среды."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "kind", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Каталожная принадлежность к природным территориям согласуется с лесным характером объекта и конкретной площадью."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q433534",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Горнолыжная специализация установлена, но отсутствуют конкретные характеристики масштаба курорта или его природных условий."
+        },
+        {
+          "path": "/rps_country/IT",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Итальянский контекст и специализация подтверждены, но конкретные особенности горнолыжного курорта не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q45313",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Административная роль, площадь и высота города известны, но его конкретные культурные или природные особенности не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q464257",
+      "findings": [
+        {
+          "path": "/rps_interest/beaches",
+          "status": "scope",
+          "fields": ["subtype", "groups", "facts.shortDescription"],
+          "reason": "Описание относится к историческому сектору военной операции, характеристики пляжа как объекта указанного интереса не установлены."
+        },
+        {
+          "path": "/rps_country_interest/FR/beaches",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Французский контекст согласован, но существует риск подмены пляжного объекта историческим сектором высадки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4813175",
+      "findings": [
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип, площадь и время основания парка известны, но отсутствует описание его конкретных природных особенностей."
+        },
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "kind", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Провинциальный тип парка согласуется с региональной категорией, указаны площадь и дата основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4850331",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Тип природоохранной территории, дата основания и управление известны, но конкретные сведения о животных или природной среде отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4918900",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Загородный дом в Великобритании характеризуется конкретным архитектурным стилем."
+        },
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Британский контекст, тип загородного дома и архитектурный стиль дают предметные основания для сравнения достопримечательностей."
+        }
+      ]
+    }
+  ]
+}

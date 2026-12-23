@@ -1,0 +1,323 @@
+{
+  "packet": "F024",
+  "places": [
+    {
+      "id": "wd:Q28952462",
+      "name": "Lucayan National Park",
+      "countries": [
+        {
+          "code": "BS",
+          "name": "The Bahamas"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in the Bahamas"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q28952462",
+      "coordinates": [
+        26.6042,
+        -78.4015
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BS",
+        "/rps_country_interest/BS/nationalParks",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q466216",
+      "name": "Ta'izz",
+      "countries": [
+        {
+          "code": "YE",
+          "name": "Yemen"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in the Yemeni Highlands"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q466216",
+      "coordinates": [
+        13.5789,
+        44.0219
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/YE",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q5222",
+      "name": "Magas",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in the south of Russia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5222",
+      "coordinates": [
+        43.1667,
+        44.8167
+      ],
+      "paths": [
+        "/rps_country_interest/RU/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps_country/RU",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q8011202",
+      "name": "Trbovlje",
+      "countries": [
+        {
+          "code": "SI",
+          "name": "Slovenia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Slovenia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q8011202",
+      "coordinates": [
+        46.15,
+        15.05
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/SI/regionalCities",
+        "/rps_country/SI",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q909592",
+      "name": "Washington Square Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "I Am Legend"
+      ],
+      "facts": {
+        "shortDescription": "park in the Greenwich Village neighborhood of Lower Manhattan, New York City"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q909592",
+      "coordinates": [
+        40.7308,
+        -73.9978
+      ],
+      "paths": [
+        "/rps_country_interest/US/filmLocations",
+        "/rps_interest/filmLocations"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q197889",
+      "name": "Zhongnanhai",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "imperial garden in central Beijing, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q197889",
+      "coordinates": [
+        39.9114,
+        116.3806
+      ],
+      "paths": [
+        "/rps_country_interest/CN/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q216894",
+      "name": "Mount Arafat",
+      "countries": [
+        {
+          "code": "SA",
+          "name": "Saudi Arabia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain in Saudi Arabia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q216894",
+      "coordinates": [
+        21.3548,
+        39.9839
+      ],
+      "paths": [
+        "/rps_country_interest/SA/landmarks",
+        "/rps_interest/landmarks",
+        "/rps_country/SA"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q27706",
+      "name": "Hamburg Airport",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Fuhlsbüttel, Hamburg, Germany",
+        "openedYear": 1912,
+        "namedAfter": "Hamburg, Helmut Schmidt"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q27706",
+      "coordinates": [
+        53.6304,
+        9.9882
+      ],
+      "paths": [
+        "/rps_country_interest/DE/airports",
+        "/rps_interest/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5589777",
+      "name": "Governors Island National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national monument in Manhattan, New York",
+        "namedAfter": "Governors Island",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5589777",
+      "coordinates": [
+        40.6914,
+        -74.0161
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q8003058",
+      "name": "Will Rogers State Beach",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state beach on Santa Monica Bay, Los Angeles, California, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q8003058",
+      "coordinates": [
+        34.0397,
+        -118.56
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "packet": "F060",
+  "places": [
+    {
+      "id": "wd:Q2308606",
+      "name": "Obelisk of Axum",
+      "countries": [
+        {
+          "code": "ET",
+          "name": "Ethiopia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "4th-century phonolite stele in Axum, Tigray Region, Ethiopia",
+        "heightMeters": 23.0
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2308606",
+      "coordinates": [
+        14.1322,
+        38.7197
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2654598",
+      "name": "Kabira Bay",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bay in the northwestern part of Ishigaki Island, Ryukyu, Japan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2654598",
+      "coordinates": [
+        24.4514,
+        124.1444
+      ],
+      "paths": [
+        "/rps_interest/beaches"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q2687927",
+      "name": "Cerro de las Campanas",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Hill and national park in Querétaro, Mexico"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2687927",
+      "coordinates": [
+        20.5934,
+        -100.41
+      ],
+      "paths": [
+        "/rps_country/MX"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q272320",
+      "name": "Trouville-sur-Mer",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "commune in Calvados, France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q272320",
+      "coordinates": [
+        49.3675,
+        0.0817
+      ],
+      "paths": [
+        "/rps_country_interest/FR/regionalCities",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q296799",
+      "name": "Öland Bridge",
+      "countries": [
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "road bridge connecting mainland Sweden with Swedish Baltic Sea island of Öland",
+        "heightMeters": 41.7,
+        "openedYear": 1972,
+        "lengthMeters": 6072,
+        "namedAfter": "Öland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q296799",
+      "coordinates": [
+        56.675,
+        16.4167
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country/SE",
+        "/rps_country_interest/SE/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3025692",
+      "name": "Dar al-Hajar",
+      "countries": [
+        {
+          "code": "YE",
+          "name": "Yemen"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Yemen royal palace"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3025692",
+      "coordinates": [
+        15.4412,
+        44.1253
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country/YE"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q3739",
+      "name": "Bissau",
+      "countries": [
+        {
+          "code": "GW",
+          "name": "Guinea-Bissau"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of Guinea-Bissau"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3739",
+      "coordinates": [
+        11.86,
+        -15.5833
+      ],
+      "paths": [
+        "/rps_country_interest/GW/capitals",
+        "/rps_country/GW"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q390819",
+      "name": "Lolo National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest in Montana, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q390819",
+      "coordinates": [
+        47.15,
+        -114.45
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q433534",
+      "name": "Alta Badia",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ski resort in Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q433534",
+      "coordinates": [
+        46.553,
+        11.874
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IT"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q45313",
+      "name": "Herat",
+      "countries": [
+        {
+          "code": "AF",
+          "name": "Afghanistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of Herat Province, Afghanistan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q45313",
+      "coordinates": [
+        34.3419,
+        62.2031
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

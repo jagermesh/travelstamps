@@ -1,0 +1,417 @@
+{
+  "packet": "L016",
+  "places": [
+    {
+      "id": "wd:Q1367970",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.architect"],
+          "reason": "Указаны правительственная функция резиденции и архитектор, но отсутствует конкретная характеристика её привлекательности как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/ES",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.architect"],
+          "reason": "Связь с Испанией установлена, однако архитектурная или историческая значимость резиденции для поездки не раскрыта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1395482",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание природного парка и его площадь дают конкретное основание для сравнения масштаба природной территории."
+        },
+        {
+          "path": "/rps_country/CA",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Канадская принадлежность подтверждается описанием парка Квебека, площадь позволяет сравнивать масштаб территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15299",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CH/mountains",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Горный тип и принадлежность Швейцарии согласованы, абсолютная и относительная высоты позволяют предметное сравнение."
+        },
+        {
+          "path": "/rps_country/CH",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Швейцарская принадлежность установлена, характеристики высоты дают основу для сравнения природных целей поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Гора описана индивидуальными характеристиками абсолютной высоты и относительного возвышения."
+        },
+        {
+          "path": "/rps_country_interest/CH/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Швейцарская гора соответствует заявленной группе природных достопримечательностей и имеет измеримые характеристики рельефа."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Горный объект имеет конкретные физические характеристики для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1632877",
+      "findings": [
+        {
+          "path": "/rps_interest/caves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описаны наскальные рисунки на утёсах, принадлежность объекта к пещерам не установлена."
+        },
+        {
+          "path": "/rps_country_interest/CN/caves",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Китайская принадлежность согласована, однако описание археологического объекта на утёсах не обосновывает сравнение пещер."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1780883",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.architecturalStyle", "facts.lengthMeters"],
+          "reason": "Архитектурный стиль и длина моста дают конкретные характеристики самостоятельного архитектурного объекта."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.architecturalStyle", "facts.lengthMeters"],
+          "reason": "Тип моста согласован с описанием, османский архитектурный стиль и длина позволяют сравнивать достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q20751446",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Парк характеризуется конкретной площадью, позволяющей сравнивать масштаб природных целей поездки."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип парка штата подтверждён описанием, площадь служит сопоставимой характеристикой."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Расположение в США подтверждено описанием, известна площадь природной территории."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает парк американского штата, его площадь позволяет сравнивать объекты указанной категории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q220036",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип зоопарка и расположение в Германии согласованы, но отсутствуют сведения о коллекции, масштабе или особенностях объекта."
+        },
+        {
+          "path": "/rps_country/DE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Установлены тип объекта и немецкая принадлежность, конкретные характеристики самостоятельной цели поездки отсутствуют."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Указан только тип объекта и его местоположение, сведения об особенностях зоопарка отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q233737",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.lengthMeters", "facts.heightMeters", "facts.architect"],
+          "reason": "Длина, высота и авторство проекта дают конкретные характеристики инженерного объекта."
+        },
+        {
+          "path": "/rps_country/PT",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.lengthMeters", "facts.heightMeters"],
+          "reason": "Португальская принадлежность согласована, размеры моста позволяют сравнивать инженерные достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q235190",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters", "facts.inceptionYear"],
+          "reason": "Город характеризуется административной ролью, высотным положением и годом основания."
+        },
+        {
+          "path": "/rps_country/CO",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters", "facts.inceptionYear"],
+          "reason": "Принадлежность Колумбии подтверждена, административная роль города, высота и дата основания дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2665933",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Американская принадлежность курорта согласована, год основания не раскрывает его природные или инфраструктурные особенности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q27118296",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип водопада подтверждён описанием, высота служит конкретной характеристикой природной достопримечательности."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.heightMeters"],
+          "reason": "Описан конкретный природный объект с измеримой высотой водопада."
+        },
+        {
+          "path": "/rps_country_interest/PT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Принадлежность Португалии и тип водопада согласованы, известна его высота."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q328488",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Национальный парк имеет конкретную площадь и указанный год признания ЮНЕСКО."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.unescoYear"],
+          "reason": "Тип национального парка подтверждён, площадь, год создания и год признания ЮНЕСКО дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3312744",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Британская принадлежность аквариума согласована, отсутствуют характеристики экспозиций, коллекции и масштаба."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны расположение аквариума и год основания, но его индивидуальные особенности как цели поездки не раскрыты."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип аквариума и год основания не раскрывают содержание его экспозиций или другие индивидуальные особенности."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Описан аквариум, но отсутствуют конкретные характеристики для содержательного сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q331996",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.openedYear", "facts.unescoYear", "facts.heightMeters", "facts.architect"],
+          "reason": "Конструкция моста, его высота, историческая датировка и архитектор дают основания для сравнения инженерных объектов."
+        },
+        {
+          "path": "/rps_country/ES",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear", "facts.unescoYear", "facts.heightMeters"],
+          "reason": "Испанская принадлежность согласована, тип конструкции, высота и исторические даты характеризуют мост."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3331761",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип пляжа и испанская принадлежность подтверждены, конкретные характеристики побережья отсутствуют."
+        },
+        {
+          "path": "/rps_country/ES",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указан пляж в Испании, но отсутствуют сведения о его размерах, природных условиях или особенностях."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип пляжа согласован, отсутствуют индивидуальные характеристики для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Описание содержит только тип объекта и страну, особенности пляжа как самостоятельной цели поездки не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3500546",
+      "findings": [
+        {
+          "path": "/rps_country/PY",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Расположение в Парагвае подтверждено, значение национального памятника и год основания характеризуют исторический объект."
+        },
+        {
+          "path": "/rps_country_interest/PY/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Парагвайская принадлежность и статус национального памятника указаны в описании, известна историческая датировка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3738207",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип национального парка согласован, площадь и высотная характеристика дают конкретные основания для сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и указанная высота характеризуют масштаб и высотное положение природного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3977",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Российская принадлежность подтверждена, но год основания и площадь не раскрывают конкретные особенности города как цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/RU/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Городская принадлежность к российскому региону подтверждена, площадь и год основания позволяют сравнивать города."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны возраст и площадь города, индивидуальные культурные, исторические или природные особенности цели поездки не раскрыты."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Городской тип и региональный контекст согласованы, площадь и год основания дают сопоставимые характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q42144",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны сравнительный масштаб города в западной части провинции, административная функция и площадь."
+        },
+        {
+          "path": "/rps_country/KR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна указана в каталоге, описание конкретизирует региональную роль города, а площадь характеризует его масштаб."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49233",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Американская принадлежность и городской тип подтверждены, административная роль, площадь и год основания позволяют сравнивать города."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Город описан как административный центр округа, известны его площадь и год основания."
+        }
+      ]
+    }
+  ]
+}

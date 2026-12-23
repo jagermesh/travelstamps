@@ -1,0 +1,318 @@
+{
+  "packet": "F054",
+  "places": [
+    {
+      "id": "wd:Q220063",
+      "name": "Lisbon Zoo",
+      "countries": [
+        {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "a zoo in Lisbon, Portugal"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q220063",
+      "coordinates": [
+        38.7433,
+        -9.169
+      ],
+      "paths": [
+        "/rps_country_interest/PT/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q223499",
+      "name": "Stockholm Arlanda Airport",
+      "countries": [
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Stockholm, Sweden",
+        "openedYear": 1959,
+        "namedAfter": "Stockholm",
+        "managedBy": "Swedavia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q223499",
+      "coordinates": [
+        59.6519,
+        17.9186
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/SE/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q223920",
+      "name": "Pointe-Noire",
+      "countries": [
+        {
+          "code": "CG",
+          "name": "Republic of the Congo"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in the Republic of the Congo"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q223920",
+      "coordinates": [
+        -4.7975,
+        11.8503
+      ],
+      "paths": [
+        "/rps_country_interest/CG/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2255375",
+      "name": "Musée Pasteur",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in France",
+        "openedYear": 1935,
+        "namedAfter": "Louis Pasteur"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2255375",
+      "coordinates": [
+        48.8403,
+        2.3114
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q2347510",
+      "name": "Wollumbin National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2347510",
+      "coordinates": [
+        -28.3897,
+        153.2686
+      ],
+      "paths": [
+        "/rps_country/AU",
+        "/rps_country_interest/AU/nationalParks",
+        "/rps",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q2456076",
+      "name": "Chorazin",
+      "countries": [
+        {
+          "code": "IL",
+          "name": "Israel"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "human settlement in Israel"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2456076",
+      "coordinates": [
+        32.9114,
+        35.5639
+      ],
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/IL/nationalParks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2502803",
+      "name": "Mikhail Bulgakov Museum",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Kyiv, Ukraine",
+        "openedYear": 1991,
+        "namedAfter": "Mikhail Bulgakov"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2502803",
+      "coordinates": [
+        50.4608,
+        30.5147
+      ],
+      "paths": [
+        "/rps_country/UA",
+        "/rps_interest/museums",
+        "/rps_country_interest/UA/museums"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q25340864",
+      "name": "Mae Wang National Park",
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Thailand"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q25340864",
+      "coordinates": [
+        18.5269,
+        98.7189
+      ],
+      "paths": [
+        "/rps_country/TH",
+        "/rps",
+        "/rps_country_interest/TH/nationalParks",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q271152",
+      "name": "Pietra Ligure",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Italian comune"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q271152",
+      "coordinates": [
+        44.1487,
+        8.2828
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q289427",
+      "name": "Mausoleum of Theodoric",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mausoleum",
+        "architecturalStyle": "Pre-Romanesque architecture",
+        "namedAfter": "Theodoric the Great"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q289427",
+      "coordinates": [
+        44.425,
+        12.2092
+      ],
+      "paths": [
+        "/rps_country/IT",
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

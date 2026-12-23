@@ -1,0 +1,498 @@
+{
+  "packet": "L080",
+  "places": [
+    {
+      "id": "wd:Q894661",
+      "name": "Zagreb Botanical Garden",
+      "countries": [
+        "HR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "coordinates": [
+        45.8049,
+        15.9718
+      ],
+      "facts": {
+        "shortDescription": "botanical garden",
+        "inceptionYear": 1889
+      },
+      "paths": [
+        "/rps_country_interest/HR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q953752",
+      "name": "Kings Island",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        39.3413,
+        -84.2725
+      ],
+      "facts": {
+        "shortDescription": "amusement park in Mason, Ohio, United States",
+        "inceptionYear": 1972,
+        "areaSquareKm": 1.473,
+        "namedAfter": "Kings Mills, Coney Island"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q965731",
+      "name": "California Academy of Sciences",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        37.77,
+        -122.4664
+      ],
+      "facts": {
+        "shortDescription": "natural history museum in San Francisco",
+        "inceptionYear": 1853,
+        "openedYear": 1853
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/zoosAndGardens"
+      ]
+    },
+    {
+      "id": "wd:Q975250",
+      "name": "Butrint National Park",
+      "countries": [
+        "AL"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        39.7461,
+        20.0203
+      ],
+      "facts": {
+        "shortDescription": "national park in Albania",
+        "inceptionYear": 2000,
+        "areaSquareKm": 94.2
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q998813",
+      "name": "Narok",
+      "countries": [
+        "KE"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -1.0833,
+        35.8667
+      ],
+      "facts": {
+        "shortDescription": "city in Kenya"
+      },
+      "paths": [
+        "/rps_country/KE"
+      ]
+    },
+    {
+      "id": "wd:Q512128",
+      "name": "Philadelphia International Airport",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        39.8719,
+        -75.2411
+      ],
+      "facts": {
+        "shortDescription": "airport in Philadelphia and Tinicum Township, Pennsylvania, United States",
+        "elevationMeters": 11.0,
+        "openedYear": 1940,
+        "namedAfter": "Philadelphia"
+      },
+      "paths": [
+        "/rps_country_interest/US/airports"
+      ]
+    },
+    {
+      "id": "wd:Q7458146",
+      "name": "Belmont–Paul Women's Equality National Monument",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "coordinates": [
+        38.8922,
+        -77.0036
+      ],
+      "facts": {
+        "shortDescription": "historic house and museum of the U.S. women's suffrage and equal rights movements located in the Capitol Hill neighborhood of Washington, D.C.",
+        "inceptionYear": 2016,
+        "managedBy": "National Park Service",
+        "namedAfter": "Alva Belmont, Alice Paul"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q1000333",
+      "name": "Huancavelica",
+      "countries": [
+        "PE"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -12.785,
+        -74.9714
+      ],
+      "facts": {
+        "shortDescription": "city in Peru",
+        "inceptionYear": 1571,
+        "areaSquareKm": 514.1,
+        "elevationMeters": 3676.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1004302",
+      "name": "Pakruojis",
+      "countries": [
+        "LT"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        55.9833,
+        23.85
+      ],
+      "facts": {
+        "shortDescription": "city in Lithuania",
+        "areaSquareKm": 4.0,
+        "elevationMeters": 76.0
+      },
+      "paths": [
+        "/rps_country/LT",
+        "/rps",
+        "/rps_country_interest/LT/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1011157",
+      "name": "Hakuba",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        36.6981,
+        137.8619
+      ],
+      "facts": {
+        "shortDescription": "village in Kitaazumi district, Nagano prefecture, Japan",
+        "inceptionYear": 1956,
+        "areaSquareKm": 189.4
+      },
+      "paths": [
+        "/rps_country_interest/JP/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1014322",
+      "name": "Trang",
+      "countries": [
+        "TH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        7.5561,
+        99.6114
+      ],
+      "facts": {
+        "shortDescription": "city in Trang province, Thailand",
+        "areaSquareKm": 14.8,
+        "elevationMeters": 20.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/TH"
+      ]
+    },
+    {
+      "id": "wd:Q1015916",
+      "name": "Hadibu",
+      "countries": [
+        "YE"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        12.65,
+        54.0333
+      ],
+      "facts": {
+        "shortDescription": "capital of the Soqatra Governorate in Yemen",
+        "elevationMeters": 13.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/YE"
+      ]
+    },
+    {
+      "id": "wd:Q1026191",
+      "name": "Caladesi Island State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        28.02,
+        -82.8211
+      ],
+      "facts": {
+        "shortDescription": "state park of a state of the United States"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1031366",
+      "name": "Campo Ma'an National Park",
+      "countries": [
+        "CM"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        2.3453,
+        9.9912
+      ],
+      "facts": {
+        "shortDescription": "national park in Cameroon",
+        "inceptionYear": 1932,
+        "areaSquareKm": 2640.0
+      },
+      "paths": [
+        "/rps_country_interest/CM/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q10345025",
+      "name": "Cantareira State Park",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        -23.4014,
+        -46.59
+      ],
+      "facts": {
+        "shortDescription": "state park",
+        "inceptionYear": 1968,
+        "areaSquareKm": 76.2,
+        "managedBy": "Foundation for Forestry Conservation and Production of the State of São Paulo"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q107094318",
+      "name": "Blue Bay Marine Park",
+      "countries": [
+        "MU"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "coordinates": [
+        -20.4448,
+        57.7098
+      ],
+      "facts": {
+        "shortDescription": "located in the South East coast, Mauritius",
+        "inceptionYear": 1992,
+        "areaSquareKm": 3.53
+      },
+      "paths": [
+        "/rps_country/MU"
+      ]
+    },
+    {
+      "id": "wd:Q10717",
+      "name": "Georgetown",
+      "countries": [
+        "GY"
+      ],
+      "groups": [
+        "capitals"
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "coordinates": [
+        6.8058,
+        -58.1508
+      ],
+      "facts": {
+        "shortDescription": "capital city of Guyana",
+        "inceptionYear": 1781,
+        "areaSquareKm": 147.6,
+        "elevationMeters": 1.5,
+        "namedAfter": "George III of Great Britain"
+      },
+      "paths": [
+        "/rps_interest/capitals"
+      ]
+    },
+    {
+      "id": "wd:Q1089780",
+      "name": "Christmas Island National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -10.4915,
+        105.6232
+      ],
+      "facts": {
+        "shortDescription": "national park of Australia",
+        "inceptionYear": 1980,
+        "areaSquareKm": 85.0,
+        "elevationMeters": 241.0,
+        "managedBy": "Director of National Parks"
+      },
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps_country/AU"
+      ]
+    },
+    {
+      "id": "wd:Q1101379",
+      "name": "Ruacana Falls",
+      "countries": [
+        "AO",
+        "NA"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -17.3936,
+        14.2169
+      ],
+      "facts": {
+        "shortDescription": "waterfall",
+        "heightMeters": 120
+      },
+      "paths": [
+        "/rps_country_interest/NA/waterfalls"
+      ]
+    },
+    {
+      "id": "wd:Q1106554",
+      "name": "Igreja da Sé",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "coordinates": [
+        22.1936,
+        113.5417
+      ],
+      "facts": {
+        "shortDescription": "cathedral of the Diocese of Macau",
+        "inceptionYear": 1844
+      },
+      "paths": [
+        "/rps_interest/unesco",
+        "/rps"
+      ]
+    }
+  ]
+}

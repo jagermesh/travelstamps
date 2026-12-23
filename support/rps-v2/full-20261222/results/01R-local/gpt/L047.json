@@ -1,0 +1,291 @@
+{
+  "packet": "L047",
+  "places": [
+    {
+      "id": "wd:Q1783857",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Отсутствуют конкретные природные особенности, характеризующие лес как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна согласована, но природные особенности для сравнения с другими целями поездки в США не описаны."
+        },
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "groups", "kind", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Национальный лес США имеет указанную дату учреждения и управляющую организацию, позволяющие сравнивать историю и управление охраняемыми территориями."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1800487",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание относится к совокупности природных резерватов, тогда как подтип обозначает национальный парк. Возможна подмена отдельного объекта комплексом территорий."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q18207676",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Городской тип согласован с интересом, указаны площадь и год основания для сравнения масштаба и истории городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1850416",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Открытие музея в 1818 году и университетская принадлежность дают основание для исторического сравнения достопримечательностей Бразилии."
+        },
+        {
+          "path": "/rps_country_interest/BR/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Музейный тип и страна согласованы, указаны дата открытия и управляющая организация для сравнения музейных учреждений."
+        },
+        {
+          "path": "/rps_country/BR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Страна и история учреждения определены, но отсутствуют сведения о коллекциях или тематике музея как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q188754",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/filmLocations",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.architecturalStyle", "facts.unescoYear"],
+          "reason": "Страна согласована, но отсутствуют сведения о фильмах или съёмках, связанных именно с этим замковым комплексом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1970634",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Указаны тип, площадь и год учреждения территории, но её конкретные природные особенности не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q19842286",
+      "findings": [
+        {
+          "path": "/rps_country/AT",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна и горнолыжная специализация согласованы, но отсутствуют конкретные характеристики курорта для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q200578",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Город определён географически и количественно, но отсутствуют конкретные особенности его культурного, исторического или природного содержания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2018359",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип парка и страна согласованы, но отсутствуют сведения о площади, природных особенностях или исторических объектах парка."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Местоположение парка указано, но отсутствует конкретная характеристика его как самостоятельной цели поездки в США."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2033282",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SI/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Тип музея и страна согласованы, даты основания и открытия позволяют сравнивать историю музейных учреждений."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2043770",
+      "findings": [
+        {
+          "path": "/rps_country/IS",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Указаны страна и река, но отсутствуют характеристики высоты, размеров или формы водопада."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2073524",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BY/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Военная тематика и даты основания и открытия музея дают конкретное основание для исторического сравнения достопримечательностей Беларуси."
+        },
+        {
+          "path": "/rps_country/BY",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Военная специализация музея в Беларуси и конкретные даты его истории характеризуют самостоятельную культурно-историческую цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q210559",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NO/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Международный аэропорт Норвегии имеет указанную дату открытия и управляющую организацию для сравнения аэропортов."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует аэропорт через обслуживание Осло. Возникает риск подмены самостоятельной цели поездки транспортной функцией аэропорта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q211734",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует аэропорт через обслуживание Афин. Возникает риск подмены самостоятельной цели поездки транспортной функцией аэропорта."
+        },
+        {
+          "path": "/rps_country_interest/GR/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.elevationMeters"],
+          "reason": "Тип международного аэропорта и страна согласованы, указаны год открытия и высота для сравнения аэропортов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q213717",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Характеристики относятся к аэропорту как инфраструктурному объекту. Возможна подмена самостоятельной цели поездки транспортным опытом."
+        },
+        {
+          "path": "/rps_interest/airports",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear", "facts.elevationMeters"],
+          "reason": "Тип соответствует интересу, указаны площадь, высота и год открытия для сравнения аэропортов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2154684",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Указаны морской характер, площадь и год учреждения охраняемой территории, но отсутствуют сведения о её конкретных природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2180837",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Указаны страна, горный регион и специализация курорта, но отсутствуют конкретные особенности для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q221189",
+      "findings": [
+        {
+          "path": "/rps_country/HR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Страна, площадь и высота города указаны, но отсутствуют сведения о его конкретных культурных, исторических или природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q227190",
+      "findings": [
+        {
+          "path": "/rps_country_interest/HR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип пляжа и страна согласованы, но отсутствуют конкретные природные или рекреационные характеристики для сравнения достопримечательностей Хорватии."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Указан пляжный тип объекта, но отсутствуют конкретные особенности его ландшафта, размеров или рекреационной специализации."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2336343",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Подтип определяет объект как башню, тогда как структурированное описание определяет его как церковь."
+        },
+        {
+          "path": "/rps_country/BE",
+          "status": "conflict",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, но типы объекта противоречат друг другу: башня и церковь."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "stage": "01R-112",
+  "sha256": {
+    "R01": "c9f6c49143076e8512adba2ad8e17b41020268749eee4a4a94cff9b84dba87b3",
+    "R02": "c7334de195a80d810c69fbe4dc725ade0361ae3da75fa0ca1779d55d9bb51701",
+    "R03": "c7d3005ef1db9e6710bfc4e8fe10bb9fac81a9248cba55b8ab07f95fb21d38ad",
+    "R04": "0d3e8cfa65138f931f6ebc313b288c198aaaacd9e926d75f8c40239a175a6f29",
+    "R05": "bdac6b4a7c24f13b1f9b12007e4794e15d646d9f43ecd9a6d4034a31f3df1ba2",
+    "R06": "f7be1177e28708610d0896ffc8617c46ccb8fb69e168dfda38a17fa31556e5f7",
+    "R07": "f50c5b457195924d8d9da5a7605b18d1730c69c9ee79637b8f4f387483e625ad",
+    "R08": "91196b3d2c067ee9818ebb2a8e237d8270111eb8d7ec389798aae33ec44a8fd2",
+    "R09": "a6624c70731fc75c2e28ba126f8636bd191241b77b519375246116ffb56242aa",
+    "R10": "2aac775678d21287f86a07f05685fb2339cc550e996755737ff8815a77701987",
+    "R11": "80cd8eca856fad59a3cc3fc0f81e4de916a5b1eac05be6d7a1650bb1246efe22",
+    "R12": "cac163df9af1c8828a17f8ce8d2d853377f06e29f70635f7d5881542141bfe5a"
+  },
+  "input_sha256": "f6f6a70bac25257d8bf5f73305284269ee1efa621094c7c949e7840bf29cb476",
+  "archive_sha256": "82a4c8a6b96a5b204d852650974cb89743989be322e405b8f1648700123fece2",
+  "matches_local": true,
+  "places": 94,
+  "keys": 330,
+  "confidence": {
+    "2": 290,
+    "3": 25,
+    "1": 15
+  },
+  "reported": {
+    "model": "claude-sonnet-5-5",
+    "settings": "default",
+    "workflow": "Fresh agent per packet, file tools, CLAUDE.md, output path and no-script reminder",
+    "launches": 17,
+    "retries": {
+      "R01": 1,
+      "R04": 4
+    },
+    "extra": "R04 last attempt reminded to copy paths literally"
+  }
+}

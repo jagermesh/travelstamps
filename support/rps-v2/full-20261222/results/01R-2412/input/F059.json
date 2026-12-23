@@ -1,0 +1,321 @@
+{
+  "packet": "F059",
+  "places": [
+    {
+      "id": "wd:Q1263979",
+      "name": "Duffey Lake Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Canadian provincial park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1263979",
+      "coordinates": [
+        50.4042,
+        -122.342
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1540224",
+      "name": "Gourette",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ski resort"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1540224",
+      "coordinates": [
+        42.9581,
+        -0.3322
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q158526",
+      "name": "Monte Titano",
+      "countries": [
+        {
+          "code": "SM",
+          "name": "San Marino"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain",
+        "prominenceMeters": 251
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q158526",
+      "coordinates": [
+        43.9283,
+        12.4522
+      ],
+      "paths": [
+        "/rps_country/SM"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1880820",
+      "name": "Universal Studios Florida",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "theme park in the United States",
+        "openedYear": 1990,
+        "managedBy": "Universal Destinations & Experiences"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1880820",
+      "coordinates": [
+        28.475,
+        -81.47
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2028327",
+      "name": "Art Museum of Georgia",
+      "countries": [
+        {
+          "code": "GE",
+          "name": "Georgia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Tbilisi, Georgia",
+        "openedYear": 1920,
+        "namedAfter": "Shalva Amiranashvili"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2028327",
+      "coordinates": [
+        41.697,
+        44.8007
+      ],
+      "paths": [
+        "/rps_country_interest/GE/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q2034945",
+      "name": "Collection of Modern Religious Art, Vatican Museums",
+      "countries": [
+        {
+          "code": "VA",
+          "name": "Vatican City"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "branch of the Vatican Museums",
+        "openedYear": 1973
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2034945",
+      "coordinates": [
+        41.9033,
+        12.455
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/VA/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2084457",
+      "name": "National Museum of the History of Ukraine",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "historical museum in Kyiv, Ukraine",
+        "openedYear": 1904
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2084457",
+      "coordinates": [
+        50.4583,
+        30.5161
+      ],
+      "paths": [
+        "/rps_country/UA",
+        "/rps_country_interest/UA/landmarks",
+        "/rps_country_interest/UA/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q220013",
+      "name": "Barcelona Zoo",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q220013",
+      "coordinates": [
+        41.3879,
+        2.1912
+      ],
+      "paths": [
+        "/rps_country/ES",
+        "/rps",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q224124",
+      "name": "Van Gogh Museum",
+      "countries": [
+        {
+          "code": "NL",
+          "name": "Kingdom of the Netherlands"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Amsterdam, Netherlands",
+        "openedYear": 1973,
+        "architect": "Gerrit Rietveld, Kisho Kurokawa",
+        "namedAfter": "Vincent van Gogh"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q224124",
+      "coordinates": [
+        52.3583,
+        4.8811
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q226035",
+      "name": "Tacoma Narrows Bridge (2007)",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "suspension bridge that span the Tacoma Narrows strait of Puget Sound in Pierce County, Washington",
+        "heightMeters": 57.0,
+        "openedYear": 2007,
+        "lengthMeters": 1646
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q226035",
+      "coordinates": [
+        47.2681,
+        -122.5506
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    }
+  ]
+}

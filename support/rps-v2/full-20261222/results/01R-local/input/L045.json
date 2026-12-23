@@ -1,0 +1,515 @@
+{
+  "packet": "L045",
+  "places": [
+    {
+      "id": "wd:Q843997",
+      "name": "Tokyo Disneyland",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        35.6328,
+        139.8806
+      ],
+      "facts": {
+        "shortDescription": "theme park in Japan, owned by The Oriental Land Company",
+        "inceptionYear": 1983,
+        "areaSquareKm": 510000.0,
+        "openedYear": 1983,
+        "managedBy": "The Oriental Land Company"
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q864109",
+      "name": "Morondava",
+      "countries": [
+        "MG"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -20.2847,
+        44.3175
+      ],
+      "facts": {
+        "shortDescription": "commune in Madagascar",
+        "areaSquareKm": 5115.0,
+        "elevationMeters": 8.0
+      },
+      "paths": [
+        "/rps_country/MG",
+        "/rps_country_interest/MG/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q864675",
+      "name": "San José del Guaviare",
+      "countries": [
+        "CO"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        2.5653,
+        -72.6386
+      ],
+      "facts": {
+        "shortDescription": "Capital of the Colombian department of Guaviare",
+        "inceptionYear": 1960,
+        "areaSquareKm": 13912.0,
+        "elevationMeters": 185.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/CO/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q8731",
+      "name": "Los Angeles International Airport",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        33.9425,
+        -118.4081
+      ],
+      "facts": {
+        "shortDescription": "airport serving the Greater Los Angeles Area",
+        "inceptionYear": 1926,
+        "areaSquareKm": 13.9,
+        "elevationMeters": 38.4,
+        "openedYear": 1928,
+        "managedBy": "Los Angeles World Airports",
+        "namedAfter": "Los Angeles"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q937131",
+      "name": "Helvetinjärvi National Park",
+      "countries": [
+        "FI"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        62.0333,
+        23.85
+      ],
+      "facts": {
+        "shortDescription": "national park in Ruovesi, Finland",
+        "inceptionYear": 1981,
+        "areaSquareKm": 49.9,
+        "managedBy": "Metsähallitus",
+        "namedAfter": "Iso Helvetinjärvi"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/FI/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q941342",
+      "name": "Lake Junín",
+      "countries": [
+        "PE"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        -11.0201,
+        -76.1075
+      ],
+      "facts": {
+        "shortDescription": "lake in Peru",
+        "areaSquareKm": 260.0,
+        "elevationMeters": 4080.0
+      },
+      "paths": [
+        "/rps_country_interest/PE/lakes",
+        "/rps_country_interest/PE/landmarks",
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country/PE"
+      ]
+    },
+    {
+      "id": "wd:Q943873",
+      "name": "Torre del Oro",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "coordinates": [
+        37.3825,
+        -5.9963
+      ],
+      "facts": {
+        "shortDescription": "tower in Seville, Spain",
+        "inceptionYear": 1221,
+        "heightMeters": 36.8,
+        "architecturalStyle": "art of Almoravides and Almohades, Art of Al-Andalus"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q957736",
+      "name": "Parco naturale regionale di Portofino",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "coordinates": [
+        44.3188,
+        9.181
+      ],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP0453)",
+        "inceptionYear": 1935,
+        "areaSquareKm": 18.0
+      },
+      "paths": [
+        "/rps_country/IT",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q96012243",
+      "name": "The Cosmological Axis of Yogyakarta and its Historic Landmarks",
+      "countries": [
+        "ID"
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "coordinates": [
+        -7.8014,
+        110.3648
+      ],
+      "facts": {
+        "shortDescription": "world heritage site",
+        "areaSquareKm": 2.912,
+        "unescoYear": 2023
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q980794",
+      "name": "Baumanskaya",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        55.7724,
+        37.679
+      ],
+      "facts": {
+        "shortDescription": "Moscow Metro station",
+        "inceptionYear": 1944,
+        "openedYear": 1944,
+        "namedAfter": "Nikolay Bauman",
+        "architect": "Boris Iofan"
+      },
+      "paths": [
+        "/rps_country/RU",
+        "/rps_country_interest/RU/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q99172",
+      "name": "Václav Havel Airport Prague",
+      "countries": [
+        "CZ"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        50.1008,
+        14.26
+      ],
+      "facts": {
+        "shortDescription": "international airport in Prague",
+        "elevationMeters": 376.0,
+        "openedYear": 1937,
+        "managedBy": "Letiště Praha",
+        "namedAfter": "Václav Havel, Prague"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q6475009",
+      "name": "Lake Bob Sandlin State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        33.057,
+        -95.094
+      ],
+      "facts": {
+        "shortDescription": "state park in Northeast Texas"
+      },
+      "paths": [
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q29641897",
+      "name": "Medgar and Myrlie Evers Home National Monument",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "coordinates": [
+        32.3408,
+        -90.2125
+      ],
+      "facts": {
+        "shortDescription": "national monument in Jackson, Mississippi, United States",
+        "inceptionYear": 1956,
+        "managedBy": "National Park Service",
+        "namedAfter": "Medgar Evers, Myrlie Evers-Williams"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q1010998",
+      "name": "Portree",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        57.4131,
+        -6.1936
+      ],
+      "facts": {
+        "shortDescription": "town on the Isle of Skye in the Inner Hebrides of Scotland"
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/GB/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1020649",
+      "name": "Aybak",
+      "countries": [
+        "AF"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        36.2534,
+        68.0394
+      ],
+      "facts": {
+        "shortDescription": "town in Samangan Province, Afghanistan",
+        "elevationMeters": 956.0
+      },
+      "paths": [
+        "/rps_country/AF"
+      ]
+    },
+    {
+      "id": "wd:Q1034760",
+      "name": "Capo Vaticano",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        38.6219,
+        15.8322
+      ],
+      "facts": {
+        "shortDescription": "frazione of Italy",
+        "elevationMeters": 100.0
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/IT/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1064813",
+      "name": "Taronga Zoo",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        -33.8433,
+        151.2411
+      ],
+      "facts": {
+        "shortDescription": "zoo in Australia",
+        "inceptionYear": 1916,
+        "elevationMeters": 46.0
+      },
+      "paths": [
+        "/rps_country_interest/AU/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q11026",
+      "name": "Pekalongan",
+      "countries": [
+        "ID"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -6.8883,
+        109.6753
+      ],
+      "facts": {
+        "shortDescription": "city in Central Java Province, Indonesia",
+        "inceptionYear": 1906,
+        "areaSquareKm": 45.2,
+        "elevationMeters": 10.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q112582824",
+      "name": "Lake Frome National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -30.7311,
+        139.811
+      ],
+      "facts": {
+        "shortDescription": "protected area in South Australia, Australia",
+        "inceptionYear": 2021,
+        "areaSquareKm": 2582.4
+      },
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps_country/AU",
+        "/rps_country_interest/AU/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1130019",
+      "name": "Kremlin Wall Necropolis",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        55.7538,
+        37.6193
+      ],
+      "facts": {
+        "shortDescription": "cemetery",
+        "inceptionYear": 1917
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/RU"
+      ]
+    }
+  ]
+}

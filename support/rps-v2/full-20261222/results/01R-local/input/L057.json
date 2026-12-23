@@ -1,0 +1,498 @@
+{
+  "packet": "L057",
+  "places": [
+    {
+      "id": "wd:Q1014783",
+      "name": "Lake Burgas",
+      "countries": [
+        "BG"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        42.5,
+        27.4
+      ],
+      "facts": {
+        "shortDescription": "lake in Bulgaria",
+        "areaSquareKm": 27.6
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1017730",
+      "name": "Yasothon",
+      "countries": [
+        "TH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        15.7972,
+        104.1431
+      ],
+      "facts": {
+        "shortDescription": "town in Yasothon province, Thailand"
+      },
+      "paths": [
+        "/rps_country_interest/TH/regionalCities",
+        "/rps_country/TH",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1053014",
+      "name": "Barceloneta Beach",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        41.3784,
+        2.1924
+      ],
+      "facts": {
+        "shortDescription": "beach in Barcelona, Spain"
+      },
+      "paths": [
+        "/rps_country_interest/ES/landmarks",
+        "/rps_country/ES"
+      ]
+    },
+    {
+      "id": "wd:Q1074949",
+      "name": "Chitral Gol National Park",
+      "countries": [
+        "PK"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        35.9333,
+        71.6667
+      ],
+      "facts": {
+        "shortDescription": "national park in Khyber Pakhtunkhwa, Pakistan"
+      },
+      "paths": [
+        "/rps_country/PK",
+        "/rps_country_interest/PK/nationalParks",
+        "/rps",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1123879",
+      "name": "Palazzo Venezia",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        41.8962,
+        12.4815
+      ],
+      "facts": {
+        "shortDescription": "palazzo in Rome, Italy",
+        "inceptionYear": 1450,
+        "architecturalStyle": "Renaissance architecture"
+      },
+      "paths": [
+        "/rps_country/IT"
+      ]
+    },
+    {
+      "id": "wd:Q1130612",
+      "name": "Gran Canaria Airport",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        27.9319,
+        -15.3867
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Gran Canaria, Canary Islands, Spain",
+        "elevationMeters": 24.0,
+        "openedYear": 1930,
+        "managedBy": "ENAIRE",
+        "namedAfter": "Gran Canaria"
+      },
+      "paths": [
+        "/rps_country/ES",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q113085463",
+      "name": "Mosquito Lake State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        41.3427,
+        -80.7555
+      ],
+      "facts": {
+        "shortDescription": "state park in Trumbull County, Ohio, USA"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q11309665",
+      "name": "Kołobrzeg Lighthouse",
+      "countries": [
+        "PL"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "coordinates": [
+        54.1864,
+        15.5542
+      ],
+      "facts": {
+        "shortDescription": "lighthouse in Poland",
+        "inceptionYear": 1945
+      },
+      "paths": [
+        "/rps_country_interest/PL/landmarks",
+        "/rps_country/PL"
+      ]
+    },
+    {
+      "id": "wd:Q113523",
+      "name": "Royal National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -34.1317,
+        151.0511
+      ],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "inceptionYear": 1879,
+        "areaSquareKm": 153.2,
+        "elevationMeters": 147.0,
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/AU/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q12367079",
+      "name": "Stone Bridge",
+      "countries": [
+        "EE"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        58.3808,
+        26.7259
+      ],
+      "facts": {
+        "shortDescription": "historical stone bridge in Tartu",
+        "openedYear": 1784
+      },
+      "paths": [
+        "/rps_country/EE",
+        "/rps",
+        "/rps_country_interest/EE/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q125316",
+      "name": "Fårup Summer Park",
+      "countries": [
+        "DK"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        57.2706,
+        9.6478
+      ],
+      "facts": {
+        "shortDescription": "summer park in Fårup, Denmark",
+        "inceptionYear": 1975,
+        "areaSquareKm": 0.64
+      },
+      "paths": [
+        "/rps_country/DK",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q129143",
+      "name": "Trafalgar Square",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        51.5081,
+        -0.1281
+      ],
+      "facts": {
+        "shortDescription": "public space and tourist attraction in central London",
+        "inceptionYear": 1840,
+        "namedAfter": "Battle of Trafalgar"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q12919",
+      "name": "Majuro",
+      "countries": [
+        "MH"
+      ],
+      "groups": [
+        "capitals"
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "coordinates": [
+        7.0918,
+        171.3802
+      ],
+      "facts": {
+        "shortDescription": "capital of the Marshall Islands",
+        "areaSquareKm": 9.7,
+        "elevationMeters": 3.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q130775",
+      "name": "Gibraltar Museum",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        36.139,
+        -5.3544
+      ],
+      "facts": {
+        "shortDescription": "national museum",
+        "inceptionYear": 1930,
+        "openedYear": 1930
+      },
+      "paths": [
+        "/rps_country_interest/GB/landmarks",
+        "/rps_country_interest/GB/museums"
+      ]
+    },
+    {
+      "id": "wd:Q1325866",
+      "name": "The Oa",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        55.6167,
+        -6.2833
+      ],
+      "facts": {
+        "shortDescription": "peninsula in the southwest of Islay, Argyll and Bute, Scotland, UK",
+        "managedBy": "Royal Society for the Protection of Birds"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ]
+    },
+    {
+      "id": "wd:Q135959",
+      "name": "Caacupé",
+      "countries": [
+        "PY"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -25.3861,
+        -57.1408
+      ],
+      "facts": {
+        "shortDescription": "City & District in Cordillera, Paraguay",
+        "inceptionYear": 1770,
+        "areaSquareKm": 145.0,
+        "elevationMeters": 179.0
+      },
+      "paths": [
+        "/rps_country/PY"
+      ]
+    },
+    {
+      "id": "wd:Q142874",
+      "name": "Yugyd Va National Park",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        64.4631,
+        59.0123
+      ],
+      "facts": {
+        "shortDescription": "national park of Russia",
+        "inceptionYear": 1994,
+        "areaSquareKm": 18917.0
+      },
+      "paths": [
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1429520",
+      "name": "Flores Island Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        49.2875,
+        -126.192
+      ],
+      "facts": {
+        "shortDescription": "provincial park on Flores Island in British Columbia, Canada",
+        "inceptionYear": 1995
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1456119",
+      "name": "Pitt Rivers Museum",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        51.7586,
+        -1.255
+      ],
+      "facts": {
+        "shortDescription": "museum in Oxford, England, UK",
+        "inceptionYear": 1884,
+        "openedYear": 1884,
+        "namedAfter": "Augustus Pitt Rivers"
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/GB/landmarks",
+        "/rps_country/GB"
+      ]
+    },
+    {
+      "id": "wd:Q1524363",
+      "name": "Gili Trawangan",
+      "countries": [
+        "ID"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        -8.3509,
+        116.0364
+      ],
+      "facts": {
+        "shortDescription": "island in North Lombok Regency, West Nusa Tenggara Province, Indonesia",
+        "areaSquareKm": 3.38,
+        "elevationMeters": 4.0
+      },
+      "paths": [
+        "/rps_country_interest/ID/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    }
+  ]
+}

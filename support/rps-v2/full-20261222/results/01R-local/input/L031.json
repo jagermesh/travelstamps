@@ -1,0 +1,505 @@
+{
+  "packet": "L031",
+  "places": [
+    {
+      "id": "wd:Q499499",
+      "name": "Namaqua National Park",
+      "countries": [
+        "ZA"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -30.0433,
+        17.5861
+      ],
+      "facts": {
+        "shortDescription": "national park",
+        "inceptionYear": 1999,
+        "areaSquareKm": 1410.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q5872855",
+      "name": "Hiwassee/Ocoee Scenic River State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        35.2264,
+        -84.5028
+      ],
+      "facts": {
+        "shortDescription": "Tennessee state park",
+        "managedBy": "United States Forest Service"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q6078811",
+      "name": "Playa de La Malagueta",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        36.7172,
+        -4.4098
+      ],
+      "facts": {
+        "shortDescription": "beach in Malaga, Spain"
+      },
+      "paths": [
+        "/rps_country_interest/ES/landmarks",
+        "/rps_country/ES"
+      ]
+    },
+    {
+      "id": "wd:Q629902",
+      "name": "Sichuan Giant Panda Sanctuaries",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        30.8333,
+        103.0
+      ],
+      "facts": {
+        "shortDescription": "nature reserves in Sichuan, China",
+        "areaSquareKm": 9245.0,
+        "unescoYear": 2006
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q643453",
+      "name": "National Museum of Sudan",
+      "countries": [
+        "SD"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        15.606,
+        32.508
+      ],
+      "facts": {
+        "shortDescription": "Museum for the history of Sudan",
+        "inceptionYear": 1971,
+        "openedYear": 1971
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/SD",
+        "/rps_country_interest/SD/museums"
+      ]
+    },
+    {
+      "id": "wd:Q644",
+      "name": "Sharm el-Sheikh",
+      "countries": [
+        "EG"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        27.8519,
+        34.305
+      ],
+      "facts": {
+        "shortDescription": "city in South Sinai, Egypt",
+        "elevationMeters": 6.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/EG"
+      ]
+    },
+    {
+      "id": "wd:Q6477267",
+      "name": "Lake Owyhee State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        43.6199,
+        -117.237
+      ],
+      "facts": {
+        "shortDescription": "state park in Oregon, United States",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q6478409",
+      "name": "Lake Waramaug State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        41.7064,
+        -73.3825
+      ],
+      "facts": {
+        "shortDescription": "public park in Connecticut",
+        "inceptionYear": 1920
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q66155311",
+      "name": "W National Park of Burkina Faso",
+      "countries": [
+        "BF"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        11.9,
+        2.1617
+      ],
+      "facts": {
+        "shortDescription": "national park in Burkina Faso",
+        "areaSquareKm": 2350.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q701647",
+      "name": "Orchid Island",
+      "countries": [
+        "TW"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        22.05,
+        121.5333
+      ],
+      "facts": {
+        "shortDescription": "volcanic island in the Pacific Ocean part of Taiwan",
+        "areaSquareKm": 45.0,
+        "elevationMeters": 185.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/TW"
+      ]
+    },
+    {
+      "id": "wd:Q80484",
+      "name": "Patna",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        25.61,
+        85.1414
+      ],
+      "facts": {
+        "shortDescription": "metropolis and state capital of Bihar, India",
+        "areaSquareKm": 99.5,
+        "elevationMeters": 58.0
+      },
+      "paths": [
+        "/rps_country_interest/IN/regionalCities",
+        "/rps",
+        "/rps_country/IN",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q939288",
+      "name": "Museu de les Ciències Príncipe Felipe",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        39.4558,
+        -0.3515
+      ],
+      "facts": {
+        "shortDescription": "visitor attraction in Valencia, Spain",
+        "inceptionYear": 2000,
+        "openedYear": 2000,
+        "namedAfter": "Felipe VI of Spain",
+        "architect": "Santiago Calatrava"
+      },
+      "paths": [
+        "/rps_country_interest/ES/museums",
+        "/rps_interest/museums"
+      ]
+    },
+    {
+      "id": "wd:Q947082",
+      "name": "Museo della Scienza e della Tecnologia \"Leonardo da Vinci\"",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        45.4621,
+        9.1707
+      ],
+      "facts": {
+        "shortDescription": "museum in Milan, Italy",
+        "inceptionYear": 1953,
+        "openedYear": 1953,
+        "namedAfter": "Leonardo da Vinci"
+      },
+      "paths": [
+        "/rps_country_interest/IT/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q203889",
+      "name": "Luton",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        51.8783,
+        -0.4147
+      ],
+      "facts": {
+        "shortDescription": "large town in Bedfordshire, England",
+        "areaSquareKm": 43.4,
+        "elevationMeters": 160.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country/GB",
+        "/rps_country_interest/GB/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q638260",
+      "name": "Neiva",
+      "countries": [
+        "CO"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        2.9275,
+        -75.2875
+      ],
+      "facts": {
+        "shortDescription": "capital of the Colombian department of Huila",
+        "inceptionYear": 1612,
+        "areaSquareKm": 1553.0,
+        "elevationMeters": 442.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q618187",
+      "name": "Apenheul Primate Park",
+      "countries": [
+        "NL"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        52.2156,
+        5.9189
+      ],
+      "facts": {
+        "shortDescription": "zoo in Apeldoorn, Netherlands",
+        "inceptionYear": 1971
+      },
+      "paths": [
+        "/rps_country_interest/NL/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q11298858",
+      "name": "Vermafossen",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        62.3477,
+        8.0428
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Rauma, Norway",
+        "heightMeters": 381
+      },
+      "paths": [
+        "/rps_country/NO",
+        "/rps_country_interest/NO/waterfalls",
+        "/rps_interest/waterfalls",
+        "/rps_country_interest/NO/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q11402500",
+      "name": "Jōmon Prehistoric Sites in Northern Japan",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        41.0656,
+        140.5522
+      ],
+      "facts": {
+        "shortDescription": "World Heritage site in Japan",
+        "areaSquareKm": 1.419,
+        "unescoYear": 2021
+      },
+      "paths": [
+        "/rps_interest/historicSites",
+        "/rps_interest/unesco"
+      ]
+    },
+    {
+      "id": "wd:Q115471966",
+      "name": "Bluefields",
+      "countries": [
+        "NI"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        12.0131,
+        -83.7649
+      ],
+      "facts": {
+        "shortDescription": "city and capital of Nicaragua’s South Caribbean Coast Autonomous Region and seat of Bluefields Municipality; city on the western shore of Laguna de Bluefields",
+        "elevationMeters": 20.0,
+        "namedAfter": "Abraham Blauvelt"
+      },
+      "paths": [
+        "/rps_country_interest/NI/regionalCities",
+        "/rps_country/NI"
+      ]
+    },
+    {
+      "id": "wd:Q1154819",
+      "name": "Mausoleum of Mao Zedong",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        39.901,
+        116.3916
+      ],
+      "facts": {
+        "shortDescription": "final resting place of Mao Zedong, former Chairman of the Chinese Communist Party, in Beijing, China",
+        "openedYear": 1977
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/CN"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "packet": "L113",
+  "places": [
+    {
+      "id": "wd:Q783267",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TN/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и страна согласованы, площадь позволяет сравнивать масштаб парков Туниса."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка подтверждён описанием, площадь даёт конкретную характеристику для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q784656",
+      "findings": [
+        {
+          "path": "/rps_country/DE",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Карточка описывает отдельную часовню собора. Категория всемирного наследия создаёт риск переноса характеристик целого собора на его часть."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q789225",
+      "findings": [
+        {
+          "path": "/rps_country_interest/HU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и тип национального парка согласованы, площадь характеризует масштаб охраняемой территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q790453",
+      "findings": [
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип водоёма согласован, площадь и высота над уровнем моря дают конкретные параметры сравнения озёр."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q790938",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание относится к городу и туристическому курорту. Сравнение достопримечательностей создаёт риск смешения характеристик города, горнолыжного курорта и национального парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7983329",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна и тип парка согласованы, однако отсутствуют сведения о площади, природных особенностях или ландшафте."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8060490",
+      "findings": [
+        {
+          "path": "/rps_country/JP",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание охватывает пляж и городской район одновременно. Не уточнено, к какой территории относится площадь и какая сущность сравнивается."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q830805",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IL/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Страна и археологический характер объекта согласованы с осью исторических мест, год ЮНЕСКО даёт дополнительное основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q838080",
+      "findings": [
+        {
+          "path": "/rps_country/TZ",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Местоположение в Танзании согласовано, солёный или содовый характер озера и его площадь конкретизируют природную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q83813",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административная роль, год основания и площадь характеризуют город, но отсутствуют конкретные культурные, исторические или природные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q838359",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Назначение святыни, год основания и архитектурный стиль дают конкретные основания для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q840618",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Указаны общий профиль музея и год открытия, однако отсутствуют конкретные сведения о коллекциях или экспозициях, характеризующих самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q843075",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Описание прямо определяет объект как национальный парк США в Американском Самоа, площадь и высшая точка характеризуют сам парк."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q845082",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип природного объекта согласован, тридцатиметровая высота водопада даёт конкретную характеристику самостоятельной достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q857504",
+      "findings": [
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Тип замка, год основания и архитектура Возрождения дают конкретные основания для исторического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q864741",
+      "findings": [
+        {
+          "path": "/rps_country/UA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и масштаб заповедника определены, однако отсутствуют конкретные природные особенности, характеризующие его как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип биосферного заповедника согласован с интересом, площадь даёт конкретный параметр сравнения охраняемых территорий."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q868203",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NG/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна согласована, но описание объединяет город и административную территорию. Не уточнено, к какой сущности относится площадь."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q875749",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описан аэропорт, обслуживающий два города. Возникает риск подмены самостоятельной цели поездки транспортным узлом или характеристиками обслуживаемых городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q893523",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NO/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и музейный тип согласованы с категорией достопримечательностей, специализация на эпохе викингов конкретизирует культурную тематику объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q894",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Год основания и площадь характеризуют возраст и масштаб города, однако отсутствуют конкретные особенности, определяющие его как самостоятельную цель поездки."
+        }
+      ]
+    }
+  ]
+}

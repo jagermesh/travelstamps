@@ -1,0 +1,314 @@
+{
+  "packet": "F078",
+  "places": [
+    {
+      "id": "wd:Q1275123",
+      "name": "Museum of Roman Civilization",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum",
+        "openedYear": 1955
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1275123",
+      "coordinates": [
+        41.8315,
+        12.4777
+      ],
+      "paths": [
+        "/rps_country/IT",
+        "/rps_interest/museums",
+        "/rps_interest/landmarks",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1284778",
+      "name": "Edinburgh Zoo",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in Edinburgh, Scotland, UK"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1284778",
+      "coordinates": [
+        55.9425,
+        -3.27
+      ],
+      "paths": [
+        "/rps_country_interest/GB/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1320619",
+      "name": "Mary River National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in the Northern Territory, Australia",
+        "managedBy": "Parks and Wildlife Commission of the Northern Territory"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1320619",
+      "coordinates": [
+        -12.1333,
+        131.2856
+      ],
+      "paths": [
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1365010",
+      "name": "Tallinn TV Tower",
+      "countries": [
+        {
+          "code": "EE",
+          "name": "Estonia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "TV Tower in Talinn, Estonia",
+        "heightMeters": 314,
+        "openedYear": 1980,
+        "architect": "Juri Sinis"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1365010",
+      "coordinates": [
+        59.4711,
+        24.8875
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1370087",
+      "name": "Grand Kremlin Palace",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "palace",
+        "openedYear": 1849,
+        "architect": "Konstantin Thon",
+        "architecturalStyle": "Byzantine Revival architecture, Russian Revival architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1370087",
+      "coordinates": [
+        55.75,
+        37.6158
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q140084",
+      "name": "Hvannadalshnúkur",
+      "countries": [
+        {
+          "code": "IS",
+          "name": "Iceland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q140084",
+      "coordinates": [
+        64.0138,
+        -16.6783
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IS",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/IS/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q140304",
+      "name": "Zagazig",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Egypt"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q140304",
+      "coordinates": [
+        30.5667,
+        31.5
+      ],
+      "paths": [
+        "/rps_country_interest/EG/regionalCities",
+        "/rps",
+        "/rps_country/EG"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1413595",
+      "name": "Potemkin Stairs",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "giant stairway in Odesa, Ukraine"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1413595",
+      "coordinates": [
+        46.4885,
+        30.742
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1515080",
+      "name": "Six Flags Magic Mountain",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "theme park located in Valencia, California"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1515080",
+      "coordinates": [
+        34.4238,
+        -118.597
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1638890",
+      "name": "Tamborine National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Australia",
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1638890",
+      "coordinates": [
+        -27.8603,
+        153.1783
+      ],
+      "paths": [
+        "/rps_country_interest/AU/nationalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

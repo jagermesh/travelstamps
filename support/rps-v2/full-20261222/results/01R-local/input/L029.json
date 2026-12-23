@@ -1,0 +1,528 @@
+{
+  "packet": "L029",
+  "places": [
+    {
+      "id": "wd:Q880046",
+      "name": "Saltos del Monday",
+      "countries": [
+        "PY"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -25.5619,
+        -54.6314
+      ],
+      "facts": {
+        "shortDescription": "waterfall"
+      },
+      "paths": [
+        "/rps_country_interest/PY/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q967224",
+      "name": "George Washington Carver National Monument",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "coordinates": [
+        36.9864,
+        -94.3542
+      ],
+      "facts": {
+        "shortDescription": "national monument in the United States",
+        "inceptionYear": 1943,
+        "areaSquareKm": 0.9712,
+        "openedYear": 1953,
+        "managedBy": "National Park Service",
+        "namedAfter": "George Washington Carver"
+      },
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q98769058",
+      "name": "Stone Circles of Senegambia",
+      "countries": [
+        "GM",
+        "SN"
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        13.6833,
+        -15.5167
+      ],
+      "facts": {
+        "shortDescription": "transnational world heritage site in Africa",
+        "areaSquareKm": 0.0985,
+        "unescoYear": 2006
+      },
+      "paths": [
+        "/rps_country/GM",
+        "/rps_country_interest/GM/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q988413",
+      "name": "Puerto Plata",
+      "countries": [
+        "DO"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        19.7958,
+        -70.6944
+      ],
+      "facts": {
+        "shortDescription": "provincial capital of Puerto Plata, Dominican Republic",
+        "inceptionYear": 1502,
+        "areaSquareKm": 459.7,
+        "elevationMeters": 8.0
+      },
+      "paths": [
+        "/rps_country_interest/DO/regionalCities",
+        "/rps_country/DO"
+      ]
+    },
+    {
+      "id": "wd:Q269960",
+      "name": "Shobra Elkhema",
+      "countries": [
+        "EG"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        30.1286,
+        31.2422
+      ],
+      "facts": {
+        "shortDescription": "Egyptian city north of Cairo",
+        "inceptionYear": 1832,
+        "areaSquareKm": 270.7,
+        "elevationMeters": 26.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/EG/regionalCities",
+        "/rps_country/EG",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1476988",
+      "name": "Hohokam Pima National Monument",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "coordinates": [
+        33.1834,
+        -111.934
+      ],
+      "facts": {
+        "shortDescription": "ancient Hohokam village within the Gila River Indian Community",
+        "inceptionYear": 1972,
+        "managedBy": "National Park Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves",
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1051928",
+      "name": "Kröller-Müller Museum",
+      "countries": [
+        "NL"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        52.0956,
+        5.8174
+      ],
+      "facts": {
+        "shortDescription": "art museum and sculpture garden in Otterlo, Netherlands",
+        "inceptionYear": 1938,
+        "openedYear": 1938,
+        "namedAfter": "Helene Kröller-Müller",
+        "architect": "Henry van de Velde, Wim Quist"
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/NL/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1120886",
+      "name": "KVLY-TV mast",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "coordinates": [
+        47.3422,
+        -97.2892
+      ],
+      "facts": {
+        "shortDescription": "tall television-transmitting mast in Blanchard, Traill County, North Dakota, United States",
+        "inceptionYear": 1963,
+        "openedYear": 1963,
+        "heightMeters": 605
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q112582248",
+      "name": "Munga-Thirri—Simpson Desert National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -26.2461,
+        137.873
+      ],
+      "facts": {
+        "shortDescription": "national park in South Australia, Australia",
+        "inceptionYear": 2021,
+        "areaSquareKm": 36000.0,
+        "managedBy": "National Parks and Wildlife Service South Australia"
+      },
+      "paths": [
+        "/rps_country/AU",
+        "/rps_country_interest/AU/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q112657",
+      "name": "Peja",
+      "countries": [
+        "RS",
+        "XK"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        42.6591,
+        20.2883
+      ],
+      "facts": {
+        "shortDescription": "city in Kosovo",
+        "areaSquareKm": 602.6,
+        "elevationMeters": 550.0
+      },
+      "paths": [
+        "/rps_country/XK",
+        "/rps_country_interest/XK/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1136338",
+      "name": "National Museum of Decorative Arts",
+      "countries": [
+        "AR"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        -34.582,
+        -58.4015
+      ],
+      "facts": {
+        "shortDescription": "museum in Buenos Aires, Argentina",
+        "inceptionYear": 1937,
+        "openedYear": 1937
+      },
+      "paths": [
+        "/rps_country_interest/AR/landmarks",
+        "/rps_interest/landmarks",
+        "/rps_country/AR"
+      ]
+    },
+    {
+      "id": "wd:Q1188040",
+      "name": "Synevyr",
+      "countries": [
+        "UA"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        48.6167,
+        23.6839
+      ],
+      "facts": {
+        "shortDescription": "lake in Zakarpattia Oblast, Ukraine",
+        "areaSquareKm": 0.29,
+        "elevationMeters": 989.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_interest/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q1209035",
+      "name": "Diani Beach",
+      "countries": [
+        "KE"
+      ],
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        -4.3222,
+        39.575
+      ],
+      "facts": {
+        "shortDescription": "beach on the Indian Ocean coast of Kenya"
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/KE/landmarks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q125912",
+      "name": "Lake Kivu",
+      "countries": [
+        "CD",
+        "RW"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        -1.8531,
+        29.1353
+      ],
+      "facts": {
+        "shortDescription": "meromictic lake in the East African Rift valley",
+        "areaSquareKm": 2700.0,
+        "elevationMeters": 1463.0
+      },
+      "paths": [
+        "/rps_country/CD",
+        "/rps_country_interest/CD/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1263979",
+      "name": "Duffey Lake Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        50.4042,
+        -122.342
+      ],
+      "facts": {
+        "shortDescription": "Canadian provincial park",
+        "inceptionYear": 1993
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1540224",
+      "name": "Gourette",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        42.9581,
+        -0.3322
+      ],
+      "facts": {
+        "shortDescription": "ski resort",
+        "areaSquareKm": 1.4,
+        "elevationMeters": 1900.0
+      },
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q158526",
+      "name": "Monte Titano",
+      "countries": [
+        "SM"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        43.9283,
+        12.4522
+      ],
+      "facts": {
+        "shortDescription": "mountain",
+        "elevationMeters": 747.5,
+        "prominenceMeters": 251
+      },
+      "paths": [
+        "/rps_country/SM"
+      ]
+    },
+    {
+      "id": "wd:Q1880820",
+      "name": "Universal Studios Florida",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        28.475,
+        -81.47
+      ],
+      "facts": {
+        "shortDescription": "theme park in the United States",
+        "inceptionYear": 1990,
+        "openedYear": 1990,
+        "managedBy": "Universal Destinations & Experiences"
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2028327",
+      "name": "Art Museum of Georgia",
+      "countries": [
+        "GE"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        41.697,
+        44.8007
+      ],
+      "facts": {
+        "shortDescription": "museum in Tbilisi, Georgia",
+        "inceptionYear": 1920,
+        "openedYear": 1920,
+        "namedAfter": "Shalva Amiranashvili"
+      },
+      "paths": [
+        "/rps_country_interest/GE/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2034945",
+      "name": "Collection of Modern Religious Art, Vatican Museums",
+      "countries": [
+        "VA"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        41.9033,
+        12.455
+      ],
+      "facts": {
+        "shortDescription": "branch of the Vatican Museums",
+        "inceptionYear": 1973,
+        "openedYear": 1973
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/VA/landmarks"
+      ]
+    }
+  ]
+}

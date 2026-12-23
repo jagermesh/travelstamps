@@ -32,7 +32,8 @@ struct Catalog: Sendable {
         let aliases: [String: String]?
     }
 
-    private init(places: [Place], countries: [CountryProfile], aliases: [String: String] = [:]) {
+    /// Not private: `CatalogDatabase.swift` builds a catalog from rows through it, after `validate`.
+    init(places: [Place], countries: [CountryProfile], aliases: [String: String] = [:]) {
         self.places = places
         self.countries = countries
         self.aliases = aliases
@@ -84,17 +85,22 @@ struct Catalog: Sendable {
 
     static func decode(from data: Data) throws -> Catalog {
         let payload = try JSONDecoder().decode(Payload.self, from: data)
+        try validate(places: payload.places, countries: payload.countries)
+        return Catalog(places: payload.places, countries: payload.countries, aliases: payload.aliases ?? [:])
+    }
+
+    /// The one rule set for both load paths (JSON and SQLite): unique ids, country codes, coordinate ranges.
+    static func validate(places: [Place], countries: [CountryProfile]) throws {
         var seen = Set<String>()
-        for p in payload.places {
+        for p in places {
             guard seen.insert(p.id).inserted else { throw CatalogError.duplicateID(p.id) }
             for code in p.countryCodes where !isValid(code) { throw CatalogError.invalidCountryCode(code) }
             guard (-90.0...90.0).contains(p.latitude) else { throw CatalogError.invalidLatitude(p.id) }
             guard (-180.0...180.0).contains(p.longitude) else { throw CatalogError.invalidLongitude(p.id) }
         }
-        for c in payload.countries where !isValid(c.countryCode) {
+        for c in countries where !isValid(c.countryCode) {
             throw CatalogError.invalidCountryCode(c.countryCode)
         }
-        return Catalog(places: payload.places, countries: payload.countries, aliases: payload.aliases ?? [:])
     }
 
     private static func isValid(_ code: String) -> Bool {

@@ -1,0 +1,315 @@
+{
+  "packet": "L042",
+  "places": [
+    {
+      "id": "wd:Q192888",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городской тип подтверждён, площадь и высота дают конкретные характеристики для сравнения региональных городов."
+        },
+        {
+          "path": "/rps_country_interest/BG/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Принадлежность к Болгарии подтверждена, указаны площадь и высотное положение города."
+        },
+        {
+          "path": "/rps_country/BG",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Не указаны культурные или природные особенности города, существенные для сравнения самостоятельных целей поездки по Болгарии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1946237",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Каталог указывает зоопарк, факты описывают тематический парк. Не уточнён характер объекта, важный для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q200003",
+      "findings": [
+        {
+          "path": "/rps_country/NO",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Озеро находится в Норвегии и характеризуется наибольшей глубиной среди европейских озёр, что даёт основание для сравнения природных целей поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Исключительная глубина озера является конкретной особенностью природной достопримечательности."
+        },
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Подтверждён тип озера, указаны сравнительная глубина, площадь и высота над уровнем моря."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Наибольшая глубина среди европейских озёр и указанная площадь характеризуют самостоятельный природный объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2028082",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Указаны категория, площадь и год создания парка. Не описаны его конкретные природные особенности как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/AW",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Национальный парк расположен на Арубе, однако отсутствуют характеристики его ландшафта или природных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2060910",
+      "findings": [
+        {
+          "path": "/rps_country/MV",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Каталог представляет объект как город, факты характеризуют населённый остров на Мальдивах. Границы городской сущности не уточнены."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Возможна подмена города целым островом при сравнении самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q20932",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Подтверждён тип международного аэропорта. Не указана его конкретная особенность как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2148228",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип и местоположение парка согласованы. Отсутствуют площадь, особенности ландшафта или сведения об охраняемой природе."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Не указаны конкретные природные особенности парка для сравнения с другими самостоятельными целями поездки в США."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Категория парка подтверждена, отсутствуют характеристики его масштаба или природной среды."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2266081",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Художественный музей имеет конкретные исторические и архитектурные характеристики, пригодные для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps_interest/museums",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architect"],
+          "reason": "Подтверждены художественный профиль музея, год основания и архитектурное авторство."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2314135",
+      "findings": [
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Для сравнения самостоятельных целей поездки по Канаде не хватает конкретных природных особенностей провинциального парка."
+        },
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "kind", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Категория канадского провинциального парка подтверждена, площадь и год создания позволяют сравнивать парки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2336295",
+      "findings": [
+        {
+          "path": "/rps_country/SA",
+          "status": "scope",
+          "fields": ["countries", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Факты описывают административную провинцию, каталог указывает природный резерват. Площадь провинции нельзя приписывать резервату."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2423544",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TH/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Пляж расположен в Таиланде. Не указаны особенности береговой линии или природного окружения, позволяющие сравнивать достопримечательности."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Подтверждён тип пляжа, отсутствуют его конкретные отличительные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2745537",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Подтверждён тип водопада, отсутствуют данные о высоте, масштабе или других природных особенностях."
+        },
+        {
+          "path": "/rps_country_interest/CA/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Местоположение в Канаде подтверждено, однако отсутствуют конкретные характеристики водопада для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q285488",
+      "findings": [
+        {
+          "path": "/rps_country/PH",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Указаны возраст, площадь и высотное положение города. Не описаны его конкретные культурные или природные особенности как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3118982",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Категория биосферного резервата и его площадь указаны. Не описаны характерные экосистемы или ландшафты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3125051",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/filmLocations",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Природные и монастырские характеристики объекта не устанавливают его связь с конкретными киносъёмками в Греции."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "scope",
+          "fields": ["groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Возможна подмена кинематографического интереса природной и архитектурной значимостью объекта. Связь с конкретным фильмом не указана."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q314045",
+      "findings": [
+        {
+          "path": "/rps_country/DE",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Факты характеризуют бывший парк развлечений. Существует риск переноса характеристик его прежней функции на самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3216452",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.managedBy", "facts.namedAfter"],
+          "reason": "Указаны категория, площадь и управляющая организация территории. Конкретные природные особенности самостоятельной цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q32804",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Каталог указывает место погружения, факты описывают историческую подводную лодку. Характеристики места погружения отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3329876",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NL/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип музея и страна подтверждены, указан год основания. Не раскрыты особенности коллекции, экспозиции или архитектуры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q33581",
+      "findings": [
+        {
+          "path": "/rps_country/UA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Исторические и географические параметры города указаны. Не описаны особенности, существенные для сравнения самостоятельных целей поездки по Украине."
+        },
+        {
+          "path": "/rps_country_interest/UA/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городской тип и принадлежность к Украине подтверждены, год основания, площадь и высота дают конкретные основания для сравнения городов."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "packet": "L038",
+  "places": [
+    {
+      "id": "wd:Q270983",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Буддийский храм в Японии с датой основания 1397 года имеет конкретную историческую характеристику для сравнения."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип храма и дата его основания позволяют сравнивать исторические объекты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2807",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Столичный статус подтверждён, но двойная групповая принадлежность создаёт риск переноса характеристик столицы в сравнение региональных городов Испании."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Объект одновременно отнесён к столицам и региональным городам, что создаёт риск смешения двух категорий сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2984229",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Расположение в США, высота 788 метров и указанное высотное первенство характеризуют самостоятельный природный объект."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.heightMeters"],
+          "reason": "Высота водопада и указанное высотное первенство дают конкретное основание для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Американский водопад соответствует категории природных достопримечательностей и имеет измеримую высоту."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3079100",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Национальный лес в США характеризуется конкретной площадью и указанной высшей точкой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3079162",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип национального леса согласован, но отсутствуют сведения о площади, экосистемах или природных особенностях."
+        },
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна и тип территории согласованы, но конкретные природные характеристики для сравнения отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q30970",
+      "findings": [
+        {
+          "path": "/rps_country/SH",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.namedAfter"],
+          "reason": "Столичный статус, дата основания, площадь и происхождение названия не раскрывают конкретных особенностей города как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/SH/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Карточка относит город к региональным, тогда как описание характеризует его как столицу Святой Елены."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3106834",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.areaSquareKm"],
+          "reason": "Японский ботанический сад имеет конкретную дату открытия и площадь, позволяющие сравнивать его с другими достопримечательностями."
+        },
+        {
+          "path": "/rps_country/JP",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear", "facts.areaSquareKm"],
+          "reason": "Известны тип, возраст и площадь сада, но отсутствуют сведения о коллекциях или особенностях ландшафта как основании самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3162686",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип сада и французская принадлежность согласованы, но отсутствуют характеристики его масштаба, истории или садового искусства."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Описание сада во Франции не содержит конкретных особенностей, характеризующих его как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q323767",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Страновая принадлежность и категория согласованы, высота небоскрёба и архитектурный стиль дают конкретные основания для сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle", "facts.floors"],
+          "reason": "Высота, этажность и архитектурный стиль характеризуют самостоятельный архитектурный объект."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Небоскрёб с указанной французской принадлежностью имеет конкретные высотные и архитектурные характеристики."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle", "facts.architect"],
+          "reason": "Тип сооружения, высота, архитектурный стиль и авторство позволяют сравнивать архитектурные достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q328596",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Городской тип согласован, площадь и дата основания дают конкретные характеристики для сравнения региональных городов."
+        },
+        {
+          "path": "/rps_country/JP",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Расположение в Японии подтверждено, но площадь и дата основания не раскрывают конкретных особенностей самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Отсутствуют сведения о культурных, исторических или природных особенностях города, важных для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3363997",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка и дата основания известны, но отсутствуют характеристики территории или природных особенностей."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страновая и парковая принадлежность согласованы, но дата основания не раскрывает природных или культурных особенностей парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q36420",
+      "findings": [
+        {
+          "path": "/rps_country/CN",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Международный аэропорт в Китае представляет транспортную инфраструктуру, что создаёт риск подмены самостоятельной цели поездки транспортной функцией."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип международного аэропорта создаёт риск переноса характеристик транспортного узла на самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37305",
+      "findings": [
+        {
+          "path": "/rps_country/NZ",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад расположен в Новой Зеландии и имеет конкретную высоту 836 метров."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.heightMeters"],
+          "reason": "Высота водопада характеризует масштаб самостоятельного природного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q376831",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.architect", "facts.openedYear"],
+          "reason": "Станция метро имеет указанного архитектора и дату открытия, однако сохраняется риск подмены самостоятельной цели поездки транспортным объектом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q45604",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AF/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Город в Афганистане соответствует категории и имеет конкретные характеристики территории и высотного положения."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота города не раскрывают его конкретных культурных, исторических или природных особенностей для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country/AF",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Принадлежность Афганистану согласована, но отсутствуют конкретные особенности города как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q46815",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IL/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "При двойной страновой привязке государственная принадлежность музея Израилю не уточняет его территориальный контекст для сравнения по IL."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Тип национального музея, дата открытия и указанное архитектурное авторство дают конкретные характеристики достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q484458",
+      "findings": [
+        {
+          "path": "/rps_country/AF",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание относится к скульптурам до 2001 года, а подтип обозначает археологический объект, создавая риск переноса характеристик между сущностями."
+        },
+        {
+          "path": "/rps_country_interest/AF/historicSites",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Исторические скульптуры и археологическая территория различаются по предмету сравнения, при этом принадлежность указанной площади не уточнена."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49472616",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Тип охраняемой территории и расположение в США известны, но конкретные природные особенности самостоятельной цели поездки отсутствуют."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание национальной охраняемой территории не содержит сведений о масштабе, ландшафтах или природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49488875",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Парковый тип согласован, но отсутствуют конкретные характеристики территории, природных или исторических объектов."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Расположение парка в США подтверждено, но отсутствуют характеристики, важные для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q504991",
+      "findings": [
+        {
+          "path": "/rps_interest/mountains",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка классифицирует объект как гору, тогда как описание называет его холмом, создавая риск смешения категорий рельефа."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Абсолютная высота и топографическая выраженность дают конкретные характеристики самостоятельного природного объекта."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "packet": "L017",
+  "places": [
+    {
+      "id": "wd:Q5786",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Триумфальная арка 315 года имеет конкретную историческую характеристику, страна указана в каталоге."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.openedYear", "facts.namedAfter"],
+          "reason": "Назначение сооружения, дата открытия и посвящение Константину характеризуют самостоятельный исторический памятник."
+        },
+        {
+          "path": "/rps_country_interest/IT/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Исторический интерес обоснован типом сооружения и датировкой, страна соответствует карточке."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q57900",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Американский небоскрёб характеризуется конкретной высотой и архитектурным стилем."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle", "facts.floors"],
+          "reason": "Высота, этажность и архитектурный стиль дают основания для сравнения сооружения как самостоятельной достопримечательности."
+        },
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Тип сооружения, высота и стиль соответствуют архитектурной достопримечательности в указанной стране."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q623163",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Итальянский аквариум идентифицирован, однако отсутствуют характеристики экспозиций, коллекций или масштаба."
+        },
+        {
+          "path": "/rps_country/IT",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип объекта и дата открытия известны, но отсутствуют конкретные особенности аквариума как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6429226",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GA/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Водопад привязан к реке и стране, но отсутствуют сведения о высоте, ширине или других природных особенностях."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Определён тип природной достопримечательности, однако отсутствуют конкретные характеристики самого водопада."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q746452",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип и страна согласованы, площадь и год создания позволяют сравнивать национальные парки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Известны площадь и отметка высоты, но отсутствуют сведения о характерных природных объектах парка как цели поездки."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Австралийский парк идентифицирован, однако сведения о конкретных особенностях его ландшафта отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q751318",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указаны ворота и общее описание здания, отсутствуют сведения об архитектуре и историческом значении сооружения."
+        },
+        {
+          "path": "/rps_country/IT",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, но отсутствуют конкретные особенности сооружения, характеризующие его как цель поездки."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Для исторического сравнения отсутствуют датировка, сведения о первоначальном назначении или историческом контексте ворот."
+        },
+        {
+          "path": "/rps_country_interest/IT/historicSites",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и категория указаны, но исторические характеристики сооружения отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q753791",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.namedAfter", "facts.architecturalStyle"],
+          "reason": "Древний религиозный памятник характеризуется посвящением Весте и конкретным архитектурным стилем."
+        },
+        {
+          "path": "/rps_country/IT",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.namedAfter", "facts.architecturalStyle"],
+          "reason": "Итальянское местоположение согласовано, религиозный контекст и архитектурный стиль дают основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7784788",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.heightMeters", "facts.lengthMeters", "facts.architect"],
+          "reason": "Высота, длина и авторство дают конкретные основания сравнивать мост как инженерную достопримечательность."
+        },
+        {
+          "path": "/rps_country/TR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters", "facts.lengthMeters"],
+          "reason": "Страна согласована, размеры моста характеризуют конкретное инженерное сооружение."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8703",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Международный аэропорт соответствует указанной категории, международный профиль и дата открытия дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q911953",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MX/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Карточка охватывает две страны, характеристики и сведения о наследии мексиканской части отдельно не представлены."
+        },
+        {
+          "path": "/rps_country/MX",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Сведения относятся к дороге в целом, отсутствует характеристика мексиканской части как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Историческая дорога имеет конкретный историко-географический контекст и датировку, позволяющие сравнивать объект целиком."
+        },
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Американская часть не описана отдельно, существует риск переноса характеристик всей дороги на объект сравнения в США."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1034248",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и отметка высоты известны, отсутствуют характеристики природных объектов, определяющих самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Категория и страна согласованы, площадь и дата создания позволяют сравнивать национальные парки."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Австралийский парк идентифицирован, но отсутствует описание его характерных природных особенностей."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип объекта подтверждается описанием, площадь и год создания являются конкретными характеристиками национального парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11299",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание определяет Манхэттен как район Нью-Йорка, возникает риск подмены самостоятельного города его частью."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория городов применяется к району города, что создаёт риск переноса характеристик Нью-Йорка на Манхэттен."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11550847",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Конструктивный тип и дата открытия известны, отсутствуют размеры или отличительные инженерные особенности моста."
+        },
+        {
+          "path": "/rps_country/JP",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна и тип согласованы, но конкретные особенности моста как самостоятельной цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q127530",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует транспортную роль аэропорта, возникает риск подмены самостоятельной цели поездки транспортным узлом."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Подтверждена транспортная роль аэропорта в США, отсутствует характеристика самостоятельного туристического интереса к нему."
+        },
+        {
+          "path": "/rps_country_interest/US/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна и категория согласованы, роль основного аэропорта Южной Флориды и дата открытия позволяют сравнивать аэропорты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1461076",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание определяет американский аэропорт, возникает риск подмены самостоятельной цели поездки транспортным объектом."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.namedAfter"],
+          "reason": "Тип аэропорта, дата открытия и посвящение не характеризуют его самостоятельную туристическую функцию."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q147875",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters"],
+          "reason": "Страна указана в каталоге, экспонирование колокола, датировка и высота характеризуют самостоятельный памятник."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.heightMeters"],
+          "reason": "Экспонируемый колокол имеет конкретную историческую датировку и размер, позволяющие сравнивать памятники."
+        },
+        {
+          "path": "/rps_country_interest/RU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters"],
+          "reason": "Категория достопримечательности обоснована экспонированием исторического колокола с указанной высотой и датировкой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15278408",
+      "findings": [
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "insufficient",
+          "fields": ["name", "groups", "subtype", "facts.areaSquareKm"],
+          "reason": "Указана группа археологических объектов, но отсутствуют датировка, исторический контекст и характеристики её составляющих."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Карточка объединяет несколько объектов, отсутствуют характеристики их состава для сравнения совокупности как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["name", "groups", "facts.unescoYear"],
+          "reason": "Группа объектов соответствует интересу к наследию ЮНЕСКО, год включения указан для всей совокупности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1544549",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип и страна согласованы, площадь и год создания дают основания сравнивать национальные парки."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Категория национального парка согласована с описанием, указаны площадь и дата создания."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и площадь известны, но отсутствует описание характерных ландшафтов или природных объектов парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16258",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Городской тип согласован, площадь и дата основания дают конкретные основания для сравнения городов."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны общие характеристики города, отсутствуют сведения о его конкретных культурных, исторических или природных особенностях."
+        },
+        {
+          "path": "/rps_country/UY",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна согласована, но отсутствуют конкретные характеристики города как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1648266",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Площадь национального парка и указанный год включения в наследие ЮНЕСКО дают конкретные основания для сравнения."
+        },
+        {
+          "path": "/rps_country/IN",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Страна согласована, масштаб парка и характеристика наследия ЮНЕСКО относятся к указанному объекту."
+        }
+      ]
+    }
+  ]
+}

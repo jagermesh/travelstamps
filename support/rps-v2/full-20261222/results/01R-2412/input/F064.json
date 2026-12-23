@@ -1,0 +1,306 @@
+{
+  "packet": "F064",
+  "places": [
+    {
+      "id": "wd:Q162722",
+      "name": "Ueno Zoo",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in Tokyo, Japan",
+        "openedYear": 1882,
+        "managedBy": "Tokyo Zoological Park Society"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q162722",
+      "coordinates": [
+        35.7175,
+        139.7714
+      ],
+      "paths": [
+        "/rps_country/JP",
+        "/rps_country_interest/JP/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1635297",
+      "name": "Shoshone Falls",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall on the Snake River in Twin Falls and Jerome counties in Idaho, United States",
+        "heightMeters": 64.7
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1635297",
+      "coordinates": [
+        42.5952,
+        -114.4009
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/waterfalls"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q16556",
+      "name": "Phoenix",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of the U.S. state of Arizona and seat of Maricopa County"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q16556",
+      "coordinates": [
+        33.4483,
+        -112.0739
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q168954",
+      "name": "Tripoli",
+      "countries": [
+        {
+          "code": "LB",
+          "name": "Lebanon"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in northern Lebanon"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q168954",
+      "coordinates": [
+        34.4367,
+        35.8344
+      ],
+      "paths": [
+        "/rps_country_interest/LB/regionalCities",
+        "/rps_country/LB"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q182147",
+      "name": "Winter Palace",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "former imperial palace in Saint Petersburg, Russia",
+        "openedYear": 1762,
+        "architect": "Francesco Bartolomeo Rastrelli",
+        "architecturalStyle": "Elizabethan Baroque"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q182147",
+      "coordinates": [
+        59.9398,
+        30.3146
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q184403",
+      "name": "São Bernardo do Campo",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality of São Paulo state, Brazil"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q184403",
+      "coordinates": [
+        -23.6939,
+        -46.565
+      ],
+      "paths": [
+        "/rps_country/BR",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/BR/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1950464",
+      "name": "Mount Fernie Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park in British Columbia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1950464",
+      "coordinates": [
+        49.489,
+        -115.102
+      ],
+      "paths": [
+        "/rps_country/CA"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q196982",
+      "name": "Zeugma Mosaic Museum",
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Şehitkamil District",
+        "openedYear": 2011
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q196982",
+      "coordinates": [
+        37.0749,
+        37.3862
+      ],
+      "paths": [
+        "/rps_country_interest/TR/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2095534",
+      "name": "Pine Mountain State Resort Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Kentucky state park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2095534",
+      "coordinates": [
+        36.7511,
+        -83.7092
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2130701",
+      "name": "Monte Cristi",
+      "countries": [
+        {
+          "code": "DO",
+          "name": "Dominican Republic"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of Monte Cristi Province, Dominican Republic"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2130701",
+      "coordinates": [
+        19.85,
+        -71.65
+      ],
+      "paths": [
+        "/rps_country_interest/DO/regionalCities",
+        "/rps_country/DO"
+      ],
+      "checks": []
+    }
+  ]
+}

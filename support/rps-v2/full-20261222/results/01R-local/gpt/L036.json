@@ -1,0 +1,339 @@
+{
+  "packet": "L036",
+  "places": [
+    {
+      "id": "wd:Q1012610",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип соответствует интересу, площадь позволяет сравнивать размеры городов."
+        },
+        {
+          "path": "/rps_country_interest/TH/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Город расположен в Таиланде, его площадь служит характеристикой для сравнения региональных городов."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Местоположение и площадь города не раскрывают его особенностей как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q10395",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Известны возраст, площадь и высота города, но отсутствуют сведения о его достопримечательностях или других особенностях самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/ID/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Город находится в Индонезии, год основания и площадь позволяют сравнивать его с другими региональными городами."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1177961",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Итальянское озеро имеет зафиксированные площадь и высоту, позволяющие сравнивать природные достопримечательности."
+        },
+        {
+          "path": "/rps_country/IT",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Высота и площадь озера дают конкретную характеристику природного объекта в Италии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12244393",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Пещера характеризуется принадлежностью к культурному наследию, что даёт основание для сравнения самостоятельных культурных достопримечательностей."
+        },
+        {
+          "path": "/rps_country/MA",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Пещера относится к культурному наследию Марокко, что определяет её культурный контекст внутри страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q127037",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Курортный характер объекта и указанная высота дают конкретные основания для сравнения горных направлений поездки."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Горный курорт расположен во Франции, его высота позволяет сравнивать курортные направления страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q129649",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Административная принадлежность, городской тип и высота не раскрывают особенностей самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1325633",
+      "findings": [
+        {
+          "path": "/rps_country/KP",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Мемориальный комплекс в КНДР имеет определённый тип и год создания, значимые для сравнения культурных объектов."
+        },
+        {
+          "path": "/rps_country_interest/KP/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Комплекс памятников в КНДР соответствует интересу, год создания позволяет проводить историческое сравнение."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Комплекс памятников соответствует категории достопримечательностей и имеет установленный год создания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q135975",
+      "findings": [
+        {
+          "path": "/rps_country/PY",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Подтверждены административная роль, возраст и размеры города в Парагвае, но отсутствуют конкретные особенности самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/PY/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административная роль, год основания и площадь города в Парагвае дают основания для сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14295",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Карточка характеризует аэропорт как транспортный объект, возникает риск подмены самостоятельной цели поездки транспортной функцией."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1533416",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.architecturalStyle", "facts.architect"],
+          "reason": "Итальянский музей имеет естественнонаучную тематику, известные дату открытия, архитектурный стиль и автора архитектуры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1537753",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка соответствует интересу, однако год основания не раскрывает его природные особенности, размеры или рекреационные характеристики."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка и принадлежность к США согласованы, но отсутствуют конкретные природные или рекреационные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15523",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/filmLocations",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Расположение озера в Италии подтверждено, но отсутствуют сведения о конкретных съёмках или связанных с озером фильмах."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Принадлежность к категории указана, но конкретная кинематографическая связь озера не раскрыта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1552366",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/filmLocations",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Расположение и год основания французского замка известны, но отсутствуют сведения о его использовании в конкретных съёмках."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Описание замка не содержит конкретной связи с фильмом, сценой или съёмочным событием."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1552915",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CO/lakes",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Озеро находится в Колумбии, указанная высота служит конкретной сравнительной характеристикой озёр."
+        },
+        {
+          "path": "/rps_country_interest/CO/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Высокогорное положение озера даёт конкретное основание для сравнения природных достопримечательностей Колумбии."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Озеро соответствует категории природных достопримечательностей и характеризуется высотой 3000 метров."
+        },
+        {
+          "path": "/rps_country/CO",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Высота озера характеризует его как самостоятельный природный объект Колумбии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1573860",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.openedYear", "facts.lengthMeters"],
+          "reason": "Подвесная конструкция, длина и год открытия дают конкретные основания для сравнения моста как инженерной достопримечательности."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear", "facts.lengthMeters"],
+          "reason": "Британский подвесной мост имеет известные исторические и конструктивные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1579682",
+      "findings": [
+        {
+          "path": "/rps_country/PK",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Подтверждены тип парка, расположение в Пакистане и год основания, но отсутствуют сведения о его природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1582404",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Австралийский национальный парк соответствует интересу, указанная площадь и год основания позволяют сравнивать парки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q163758",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AQ/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Горный массив расположен в Антарктиде и содержит её высочайшую вершину, что характеризует сам массив как природную достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1730",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PH/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Город находится на Филиппинах, его год основания и площадь дают конкретные основания для сравнения региональных городов."
+        },
+        {
+          "path": "/rps_country/PH",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Расположение, возраст и площадь города известны, но его особенности как самостоятельной цели поездки по Филиппинам не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q173270",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Год основания и площадь характеризуют населённый пункт, но отсутствуют конкретные сведения о его достопримечательностях."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Городской населённый пункт соответствует интересу, год основания и площадь позволяют сравнивать его с другими городами."
+        },
+        {
+          "path": "/rps_country_interest/MX/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Населённый пункт расположен в Мексике, год основания и площадь дают основания для сравнения региональных городов страны."
+        }
+      ]
+    }
+  ]
+}

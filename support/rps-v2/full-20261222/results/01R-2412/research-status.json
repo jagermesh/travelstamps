@@ -1,0 +1,150 @@
+{
+  "start": "2026-12-22T23:14:24.177951",
+  "updated": "2026-12-22T23:19:41.246135",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "max_parallel": 10,
+  "expected": 232,
+  "completed": 12,
+  "places": 120,
+  "keys": 286,
+  "running": [],
+  "attempts": {
+    "F002": 1,
+    "F004": 1,
+    "F005": 1,
+    "F006": 1,
+    "F007": 1,
+    "F008": 1,
+    "F009": 1,
+    "F010": 1,
+    "F011": 1,
+    "F003": 1,
+    "F012": 1,
+    "F013": 1,
+    "F014": 1,
+    "F015": 1,
+    "F016": 1,
+    "F017": 1,
+    "F018": 1,
+    "F019": 1,
+    "F020": 1,
+    "F021": 1,
+    "F022": 1
+  },
+  "failed": {},
+  "paused": true,
+  "results": {
+    "F001": {
+      "places": 10,
+      "refs": 50,
+      "uncertain": 0,
+      "verified": 33,
+      "identity_conflict": 1,
+      "sha256": "9f5a80751a3ffabc5589b31857ead348583591197d525a5c82c0dbf38c76ce5c"
+    },
+    "F010": {
+      "places": 10,
+      "refs": 34,
+      "uncertain": 6,
+      "verified": 14,
+      "identity_conflict": 0,
+      "sha256": "7b13f0543b0eca131ee4b5e7c494c2209aa8c2c69b842599f067659a2492233c"
+    },
+    "F006": {
+      "places": 10,
+      "refs": 34,
+      "uncertain": 1,
+      "verified": 16,
+      "identity_conflict": 2,
+      "sha256": "79e745473a3e5b9f77d2bfbb50c43865dd0de024988e1533fe09b39bbeec65a8"
+    },
+    "F009": {
+      "places": 10,
+      "refs": 34,
+      "uncertain": 5,
+      "verified": 15,
+      "identity_conflict": 0,
+      "sha256": "880a371574a060f50671be3e92514589ec3b53a27f08eacc35028f51cdd9aadd"
+    },
+    "F011": {
+      "places": 10,
+      "refs": 40,
+      "uncertain": 4,
+      "verified": 10,
+      "identity_conflict": 1,
+      "sha256": "34f28176bba195f7c1a6e8f3290f711780caebe65affddec5a0a4d6788d903a4"
+    },
+    "F004": {
+      "places": 10,
+      "refs": 43,
+      "uncertain": 2,
+      "verified": 17,
+      "identity_conflict": 2,
+      "sha256": "736e3948f5862c6555561cdbbcf80cca592c19c532d0359d887671212727ab02"
+    },
+    "F008": {
+      "places": 10,
+      "refs": 40,
+      "uncertain": 5,
+      "verified": 16,
+      "identity_conflict": 0,
+      "sha256": "48f8d8ed8a29d2fe71ff5d96add658c2e460dea2110b0263752ebb87e1906cb1"
+    },
+    "F002": {
+      "places": 10,
+      "refs": 36,
+      "uncertain": 7,
+      "verified": 24,
+      "identity_conflict": 0,
+      "sha256": "d422fc465da4a37ff46cf6e6dc6606ca0f7612ad057fbbc3e4718b386f6335a1"
+    },
+    "F005": {
+      "places": 10,
+      "refs": 37,
+      "uncertain": 6,
+      "verified": 22,
+      "identity_conflict": 0,
+      "sha256": "439dd4029a078172c73458ceed17ab7b4fbe83b6367782d955189b5063bd8b63"
+    },
+    "F003": {
+      "places": 10,
+      "refs": 43,
+      "uncertain": 8,
+      "verified": 32,
+      "identity_conflict": 0,
+      "sha256": "f540441461cf9cae4fa65bcd687d6e76fff6d56501692f5d17f35f048f2c8e3e"
+    },
+    "F007": {
+      "places": 10,
+      "refs": 47,
+      "uncertain": 2,
+      "verified": 19,
+      "identity_conflict": 0,
+      "sha256": "57d0ea3c7257d0be6c780e498b40bda7eb209b1b16fc86e55d9789d248d04bfd"
+    },
+    "F015": {
+      "places": 10,
+      "refs": 41,
+      "uncertain": 2,
+      "verified": 14,
+      "identity_conflict": 0,
+      "sha256": "08bb06ece0845284d4eb2f4bfd026b0e2482f14af816b266ba847a609b4589d0"
+    }
+  },
+  "interrupted": [
+    "F012",
+    "F013",
+    "F014",
+    "F016",
+    "F017",
+    "F018",
+    "F019",
+    "F020",
+    "F021",
+    "F022"
+  ],
+  "stop_reason": "Source authorization unverified. Do not resume or import.",
+  "disposition": "excluded",
+  "stopped_at": "2026-12-22T23:21:18.810121"
+}

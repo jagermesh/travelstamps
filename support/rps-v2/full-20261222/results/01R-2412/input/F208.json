@@ -1,0 +1,305 @@
+{
+  "packet": "F208",
+  "places": [
+    {
+      "id": "wd:Q845082",
+      "name": "Bøsdalafossur",
+      "countries": [
+        {
+          "code": "FO",
+          "name": "Faroe Islands"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall",
+        "heightMeters": 30.0
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q845082",
+      "coordinates": [
+        62.0237,
+        -7.2396
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q857504",
+      "name": "Egeskov Castle",
+      "countries": [
+        {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "castle",
+        "architecturalStyle": "Renaissance architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q857504",
+      "coordinates": [
+        55.1764,
+        10.4894
+      ],
+      "paths": [
+        "/rps_interest/historicSites"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q864741",
+      "name": "Carpathian Biosphere Reserve",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "biosphere reserve in Zakarpattia Oblast, Ukraine"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q864741",
+      "coordinates": [
+        48.03,
+        24.12
+      ],
+      "paths": [
+        "/rps_country/UA",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q868203",
+      "name": "Osogbo",
+      "countries": [
+        {
+          "code": "NG",
+          "name": "Nigeria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city and local government area in Osun State, Nigeria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q868203",
+      "coordinates": [
+        7.7597,
+        4.5761
+      ],
+      "paths": [
+        "/rps_country_interest/NG/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q875749",
+      "name": "Minneapolis–Saint Paul International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Minneapolis and St. Paul, Minnesota, United States",
+        "openedYear": 1923,
+        "namedAfter": "Minneapolis, Saint Paul"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q875749",
+      "coordinates": [
+        44.8819,
+        -93.2217
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q893523",
+      "name": "Lofotr Viking Museum",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Viking age museum at Lofoten, Norway"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q893523",
+      "coordinates": [
+        68.244,
+        13.7566
+      ],
+      "paths": [
+        "/rps_country_interest/NO/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q894",
+      "name": "Samara",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Samara Oblast, Russia",
+        "namedAfter": "Valerian Kuybyshev"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q894",
+      "coordinates": [
+        53.1833,
+        50.1167
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q894563",
+      "name": "Boston Harbor Islands National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area",
+        "namedAfter": "Boston Harbor",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q894563",
+      "coordinates": [
+        42.3186,
+        -70.9458
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q894634",
+      "name": "Glasgow Botanic Gardens",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "botanical garden in Glasgow, Scotland, UK",
+        "openedYear": 1817
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q894634",
+      "coordinates": [
+        55.8801,
+        -4.2906
+      ],
+      "paths": [
+        "/rps_country/GB"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q907366",
+      "name": "Alexander Column",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Victory column in Saint Petersburg, Russia",
+        "heightMeters": 47.5,
+        "architect": "Auguste de Montferrand",
+        "namedAfter": "Alexander I of Russia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q907366",
+      "coordinates": [
+        59.9392,
+        30.3158
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

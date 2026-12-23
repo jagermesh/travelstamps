@@ -1,0 +1,237 @@
+{
+  "packet": "L121",
+  "places": [
+    {
+      "id": "wd:Q3364740",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Категория провинциального парка и страна согласованы, площадь позволяет сравнивать территориальный масштаб парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q343973",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание объединяет город и район, принадлежность указанной площади непосредственно городу не уточнена."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3476",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Административное значение и дата основания указаны, отсутствуют конкретные характеристики исторического наследия или других достопримечательностей города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3652598",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип природной достопримечательности согласован с описанием, высота водопада даёт конкретное основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3661908",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Указаны транспортная функция аэропорта и год открытия, отсутствуют характеристики, обосновывающие его самостоятельное значение как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q36947",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка города описывает муниципалитет, возникает риск переноса характеристик административной территории на непосредственно городскую среду."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q373808",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TJ/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Городская категория и страна согласованы, дата основания даёт конкретное основание для исторического сравнения городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q374365",
+      "findings": [
+        {
+          "path": "/rps_country/SA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Страна согласована, приведённые географические параметры города не раскрывают его самостоятельную привлекательность как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3826",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Столичная функция и географические параметры указаны, отсутствуют конкретные культурные, исторические или природные особенности города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q384788",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Транспортное назначение, год открытия и управляющая организация указаны, самостоятельный интерес аэропорта как цели поездки не раскрыт."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3848455",
+      "findings": [
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Исторический характер территории подтверждается описанием, площадь и год включения в список ЮНЕСКО позволяют сравнивать исторические объекты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q38606",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Страна согласована, объект объединяет два водопада, однако принадлежность указанной высоты конкретному водопаду не уточнена."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q388224",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание и географические параметры города не раскрывают конкретных особенностей, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q390370",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Характеристика крупнейшего естественного озера Англии и указанная площадь дают конкретное основание для сравнения природных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q390945",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Страна и категория национального памятника указаны, отсутствуют характеристики охраняемых природных объектов, значимые для сравнения природных резерватов."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Категория памятника, дата учреждения и управляющая организация известны, конкретные природоохранные особенности территории не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3915",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Столичное значение, относительный масштаб города и дата основания указаны, конкретные особенности города как самостоятельной цели поездки отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3962347",
+      "findings": [
+        {
+          "path": "/rps_country/AE",
+          "status": "scope",
+          "fields": ["name", "countries", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Карточка объединяет несколько культурных объектов, совокупные характеристики которых не раскрывают самостоятельный интерес каждого компонента серии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4045",
+      "findings": [
+        {
+          "path": "/rps_country/AE",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Указана административная роль города, отсутствуют конкретные характеристики его самостоятельной привлекательности в пределах указанной страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q404763",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание относится к городу окружного уровня, возникает риск подмены характеристик городской среды параметрами всей административной территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4130614",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CN/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Описание согласуется со страной и интересом, архитектурный стиль и исторический период церкви дают конкретные основания для сравнения."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Барочная архитектура и дата основания церкви представляют конкретные характеристики исторической достопримечательности."
+        }
+      ]
+    }
+  ]
+}

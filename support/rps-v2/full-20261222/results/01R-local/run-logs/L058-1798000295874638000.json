@@ -1,0 +1,279 @@
+{
+  "packet": "L058",
+  "places": [
+    {
+      "id": "wd:Q1531237",
+      "findings": [
+        {
+          "path": "/rps_country/CH",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Швейцарский геопарк с указанным годом основания, однако конкретные геологические достопримечательности не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Не указаны особенности геопарка, позволяющие рассматривать его как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q156591",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Официальный мемориал жертвам Холокоста с указанным годом открытия имеет конкретное историко-мемориальное значение."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q157835",
+      "findings": [
+        {
+          "path": "/rps_country/UA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны административная роль и год основания украинского города, однако конкретные достопримечательности не описаны."
+        },
+        {
+          "path": "/rps_country_interest/UA/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Административная роль, площадь и год основания дают конкретные характеристики для сравнения региональных городов Украины."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1581582",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип австралийского национального парка подтверждён описанием, площадь позволяет сравнивать масштаб охраняемой территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15911",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SI/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Город в Словении имеет конкретные характеристики площади и высоты для сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1640876",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.openedYear", "facts.architect"],
+          "reason": "Известны даты и архитектор музея, однако отсутствуют сведения о коллекциях или особенностях здания, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1726607",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Коллекции древностей, средневековых предметов и церковного искусства дают конкретное основание для сравнения культурных достопримечательностей."
+        },
+        {
+          "path": "/rps_country_interest/SE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Шведская принадлежность карточки и описанные коллекции исторических предметов Швеции согласуются со страновым культурным контекстом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q17704",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует главный аэропорт Гонконга как транспортный объект. Есть риск подмены самостоятельной цели поездки транспортной функцией."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1789523",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SE/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Шведский природный резерват имеет конкретную площадь и указанный орган управления, позволяющие сравнивать охраняемые территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1799011",
+      "findings": [
+        {
+          "path": "/rps_country/UY",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание относится к городу в Уругвае, а подтип обозначает пляж. Возможна подмена характеристик населённого пункта характеристиками пляжа."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка классифицирована как пляж, описание и площадь относятся к городу. Границы оцениваемой сущности требуют уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1806472",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Указан горнолыжный курорт в Аргентине, однако конкретные особенности курорта для сравнения достопримечательностей отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1814848",
+      "findings": [
+        {
+          "path": "/rps_country/HT",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Принадлежность к двум национальным паркам Гаити и указанная площадь дают конкретное основание для сравнения в масштабе страны."
+        },
+        {
+          "path": "/rps_country_interest/HT/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Категория национального парка Гаити, площадь и год основания согласованы и пригодны для сравнения парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q182984",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NG/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Страна и городской тип согласованы, площадь и высота дают конкретные характеристики для сравнения региональных городов Нигерии."
+        },
+        {
+          "path": "/rps_country/NG",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Известны расположение в Нигерии, площадь и высота города, однако его конкретные туристические особенности не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1894724",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Объект описан как национальный монумент США. Принадлежность к категории природных резерватов требует дополнительной характеристики охраняемой природы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q190689",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RU/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Военная тематика, год открытия и указание России как управляющей стороны дают конкретные характеристики для сравнения музеев."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q195215",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административный тип, год основания и площадь города указаны. Конкретные особенности для самостоятельной поездки отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q19841",
+      "findings": [
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Указаны архитектурные характеристики загородного дома. Отсутствуют сведения о съёмках конкретных фильмов или сериалов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q199500",
+      "findings": [
+        {
+          "path": "/rps_country/AM",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны масштаб и административная роль города в Армении, однако конкретные основания для самостоятельной поездки не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Размер, высота и административное значение города указаны. Отсутствуют конкретные достопримечательности или культурные особенности."
+        },
+        {
+          "path": "/rps_country_interest/AM/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Второй по величине город Армении и столица провинции имеет конкретные характеристики для сравнения региональных городов страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2000964",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NO/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны норвежский парк развлечений и год основания. Конкретные аттракционы или тематические особенности отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q202019",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Озеро расположено в Канаде и США. Общая площадь не характеризует американскую часть как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country_interest/US/lakes",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь относится к трансграничному озеру целиком. Характеристики его американской части для странового сравнения отдельно не указаны."
+        }
+      ]
+    }
+  ]
+}

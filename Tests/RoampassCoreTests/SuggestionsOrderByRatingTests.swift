@@ -55,24 +55,36 @@ struct SuggestionsOrderByRatingTests {
 
     /// Equal ratings: folded name (case and diacritics ignored), then id. Popularity must not break the tie.
     @Test func equalRatingsBreakByFoldedNameThenID() throws {
+        // Ids deliberately disagree with the name order, so "ties by id only" fails; popularity favours Beta, so "popularity first" fails.
         let c = try F.catalog(places: [
-            Self.place("wd:z", "Beta", rating: 8.0, pop: 9_000),
-            Self.place("wd:b", "Álpha", rating: 8.0, pop: 1),
-            Self.place("wd:a", "Alpha", rating: 8.0, pop: 2),
+            Self.place("wd:a", "Beta", rating: 8.0, pop: 9_000),
+            Self.place("wd:m", "Alpha", rating: 8.0, pop: 2),
+            Self.place("wd:k", "Álpha", rating: 8.0, pop: 1),
         ])
-        #expect(ids(c) == ["wd:a", "wd:b", "wd:z"])
+        #expect(ids(c) == ["wd:k", "wd:m", "wd:a"], "Álpha and Alpha fold equal and split by id; Beta (earliest id) is last by name")
     }
 
     /// Unrated places follow every rated one, in the old order: popularity descending, folded name, id.
     @Test func unratedPlacesComeLastInTheOldOrder() throws {
+        // The most popular unrated place has the alphabetically LAST name, so ignoring popularity changes the order.
         let c = try F.catalog(places: [
-            Self.place("wd:n1", "Unrated Famous", rating: nil, pop: 900),
-            Self.place("wd:n3", "Unrated Tie Beta", rating: nil, pop: 100),
-            Self.place("wd:n2", "Unrated Less Famous", rating: nil, pop: 800),
-            Self.place("wd:n4", "Unrated Tie Alpha", rating: nil, pop: 100),
+            Self.place("wd:n1", "Zulu", rating: nil, pop: 900),
+            Self.place("wd:n3", "Tie Beta", rating: nil, pop: 100),
+            Self.place("wd:n2", "Yankee", rating: nil, pop: 800),
+            Self.place("wd:n4", "Tie Alpha", rating: nil, pop: 100),
             Self.place("wd:r", "Rated But Obscure", rating: 0.5, pop: 1),
         ])
         #expect(ids(c) == ["wd:r", "wd:n1", "wd:n2", "wd:n4", "wd:n3"])
+    }
+
+    /// A stored rating of 0.0 is a rating: after every positive one, but before every unrated place (even a famous, alphabetically earlier one).
+    @Test func aStoredZeroRatingRanksAfterPositiveAndBeforeUnrated() throws {
+        let c = try F.catalog(places: [
+            Self.place("wd:unrated", "Aaa Unrated Famous", rating: nil, pop: 9_000),
+            Self.place("wd:zero", "Zzz Zero Rated", rating: 0.0, pop: 1),
+            Self.place("wd:pos", "Mmm Positive", rating: 0.1, pop: 1),
+        ])
+        #expect(ids(c) == ["wd:pos", "wd:zero", "wd:unrated"])
     }
 
     // MARK: Unchanged rules

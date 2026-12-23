@@ -1,0 +1,237 @@
+{
+  "packet": "L112",
+  "places": [
+    {
+      "id": "wd:Q690122",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RU/airports",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Международный аэропорт в России с указанным годом открытия и обслуживаемым городом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6916577",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Тип парка и страна согласованы, но отсутствуют сведения о природных особенностях и площади."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q697766",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Бывший монастырь с историей с 1136 года и романской архитектурой имеет конкретные исторические и архитектурные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q700959",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Художественный музей Германии с конкретными датами основания и открытия представляет историко-культурный объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q702125",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TW/regionalCities",
+          "status": "scope",
+          "fields": ["subtype", "groups", "facts.shortDescription"],
+          "reason": "Описание относится к сельской административной единице Тайваня, тогда как категория предполагает сравнение городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q703212",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.managedBy", "facts.namedAfter"],
+          "reason": "Музей Германии с указанной датой открытия и установленной организационной связью с BMW."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7068729",
+      "findings": [
+        {
+          "path": "/rps_country_interest/HR/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Хорватский пляж с конкретной специализацией на нудистском отдыхе."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7091645",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts"],
+          "reason": "Указан тип парка, но отсутствуют конкретные природные или рекреационные характеристики самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7122701",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Описание парка и сведения об управляющей организации не раскрывают его природные особенности или рекреационные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7127608",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип парка согласован, но отсутствуют сведения о ландшафте, площади и природных объектах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q713381",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Административный тип, дата основания, площадь и высота города не раскрывают его привлекательность как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7148600",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Каталог определяет объект как парк штата, а структурированное описание определяет его как плотину."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q716667",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/historicSites",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Британский замок с указанным годом основания и архитектурным стилем имеет конкретные характеристики исторического объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q728230",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NO/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание и площадь характеризуют норвежское поселение, тогда как карточка классифицирует объект как горнолыжный курорт."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7291163",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует исторический дом в США, принадлежность указанной сущности к паркам штата требует уточнения."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и датировка исторического дома могут характеризовать отдельное здание, тогда как сравнение касается парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7371079",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип, страна и год основания парка согласованы, но отсутствуют конкретные характеристики его природной территории."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка и год основания не раскрывают особенности, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7542266",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Местоположение и дата основания парка указаны, но отсутствуют сведения о площади и природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q762706",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FI/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Национальный парк Финляндии с конкретной площадью 148,9 квадратного километра и указанным годом основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q769604",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Площадь и год основания природного парка известны, но отсутствуют характеристики его ландшафтов и природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q773807",
+      "findings": [
+        {
+          "path": "/rps_country/NO",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters"],
+          "reason": "Норвежский маяк 1880 года высотой 20 метров имеет конкретные исторические и физические характеристики."
+        }
+      ]
+    }
+  ]
+}

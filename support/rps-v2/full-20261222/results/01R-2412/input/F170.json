@@ -1,0 +1,312 @@
+{
+  "packet": "F170",
+  "places": [
+    {
+      "id": "wd:Q139318",
+      "name": "Moskovsky railway station",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "station building",
+        "openedYear": 1851,
+        "architect": "Konstantin Thon",
+        "architecturalStyle": "Neoclassical architecture",
+        "managedBy": "Russian Railways"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q139318",
+      "coordinates": [
+        59.9287,
+        30.3624
+      ],
+      "paths": [
+        "/rps_country/RU"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1414059",
+      "name": "Parc Monceau",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Paris, je t'aime"
+      ],
+      "facts": {
+        "shortDescription": "urban park in Paris, France",
+        "openedYear": 1861
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1414059",
+      "coordinates": [
+        48.8794,
+        2.3092
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks",
+        "/rps_country/FR"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q14407",
+      "name": "Lake Zurich",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "major lake in Switzerland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14407",
+      "coordinates": [
+        47.2475,
+        8.6775
+      ],
+      "paths": [
+        "/rps_country_interest/CH/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q14436",
+      "name": "Lake Zug",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Switzerland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14436",
+      "coordinates": [
+        47.1167,
+        8.4833
+      ],
+      "paths": [
+        "/rps_country_interest/CH/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1456525",
+      "name": "Timpanogos Cave National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national monument in Utah County, Utah, United States",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1456525",
+      "coordinates": [
+        40.4406,
+        -111.7094
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q14710461",
+      "name": "Fort Boggy State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Texas, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14710461",
+      "coordinates": [
+        31.1889,
+        -95.9833
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1474238",
+      "name": "Fundy National Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Located on the Bay of Fundy, near the village of Alma, New Brunswick",
+        "highestPoint": "Rossiter Hill",
+        "managedBy": "Parks Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1474238",
+      "coordinates": [
+        45.5953,
+        -64.9539
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q14917275",
+      "name": "Staatsgalerie Stuttgart",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Stuttgart, Germany",
+        "openedYear": 1843
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14917275",
+      "coordinates": [
+        48.7802,
+        9.1869
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/DE/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1497827",
+      "name": "National Archaeological Museum, Bulgaria",
+      "countries": [
+        {
+          "code": "BG",
+          "name": "Bulgaria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "archaeological museum in Sofia, Bulgaria",
+        "openedYear": 1905,
+        "managedBy": "Bulgarian Academy of Sciences"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1497827",
+      "coordinates": [
+        42.6963,
+        23.3246
+      ],
+      "paths": [
+        "/rps_country/BG"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q15262467",
+      "name": "Norias of Hama",
+      "countries": [
+        {
+          "code": "SY",
+          "name": "Syria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "group of norias in Syria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15262467",
+      "coordinates": [
+        35.1353,
+        36.7531
+      ],
+      "paths": [
+        "/rps_country/SY"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

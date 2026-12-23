@@ -1,0 +1,458 @@
+[
+  {
+    "id": "wd:Q3485438",
+    "rps": {"score": 4.5, "confidence": 2},
+    "rps_country": {"US": {"score": 5.4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1517562",
+    "rps": {"score": 8.5, "confidence": 3},
+    "rps_country": {"ID": {"score": 8.8, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 9.1, "confidence": 3}},
+    "rps_country_interest": {"ID": {"nationalParks": {"score": 9.2, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q14201448",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"BZ": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"BZ": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Insufficient knowledge of distinctive habitats, permitted visitor routes and opportunities to experience the park independently."}]
+  },
+  {
+    "id": "wd:Q24943916",
+    "rps": {"score": 5.3, "confidence": 2},
+    "rps_country": {"LK": {"score": 6.2, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 6.6, "confidence": 2}},
+    "rps_country_interest": {"LK": {"nationalParks": {"score": 6.9, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "access", "note": "Visitor access and established birdwatching arrangements around the lagoon require confirmation."}]
+  },
+  {
+    "id": "wd:Q7703142",
+    "rps": {"score": 7.8, "confidence": 2},
+    "rps_country": {"BR": {"score": 8.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8.6, "confidence": 2}},
+    "rps_country_interest": {"BR": {"stateAndRegionalParks": {"score": 9.1, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "access", "note": "Cave visitation depends on individual routes, guiding arrangements and seasonal conditions."}]
+  },
+  {
+    "id": "wd:Q5167786",
+    "rps": {"score": 2.8, "confidence": 2},
+    "rps_country": {"US": {"score": 3.4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q284749",
+    "rps": {"score": 7.8, "confidence": 2},
+    "rps_country": {"CL": {"score": 8.1, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 8.5, "confidence": 2}},
+    "rps_country_interest": {"CL": {"nationalParks": {"score": 8.6, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Remote archipelagic terrain makes the experience dependent on expedition access."},
+      {"path": "", "kind": "geography", "note": "The national park is distinct from the adjacent Kawésqar National Reserve protecting marine waters."}
+    ]
+  },
+  {
+    "id": "wd:Q3084463",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"MK": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"MK": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "Catalog identifies Mogila as a village within its namesake municipality."},
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the village's distinctive cultural attractions and visitor experience."}
+    ]
+  },
+  {
+    "id": "wd:Q289427",
+    "rps": {"score": 7.1, "confidence": 3},
+    "rps_country": {"IT": {"score": 6.9, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.2, "confidence": 3}},
+    "rps_country_interest": {"IT": {"landmarks": {"score": 7.9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q41295",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"KN": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {"capitals": {"score": 5.9, "confidence": 2}},
+    "rps_country_interest": {"KN": {"capitals": {"score": 7.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q6723067",
+    "rps": {"score": 3.9, "confidence": 2},
+    "rps_country": {"US": {"score": 4.4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.4, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q587888",
+    "rps": {"score": 7.5, "confidence": 3},
+    "rps_country": {"US": {"score": 7.9, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 7.5, "confidence": 3}
+    },
+    "rps_country_interest": {"US": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 8.1, "confidence": 3}
+    }},
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "Specific filmed scenes, narrative significance and surviving recognisable settings are insufficiently established."},
+      {"path": "/rps_country_interest/US/filmLocations", "kind": "evidence", "note": "Specific filmed scenes and opportunities to recognise them during a visit are insufficiently established."}
+    ]
+  },
+  {
+    "id": "wd:Q174",
+    "rps": {"score": 8.2, "confidence": 3},
+    "rps_country": {"BR": {"score": 8.8, "confidence": 3}},
+    "rps_interest": {"cities": {"score": 8.7, "confidence": 3}},
+    "rps_country_interest": {"BR": {"cities": {"score": 9.2, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q569904",
+    "rps": {"score": 3.9, "confidence": 1},
+    "rps_country": {"BF": {"score": 5.4, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 5.2, "confidence": 1}},
+    "rps_country_interest": {"BF": {"regionalCities": {"score": 6.2, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Judgments reflect the town's historical role in Yatenga with limited knowledge of surviving heritage and visitor experiences."},
+      {"path": "", "kind": "access", "note": "Current security conditions may substantially affect visitor access."}
+    ]
+  },
+  {
+    "id": "wd:Q34849591",
+    "rps": {"score": 2.9, "confidence": 2},
+    "rps_country": {"US": {"score": 3.4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.3, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1434767",
+    "rps": {"score": 6.8, "confidence": 3},
+    "rps_country": {"GB": {"score": 6.9, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 5.1, "confidence": 2},
+      "museums": {"score": 8.1, "confidence": 3}
+    },
+    "rps_country_interest": {"GB": {
+      "landmarks": {"score": 5.2, "confidence": 2},
+      "museums": {"score": 7.9, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q633911",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"JP": {"score": 5.5, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.8, "confidence": 2}},
+    "rps_country_interest": {"JP": {"regionalCities": {"score": 5.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2664327",
+    "rps": {"score": 7.3, "confidence": 2},
+    "rps_country": {"UA": {"score": 8.3, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.7, "confidence": 2},
+      "museums": {"score": 8.3, "confidence": 2}
+    },
+    "rps_country_interest": {"UA": {
+      "landmarks": {"score": 6.7, "confidence": 2},
+      "museums": {"score": 9.0, "confidence": 2}
+    }},
+    "issues": [{"path": "", "kind": "access", "note": "Current museum operating status and security conditions require confirmation."}]
+  },
+  {
+    "id": "wd:Q945473",
+    "rps": {"score": 3.1, "confidence": 1},
+    "rps_country": {"LT": {"score": 4.0, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 3.7, "confidence": 1}},
+    "rps_country_interest": {"LT": {"regionalCities": {"score": 4.5, "confidence": 1}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Limited knowledge beyond the town's forest setting and railway history, particularly of distinctive experiences within the town."}]
+  },
+  {
+    "id": "wd:Q1034391",
+    "rps": {"score": 6.4, "confidence": 3},
+    "rps_country": {"US": {"score": 7.1, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.8, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1012060",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"PL": {"score": 6.2, "confidence": 2}},
+    "rps_interest": {
+      "lakes": {"score": 5.3, "confidence": 2},
+      "landmarks": {"score": 4.7, "confidence": 2}
+    },
+    "rps_country_interest": {"PL": {
+      "lakes": {"score": 6.5, "confidence": 2},
+      "landmarks": {"score": 6.1, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q374269",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {"IS": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8.7, "confidence": 2}},
+    "rps_country_interest": {"IS": {"stateAndRegionalParks": {"score": 8.7, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "Reykjanes denotes the peninsula, a broader geographic entity than a conventional regional park."},
+      {"path": "", "kind": "access", "note": "Volcanic activity can alter permitted routes and access to individual geological attractions."}
+    ]
+  },
+  {
+    "id": "wd:Q105623954",
+    "rps": {"score": 5.5, "confidence": 1},
+    "rps_country": {"NZ": {"score": 6.1, "confidence": 1}},
+    "rps_interest": {"natureReserves": {"score": 7.1, "confidence": 1}},
+    "rps_country_interest": {"NZ": {"natureReserves": {"score": 7.4, "confidence": 1}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "The reserve protects waters near Kaikōura, but observation opportunities specifically within its boundaries are insufficiently established."}]
+  },
+  {
+    "id": "wd:Q645628",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"FR": {"score": 5.1, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": 4.4, "confidence": 2}},
+    "rps_country_interest": {"FR": {"landmarks": {"score": 4.6, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "group", "note": "Hautacam is primarily a mountain recreation destination and cycling ascent, with limited conventional landmark character."}]
+  },
+  {
+    "id": "wd:Q4315024",
+    "rps": {"score": 7.3, "confidence": 2},
+    "rps_country": {"CR": {"score": 7.6, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 8.0, "confidence": 2}},
+    "rps_country_interest": {"CR": {"nationalParks": {"score": 7.9, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "access", "note": "Leatherback nesting encounters depend on season, variable nesting activity and regulated viewing arrangements."}]
+  },
+  {
+    "id": "wd:Q15278712",
+    "rps": {"score": 8.0, "confidence": 3},
+    "rps_country": {"BY": {"score": 9.4, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 8.5, "confidence": 3},
+      "unesco": {"score": 8.3, "confidence": 3}
+    },
+    "rps_country_interest": {"BY": {
+      "historicSites": {"score": 9.5, "confidence": 3},
+      "unesco": {"score": 9.4, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q18432",
+    "rps": {"score": 5.4, "confidence": 3},
+    "rps_country": {"US": {"score": 5.7, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 5.6, "confidence": 2}},
+    "rps_country_interest": {"US": {"regionalCities": {"score": 5.6, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "group", "note": "Staten Island is a borough within New York City and lacks an independent regional city centre."}]
+  },
+  {
+    "id": "wd:Q6434546",
+    "rps": {"score": 6.2, "confidence": 2},
+    "rps_country": {"GR": {"score": 5.9, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": 5.0, "confidence": 2}},
+    "rps_country_interest": {"GR": {"landmarks": {"score": 4.8, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "The description identifies the village, while the subtype identifies its associated sandy beach on Skiathos."},
+      {"path": "", "kind": "group", "note": "The principal attraction is the pine-fringed coastal setting."}
+    ]
+  },
+  {
+    "id": "wd:Q6464422",
+    "rps": {"score": 3.8, "confidence": 2},
+    "rps_country": {"US": {"score": 4.3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.2, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7581438",
+    "rps": {"score": 6.2, "confidence": 2},
+    "rps_country": {"CA": {"score": 7.0, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.5, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 8.0, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q135176292",
+    "rps": {"score": 5.9, "confidence": 1},
+    "rps_country": {"BD": {"score": 7.7, "confidence": 1}},
+    "rps_interest": {"natureReserves": {"score": 6.4, "confidence": 1}},
+    "rps_country_interest": {"BD": {"natureReserves": {"score": 8.0, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Judgments reflect the distinctive coral-associated marine environment near Saint Martin's Island. Specific protected-area boundaries and visitor facilities are uncertain."},
+      {"path": "", "kind": "access", "note": "Permitted marine activities and island access restrictions require confirmation."}
+    ]
+  },
+  {
+    "id": "wd:Q3130",
+    "rps": {"score": 9.4, "confidence": 3},
+    "rps_country": {"AU": {"score": 9.6, "confidence": 3}},
+    "rps_interest": {"cities": {"score": 9.4, "confidence": 3}},
+    "rps_country_interest": {"AU": {"cities": {"score": 9.8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q391973",
+    "rps": {"score": 7.7, "confidence": 3},
+    "rps_country": {"HR": {"score": 8.5, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 8.4, "confidence": 3},
+      "unesco": {"score": 8.6, "confidence": 3}
+    },
+    "rps_country_interest": {"HR": {
+      "historicSites": {"score": 9.0, "confidence": 3},
+      "unesco": {"score": 9.1, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q49473026",
+    "rps": {"score": 4.7, "confidence": 2},
+    "rps_country": {"US": {"score": 5.2, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.0, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q37939371",
+    "rps": {"score": 5.1, "confidence": 2},
+    "rps_country": {"US": {"score": 5.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.3, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1165387",
+    "rps": {"score": 4.5, "confidence": 1},
+    "rps_country": {"AU": {"score": 4.9, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 5.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2127910",
+    "rps": {"score": 3.2, "confidence": 2},
+    "rps_country": {"US": {"score": 3.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q5285004",
+    "rps": {"score": 6.0, "confidence": 1},
+    "rps_country": {"CM": {"score": 7.7, "confidence": 1}},
+    "rps_interest": {
+      "historicSites": {"score": 7.2, "confidence": 1},
+      "unesco": {"score": 7.1, "confidence": 1}
+    },
+    "rps_country_interest": {"CM": {
+      "historicSites": {"score": 8.4, "confidence": 1},
+      "unesco": {"score": 8.1, "confidence": 1}
+    }},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Mandara Mountains stone-built archaeological remains support a tentative judgment. Preservation, interpretation and accessible routes require further evidence."},
+      {"path": "", "kind": "series", "note": "The relationship between this catalog entity and the complete inscribed cultural landscape requires clarification."},
+      {"path": "", "kind": "access", "note": "Current security conditions and archaeological site access require confirmation."}
+    ]
+  },
+  {
+    "id": "wd:Q111192892",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"US": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Insufficient knowledge of this park's developed or permitted routes, distinctive scenery and recreational opportunities."}]
+  },
+  {
+    "id": "wd:Q575398",
+    "rps": {"score": 9.8, "confidence": 3},
+    "rps_country": {"NZ": {"score": 9.9, "confidence": 3}},
+    "rps_interest": {
+      "natureReserves": {"score": 9.7, "confidence": 3},
+      "unesco": {"score": 9.8, "confidence": 3}
+    },
+    "rps_country_interest": {"NZ": {
+      "natureReserves": {"score": 9.9, "confidence": 3},
+      "unesco": {"score": 9.9, "confidence": 3}
+    }},
+    "issues": [{"path": "", "kind": "group", "note": "The World Heritage property encompasses multiple national parks and other protected lands across southwestern South Island."}]
+  },
+  {
+    "id": "wd:Q165204",
+    "rps": {"score": 8.2, "confidence": 3},
+    "rps_country": {"MX": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 9.0, "confidence": 3}},
+    "rps_country_interest": {"MX": {"regionalCities": {"score": 9.1, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q6903027",
+    "rps": {"score": 2.9, "confidence": 1},
+    "rps_country": {"US": {"score": 3.5, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7838193",
+    "rps": {"score": 4.4, "confidence": 2},
+    "rps_country": {"US": {"score": 5.0, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 6.3, "confidence": 2}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 6.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q852085",
+    "rps": {"score": 8.2, "confidence": 3},
+    "rps_country": {"CA": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {
+      "natureReserves": {"score": 8.8, "confidence": 2},
+      "unesco": {"score": 9.2, "confidence": 3}
+    },
+    "rps_country_interest": {"CA": {
+      "natureReserves": {"score": 9.1, "confidence": 2},
+      "unesco": {"score": 9.4, "confidence": 3}
+    }},
+    "issues": [
+      {"path": "", "kind": "series", "note": "Burgess Shale contributes exceptional palaeontological value within the larger Canadian Rocky Mountain Parks World Heritage property."},
+      {"path": "", "kind": "group", "note": "This is a fossil-bearing geological formation within protected land."},
+      {"path": "", "kind": "access", "note": "Access to principal fossil localities is controlled, with designated guided hikes and fossil protection restrictions."}
+    ]
+  },
+  {
+    "id": "wd:Q4877305",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Insufficient knowledge of distinctive landscape features and visitor routes in Beatton River Provincial Park specifically."}]
+  },
+  {
+    "id": "wd:Q7617301",
+    "rps": {"score": 2.4, "confidence": 1},
+    "rps_country": {"US": {"score": 2.9, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.6, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.5, "confidence": 1}}}
+  },
+  {
+    "id": "wd:Q14714973",
+    "rps": {"score": 3.1, "confidence": 2},
+    "rps_country": {"US": {"score": 3.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q6634626",
+    "rps": {"score": 4.2, "confidence": 1},
+    "rps_country": {"IN": {"score": 4.5, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 5.2, "confidence": 1}},
+    "rps_country_interest": {"IN": {"regionalCities": {"score": 5.3, "confidence": 1}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Limited knowledge of how visitors can experience Pali's textile culture and historic temples within the city."}]
+  },
+  {
+    "id": "wd:Q1438999",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"IT": {"score": 8.3, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.3, "confidence": 3}},
+    "rps_country_interest": {"IT": {"nationalParks": {"score": 9.0, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q977310",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"AU": {"score": 5.2, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 5.5, "confidence": 2}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 5.4, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "geography", "note": "This is Mount Cook National Park near Cooktown in Queensland."}]
+  }
+]

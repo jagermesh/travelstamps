@@ -1,0 +1,310 @@
+{
+  "packet": "F106",
+  "places": [
+    {
+      "id": "wd:Q894613",
+      "name": "Lake Bosumtwi",
+      "countries": [
+        {
+          "code": "GH",
+          "name": "Ghana"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "crater lake in Ghana"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q894613",
+      "coordinates": [
+        6.5055,
+        -1.4089
+      ],
+      "paths": [
+        "/rps_country_interest/GH/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q909488",
+      "name": "Brasilia President Juscelino Kubitschek International Airport",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport",
+        "openedYear": 1957,
+        "namedAfter": "Juscelino Kubitschek",
+        "managedBy": "Infraero"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q909488",
+      "coordinates": [
+        -15.8711,
+        -47.9186
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BR"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q976955",
+      "name": "Skardu",
+      "countries": [
+        {
+          "code": "PK",
+          "name": "Pakistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Gilgit-Baltistan, Pakistan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q976955",
+      "coordinates": [
+        35.3,
+        75.6167
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q997345",
+      "name": "Buada Lagoon",
+      "countries": [
+        {
+          "code": "NR",
+          "name": "Nauru"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Buada District, Nauru"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q997345",
+      "coordinates": [
+        -0.5351,
+        166.9223
+      ],
+      "paths": [
+        "/rps_country_interest/NR/lakes",
+        "/rps",
+        "/rps_country/NR",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1014783",
+      "name": "Lake Burgas",
+      "countries": [
+        {
+          "code": "BG",
+          "name": "Bulgaria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Bulgaria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1014783",
+      "coordinates": [
+        42.5,
+        27.4
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1017730",
+      "name": "Yasothon",
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Yasothon province, Thailand"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1017730",
+      "coordinates": [
+        15.7972,
+        104.1431
+      ],
+      "paths": [
+        "/rps_country_interest/TH/regionalCities",
+        "/rps_country/TH",
+        "/rps"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q1053014",
+      "name": "Barceloneta Beach",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Barcelona, Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1053014",
+      "coordinates": [
+        41.3784,
+        2.1924
+      ],
+      "paths": [
+        "/rps_country_interest/ES/landmarks",
+        "/rps_country/ES"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1074949",
+      "name": "Chitral Gol National Park",
+      "countries": [
+        {
+          "code": "PK",
+          "name": "Pakistan"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Khyber Pakhtunkhwa, Pakistan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1074949",
+      "coordinates": [
+        35.9333,
+        71.6667
+      ],
+      "paths": [
+        "/rps_country/PK",
+        "/rps_country_interest/PK/nationalParks",
+        "/rps",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1123879",
+      "name": "Palazzo Venezia",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "palazzo in Rome, Italy",
+        "architecturalStyle": "Renaissance architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1123879",
+      "coordinates": [
+        41.8962,
+        12.4815
+      ],
+      "paths": [
+        "/rps_country/IT"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1130612",
+      "name": "Gran Canaria Airport",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Gran Canaria, Canary Islands, Spain",
+        "openedYear": 1930,
+        "namedAfter": "Gran Canaria",
+        "managedBy": "ENAIRE"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1130612",
+      "coordinates": [
+        27.9319,
+        -15.3867
+      ],
+      "paths": [
+        "/rps_country/ES",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "packet": "F200",
+  "places": [
+    {
+      "id": "wd:Q3932",
+      "name": "São Tomé",
+      "countries": [
+        {
+          "code": "ST",
+          "name": "São Tomé and Príncipe"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of São Tomé and Príncipe",
+        "namedAfter": "Thomas the Apostle"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3932",
+      "coordinates": [
+        0.3375,
+        6.7283
+      ],
+      "paths": [
+        "/rps_interest/capitals"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3951389",
+      "name": "Scala dei Turchi",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "rocky cliff on the coast of Realmonte, southern Sicily, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3951389",
+      "coordinates": [
+        37.2899,
+        13.4727
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q4115349",
+      "name": "Ancient City of Aleppo",
+      "countries": [
+        {
+          "code": "SY",
+          "name": "Syria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "historic city centre of Aleppo, Syria",
+        "unescoYear": 1986
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4115349",
+      "coordinates": [
+        36.1833,
+        37.15
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q4120763",
+      "name": "Dabous Giraffes",
+      "countries": [
+        {
+          "code": "NE",
+          "name": "Niger"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Neolithic petroglyphs"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4120763",
+      "coordinates": [
+        18.0303,
+        7.5806
+      ],
+      "paths": [
+        "/rps_country/NE"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q41413",
+      "name": "Ismoil Somoni Peak",
+      "countries": [
+        {
+          "code": "TJ",
+          "name": "Tajikistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "highest mountain of Akademiya Nauk Range, Pamir mountains, Tajikistan",
+        "prominenceMeters": 3402,
+        "namedAfter": "Joseph Stalin, Ismail Samani"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q41413",
+      "coordinates": [
+        38.9427,
+        72.0153
+      ],
+      "paths": [
+        "/rps_country/TJ"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q4175950",
+      "name": "Juan Castro Blanco National Park",
+      "countries": [
+        {
+          "code": "CR",
+          "name": "Costa Rica"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Costa Rican nature area"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4175950",
+      "coordinates": [
+        10.2857,
+        -84.3293
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q42094",
+      "name": "Mokpo",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in South Jeolla Province, South Korea"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q42094",
+      "coordinates": [
+        34.7936,
+        126.3886
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q42112",
+      "name": "Suncheon",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in South Korea"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q42112",
+      "coordinates": [
+        34.9506,
+        127.4875
+      ],
+      "paths": [
+        "/rps_country_interest/KR/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q42117",
+      "name": "Ansan",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in South Korea"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q42117",
+      "coordinates": [
+        37.3236,
+        126.8219
+      ],
+      "paths": [
+        "/rps_country/KR"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q42171362",
+      "name": "Gallipoli Peninsula Historic Site",
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "historic site in Turkey",
+        "namedAfter": "Gallipoli Campaign"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q42171362",
+      "coordinates": [
+        40.1703,
+        26.3677
+      ],
+      "paths": [
+        "/rps_country_interest/TR/nationalParks"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

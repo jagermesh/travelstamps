@@ -1,0 +1,500 @@
+[
+  {
+    "id": "wd:Q1950327",
+    "rps": {"score": 6.3, "confidence": 2},
+    "rps_country": {"AU": {"score": 7.1, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.2, "confidence": 2}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 7.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2574216",
+    "rps": {"score": 4.5, "confidence": 3},
+    "rps_country": {"TR": {"score": 5.4, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 4.8, "confidence": 2},
+      "waterfalls": {"score": 5.3, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "TR": {
+        "landmarks": {"score": 5.3, "confidence": 2},
+        "waterfalls": {"score": 6.6, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q1538617",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {"ME": {"score": 9, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.4, "confidence": 3},
+      "sacredPlaces": {"score": 7.9, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "ME": {
+        "landmarks": {"score": 9.2, "confidence": 3},
+        "sacredPlaces": {"score": 8.8, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q2006121",
+    "rps": {"score": 3.4, "confidence": 2},
+    "rps_country": {"MD": {"score": 5.8, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 4.7, "confidence": 2}},
+    "rps_country_interest": {"MD": {"regionalCities": {"score": 6.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q922178",
+    "rps": {"score": 6.9, "confidence": 3},
+    "rps_country": {"HU": {"score": 7.8, "confidence": 3}},
+    "rps_interest": {
+      "natureReserves": {"score": null, "confidence": 0},
+      "zoosAndGardens": {"score": 7.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "HU": {
+        "natureReserves": {"score": null, "confidence": 0},
+        "zoosAndGardens": {"score": 8.7, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/natureReserves", "kind": "group", "note": "The zoo and botanical garden's significance as a protected natural habitat is unclear."},
+      {"path": "/rps_country_interest/HU/natureReserves", "kind": "group", "note": "Insufficient evidence of a nature reserve experience within the zoo."}
+    ]
+  },
+  {
+    "id": "wd:Q983714",
+    "rps": {"score": 2.7, "confidence": 1},
+    "rps_country": {"BR": {"score": 3.2, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 3.5, "confidence": 1}},
+    "rps_country_interest": {"BR": {"regionalCities": {"score": 4, "confidence": 1}}}
+  },
+  {
+    "id": "wd:Q3235220",
+    "rps": {"score": 2.7, "confidence": 2},
+    "rps_country": {"KW": {"score": 3.9, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 3.2, "confidence": 2}},
+    "rps_country_interest": {"KW": {"regionalCities": {"score": 4.6, "confidence": 2}}},
+    "issues": [
+      {"path": "/rps_interest/regionalCities", "kind": "group", "note": "Hawally forms part of metropolitan Kuwait City, with a predominantly urban district character."}
+    ]
+  },
+  {
+    "id": "wd:Q1331646",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"SE": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 4.9, "confidence": 2},
+      "museums": {"score": 7.1, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "SE": {
+        "landmarks": {"score": 5.6, "confidence": 2},
+        "museums": {"score": 7.8, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q706761",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {"TW": {"score": 9, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 8.4, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "TW": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 9.1, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "The precise filming location, scene and its narrative significance in Lucy are unverified."},
+      {"path": "/rps_country_interest/TW/filmLocations", "kind": "evidence", "note": "The role and recognisability of the temple's purported scene in Lucy are unknown."}
+    ]
+  },
+  {
+    "id": "wd:Q873405",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"VE": {"score": 6.1, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.6, "confidence": 2}},
+    "rps_country_interest": {"VE": {"regionalCities": {"score": 6.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q21930648",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The park's landscape, distinctive habitats and established visitor opportunities are unknown."}
+    ]
+  },
+  {
+    "id": "wd:Q16616247",
+    "rps": {"score": 6.3, "confidence": 2},
+    "rps_country": {"DO": {"score": 7.3, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.1, "confidence": 2}},
+    "rps_country_interest": {"DO": {"nationalParks": {"score": 8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q130775",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"GB": {"score": 5.9, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.5, "confidence": 2},
+      "museums": {"score": 6.8, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "GB": {
+        "landmarks": {"score": 6, "confidence": 2},
+        "museums": {"score": 7, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "geography", "note": "Gibraltar is a geographically separate British Overseas Territory, outside the United Kingdom proper."}
+    ]
+  },
+  {
+    "id": "wd:Q7339888",
+    "rps": {"score": 5, "confidence": 2},
+    "rps_country": {"US": {"score": 5.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.5, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q8021233",
+    "rps": {"score": 3.5, "confidence": 1},
+    "rps_country": {"CA": {"score": 3.8, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.3, "confidence": 1}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 4.1, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Tentative assessment of lakeside recreation with limited knowledge of specific visitor facilities and terrain."}
+    ]
+  },
+  {
+    "id": "wd:Q855986",
+    "rps": {"score": 3, "confidence": 1},
+    "rps_country": {"ML": {"score": 4.3, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 4.4, "confidence": 1}},
+    "rps_country_interest": {"ML": {"regionalCities": {"score": 5.3, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Persistent regional conflict complicates ordinary travel and the feasibility of experiencing local pastoral culture."},
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of specific cultural sites and visitor experiences within the town."}
+    ]
+  },
+  {
+    "id": "wd:Q4905505",
+    "rps": {"score": 5.5, "confidence": 1},
+    "rps_country": {"CA": {"score": 6, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 6.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q5569999",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"IS": {"score": 7.7, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.2, "confidence": 3},
+      "waterfalls": {"score": 8.2, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "IS": {
+        "landmarks": {"score": 7.5, "confidence": 3},
+        "waterfalls": {"score": 8.1, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q870476",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"IT": {"score": 7.5, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.6, "confidence": 3}},
+    "rps_country_interest": {"IT": {"landmarks": {"score": 8.3, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q2351662",
+    "rps": {"score": 3.5, "confidence": 2},
+    "rps_country": {"US": {"score": 3.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q44243",
+    "rps": {"score": 4.6, "confidence": 2},
+    "rps_country": {"AR": {"score": 5.3, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.4, "confidence": 2}},
+    "rps_country_interest": {"AR": {"regionalCities": {"score": 6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1272801",
+    "rps": {"score": 4.9, "confidence": 1},
+    "rps_country": {"TH": {"score": 5.6, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 5.8, "confidence": 1}},
+    "rps_country_interest": {"TH": {"nationalParks": {"score": 5.9, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "The coordinates appear inconsistent with the named Sai Khao waterfall park in the far south of Thailand."}
+    ]
+  },
+  {
+    "id": "wd:Q167677",
+    "rps": {"score": 3.8, "confidence": 2},
+    "rps_country": {"IL": {"score": 4.6, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"IL": {"landmarks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "/rps_interest/landmarks", "kind": "group", "note": "Yavne denotes a city with substantial historical associations. The particular monument intended is unspecified."},
+      {"path": "/rps_country_interest/IL/landmarks", "kind": "group", "note": "The entry identifies an entire city without specifying a landmark."}
+    ]
+  },
+  {
+    "id": "wd:Q1649503",
+    "rps": {"score": 4.7, "confidence": 2},
+    "rps_country": {"AU": {"score": 5.3, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 6.2, "confidence": 2}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 6.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1301066",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"FR": {"score": null, "confidence": 0}},
+    "rps_interest": {"natureReserves": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"FR": {"natureReserves": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "The remote island has archaeological and ecological significance, but lawful observation and landing opportunities are unknown."},
+      {"path": "", "kind": "geography", "note": "Eiao lies in the Marquesas, within overseas French Polynesia."}
+    ]
+  },
+  {
+    "id": "wd:Q2506733",
+    "rps": {"score": 3.8, "confidence": 2},
+    "rps_country": {"MT": {"score": 4.4, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"MT": {"natureReserves": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "/rps_interest/natureReserves", "kind": "group", "note": "The attraction is a captive marine animal facility. Protected marine habitat and associated nature reserve experiences are unestablished."},
+      {"path": "/rps_country_interest/MT/natureReserves", "kind": "group", "note": "The marine protected area classification appears inconsistent with the attraction's function."}
+    ]
+  },
+  {
+    "id": "wd:Q42735",
+    "rps": {"score": 5.3, "confidence": 3},
+    "rps_country": {"US": {"score": 5.8, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 6.5, "confidence": 3}},
+    "rps_country_interest": {"US": {"regionalCities": {"score": 6.8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q205914",
+    "rps": {"score": 8.8, "confidence": 3},
+    "rps_country": {"CN": {"score": 9, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 9.3, "confidence": 3}},
+    "rps_country_interest": {"CN": {"regionalCities": {"score": 9.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q8026744",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of distinctive natural features, routes and visitor access at this particular park."}
+    ]
+  },
+  {
+    "id": "wd:Q578657",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"DE": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.9, "confidence": 2},
+      "museums": {"score": 8.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "DE": {
+        "landmarks": {"score": 7.4, "confidence": 2},
+        "museums": {"score": 9.1, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q6385358",
+    "rps": {"score": 6.3, "confidence": 2},
+    "rps_country": {"CA": {"score": 7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 8.3, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Experiencing the Arctic whaling heritage requires suitable seasonal boat transport and confirmation of local access arrangements."}
+    ]
+  },
+  {
+    "id": "wd:Q268729",
+    "rps": {"score": 5.8, "confidence": 1},
+    "rps_country": {"CO": {"score": 6.5, "confidence": 1}},
+    "rps_interest": {"natureReserves": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CO": {"natureReserves": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "/rps_interest/natureReserves", "kind": "group", "note": "Vichada is an extensive administrative department containing multiple landscapes and protected areas. No individual reserve is specified."},
+      {"path": "/rps_country_interest/CO/natureReserves", "kind": "group", "note": "The department's protected area boundaries and intended reserve experience are unspecified."}
+    ]
+  },
+  {
+    "id": "wd:Q695229",
+    "rps": {"score": 9.4, "confidence": 3},
+    "rps_country": {"IN": {"score": 9.6, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 9.7, "confidence": 3},
+      "unesco": {"score": 9.6, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "IN": {
+        "historicSites": {"score": 9.8, "confidence": 3},
+        "unesco": {"score": 9.7, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "series", "note": "The named property encompasses three distinct Chola temple complexes. Scores assess their combined architectural and living religious heritage."}
+    ]
+  },
+  {
+    "id": "wd:Q36647",
+    "rps": {"score": 7.2, "confidence": 3},
+    "rps_country": {"IE": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 8, "confidence": 3}},
+    "rps_country_interest": {"IE": {"regionalCities": {"score": 8.8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q5181712",
+    "rps": {"score": 4.3, "confidence": 2},
+    "rps_country": {"CA": {"score": 4.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.6, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 5.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2376227",
+    "rps": {"score": 7.6, "confidence": 3},
+    "rps_country": {"FR": {"score": 7.9, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8.4, "confidence": 3}},
+    "rps_country_interest": {"FR": {"stateAndRegionalParks": {"score": 8.6, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q63866909",
+    "rps": {"score": 2.8, "confidence": 1},
+    "rps_country": {"US": {"score": 3.4, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "/rps_interest/stateAndRegionalParks", "kind": "group", "note": "The site functions as a veterans cemetery and memorial, with its classification as a regional park unclear."},
+      {"path": "/rps_country_interest/US/stateAndRegionalParks", "kind": "group", "note": "Evidence describes a military cemetery rather than an established state park."}
+    ]
+  },
+  {
+    "id": "wd:Q17198525",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"CA": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.9, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 6.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7507382",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"US": {"score": 5.2, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.4, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2714832",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"GL": {"score": null, "confidence": 0}},
+    "rps_interest": {
+      "landmarks": {"score": null, "confidence": 0},
+      "waterfalls": {"score": null, "confidence": 0}
+    },
+    "rps_country_interest": {
+      "GL": {
+        "landmarks": {"score": null, "confidence": 0},
+        "waterfalls": {"score": null, "confidence": 0}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "identity", "note": "Qorlortorsuaq can denote a settlement and an associated waterfall area. The intended attraction and present waterfall conditions are unclear."}
+    ]
+  },
+  {
+    "id": "wd:Q242882",
+    "rps": {"score": 2.9, "confidence": 2},
+    "rps_country": {"JP": {"score": 3.3, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 3.8, "confidence": 2}},
+    "rps_country_interest": {"JP": {"regionalCities": {"score": 3.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q661856",
+    "rps": {"score": 8.3, "confidence": 3},
+    "rps_country": {"CH": {"score": 8.5, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.1, "confidence": 3}},
+    "rps_country_interest": {"CH": {"landmarks": {"score": 8.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q2604975",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"IN": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 6.5, "confidence": 2}},
+    "rps_country_interest": {"IN": {"nationalParks": {"score": 6.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7122808",
+    "rps": {"score": 5.1, "confidence": 3},
+    "rps_country": {"US": {"score": 5.6, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q58273",
+    "rps": {"score": 6, "confidence": 2},
+    "rps_country": {"CN": {"score": 6.7, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.6, "confidence": 2}},
+    "rps_country_interest": {"CN": {"regionalCities": {"score": 6.9, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "The prefecture includes separate historic towns and mountain attractions. These scores assess the central urban destination."}
+    ]
+  },
+  {
+    "id": "wd:Q32225934",
+    "rps": {"score": 6.6, "confidence": 3},
+    "rps_country": {"SE": {"score": 7.6, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 7.5, "confidence": 3}},
+    "rps_country_interest": {"SE": {"nationalParks": {"score": 8.3, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q6652926",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"TH": {"score": 6.2, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {"TH": {"nationalParks": {"score": 7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q720001",
+    "rps": {"score": 3.3, "confidence": 1},
+    "rps_country": {"IR": {"score": 4, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 4.3, "confidence": 1}},
+    "rps_country_interest": {"IR": {"regionalCities": {"score": 4.7, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of preserved local heritage and independently visitable attractions in the city."}
+    ]
+  },
+  {
+    "id": "wd:Q2097137",
+    "rps": {"score": 7.9, "confidence": 3},
+    "rps_country": {"GE": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.5, "confidence": 3}},
+    "rps_country_interest": {"GE": {"nationalParks": {"score": 9.2, "confidence": 3}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Remote routes and proximity to the international border require checking applicable access procedures and suitable transport."}
+    ]
+  },
+  {
+    "id": "wd:Q6789596",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"US": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 7.7, "confidence": 3}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 8, "confidence": 3}}}
+  }
+]

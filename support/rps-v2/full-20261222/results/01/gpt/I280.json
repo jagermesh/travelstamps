@@ -1,0 +1,544 @@
+[
+  {
+    "id": "wd:Q200003",
+    "rps": {"score": 5.2, "confidence": 2},
+    "rps_country": {"NO": {"score": 5.1, "confidence": 2}},
+    "rps_interest": {
+      "lakes": {"score": 6.4, "confidence": 2},
+      "landmarks": {"score": 4.7, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "NO": {
+        "lakes": {"score": 7.1, "confidence": 2},
+        "landmarks": {"score": 5.3, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q5604804",
+    "rps": {"score": 3.2, "confidence": 2},
+    "rps_country": {"US": {"score": 3.4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3038022",
+    "rps": {"score": 6.6, "confidence": 2},
+    "rps_country": {"TN": {"score": 7.6, "confidence": 2}},
+    "rps_interest": {
+      "filmLocations": {"score": 8.2, "confidence": 3},
+      "landmarks": {"score": 6.8, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "TN": {
+        "filmLocations": {"score": 8.5, "confidence": 3},
+        "landmarks": {"score": 7.7, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q8343759",
+    "rps": {"score": 8.4, "confidence": 3},
+    "rps_country": {"EC": {"score": 9.1, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 8.5, "confidence": 3},
+      "unesco": {"score": 8.4, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "EC": {
+        "historicSites": {"score": 9.3, "confidence": 3},
+        "unesco": {"score": 8.8, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q715171",
+    "rps": {"score": 3.4, "confidence": 2},
+    "rps_country": {"TW": {"score": 4.5, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 4.8, "confidence": 2}},
+    "rps_country_interest": {"TW": {"regionalCities": {"score": 5.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2940882",
+    "rps": {"score": 5.3, "confidence": 2},
+    "rps_country": {"DZ": {"score": 6.7, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.1, "confidence": 2},
+      "waterfalls": {"score": 6.1, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "DZ": {
+        "landmarks": {"score": 6.3, "confidence": 2},
+        "waterfalls": {"score": 7.7, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q25469278",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"RS": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"RS": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {
+        "path": "",
+        "kind": "identity",
+        "note": "Unclear whether this denotes Kosovo's established mountain park or a separately proposed Serbian designation."
+      },
+      {
+        "path": "/rps_country/RS",
+        "kind": "geography",
+        "note": "Coordinates indicate western Kosovo, distinct from Montenegro's Prokletije National Park."
+      },
+      {
+        "path": "/rps_country_interest/RS/nationalParks",
+        "kind": "geography",
+        "note": "The specified country comparison requires resolution of the park's territorial designation."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q958083",
+    "rps": {"score": 6.7, "confidence": 3},
+    "rps_country": {"US": {"score": 6.9, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 8.2, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q66030932",
+    "rps": {"score": 7.8, "confidence": 2},
+    "rps_country": {"IR": {"score": 8.3, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 7.7, "confidence": 2},
+      "unesco": {"score": 8.4, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "IR": {
+        "landmarks": {"score": 8, "confidence": 2},
+        "unesco": {"score": 8.4, "confidence": 2}
+      }
+    },
+    "issues": [
+      {
+        "path": "",
+        "kind": "series",
+        "note": "The inscription comprises dispersed caravanserais of varying accessibility and preservation. The supplied name identifies no individual component."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q200251",
+    "rps": {"score": 6.6, "confidence": 3},
+    "rps_country": {"JP": {"score": 7, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 7.5, "confidence": 3}},
+    "rps_country_interest": {"JP": {"regionalCities": {"score": 7.7, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q7683319",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"MM": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"MM": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {
+        "path": "",
+        "kind": "group",
+        "note": "Catalog describes a proposed national park. Its formal designation is uncertain."
+      },
+      {
+        "path": "",
+        "kind": "access",
+        "note": "Established lawful visitor routes and observable features within the proposed park are unknown."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q5477364",
+    "rps": {"score": 3.1, "confidence": 1},
+    "rps_country": {"CA": {"score": 3.3, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.8, "confidence": 1}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 3.6, "confidence": 1}}},
+    "issues": [
+      {
+        "path": "",
+        "kind": "access",
+        "note": "Nonoperating provincial park with uncertain visitor facilities and designated access arrangements."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q688324",
+    "rps": {"score": 4.2, "confidence": 2},
+    "rps_country": {"BJ": {"score": 5.7, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.4, "confidence": 2}},
+    "rps_country_interest": {"BJ": {"regionalCities": {"score": 6.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q733005",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"VE": {"score": 6.2, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"VE": {"regionalCities": {"score": 6.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3711",
+    "rps": {"score": 8.2, "confidence": 3},
+    "rps_country": {"RS": {"score": 9.4, "confidence": 3}},
+    "rps_interest": {
+      "capitals": {"score": 8.2, "confidence": 3},
+      "cities": {"score": 8.3, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "RS": {
+        "capitals": {"score": 9.1, "confidence": 3},
+        "cities": {"score": 9.4, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q39121",
+    "rps": {"score": 6.3, "confidence": 3},
+    "rps_country": {"GB": {"score": 6.6, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 7.2, "confidence": 3}},
+    "rps_country_interest": {"GB": {"regionalCities": {"score": 7.3, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q503518",
+    "rps": {"score": 9.1, "confidence": 3},
+    "rps_country": {"ZM": {"score": 9.3, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 9.3, "confidence": 3}},
+    "rps_country_interest": {"ZM": {"nationalParks": {"score": 9.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q123225506",
+    "rps": {"score": 2.6, "confidence": 1},
+    "rps_country": {"US": {"score": 2.8, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.4, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.2, "confidence": 1}}}
+  },
+  {
+    "id": "wd:Q5470700",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"US": {"score": 6.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q379509",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"VE": {"score": 5.6, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.4, "confidence": 2}},
+    "rps_country_interest": {"VE": {"regionalCities": {"score": 6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q21930594",
+    "rps": {"score": 3.9, "confidence": 2},
+    "rps_country": {"AU": {"score": 4, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 4.5, "confidence": 1}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 4.3, "confidence": 1}}},
+    "issues": [
+      {
+        "path": "/rps_interest/nationalParks",
+        "kind": "group",
+        "note": "Jip Jip is now designated a conservation park."
+      },
+      {
+        "path": "/rps_country_interest/AU/nationalParks",
+        "kind": "group",
+        "note": "The supplied classification appears to reflect the park's historical designation."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q193677",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"PT": {"score": 8.3, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 8.5, "confidence": 3}},
+    "rps_country_interest": {"PT": {"regionalCities": {"score": 8.8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1340624",
+    "rps": {"score": 8.3, "confidence": 3},
+    "rps_country": {"CL": {"score": 8.8, "confidence": 3}},
+    "rps_interest": {"historicSites": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {"CL": {"historicSites": {"score": 7.5, "confidence": 2}}},
+    "issues": [
+      {
+        "path": "",
+        "kind": "group",
+        "note": "Rano Kau is primarily a volcanic landscape. The associated ceremonial village of Orongo is a distinct archaeological site."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q575901",
+    "rps": {"score": 8.5, "confidence": 3},
+    "rps_country": {"US": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": 9.5, "confidence": 3},
+      "landmarks": {"score": 8.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "US": {
+        "filmLocations": {"score": 9.6, "confidence": 3},
+        "landmarks": {"score": 9, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q2765",
+    "rps": {"score": 4.5, "confidence": 2},
+    "rps_country": {"DE": {"score": 5, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.5, "confidence": 2}},
+    "rps_country_interest": {"DE": {"regionalCities": {"score": 5.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3185775",
+    "rps": {"score": 3.9, "confidence": 1},
+    "rps_country": {"MV": {"score": 5.3, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.1, "confidence": 1}},
+    "rps_country_interest": {"MV": {"regionalCities": {"score": 6.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q485859",
+    "rps": {"score": 7.6, "confidence": 3},
+    "rps_country": {"JP": {"score": 8, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.1, "confidence": 3}},
+    "rps_country_interest": {"JP": {"nationalParks": {"score": 8.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q2709506",
+    "rps": {"score": 8, "confidence": 3},
+    "rps_country": {"SG": {"score": 8.9, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.1, "confidence": 3},
+      "zoosAndGardens": {"score": 9.1, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "SG": {
+        "landmarks": {"score": 8.1, "confidence": 3},
+        "zoosAndGardens": {"score": 9.3, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q1258055",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {"RS": {"score": 9, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.4, "confidence": 3}},
+    "rps_country_interest": {"RS": {"nationalParks": {"score": 9.2, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q657461",
+    "rps": {"score": 9.1, "confidence": 3},
+    "rps_country": {"CO": {"score": 9.5, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 9.4, "confidence": 3}},
+    "rps_country_interest": {"CO": {"regionalCities": {"score": 9.7, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q178188",
+    "rps": {"score": 7, "confidence": 3},
+    "rps_country": {"RU": {"score": 7.8, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 7.9, "confidence": 3}},
+    "rps_country_interest": {"RU": {"regionalCities": {"score": 8.3, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q345204",
+    "rps": {"score": 7, "confidence": 2},
+    "rps_country": {
+      "EH": {"score": 8.6, "confidence": 2},
+      "MA": {"score": 7.4, "confidence": 2}
+    },
+    "rps_interest": {"regionalCities": {"score": 6.9, "confidence": 2}},
+    "rps_country_interest": {
+      "EH": {"regionalCities": {"score": 8.5, "confidence": 2}},
+      "MA": {"regionalCities": {"score": 7.2, "confidence": 2}}
+    },
+    "issues": [
+      {
+        "path": "",
+        "kind": "geography",
+        "note": "Dakhla lies in disputed Western Sahara under Moroccan administration. Country comparisons follow the supplied codes."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q7193301",
+    "rps": {"score": 7.3, "confidence": 3},
+    "rps_country": {"LK": {"score": 8.1, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 7.2, "confidence": 3}},
+    "rps_country_interest": {"LK": {"nationalParks": {"score": 8.2, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q4845614",
+    "rps": {"score": 6.1, "confidence": 1},
+    "rps_country": {"VE": {"score": 7, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7, "confidence": 2}},
+    "rps_country_interest": {"VE": {"nationalParks": {"score": 7.4, "confidence": 2}}},
+    "issues": [
+      {
+        "path": "",
+        "kind": "access",
+        "note": "Knowledge of established hiking routes and visitor arrangements in the park's páramo landscapes is limited."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q215327",
+    "rps": {"score": 3.3, "confidence": 3},
+    "rps_country": {"FI": {"score": 3.8, "confidence": 3}},
+    "rps_interest": {"airports": {"score": 5.9, "confidence": 3}},
+    "rps_country_interest": {"FI": {"airports": {"score": 6.9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q6629718",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"US": {"score": 5.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.3, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q700751",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"AT": {"score": 7.9, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.6, "confidence": 3},
+      "museums": {"score": 8.6, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "AT": {
+        "landmarks": {"score": 7, "confidence": 3},
+        "museums": {"score": 8.7, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q4897776",
+    "rps": {"score": 2.5, "confidence": 2},
+    "rps_country": {"US": {"score": 2.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.4, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q6802039",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"US": {"score": 5.2, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q132572",
+    "rps": {"score": 6.8, "confidence": 3},
+    "rps_country": {"MD": {"score": 8.1, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 7.4, "confidence": 3}},
+    "rps_country_interest": {"MD": {"regionalCities": {"score": 8.5, "confidence": 3}}},
+    "issues": [
+      {
+        "path": "",
+        "kind": "geography",
+        "note": "Tiraspol is internationally recognized as part of Moldova and administered by the de facto Transnistrian authorities."
+      },
+      {
+        "path": "",
+        "kind": "access",
+        "note": "Entry and movement are subject to separate de facto administrative controls."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q5527134",
+    "rps": {"score": 8.3, "confidence": 3},
+    "rps_country": {"US": {"score": 8.6, "confidence": 3}},
+    "rps_interest": {"natureReserves": {"score": 9, "confidence": 3}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 9.2, "confidence": 3}}},
+    "issues": [
+      {
+        "path": "",
+        "kind": "access",
+        "note": "Remote designated wilderness requires demanding backcountry travel arrangements, with no established road access or developed trail network."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q5193929",
+    "rps": {"score": 4.6, "confidence": 2},
+    "rps_country": {"US": {"score": 4.9, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3294859",
+    "rps": {"score": 6.3, "confidence": 2},
+    "rps_country": {"NG": {"score": 7.7, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 6.7, "confidence": 2}},
+    "rps_country_interest": {"NG": {"nationalParks": {"score": 8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q25340864",
+    "rps": {"score": 6.6, "confidence": 2},
+    "rps_country": {"TH": {"score": 7.1, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.1, "confidence": 2}},
+    "rps_country_interest": {"TH": {"nationalParks": {"score": 7.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3364773",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"CA": {"score": 6.4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.3, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 7.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2593033",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {
+        "path": "",
+        "kind": "evidence",
+        "note": "Distinctive habitats, visitor routes and features within Wongi National Park itself are insufficiently known."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q3485434",
+    "rps": {"score": 6.8, "confidence": 2},
+    "rps_country": {"CN": {"score": 7.4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.6, "confidence": 1}},
+    "rps_country_interest": {"CN": {"stateAndRegionalParks": {"score": 7.3, "confidence": 1}}},
+    "issues": [
+      {
+        "path": "",
+        "kind": "group",
+        "note": "Primarily a paleontological World Heritage property featuring fossil interpretation, with an atypical regional park visitor experience."
+      },
+      {
+        "path": "",
+        "kind": "access",
+        "note": "Extent of permitted access to original fossil-bearing exposures is uncertain."
+      }
+    ]
+  },
+  {
+    "id": "wd:Q7797770",
+    "rps": {"score": 3.8, "confidence": 2},
+    "rps_country": {"US": {"score": 4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q60167",
+    "rps": {"score": 8, "confidence": 3},
+    "rps_country": {"AU": {"score": 8.3, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.5, "confidence": 3}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 8.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q5872855",
+    "rps": {"score": 6.7, "confidence": 3},
+    "rps_country": {"US": {"score": 7.1, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 8.2, "confidence": 3}}}
+  }
+]

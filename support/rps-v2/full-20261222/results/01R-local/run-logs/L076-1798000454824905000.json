@@ -1,0 +1,237 @@
+{
+  "packet": "L076",
+  "places": [
+    {
+      "id": "wd:Q3364092",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип парка и страна согласованы, площадь даёт конкретное основание для сравнения масштабов природных территорий."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364098",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Категория парка подтверждается, но отсутствуют сведения о площади, природных особенностях или ландшафтах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3384948",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип природного парка согласован, площадь 377,4 км² характеризует масштаб самостоятельного природного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3399373",
+      "findings": [
+        {
+          "path": "/rps_country/ES",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип пляжа и страна согласованы, но отсутствуют конкретные характеристики побережья, позволяющие сравнивать его как цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q34261",
+      "findings": [
+        {
+          "path": "/rps_country/HT",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Столичная роль, год возникновения и площадь дают основания для сравнения исторического контекста и масштаба города в Гаити."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q34767169",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.elevationMeters"],
+          "reason": "Для национального леса указана высота, но отсутствуют площадь, особенности ландшафта и другие характеристики самостоятельной природной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3735534",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип зоопарка и год открытия известны, но отсутствуют сведения о коллекции животных или особенностях экспозиции."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3753808",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание указывает на исключительную малую протяжённость пляжа, выделяющую его среди самостоятельных природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3768",
+      "findings": [
+        {
+          "path": "/rps_interest/capitals",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.namedAfter"],
+          "reason": "Столичная роль согласована с интересом, площадь и происхождение названия характеризуют масштаб и исторический контекст города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37806",
+      "findings": [
+        {
+          "path": "/rps_country/VU",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Роль столицы и крупнейшего города Вануату вместе с площадью создаёт конкретное основание для сравнения внутри страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37934900",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.namedAfter"],
+          "reason": "Указаны страна, категория парка и происхождение названия, но отсутствуют характеристики самой территории и её природных особенностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37973",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип водопада согласован с категорией достопримечательностей, но отсутствуют сведения о высоте, размерах или особенностях природного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q38144",
+      "findings": [
+        {
+          "path": "/rps_interest/waterfalls",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Принадлежность к водопадам подтверждается, но отсутствуют высота падения, ширина или другие сопоставимые физические характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q382424",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип парка согласован с интересом, площадь 160 км² позволяет сравнивать масштаб природных территорий."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3905124",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Художественная специализация музея в Италии и год основания дают конкретный культурный и исторический контекст для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q390769",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Категория охраняемой территории, год основания и управляющая организация известны, но отсутствуют сведения о природных комплексах, видах животных или площади."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3908364",
+      "findings": [
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера подтверждается, площадь и высота над уровнем моря дают сопоставимые физические характеристики."
+        },
+        {
+          "path": "/rps_country_interest/DE/lakes",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Германия указана в каталоге, описание подтверждает тип озера, а площадь позволяет сравнивать его с другими озёрами страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q39088168",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Факт описывает историческое здание, а категория относится к наследию ЮНЕСКО. Не уточнено соотношение здания и соответствующего объекта наследия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3947467",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание относится к населённому пункту в Италии, тогда как подтип обозначает пляж. Возникает риск подмены сравниваемого объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q42123",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип города и площадь известны, но отсутствуют конкретные культурные, исторические или природные особенности, характеризующие его как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country/KR",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и тип города согласованы, но площадь и региональная принадлежность дают недостаточно сведений для сравнения его туристической значимости внутри страны."
+        }
+      ]
+    }
+  ]
+}

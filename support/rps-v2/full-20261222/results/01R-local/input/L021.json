@@ -1,0 +1,527 @@
+{
+  "packet": "L021",
+  "places": [
+    {
+      "id": "wd:Q3462692",
+      "name": "Pla d'Adet",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        42.8125,
+        0.2944
+      ],
+      "facts": {
+        "shortDescription": "ski resort in France"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q391162",
+      "name": "Walibi Holland",
+      "countries": [
+        "NL"
+      ],
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        52.44,
+        5.7625
+      ],
+      "facts": {
+        "shortDescription": "Dutch amusement park",
+        "inceptionYear": 1994,
+        "areaSquareKm": 0.4
+      },
+      "paths": [
+        "/rps_country_interest/NL/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ]
+    },
+    {
+      "id": "wd:Q5027451",
+      "name": "Camp Nelson National Monument",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "coordinates": [
+        37.7878,
+        -84.5981
+      ],
+      "facts": {
+        "shortDescription": "525-acre (2.12 km2) national monument, historical museum and park located in southern Jessamine County, Kentucky, United States, 20 miles (32 km) south of Lexington, Kentucky",
+        "inceptionYear": 2018,
+        "areaSquareKm": 2.125,
+        "managedBy": "National Park Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q5038784",
+      "name": "Cardrona Alpine Resort",
+      "countries": [
+        "NZ"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        -44.8739,
+        168.95
+      ],
+      "facts": {
+        "shortDescription": "ski resort in New Zealand"
+      },
+      "paths": [
+        "/rps_country_interest/NZ/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q5222739",
+      "name": "Darien Lakes State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        42.9,
+        -78.43
+      ],
+      "facts": {
+        "shortDescription": "large American public park and campsite in New York state",
+        "managedBy": "New York State Office of Parks, Recreation and Historic Preservation"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q5363986",
+      "name": "Elk City State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        37.2556,
+        -95.7711
+      ],
+      "facts": {
+        "shortDescription": "state park in Kansas, USA",
+        "inceptionYear": 1967
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q5484",
+      "name": "Caspian Sea",
+      "countries": [
+        "AZ",
+        "IR",
+        "KZ",
+        "RU",
+        "TM"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        42.0,
+        50.5
+      ],
+      "facts": {
+        "shortDescription": "largest landlocked salt lake, located between Europe and Asia",
+        "areaSquareKm": 386400.0,
+        "elevationMeters": -28.0
+      },
+      "paths": [
+        "/rps_country_interest/AZ/landmarks",
+        "/rps_country/AZ",
+        "/rps_country_interest/AZ/lakes",
+        "/rps_country_interest/IR/landmarks",
+        "/rps_country_interest/KZ/lakes",
+        "/rps_country_interest/IR/lakes",
+        "/rps_country_interest/KZ/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q65936861",
+      "name": "Human Rights, Liberation and Reconciliation: Nelson Mandela Legacy Sites",
+      "countries": [
+        "ZA"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        -29.62,
+        30.38
+      ],
+      "facts": {
+        "shortDescription": "World Heritage Site in South Africa",
+        "unescoYear": 2024
+      },
+      "paths": [
+        "/rps_country/ZA",
+        "/rps",
+        "/rps_country_interest/ZA/landmarks",
+        "/rps_country_interest/ZA/unesco",
+        "/rps_interest/landmarks",
+        "/rps_interest/unesco"
+      ]
+    },
+    {
+      "id": "wd:Q663673",
+      "name": "Château de Vincennes",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "castles",
+        "filmLocations",
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "coordinates": [
+        48.8428,
+        2.4358
+      ],
+      "facts": {
+        "shortDescription": "castle",
+        "inceptionYear": 1340,
+        "namedAfter": "Vincennes"
+      },
+      "paths": [
+        "/rps_country/FR",
+        "/rps_country_interest/FR/historicSites",
+        "/rps",
+        "/rps_interest/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q68103",
+      "name": "Interlaken",
+      "countries": [
+        "CH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        46.6872,
+        7.8649
+      ],
+      "facts": {
+        "shortDescription": "resort town in the Swiss canton of Bern",
+        "inceptionYear": 1838,
+        "areaSquareKm": 4.4,
+        "elevationMeters": 571.0
+      },
+      "paths": [
+        "/rps_country_interest/CH/regionalCities",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q6914568",
+      "name": "Mortenson Lake National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        41.2203,
+        -105.859
+      ],
+      "facts": {
+        "shortDescription": "protected area in Wyoming, United States",
+        "inceptionYear": 1993,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q744748",
+      "name": "George Bush Intercontinental Airport",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        29.9844,
+        -95.3414
+      ],
+      "facts": {
+        "shortDescription": "airport serving Houston, Texas, U.S.",
+        "elevationMeters": 29.6,
+        "openedYear": 1969,
+        "managedBy": "Houston Airport System",
+        "namedAfter": "George H. W. Bush, Houston"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q7653098",
+      "name": "Swallow Falls State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        39.4967,
+        -79.4253
+      ],
+      "facts": {
+        "shortDescription": "State park in Maryland, United States"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q776956",
+      "name": "Lake Pamvotida",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        39.6625,
+        20.885
+      ],
+      "facts": {
+        "shortDescription": "lake in Epirus, Greece",
+        "areaSquareKm": 19.4,
+        "elevationMeters": 470.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q7960331",
+      "name": "Wairere Falls",
+      "countries": [
+        "NZ"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -37.734,
+        175.88
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Waikato, New Zealand",
+        "heightMeters": 153
+      },
+      "paths": [
+        "/rps_country_interest/NZ/landmarks",
+        "/rps_country/NZ",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q806225",
+      "name": "Band-e Kaisar",
+      "countries": [
+        "IR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        32.0537,
+        48.8487
+      ],
+      "facts": {
+        "shortDescription": "ancient arch bridge-dam in Shushtar, Iran",
+        "lengthMeters": 500
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/IR",
+        "/rps_country_interest/IR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q828386",
+      "name": "Linate Airport",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        45.4609,
+        9.28
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Milan, Italy",
+        "elevationMeters": 107.0,
+        "openedYear": 1937,
+        "managedBy": "Società Esercizi Aeroportuali SEA",
+        "namedAfter": "Milan, Linate"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/IT",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q862401",
+      "name": "Congonhas-São Paulo Airport",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        -23.6261,
+        -46.6564
+      ],
+      "facts": {
+        "shortDescription": "airport in São Paulo, Brazil",
+        "elevationMeters": 802.0,
+        "openedYear": 1936,
+        "managedBy": "Infraero",
+        "namedAfter": "São Paulo"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/BR"
+      ]
+    },
+    {
+      "id": "wd:Q8716",
+      "name": "Edinburgh Airport",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        55.95,
+        -3.3725
+      ],
+      "facts": {
+        "shortDescription": "international airport in the City of Edinburgh, Scotland, UK",
+        "elevationMeters": 41.1,
+        "openedYear": 1916,
+        "namedAfter": "Edinburgh"
+      },
+      "paths": [
+        "/rps_country/GB",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q978805",
+      "name": "Suphan Buri",
+      "countries": [
+        "TH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        14.4675,
+        100.1169
+      ],
+      "facts": {
+        "shortDescription": "town in Suphan Buri province, Thailand"
+      },
+      "paths": [
+        "/rps"
+      ]
+    }
+  ]
+}

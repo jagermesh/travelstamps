@@ -1,0 +1,261 @@
+{
+  "packet": "L091",
+  "places": [
+    {
+      "id": "wd:Q830319",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип телебашни согласован, высота 368 метров даёт конкретное основание для сравнения архитектурных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q840951",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип города согласован, площадь позволяет сравнивать масштаб региональных городов."
+        },
+        {
+          "path": "/rps_country/TH",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна согласована, но расположение и площадь города не раскрывают его особенности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q849383",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип аэропорта и год открытия установлены, однако отсутствуют характеристики аэропорта как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q853785",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MD/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Город в Молдове соответствует интересу, расположение на Днестре и год основания дают географическое и историческое основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q858844",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Описание, год открытия и управляющая организация характеризуют аэропорт, но не раскрывают его особенности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q9009",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Статус столицы кантона и площадь города дают конкретные основания для сравнения региональных центров."
+        },
+        {
+          "path": "/rps_country_interest/CH/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и тип города согласованы, административная роль и площадь характеризуют региональный центр Швейцарии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q909059",
+      "findings": [
+        {
+          "path": "/rps_interest/beaches",
+          "status": "scope",
+          "fields": ["subtype", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Карточка классифицирует объект как пляж, описание относится к бухте. Характеристики непосредственно пляжа отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q923362",
+      "findings": [
+        {
+          "path": "/rps_country/HT",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна согласована, однако факты описывают коммуну. Возникает риск переноса характеристик административной территории на город."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q991459",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Канадский национальный парк соответствует интересу, его площадь и управляющая организация дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q992311",
+      "findings": [
+        {
+          "path": "/rps_country/KN",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters", "facts.namedAfter"],
+          "reason": "Страна согласована, но высота и происхождение названия поселения не раскрывают его особенности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q688546",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AT/filmLocations",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Страна и архитектурные характеристики согласованы, однако отсутствует конкретный факт о съёмках фильма в этом дворце."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q143782",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Американский город соответствует интересу, площадь и год основания позволяют сравнивать масштаб и исторический контекст."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q491128",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна и городской тип согласованы, площадь и год основания дают конкретные основания для сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1001134",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка описывает пляж, факты характеризуют курортный город. Возникает риск переноса характеристик всего города на отдельный пляж."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1011201",
+      "findings": [
+        {
+          "path": "/rps_country/CN",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и административный тип города согласованы, но площадь территории не раскрывает конкретных особенностей самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q101635",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PL/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Польский национальный парк соответствует интересу, площадь и год создания дают конкретные параметры для сравнения парков."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип, площадь и год создания известны, но отсутствуют конкретные природные особенности парка как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1018701",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип города согласован, но отсутствуют сведения о его масштабе, истории или региональной роли."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1020087",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Год основания и географические параметры города известны, но отсутствуют конкретные особенности, характеризующие самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country/UA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна согласована, однако год основания и площадь не раскрывают конкретных особенностей города как цели поездки по Украине."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1049842",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Бывшая тюрьма соответствует категории достопримечательностей, её историческое назначение и год открытия дают основания для сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Историческое назначение бывшей тюрьмы и открытие в 1796 году дают конкретное основание для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q10566",
+      "findings": [
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна и региональное значение города установлены, но отсутствуют конкретные особенности города как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/CA/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Крупнейший город Саскачевана соответствует стране и интересу, региональное положение и площадь дают основания для сравнения."
+        }
+      ]
+    }
+  ]
+}

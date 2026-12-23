@@ -1,5 +1,7 @@
 # Рабочие материалы Roampass
 
+**[Очередь проверки каталога](catalog-review/README.md)** · [Реестр разработчика](catalog-review/QUEUE.csv) · [Передача от 22.12.2026](catalog-review/catalog-review-20261222.zip)
+
 **[Итоги RPS v2 после 02b](rps-v2/pilot/RESULTS.md)** · [Черновые оценки 400 мест](rps-v2/pilot/preview.csv)
 
 **[RPS v2 · Методика](rps-v2/METHOD.md)** · **[Пилот](rps-v2/pilot/README.md)** · **[Первый этап](rps-v2/pilot/results/01/README.md)** · **[Сравнение GPT и Claude](rps-v2/pilot/results/02/JOINT.md)**.

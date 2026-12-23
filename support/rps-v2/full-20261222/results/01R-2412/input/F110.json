@@ -1,0 +1,309 @@
+{
+  "packet": "F110",
+  "places": [
+    {
+      "id": "wd:Q2044535",
+      "name": "City Gate",
+      "countries": [
+        {
+          "code": "MT",
+          "name": "Malta"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "gate",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "construction in Malta",
+        "architect": "Francesco Laparelli, Tumas Dingli"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2044535",
+      "coordinates": [
+        35.8962,
+        14.5093
+      ],
+      "paths": [
+        "/rps_country_interest/MT/historicSites"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q209676",
+      "name": "Arch of Triumph",
+      "countries": [
+        {
+          "code": "KP",
+          "name": "North Korea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "triumphal arch in Pyongyang, North Korea",
+        "heightMeters": 60.0,
+        "architect": "Baikdoosan Architects & Engineers"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q209676",
+      "coordinates": [
+        39.0446,
+        125.7531
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q2115661",
+      "name": "University of Oxford Botanic Garden",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "botanical garden in Oxford, UK",
+        "managedBy": "University of Oxford"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2115661",
+      "coordinates": [
+        51.7506,
+        -1.2483
+      ],
+      "paths": [
+        "/rps_country_interest/GB/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q220109",
+      "name": "Zürich Zoo",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in Zurich"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q220109",
+      "coordinates": [
+        47.385,
+        8.5731
+      ],
+      "paths": [
+        "/rps_country_interest/CH/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2301819",
+      "name": "Thorpe Park",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "amusement park in Thorpe, Surrey, England"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2301819",
+      "coordinates": [
+        51.4047,
+        -0.5131
+      ],
+      "paths": [
+        "/rps_country_interest/GB/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2468912",
+      "name": "Rogatec",
+      "countries": [
+        {
+          "code": "SI",
+          "name": "Slovenia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "settlement in Slovenia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2468912",
+      "coordinates": [
+        46.2243,
+        15.7052
+      ],
+      "paths": [
+        "/rps_country_interest/SI/regionalCities",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2485027",
+      "name": "Ford Island",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Pearl Harbor"
+      ],
+      "facts": {
+        "shortDescription": "islet at Pearl Harbor, Oahu, Hawaii, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2485027",
+      "coordinates": [
+        21.3639,
+        -157.9603
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": [
+        "access",
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q260911",
+      "name": "Chiclayo",
+      "countries": [
+        {
+          "code": "PE",
+          "name": "Peru"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city of Peru, capital of Lambayeque region"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q260911",
+      "coordinates": [
+        -6.7717,
+        -79.8383
+      ],
+      "paths": [
+        "/rps_country/PE",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/PE/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2700765",
+      "name": "Girringun National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Australia",
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2700765",
+      "coordinates": [
+        -18.0833,
+        145.5989
+      ],
+      "paths": [
+        "/rps_country/AU",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/AU/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q27157",
+      "name": "Kebili",
+      "countries": [
+        {
+          "code": "TN",
+          "name": "Tunisia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Tunisian town"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q27157",
+      "coordinates": [
+        33.705,
+        8.965
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    }
+  ]
+}

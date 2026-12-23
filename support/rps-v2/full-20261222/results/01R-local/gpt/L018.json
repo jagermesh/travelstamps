@@ -1,0 +1,357 @@
+{
+  "packet": "L018",
+  "places": [
+    {
+      "id": "wd:Q1676130",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны тип и площадь резервата, но отсутствуют сведения о конкретных природных объектах, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q180996",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PK/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Высота и мировое место относятся ко всей горе; характеристики достопримечательности именно с пакистанской стороны отсутствуют."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Мировое место по высоте, абсолютная и относительная высота дают конкретные основания для сравнения горных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1843206",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Принадлежность к Испании, специализация аквапарка и его площадь позволяют сравнивать рекреационные достопримечательности страны."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Водная специализация тематического парка и его площадь дают конкретные характеристики для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q20808678",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Известны транспортное назначение и длина моста; отсутствуют характеристики его привлекательности как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/ZM",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Длина относится к трансграничному мосту целиком; особенности объекта именно со стороны Замбии не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q229269",
+      "findings": [
+        {
+          "path": "/rps_country/AE",
+          "status": "scope",
+          "fields": ["countries", "facts.areaSquareKm"],
+          "reason": "Площадь характеризует пустыню целиком; сведения о её части в ОАЭ отсутствуют."
+        },
+        {
+          "path": "/rps_country/SA",
+          "status": "scope",
+          "fields": ["countries", "facts.areaSquareKm"],
+          "reason": "Площадь характеризует пустыню целиком; сведения о её части в Саудовской Аравии отсутствуют."
+        },
+        {
+          "path": "/rps_country_interest/AE/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Общие характеристики пустыни не конкретизируют природную достопримечательность на территории ОАЭ."
+        },
+        {
+          "path": "/rps_country_interest/SA/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Общие характеристики пустыни не конкретизируют природную достопримечательность на территории Саудовской Аравии."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип природного объекта и площадь пустыни дают конкретное основание для сравнения её масштаба."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2326924",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FI/waterfalls",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип объекта и принадлежность к Финляндии согласованы; высота водопада является конкретной характеристикой для сравнения."
+        },
+        {
+          "path": "/rps_country_interest/FI/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Финский водопад имеет указанную высоту, позволяющую сравнивать масштаб природной достопримечательности."
+        },
+        {
+          "path": "/rps_country/FI",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад в Финляндии представлен конкретным природным объектом с измеримой высотой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q28303",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указаны тип площади и её местоположение; отсутствуют конкретные архитектурные, исторические или культурные особенности."
+        },
+        {
+          "path": "/rps_country/IT",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Отсутствуют характеристики площади, обосновывающие её сравнение как самостоятельной цели поездки по Италии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3088422",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип курорта и страна согласованы; отсутствуют конкретные характеристики горнолыжной специализации, рельефа или инфраструктуры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q33345",
+      "findings": [
+        {
+          "path": "/rps_country/UA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters", "facts.namedAfter"],
+          "reason": "Указанные географические характеристики и происхождение названия не раскрывают конкретных достопримечательностей или особенностей города как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q36168",
+      "findings": [
+        {
+          "path": "/rps_interest/capitals",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Столичный статус согласован; год основания и площадь предоставляют конкретные исторические и пространственные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3688",
+      "findings": [
+        {
+          "path": "/rps_country/MR",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Столичный статус, площадь и высота не раскрывают конкретных особенностей города, значимых для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/MR/capitals",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Столичный статус и страна согласованы; площадь предоставляет измеримую характеристику масштаба столицы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q393309",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Каталог определяет объект как город, тогда как описание определяет его как деревню."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "conflict",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория региональных городов и городской подтип противоречат описанию объекта как деревни."
+        },
+        {
+          "path": "/rps_country_interest/ME/regionalCities",
+          "status": "conflict",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Принадлежность к Черногории согласована, однако городской подтип и категория противоречат описанию деревни."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4113712",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ZW/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Музейная категория согласована; специализация на современном искусстве и год основания дают конкретные основания для сравнения музеев Зимбабве."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4356944",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FI/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип охраняемой природной территории и страна согласованы; площадь позволяет сравнивать масштаб территории."
+        },
+        {
+          "path": "/rps_country/FI",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Известны общие параметры территории; отсутствуют сведения о конкретных ландшафтных или природных особенностях самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q500253",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип аэропорта и дата открытия известны; отсутствуют характеристики, обосновывающие самостоятельный интерес к нему как цели поездки."
+        },
+        {
+          "path": "/rps_country/MY",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Принадлежность к Малайзии согласована; отсутствуют конкретные архитектурные, музейные или иные особенности аэропорта как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5060520",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SG/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Категория природного резервата согласована; указанная площадь позволяет сравнивать масштаб охраняемых территорий Сингапура."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5137614",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy", "facts.inceptionYear"],
+          "reason": "Известны тип, управляющая организация и год создания; отсутствуют сведения о площади, экосистемах или охраняемых видах."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Отсутствуют сведения о конкретных природных особенностях территории, значимых для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Страна и природоохранный контекст согласованы; конкретные природные особенности объекта как цели поездки не указаны."
+        },
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.managedBy", "facts.inceptionYear"],
+          "reason": "Категория и страна согласованы; отсутствуют конкретные сведения о природоохранной специализации, экосистемах или масштабе резервата."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5224024",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Известна ботаническая специализация; отсутствуют сведения о конкретных растениях или природных особенностях, значимых для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип парка штата и страна согласованы; ботаническая специализация предоставляет конкретное основание для тематического сравнения парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q537641",
+      "findings": [
+        {
+          "path": "/rps_interest/castles",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип замка согласован; пустынное окружение является конкретной особенностью для сравнения замков."
+        },
+        {
+          "path": "/rps_country_interest/JO/castles",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип замка и принадлежность к Иордании согласованы; пустынное окружение даёт конкретную характеристику для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q543419",
+      "findings": [
+        {
+          "path": "/rps_country/IN",
+          "status": "conflict",
+          "fields": ["facts.shortDescription", "facts.heightMeters"],
+          "reason": "Описание указывает высоту столба 7,2 метра, тогда как структурированное поле содержит 7,0 метра."
+        },
+        {
+          "path": "/rps",
+          "status": "conflict",
+          "fields": ["facts.shortDescription", "facts.heightMeters"],
+          "reason": "Поля содержат разные значения высоты одного памятника."
+        },
+        {
+          "path": "/rps_country_interest/IN/landmarks",
+          "status": "conflict",
+          "fields": ["facts.shortDescription", "facts.heightMeters"],
+          "reason": "Указанная в описании высота памятника расходится со значением структурированного поля высоты."
+        }
+      ]
+    }
+  ]
+}

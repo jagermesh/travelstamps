@@ -1,0 +1,339 @@
+{
+  "packet": "L039",
+  "places": [
+    {
+      "id": "wd:Q5316767",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AL/museums",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Археологическая специализация музея в Албании и год его основания дают конкретные параметры сравнения."
+        },
+        {
+          "path": "/rps_country/AL",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Не раскрыты особенности коллекции, важные для сравнения музея как самостоятельной цели поездки по Албании."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5325174",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка, страна и год основания указаны, но отсутствуют характеристики природной территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q540546",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.lengthMeters"],
+          "reason": "Древнее происхождение и длина моста дают конкретное историческое и архитектурное основание для сравнения достопримечательностей Италии."
+        },
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.lengthMeters"],
+          "reason": "Тип сооружения, древнее происхождение и размеры согласуются с осью архитектурных достопримечательностей Италии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5450206",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.namedAfter"],
+          "reason": "Отсутствуют сведения о природных особенностях леса и его отличительных характеристиках как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q54854445",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CM/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Указанное сочетание национального парка и зоопарка в Камеруне характеризует объект для тематического сравнения."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Сочетание национального парка и зоопарка представляет конкретную особенность объекта внутри данной категории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q55619850",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/unesco",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Характеристики международного серийного объекта нельзя автоматически относить к его немецким компонентам."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.architect"],
+          "reason": "Карточка объединяет архитектурные объекты семи стран, тогда как подтип обозначает отдельный памятник."
+        },
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.architect"],
+          "reason": "Сведения относятся к международной архитектурной серии, конкретные сооружения в Германии не охарактеризованы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5661721",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указано местоположение парка в США, но отсутствуют сведения о его площади или природных особенностях."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Отсутствуют конкретные характеристики территории для сравнения с другими региональными парками."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5750077",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Площадь и местоположение парка указаны, но не раскрыты особенности, существенные для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Площадь парка и его островное местоположение дают конкретные параметры сравнения региональных парков США."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указанная площадь характеризует масштаб регионального парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q579245",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CL/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Природоохранный характер, расположение в Чили и площадь территории дают конкретное основание для сравнения парков."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь охраняемой природной территории характеризует масштаб парка в рамках тематического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q593870",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Год включения в список ЮНЕСКО, природоохранный характер и площадь территории позволяют предметное сравнение."
+        },
+        {
+          "path": "/rps_country_interest/RU/unesco",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Российская принадлежность, природоохранный характер, площадь и год включения в список ЮНЕСКО согласуются с осью."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q60900",
+      "findings": [
+        {
+          "path": "/rps_country_interest/LK/airports",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Указанная роль главного международного аэропорта Шри-Ланки и год открытия дают конкретные параметры тематического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q616238",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Спортивная специализация и местоположение музея указаны, но отсутствуют конкретные сведения об экспозиции для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q692174",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CO/unesco",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Отсутствуют сведения о характере наследия ЮНЕСКО, связанном с данным поселением."
+        },
+        {
+          "path": "/rps_country_interest/CO/historicSites",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Не указаны конкретные исторические события, сооружения или культурные особенности поселения."
+        },
+        {
+          "path": "/rps_country/CO",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Отсутствуют отличительные характеристики поселения, позволяющие сравнить его с другими самостоятельными целями поездки по Колумбии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q700606",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BA/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Местоположение и даты указаны, но отсутствуют конкретные сведения об исторической значимости, архитектуре или экспозиции музея."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Тип учреждения и даты известны, но конкретные особенности музея как достопримечательности не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q720015",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TJ/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высокогорное положение озера в Таджикистане дают конкретные характеристики для сравнения природных достопримечательностей."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Размер озера и абсолютная высота характеризуют объект для сравнения природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q73122275",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Исторический военный форт включён в природоохранную категорию, хотя указанные характеристики относятся к историческому объекту и его управлению."
+        },
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Принадлежность к США и управление службой национальных парков не устанавливают природоохранную специализацию исторического форта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7425735",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Провинциальный тип и год основания согласованы, но отсутствуют конкретные характеристики природной территории."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Отсутствуют сведения о площади, ландшафте или других природных особенностях парка."
+        },
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Местоположение и год основания не раскрывают особенностей парка как самостоятельной цели поездки по Канаде."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7452583",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип парка и страна согласованы, но отсутствуют конкретные сведения о природных особенностях или площади."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q753044",
+      "findings": [
+        {
+          "path": "/rps_country/BR",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка обозначает город, а описание относится к муниципалитету. Площадь муниципалитета нельзя автоматически считать характеристикой городской территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7680184",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Отсутствуют сведения о ландшафте, площади или иных природных характеристиках парка."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Не раскрыты отличительные природные особенности парка, существенные для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип, местоположение и год основания указаны, но конкретные параметры природной территории отсутствуют."
+        }
+      ]
+    }
+  ]
+}

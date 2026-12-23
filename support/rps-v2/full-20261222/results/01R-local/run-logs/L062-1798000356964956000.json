@@ -1,0 +1,321 @@
+{
+  "packet": "L062",
+  "places": [
+    {
+      "id": "wd:Q637075",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна и музейный профиль согласованы, археологическая специализация и год открытия дают основания для сравнения музеев."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Указаны специализация и год открытия музея, но отсутствуют конкретные характеристики коллекции или экспозиции."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q638250",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Тип сакрального объекта согласован с описанием часовни, указаны архитектор и архитектурные стили."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Французский контекст подтверждён описанием, авторство и архитектурные стили дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q64705254",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TR/unesco",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Страна и принадлежность к Всемирному наследию согласованы, указаны площадь объекта и год включения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q65227154",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и категория провинциального парка согласованы, отсутствуют сведения о природных особенностях или площади территории."
+        },
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Подтверждён канадский провинциальный парк, отсутствуют конкретные природные характеристики для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q656993",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Описание характеризует транспортную инфраструктуру, возникает риск подмены самостоятельной цели поездки транспортной функцией аэропорта."
+        },
+        {
+          "path": "/rps_country/ES",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Испанский контекст согласован, но международный аэропорт описан как транспортный объект без характеристик самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q67161",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка относится к городам, описание характеризует муниципалитет, возникает риск переноса характеристик административной территории на отдельное поселение."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q68097",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует муниципалитет, тогда как карточка обозначает горнолыжный курорт и относит объект к достопримечательностям."
+        },
+        {
+          "path": "/rps_country_interest/CH/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Швейцарский контекст согласован, но характеристики конкретной достопримечательности внутри муниципалитета отсутствуют."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Характеристики муниципалитета создают риск подмены сведений о горнолыжном курорте административными и географическими параметрами территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q685509",
+      "findings": [
+        {
+          "path": "/rps_country/PA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Указаны тип поселения, дата основания и площадь, отсутствуют конкретные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6930317",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и категория парка штата согласованы, год основания указан, отсутствуют природные характеристики территории."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка и год основания известны, отсутствуют сведения о ландшафте, экосистемах или площади."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q693876",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Бенедиктинский монастырь характеризуется конкретным годом основания и романским архитектурным стилем."
+        },
+        {
+          "path": "/rps_country/AT",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Австрийский контекст согласован, историческая датировка и архитектурный стиль монастыря дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6978237",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория природных заповедников сопоставлена с описанием исторических объектов, возникает риск подмены природоохранного интереса историко-культурным."
+        },
+        {
+          "path": "/rps_country_interest/UA/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Украинский контекст согласован, но описание исторических объектов не характеризует заявленный интерес к природным заповедникам."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7252394",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и категория парка штата согласованы, отсутствуют конкретные сведения о природных особенностях или площади парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7354526",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и категория согласованы, профиль парка на бывшей железнодорожной трассе и год основания конкретизируют объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7396817",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Американский контекст и тип исторического объекта указаны, отсутствуют сведения о связанном с полем боя историческом событии."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Объект описан как поле боя, отсутствуют конкретные характеристики его исторической значимости или сохранившихся объектов."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, описание поля боя создаёт риск подмены характеристик парка штата характеристиками исторического места."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7499752",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Австралийский контекст охраняемой морской территории согласован, указаны прибрежное расположение и площадь."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Прибрежный характер охраняемой территории и её конкретная площадь дают основания для сравнения природных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q752266",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Британский исторический объект характеризуется охранной категорией, годом основания и нормандской архитектурой."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Страна согласована, исторический музейный профиль, датировка и архитектурный стиль дают конкретные основания для сравнения."
+        },
+        {
+          "path": "/rps_country_interest/GB/castles",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Категория замка совместима с описанием исторического здания-музея, указаны страна, год основания и нормандский архитектурный стиль."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q757067",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.unescoYear"],
+          "reason": "Сакральный тип согласован с описанием бенедиктинского монастыря, указаны год основания и год включения в ЮНЕСКО."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q771612",
+      "findings": [
+        {
+          "path": "/rps_country/CA",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Канадский национальный парк имеет конкретную характеристику масштаба территории и указанное региональное расположение."
+        },
+        {
+          "path": "/rps_country_interest/CA/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Страна и категория национального парка согласованы, указаны площадь территории и управляющая организация."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка, региональное расположение и площадь позволяют предметно сравнивать масштаб природной территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q80021",
+      "findings": [
+        {
+          "path": "/rps_country_interest/LV/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Латвийский городской контекст согласован, год основания и площадь дают конкретные основания для сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q817227",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Приведены административные, исторические и географические параметры муниципалитета, отсутствуют конкретные особенности самостоятельной цели поездки."
+        }
+      ]
+    }
+  ]
+}

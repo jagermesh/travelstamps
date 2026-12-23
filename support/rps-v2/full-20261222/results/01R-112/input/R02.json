@@ -1,0 +1,238 @@
+{
+  "packet": "R02",
+  "places": [
+    {
+      "id": "wd:Q49493915",
+      "name": "Glacier Bay National Preserve",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_preserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National preserve in Alaska, United States",
+        "namedAfter": "Glacier Bay"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49493915",
+      "region": "Alaska",
+      "verified_context": "Служба парков описывает отдельную территорию National Preserve у Dry Bay и нижнего Алсека на границе залива Аляска.",
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q639000",
+      "name": "Wupatki National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "U.S. National Monument located in north-central Arizona",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q639000",
+      "region": "Arizona",
+      "verified_context": "Служба парков описывает смотровую точку и посещение археологического комплекса Wupatki Pueblo.",
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q5806",
+      "name": "Mecca",
+      "countries": [
+        {
+          "code": "SA",
+          "name": "Saudi Arabia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "regionalCities",
+        "sacredPlaces"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Saudi Arabian city and capital of the Makkah province"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5806",
+      "region": "Mecca Province",
+      "verified_context": "Опубликованные правила ограничивают посещение Мекки по религиозному признаку. Город также служит центром паломничества.",
+      "paths": [
+        "/rps",
+        "/rps_country/SA",
+        "/rps_country_interest/SA/landmarks",
+        "/rps_country_interest/SA/regionalCities",
+        "/rps_interest/landmarks",
+        "/rps_interest/regionalCities",
+        "/rps_interest/sacredPlaces"
+      ]
+    },
+    {
+      "id": "wd:Q863815",
+      "name": "Phoenix Islands Protected Area",
+      "countries": [
+        {
+          "code": "KI",
+          "name": "Kiribati"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "large marine protected area in the central pacific",
+        "unescoYear": 2010
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q863815",
+      "coordinates": [
+        -3.6497,
+        -172.8575
+      ],
+      "verified_context": "UNESCO описывает крупный океанический резерват островов Феникс. Документ Кирибати предусматривает отдельное разрешение на посещение.",
+      "paths": [
+        "/rps",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q492185",
+      "name": "River Gambia National Park",
+      "countries": [
+        {
+          "code": "GM",
+          "name": "The Gambia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q492185",
+      "region": "Central River Division",
+      "verified_context": "Проект реабилитации шимпанзе в парке на реке Гамбия предусматривает наблюдение во время лодочных поездок вокруг островов.",
+      "paths": [
+        "/rps_country/GM",
+        "/rps_country_interest/GM/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q5457990",
+      "name": "Flattery Rocks National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "federal wildlife refuge on the outer coast of northwest Washingon, United States of America",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5457990",
+      "region": "Washington",
+      "verified_context": "Служба охраны природы США сообщает о закрытии скал и островов Flattery Rocks для публики. Это морские места гнездования птиц.",
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q2895643",
+      "name": "Benagil",
+      "countries": [
+        {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Lagoa, Algarve, Portugal"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2895643",
+      "coordinates": [
+        37.0875,
+        -8.4258
+      ],
+      "verified_context": "Португальский туристический портал и сведения о данном ID указывают на пляж Бенагил в Лагоа. Морская пещера рядом — другой объект.",
+      "paths": [
+        "/rps",
+        "/rps_country/PT",
+        "/rps_country_interest/PT/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q489820",
+      "name": "Seokguram",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cave/grotto in South Korea"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q489820",
+      "region": "North Gyeongsang",
+      "verified_context": "UNESCO определяет Соккурам как искусственный грот с каменным буддийским скульптурным ансамблем.",
+      "paths": [
+        "/rps_country_interest/KR/caves",
+        "/rps_interest/caves"
+      ]
+    }
+  ]
+}

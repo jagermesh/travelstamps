@@ -1,0 +1,267 @@
+{
+  "packet": "L096",
+  "places": [
+    {
+      "id": "wd:Q2752664",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BE/unesco",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Факты описывают ратушу, тогда как подтип обозначает башню. Не уточнено, какая часть объекта относится к наследию ЮНЕСКО."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2884459",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка согласован, площадь 11,2 км² позволяет сравнивать масштаб самостоятельной природной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2963663",
+      "findings": [
+        {
+          "path": "/rps_country/KZ",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип курорта и страна согласованы, но отсутствуют характеристики склонов, перепада высот или горнолыжной инфраструктуры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q29641860",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны местоположение и год основания парка, но отсутствуют характеристики природных объектов или масштаба территории."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Категория и страна согласованы, но для сравнения парков недостаёт сведений о площади, ландшафте или природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2967738",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип достопримечательности и страна согласованы, но отсутствуют сведения о высоте, строении или других особенностях водопада."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2967742",
+      "findings": [
+        {
+          "path": "/rps_country/MU",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Описана серия водопадов на Маврикии, но не уточнено, относится ли высота 250 метров ко всей серии или отдельному водопаду."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "При сравнении достопримечательностей возможна подмена серии отдельным водопадом, поскольку принадлежность указанной высоты не уточнена."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2990890",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Указаны охраняемая территория и управляющая организация, но отсутствуют конкретные сведения о природных особенностях объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3090631",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MA/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и страна согласованы. Художественная специализация музея и год основания дают основания для тематического и исторического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q309484",
+      "findings": [
+        {
+          "path": "/rps_country/IQ",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Религиозный исторический комплекс расположен в Ираке. Год основания и архитектурные стили позволяют сравнивать его с другими целями поездки."
+        },
+        {
+          "path": "/rps_country_interest/IQ/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Страна и категория согласованы, историческая датировка и архитектурные стили дают конкретные характеристики достопримечательности."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Историческая датировка и архитектурные стили религиозного комплекса дают конкретное основание для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q311581",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EG/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Мемориальное назначение храма и его связь с Рамсесом II дают конкретную историческую характеристику достопримечательности в указанной стране."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q32797097",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Год включения относится к серийному объекту Всемирного наследия трёх стран, тогда как подтип обозначает отдельный замок."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "scope",
+          "fields": ["name", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка объединяет серию оборонительных сооружений, но подтип замка создаёт риск сравнения всей серии как отдельного исторического объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q329266",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Кальдерное происхождение озера, его площадь и высота над уровнем моря дают конкретные основания для сравнения самостоятельных природных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3303191",
+      "findings": [
+        {
+          "path": "/rps_country/AL",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны тип музея, местоположение и год основания, но отсутствуют сведения о содержании экспозиции или особенностях здания."
+        },
+        {
+          "path": "/rps_country_interest/AL/museums",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Принадлежность к музеям согласована, но для тематического сравнения недостаёт сведений о коллекции, специализации или экспозиции."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q334331",
+      "findings": [
+        {
+          "path": "/rps_country/HU",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Указан тип монастыря, но отсутствуют конкретные исторические или архитектурные особенности самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/HU/sacredPlaces",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Монастырь соответствует категории сакральных мест, но отсутствуют сведения о его истории, религиозной традиции или архитектуре."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q335432",
+      "findings": [
+        {
+          "path": "/rps_country/IS",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера и страна согласованы. Площадь 83 км² и высота над уровнем моря позволяют сравнивать природные характеристики объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364076",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Тип парка и управляющая организация указаны, но отсутствуют сведения о масштабе территории или конкретных природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364103",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и тип парка согласованы. Площадь 13,8 км² даёт конкретное основание для сравнения масштаба территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364506",
+      "findings": [
+        {
+          "path": "/rps_country/SN",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и страна согласованы. Площадь 0,45 км² характеризует масштаб природной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q337539",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EG/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Категория города и египетский контекст согласованы. Год основания и площадь дают конкретные основания для исторического и пространственного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3525242",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IN/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип пляжа и страна согласованы, но отсутствуют сведения о протяжённости, характере берега или природных особенностях."
+        }
+      ]
+    }
+  ]
+}

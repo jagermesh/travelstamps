@@ -1,0 +1,309 @@
+{
+  "packet": "F121",
+  "places": [
+    {
+      "id": "wd:Q1501051",
+      "name": "Neptune's Grotto",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cave near Alghero"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1501051",
+      "coordinates": [
+        40.5648,
+        8.1601
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q15117",
+      "name": "Dom",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain in the Pennine Alps",
+        "prominenceMeters": 1057,
+        "namedAfter": "Joseph Anton Berchtold"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15117",
+      "coordinates": [
+        46.0939,
+        7.8589
+      ],
+      "paths": [
+        "/rps_country/CH"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q15124814",
+      "name": "Piazza di Spagna",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "square in Rome, Italy",
+        "architecturalStyle": "baroque architecture",
+        "namedAfter": "Embassy of Spain to the Holy See, Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15124814",
+      "coordinates": [
+        41.9059,
+        12.4821
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks",
+        "/rps_country/IT"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q156457",
+      "name": "Hohenzollern Castle",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "filmLocations",
+        "historicSites"
+      ],
+      "films": [
+        "A Cure for Wellness"
+      ],
+      "facts": {
+        "shortDescription": "ancestral seat of the imperial House of Hohenzollern in the Swabian Alps of central Baden-Württemberg, Germany",
+        "architect": "Friedrich August Stüler",
+        "architecturalStyle": "Gothic Revival",
+        "namedAfter": "House of Hohenzollern"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q156457",
+      "coordinates": [
+        48.3236,
+        8.9674
+      ],
+      "paths": [
+        "/rps_country_interest/DE/filmLocations",
+        "/rps_interest/filmLocations"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q157246",
+      "name": "Bitola",
+      "countries": [
+        {
+          "code": "MK",
+          "name": "North Macedonia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town and seat of Bitola Municipality, North Macedonia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q157246",
+      "coordinates": [
+        41.0319,
+        21.3347
+      ],
+      "paths": [
+        "/rps_country/MK",
+        "/rps_country_interest/MK/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q158903",
+      "name": "Shusha",
+      "countries": [
+        {
+          "code": "AZ",
+          "name": "Azerbaijan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Azerbaijan, the cultural capital of the country, administrative centre of the Shusha District"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q158903",
+      "coordinates": [
+        39.7602,
+        46.7504
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q171882",
+      "name": "Larnaca",
+      "countries": [
+        {
+          "code": "CY",
+          "name": "Cyprus"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city on the southern coast of Cyprus"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q171882",
+      "coordinates": [
+        34.9167,
+        33.6333
+      ],
+      "paths": [
+        "/rps_country/CY"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q173545",
+      "name": "Hama",
+      "countries": [
+        {
+          "code": "SY",
+          "name": "Syria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Hama Governorate, Syria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q173545",
+      "coordinates": [
+        35.135,
+        36.75
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country/SY",
+        "/rps_country_interest/SY/regionalCities",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1755551",
+      "name": "Meru National Park",
+      "countries": [
+        {
+          "code": "KE",
+          "name": "Kenya"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Kenyan game park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1755551",
+      "coordinates": [
+        -0.0936,
+        38.2081
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q178373",
+      "name": "Rasht",
+      "countries": [
+        {
+          "code": "IR",
+          "name": "Iran"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Gilan Province, Iran"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q178373",
+      "coordinates": [
+        37.2761,
+        49.5886
+      ],
+      "paths": [
+        "/rps_country/IR",
+        "/rps_country_interest/IR/regionalCities"
+      ],
+      "checks": []
+    }
+  ]
+}

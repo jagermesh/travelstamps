@@ -1,0 +1,352 @@
+{
+  "packet": "F001",
+  "places": [
+    {
+      "id": "wd:Q30988",
+      "name": "Hagåtña",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of Guam, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q30988",
+      "coordinates": [
+        13.4833,
+        144.75
+      ],
+      "paths": [
+        "/rps_country_interest/US/regionalCities",
+        "/rps_country/US",
+        "/rps",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q861580",
+      "name": "Rosso",
+      "countries": [
+        {
+          "code": "MR",
+          "name": "Mauritania"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "commune of Mauritania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q861580",
+      "coordinates": [
+        16.5128,
+        -15.805
+      ],
+      "paths": [
+        "/rps_country_interest/MR/regionalCities",
+        "/rps_country/MR",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q196786",
+      "name": "Uglich",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "human settlement in Uglichsky District, Yaroslavl Oblast, Russia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q196786",
+      "coordinates": [
+        57.5333,
+        38.3333
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/RU"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q132892788",
+      "name": "Walls of Ávila, Puerta de La Santa",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "walls gate"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q132892788",
+      "coordinates": [
+        40.6549,
+        -4.703
+      ],
+      "paths": [
+        "/rps_country/ES",
+        "/rps",
+        "/rps_country_interest/ES/unesco",
+        "/rps_country_interest/ES/landmarks",
+        "/rps_interest/landmarks",
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q5351808",
+      "name": "El Paso–Juárez",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        },
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "metropolitan Area",
+        "namedAfter": "Ciudad Juárez, El Paso"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5351808",
+      "coordinates": [
+        31.7394,
+        -106.4869
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/US/regionalCities",
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q2487302",
+      "name": "Discovery Coast Atlantic Forest Reserves",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "nature reserve in Brazil",
+        "unescoYear": 1999
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2487302",
+      "coordinates": [
+        -16.4424,
+        -39.0638
+      ],
+      "paths": [
+        "/rps_interest/unesco",
+        "/rps_country_interest/BR/unesco",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/BR/natureReserves"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q393878",
+      "name": "King Edward Point",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of South Georgia and the South Sandwich Islands",
+        "namedAfter": "Edward VII"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q393878",
+      "coordinates": [
+        -54.2823,
+        -36.4871
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "access",
+        "geography",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q912579",
+      "name": "Korab",
+      "countries": [
+        {
+          "code": "AL",
+          "name": "Albania"
+        },
+        {
+          "code": "MK",
+          "name": "North Macedonia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain in North Macedonia and Albania",
+        "prominenceMeters": 2169
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q912579",
+      "coordinates": [
+        41.7903,
+        20.5467
+      ],
+      "paths": [
+        "/rps_country_interest/MK/mountains",
+        "/rps",
+        "/rps_country/MK",
+        "/rps_country_interest/MK/landmarks",
+        "/rps_interest/mountains"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q104855095",
+      "name": "Ulva Island - Te Wharawhara Marine Reserve",
+      "countries": [
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "marine reserve in New Zealand territorial waters"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q104855095",
+      "coordinates": [
+        -46.9408,
+        168.1067
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/NZ/natureReserves"
+      ],
+      "checks": [
+        "evidence",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q118468",
+      "name": "Land of Frankincense",
+      "countries": [
+        {
+          "code": "OM",
+          "name": "Oman"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cultural_landscape",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cultural landscape",
+        "unescoYear": 2000
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q118468",
+      "coordinates": [
+        18.2533,
+        53.6476
+      ],
+      "paths": [
+        "/rps_country_interest/OM/landmarks",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/OM/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    }
+  ]
+}

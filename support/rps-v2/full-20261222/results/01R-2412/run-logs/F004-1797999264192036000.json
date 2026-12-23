@@ -1,0 +1,609 @@
+{
+  "packet": "F004",
+  "places": [
+    {
+      "id": "wd:Q58560",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q58560",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, координаты и принадлежность провинции Хэбэй совпадают."
+        },
+        {
+          "ref": "S2",
+          "url": "https://english.www.gov.cn/news/202506/16/content_WS684f5567c6d0868f4e8f35a7.html",
+          "publisher": "Государственный совет КНР",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "15 июня 2025 года в Циньхуандао открылся музей Великой Китайской стены."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.eco.gov.cn/news_info/40298.html",
+          "publisher": "Экологический портал Китая",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В административных границах города находятся пляжи и приморские парки Бэйдайхэ."
+        },
+        {
+          "ref": "S4",
+          "url": "https://english.shanghai.gov.cn/en-TravelAcrossChina/20250528/7d86de8d81284ead8da3ad59206bada3.html",
+          "publisher": "Правительство Шанхая",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Шаньхайгуань связан с восточным приморским участком Великой Китайской стены."
+        },
+        {
+          "ref": "S5",
+          "url": "https://english.shanghai.gov.cn/en-TravelAcrossChina/20250521/8709eb37705e4b3dbf3191d817183bea.html",
+          "publisher": "Правительство Шанхая",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Циндао сочетает приморский отдых, историческую архитектуру и городские музеи."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Региональный город Китая, объединяющий приморский отдых в Бэйдайхэ и посещение исторических укреплений Шаньхайгуаня. Музей Великой стены открыт с июня 2025 года. Достопримечательности распределены по городским районам.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/CN",
+          "status": "verified",
+          "fact": "Особый мотив визита внутри Китая — сочетание побережья Бохайского залива и истории Великой стены. Пляжный отдых преимущественно летний. Сопоставимый приморский исторический город — Циндао.",
+          "refs": ["S2", "S3", "S4", "S5"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1320475",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q1320475",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, координаты, страна и идентичность отдельного водопада совпадают."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.niagarafallsstatepark.com/explore-the-region/overlooks-vistas/",
+          "publisher": "Niagara Falls State Park",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "American Falls непосредственно виден с Prospect Point и Luna Island."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.niagarafallsstatepark.com/attractions/cataract-stairs-and-overlook/",
+          "publisher": "Niagara Falls State Park",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В сентябре 2026 года открыта расширенная лестница к площадке примерно в 11 метрах от American Falls. Доступ зависит от сезона."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Самостоятельный водопад Ниагарского комплекса на территории США. Доступны наблюдение с верхней кромки берега и приближение к каскаду через Cataract Stairs в периоды работы маршрута.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Природная достопримечательность с непосредственным обзором падающего потока и ущелья с американского берега. Водопад отделён островом Luna Island от Bridal Veil Falls.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2036701",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q2036701",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует остаткам иезуитской миссии в аргентинской провинции Мисьонес. Координаты совпадают с карточкой."
+        },
+        {
+          "ref": "S2",
+          "url": "https://misiones.tur.ar/pt/camino-de-los-jesuitas/",
+          "publisher": "Министерство туризма провинции Мисьонес",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Сохранились историческая планировка миссии и остатки храмовых сооружений. Представлена реконструкция миссионерской типографии. Указаны ежедневные часы посещения и экскурсии."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/0275/maps/",
+          "publisher": "Центр всемирного наследия ЮНЕСКО",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Santa María la Mayor является отдельным компонентом трансграничного объекта наследия. Координаты ЮНЕСКО находятся приблизительно в 150 метрах от точки карточки. San Ignacio Miní также входит в аргентинскую часть объекта."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/AR/unesco",
+          "status": "verified",
+          "fact": "Археологический памятник иезуитской миссии гуарани с сохранившейся планировкой, историей местной типографии и остатками культовых зданий. Официально предусмотрено посещение с гидом. Сопоставимая аргентинская миссия ЮНЕСКО — Сан-Игнасио-Мини.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2713354",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q2713354",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют муниципалитету Санто-Доминго-Эсте в Доминиканской Республике."
+        },
+        {
+          "ref": "S2",
+          "url": "https://es.godominicanrepublic.com/que-hacer/museo-faro-a-colon",
+          "publisher": "Министерство туризма Доминиканской Республики",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Маяк Колумба расположен в Санто-Доминго-Эсте и совмещает функции монумента, мавзолея и музея. Посещение предусмотрено со вторника по воскресенье."
+        },
+        {
+          "ref": "S3",
+          "url": "https://es.godominicanrepublic.com/que-hacer/monumento-a-los-heroes-de-la-restauracion",
+          "publisher": "Министерство туризма Доминиканской Республики",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В Сантьяго-де-лос-Кабальерос действует музей внутри монумента героям Реставрации."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/DO",
+          "status": "verified",
+          "fact": "Самостоятельный муниципалитет восточной части столичной агломерации. Конкретный культурный мотив визита — монументальный Маяк Колумба с музейными залами. Сопоставимый городской культурный центр страны — Сантьяго-де-лос-Кабальерос.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Город имеет собственную достопримечательность, доступную для внутреннего посещения, — крестообразный мемориально-музейный комплекс Маяка Колумба.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q43070",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q43070",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты относятся к Донецку на реке Кальмиус. Отдельно указана территориальная претензия России."
+        },
+        {
+          "ref": "S2",
+          "url": "https://ungegn.un.org/dashboard/cities/details?id=1160",
+          "publisher": "Группа экспертов ООН по географическим названиям",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Донецк отнесён к Украине, координаты округлены до 48° с. ш. и 37,8° в. д."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pagesD%5CO%5CDonetsk",
+          "publisher": "Internet Encyclopedia of Ukraine",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Город развивался с 1869 года вокруг предприятия Джона Юза и стал центром угольной и металлургической промышленности. Военный конфликт нарушил связи города с остальной Украиной в 2014 году."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.gov.uk/government/publications/ukraine-country-policy-and-information-notes/country-policy-and-information-note-security-situation-ukraine-june-2022-accessible",
+          "publisher": "Правительство Великобритании",
+          "checked_at": "2026-12-22",
+          "valid_for": "Октябрь 2026 года",
+          "license": "internal_only",
+          "support": "Продолжающаяся российская оккупация части Донецкой области и вооружённый конфликт."
+        },
+        {
+          "ref": "S5",
+          "url": "https://dn.gov.ua/news/desyat-rokiv-tomu-pislya-prorosijskogo-mitingu-v-donecku-bulo-zahopleno-budivlyu-oda",
+          "publisher": "Донецкая областная государственная администрация",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Документированы обстоятельства захвата областной администрации в Донецке в апреле 2014 года."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/UA/regionalCities",
+          "status": "identity_conflict",
+          "fact": "Донецк — украинский областной центр под российской оккупацией. Описание карточки о принадлежности России противоречит географическим сведениям ООН. Тематический интерес связан с историей шахтёрского и металлургического города.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": "Подтвердить актуальную возможность законного гражданского посещения и доступ к городским историческим объектам."
+        },
+        {
+          "path": "/rps_country/UA",
+          "status": "identity_conflict",
+          "fact": "Страна UA подтверждена ООН. Историческая роль города связана с промышленным развитием Донбасса. Военная обстановка существенно ограничивает возможность туристического визита. Сопоставимый по промышленной истории украинский город — Днепр.",
+          "refs": ["S2", "S3", "S4", "S5"],
+          "missing": "Актуальные условия доступа в сам Донецк и отдельное подтверждение доступности сопоставимых городских объектов."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "uncertain",
+          "fact": "Интерес представляет превращение промышленного поселения Юзовка в крупный город металлургии и угледобычи. Обычный туристический маршрут в условиях оккупации и продолжающейся войны не подтверждён.",
+          "refs": ["S2", "S3", "S4", "S5"],
+          "missing": "Доступность конкретных памятников промышленной и городской истории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q571033",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q571033",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют городу окружного уровня Хулун-Буир во Внутренней Монголии."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.ehangzhou.gov.cn/2026-06/10/c_298004.htm",
+          "publisher": "Правительство Ханчжоу",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Хайлар является основным городским центром Хулун-Буира."
+        },
+        {
+          "ref": "S3",
+          "url": "https://govt.chinadaily.com.cn/s/202502/14/WS67aefba2498eec7e1f72f56a/hulunbuir-museum.html",
+          "publisher": "China Daily",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В Хайларе расположены музеи региональной истории, этнической культуры и природы."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "verified",
+          "fact": "Хулун-Буир представляет обширную административную территорию, городской центр которой находится в Хайларе. Именно в Хайларе можно изучать историю региона и культуры местных народов через музейные экспозиции.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6730196",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q6730196",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты совпадают с церковью Святого Антония в Макао."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.wh.mo/en/site/detail/22",
+          "publisher": "Институт культуры Макао",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Храм основан до 1560 года на месте раннего центра деятельности иезуитов. Современный облик сложился в 1930 году. Предусмотрены часы посещения."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "Центр всемирного наследия ЮНЕСКО",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Исторический центр Макао является объектом культурного наследия Китая с 2005 года."
+        },
+        {
+          "ref": "S4",
+          "url": "https://whc.unesco.org/uploads/nominations/1110.pdf",
+          "publisher": "Центр всемирного наследия ЮНЕСКО",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Церковь Святого Антония входит в исторический ансамбль Макао. Отмечены её классический фасад и связь с брачными традициями португальской общины."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.wh.mo/en/site/detail/5",
+          "publisher": "Институт культуры Макао",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Церковь Святого Лаврентия также основана до 1560 года и отражает историю португальской общины Макао."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Исторический католический храм с классическим фасадом, связанный с ранней деятельностью иезуитов и традициями португальской общины. Предусмотрено внутреннее посещение.",
+          "refs": ["S1", "S2", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Конкретный храм является компонентом исторического центра Макао. Его вклад в наследие связан с ранней историей католической миссии и европейской религиозной архитектурой.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Посещение одного из старейших храмовых мест Макао позволяет познакомиться с местной историей иезуитов. Существующее здание отражает реконструкции, завершившиеся формированием современного облика в 1930 году.",
+          "refs": ["S2", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/CN/unesco",
+          "status": "verified",
+          "fact": "Компонент китайского объекта ЮНЕСКО в специальном административном районе Макао. Сопоставимый памятник того же исторического ансамбля — церковь Святого Лаврентия.",
+          "refs": ["S2", "S3", "S4", "S5"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q914225",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q914225",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют острову Инэксессибл в архипелаге Тристан-да-Кунья."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.tristandc.com/inaccessible.php",
+          "publisher": "Тристан-да-Кунья",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Остров имеет крутые прибрежные скалы и природоохранное значение. Включён в объект всемирного наследия в 2004 году."
+        },
+        {
+          "ref": "S3",
+          "url": "https://tristandc.com/shipping/visiting-vessel-information-2026-04.php",
+          "publisher": "Администрация Тристан-да-Кунья",
+          "checked_at": "2026-12-22",
+          "valid_for": "Правила опубликованы в апреле 2026 года",
+          "license": "internal_only",
+          "support": "Высадка регулируется природоохранными ограничениями. Ночная якорная стоянка у острова запрещена."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.tristandc.com/visitsexcursions.php",
+          "publisher": "Тристан-да-Кунья",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Морские экскурсии у острова требуют предварительного согласования и сопровождения местными гидами."
+        },
+        {
+          "ref": "S5",
+          "url": "https://whc.unesco.org/en/list/740/",
+          "publisher": "Центр всемирного наследия ЮНЕСКО",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Остров относится к британской заморской территории и охраняется как природный резерват. Здесь обитают эндемичные птицы, включая пастушка острова Инэксессибл."
+        },
+        {
+          "ref": "S6",
+          "url": "https://www.south-atlantic-research.org/wp-content/uploads/2024/05/ot-nca-sup-sat-15-tri-tourism-mar19.pdf",
+          "publisher": "South Atlantic Natural Capital Assessment",
+          "checked_at": "2026-12-22",
+          "valid_for": "Февраль 2019 года",
+          "license": "internal_only",
+          "support": "Исследование туризма подтверждает практику согласованных экспедиционных посещений и зависимость морских экскурсий от погоды."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Географический объект представляет собой скалистый остров британской заморской территории. Подтип mountain неточен. Мотив специализированного морского визита — наблюдение отвесных берегов и морских птиц. Экскурсия на лодке требует согласования и гида. Высадка ограничена, научная деятельность регулируется отдельно.",
+          "refs": ["S1", "S2", "S3", "S4", "S5", "S6"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q939033",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q939033",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты совпадают с карточкой пустыни Бадын-Джаран в Китае."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1638/",
+          "publisher": "Центр всемирного наследия ЮНЕСКО",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Охраняемый участок включён в список ЮНЕСКО в 2024 году. Имеет статус природного резервата, комплекс озёр и крупных дюн."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.neac.gov.cn/seac/xwzx/202610/1195931.shtml",
+          "publisher": "Государственная комиссия КНР по делам национальностей",
+          "checked_at": "2026-12-22",
+          "valid_for": "12 октября 2026 года",
+          "license": "internal_only",
+          "support": "Подтверждены действующие экскурсии по пустыне на внедорожниках, природоведческие программы и контроль допустимой туристической нагрузки. Относительная высота дюны Билуту составляет 460 метров."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.forestry.gov.cn/c/www/dfdt/683882.jhtml",
+          "publisher": "Государственное управление лесного и степного хозяйства КНР",
+          "checked_at": "2026-12-22",
+          "valid_for": "Август 2026 года",
+          "license": "internal_only",
+          "support": "8–9 августа 2026 года туристы и участники специализированных мероприятий посещали район дюн и озёр охраняемой пустыни."
+        },
+        {
+          "ref": "S5",
+          "url": "https://tsgw.taian.gov.cn/art/2026/3/24/art_366053_10321030.html",
+          "publisher": "Администрация геопарка Тайшань",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Геопарк Дуньхуан включает песчаные горы Миншашань и источник Юэяцюань."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "verified",
+          "fact": "Охраняемая часть пустыни имеет статус природного резервата. Природоведческий интерес связан с сочетанием крупных дюн, междюнных озёр и организмов, приспособленных к засушливой среде. Действуют организованные природоведческие экскурсии.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/CN",
+          "status": "verified",
+          "fact": "Мотив поездки — сочетание высоких устойчивых песчаных дюн и многочисленных озёр. Сопоставимая китайская пустынная достопримечательность — Миншашань и источник Юэяцюань около Дуньхуана.",
+          "refs": ["S2", "S3", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Доступны специализированные поездки через песчаные массивы с остановками у озёр. Подтверждена туристическая деятельность в августе и сентябре 2026 года. Дюна Билуту имеет относительную высоту около 460 метров.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Всемирное природное наследие с 2024 года охватывает конкретный охраняемый массив дюн и озёр внутри географической пустыни. Ценность связана с природными процессами формирования песчаного рельефа. Организованное посещение подтверждено.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q162835",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q162835",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, координаты и страна совпадают. Координаты представляют отдельную точку протяжённой железной дороги."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1585/",
+          "publisher": "Центр всемирного наследия ЮНЕСКО",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Трансиранская железная дорога внесена в список наследия в 2021 году за инженерные и архитектурные достижения."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/document/172294",
+          "publisher": "Центр всемирного наследия ЮНЕСКО, номинационные материалы Ирана",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены принадлежность мостового комплекса Вереск к исторической линии и эксплуатация дороги для пассажирских и грузовых перевозок."
+        },
+        {
+          "ref": "S4",
+          "url": "https://toprail.org/wp-content/uploads/2019/12/iran_nama.pdf",
+          "publisher": " TOPRAIL / UIC",
+          "checked_at": "2026-12-22",
+          "valid_for": "2019 год",
+          "license": "internal_only",
+          "support": "Описан пассажирский маршрут Тегеран — Горган через горный участок исторической линии, мост Вереск и район тоннеля Гадук."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.gov.uk/foreign-travel-advice/iran",
+          "publisher": "Министерство иностранных дел Великобритании",
+          "checked_at": "2026-12-22",
+          "valid_for": "Декабрь 2026 года",
+          "license": "internal_only",
+          "support": "Действуют существенные риски и ограничения для международных поездок в Иран."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "uncertain",
+          "fact": "Индустриальное наследие представляет собой историческую железнодорожную магистраль. Конкретный инженерный интерес связан с горными мостами, тоннелями и петлями трассы Эльбурса, включая мост Вереск. Исторически подтверждён пассажирский маршрут через этот участок.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": "Актуальное расписание пассажирских поездов, наличие специализированного экскурсионного маршрута и условия посещения конкретных инженерных сооружений."
+        }
+      ]
+    }
+  ]
+}

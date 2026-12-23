@@ -1,0 +1,311 @@
+{
+  "packet": "F116",
+  "places": [
+    {
+      "id": "wd:Q685509",
+      "name": "Santiago de Veraguas",
+      "countries": [
+        {
+          "code": "PA",
+          "name": "Panama"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "human settlement"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q685509",
+      "coordinates": [
+        8.1057,
+        -80.9711
+      ],
+      "paths": [
+        "/rps_country/PA"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6930317",
+      "name": "Mt. Pisgah State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Pennsylvania, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6930317",
+      "coordinates": [
+        41.8083,
+        -76.6681
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q693876",
+      "name": "Nonnberg Abbey",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Sound of Music"
+      ],
+      "facts": {
+        "shortDescription": "Benedictine monastery in Salzburg, Austria",
+        "architecturalStyle": "Romanesque architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q693876",
+      "coordinates": [
+        47.7961,
+        13.0517
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/AT"
+      ],
+      "checks": [
+        "access",
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q6978237",
+      "name": "National Reserve \"Sophia of Kyiv\"",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Ukrainian historic sites"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6978237",
+      "coordinates": [
+        50.45,
+        30.5167
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/UA/natureReserves"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q7252394",
+      "name": "Providence Canyon State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Stewart County, Georgia, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7252394",
+      "coordinates": [
+        32.0644,
+        -84.9219
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7354526",
+      "name": "Rock Island Trail State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state rail-trail park in Illinois, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7354526",
+      "coordinates": [
+        40.97,
+        -89.745
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7396817",
+      "name": "Sackets Harbor Battlefield State Historic Site",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "battlefield in Jefferson County, New York, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7396817",
+      "coordinates": [
+        43.9453,
+        -76.1331
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7499752",
+      "name": "Shoalwater Islands Marine Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area on the coast of Perth Western Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7499752",
+      "coordinates": [
+        -32.3228,
+        115.6983
+      ],
+      "paths": [
+        "/rps_country/AU",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q757067",
+      "name": "Saint John Abbey, Müstair",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Benedictine convent in Müstair, in the canton of Grisons, Switzerland",
+        "unescoYear": 1983
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q757067",
+      "coordinates": [
+        46.6298,
+        10.4483
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q771612",
+      "name": "Aulavik National Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in the Northwest Territories, Canada",
+        "managedBy": "Parks Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q771612",
+      "coordinates": [
+        73.7003,
+        -119.919
+      ],
+      "paths": [
+        "/rps_country/CA",
+        "/rps_country_interest/CA/nationalParks",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

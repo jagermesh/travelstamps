@@ -1,0 +1,310 @@
+{
+  "packet": "F096",
+  "places": [
+    {
+      "id": "wd:Q9047135",
+      "name": "Museo del Traje",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Madrid, Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q9047135",
+      "coordinates": [
+        40.44,
+        -3.7286
+      ],
+      "paths": [
+        "/rps_country/ES",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q92779096",
+      "name": "Wildspitz",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain summit in Switzerland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q92779096",
+      "coordinates": [
+        47.0845,
+        8.5775
+      ],
+      "paths": [
+        "/rps_country/CH",
+        "/rps_country_interest/CH/mountains",
+        "/rps_country_interest/CH/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q931881",
+      "name": "Olympic National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest on the Olympic Peninsula in Washington state, United States of America",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q931881",
+      "coordinates": [
+        47.81,
+        -123.067
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q936884",
+      "name": "Engelsberg Ironworks",
+      "countries": [
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "industrial_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ironworks in Fagersta Municipality, Sweden",
+        "unescoYear": 1993
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q936884",
+      "coordinates": [
+        59.9692,
+        16.0103
+      ],
+      "paths": [
+        "/rps_country_interest/SE/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q683110",
+      "name": "Head-Smashed-In Buffalo Jump",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "caves",
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "buffalo jump located at the foothills of the Rocky Mountains in Canada",
+        "unescoYear": 1981
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q683110",
+      "coordinates": [
+        49.7494,
+        -113.625
+      ],
+      "paths": [
+        "/rps_country_interest/CA/caves",
+        "/rps_interest/caves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1009360",
+      "name": "Bundjalung National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1009360",
+      "coordinates": [
+        -29.3317,
+        153.3344
+      ],
+      "paths": [
+        "/rps_country_interest/AU/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q10345031",
+      "name": "Pedra Branca State Park",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "nature reserve in Brazil"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q10345031",
+      "coordinates": [
+        -22.9507,
+        -43.4858
+      ],
+      "paths": [
+        "/rps_country/BR",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q106959880",
+      "name": "Lesmurdie Falls National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q106959880",
+      "coordinates": [
+        -31.9954,
+        116.031
+      ],
+      "paths": [
+        "/rps_country_interest/AU/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q107675480",
+      "name": "Paseo del Prado and Buen Retiro, a landscape of Arts and Sciences",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cultural_landscape",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cultural landscape World Heritage Site, in Madrid (Spain)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q107675480",
+      "coordinates": [
+        40.4141,
+        -3.6865
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q109576",
+      "name": "Aegadian Islands",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Odyssey"
+      ],
+      "facts": {
+        "shortDescription": "island group close to Sicily, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q109576",
+      "coordinates": [
+        37.9667,
+        12.2
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    }
+  ]
+}

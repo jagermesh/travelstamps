@@ -1,0 +1,459 @@
+[
+  {
+    "id": "wd:Q675633",
+    "rps": {"score": 9.5, "confidence": 3},
+    "rps_country": {"NA": {"score": 9.8, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 9.6, "confidence": 3}},
+    "rps_country_interest": {"NA": {"nationalParks": {"score": 9.9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1026057",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AZ": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AZ": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Insufficient knowledge of distinctive experiences within the town itself."}]
+  },
+  {
+    "id": "wd:Q943873",
+    "rps": {"score": 6.7, "confidence": 3},
+    "rps_country": {"ES": {"score": 7.1, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.4, "confidence": 3}},
+    "rps_country_interest": {"ES": {"landmarks": {"score": 7.8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q5167474",
+    "rps": {"score": 4.3, "confidence": 2},
+    "rps_country": {"US": {"score": 4.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.5, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q4570262",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"CN": {"score": 5.8, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.1, "confidence": 2},
+      "unesco": {"score": 5.7, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "CN": {
+        "landmarks": {"score": 6.1, "confidence": 2},
+        "unesco": {"score": 6.4, "confidence": 2}
+      }
+    },
+    "issues": [{"path": "", "kind": "series", "note": "Casa Garden is an individual component of the Historic Centre of Macao."}]
+  },
+  {
+    "id": "wd:Q224124",
+    "rps": {"score": 9.1, "confidence": 3},
+    "rps_country": {"NL": {"score": 9.6, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.1, "confidence": 3},
+      "museums": {"score": 9.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "NL": {
+        "landmarks": {"score": 8, "confidence": 3},
+        "museums": {"score": 9.8, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q107407019",
+    "rps": {"score": 4.9, "confidence": 1},
+    "rps_country": {"SY": {"score": 5.9, "confidence": 1}},
+    "rps_interest": {
+      "historicSites": {"score": 6.1, "confidence": 1},
+      "unesco": {"score": null, "confidence": 0}
+    },
+    "rps_country_interest": {
+      "SY": {
+        "historicSites": {"score": 6.4, "confidence": 1},
+        "unesco": {"score": null, "confidence": 0}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "access", "note": "Lawful visitor access and the condition of the surviving archaeological structures are uncertain."},
+      {"path": "/rps_interest/unesco", "kind": "evidence", "note": "Exact inscribed component membership and contribution to outstanding universal value are unconfirmed."},
+      {"path": "/rps_country_interest/SY/unesco", "kind": "evidence", "note": "Exact inscribed component membership and contribution to outstanding universal value are unconfirmed."}
+    ]
+  },
+  {
+    "id": "wd:Q109323615",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"TR": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"TR": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Specific protected landscapes, habitats and established visitor routes are insufficiently known."}]
+  },
+  {
+    "id": "wd:Q28035369",
+    "rps": {"score": 4.6, "confidence": 2},
+    "rps_country": {"US": {"score": 4.9, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.5, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q324293",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"CN": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 7.9, "confidence": 3}},
+    "rps_country_interest": {"CN": {"regionalCities": {"score": 8.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q212030",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Distinctive natural features and lawful visitor opportunities are insufficiently known."}]
+  },
+  {
+    "id": "wd:Q772890",
+    "rps": {"score": 7.2, "confidence": 3},
+    "rps_country": {"IT": {"score": 7.1, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.9, "confidence": 2},
+      "museums": {"score": 8.2, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "IT": {
+        "landmarks": {"score": 6.9, "confidence": 2},
+        "museums": {"score": 8, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q384739",
+    "rps": {"score": 8.5, "confidence": 3},
+    "rps_country": {"AU": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.9, "confidence": 3}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1968863",
+    "rps": {"score": 5.2, "confidence": 1},
+    "rps_country": {"GT": {"score": 6.2, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 6.8, "confidence": 1}},
+    "rps_country_interest": {"GT": {"nationalParks": {"score": 7.5, "confidence": 1}}},
+    "issues": [{"path": "", "kind": "access", "note": "Visitor routes into the protected wetlands and the reliability of lawful wildlife observation are uncertain."}]
+  },
+  {
+    "id": "wd:Q829012",
+    "rps": {"score": 7.2, "confidence": 3},
+    "rps_country": {"AR": {"score": 7.8, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 7.9, "confidence": 3}},
+    "rps_country_interest": {"AR": {"nationalParks": {"score": 8.1, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1329563",
+    "rps": {"score": 6.2, "confidence": 2},
+    "rps_country": {"PL": {"score": 7.1, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.5, "confidence": 2},
+      "museums": {"score": 7.1, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "PL": {
+        "landmarks": {"score": 6.2, "confidence": 2},
+        "museums": {"score": 7.9, "confidence": 2}
+      }
+    },
+    "issues": [{"path": "", "kind": "evidence", "note": "Judgment concerns the main museum building and its collections on site."}]
+  },
+  {
+    "id": "wd:Q3108325",
+    "rps": {"score": 4.9, "confidence": 1},
+    "rps_country": {"US": {"score": 5.2, "confidence": 1}},
+    "rps_interest": {"natureReserves": {"score": 6.3, "confidence": 1}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 6.1, "confidence": 1}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Knowledge of specific wilderness trail conditions and observable habitat features is limited."}]
+  },
+  {
+    "id": "wd:Q1881045",
+    "rps": {"score": 5.6, "confidence": 2},
+    "rps_country": {"NL": {"score": 6.8, "confidence": 2}},
+    "rps_interest": {
+      "historicSites": {"score": 6.7, "confidence": 2},
+      "unesco": {"score": 6.4, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "NL": {
+        "historicSites": {"score": 7.7, "confidence": 2},
+        "unesco": {"score": 7.3, "confidence": 2}
+      }
+    },
+    "issues": [{"path": "", "kind": "series", "note": "The village forms part of the Frederiksoord-Wilhelminaoord component of the Colonies of Benevolence serial property."}]
+  },
+  {
+    "id": "wd:Q2119630",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"US": {"score": 5.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3895677",
+    "rps": {"score": 7.7, "confidence": 3},
+    "rps_country": {"IT": {"score": 7.9, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8.5, "confidence": 3}},
+    "rps_country_interest": {"IT": {"stateAndRegionalParks": {"score": 8.8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1421234",
+    "rps": {"score": 7.1, "confidence": 2},
+    "rps_country": {"FR": {"score": 7.4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8, "confidence": 2}},
+    "rps_country_interest": {"FR": {"stateAndRegionalParks": {"score": 8.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q591598",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"NG": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"NG": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "The description identifies a local government area, while the intended visitor experience appears to concern the city."},
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of distinctive urban cultural experiences and attractions."}
+    ]
+  },
+  {
+    "id": "wd:Q14874569",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Insufficient knowledge of specific landscapes, recreational features and established park access."}]
+  },
+  {
+    "id": "wd:Q6529014",
+    "rps": {"score": 4.7, "confidence": 2},
+    "rps_country": {"US": {"score": 5.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q139743331",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Specific protected features and permitted visitor experiences within this reserve are unknown."}]
+  },
+  {
+    "id": "wd:Q2654892",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"SN": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {
+      "beaches": {"score": 6.4, "confidence": 2},
+      "landmarks": {"score": 3.4, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "SN": {
+        "beaches": {"score": 8, "confidence": 2},
+        "landmarks": {"score": 4.5, "confidence": 2}
+      }
+    },
+    "issues": [{"path": "", "kind": "group", "note": "Saly is a resort commune encompassing multiple beach areas and lacks a clearly identified individual landmark."}]
+  },
+  {
+    "id": "wd:Q679218",
+    "rps": {"score": 8.5, "confidence": 3},
+    "rps_country": {"UZ": {"score": 9.1, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.9, "confidence": 3}},
+    "rps_country_interest": {"UZ": {"landmarks": {"score": 9.3, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q204931",
+    "rps": {"score": 7.9, "confidence": 3},
+    "rps_country": {"RO": {"score": 8.8, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.5, "confidence": 3}},
+    "rps_country_interest": {"RO": {"nationalParks": {"score": 9.3, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q129610",
+    "rps": {"score": 8, "confidence": 3},
+    "rps_country": {"IE": {"score": 9, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 8.7, "confidence": 3}},
+    "rps_country_interest": {"IE": {"regionalCities": {"score": 9.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q6385748",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"US": {"score": 5.9, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.4, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.5, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "geography", "note": "The assessment concerns the state park on Kelleys Island."}]
+  },
+  {
+    "id": "wd:Q2125208",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"US": {"score": 6, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 7.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 7.2, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "access", "note": "Marsh habitats are protected, and public observation is concentrated along designated trails and viewpoints."}]
+  },
+  {
+    "id": "wd:Q1756401",
+    "rps": {"score": 8.9, "confidence": 3},
+    "rps_country": {"CA": {"score": 9.2, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 9.3, "confidence": 3}},
+    "rps_country_interest": {"CA": {"nationalParks": {"score": 9.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q2042776",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"US": {"score": 5.3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.9, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q583184",
+    "rps": {"score": 6.3, "confidence": 2},
+    "rps_country": {"MG": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 7.2, "confidence": 2}},
+    "rps_country_interest": {"MG": {"regionalCities": {"score": 8.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3395174",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"KN": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"KN": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Settlement scale, distinctive cultural features and independent visitor appeal are insufficiently known."}]
+  },
+  {
+    "id": "wd:Q1381439",
+    "rps": {"score": 6.4, "confidence": 2},
+    "rps_country": {"ZA": {"score": 6.8, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 8.2, "confidence": 2}},
+    "rps_country_interest": {"ZA": {"natureReserves": {"score": 8.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1635602",
+    "rps": {"score": 8.6, "confidence": 3},
+    "rps_country": {"TH": {"score": 9, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.8, "confidence": 3}},
+    "rps_country_interest": {"TH": {"nationalParks": {"score": 9.3, "confidence": 3}}},
+    "issues": [{"path": "", "kind": "access", "note": "Marine conditions and seasonal conservation closures govern access to the islands and snorkeling areas."}]
+  },
+  {
+    "id": "wd:Q9186871",
+    "rps": {"score": 6.3, "confidence": 2},
+    "rps_country": {"PL": {"score": 7.3, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.8, "confidence": 2},
+      "unesco": {"score": 7.4, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "PL": {
+        "landmarks": {"score": 7.5, "confidence": 2},
+        "unesco": {"score": 8, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "series", "note": "Individual component of the Wooden Tserkvas of the Carpathian Region in Poland and Ukraine."},
+      {"path": "", "kind": "evidence", "note": "The Gothic description is questionable for this Eastern Christian wooden tserkva."}
+    ]
+  },
+  {
+    "id": "wd:Q6684007",
+    "rps": {"score": 7.1, "confidence": 3},
+    "rps_country": {"US": {"score": 7.4, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q14874613",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"CA": {"score": 6.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.7, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 7.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1970547",
+    "rps": {"score": 6.8, "confidence": 2},
+    "rps_country": {"IT": {"score": 6.9, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.5, "confidence": 2}},
+    "rps_country_interest": {"IT": {"stateAndRegionalParks": {"score": 7.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q29106953",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Distinctive river features, navigable routes and practical visitor access are insufficiently known."}]
+  },
+  {
+    "id": "wd:Q33518",
+    "rps": {"score": 5.3, "confidence": 2},
+    "rps_country": {"US": {"score": 5.8, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"regionalCities": {"score": 6.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q349979",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CN": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CN": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Distinctive visitor attractions and the experience of its regional urban culture are insufficiently known."}]
+  },
+  {
+    "id": "wd:Q38968",
+    "rps": {"score": 6.8, "confidence": 2},
+    "rps_country": {"CN": {"score": 7.3, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 7.8, "confidence": 2}},
+    "rps_country_interest": {"CN": {"regionalCities": {"score": 8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3364685",
+    "rps": {"score": 8.2, "confidence": 3},
+    "rps_country": {"CA": {"score": 8.6, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 9.3, "confidence": 3}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 9.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q6063148",
+    "rps": {"score": 7.2, "confidence": 2},
+    "rps_country": {"ES": {"score": 7.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8, "confidence": 2}},
+    "rps_country_interest": {"ES": {"stateAndRegionalParks": {"score": 8.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2121329",
+    "rps": {"score": 6.8, "confidence": 3},
+    "rps_country": {"GB": {"score": 7, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 7.5, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "GB": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 7.6, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "The film listing does not establish specific scenes, their narrative importance or recognizable surviving settings."},
+      {"path": "/rps_country_interest/GB/filmLocations", "kind": "evidence", "note": "Filmed areas, scene significance and visitor access to those areas are insufficiently established."}
+    ]
+  },
+  {
+    "id": "wd:Q3364701",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"CA": {"score": 5.3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.8, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 5.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q387656",
+    "rps": {"score": 8, "confidence": 3},
+    "rps_country": {"US": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {"natureReserves": {"score": 1, "confidence": 3}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 1, "confidence": 3}}},
+    "issues": [{"path": "", "kind": "group", "note": "This national monument preserves a historic Spanish colonial masonry fort and offers minimal dedicated nature reserve experience."}]
+  }
+]

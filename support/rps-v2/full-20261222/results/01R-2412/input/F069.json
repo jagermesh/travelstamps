@@ -1,0 +1,323 @@
+{
+  "packet": "F069",
+  "places": [
+    {
+      "id": "wd:Q827735",
+      "name": "King Fahd Causeway",
+      "countries": [
+        {
+          "code": "BH",
+          "name": "Bahrain"
+        },
+        {
+          "code": "SA",
+          "name": "Saudi Arabia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "road bridge in Persian Gulf",
+        "openedYear": 1986,
+        "lengthMeters": 25000,
+        "namedAfter": "Fahd bin Abdulaziz Al Saud"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q827735",
+      "coordinates": [
+        26.1825,
+        50.3358
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BH"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q838587",
+      "name": "Lenin Peak",
+      "countries": [
+        {
+          "code": "KG",
+          "name": "Kyrgyzstan"
+        },
+        {
+          "code": "TJ",
+          "name": "Tajikistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain on the Kyrgyzstan–Tajikistan border",
+        "prominenceMeters": 2853,
+        "namedAfter": "Konstantin von Kaufman, Vladimir Lenin"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q838587",
+      "coordinates": [
+        39.3437,
+        72.8779
+      ],
+      "paths": [
+        "/rps_country_interest/KG/landmarks",
+        "/rps",
+        "/rps_country/KG"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q842089",
+      "name": "Nelson's Column",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "victory column in London",
+        "heightMeters": 51.7,
+        "architect": "William Railton"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q842089",
+      "coordinates": [
+        51.5078,
+        -0.1279
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q845529",
+      "name": "Marble Arch",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "triumphal arch in London",
+        "architect": "John Nash",
+        "namedAfter": "Carrara marble"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q845529",
+      "coordinates": [
+        51.5131,
+        -0.1589
+      ],
+      "paths": [
+        "/rps_country/GB",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q848912",
+      "name": "Leicester Square",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "square in London, United Kingdom",
+        "architect": "Robert Sidney, 2nd Earl of Leicester",
+        "namedAfter": "Leicester House"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q848912",
+      "coordinates": [
+        51.5103,
+        -0.1303
+      ],
+      "paths": [
+        "/rps_country/GB",
+        "/rps",
+        "/rps_country_interest/GB/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q890671",
+      "name": "Manzhouli",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "county-level city in Hulunbuir, Inner Mongolia, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q890671",
+      "coordinates": [
+        49.5881,
+        117.4525
+      ],
+      "paths": [
+        "/rps_country_interest/CN/regionalCities",
+        "/rps_country/CN"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q8047096",
+      "name": "Yakima Sportsman State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Washington State, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q8047096",
+      "coordinates": [
+        46.5908,
+        -120.458
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q667749",
+      "name": "Port St. Lucie",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in St. Lucie County, Florida, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q667749",
+      "coordinates": [
+        27.2758,
+        -80.355
+      ],
+      "paths": [
+        "/rps_country_interest/US/regionalCities",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q157134",
+      "name": "Makiivka",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Donetsk Raion, Donetsk Oblast of Ukraine"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q157134",
+      "coordinates": [
+        48.0556,
+        37.9611
+      ],
+      "paths": [
+        "/rps_country_interest/UA/regionalCities"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1011711",
+      "name": "Phōnsavan",
+      "countries": [
+        {
+          "code": "LA",
+          "name": "Laos"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Laos"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1011711",
+      "coordinates": [
+        19.45,
+        103.2
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/LA",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/LA/regionalCities"
+      ],
+      "checks": []
+    }
+  ]
+}

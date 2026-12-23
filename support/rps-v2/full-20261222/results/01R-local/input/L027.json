@@ -1,0 +1,525 @@
+{
+  "packet": "L027",
+  "places": [
+    {
+      "id": "wd:Q2255375",
+      "name": "Musée Pasteur",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        48.8403,
+        2.3114
+      ],
+      "facts": {
+        "shortDescription": "museum in France",
+        "inceptionYear": 1935,
+        "openedYear": 1935,
+        "namedAfter": "Louis Pasteur"
+      },
+      "paths": [
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2347510",
+      "name": "Wollumbin National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -28.3897,
+        153.2686
+      ],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "inceptionYear": 1967,
+        "areaSquareKm": 4117.0,
+        "elevationMeters": 964.0,
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country/AU",
+        "/rps_country_interest/AU/nationalParks",
+        "/rps",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q2456076",
+      "name": "Chorazin",
+      "countries": [
+        "IL"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        32.9114,
+        35.5639
+      ],
+      "facts": {
+        "shortDescription": "human settlement in Israel"
+      },
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/IL/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q2502803",
+      "name": "Mikhail Bulgakov Museum",
+      "countries": [
+        "UA"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        50.4608,
+        30.5147
+      ],
+      "facts": {
+        "shortDescription": "museum in Kyiv, Ukraine",
+        "inceptionYear": 1991,
+        "openedYear": 1991,
+        "namedAfter": "Mikhail Bulgakov"
+      },
+      "paths": [
+        "/rps_country/UA",
+        "/rps_interest/museums",
+        "/rps_country_interest/UA/museums"
+      ]
+    },
+    {
+      "id": "wd:Q25340864",
+      "name": "Mae Wang National Park",
+      "countries": [
+        "TH"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        18.5269,
+        98.7189
+      ],
+      "facts": {
+        "shortDescription": "national park in Thailand",
+        "inceptionYear": 2009
+      },
+      "paths": [
+        "/rps_country/TH",
+        "/rps",
+        "/rps_country_interest/TH/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q26799668",
+      "name": "National Park Brijuni",
+      "countries": [
+        "HR"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        44.9167,
+        13.7667
+      ],
+      "facts": {
+        "shortDescription": "national park",
+        "areaSquareKm": 33.9
+      },
+      "paths": [
+        "/rps_country_interest/HR/nationalParks",
+        "/rps_country/HR"
+      ]
+    },
+    {
+      "id": "wd:Q26837",
+      "name": "Sorong",
+      "countries": [
+        "ID"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -0.8796,
+        131.261
+      ],
+      "facts": {
+        "shortDescription": "city in Southwest Papua Province, Indonesia",
+        "inceptionYear": 2000,
+        "areaSquareKm": 1105.0,
+        "elevationMeters": 7.0
+      },
+      "paths": [
+        "/rps_country_interest/ID/regionalCities",
+        "/rps_country/ID",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q271152",
+      "name": "Pietra Ligure",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        44.1487,
+        8.2828
+      ],
+      "facts": {
+        "shortDescription": "Italian comune",
+        "areaSquareKm": 9.88,
+        "elevationMeters": 3.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q289427",
+      "name": "Mausoleum of Theodoric",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        44.425,
+        12.2092
+      ],
+      "facts": {
+        "shortDescription": "mausoleum",
+        "namedAfter": "Theodoric the Great",
+        "architecturalStyle": "Pre-Romanesque architecture"
+      },
+      "paths": [
+        "/rps_country/IT",
+        "/rps_country_interest/IT/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q3178547",
+      "name": "Legoland Deutschland",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        48.4244,
+        10.2997
+      ],
+      "facts": {
+        "shortDescription": "Lego theme park",
+        "inceptionYear": 2002,
+        "openedYear": 2002,
+        "managedBy": "Merlin Entertainments"
+      },
+      "paths": [
+        "/rps_country_interest/DE/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q320704",
+      "name": "Benin City",
+      "countries": [
+        "NG"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        6.3176,
+        5.6145
+      ],
+      "facts": {
+        "shortDescription": "capital city of Edo State, Nigeria",
+        "inceptionYear": 1899,
+        "areaSquareKm": 1204.0,
+        "elevationMeters": 80.0
+      },
+      "paths": [
+        "/rps_country/NG",
+        "/rps_country_interest/NG/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q3215332",
+      "name": "Lake Engolasters",
+      "countries": [
+        "AD"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        42.5197,
+        1.5686
+      ],
+      "facts": {
+        "shortDescription": "lake in Andorra",
+        "areaSquareKm": 0.07,
+        "elevationMeters": 1616.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/lakes",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q330564",
+      "name": "La Madeleine",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "coordinates": [
+        48.87,
+        2.3244
+      ],
+      "facts": {
+        "shortDescription": "Roman Catholic church in the 8th arrondissement of Paris",
+        "inceptionYear": 1845,
+        "namedAfter": "Mary Magdalene",
+        "architecturalStyle": "Neoclassical architecture"
+      },
+      "paths": [
+        "/rps_country/FR",
+        "/rps_country_interest/FR/landmarks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3414570",
+      "name": "Quinta de San Pedro Alejandrino",
+      "countries": [
+        "CO"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        11.2281,
+        -74.1792
+      ],
+      "facts": {
+        "shortDescription": "national monument of Colombia"
+      },
+      "paths": [
+        "/rps_country_interest/CO/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q37790",
+      "name": "Tully Falls",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -17.7831,
+        145.5664
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Queensland, Australia",
+        "elevationMeters": 698.0,
+        "heightMeters": 210
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/AU/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q390804",
+      "name": "Lake Agassiz",
+      "countries": [
+        "CA",
+        "US"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        51.0,
+        -98.0
+      ],
+      "facts": {
+        "shortDescription": "glacial lake in North America",
+        "areaSquareKm": 440000.0
+      },
+      "paths": [
+        "/rps_interest/lakes",
+        "/rps_country_interest/CA/lakes",
+        "/rps_country_interest/US/lakes",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q401700",
+      "name": "Sardar Vallabhbhai Patel International Airport",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        23.0772,
+        72.6347
+      ],
+      "facts": {
+        "shortDescription": "airport in Ahmedabad, India",
+        "elevationMeters": 58.0,
+        "managedBy": "Airports Authority of India",
+        "namedAfter": "Sardar Vallabhbhai Patel"
+      },
+      "paths": [
+        "/rps_country/IN",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q42074",
+      "name": "Gunsan",
+      "countries": [
+        "KR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        35.9786,
+        126.7114
+      ],
+      "facts": {
+        "shortDescription": "city in South Korea",
+        "areaSquareKm": 37772.0
+      },
+      "paths": [
+        "/rps_country_interest/KR/regionalCities",
+        "/rps_country/KR",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q4273083",
+      "name": "Kualanamu International Airport",
+      "countries": [
+        "ID"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        3.6417,
+        98.878
+      ],
+      "facts": {
+        "shortDescription": "airport in Indonesia",
+        "inceptionYear": 2013,
+        "elevationMeters": 4.0,
+        "openedYear": 2013,
+        "managedBy": "InJourney Airports"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/ID"
+      ]
+    },
+    {
+      "id": "wd:Q4785133",
+      "name": "Arcadia Beach State Recreation Site",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        45.8465,
+        -123.9624
+      ],
+      "facts": {
+        "shortDescription": "state park in Oregon, USA",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "packet": "L052",
+  "places": [
+    {
+      "id": "wd:Q1130900",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и австралийский контекст согласованы, площадь позволяет сравнивать масштаб территории."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Не описаны природные особенности, определяющие привлекательность парка как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Площадь и год создания национального парка дают конкретные основания для профильного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1149264",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Российский зоопарк характеризуется годом основания и площадью, позволяющими сравнивать его с другими достопримечательностями."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1169",
+      "findings": [
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Принадлежность к Великим озёрам, площадь и высота дают конкретные характеристики для сравнения озёр."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Географический масштаб озера установлен, но отсутствуют характеристики конкретных природных особенностей, определяющих самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1191845",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Японский тематический парк характеризуется воссозданными нидерландскими зданиями, что определяет его архитектурную тематику."
+        },
+        {
+          "path": "/rps_country/JP",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Расположение в Японии и конкретная архитектурная тематика обосновывают сравнение парка как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1192174",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Указаны страна, развлекательный профиль и год открытия, отсутствуют сведения о характерных аттракционах или тематике парка."
+        },
+        {
+          "path": "/rps_country/JP",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Не раскрыты особенности парка развлечений, определяющие его привлекательность как самостоятельной цели поездки по Японии."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип парка согласован, однако конкретные тематические особенности и характеристики аттракционов отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q124393371",
+      "findings": [
+        {
+          "path": "/rps_country/ER",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Объект всемирного наследия в Эритрее имеет определённую площадь и год включения, позволяющие сравнивать культурно-исторические цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q13689",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Американский городской парк имеет установленный городской контекст, год основания и площадь для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Отсутствует описание характерных исторических, архитектурных или природных особенностей парка как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1370924",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна указана в каталоге, сочетание зоопарка и ботанического сада конкретизирует профиль достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1422878",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь характеризует масштаб парка, однако отсутствуют сведения о его характерных ландшафтах и природных особенностях."
+        },
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Австралийский национальный парк имеет конкретную площадь, позволяющую сравнивать масштаб охраняемых территорий."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Австралийский контекст установлен, но отсутствует описание природных особенностей парка как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1425838",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Транспортная функция аэропорта установлена, возникает риск подмены самостоятельной цели поездки использованием транспортного узла."
+        },
+        {
+          "path": "/rps_country_interest/US/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Американский коммерческий аэропорт характеризуется обслуживаемым городом и годом открытия, пригодными для профильного сравнения."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Обслуживание американского города аэропортом создаёт риск подмены характеристик самостоятельной цели поездки характеристиками транспортного узла."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14379",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Трансграничное озеро имеет конкретную площадь для сравнения масштаба природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q144786",
+      "findings": [
+        {
+          "path": "/rps_interest/skiResorts",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Описание относится к городу и городской гмине, возникает риск переноса характеристик населённого пункта на горнолыжный курорт."
+        },
+        {
+          "path": "/rps_country_interest/PL/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Каталожный подтип обозначает горнолыжный курорт, описание охватывает польский город и гмину, создавая неопределённость масштаба достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1471930",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Озеро в лондонском Гайд-парке имеет конкретный городской контекст и площадь для сравнения достопримечательностей Великобритании."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q153592",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SA/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Международный аэропорт Саудовской Аравии характеризуется обслуживаемым городом и годом открытия для профильного сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание устанавливает транспортную функцию аэропорта, создавая риск подмены самостоятельной цели поездки транспортным назначением объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q155921",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Историческая роль в дешифровании во время Второй мировой войны и музейный профиль конкретизируют значение достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15965866",
+      "findings": [
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Провинциальный парк характеризуется расположением и площадью, однако конкретные природные особенности для самостоятельной поездки отсутствуют."
+        },
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Каталожная страна и тип провинциального парка согласованы с описанием, площадь даёт основание сравнивать региональные парки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1643261",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и площадь национального парка известны, отсутствуют конкретные природные особенности, определяющие его привлекательность для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1754233",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Описание конкретизирует достопримечательность как общественный некоммерческий аквариум, год основания позволяет сравнивать историю подобных учреждений."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q176872",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и австралийский контекст национального парка согласованы, площадь позволяет сравнивать масштаб территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1786400",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Особняк Позолоченного века и год основания дают конкретные исторические характеристики для сравнения достопримечательностей."
+        }
+      ]
+    }
+  ]
+}

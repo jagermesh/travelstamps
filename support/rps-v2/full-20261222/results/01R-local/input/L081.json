@@ -1,0 +1,506 @@
+{
+  "packet": "L081",
+  "places": [
+    {
+      "id": "wd:Q1114231",
+      "name": "Fontana della Barcaccia",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        41.9058,
+        12.4822
+      ],
+      "facts": {
+        "shortDescription": "Fountain in Rome",
+        "inceptionYear": 1629,
+        "architect": "Pietro Bernini"
+      },
+      "paths": [
+        "/rps_country/IT"
+      ]
+    },
+    {
+      "id": "wd:Q1122595",
+      "name": "Field Museum of Natural History",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        41.8663,
+        -87.617
+      ],
+      "facts": {
+        "shortDescription": "natural history museum in Chicago, Illinois, United States",
+        "inceptionYear": 1893,
+        "architecturalStyle": "Greek Revival architecture"
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1123019",
+      "name": "Temple of Olympian Zeus",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "coordinates": [
+        37.9694,
+        23.7331
+      ],
+      "facts": {
+        "shortDescription": "ancient Greek temple in Athens",
+        "namedAfter": "Zeus",
+        "heightMeters": 17.0,
+        "architecturalStyle": "ancient Greek architecture, Corinthian order"
+      },
+      "paths": [
+        "/rps_country_interest/GR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1132510",
+      "name": "Lake Pontchartrain Causeway",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        30.1997,
+        -90.1228
+      ],
+      "facts": {
+        "shortDescription": "set of two parallel bridges over Lake Pontchartrain in southern Louisiana, United States",
+        "inceptionYear": 1956,
+        "openedYear": 1969,
+        "namedAfter": "Lake Pontchartrain",
+        "lengthMeters": 38442
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q1135017",
+      "name": "Mount Ciremai National Park",
+      "countries": [
+        "ID"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -6.9072,
+        108.4158
+      ],
+      "facts": {
+        "shortDescription": "national park",
+        "inceptionYear": 2004,
+        "areaSquareKm": 155.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1137401",
+      "name": "Shenandoah National Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        38.5333,
+        -78.35
+      ],
+      "facts": {
+        "shortDescription": "195,000 acres in Virginia (US) maintained by the National Park Service",
+        "inceptionYear": 1935,
+        "areaSquareKm": 805.4,
+        "managedBy": "National Park Service",
+        "highestPoint": "Hawksbill Mountain"
+      },
+      "paths": [
+        "/rps_country_interest/US/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1138408",
+      "name": "Sochi International Airport",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        43.45,
+        39.9567
+      ],
+      "facts": {
+        "shortDescription": "international airport located in the Adler District of the resort city of Sochi, on the coast of the Black Sea in the federal subject of Krasnodar Krai, Russia",
+        "inceptionYear": 1941,
+        "elevationMeters": 27.1,
+        "openedYear": 1945,
+        "managedBy": "Basel.Aero",
+        "namedAfter": "Vitaly Sevastyanov"
+      },
+      "paths": [
+        "/rps_country/RU",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1138519",
+      "name": "Sword Beach",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        49.3064,
+        -0.3211
+      ],
+      "facts": {
+        "shortDescription": "landing area during Operation Overlord"
+      },
+      "paths": [
+        "/rps_country_interest/FR/beaches"
+      ]
+    },
+    {
+      "id": "wd:Q1144740",
+      "name": "Hong Kong Space Museum",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        22.2944,
+        114.172
+      ],
+      "facts": {
+        "shortDescription": "aerospace museum in Kowloon, Hong Kong",
+        "inceptionYear": 1980,
+        "openedYear": 1980
+      },
+      "paths": [
+        "/rps_country_interest/CN/museums",
+        "/rps_interest/museums"
+      ]
+    },
+    {
+      "id": "wd:Q1156688",
+      "name": "Unzen-Amakusa National Park",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        32.75,
+        130.267
+      ],
+      "facts": {
+        "shortDescription": "national park of Japan",
+        "inceptionYear": 1934,
+        "areaSquareKm": 282.8,
+        "highestPoint": "Mount Unzen"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1187903",
+      "name": "Mount Halimun Salak National Park",
+      "countries": [
+        "ID"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -6.8,
+        106.4833
+      ],
+      "facts": {
+        "shortDescription": "national park in Java, Indonesia",
+        "inceptionYear": 1992,
+        "areaSquareKm": 400.0
+      },
+      "paths": [
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1191515",
+      "name": "Hong Kong–Zhuhai–Macau Bridge",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        22.2824,
+        113.775
+      ],
+      "facts": {
+        "shortDescription": "fixed link consisting of tunnel and multiple bridges",
+        "openedYear": 2018,
+        "heightMeters": 42.0,
+        "lengthMeters": 55000
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1200389",
+      "name": "Novoslobodskaya",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        55.7795,
+        37.6012
+      ],
+      "facts": {
+        "shortDescription": "Moscow Metro station",
+        "inceptionYear": 1952,
+        "openedYear": 1952,
+        "architect": "Alexey Dushkin, Alexander Strelkov"
+      },
+      "paths": [
+        "/rps_country/RU"
+      ]
+    },
+    {
+      "id": "wd:Q1202341",
+      "name": "Tokyo DisneySea",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        35.6267,
+        139.8881
+      ],
+      "facts": {
+        "shortDescription": "theme park in Japan, owned by The Oriental Land Company",
+        "inceptionYear": 2001,
+        "areaSquareKm": 0.49,
+        "openedYear": 2001,
+        "managedBy": "The Oriental Land Company"
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q12061001",
+      "name": "Killarney Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        46.0833,
+        -81.3333
+      ],
+      "facts": {
+        "shortDescription": "provincial park in Ontario",
+        "inceptionYear": 1964,
+        "areaSquareKm": 493.2,
+        "managedBy": "Ontario Parks"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1209404",
+      "name": "Hpa-An",
+      "countries": [
+        "MM"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        16.8906,
+        97.6333
+      ],
+      "facts": {
+        "shortDescription": "city in Kayin State, Myanmar",
+        "elevationMeters": 18.0
+      },
+      "paths": [
+        "/rps_country/MM"
+      ]
+    },
+    {
+      "id": "wd:Q1236032",
+      "name": "Condé Museum",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        49.1939,
+        2.4853
+      ],
+      "facts": {
+        "shortDescription": "museum in France in the Château de Chantilly",
+        "inceptionYear": 1898,
+        "architect": "Jean Bullant, Honoré Daumet"
+      },
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q12375138",
+      "name": "Skien",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        59.2096,
+        9.609
+      ],
+      "facts": {
+        "shortDescription": "town/city in Skien Municipality, Norway",
+        "areaSquareKm": 26.7
+      },
+      "paths": [
+        "/rps_country_interest/NO/regionalCities",
+        "/rps_country/NO"
+      ]
+    },
+    {
+      "id": "wd:Q12497714",
+      "name": "Medewi",
+      "countries": [
+        "ID"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        -8.403,
+        114.8145
+      ],
+      "facts": {
+        "shortDescription": "village in Jembrana Regency, Bali, Indonesia",
+        "elevationMeters": 202.0
+      },
+      "paths": [
+        "/rps_country_interest/ID/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q125673",
+      "name": "Verrazzano-Narrows Bridge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        40.6064,
+        -74.0456
+      ],
+      "facts": {
+        "shortDescription": "bridge in New York City",
+        "inceptionYear": 1964,
+        "openedYear": 1964,
+        "namedAfter": "Giovanni da Verrazzano",
+        "heightMeters": 211,
+        "lengthMeters": 4176
+      },
+      "paths": [
+        "/rps"
+      ]
+    }
+  ]
+}

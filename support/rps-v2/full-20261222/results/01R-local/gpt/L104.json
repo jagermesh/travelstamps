@@ -1,0 +1,237 @@
+{
+  "packet": "L104",
+  "places": [
+    {
+      "id": "wd:Q1466711",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны биосферный резерват и его площадь. Не описаны природные особенности, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14684302",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна и тип парка согласованы. Отсутствуют характеристики территории, ландшафтов или природного центра."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание подтверждает парковый профиль, но не содержит характеристик для сравнения региональных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1468683",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка подтверждён, известен год основания. Отсутствуют сведения о площади и природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1469728",
+      "findings": [
+        {
+          "path": "/rps_country/VE",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Карточка классифицирует объект как озеро, описание характеризует бессточный бассейн. Принадлежность количественных характеристик непосредственно озеру требует уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14705277",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Рекреационный профиль и страна согласованы. Конкретные особенности территории, значимые для самостоятельной поездки, отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14710921",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание подтверждает национальную рекреационную территорию в США. Для сравнения с природными резерватами требуется уточнение её природоохранного профиля."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1515717",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EE/lakes",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера и принадлежность Эстонии согласованы. Площадь и абсолютная высота дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q152872",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна соответствует оси. Вулканическое происхождение островного объекта и его абсолютная высота характеризуют природную достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1546319",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EG/museums",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Музейный профиль и страна согласованы. Даты основания и открытия позволяют сравнивать историю музейных учреждений."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1549127",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка подтверждён описанием. Площадь предоставляет конкретный параметр сравнения парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1551511",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RU/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Описание подтверждает природный резерват в России. Площадь и год основания позволяют сравнивать масштаб и историю резерватов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q156675",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["kind", "facts.shortDescription", "facts.architecturalStyle", "facts.architect", "facts.inceptionYear"],
+          "reason": "Архитектурные стили, авторство и дата основания характеризуют церковь как самостоятельный архитектурный объект для сравнения."
+        },
+        {
+          "path": "/rps_country/DE",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.architecturalStyle", "facts.architect", "facts.inceptionYear"],
+          "reason": "Принадлежность Германии подтверждена описанием. Архитектурные стили, авторство и дата основания дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1573013",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и профиль природной достопримечательности согласованы. Сочетание пещеры и сенота характеризует геоморфологический тип объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1605186",
+      "findings": [
+        {
+          "path": "/rps_country/IS",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Описание подтверждает водопад в Исландии. Указанная высота даёт конкретную характеристику для сравнения самостоятельных природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1626072",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Подтип национального монумента и описание национального парка создают неоднозначность классификации объекта для сравнения по США."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1639106",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и площадь известны. Отсутствуют конкретные природные особенности, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16396",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.lengthMeters"],
+          "reason": "Подвесная конструкция, длина и высота моста дают конкретные основания для сравнения инженерных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1645349",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Известны тип парка, площадь и абсолютная высота. Не описаны характерные ландшафты или природные объекты самостоятельного интереса."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q166065",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NL/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание объединяет муниципалитет и город. Не уточнено, относится ли указанная площадь непосредственно к городу, рассматриваемому в сравнении."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q166221",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Страна и парковый профиль согласованы. Год основания и абсолютная высота не раскрывают природные особенности, значимые для самостоятельной поездки."
+        }
+      ]
+    }
+  ]
+}

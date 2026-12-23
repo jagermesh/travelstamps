@@ -1,0 +1,560 @@
+{
+  "packet": "L002",
+  "places": [
+    {
+      "id": "wd:Q1565641",
+      "name": "HMS Vanguard",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "coordinates": [
+        58.8571,
+        -3.1075
+      ],
+      "facts": {
+        "shortDescription": "1909 St. Vincent-class dreadnought battleship",
+        "managedBy": "Royal Navy"
+      },
+      "paths": [
+        "/rps_country/GB",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q49493915",
+      "name": "Glacier Bay National Preserve",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_preserve",
+      "coordinates": [
+        59.1312,
+        -138.351
+      ],
+      "facts": {
+        "shortDescription": "National preserve in Alaska, United States",
+        "namedAfter": "Glacier Bay"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q686392",
+      "name": "AHS Centaur",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "coordinates": [
+        -27.283,
+        153.987
+      ],
+      "facts": {
+        "shortDescription": "shipwreck in Queensland, Australia",
+        "managedBy": "Blue Funnel Line"
+      },
+      "paths": [
+        "/rps_country_interest/AU/diveSites",
+        "/rps_country_interest/AU/landmarks",
+        "/rps_country/AU",
+        "/rps_interest/diveSites",
+        "/rps",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1592370",
+      "name": "Heard Island and McDonald Islands Marine Reserve",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "coordinates": [
+        -53.104,
+        73.529
+      ],
+      "facts": {
+        "shortDescription": "marine reserve of Australia"
+      },
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/AU/natureReserves",
+        "/rps",
+        "/rps_country/AU"
+      ]
+    },
+    {
+      "id": "wd:Q8709",
+      "name": "London Stansted Airport",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        51.885,
+        0.235
+      ],
+      "facts": {
+        "shortDescription": "passenger airport at Stansted Mountfitchet, Essex, England",
+        "elevationMeters": 106.0,
+        "openedYear": 1942,
+        "managedBy": "Heathrow Airport Holdings",
+        "namedAfter": "London, Stansted Mountfitchet"
+      },
+      "paths": [
+        "/rps_country_interest/GB/airports",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q1414019",
+      "name": "Ekain cave",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        43.2367,
+        -2.2756
+      ],
+      "facts": {
+        "shortDescription": "Cave with cave paintings",
+        "areaSquareKm": 0.1459
+      },
+      "paths": [
+        "/rps_country/ES",
+        "/rps",
+        "/rps_country_interest/ES/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q233576",
+      "name": "Epidaurus",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        37.6333,
+        23.1601
+      ],
+      "facts": {
+        "shortDescription": "ancient city in Argolis, Greece"
+      },
+      "paths": [
+        "/rps_country_interest/GR/historicSites",
+        "/rps",
+        "/rps_interest/historicSites",
+        "/rps_country/GR"
+      ]
+    },
+    {
+      "id": "wd:Q14692644",
+      "name": "Hill Annex Mine State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        47.3358,
+        -93.2669
+      ],
+      "facts": {
+        "shortDescription": "state park in Itasca County, Minnesota, USA",
+        "inceptionYear": 1988
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q5296018",
+      "name": "Dongsha Atoll National Park",
+      "countries": [
+        "TW"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        20.7167,
+        116.7
+      ],
+      "facts": {
+        "shortDescription": "national park of Taiwan",
+        "inceptionYear": 2007,
+        "areaSquareKm": 3537.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/TW",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/TW/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q53890063",
+      "name": "Veliki slap",
+      "countries": [
+        "HR"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        44.9024,
+        15.6089
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Croatia",
+        "heightMeters": 78.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country/HR",
+        "/rps_country_interest/HR/landmarks",
+        "/rps_country_interest/HR/waterfalls",
+        "/rps_interest/waterfalls"
+      ]
+    },
+    {
+      "id": "wd:Q7427612",
+      "name": "Sauta Cave National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        34.614,
+        -86.1291
+      ],
+      "facts": {
+        "shortDescription": "Wildlife refuge in Alabama",
+        "elevationMeters": 208.5,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves",
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1043463",
+      "name": "Velika Polana",
+      "countries": [
+        "SI"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        46.5719,
+        16.3469
+      ],
+      "facts": {
+        "shortDescription": "town in Velika Polana municipality, Slovenia",
+        "elevationMeters": 165.0
+      },
+      "paths": [
+        "/rps_country_interest/SI/regionalCities",
+        "/rps_country/SI",
+        "/rps_interest/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q13190693",
+      "name": "San Rafael Falls",
+      "countries": [
+        "EC"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -0.1045,
+        -77.5813
+      ],
+      "facts": {
+        "shortDescription": "former waterfall on the Coca River in Ecuador",
+        "heightMeters": 150
+      },
+      "paths": [
+        "/rps_country_interest/EC/waterfalls",
+        "/rps_interest/waterfalls",
+        "/rps",
+        "/rps_country/EC",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/EC/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q747992",
+      "name": "Cosquer Cave",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        43.2028,
+        5.4492
+      ],
+      "facts": {
+        "shortDescription": "cave in France"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/FR",
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q16899337",
+      "name": "Rising Star Cave",
+      "countries": [
+        "ZA"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        -26.0204,
+        27.7092
+      ],
+      "facts": {
+        "shortDescription": "The Rising Star cave system (also known as Westminster or Empire cave) is located in the Malmani dolomites, in Bloubank River valley."
+      },
+      "paths": [
+        "/rps_country/ZA",
+        "/rps",
+        "/rps_country_interest/ZA/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1898465",
+      "name": "Marineland",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        43.615,
+        7.125
+      ],
+      "facts": {
+        "shortDescription": "oceanarium in Antibes, France",
+        "inceptionYear": 1970,
+        "openedYear": 1970
+      },
+      "paths": [
+        "/rps_country/FR",
+        "/rps",
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q194215",
+      "name": "Île Amsterdam",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        -37.8258,
+        77.5547
+      ],
+      "facts": {
+        "shortDescription": "islands in the southern Indian Ocean",
+        "areaSquareKm": 55.0,
+        "elevationMeters": 867.0,
+        "namedAfter": "Amsterdam"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q750485",
+      "name": "Astrebla Downs National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -24.2114,
+        140.5692
+      ],
+      "facts": {
+        "shortDescription": "national park in Australia",
+        "inceptionYear": 1996,
+        "areaSquareKm": 1760.0,
+        "elevationMeters": 106.0,
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country/AU",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/AU/nationalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q8031892",
+      "name": "Wonderland Amusement Park",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        40.233,
+        116.164
+      ],
+      "facts": {
+        "shortDescription": "Abandoned amusement park in Beijing"
+      },
+      "paths": [
+        "/rps_country_interest/CN/landmarks",
+        "/rps",
+        "/rps_country/CN",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q156011",
+      "name": "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe",
+      "countries": [
+        "AL",
+        "AT",
+        "BA",
+        "BE",
+        "BG",
+        "CH",
+        "CZ",
+        "DE",
+        "ES",
+        "FR",
+        "HR",
+        "IT",
+        "MK",
+        "PL",
+        "RO",
+        "SI",
+        "SK",
+        "UA"
+      ],
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        49.0,
+        15.0
+      ],
+      "facts": {
+        "shortDescription": "transnational UNESCO world heritage site",
+        "areaSquareKm": 981.2,
+        "unescoYear": 2007
+      },
+      "paths": [
+        "/rps_country_interest/BE/natureReserves",
+        "/rps_country_interest/DE/natureReserves",
+        "/rps_country/BE",
+        "/rps_country/RO",
+        "/rps_country_interest/RO/natureReserves",
+        "/rps_country_interest/BE/unesco",
+        "/rps_country_interest/RO/unesco",
+        "/rps_country_interest/PL/natureReserves",
+        "/rps_country/PL",
+        "/rps_country_interest/UA/natureReserves"
+      ]
+    }
+  ]
+}

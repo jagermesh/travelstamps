@@ -1,0 +1,306 @@
+{
+  "packet": "F133",
+  "places": [
+    {
+      "id": "wd:Q999047",
+      "name": "Jorge Newbery Airport",
+      "countries": [
+        {
+          "code": "AR",
+          "name": "Argentina"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Argentina",
+        "openedYear": 1947,
+        "namedAfter": "Jorge Newbery",
+        "managedBy": "Aeropuertos Argentina"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q999047",
+      "coordinates": [
+        -34.5589,
+        -58.4164
+      ],
+      "paths": [
+        "/rps_country/AR"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q111169387",
+      "name": "Banner Lakes at Summerset State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Warren County, Iowa"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q111169387",
+      "coordinates": [
+        41.4456,
+        -93.5569
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q56136",
+      "name": "San Bernardo",
+      "countries": [
+        {
+          "code": "CL",
+          "name": "Chile"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "commune in Chile"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q56136",
+      "coordinates": [
+        -33.6,
+        -70.7167
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q6475578",
+      "name": "Lake Darling State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in southeast Iowa near Brighton"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6475578",
+      "coordinates": [
+        41.1917,
+        -91.8958
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q184409",
+      "name": "Guarulhos",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "second largest municipality in the Brazilian state of São Paulo, part of the Greater São Paulo Metropolitan Area"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q184409",
+      "coordinates": [
+        -23.4667,
+        -46.5333
+      ],
+      "paths": [
+        "/rps_country_interest/BR/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7922361",
+      "name": "Verona Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park in Verona, New Jersey, United States",
+        "managedBy": "Essex County"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7922361",
+      "coordinates": [
+        40.8279,
+        -74.2453
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1015079",
+      "name": "Burghley House",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Da Vinci Code",
+        "Pride & Prejudice",
+        "Elizabeth: The Golden Age"
+      ],
+      "facts": {
+        "shortDescription": "grand sixteenth-century country house near Stamford, Lincolnshire, England, UK",
+        "architecturalStyle": "Elizabethan architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1015079",
+      "coordinates": [
+        52.6425,
+        -0.4531
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1020241",
+      "name": "Børgefjell National Park",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Northern Norway"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1020241",
+      "coordinates": [
+        65.1833,
+        13.9
+      ],
+      "paths": [
+        "/rps_country_interest/NO/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1034039",
+      "name": "Canyon de Chelly National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national monument in Apache County, Arizona",
+        "namedAfter": "Canyon de Chelly",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1034039",
+      "coordinates": [
+        36.1553,
+        -109.509
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1064892",
+      "name": "Koishikawa Botanical Garden",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "botanical garden"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1064892",
+      "coordinates": [
+        35.7192,
+        139.7454
+      ],
+      "paths": [
+        "/rps_country_interest/JP/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

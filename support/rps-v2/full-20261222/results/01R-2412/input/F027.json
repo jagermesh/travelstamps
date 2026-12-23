@@ -1,0 +1,323 @@
+{
+  "packet": "F027",
+  "places": [
+    {
+      "id": "wd:Q1965730",
+      "name": "Nevado de Toluca National Park",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national Park in Mexico",
+        "namedAfter": "Nevado de Toluca"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1965730",
+      "coordinates": [
+        19.1056,
+        -99.7565
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/natureReserves",
+        "/rps_country/MX"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q3423290",
+      "name": "Crocodile Lake National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "United States National Wildlife Refuge in Florida",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3423290",
+      "coordinates": [
+        25.2711,
+        -80.3208
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_country/US",
+        "/rps",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q37799",
+      "name": "Churchill Falls",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall on the Churchill River in Newfoundland and Labrador, Canada",
+        "heightMeters": 75.0
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q37799",
+      "coordinates": [
+        53.5947,
+        -64.3083
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/CA/waterfalls",
+        "/rps_interest/waterfalls",
+        "/rps_country/CA"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q4199195",
+      "name": "Ile-Alatau National Park",
+      "countries": [
+        {
+          "code": "KZ",
+          "name": "Kazakhstan"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Kazakhstan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4199195",
+      "coordinates": [
+        43.0667,
+        77.1667
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/KZ"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4856487",
+      "name": "Banks Lake National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "wildlife refuge in Georgia, USA",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4856487",
+      "coordinates": [
+        31.0197,
+        -83.1275
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q573852",
+      "name": "Uluburun shipwreck",
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "late Bronze Age shipwreck"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q573852",
+      "coordinates": [
+        36.1286,
+        29.6858
+      ],
+      "paths": [
+        "/rps_country/TR",
+        "/rps",
+        "/rps_country_interest/TR/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q6246996",
+      "name": "John Martin Reservoir State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Bent County, Colorado"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6246996",
+      "coordinates": [
+        38.0747,
+        -102.931
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7473516",
+      "name": "Tokyo",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "special wards in the eastern part of Tokyo Metropolis in Japan, that used to form a single city"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7473516",
+      "coordinates": [
+        35.6839,
+        139.7744
+      ],
+      "paths": [
+        "/rps_country_interest/JP/regionalCities",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q756561",
+      "name": "Atlantic Ocean Road",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "road in Møre og Romsdal, Norway"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q756561",
+      "coordinates": [
+        63.0167,
+        7.3545
+      ],
+      "paths": [
+        "/rps_country/NO",
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/NO/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q10127",
+      "name": "Tangerang",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Banten Province, Indonesia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q10127",
+      "coordinates": [
+        -6.1703,
+        106.6403
+      ],
+      "paths": [
+        "/rps_country/ID",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/ID/regionalCities",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

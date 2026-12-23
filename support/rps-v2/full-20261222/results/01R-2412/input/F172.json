@@ -1,0 +1,298 @@
+{
+  "packet": "F172",
+  "places": [
+    {
+      "id": "wd:Q172415",
+      "name": "Kutaisi",
+      "countries": [
+        {
+          "code": "GE",
+          "name": "Georgia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Georgia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q172415",
+      "coordinates": [
+        42.2717,
+        42.7056
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q173985",
+      "name": "Faisalabad",
+      "countries": [
+        {
+          "code": "PK",
+          "name": "Pakistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Punjab, Pakistan",
+        "namedAfter": "King Faisal bin Abdulaziz Al Saud"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q173985",
+      "coordinates": [
+        31.418,
+        73.079
+      ],
+      "paths": [
+        "/rps_country_interest/PK/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1754627",
+      "name": "Wave Rock",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "rock formation in Western Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1754627",
+      "coordinates": [
+        -32.4439,
+        118.8983
+      ],
+      "paths": [
+        "/rps_country/AU"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1760005",
+      "name": "Oxford University Museum of Natural History",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Oxford, United Kingdom"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1760005",
+      "coordinates": [
+        51.759,
+        -1.2564
+      ],
+      "paths": [
+        "/rps_country/GB",
+        "/rps_country_interest/GB/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1760862",
+      "name": "Pampelonne",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Ramatuelle, Var, France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1760862",
+      "coordinates": [
+        43.2279,
+        6.6685
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q17624527",
+      "name": "Sierra de Bahoruco National Park",
+      "countries": [
+        {
+          "code": "DO",
+          "name": "Dominican Republic"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in the Dominican Republic"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q17624527",
+      "coordinates": [
+        18.16,
+        -71.5
+      ],
+      "paths": [
+        "/rps_country_interest/DO/nationalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1779905",
+      "name": "Monte Carlo Casino",
+      "countries": [
+        {
+          "code": "MC",
+          "name": "Monaco"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "gambling and entertainment complex in Monte Carlo, Monaco"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1779905",
+      "coordinates": [
+        43.7392,
+        7.428
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1795487",
+      "name": "Drew University",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "university in Madison, New Jersey"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1795487",
+      "coordinates": [
+        40.761,
+        -74.427
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q181479",
+      "name": "Ben Gurion Airport",
+      "countries": [
+        {
+          "code": "IL",
+          "name": "Israel"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "main international airport of Israel",
+        "namedAfter": "David Ben-Gurion, Lod",
+        "managedBy": "Israel Airports Authority"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q181479",
+      "coordinates": [
+        32.0094,
+        34.8828
+      ],
+      "paths": [
+        "/rps_country/IL"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1815584",
+      "name": "Lobéké National Park",
+      "countries": [
+        {
+          "code": "CM",
+          "name": "Cameroon"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Cameroon"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1815584",
+      "coordinates": [
+        2.25,
+        15.75
+      ],
+      "paths": [
+        "/rps_country/CM"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

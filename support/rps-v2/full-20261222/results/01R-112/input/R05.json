@@ -1,0 +1,241 @@
+{
+  "packet": "R05",
+  "places": [
+    {
+      "id": "wd:Q83063",
+      "name": "Petronas Towers",
+      "countries": [
+        {
+          "code": "MY",
+          "name": "Malaysia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Entrapment"
+      ],
+      "facts": {
+        "shortDescription": "twin skyscrapers in Kuala Lumpur, Malaysia",
+        "heightMeters": 452,
+        "openedYear": 1999,
+        "architect": "César Pelli, Adamson Associates",
+        "architecturalStyle": "postmodern architecture",
+        "namedAfter": "Petronas"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q83063",
+      "region": "Kuala Lumpur",
+      "verified_context": "База кинолокаций различает натурные виды башен Петронас и студийную постановку сцены на переходе для фильма «Западня».",
+      "paths": [
+        "/rps_country_interest/MY/filmLocations",
+        "/rps_interest/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q49568202",
+      "name": "Sutter Buttes State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in California, United States of America"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49568202",
+      "region": "California",
+      "verified_context": "Служба парков Калифорнии прямо сообщает об отсутствии публичного доступа внутрь Sutter Buttes State Park.",
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q215692",
+      "name": "HMHS Britannic",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "British Olympic-class ocean liner and hospital ship (1915–1916)",
+        "managedBy": "White Star Line"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q215692",
+      "coordinates": [
+        37.7014,
+        24.2839
+      ],
+      "verified_context": "Греческое ведомство описывает работы на глубине свыше 120 м. Имеется сообщение об организованных погружениях на Britannic в особом режиме.",
+      "paths": [
+        "/rps",
+        "/rps_country/GR",
+        "/rps_country_interest/GR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q116155241",
+      "name": "Raine Island National Park (Scientific)",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Queensland, Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q116155241",
+      "region": "Queensland",
+      "verified_context": "Служба парков Квинсленда описывает место гнездования зелёных черепах на Raine Island и прямо исключает публичный доступ.",
+      "paths": [
+        "/rps",
+        "/rps_country/AU",
+        "/rps_country_interest/AU/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q460222",
+      "name": "Ulhasnagar",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "a suburb of Mumbai"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q460222",
+      "region": "Maharashtra",
+      "verified_context": "Рост Улхаснагара связан с поселением переселенцев из Синда после раздела Индии и преобразованием лагерей в город.",
+      "paths": [
+        "/rps",
+        "/rps_country/IN",
+        "/rps_country_interest/IN/regionalCities",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q866831",
+      "name": "Memphis International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Shelby County, Tennessee, United States",
+        "openedYear": 1929,
+        "namedAfter": "Memphis"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q866831",
+      "region": "Tennessee",
+      "verified_context": "Аэропорт Мемфиса ведёт программу Arts in the Airport с выставками и мероприятиями в терминале.",
+      "paths": [
+        "/rps_country_interest/US/airports",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q827962",
+      "name": "Perito Moreno National Park",
+      "countries": [
+        {
+          "code": "AR",
+          "name": "Argentina"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q827962",
+      "region": "Santa Cruz Province",
+      "verified_context": "Администрация Аргентины описывает парк Перито-Морено как территорию степей, озёр и патагонских лесов в провинции Санта-Крус.",
+      "paths": [
+        "/rps",
+        "/rps_country/AR",
+        "/rps_country_interest/AR/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q639217",
+      "name": "Messel Pit",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "disused quarry near the village of Messel, paleontological site",
+        "unescoYear": 1995,
+        "namedAfter": "Messel"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q639217",
+      "region": "Hesse",
+      "verified_context": "В Месселе посетители знакомятся с ископаемыми в центре и могут спуститься в карьер на организованной экскурсии.",
+      "paths": [
+        "/rps_country/DE",
+        "/rps_country_interest/DE/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    }
+  ]
+}

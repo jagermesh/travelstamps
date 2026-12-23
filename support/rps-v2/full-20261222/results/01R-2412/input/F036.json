@@ -1,0 +1,314 @@
+{
+  "packet": "F036",
+  "places": [
+    {
+      "id": "wd:Q732986",
+      "name": "Salaspils",
+      "countries": [
+        {
+          "code": "LV",
+          "name": "Latvia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city and capital of Salaspils Municipality, Latvia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q732986",
+      "coordinates": [
+        56.8614,
+        24.35
+      ],
+      "paths": [
+        "/rps_country/LV",
+        "/rps",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q741134",
+      "name": "Linden",
+      "countries": [
+        {
+          "code": "GY",
+          "name": "Guyana"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Guyana"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q741134",
+      "coordinates": [
+        6.0,
+        -58.3
+      ],
+      "paths": [
+        "/rps_country/GY",
+        "/rps_country_interest/GY/regionalCities",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q860994",
+      "name": "Guimet Museum",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Paris, France",
+        "openedYear": 1889,
+        "architect": "Jules Chatron",
+        "managedBy": "Service of the Museums of France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q860994",
+      "coordinates": [
+        48.8653,
+        2.2939
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q8685",
+      "name": "John F. Kennedy International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in New York, United States",
+        "openedYear": 1947,
+        "namedAfter": "John F. Kennedy, New York City",
+        "managedBy": "Port Authority of New York and New Jersey"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q8685",
+      "coordinates": [
+        40.64,
+        -73.78
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1105434",
+      "name": "Coconino National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest in Coconino, Yavapai, and Gila counties in Arizona, United States",
+        "highestPoint": "Humphreys Peak"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1105434",
+      "coordinates": [
+        34.7575,
+        -111.7644
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1282738",
+      "name": "Lake Lubāns",
+      "countries": [
+        {
+          "code": "LV",
+          "name": "Latvia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Barkava Parish, Madona Municipality, Latvia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1282738",
+      "coordinates": [
+        56.7658,
+        26.8581
+      ],
+      "paths": [
+        "/rps_country_interest/LV/landmarks",
+        "/rps_country_interest/LV/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q132830",
+      "name": "Douala",
+      "countries": [
+        {
+          "code": "CM",
+          "name": "Cameroon"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Cameroon"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q132830",
+      "coordinates": [
+        4.05,
+        9.7
+      ],
+      "paths": [
+        "/rps_country_interest/CM/regionalCities",
+        "/rps_country/CM"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1395482",
+      "name": "Monts-Valin National Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park of Quebec (Canada)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1395482",
+      "coordinates": [
+        48.6167,
+        -70.8
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CA"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q15299",
+      "name": "Napf",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain in Switzerland",
+        "prominenceMeters": 552
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15299",
+      "coordinates": [
+        47.0036,
+        7.9401
+      ],
+      "paths": [
+        "/rps_country_interest/CH/mountains",
+        "/rps_country/CH",
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CH/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1780883",
+      "name": "Stone Bridge in Skopje",
+      "countries": [
+        {
+          "code": "MK",
+          "name": "North Macedonia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bridge in Skopje, North Macedonia",
+        "architecturalStyle": "Ottoman architecture",
+        "lengthMeters": 214
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1780883",
+      "coordinates": [
+        41.997,
+        21.4331
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "packet": "F094",
+  "places": [
+    {
+      "id": "wd:Q643562",
+      "name": "Zayed International Airport",
+      "countries": [
+        {
+          "code": "AE",
+          "name": "United Arab Emirates"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "largest airport serving Abu Dhabi, United Arab Emirates",
+        "openedYear": 1982,
+        "namedAfter": "Abu Dhabi",
+        "managedBy": "Abu Dhabi Airports"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q643562",
+      "coordinates": [
+        24.4331,
+        54.6511
+      ],
+      "paths": [
+        "/rps_country_interest/AE/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q646122",
+      "name": "Legoland Florida",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "vacation resort in Winter Haven, Florida",
+        "openedYear": 2011
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q646122",
+      "coordinates": [
+        27.9892,
+        -81.6899
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q652806",
+      "name": "Lisbon Oceanarium",
+      "countries": [
+        {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "oceanarium in Lisbon, Portugal",
+        "openedYear": 1998,
+        "architect": "Peter Chermayeff, Peter Chermayeff LLC"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q652806",
+      "coordinates": [
+        38.7635,
+        -9.0938
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/PT/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q660029",
+      "name": "Dragon Bridge",
+      "countries": [
+        {
+          "code": "SI",
+          "name": "Slovenia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "arch bridge in Ljubljana, Slovenia",
+        "openedYear": 1901,
+        "architecturalStyle": "Art Nouveau architecture, Vienna Secession",
+        "lengthMeters": 45.0
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q660029",
+      "coordinates": [
+        46.0519,
+        14.5103
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6755203",
+      "name": "Marble Mountain Wilderness",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected wilderness area in California, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6755203",
+      "coordinates": [
+        41.4901,
+        -123.225
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q686539",
+      "name": "Hamburg Wadden Sea National Park",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Germany",
+        "namedAfter": "Hamburg, Wadden Sea"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q686539",
+      "coordinates": [
+        53.9211,
+        8.5006
+      ],
+      "paths": [
+        "/rps_country_interest/DE/nationalParks",
+        "/rps_interest/nationalParks",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q6909032",
+      "name": "Moraine Hills State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in McHenry County, Illinois"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6909032",
+      "coordinates": [
+        42.3103,
+        -88.2492
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6940773",
+      "name": "Museum of Arts and Design",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in New York City",
+        "openedYear": 1956
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6940773",
+      "coordinates": [
+        40.7675,
+        -73.9819
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7021532",
+      "name": "Nez Perce National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest in Idaho, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7021532",
+      "coordinates": [
+        45.45,
+        -115.918
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q702771",
+      "name": "Tierpark Berlin",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in Germany"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q702771",
+      "coordinates": [
+        52.5003,
+        13.5325
+      ],
+      "paths": [
+        "/rps_country_interest/DE/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

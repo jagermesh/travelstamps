@@ -1,0 +1,296 @@
+{
+  "packet": "F141",
+  "places": [
+    {
+      "id": "wd:Q37806",
+      "name": "Port Vila",
+      "countries": [
+        {
+          "code": "VU",
+          "name": "Vanuatu"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital and largest city of Vanuatu"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q37806",
+      "coordinates": [
+        -17.7333,
+        168.3167
+      ],
+      "paths": [
+        "/rps_country/VU"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q37934900",
+      "name": "Cape Meares State Scenic Viewpoint",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "namedAfter": "Cape Meares"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q37934900",
+      "coordinates": [
+        45.4858,
+        -123.9742
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q37973",
+      "name": "Kynrem Falls",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q37973",
+      "coordinates": [
+        25.227,
+        91.716
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q38144",
+      "name": "Trollhättan Falls",
+      "countries": [
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Trollhättan, Sweden"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q38144",
+      "coordinates": [
+        58.2817,
+        12.2783
+      ],
+      "paths": [
+        "/rps_interest/waterfalls"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q382424",
+      "name": "Nature park Učka",
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park in Croatia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q382424",
+      "coordinates": [
+        45.38,
+        14.14
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3905124",
+      "name": "Pinacoteca del Castello Sforzesco",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Milan, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3905124",
+      "coordinates": [
+        45.4697,
+        9.1803
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q390769",
+      "name": "Agassiz National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q390769",
+      "coordinates": [
+        48.35,
+        -95.9503
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3908364",
+      "name": "Großer Wannsee",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake near Berlin"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3908364",
+      "coordinates": [
+        52.4275,
+        13.1731
+      ],
+      "paths": [
+        "/rps_interest/lakes",
+        "/rps_country_interest/DE/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3947467",
+      "name": "San Leone",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "human settlement in Agrigento, Libero consorzio comunale di Agrigento, Sicily, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3947467",
+      "coordinates": [
+        37.254,
+        13.5997
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q42123",
+      "name": "Yangsan",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "a city in South Gyeongsang Province, South Korea"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q42123",
+      "coordinates": [
+        35.3386,
+        129.0386
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/KR"
+      ],
+      "checks": []
+    }
+  ]
+}

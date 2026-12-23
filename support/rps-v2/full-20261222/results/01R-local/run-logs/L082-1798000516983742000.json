@@ -1,0 +1,249 @@
+{
+  "packet": "L082",
+  "places": [
+    {
+      "id": "wd:Q1258082",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Тип памятника подтверждён описанием, древнеримский архитектурный стиль даёт конкретное основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q131429",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Административная роль и год основания города указаны, но отсутствуют конкретные характеристики его привлекательности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1319209",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Австралийское расположение подтверждено, однако отсутствуют сведения о связи объекта с конкретными киносъёмками."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Категория кинолокаций указана, но описание горы и заповедника не содержит сведений о её кинематографическом значении."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q132892973",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/unesco",
+          "status": "scope",
+          "fields": ["name", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка описывает отдельные ворота городской стены. Границы объекта всемирного наследия и принадлежность ворот к нему не уточнены."
+        },
+        {
+          "path": "/rps_country/ES",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна и тип сооружения указаны, но отсутствуют архитектурные или исторические характеристики самих ворот для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1348719",
+      "findings": [
+        {
+          "path": "/rps_country/LU",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Конфессиональная принадлежность, страна и год основания указаны, но отсутствуют конкретные архитектурные или культурные особенности собора."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1351046",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.namedAfter"],
+          "reason": "Возраст, площадь и сведения о наименовании города не раскрывают конкретных особенностей, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1374",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Гора расположена между двумя странами. Высота и относительная высота характеризуют весь объект, особенности итальянской стороны не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1410343",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и австралийское расположение согласованы, площадь позволяет сравнивать масштаб парков."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип национального парка подтверждён, площадь и год основания дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14182",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Описание города с указанием провинции согласуется с категорией, возраст и площадь дают конкретные параметры сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Расположение, возраст и площадь города не раскрывают конкретных культурных или природных особенностей, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1431631",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Объект описан как международный аэропорт, поэтому возникает риск подмены самостоятельной цели поездки транспортной функцией."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1434767",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна указана, художественная специализация галереи и год её открытия дают конкретные основания для сравнения самого объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1439427",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Американский национальный монумент и управляющая организация указаны, однако конкретные охраняемые природные объекты или комплексы не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1445750",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание подтверждает аквариум в Японии, тогда как подтип указывает на зоопарк, создавая риск подмены характера объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1456246",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EE/lakes",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера и эстонское расположение подтверждены, площадь и высота над уровнем моря позволяют сравнивать озёра."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14638420",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SV/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Кратерный характер озера, расположение в Сальвадоре и площадь дают конкретные основания для сравнения природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14709094",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.managedBy"],
+          "reason": "Тип парка, расположение и управляющая организация указаны, но отсутствуют конкретные природные или рекреационные особенности для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1471913",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип природного объекта согласован, площадь озера и его высотное положение дают измеримые параметры сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1486703",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Исторический контекст, высота сооружения и архитектурные стили дают конкретные основания для сравнения памятников."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14874707",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Расположение, возраст и площадь парка указаны, но отсутствуют конкретные природные или рекреационные особенности для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1517521",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип национального парка подтверждён, площадь и год основания дают конкретные параметры сравнения."
+        }
+      ]
+    }
+  ]
+}

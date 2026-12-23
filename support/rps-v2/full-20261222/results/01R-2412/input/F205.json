@@ -1,0 +1,307 @@
+{
+  "packet": "F205",
+  "places": [
+    {
+      "id": "wd:Q688964",
+      "name": "Hintertux Glacier",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ski resort"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q688964",
+      "coordinates": [
+        47.0708,
+        11.6639
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q690122",
+      "name": "Pulkovo Airport",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Saint Petersburg, Russia",
+        "openedYear": 1932,
+        "namedAfter": "Saint Petersburg",
+        "managedBy": "Rossiya"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q690122",
+      "coordinates": [
+        59.8003,
+        30.2625
+      ],
+      "paths": [
+        "/rps_country_interest/RU/airports"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q6916577",
+      "name": "Moss Landing State Beach",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in California, United States",
+        "namedAfter": "Moss Landing"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6916577",
+      "coordinates": [
+        36.8136,
+        -121.791
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q697766",
+      "name": "Eberbach Abbey",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Name of the Rose"
+      ],
+      "facts": {
+        "shortDescription": "former monastery in the Rheingau",
+        "architecturalStyle": "Romanesque architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q697766",
+      "coordinates": [
+        50.0431,
+        8.0463
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q700959",
+      "name": "Wallraf–Richartz Museum",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Cologne, Germany",
+        "openedYear": 1861,
+        "namedAfter": "Ferdinand Franz Wallraf, Johann Heinrich Richartz"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q700959",
+      "coordinates": [
+        50.9375,
+        6.9586
+      ],
+      "paths": [
+        "/rps_country_interest/DE/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q702125",
+      "name": "Nangan Township",
+      "countries": [
+        {
+          "code": "TW",
+          "name": "Taiwan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "A rural township in Lienchiang County, Taiwan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q702125",
+      "coordinates": [
+        26.1598,
+        119.9432
+      ],
+      "paths": [
+        "/rps_country_interest/TW/regionalCities"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q703212",
+      "name": "BMW Museum",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Germany",
+        "openedYear": 1973,
+        "namedAfter": "BMW",
+        "managedBy": "BMW"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q703212",
+      "coordinates": [
+        48.1767,
+        11.5592
+      ],
+      "paths": [
+        "/rps_country_interest/DE/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7068729",
+      "name": "Nugal Beach",
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "all nude beach on the Makarska riviera in Croatia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7068729",
+      "coordinates": [
+        43.2789,
+        17.0328
+      ],
+      "paths": [
+        "/rps_country_interest/HR/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7122701",
+      "name": "Pacific Spirit Regional Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park in British Columbia, Canada",
+        "managedBy": "Metro Vancouver Regional District"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7122701",
+      "coordinates": [
+        49.25,
+        -123.21
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7127608",
+      "name": "Palisades State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in South Dakota, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7127608",
+      "coordinates": [
+        43.6875,
+        -96.5169
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

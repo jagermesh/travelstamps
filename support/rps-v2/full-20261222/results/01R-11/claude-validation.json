@@ -1,0 +1,25 @@
+{
+  "stage": "01R-11",
+  "sha256": {
+    "H01": "0618a504f5099cc299311b4fe05efb55540b5fe0307b6692e06307c36c0e6a20",
+    "H02": "70455fd1ced4690d9a66f56209b955aca8ada953db5ab0bc6aea836c68f74f57",
+    "H03": "37142cbe10fccd86de8a8bb90793e2939f657e034b7cdb6c7836a47862a8e13d"
+  },
+  "input_sha256": "0c741b950bc8802e4e547f8593e63538885cebd8a438c298c02f2fa32413cd95",
+  "archive_sha256": "ee8d6ee7925ef262816073a6423c1e52af5af6ab8723ab7267793d99010e3bc5",
+  "matches_local": true,
+  "places": 11,
+  "keys": 43,
+  "confidence": {
+    "2": 19,
+    "1": 24
+  },
+  "reported": {
+    "model": "claude-sonnet-5-5",
+    "settings": "default",
+    "workflow": "Fresh agent per packet, file tools, CLAUDE.md, output path and no-script reminder",
+    "launches": 3,
+    "retries": {},
+    "extra": null
+  }
+}

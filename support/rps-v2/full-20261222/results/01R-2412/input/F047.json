@@ -1,0 +1,325 @@
+{
+  "packet": "F047",
+  "places": [
+    {
+      "id": "wd:Q193103",
+      "name": "Herceg Novi",
+      "countries": [
+        {
+          "code": "ME",
+          "name": "Montenegro"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Montenegro"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q193103",
+      "coordinates": [
+        42.4531,
+        18.5375
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/ME",
+        "/rps_country_interest/ME/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1950718",
+      "name": "Mount Seymour",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain in British Columbia, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1950718",
+      "coordinates": [
+        49.3933,
+        -122.9444
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q19675",
+      "name": "Louvre Museum",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "filmLocations",
+        "landmarks",
+        "museums"
+      ],
+      "films": [
+        "The Da Vinci Code"
+      ],
+      "facts": {
+        "shortDescription": "art and archeology museum in Paris, France",
+        "openedYear": 1793,
+        "architect": "Pierre Lescot, Claude Perrault",
+        "namedAfter": "Louvre Palace",
+        "managedBy": "Service of the Museums of France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q19675",
+      "coordinates": [
+        48.8611,
+        2.3358
+      ],
+      "paths": [
+        "/rps_country_interest/FR/filmLocations",
+        "/rps_interest/filmLocations"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1972207",
+      "name": "Albert Bridge",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "road bridge over the River Thames in West London",
+        "heightMeters": 20.0,
+        "openedYear": 1873,
+        "lengthMeters": 217,
+        "namedAfter": "Prince Albert of Saxe-Coburg and Gotha"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1972207",
+      "coordinates": [
+        51.4824,
+        -0.1668
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q216357",
+      "name": "Grande Arche",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "monument and building in Paris's La Défense",
+        "heightMeters": 111,
+        "openedYear": 1989,
+        "architect": "Johan Otto von Spreckelsen, Erik Reitzel"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q216357",
+      "coordinates": [
+        48.8928,
+        2.2358
+      ],
+      "paths": [
+        "/rps_country/FR",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q248543",
+      "name": "Parco Regionale di Gallipoli Cognato Piccole Dolomiti Lucane",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "nature reserve in Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q248543",
+      "coordinates": [
+        40.5109,
+        16.1078
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/IT/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3082266",
+      "name": "Philadelphia Zoo",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in Philadelphia, Pennsylvania, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3082266",
+      "coordinates": [
+        39.9725,
+        -75.1967
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q3329592",
+      "name": "Museum of Contemporary Art Skopje",
+      "countries": [
+        {
+          "code": "MK",
+          "name": "North Macedonia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Skopje, North Macedonia",
+        "openedYear": 1964
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3329592",
+      "coordinates": [
+        42.0039,
+        21.4328
+      ],
+      "paths": [
+        "/rps_country_interest/MK/landmarks",
+        "/rps_country_interest/MK/museums",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3330690",
+      "name": "National Museum of Japanese History",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Japan",
+        "openedYear": 1983,
+        "architect": "Yoshinobu Ashihara",
+        "managedBy": "National Institutes for the Humanities"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3330690",
+      "coordinates": [
+        35.7245,
+        140.2191
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/JP",
+        "/rps_interest/museums",
+        "/rps_country_interest/JP/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3364512",
+      "name": "Chicamocha National Park",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Colombia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364512",
+      "coordinates": [
+        6.7898,
+        -73.004
+      ],
+      "paths": [
+        "/rps_country_interest/CO/nationalParks",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "packet": "L088",
+  "places": [
+    {
+      "id": "wd:Q491677",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Высота 739 метров и первенство среди водопадов национального парка дают конкретное основание для самостоятельного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4922606",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Морской характер охраняемой территории и площадь 134 квадратных километра позволяют сравнивать её с другими национальными парками."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49247",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна подтверждена, но численное первенство в округе и площадь города не раскрывают его самостоятельную туристическую привлекательность."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Демографическое положение, дата основания и площадь не раскрывают конкретные городские достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49273",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Административная роль, возраст, площадь и высота города не определяют его ценность как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49493045",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Установлены тип и местоположение охраняемой территории, но отсутствует описание её природных особенностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49506125",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Описание подтверждает тип парка, но не раскрывает исторические особенности объекта, обозначенного в названии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49506598",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Тип, площадь и управляющая организация известны, но отсутствуют конкретные сведения о природной привлекательности парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49517187",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["name", "countries", "groups", "facts.shortDescription"],
+          "reason": "Страна и категория согласованы, но отсутствуют характеристики парка и мемориального объекта, необходимые для предметного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5072222",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Страна, дата создания и управляющая организация известны, но особенности парка как самостоятельной цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5088",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IN/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип и принадлежность к Индии согласованы, площадь даёт конкретный показатель масштаба города для тематического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q510993",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BR/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Историческая специализация музея, расположение в Бразилии и год открытия дают предметное основание для сравнения музеев."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5127585",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Лесной характер территории и управление службой охраны рыбных ресурсов и дикой природы согласуются с тематикой природоохранных территорий."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q520405",
+      "findings": [
+        {
+          "path": "/rps_country/LV",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Расположение в Латвии согласовано, но дата основания и площадь не раскрывают самостоятельную туристическую привлекательность города."
+        },
+        {
+          "path": "/rps_country_interest/LV/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип и страна согласованы, дата основания и площадь позволяют предметно сравнивать возраст и масштаб региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q531178",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Американский аэропорт с указанным годом открытия и управляющей организацией имеет конкретные характеристики для тематического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5528858",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Территория входит в более крупный природоохранный объект, что создаёт риск переноса его характеристик на отдельную охраняемую зону."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q55524104",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/historicSites",
+          "status": "consistent",
+          "fields": ["name", "countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Группа древних японских курганных захоронений имеет указанную площадь и год включения во Всемирное наследие, применимые к группе целиком."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5755415",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Известны тип и местоположение парка, но отсутствуют сведения о характерных природных объектах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q578027",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип достопримечательности, расположение в Австралии и основание зоопарка в 1862 году дают конкретный исторический контекст для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q58051219",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Развлекательная специализация, площадь и год основания характеризуют сам тематический парк как отдельный объект внутри курортного комплекса."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q592741",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота характеризуют территорию, но отсутствует описание природных особенностей, определяющих её ценность как самостоятельной цели поездки."
+        }
+      ]
+    }
+  ]
+}

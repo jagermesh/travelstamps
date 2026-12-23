@@ -1,0 +1,429 @@
+{
+  "packet": "L020",
+  "places": [
+    {
+      "id": "wd:Q12501413",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Известны площадь и год создания парка. Для сравнения самостоятельных целей поездки нужны конкретные природные особенности."
+        },
+        {
+          "path": "/rps_country/UA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Украинский контекст согласован. Требуются сведения о характерных ландшафтах или природных объектах парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q128009257",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/historicSites",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Карточка описывает многострановой объект. Исторические особенности американской составляющей отдельно не представлены."
+        },
+        {
+          "path": "/rps_country_interest/DK/historicSites",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Отсутствует отдельное описание исторического поселения или поселений, относящихся к датской составляющей объекта."
+        },
+        {
+          "path": "/rps_country/DK",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Многострановая запись не выделяет характеристики датской составляющей как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/US/unesco",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Год включения относится к общему объекту Всемирного наследия. Особенности американской составляющей не выделены."
+        },
+        {
+          "path": "/rps_country_interest/GB/historicSites",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Исторические характеристики британской составляющей многостранового объекта отдельно не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q131198",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Категория природного резервата согласуется с описанием вулканических антарктических островов австралийской территории и указанной высотной характеристикой."
+        },
+        {
+          "path": "/rps_country_interest/AU/unesco",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.unescoYear", "facts.highestPoint"],
+          "reason": "Австралийская принадлежность, год включения в список ЮНЕСКО и указанная высшая точка дают конкретный контекст сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.elevationMeters", "facts.highestPoint"],
+          "reason": "Вулканический характер антарктических островов и высотные характеристики дают основания для сравнения самостоятельных природных целей поездки."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Принадлежность Австралии указана прямо. Вулканическое происхождение островов и высотная характеристика конкретизируют природный объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14453",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Тип населённого пункта, год основания и высота указаны. Не хватает сведений о региональной роли или городских особенностях."
+        },
+        {
+          "path": "/rps_country/IS",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Расположение города в Исландии согласовано. Конкретные основания рассматривать его как самостоятельную цель поездки отсутствуют."
+        },
+        {
+          "path": "/rps_country_interest/IS/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Городской тип и страна согласованы. Не указаны региональные функции или характерные особенности города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1456395",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Итальянский горнолыжный курорт идентифицирован. Не указаны его природные, спортивные или другие отличительные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15091803",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад высотой 162 метра имеет конкретную природную характеристику для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country/NZ",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Расположение водопада в Новой Зеландии и его высота дают согласованное основание для сравнения."
+        },
+        {
+          "path": "/rps_country_interest/NZ/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Новозеландский водопад соответствует категории природных достопримечательностей и характеризуется конкретной высотой."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип природной достопримечательности и измеренная высота водопада дают конкретное основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q154116",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Мечеть-святыня связана с двумя конкретными имамами, что определяет её религиозную специфику как достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1664156",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Американский природный резерват характеризуется площадью и конкретным управляющим ведомством."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Назначение резервата для охраны дикой природы, площадь и организация управления дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q170715",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BW/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Городской тип и принадлежность Ботсване согласованы. Не представлены региональная роль или городские особенности."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Указаны тип населённого пункта и высота расположения. Требуются характеристики его регионального значения или городской среды."
+        },
+        {
+          "path": "/rps_country/BW",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Расположение в Ботсване подтверждается описанием. Отсутствуют конкретные особенности города как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q192369",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Озеро в Турции соответствует категории природных достопримечательностей и характеризуется площадью 290 квадратных километров."
+        },
+        {
+          "path": "/rps_country/TR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Турецкий контекст согласован. Площадь озера характеризует масштаб самостоятельного природного объекта."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип природной достопримечательности и площадь водоёма дают конкретное основание для сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь озера характеризует масштаб природного объекта как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/TR/lakes",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера и турецкий контекст согласованы. Площадь и высота расположения обеспечивают профильные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1968325",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BG/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Местоположение и год открытия музея указаны. Не хватает сведений о характерных коллекциях, экспозициях или архитектуре."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q19966843",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Национальный парк имеет конкретные характеристики площади и высоты, позволяющие сравнивать природные цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q211529",
+      "findings": [
+        {
+          "path": "/rps_country_interest/KG/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Карточка связывает гору с несколькими странами. Высота и относительная высота характеризуют гору целиком без выделения кыргызстанской стороны."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Гора соответствует категории природных достопримечательностей. Абсолютная и относительная высоты дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2214",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Административная роль и ранняя дата основания характеризуют город. Не указаны конкретные исторические или культурные объекты самостоятельного посещения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2370438",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MR/museums",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Национальный музей Мавритании и год его основания указаны. Отсутствуют характеристики музейного профиля и коллекций."
+        },
+        {
+          "path": "/rps_country_interest/MR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Национальный музей расположен в Нуакшоте. Не указаны конкретные особенности экспозиции, коллекций или здания как достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2389498",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/museums",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Французский контекст карточки согласуется с музейным объектом художественного, дизайнерского и текстильного профилей с указанным годом открытия."
+        },
+        {
+          "path": "/rps_interest/museums",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Художественный, дизайнерский и текстильный профили музея дают конкретное тематическое основание для сравнения."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указаны музейные профили и исторический характер объекта. Для сравнения самостоятельных целей поездки нужны конкретные особенности коллекций или исторического места."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Сочетание нескольких музейных профилей и исторического объекта конкретизирует характер культурной достопримечательности."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Известны музейные профили и год открытия. Не описаны конкретные экспонаты, особенности коллекций или исторического объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q25047797",
+      "findings": [
+        {
+          "path": "/rps_country/SV",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип национального парка и расположение в Сальвадоре согласованы. Не указаны его конкретные природные характеристики."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указан тип национального парка. Для сравнения самостоятельных целей поездки необходимы сведения о характерных ландшафтах или природных объектах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q266071",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "groups", "facts.shortDescription"],
+          "reason": "Карточка классифицирует объект как горнолыжный курорт, тогда как факты описывают населённый пункт. Возникает риск смешения двух объектов."
+        },
+        {
+          "path": "/rps_country/RU",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Российский контекст согласован, однако характеристики населённого пункта нельзя автоматически относить к горнолыжному курорту."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q31347",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Указаны год включения в список ЮНЕСКО и отличительная характеристика объекта как самого длинного канала или искусственной реки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Искусственный водный объект соответствует категории индустриального наследия и обладает указанной отличительной характеристикой протяжённости."
+        },
+        {
+          "path": "/rps_country_interest/CN/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Китайский контекст согласован. Мировое первенство по протяжённости искусственного водного объекта даёт конкретное основание для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.unescoYear"],
+          "reason": "Исключительная протяжённость искусственного водного объекта и принадлежность к Всемирному наследию дают основания для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country/CN",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Местоположение в Китае, отличительная характеристика протяжённости и год включения в список ЮНЕСКО согласуют страновой контекст сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q33486",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Административная роль и площадь характеризуют город. Не представлены конкретные культурные, исторические или иные особенности самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Принадлежность США и статус столицы штата согласованы. Не указаны конкретные особенности города для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Столица штата Коннектикут обладает конкретной региональной административной ролью и указанной площадью города."
+        }
+      ]
+    }
+  ]
+}

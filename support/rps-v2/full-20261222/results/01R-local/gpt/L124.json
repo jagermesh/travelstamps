@@ -1,0 +1,225 @@
+{
+  "packet": "L124",
+  "places": [
+    {
+      "id": "wd:Q617",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Административная роль, площадь и высота города указаны, но отсутствуют конкретные достопримечательности для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q622500",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Французское укрепление с указанным годом основания и архитектурным стилем имеет конкретные характеристики для исторического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q628746",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Указаны площадь, год основания и посвящение памятника, но отсутствует описание его исторического или природного содержания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q639791",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.architect"],
+          "reason": "Тип художественного музея согласован, указанный архитектор даёт конкретное основание для архитектурного сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6466698",
+      "findings": [
+        {
+          "path": "/rps_country/GH",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Пляж расположен в Гане, но отсутствуют конкретные характеристики побережья для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6477933",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Карточка обозначает парк штата, описание характеризует озеро. Указанный управляющий орган не устраняет риск подмены объекта сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6523617",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Страна и категория парка согласованы, но отсутствуют сведения о площади, ландшафтах или природных объектах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q663558",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Карточка обозначает место погружения, тогда как факты характеризуют военный корабль. Свойства места погружения не установлены."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6672465",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип водопадов согласован, но отсутствуют сведения об их высоте, масштабе или особенностях ландшафта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q670490",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Площадь и год основания характеризуют охраняемую территорию, но отсутствуют конкретные природные особенности для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q680312",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters", "facts.highestPoint"],
+          "reason": "Тип национального парка согласован, площадь, высота и указанная высшая точка дают конкретные характеристики территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q680501",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Категория парка штата согласована, наличие заброшенного города и указанная площадь дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q684594",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Карточка французского памятника содержит конкретные исторические и архитектурные характеристики, включая высоту, год основания, автора и стиль."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6900485",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указана морская охраняемая территория, но отсутствуют характеристики её природных или исторических объектов для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6974484",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Подтверждены тип художественного музея и год основания, но отсутствуют конкретные сведения о коллекции или экспозиции."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q705097",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Категория национального парка согласована, площадь и год основания дают конкретные параметры тематического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7081911",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка обозначает природный заповедник, описание характеризует природный центр. Неясно, к какому объекту относятся характеристики территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7197866",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория провинциального парка согласована, но отсутствуют сведения о площади, природных особенностях или объектов охраны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q723951",
+      "findings": [
+        {
+          "path": "/rps_interest/museums",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.architecturalStyle"],
+          "reason": "Указаны исторический статус, год открытия и архитектурный стиль музея, но отсутствуют характеристики коллекции или экспозиции для музейного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q724310",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Уточнён тип резервата национального парка, указаны площадь, год основания и управляющая организация для тематического сравнения."
+        }
+      ]
+    }
+  ]
+}

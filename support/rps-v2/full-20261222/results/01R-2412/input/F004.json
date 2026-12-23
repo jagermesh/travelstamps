@@ -1,0 +1,330 @@
+{
+  "packet": "F004",
+  "places": [
+    {
+      "id": "wd:Q58560",
+      "name": "Qinhuangdao",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "prefecture-level city in Hebei, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q58560",
+      "coordinates": [
+        39.9398,
+        119.5881
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CN"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q1320475",
+      "name": "American Falls",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall of Niagara Falls in Niagara Falls, New York, United States",
+        "heightMeters": 33.5
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1320475",
+      "coordinates": [
+        43.085,
+        -79.07
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q2036701",
+      "name": "Santa María la Mayor",
+      "countries": [
+        {
+          "code": "AR",
+          "name": "Argentina"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "historic Jesuit mission in Misiones Province, Argentina"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2036701",
+      "coordinates": [
+        -27.8895,
+        -55.345
+      ],
+      "paths": [
+        "/rps_country_interest/AR/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q2713354",
+      "name": "Santo Domingo Este",
+      "countries": [
+        {
+          "code": "DO",
+          "name": "Dominican Republic"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality in Santo Domingo, Dominican Republic"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2713354",
+      "coordinates": [
+        18.4855,
+        -69.8734
+      ],
+      "paths": [
+        "/rps_country/DO",
+        "/rps"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q43070",
+      "name": "Donetsk",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Russia",
+        "namedAfter": "John Hughes, Joseph Stalin"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q43070",
+      "coordinates": [
+        48.0158,
+        37.8028
+      ],
+      "paths": [
+        "/rps_country_interest/UA/regionalCities",
+        "/rps_country/UA",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q571033",
+      "name": "Hulunbuir",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "prefecture-level city in Inner Mongolia, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q571033",
+      "coordinates": [
+        49.2153,
+        119.751
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q6730196",
+      "name": "St. Anthony's Church",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "church in Macau",
+        "namedAfter": "Anthony of Padua"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6730196",
+      "coordinates": [
+        22.199,
+        113.5395
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_interest/unesco",
+        "/rps",
+        "/rps_country_interest/CN/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q914225",
+      "name": "Inaccessible Island",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "island in Tristan Da Cunha archipelago"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q914225",
+      "coordinates": [
+        -37.3025,
+        -12.6744
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q939033",
+      "name": "Badain Jaran Desert",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "desert in China",
+        "unescoYear": 2024
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q939033",
+      "coordinates": [
+        40.0725,
+        102.21
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country/CN",
+        "/rps",
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q162835",
+      "name": "Trans-Iranian railway",
+      "countries": [
+        {
+          "code": "IR",
+          "name": "Iran"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "industrial_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "railway in Iran",
+        "unescoYear": 2021
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q162835",
+      "coordinates": [
+        35.6583,
+        51.3983
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    }
+  ]
+}

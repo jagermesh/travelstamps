@@ -1,0 +1,317 @@
+{
+  "packet": "F072",
+  "places": [
+    {
+      "id": "wd:Q185562",
+      "name": "Harappa",
+      "countries": [
+        {
+          "code": "PK",
+          "name": "Pakistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "archaeological site in Punjab, Pakistan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q185562",
+      "coordinates": [
+        30.6333,
+        72.8667
+      ],
+      "paths": [
+        "/rps_country/PK",
+        "/rps_country_interest/PK/historicSites",
+        "/rps_interest/historicSites"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q188856",
+      "name": "Panthéon",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites",
+        "sacredPlaces"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mausoleum in Paris for the most distinguished French people",
+        "heightMeters": 83.0,
+        "openedYear": 1781,
+        "architect": "Jacques-Germain Soufflot, Jean-Baptiste Rondelet",
+        "architecturalStyle": "Neoclassical architecture",
+        "managedBy": "Les Monuments Nationaux"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q188856",
+      "coordinates": [
+        48.8462,
+        2.3461
+      ],
+      "paths": [
+        "/rps_country_interest/FR/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q192770",
+      "name": "Saimaa",
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "largest lake in Finland and the fourth largest lake in Europe"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q192770",
+      "coordinates": [
+        61.25,
+        28.25
+      ],
+      "paths": [
+        "/rps_country_interest/FI/landmarks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q19877",
+      "name": "Museo Egizio",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ancient Egyptian art and history museum in Turin, Italy",
+        "openedYear": 1824
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q19877",
+      "coordinates": [
+        45.0683,
+        7.6844
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q20547599",
+      "name": "Parc Natural Comunal de les Valls del Comapedrosa",
+      "countries": [
+        {
+          "code": "AD",
+          "name": "Andorra"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Andorra"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q20547599",
+      "coordinates": [
+        42.5906,
+        1.4675
+      ],
+      "paths": [
+        "/rps_country/AD",
+        "/rps_country_interest/AD/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2105159",
+      "name": "Portland Head Light",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "groups": [
+        "landmarks",
+        "lighthouses"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lighthouse in Cape Elizabeth, Maine, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2105159",
+      "coordinates": [
+        43.6231,
+        -70.2078
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q212027",
+      "name": "Skopelos",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Mamma Mia!"
+      ],
+      "facts": {
+        "shortDescription": "inhabited island in the Sporades, Greece"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q212027",
+      "coordinates": [
+        39.1167,
+        23.7
+      ],
+      "paths": [
+        "/rps_country_interest/GR/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q213962",
+      "name": "Great Belt Fixed Link",
+      "countries": [
+        {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bridge–tunnel road and railway crossing of the Great Belt in Denmark",
+        "openedYear": 1998,
+        "lengthMeters": 18000
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q213962",
+      "coordinates": [
+        55.3333,
+        10.9667
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/DK"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q220027",
+      "name": "Dublin Zoo",
+      "countries": [
+        {
+          "code": "IE",
+          "name": "Ireland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q220027",
+      "coordinates": [
+        53.3539,
+        -6.3039
+      ],
+      "paths": [
+        "/rps_country_interest/IE/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q220055",
+      "name": "Leipzig Zoological Garden",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoological garden northwest of downtown Leipzig",
+        "managedBy": "Zoo Leipzig GmbH"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q220055",
+      "coordinates": [
+        51.3484,
+        12.3706
+      ],
+      "paths": [
+        "/rps_country_interest/DE/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

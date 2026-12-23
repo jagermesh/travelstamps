@@ -1,0 +1,317 @@
+{
+  "packet": "F050",
+  "places": [
+    {
+      "id": "wd:Q2933610",
+      "name": "Calanque de Port-Miou",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Calanque in Cassis, France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2933610",
+      "coordinates": [
+        43.2056,
+        5.5153
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country/FR"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q3079103",
+      "name": "Okanogan National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest of Washington State"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3079103",
+      "coordinates": [
+        48.6303,
+        -120.08
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q30990",
+      "name": "Plymouth",
+      "countries": [
+        {
+          "code": "MS",
+          "name": "Montserrat"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "de jure capital of Montserrat, West Indies, now a ghost town"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q30990",
+      "coordinates": [
+        16.7064,
+        -62.2158
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/MS/regionalCities"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q31454590",
+      "name": "Nemrut Caldera",
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "caldera in Turkey"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q31454590",
+      "coordinates": [
+        38.6167,
+        42.25
+      ],
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps",
+        "/rps_country_interest/TR/nationalParks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q319654",
+      "name": "LaGuardia Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Queens, New York City",
+        "openedYear": 1939,
+        "namedAfter": "Fiorello La Guardia",
+        "managedBy": "Port Authority of New York and New Jersey"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q319654",
+      "coordinates": [
+        40.775,
+        -73.875
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3364012",
+      "name": "Otter Creek State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Piute County, Utah, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364012",
+      "coordinates": [
+        38.1666,
+        -112.016
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3364117",
+      "name": "Pere Marquette State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Jersey County, Illinois"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364117",
+      "coordinates": [
+        38.9992,
+        -90.5258
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3492947",
+      "name": "HMS A1",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "1902 A-class submarine",
+        "managedBy": "Royal Navy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3492947",
+      "coordinates": [
+        50.7425,
+        -0.9213
+      ],
+      "paths": [
+        "/rps_country/GB",
+        "/rps_country_interest/GB/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q3672499",
+      "name": "Tribune Bay Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park on Hornby Island in British Columbia, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3672499",
+      "coordinates": [
+        49.5294,
+        -124.642
+      ],
+      "paths": [
+        "/rps_country_interest/CA/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q37804",
+      "name": "Stalheimsfossen",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Voss, Norway"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q37804",
+      "coordinates": [
+        60.8344,
+        6.6856
+      ],
+      "paths": [
+        "/rps_country/NO",
+        "/rps_country_interest/NO/waterfalls",
+        "/rps_country_interest/NO/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

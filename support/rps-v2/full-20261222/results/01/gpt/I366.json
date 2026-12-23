@@ -1,0 +1,496 @@
+[
+  {
+    "id": "wd:Q43070",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"UA": {"score": 6.2, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"UA": {"regionalCities": {"score": 6.8, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "Donetsk is internationally recognized as Ukrainian territory under Russian occupation; the supplied description conflicts with the country assignment."},
+      {"path": "", "kind": "access", "note": "Conflict and military occupation substantially restrict ordinary tourism; scores consider the city's underlying cultural and urban heritage."}
+    ]
+  },
+  {
+    "id": "wd:Q1071139",
+    "rps": {"score": 6.9, "confidence": 2},
+    "rps_country": {"JP": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.8, "confidence": 2}},
+    "rps_country_interest": {"JP": {"stateAndRegionalParks": {"score": 8.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q495501",
+    "rps": {"score": 8.1, "confidence": 2},
+    "rps_country": {"KP": {"score": 9.3, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 8.2, "confidence": 2},
+      "unesco": {"score": 8.4, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "KP": {
+        "landmarks": {"score": 9.2, "confidence": 2},
+        "unesco": {"score": 9, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "access", "note": "Tourism in the mountain region has historically depended on government authorization and tightly controlled itineraries; current permitted routes are unverified."}
+    ]
+  },
+  {
+    "id": "wd:Q94528118",
+    "rps": {"score": 3.3, "confidence": 1},
+    "rps_country": {"US": {"score": 3.6, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.8, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.7, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "The eco-lodge primarily serves as accommodation for regional nature tourism; its precise independent park attractions are unclear."}
+    ]
+  },
+  {
+    "id": "wd:Q1581555",
+    "rps": {"score": 6.4, "confidence": 2},
+    "rps_country": {"IR": {"score": 7.4, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": 6.7, "confidence": 2}},
+    "rps_country_interest": {"IR": {"landmarks": {"score": 7.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q82070",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {"LB": {"score": 9, "confidence": 3}},
+    "rps_interest": {"historicSites": {"score": 8.8, "confidence": 3}},
+    "rps_country_interest": {"LB": {"historicSites": {"score": 9.3, "confidence": 3}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Current archaeological site access and condition amid regional conflict are unverified."}
+    ]
+  },
+  {
+    "id": "wd:Q891521",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"SE": {"score": 5.7, "confidence": 2}},
+    "rps_interest": {
+      "lakes": {"score": 6.2, "confidence": 2},
+      "landmarks": {"score": 4.5, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "SE": {
+        "lakes": {"score": 6.5, "confidence": 2},
+        "landmarks": {"score": 5.2, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q946702",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"GB": {"score": 7.8, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 7.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "GB": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 8, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "The specific Barry Lyndon scenes, their recognizability and surviving filming features are unverified."},
+      {"path": "/rps_country_interest/GB/filmLocations", "kind": "evidence", "note": "Insufficient scene-specific evidence for comparison with other British filming locations."}
+    ]
+  },
+  {
+    "id": "wd:Q37367",
+    "rps": {"score": 6.7, "confidence": 2},
+    "rps_country": {"CA": {"score": 7.1, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.5, "confidence": 2},
+      "waterfalls": {"score": 7.5, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "CA": {
+        "landmarks": {"score": 6.9, "confidence": 2},
+        "waterfalls": {"score": 7.8, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q5044889",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"US": {"score": 5.4, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 6.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q945111",
+    "rps": {"score": 4.4, "confidence": 1},
+    "rps_country": {"IT": {"score": 4.9, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.7, "confidence": 1}},
+    "rps_country_interest": {"IT": {"stateAndRegionalParks": {"score": 5.9, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The karst landscape supports a tentative assessment; the extent and quality of permitted visitor routes are unclear."}
+    ]
+  },
+  {
+    "id": "wd:Q1520200",
+    "rps": {"score": 8.2, "confidence": 3},
+    "rps_country": {"IN": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.5, "confidence": 3}},
+    "rps_country_interest": {"IN": {"nationalParks": {"score": 9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q9056005",
+    "rps": {"score": 6, "confidence": 2},
+    "rps_country": {"ES": {"score": 6.9, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.6, "confidence": 2}},
+    "rps_country_interest": {"ES": {"stateAndRegionalParks": {"score": 8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2000094",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"BE": {"score": 6.4, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.9, "confidence": 2},
+      "unesco": {"score": 6.6, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "BE": {
+        "landmarks": {"score": 6.8, "confidence": 2},
+        "unesco": {"score": 7.1, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/unesco", "kind": "series", "note": "The Aalst belfry and aldermen's house are assessed as an individual component of the transnational belfries property."}
+    ]
+  },
+  {
+    "id": "wd:Q5491427",
+    "rps": {"score": 3.8, "confidence": 1},
+    "rps_country": {"US": {"score": 4.2, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.8, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.7, "confidence": 1}}}
+  },
+  {
+    "id": "wd:Q5284765",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"US": {"score": null, "confidence": 0}},
+    "rps_interest": {"natureReserves": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "identity", "note": "Former national forest; the present-day land unit, surviving boundaries and corresponding visitor experience are unidentified."},
+      {"path": "/rps_interest/natureReserves", "kind": "group", "note": "Current conservation designation and habitat characteristics are unknown."},
+      {"path": "/rps_country_interest/US/natureReserves", "kind": "group", "note": "Current conservation designation and habitat characteristics are unknown."}
+    ]
+  },
+  {
+    "id": "wd:Q97009388",
+    "rps": {"score": 5.6, "confidence": 1},
+    "rps_country": {"CN": {"score": 6.2, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 4.8, "confidence": 1}},
+    "rps_country_interest": {"CN": {"nationalParks": {"score": 5.5, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "Guiping's Xishan is primarily a scenic and Buddhist mountain destination; its formal national park status is uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q106768321",
+    "rps": {"score": 3.7, "confidence": 1},
+    "rps_country": {"US": {"score": 4.1, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.1, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.3, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Permitted landing arrangements and visitor facilities on this Lake Champlain island are unverified."}
+    ]
+  },
+  {
+    "id": "wd:Q3146149",
+    "rps": {"score": 5.3, "confidence": 2},
+    "rps_country": {"FR": {"score": 5.6, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6, "confidence": 2},
+      "unesco": {"score": 6.2, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "FR": {
+        "landmarks": {"score": 6.1, "confidence": 2},
+        "unesco": {"score": 6.4, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "series", "note": "The town hall belfry is an individual component of the Belfries of Belgium and France property, distinct from Dunkirk's standalone belfry."}
+    ]
+  },
+  {
+    "id": "wd:Q2979693",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"IN": {"score": 6.9, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.4, "confidence": 2}},
+    "rps_country_interest": {"IN": {"nationalParks": {"score": 8.1, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Great Nicobar has restricted areas; ordinary authorized visitor routes and opportunities to experience the park's rainforest and endemic wildlife are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q550",
+    "rps": {"score": 8.3, "confidence": 3},
+    "rps_country": {"FR": {"score": 8.9, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.8, "confidence": 3}},
+    "rps_country_interest": {"FR": {"landmarks": {"score": 9.1, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q49328710",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"FR": {"score": null, "confidence": 0}},
+    "rps_interest": {"natureReserves": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"FR": {"natureReserves": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Specific forest habitats, distinctive landscape features and recreational routes are insufficiently known."},
+      {"path": "/rps_interest/natureReserves", "kind": "group", "note": "State forest ownership alone does not establish a nature reserve designation or distinctive conservation experience."},
+      {"path": "/rps_country_interest/FR/natureReserves", "kind": "group", "note": "Specific conservation features and protections required for comparison with French nature reserves are unknown."}
+    ]
+  },
+  {
+    "id": "wd:Q546",
+    "rps": {"score": 8, "confidence": 3},
+    "rps_country": {"IT": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 8.8, "confidence": 3}},
+    "rps_country_interest": {"IT": {"regionalCities": {"score": 8.8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q829474",
+    "rps": {"score": 7.4, "confidence": 2},
+    "rps_country": {"AR": {"score": 8.1, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.9, "confidence": 2}},
+    "rps_country_interest": {"AR": {"nationalParks": {"score": 8.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7419811",
+    "rps": {"score": 7.7, "confidence": 3},
+    "rps_country": {"US": {"score": 7.9, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.8, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.1, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1322497",
+    "rps": {"score": 3.4, "confidence": 2},
+    "rps_country": {"JP": {"score": 4.1, "confidence": 2}},
+    "rps_interest": {"airports": {"score": 6.2, "confidence": 2}},
+    "rps_country_interest": {"JP": {"airports": {"score": 7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7649326",
+    "rps": {"score": 2.9, "confidence": 2},
+    "rps_country": {"US": {"score": 3.2, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q49576324",
+    "rps": {"score": 6.7, "confidence": 3},
+    "rps_country": {"US": {"score": 7.5, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.6, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 8.2, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q816141",
+    "rps": {"score": 5.6, "confidence": 2},
+    "rps_country": {"RU": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": 6.5, "confidence": 2}},
+    "rps_country_interest": {"RU": {"landmarks": {"score": 7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2349480",
+    "rps": {"score": 3.3, "confidence": 1},
+    "rps_country": {"KE": {"score": 4.2, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 4, "confidence": 1}},
+    "rps_country_interest": {"KE": {"regionalCities": {"score": 5, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Knowledge of the Maasai regional context supports tentative scores; the town's specific public cultural experiences are unclear."}
+    ]
+  },
+  {
+    "id": "wd:Q6796998",
+    "rps": {"score": 3.6, "confidence": 2},
+    "rps_country": {"US": {"score": 4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1789467",
+    "rps": {"score": 7.1, "confidence": 3},
+    "rps_country": {"NO": {"score": 7.4, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.2, "confidence": 3},
+      "waterfalls": {"score": 8.2, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "NO": {
+        "landmarks": {"score": 7.4, "confidence": 3},
+        "waterfalls": {"score": 8, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q1972491",
+    "rps": {"score": 4.5, "confidence": 2},
+    "rps_country": {"NZ": {"score": 5.3, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.3, "confidence": 2}},
+    "rps_country_interest": {"NZ": {"regionalCities": {"score": 6.2, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "The town lies in Taranaki; the additional regional association may refer to the wider Stratford District."}
+    ]
+  },
+  {
+    "id": "wd:Q29042",
+    "rps": {"score": 6.9, "confidence": 3},
+    "rps_country": {"IS": {"score": 7.7, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 7.8, "confidence": 3}},
+    "rps_country_interest": {"IS": {"regionalCities": {"score": 8.9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1420336",
+    "rps": {"score": 6.8, "confidence": 2},
+    "rps_country": {"ES": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.7, "confidence": 2}},
+    "rps_country_interest": {"ES": {"nationalParks": {"score": 8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q318156",
+    "rps": {"score": 6.8, "confidence": 2},
+    "rps_country": {"PK": {"score": 8, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 7.7, "confidence": 2}},
+    "rps_country_interest": {"PK": {"regionalCities": {"score": 8.7, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Public access to individual former princely palaces varies; the assessment relies on the city's broader architectural and cultural heritage."}
+    ]
+  },
+  {
+    "id": "wd:Q4318334",
+    "rps": {"score": 4.9, "confidence": 1},
+    "rps_country": {"RU": {"score": 5.6, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 5.8, "confidence": 1}},
+    "rps_country_interest": {"RU": {"nationalParks": {"score": 6.2, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The Kama River forest landscape supports tentative comparisons; distinctive visitor routes and wildlife observation opportunities remain unclear."}
+    ]
+  },
+  {
+    "id": "wd:Q200077",
+    "rps": {"score": 6.9, "confidence": 2},
+    "rps_country": {"JP": {"score": 7.2, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 7.7, "confidence": 2}},
+    "rps_country_interest": {"JP": {"regionalCities": {"score": 7.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q4845346",
+    "rps": {"score": 6.8, "confidence": 2},
+    "rps_country": {"PL": {"score": 7.6, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 7.1, "confidence": 2},
+      "museums": {"score": 7.6, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "PL": {
+        "landmarks": {"score": 7.7, "confidence": 2},
+        "museums": {"score": 8.2, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The museum operates multiple branches; the assessment covers the institution's Gdańsk maritime heritage experience."}
+    ]
+  },
+  {
+    "id": "wd:Q4816936",
+    "rps": {"score": 6.7, "confidence": 2},
+    "rps_country": {"CA": {"score": 7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 8, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Remote wilderness access generally involves water travel or other specialized arrangements; permitted landing and route details are unverified."}
+    ]
+  },
+  {
+    "id": "wd:Q5698637",
+    "rps": {"score": 2.9, "confidence": 2},
+    "rps_country": {"US": {"score": 3.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q485496",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"KZ": {"score": 7, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {"KZ": {"regionalCities": {"score": 8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1377651",
+    "rps": {"score": 5.8, "confidence": 1},
+    "rps_country": {"ID": {"score": 6.7, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 7.3, "confidence": 2}},
+    "rps_country_interest": {"ID": {"nationalParks": {"score": 7.8, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Sumba's endemic forest biodiversity is distinctive; authorized trails, guiding arrangements and practical wildlife viewing opportunities are insufficiently known."}
+    ]
+  },
+  {
+    "id": "wd:Q186056",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CD": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CD": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Administrative status is insufficient to assess Kenge's distinctive cultural experiences, urban heritage and visitor attractions."}
+    ]
+  },
+  {
+    "id": "wd:Q1635442",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"SK": {"score": 7, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 6.9, "confidence": 2}},
+    "rps_country_interest": {"SK": {"natureReserves": {"score": 7.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q5501606",
+    "rps": {"score": 3.9, "confidence": 2},
+    "rps_country": {"US": {"score": 4.2, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q5002355",
+    "rps": {"score": 5.7, "confidence": 2},
+    "rps_country": {"US": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.9, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Wildfire recovery has affected the park's trail network; current route availability is unverified."}
+    ]
+  },
+  {
+    "id": "wd:Q54126",
+    "rps": {"score": 7.6, "confidence": 3},
+    "rps_country": {"AR": {"score": 8.3, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.2, "confidence": 3}},
+    "rps_country_interest": {"AR": {"landmarks": {"score": 8.8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q2104482",
+    "rps": {"score": 6.4, "confidence": 2},
+    "rps_country": {"AU": {"score": 7.1, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.2, "confidence": 2}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 7.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3654706",
+    "rps": {"score": 7.2, "confidence": 2},
+    "rps_country": {"VN": {"score": 8.2, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.7, "confidence": 2},
+      "museums": {"score": 8, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "VN": {
+        "landmarks": {"score": 7.7, "confidence": 2},
+        "museums": {"score": 9, "confidence": 2}
+      }
+    }
+  }
+]

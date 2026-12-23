@@ -1,0 +1,518 @@
+{
+  "packet": "L018",
+  "places": [
+    {
+      "id": "wd:Q1676130",
+      "name": "Izembek National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        55.25,
+        -162.75
+      ],
+      "facts": {
+        "shortDescription": "wildlife refuge in Alaska, United States",
+        "inceptionYear": 1980,
+        "areaSquareKm": 1259.0,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q180996",
+      "name": "Broad Peak",
+      "countries": [
+        "CN",
+        "PK"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        35.8106,
+        76.5681
+      ],
+      "facts": {
+        "shortDescription": "12th highest mountain in the world",
+        "elevationMeters": 8051.0,
+        "prominenceMeters": 1701
+      },
+      "paths": [
+        "/rps_country_interest/PK/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1843206",
+      "name": "Siam Park",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        28.0718,
+        -16.7266
+      ],
+      "facts": {
+        "shortDescription": "water park in Tenerife",
+        "areaSquareKm": 0.158,
+        "openedYear": 2008
+      },
+      "paths": [
+        "/rps_country_interest/ES/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q20808678",
+      "name": "Kazungula Bridge",
+      "countries": [
+        "BW",
+        "ZM"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        -17.7911,
+        25.2625
+      ],
+      "facts": {
+        "shortDescription": "bridge connecting Botswana and Zambia",
+        "inceptionYear": 2020,
+        "lengthMeters": 923
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/ZM"
+      ]
+    },
+    {
+      "id": "wd:Q229269",
+      "name": "Rub' al Khali",
+      "countries": [
+        "AE",
+        "OM",
+        "SA",
+        "YE"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        20.0,
+        50.0
+      ],
+      "facts": {
+        "shortDescription": "desert in the southern Arabian Peninsula",
+        "areaSquareKm": 680000.0,
+        "elevationMeters": 170.0
+      },
+      "paths": [
+        "/rps_country/AE",
+        "/rps_country/SA",
+        "/rps_country_interest/AE/landmarks",
+        "/rps_country_interest/SA/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2326924",
+      "name": "Pitsusköngäs",
+      "countries": [
+        "FI"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        69.2005,
+        21.2783
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Enontekiö, Finland",
+        "heightMeters": 17.0
+      },
+      "paths": [
+        "/rps_country_interest/FI/waterfalls",
+        "/rps_country_interest/FI/landmarks",
+        "/rps_country/FI"
+      ]
+    },
+    {
+      "id": "wd:Q28303",
+      "name": "Campo de' Fiori",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        41.8957,
+        12.472
+      ],
+      "facts": {
+        "shortDescription": "square in Rome, Italy"
+      },
+      "paths": [
+        "/rps_country_interest/IT/landmarks",
+        "/rps_country/IT"
+      ]
+    },
+    {
+      "id": "wd:Q3088422",
+      "name": "Kartalkaya",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        40.5903,
+        31.8081
+      ],
+      "facts": {
+        "shortDescription": "ski resort in Turkey"
+      },
+      "paths": [
+        "/rps_country_interest/TR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q33345",
+      "name": "Yevpatoriya",
+      "countries": [
+        "UA"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        45.2,
+        33.3583
+      ],
+      "facts": {
+        "shortDescription": "city in Crimea, Ukraine",
+        "areaSquareKm": 65.0,
+        "elevationMeters": 10.0,
+        "namedAfter": "Mithridates VI of Pontus"
+      },
+      "paths": [
+        "/rps_country/UA"
+      ]
+    },
+    {
+      "id": "wd:Q36168",
+      "name": "Bridgetown",
+      "countries": [
+        "BB"
+      ],
+      "groups": [
+        "capitals"
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "coordinates": [
+        13.0975,
+        -59.6167
+      ],
+      "facts": {
+        "shortDescription": "capital of Barbados",
+        "inceptionYear": 1628,
+        "areaSquareKm": 38.8,
+        "elevationMeters": 1.0,
+        "namedAfter": "Tobias Bridge"
+      },
+      "paths": [
+        "/rps_interest/capitals"
+      ]
+    },
+    {
+      "id": "wd:Q3688",
+      "name": "Nouakchott",
+      "countries": [
+        "MR"
+      ],
+      "groups": [
+        "capitals"
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "coordinates": [
+        18.0858,
+        -15.9785
+      ],
+      "facts": {
+        "shortDescription": "capital of Mauritania",
+        "areaSquareKm": 1000.0,
+        "elevationMeters": 7.0
+      },
+      "paths": [
+        "/rps_country/MR",
+        "/rps_country_interest/MR/capitals"
+      ]
+    },
+    {
+      "id": "wd:Q393309",
+      "name": "Žabljak",
+      "countries": [
+        "ME"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        43.1583,
+        19.1303
+      ],
+      "facts": {
+        "shortDescription": "village in Montenegro",
+        "inceptionYear": 1871,
+        "areaSquareKm": 445.0,
+        "elevationMeters": 1456.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/ME/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q4113712",
+      "name": "National Gallery of Zimbabwe",
+      "countries": [
+        "ZW"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        -17.8253,
+        31.0489
+      ],
+      "facts": {
+        "shortDescription": "contemporary art museum",
+        "inceptionYear": 1957
+      },
+      "paths": [
+        "/rps_country_interest/ZW/museums"
+      ]
+    },
+    {
+      "id": "wd:Q4356944",
+      "name": "Vätsärin erämaa-alue",
+      "countries": [
+        "FI"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "coordinates": [
+        69.4651,
+        29.1303
+      ],
+      "facts": {
+        "shortDescription": "wilderness area in Inari, Finland",
+        "inceptionYear": 1991,
+        "areaSquareKm": 1550.0,
+        "elevationMeters": 236.0
+      },
+      "paths": [
+        "/rps_country_interest/FI/natureReserves",
+        "/rps_country/FI"
+      ]
+    },
+    {
+      "id": "wd:Q500253",
+      "name": "Kuala Lumpur International Airport",
+      "countries": [
+        "MY"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        2.7456,
+        101.7097
+      ],
+      "facts": {
+        "shortDescription": "international airport in Selangor, Malaysia",
+        "inceptionYear": 1998,
+        "elevationMeters": 21.6,
+        "openedYear": 1998,
+        "managedBy": "Malaysia Airports",
+        "namedAfter": "Kuala Lumpur"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/MY"
+      ]
+    },
+    {
+      "id": "wd:Q5060520",
+      "name": "Central Catchment Nature Reserve",
+      "countries": [
+        "SG"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        1.3667,
+        103.8
+      ],
+      "facts": {
+        "shortDescription": "nature reserve",
+        "areaSquareKm": 28.8
+      },
+      "paths": [
+        "/rps_country_interest/SG/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q5137614",
+      "name": "Coachella Valley National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        33.7983,
+        -116.319
+      ],
+      "facts": {
+        "shortDescription": "protected area located near Palm Desert, California",
+        "inceptionYear": 1985,
+        "managedBy": "United States Fish and Wildlife Service",
+        "namedAfter": "Coachella Valley"
+      },
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q5224024",
+      "name": "Darlingtonia State Natural Site",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        44.046,
+        -124.096
+      ],
+      "facts": {
+        "shortDescription": "state park and botanical preserve in Oregon, USA",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q537641",
+      "name": "Qasr Kharana",
+      "countries": [
+        "JO"
+      ],
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "coordinates": [
+        31.7289,
+        36.4628
+      ],
+      "facts": {
+        "shortDescription": "desert castle located in present-day eastern Jordan"
+      },
+      "paths": [
+        "/rps_interest/castles",
+        "/rps_country_interest/JO/castles"
+      ]
+    },
+    {
+      "id": "wd:Q543419",
+      "name": "Iron pillar of Delhi",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        28.5247,
+        77.1851
+      ],
+      "facts": {
+        "shortDescription": "7.2 m pillar in the Qutb complex, Mehrauli, Delhi, India, erected in the 5th century CE",
+        "inceptionYear": 500,
+        "unescoYear": 1993,
+        "heightMeters": 7.0
+      },
+      "paths": [
+        "/rps_country/IN",
+        "/rps",
+        "/rps_country_interest/IN/landmarks"
+      ]
+    }
+  ]
+}

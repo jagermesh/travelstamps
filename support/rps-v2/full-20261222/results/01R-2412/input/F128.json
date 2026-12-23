@@ -1,0 +1,303 @@
+{
+  "packet": "F128",
+  "places": [
+    {
+      "id": "wd:Q4442880",
+      "name": "Krasnoyarsk Stolby National Park",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area of Russia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4442880",
+      "coordinates": [
+        55.8833,
+        92.7667
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4750692",
+      "name": "Anaconda-Pintler Wilderness",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected wilderness area in Montana, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4750692",
+      "coordinates": [
+        45.95,
+        -113.467
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4849139",
+      "name": "Baker Creek State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "South Carolina"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4849139",
+      "coordinates": [
+        33.8937,
+        -82.3551
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4874737",
+      "name": "Bayou Sauvage Urban National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national Wildlife Refuge within the city limits of New Orleans",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4874737",
+      "coordinates": [
+        30.0833,
+        -89.85
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q488070",
+      "name": "Hallyeohaesang National Park",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park of South Korea"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q488070",
+      "coordinates": [
+        34.7589,
+        127.9758
+      ],
+      "paths": [
+        "/rps_country/KR",
+        "/rps_country_interest/KR/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q49486623",
+      "name": "Elm Creek Park Reserve",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "managedBy": "Three Rivers Park District"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49486623",
+      "coordinates": [
+        45.1742,
+        -93.4117
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q508815",
+      "name": "Carnuntum",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Roman city in Austria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q508815",
+      "coordinates": [
+        48.1133,
+        16.8614
+      ],
+      "paths": [
+        "/rps_country_interest/AT/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q513684",
+      "name": "Mehrabad International Airport",
+      "countries": [
+        {
+          "code": "IR",
+          "name": "Iran"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in Tehran, Iran",
+        "openedYear": 1938,
+        "architect": "Eugene Aftandelians",
+        "namedAfter": "Tehran",
+        "managedBy": "Iranian Airports Holding Company"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q513684",
+      "coordinates": [
+        35.6892,
+        51.3136
+      ],
+      "paths": [
+        "/rps_country_interest/IR/airports"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q5168724",
+      "name": "Copper Culture State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "archaeological site and Wisconsin state park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5168724",
+      "coordinates": [
+        44.8867,
+        -87.9008
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5180065",
+      "name": "Coyote Hills Regional Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park in Fremont, California, US",
+        "managedBy": "East Bay Regional Park District"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5180065",
+      "coordinates": [
+        37.5541,
+        -122.08
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

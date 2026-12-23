@@ -1,0 +1,531 @@
+{
+  "packet": "L015",
+  "places": [
+    {
+      "id": "wd:Q25583809",
+      "name": "Parc Naturel Mëllerdall / Naturpark Mëllerdall",
+      "countries": [
+        "LU"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        49.7856,
+        6.3249
+      ],
+      "facts": {
+        "shortDescription": "protected area in Luxembourg (PN MD)",
+        "inceptionYear": 2016,
+        "areaSquareKm": 256.0
+      },
+      "paths": [
+        "/rps_country/LU",
+        "/rps_country_interest/LU/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q2720654",
+      "name": "Kings Dominion",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        37.84,
+        -77.4433
+      ],
+      "facts": {
+        "shortDescription": "amusement park in Doswell, Virginia, United States of America",
+        "managedBy": "Six Flags"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q2757641",
+      "name": "Taunton National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -23.5333,
+        149.2214
+      ],
+      "facts": {
+        "shortDescription": "national park in Queensland, Australia",
+        "inceptionYear": 1994,
+        "areaSquareKm": 116.3,
+        "elevationMeters": 115.0,
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/AU",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/AU/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q29272",
+      "name": "Ryugyong Hotel",
+      "countries": [
+        "KP"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "coordinates": [
+        39.0367,
+        125.7308
+      ],
+      "facts": {
+        "shortDescription": "unfinished pyramid-shaped skyscraper in North Korea",
+        "areaSquareKm": 0.36,
+        "heightMeters": 335,
+        "architect": "Baikdoosan Architects & Engineers",
+        "architecturalStyle": "neo-futurism",
+        "floors": 105
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q305169",
+      "name": "Los Katíos National Park",
+      "countries": [
+        "CO"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        7.8,
+        -77.15
+      ],
+      "facts": {
+        "shortDescription": "national park in Colombia",
+        "inceptionYear": 1974,
+        "areaSquareKm": 720.0,
+        "elevationMeters": 4.0,
+        "unescoYear": 1994
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/nationalParks",
+        "/rps_country/CO"
+      ]
+    },
+    {
+      "id": "wd:Q32190",
+      "name": "Beijing Capital International Airport",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        40.08,
+        116.5844
+      ],
+      "facts": {
+        "shortDescription": "main airport serving Beijing, China",
+        "inceptionYear": 1958,
+        "elevationMeters": 35.4,
+        "openedYear": 1958,
+        "managedBy": "Civil Aviation Administration of China",
+        "namedAfter": "Beijing"
+      },
+      "paths": [
+        "/rps_country_interest/CN/airports",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q3364093",
+      "name": "Sand Hollow State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        37.1156,
+        -113.376
+      ],
+      "facts": {
+        "shortDescription": "state park in Washington County, Utah, United States",
+        "inceptionYear": 2003
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q42800",
+      "name": "Belo Horizonte",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -19.9281,
+        -43.9419
+      ],
+      "facts": {
+        "shortDescription": "municipality of Minas Gerais state, Brazil",
+        "inceptionYear": 1701,
+        "areaSquareKm": 330.9,
+        "elevationMeters": 760.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/BR/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q538753",
+      "name": "Bandiagara",
+      "countries": [
+        "ML"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        14.35,
+        -3.6111
+      ],
+      "facts": {
+        "shortDescription": "commune of Mali",
+        "elevationMeters": 397.5
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q559834",
+      "name": "Bharatpur",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        27.2172,
+        77.49
+      ],
+      "facts": {
+        "shortDescription": "city in Rajasthan, India",
+        "elevationMeters": 183.0
+      },
+      "paths": [
+        "/rps_country_interest/IN/regionalCities",
+        "/rps_country/IN",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q713124",
+      "name": "Natura Artis Magistra",
+      "countries": [
+        "NL"
+      ],
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        52.3661,
+        4.9167
+      ],
+      "facts": {
+        "shortDescription": "zoo in Amsterdam, the Netherlands",
+        "inceptionYear": 1838
+      },
+      "paths": [
+        "/rps_country_interest/NL/landmarks",
+        "/rps_country/NL",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q7208054",
+      "name": "Point Isabel Regional Shoreline",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "coordinates": [
+        37.899,
+        -122.3243
+      ],
+      "facts": {
+        "shortDescription": "multi-use park",
+        "inceptionYear": 1975,
+        "managedBy": "East Bay Regional Park District"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q732986",
+      "name": "Salaspils",
+      "countries": [
+        "LV"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        56.8614,
+        24.35
+      ],
+      "facts": {
+        "shortDescription": "city and capital of Salaspils Municipality, Latvia",
+        "areaSquareKm": 15.1
+      },
+      "paths": [
+        "/rps_country/LV",
+        "/rps",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q741134",
+      "name": "Linden",
+      "countries": [
+        "GY"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        6.0,
+        -58.3
+      ],
+      "facts": {
+        "shortDescription": "city in Guyana",
+        "elevationMeters": 48.0
+      },
+      "paths": [
+        "/rps_country/GY",
+        "/rps_country_interest/GY/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q860994",
+      "name": "Guimet Museum",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        48.8653,
+        2.2939
+      ],
+      "facts": {
+        "shortDescription": "museum in Paris, France",
+        "inceptionYear": 1889,
+        "openedYear": 1889,
+        "managedBy": "Service of the Museums of France",
+        "architect": "Jules Chatron"
+      },
+      "paths": [
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q8685",
+      "name": "John F. Kennedy International Airport",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        40.64,
+        -73.78
+      ],
+      "facts": {
+        "shortDescription": "international airport in New York, United States",
+        "inceptionYear": 1948,
+        "areaSquareKm": 19.9,
+        "elevationMeters": 4.0,
+        "openedYear": 1947,
+        "managedBy": "Port Authority of New York and New Jersey",
+        "namedAfter": "John F. Kennedy, New York City"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q10532185",
+      "name": "High Coast/Kvarken Archipelago",
+      "countries": [
+        "FI",
+        "SE"
+      ],
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        63.0667,
+        20.45
+      ],
+      "facts": {
+        "shortDescription": "World Heritage Site in Sweden and Finland",
+        "areaSquareKm": 3369.0,
+        "namedAfter": "High Coast, Kvarken Archipelago",
+        "unescoYear": 2000
+      },
+      "paths": [
+        "/rps_country_interest/FI/unesco",
+        "/rps_country/FI",
+        "/rps_country/SE",
+        "/rps_country_interest/SE/unesco",
+        "/rps_interest/unesco"
+      ]
+    },
+    {
+      "id": "wd:Q1105434",
+      "name": "Coconino National Forest",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "coordinates": [
+        34.7575,
+        -111.7644
+      ],
+      "facts": {
+        "shortDescription": "national forest in Coconino, Yavapai, and Gila counties in Arizona, United States",
+        "inceptionYear": 1908,
+        "highestPoint": "Humphreys Peak"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1282738",
+      "name": "Lake Lubāns",
+      "countries": [
+        "LV"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        56.7658,
+        26.8581
+      ],
+      "facts": {
+        "shortDescription": "lake in Barkava Parish, Madona Municipality, Latvia",
+        "areaSquareKm": 80.7,
+        "elevationMeters": 90.0
+      },
+      "paths": [
+        "/rps_country_interest/LV/landmarks",
+        "/rps_country_interest/LV/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q132830",
+      "name": "Douala",
+      "countries": [
+        "CM"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        4.05,
+        9.7
+      ],
+      "facts": {
+        "shortDescription": "city in Cameroon",
+        "areaSquareKm": 210.0,
+        "elevationMeters": 13.0
+      },
+      "paths": [
+        "/rps_country_interest/CM/regionalCities",
+        "/rps_country/CM"
+      ]
+    }
+  ]
+}

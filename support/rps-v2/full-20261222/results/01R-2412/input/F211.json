@@ -1,0 +1,312 @@
+{
+  "packet": "F211",
+  "places": [
+    {
+      "id": "wd:Q1089340",
+      "name": "Chugach National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Forest in Alaska, USA",
+        "highestPoint": "Mount Marcus Baker",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1089340",
+      "coordinates": [
+        60.4614,
+        -149.1261
+      ],
+      "paths": [
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q10923",
+      "name": "Winterberg",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in the Hochsauerland district of North Rhine-Westphalia, Germany"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q10923",
+      "coordinates": [
+        51.195,
+        8.53
+      ],
+      "paths": [
+        "/rps_interest/skiResorts"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1123665",
+      "name": "Bogor Botanical Gardens",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "botanical garden in Bogor, Indonesia",
+        "managedBy": "Indonesian Institute of Sciences"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1123665",
+      "coordinates": [
+        -6.5979,
+        106.7991
+      ],
+      "paths": [
+        "/rps_interest/zoosAndGardens"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1143722",
+      "name": "Dalí Theatre and Museum",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Figueras, Catalonia, Spain dedicated to Salvador Dalí, built by converting a theatre",
+        "openedYear": 1974,
+        "managedBy": "Gala-Salvador Dalí Foundation"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1143722",
+      "coordinates": [
+        42.2681,
+        2.9594
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1145098",
+      "name": "Curt Gowdy State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Wyoming, United States",
+        "namedAfter": "Curt Gowdy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1145098",
+      "coordinates": [
+        41.1736,
+        -105.227
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1151254",
+      "name": "Hoàn Kiếm Lake",
+      "countries": [
+        {
+          "code": "VN",
+          "name": "Vietnam"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Water area in Hoàn Kiếm Ward"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1151254",
+      "coordinates": [
+        21.0289,
+        105.8525
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1160343",
+      "name": "Calgary International Airport",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Alberta, Canada",
+        "openedYear": 1939,
+        "namedAfter": "Calgary, YYC",
+        "managedBy": "Transport Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1160343",
+      "coordinates": [
+        51.1139,
+        -114.0203
+      ],
+      "paths": [
+        "/rps_country_interest/CA/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1186716",
+      "name": "Demänovská Ice Cave",
+      "countries": [
+        {
+          "code": "SK",
+          "name": "Slovakia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cave"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1186716",
+      "coordinates": [
+        48.9986,
+        19.5819
+      ],
+      "paths": [
+        "/rps_country_interest/SK/caves"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q1189277",
+      "name": "National Art Museum of Ukraine",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Ukraine",
+        "openedYear": 1904,
+        "architect": "Władysław Horodecki"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1189277",
+      "coordinates": [
+        50.4494,
+        30.5311
+      ],
+      "paths": [
+        "/rps_country_interest/UA/museums"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1200403",
+      "name": "Teatralnaya",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Moscow Metro station",
+        "openedYear": 1938,
+        "architect": "Ivan Fomin"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1200403",
+      "coordinates": [
+        55.7588,
+        37.6177
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

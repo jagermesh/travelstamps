@@ -36,10 +36,10 @@ Owner decision: catalog, details and the contextual ratings (RPS) live in ONE SQ
 5. Scripts (medium): move the 42 scripts to `catalog_db.py`; then drop catalog.json and old details.sqlite.
 6. Ratings, tests first (medium): `rps` table, Core store with the four queries; EXPLAIN shows no sort step; needs the rating session's output (format: place_id, scope, key, score).
 7. Explore, tests first (medium): order by rps, remove featured-first from `orderedShown`; Featured stays only for map and progress badges.
-8. Optional: geo, outlines, stories into the database.
+8. In scope (owner, 2026-12-22): geo, outlines and stories move into the database too (tables keyed by place id; readers `GeoBoundaries`, `OutlineArt`, `StoryIndex` change; BadgeArt/RankArt styles.json stay files). Runs after stages 2-4, tests first for the Core readers.
 
 ## 5. Open questions for the owner
-1. Move geo / outlines / stories now or later? (recommended later)
+1. Geo / outlines / stories: DECIDED, they move too (stage 8).
 2. Rating column: score only, or also a stored rank?
 3. Keep a text export (JSON or SQL dump) in git for review?
 4. File name: keep `details.sqlite` or new `roampass.sqlite`?

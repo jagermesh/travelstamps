@@ -1,0 +1,255 @@
+{
+  "packet": "L094",
+  "places": [
+    {
+      "id": "wd:Q173985",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PK/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Город в пакистанском Пенджабе соответствует категории региональных городов. Дата основания и площадь позволяют сравнивать историю и масштаб."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1754627",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Указано скальное образование в Западной Австралии, но отсутствуют характеристики его формы, размеров или геологической специфики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1760005",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Расположение и дата основания музея указаны. Для сравнения самостоятельных целей поездки недостаёт сведений о содержании коллекций."
+        },
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "consistent",
+          "fields": ["name", "countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Музей в Великобритании соответствует категории достопримечательностей. Естественноисторическая направленность в названии и дата основания дают тематический и исторический ориентиры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1760862",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Пляж во Франции соответствует категории достопримечательностей. Указанная площадь позволяет сравнивать масштаб пляжных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q17624527",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DO/nationalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна и категория национального парка согласованы. Отсутствуют сведения о площади, ландшафтах или экосистемах для сравнения парков."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Указан только тип природного объекта и страна. Недостаёт конкретных природных особенностей, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1779905",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Игорная и развлекательная специализация комплекса вместе с датой основания образует конкретное основание для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1795487",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Запись описывает университет, тогда как подтип обозначает сад. Характеристики отдельного садового объекта отсутствуют."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Описание и дата основания относятся к университету. Подтип сада создаёт риск переноса характеристик учреждения на другой объект поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q181479",
+      "findings": [
+        {
+          "path": "/rps_country/IL",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Транспортная функция аэропорта и дата основания установлены. Недостаёт конкретной характеристики, значимой для самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1815584",
+      "findings": [
+        {
+          "path": "/rps_country/CM",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Национальный парк в Камеруне соответствует стране и типу карточки. Площадь 2178,5 км² даёт конкретную характеристику масштаба природного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1816972",
+      "findings": [
+        {
+          "path": "/rps_country/AZ",
+          "status": "consistent",
+          "fields": ["name", "countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Исторический объект в Азербайджане обозначен как мавзолей и датирован 1186 годом, что даёт основание для исторического сравнения."
+        },
+        {
+          "path": "/rps_country_interest/AZ/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Исторический памятник в Азербайджане соответствует категории достопримечательностей. Датировка 1186 годом позволяет сравнивать исторические объекты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q188190",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle", "facts.architect"],
+          "reason": "Президентская резиденция Франции имеет конкретные исторические и архитектурные характеристики. Указаны датировка, архитектор, барокко и классицизм."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1883353",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.managedBy", "facts.areaSquareKm"],
+          "reason": "Парк в Монтане управляется ведомством штата, что согласуется с категорией региональных парков. Площадь даёт основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1918916",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Пещера имеет указанное значение для католического паломничества, что даёт конкретное тематическое основание для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q200077",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Расположение, дата основания и площадь характеризуют город. Недостаёт конкретных культурных, исторических или природных особенностей самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q200713",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IN/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.namedAfter"],
+          "reason": "Страна указана в каталоге, описание соответствует городскому типу. Дата основания, площадь и история наименования дают основания для сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2042754",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription"],
+          "reason": "Конкретная музейная тематика исторических и современных культур даёт содержательное основание для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_interest/museums",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Музейный тип подтверждается описанием. Тематика исторических и современных культур и дата основания позволяют сравнивать музеи."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q205711",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.unescoYear", "facts.areaSquareKm"],
+          "reason": "Описание и площадь характеризуют архипелаг. Подтип всемирного наследия и указанный год требуют уточнения территориального охвата соответствующего объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q208633",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.openedYear", "facts.architect", "facts.lengthMeters"],
+          "reason": "Мост во Флоренции имеет конкретную историческую датировку, указанного архитектора и длину, позволяющие сравнивать архитектурные цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q209016",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административная роль столицы департамента, дата основания и площадь дают конкретные основания для сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q214011",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Описание определяет объект как высочайшую гору Швеции. Высота и относительная высота дают конкретные основания для сравнения природных достопримечательностей."
+        }
+      ]
+    }
+  ]
+}

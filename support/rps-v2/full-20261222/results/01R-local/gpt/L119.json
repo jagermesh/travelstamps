@@ -1,0 +1,225 @@
+{
+  "packet": "L119",
+  "places": [
+    {
+      "id": "wd:Q2111043",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "countries", "facts.shortDescription"],
+          "reason": "Тип пляжа и страна согласованы, но отсутствуют конкретные природные или рекреационные характеристики пляжа."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q211590",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны возраст и площадь города, но отсутствуют сведения о его культурных или исторических особенностях как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2138341",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["subtype", "countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Региональный природный парк согласуется с описанием охраняемой территории Франции, а площадь и год создания дают основания для сравнения парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q214681",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Столичная функция, год основания и площадь характеризуют город, но отсутствуют конкретные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q217043",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Археологический характер объекта подтверждён, но отсутствуют сведения о находках, историческом периоде или сохранившихся памятниках."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q217727",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Тип небоскрёба согласован, а высота 344 метра, авторство и архитектурный стиль позволяют предметно сравнивать достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q21935973",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.elevationMeters"],
+          "reason": "Указаны тип национального парка и высота, но отсутствуют сведения о природных особенностях территории как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q220003",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип зоопарка и год основания известны, но отсутствуют сведения о коллекции животных или других особенностях самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2234723",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Ночная специализация зоопарка представляет конкретную отличительную характеристику для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2267504",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Охраняемая территория характеризуется площадью и управляющей организацией, но отсутствуют сведения о её природных особенностях и животном мире."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q232842",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Городской тип согласован, а высота 3830 метров и год основания дают конкретные географические и исторические характеристики для сравнения городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q23426",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Факты описывают озеро и его площадь, поэтому возникает риск переноса характеристик водоёма на природный резерват."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2366672",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "countries", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Тип парка и страна согласованы, но год создания и управление не раскрывают природные или рекреационные особенности территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q24019722",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "countries", "facts.shortDescription"],
+          "reason": "Тип пляжа и расположение в Испании согласованы, но отсутствуют характеристики побережья или самого пляжа для предметного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2425991",
+      "findings": [
+        {
+          "path": "/rps_country/BD",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Мемориальное назначение связано с историей Бангладеш, а высота и архитектурный стиль конкретизируют объект как самостоятельную достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2493273",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["kind", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка классифицирована как парк штата, а описание относится к монументу на месте рождения Дэвиса. Границы сравниваемого объекта не уточнены."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2500152",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AZ/landmarks",
+          "status": "consistent",
+          "fields": ["name", "countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Музейный тип согласован, название указывает на тематику азербайджанской литературы, а год открытия конкретизирует исторический контекст достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2554309",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FI/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и расположение в Финляндии согласованы, площадь и год создания позволяют сравнивать парки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2628510",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.architect"],
+          "reason": "Известны тип загородного дома и архитектор, но отсутствуют конкретные архитектурные или исторические особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q264691",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.architect"],
+          "reason": "Тип зоопарка и расположение в Германии согласованы, а площадь, год основания и архитектурное авторство дают конкретные основания для сравнения."
+        }
+      ]
+    }
+  ]
+}

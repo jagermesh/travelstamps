@@ -1,0 +1,326 @@
+{
+  "packet": "F014",
+  "places": [
+    {
+      "id": "wd:Q1404704",
+      "name": "Nimrod Fortress",
+      "countries": [
+        {
+          "code": "SY",
+          "name": "Syria"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "medieval fortress situated in the occupied Golan Heights"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1404704",
+      "coordinates": [
+        33.2528,
+        35.7147
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "geography",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q16965955",
+      "name": "Ombilin Coal Mine",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "industrial_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mine in Indonesia",
+        "unescoYear": 2019
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q16965955",
+      "coordinates": [
+        -0.6833,
+        100.767
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q200605",
+      "name": "Marigot",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town and capital of the French overseas collectivity of Saint Martin"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q200605",
+      "coordinates": [
+        18.0667,
+        -63.0847
+      ],
+      "paths": [
+        "/rps_country/FR"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q207680",
+      "name": "Mount Kazbek",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Dormant volcano in Georgia and Russia",
+        "prominenceMeters": 2373
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q207680",
+      "coordinates": [
+        42.6969,
+        44.5189
+      ],
+      "paths": [
+        "/rps_country/RU"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q240719",
+      "name": "Qeshm Island",
+      "countries": [
+        {
+          "code": "IR",
+          "name": "Iran"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "island in Qeshm County, Iran"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q240719",
+      "coordinates": [
+        26.77,
+        55.77
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "geography",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2441211",
+      "name": "Belfry of Bruges",
+      "countries": [
+        {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "medieval bell tower",
+        "architecturalStyle": "Brabantine Gothic"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2441211",
+      "coordinates": [
+        51.208,
+        3.2253
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q39088168",
+      "name": "Government House",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "historic building in Kingston, Norfolk Island, Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q39088168",
+      "coordinates": [
+        -29.0573,
+        167.9617
+      ],
+      "paths": [
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q47001746",
+      "name": "Quanzhou: Emporium of the World in Song-Yuan China",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage Site in China",
+        "unescoYear": 2021
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q47001746",
+      "coordinates": [
+        24.7103,
+        118.4442
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/historicSites"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q6724288",
+      "name": "Mackay Island National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "United States National Wildlife Refuge in Virginia",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6724288",
+      "coordinates": [
+        36.4979,
+        -75.9635
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q685318",
+      "name": "Mactan",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "island in the Philippines"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q685318",
+      "coordinates": [
+        10.3,
+        123.9667
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/PH/regionalCities"
+      ],
+      "checks": [
+        "geography",
+        "group"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "packet": "L042",
+  "places": [
+    {
+      "id": "wd:Q192888",
+      "name": "Smolyan",
+      "countries": [
+        "BG"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        41.5753,
+        24.7128
+      ],
+      "facts": {
+        "shortDescription": "city in Smolyan municipality, Smolyan oblast, Bulgaria",
+        "areaSquareKm": 134.6,
+        "elevationMeters": 1002.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/BG/regionalCities",
+        "/rps_country/BG"
+      ]
+    },
+    {
+      "id": "wd:Q1946237",
+      "name": "SeaWorld San Diego",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        32.7658,
+        -117.2273
+      ],
+      "facts": {
+        "shortDescription": "theme park",
+        "inceptionYear": 1964,
+        "openedYear": 1964
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q200003",
+      "name": "Hornindalsvatnet",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        61.9333,
+        6.35
+      ],
+      "facts": {
+        "shortDescription": "lake in Norway, and Europe's deepest lake",
+        "areaSquareKm": 50.8,
+        "elevationMeters": 53.6
+      },
+      "paths": [
+        "/rps_country/NO",
+        "/rps_interest/landmarks",
+        "/rps_interest/lakes",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2028082",
+      "name": "Arikok National Park",
+      "countries": [
+        "AW"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        12.4988,
+        -69.9265
+      ],
+      "facts": {
+        "shortDescription": "national park in Aruba",
+        "inceptionYear": 2000,
+        "areaSquareKm": 34.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/AW"
+      ]
+    },
+    {
+      "id": "wd:Q2060910",
+      "name": "Fuvahmulah",
+      "countries": [
+        "MV"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -0.2932,
+        73.4236
+      ],
+      "facts": {
+        "shortDescription": "inhabited island in Gnaviyani Atoll, Maldives",
+        "areaSquareKm": 5.13,
+        "elevationMeters": 9.0
+      },
+      "paths": [
+        "/rps_country/MV",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q20932",
+      "name": "Incheon International Airport",
+      "countries": [
+        "KR"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        37.4625,
+        126.4392
+      ],
+      "facts": {
+        "shortDescription": "international airport, near Seoul in South Korea",
+        "elevationMeters": 7.0,
+        "openedYear": 2001,
+        "managedBy": "Incheon International Airport Corporation",
+        "namedAfter": "Incheon"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2148228",
+      "name": "Rhododendron State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        42.7847,
+        -72.1917
+      ],
+      "facts": {
+        "shortDescription": "state park in Fitzwilliam, New Hampshire"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q2266081",
+      "name": "Galleria Nazionale d'Arte Antica",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        41.9028,
+        12.4895
+      ],
+      "facts": {
+        "shortDescription": "art museum in Rome, Italy",
+        "inceptionYear": 1893,
+        "openedYear": 1893,
+        "architect": "Carlo Maderno, Gian Lorenzo Bernini"
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_interest/museums"
+      ]
+    },
+    {
+      "id": "wd:Q2314135",
+      "name": "Sproat Lake Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        49.2961,
+        -124.927
+      ],
+      "facts": {
+        "shortDescription": "provincial park on Vancouver Island in British Columbia, Canada",
+        "inceptionYear": 1966,
+        "areaSquareKm": 0.43
+      },
+      "paths": [
+        "/rps_country/CA",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q2336295",
+      "name": "Farasan Islands",
+      "countries": [
+        "SA"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        16.8,
+        41.85
+      ],
+      "facts": {
+        "shortDescription": "Saudi province following the Jazan region",
+        "areaSquareKm": 696.0
+      },
+      "paths": [
+        "/rps_country/SA"
+      ]
+    },
+    {
+      "id": "wd:Q2423544",
+      "name": "Jomtien",
+      "countries": [
+        "TH"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        12.8823,
+        100.8937
+      ],
+      "facts": {
+        "shortDescription": "beach in Chon Buri province, Thailand"
+      },
+      "paths": [
+        "/rps_country_interest/TH/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2745537",
+      "name": "Della Falls",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        49.4544,
+        -125.5342
+      ],
+      "facts": {
+        "shortDescription": "waterfall on Vancouver Island, Canada"
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CA/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q285488",
+      "name": "Iligan",
+      "countries": [
+        "PH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        8.2333,
+        124.25
+      ],
+      "facts": {
+        "shortDescription": "city of the Philippines",
+        "inceptionYear": 1609,
+        "areaSquareKm": 813.4,
+        "elevationMeters": 262.0
+      },
+      "paths": [
+        "/rps_country/PH"
+      ]
+    },
+    {
+      "id": "wd:Q3118982",
+      "name": "Urdaibai",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        43.35,
+        -2.68
+      ],
+      "facts": {
+        "shortDescription": "Biosphere reserve in Biscay, Basque Country, Spain",
+        "inceptionYear": 1989,
+        "areaSquareKm": 220.4
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3125051",
+      "name": "Meteora",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        39.7125,
+        21.6267
+      ],
+      "facts": {
+        "shortDescription": "rock formation with cluster of Greek Orthodox monasteries",
+        "unescoYear": 1988
+      },
+      "paths": [
+        "/rps_country_interest/GR/filmLocations",
+        "/rps_interest/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q314045",
+      "name": "Spreepark",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        52.4858,
+        13.4878
+      ],
+      "facts": {
+        "shortDescription": "former amusement park in Berlin",
+        "elevationMeters": 44.0,
+        "openedYear": 1969
+      },
+      "paths": [
+        "/rps_country/DE"
+      ]
+    },
+    {
+      "id": "wd:Q3216452",
+      "name": "Lake Chelan National Recreation Area",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "coordinates": [
+        48.3219,
+        -120.678
+      ],
+      "facts": {
+        "shortDescription": "national recreation area in Chelan County, Washington, United States of America",
+        "inceptionYear": 1968,
+        "areaSquareKm": 250.7,
+        "managedBy": "National Park Service",
+        "namedAfter": "Lake Chelan"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q32804",
+      "name": "U-352",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "coordinates": [
+        34.2278,
+        -76.5648
+      ],
+      "facts": {
+        "shortDescription": "1941 Type VIIC submarine",
+        "managedBy": "Kriegsmarine"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3329876",
+      "name": "Sexmuseum Amsterdam",
+      "countries": [
+        "NL"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        52.3766,
+        4.8973
+      ],
+      "facts": {
+        "shortDescription": "museum in Amsterdam, the Netherlands",
+        "inceptionYear": 1985
+      },
+      "paths": [
+        "/rps_country_interest/NL/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q33581",
+      "name": "Sloviansk",
+      "countries": [
+        "UA"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        48.8533,
+        37.6059
+      ],
+      "facts": {
+        "shortDescription": "city in Kramatorsk Raion, Donetsk Oblast, Ukraine",
+        "inceptionYear": 1645,
+        "areaSquareKm": 58.9,
+        "elevationMeters": 74.0
+      },
+      "paths": [
+        "/rps_country/UA",
+        "/rps_country_interest/UA/regionalCities"
+      ]
+    }
+  ]
+}

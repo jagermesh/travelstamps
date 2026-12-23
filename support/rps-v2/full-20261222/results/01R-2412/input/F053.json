@@ -1,0 +1,314 @@
+{
+  "packet": "F053",
+  "places": [
+    {
+      "id": "wd:Q15278644",
+      "name": "Old Towns of Djenné",
+      "countries": [
+        {
+          "code": "ML",
+          "name": "Mali"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "UNESCO World Heritage cite",
+        "unescoYear": 1988
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15278644",
+      "coordinates": [
+        13.9064,
+        -4.555
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1547653",
+      "name": "Castellana Caves",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "karst cave system located in Castellana Grotte, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1547653",
+      "coordinates": [
+        40.8756,
+        17.1486
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks",
+        "/rps_country/IT"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1571753",
+      "name": "Hallingskarvet National Park",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Norway"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1571753",
+      "coordinates": [
+        60.6,
+        7.7
+      ],
+      "paths": [
+        "/rps_country/NO",
+        "/rps_country_interest/NO/nationalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1621383",
+      "name": "Hjálparfoss",
+      "countries": [
+        {
+          "code": "IS",
+          "name": "Iceland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1621383",
+      "coordinates": [
+        64.105,
+        -19.8369
+      ],
+      "paths": [
+        "/rps_country/IS",
+        "/rps_country_interest/IS/waterfalls",
+        "/rps_country_interest/IS/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1640500",
+      "name": "Wollaston Lake",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "large glacial lake in Saskatchewan, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1640500",
+      "coordinates": [
+        58.2503,
+        -103.2506
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q177174",
+      "name": "Icelandic Phallological Museum",
+      "countries": [
+        {
+          "code": "IS",
+          "name": "Iceland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Reykjavík, Iceland",
+        "openedYear": 1997
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q177174",
+      "coordinates": [
+        64.1485,
+        -21.9358
+      ],
+      "paths": [
+        "/rps_country_interest/IS/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q190210",
+      "name": "Mykonos",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Bourne Identity"
+      ],
+      "facts": {
+        "shortDescription": "island in the Cyclades, Greece"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q190210",
+      "coordinates": [
+        37.446,
+        25.3286
+      ],
+      "paths": [
+        "/rps_country_interest/GR/filmLocations",
+        "/rps_interest/filmLocations"
+      ],
+      "checks": [
+        "evidence",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q198963",
+      "name": "Zieleniec",
+      "countries": [
+        {
+          "code": "PL",
+          "name": "Poland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "village in Poland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q198963",
+      "coordinates": [
+        50.3361,
+        16.3878
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PL"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q202158",
+      "name": "Hämeenlinna",
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in the region of Kanta-Häme in Finland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q202158",
+      "coordinates": [
+        60.9944,
+        24.4667
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/FI/regionalCities",
+        "/rps_country/FI"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2039160",
+      "name": "Biržai Regional Park",
+      "countries": [
+        {
+          "code": "LT",
+          "name": "Lithuania"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "regional park in Lithuania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2039160",
+      "coordinates": [
+        56.201,
+        24.659
+      ],
+      "paths": [
+        "/rps_country/LT",
+        "/rps_country_interest/LT/stateAndRegionalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

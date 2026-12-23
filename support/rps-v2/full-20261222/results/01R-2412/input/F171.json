@@ -1,0 +1,297 @@
+{
+  "packet": "F171",
+  "places": [
+    {
+      "id": "wd:Q1546685",
+      "name": "Keep River National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Northern Territory, Australia",
+        "managedBy": "Parks and Wildlife Commission of the Northern Territory"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1546685",
+      "coordinates": [
+        -15.8164,
+        129.14
+      ],
+      "paths": [
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1548443",
+      "name": "Sultan Qaboos Grand Mosque",
+      "countries": [
+        {
+          "code": "OM",
+          "name": "Oman"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mosque",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mosque in Muscat, Sultanate of Oman"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1548443",
+      "coordinates": [
+        23.5839,
+        58.3892
+      ],
+      "paths": [
+        "/rps_country_interest/OM/historicSites"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1557760",
+      "name": "Liechtenstein National Museum",
+      "countries": [
+        {
+          "code": "LI",
+          "name": "Liechtenstein"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "historical museum in Vaduz (Liechtenstein)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1557760",
+      "coordinates": [
+        47.1383,
+        9.5227
+      ],
+      "paths": [
+        "/rps_country/LI"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1563354",
+      "name": "Musée Matisse",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Nice, France",
+        "openedYear": 1963
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1563354",
+      "coordinates": [
+        43.7194,
+        7.2761
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1573293",
+      "name": "Hamelin Pool Marine Nature Reserve",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Shark Bay world heritage area in the Gascoyne region of Western Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1573293",
+      "coordinates": [
+        -26.3833,
+        114.1667
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q165069",
+      "name": "Miramare Castle",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "castle in Trieste, Italy",
+        "architecturalStyle": "Gothic Revival, Carl Junker"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q165069",
+      "coordinates": [
+        45.7025,
+        13.7123
+      ],
+      "paths": [
+        "/rps_country/IT"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q166684",
+      "name": "Limbaži",
+      "countries": [
+        {
+          "code": "LV",
+          "name": "Latvia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city and capital of Limbaži Municipality, Latvia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q166684",
+      "coordinates": [
+        57.5147,
+        24.7131
+      ],
+      "paths": [
+        "/rps_country_interest/LV/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q16739",
+      "name": "Long Beach",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Los Angeles County, California, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q16739",
+      "coordinates": [
+        33.7681,
+        -118.1956
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1699032",
+      "name": "John Forrest National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Western Australia",
+        "managedBy": "Department of Parks and Wildlife"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1699032",
+      "coordinates": [
+        -31.8697,
+        116.0912
+      ],
+      "paths": [
+        "/rps_country/AU",
+        "/rps_country_interest/AU/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1702815",
+      "name": "Weerribben-Wieden National Park",
+      "countries": [
+        {
+          "code": "NL",
+          "name": "Kingdom of the Netherlands"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in the Netherlands",
+        "namedAfter": "Weerribben, De Wieden"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1702815",
+      "coordinates": [
+        52.7769,
+        5.9489
+      ],
+      "paths": [
+        "/rps_country_interest/NL/nationalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

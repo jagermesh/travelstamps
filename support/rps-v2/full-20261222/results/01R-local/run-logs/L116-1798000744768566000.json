@@ -1,0 +1,225 @@
+{
+  "packet": "L116",
+  "places": [
+    {
+      "id": "wd:Q1189277",
+      "findings": [
+        {
+          "path": "/rps_country_interest/UA/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Страна и музейный профиль согласованы; художественная специализация, год открытия и авторство архитектуры дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1200403",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.architect", "facts.openedYear"],
+          "reason": "Для станции метро указаны архитектор и год открытия, позволяющие сравнивать её архитектурно-исторические характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12061839",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка и год основания известны; отсутствуют характеристики природных объектов, существенные для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12072389",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип парка соответствует интересу, а площадь позволяет сравнивать территориальный масштаб парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q122896545",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна и тип парка согласованы; отсутствуют сведения о площади, природных или исторических особенностях территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1247287",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Римская триумфальная колонна соответствует категории памятников и имеет конкретную историко-архитектурную характеристику."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q127671",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CL/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.namedAfter"],
+          "reason": "Страна и аэропортовый профиль согласованы; международный тип, год открытия и происхождение названия дают основания для профильного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q128269",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Страна согласована; дата основания, площадь и высота города не раскрывают его особенности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1294439",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип города согласован; отсутствуют характеристики городской среды, культурного наследия или региональной роли."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q131546626",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NI/capitals",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и столичный тип согласованы; совмещение столичной функции с функциями муниципального и департаментского центра конкретизирует административную роль города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1318339",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Природный парк соответствует интересу; площадь и год основания позволяют сравнивать масштаб территории и историю её учреждения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1335201",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Церковь имеет конкретные исторические и архитектурные характеристики, позволяющие сравнивать её как самостоятельную культурную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q13437",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Карточка обозначает город, а факты описывают коммуну; возникает риск переноса территориальных характеристик административной единицы на городскую цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1362681",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота характеризуют озеро; отсутствует описание его природных особенностей, существенных для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1365666",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Тип населённого пункта соответствует интересу; отсутствуют конкретные характеристики городской среды, наследия или региональной роли."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1367269",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.openedYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Вокзал имеет конкретные историко-архитектурные характеристики, включая неоклассический стиль, авторство архитектуры и год открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q13680",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городская категория сопоставляется с описанием коммуны; использование её площади при сравнении городов создаёт риск подмены территориального охвата."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1391076",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны тип, площадь и год учреждения парка; отсутствуют конкретные характеристики природных объектов, значимые для самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1393304",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Страна и музейный тип согласованы; военная специализация, год открытия и авторство архитектуры дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1400558",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка объединяет библиотеку, музей и ботанические сады; описание охватывает библиотеку и музей, создавая риск переноса их характеристик на весь комплекс."
+        }
+      ]
+    }
+  ]
+}

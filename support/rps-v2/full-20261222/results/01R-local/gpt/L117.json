@@ -1,0 +1,231 @@
+{
+  "packet": "L117",
+  "places": [
+    {
+      "id": "wd:Q14440",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Указаны портовая функция, площадь и высота города. Недостаёт конкретных природных, культурных или исторических особенностей для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14442",
+      "findings": [
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип объекта согласован с интересом к озёрам. Площадь и высота расположения дают конкретные характеристики для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14689340",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и категория парка согласованы. При известном годе основания недостаёт сведений о природных или исторических особенностях парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14706379",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Страна, тип парка и управляющая организация согласованы. Недостаёт сведений о площади, ландшафтах или характерных природных объектах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14714352",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна и категория парка согласованы. При известной высоте недостаёт характеристик рельефа, природных объектов или исторического содержания парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q147557",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IM/mountains",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Гора расположена на острове Мэн. Высота 621 метр представляет конкретную характеристику для сравнения гор в указанной стране."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1478056",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Известны археологический характер объекта и его высота. Недостаёт сведений о сохранившихся сооружениях или историческом значении места."
+        },
+        {
+          "path": "/rps_country_interest/EC/historicSites",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Археологический объект в Эквадоре соответствует категории исторических мест. Недостаёт сведений об историческом периоде, культурной принадлежности или археологических находках."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1516096",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Карточка классифицирует объект как горнолыжный курорт, а факты характеризуют гору и её высоту. Возможна подмена объекта сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q151765",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.heightMeters", "facts.architect", "facts.architecturalStyle", "facts.floors"],
+          "reason": "Небоскрёб соответствует архитектурной достопримечательности. Высота, этажность, архитектор и архитектурный стиль дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1551842",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TH/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Подтверждены категория национального парка и принадлежность Таиланду. Площадь 131 квадратный километр позволяет сравнивать территориальный масштаб парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q157034",
+      "findings": [
+        {
+          "path": "/rps_country/MK",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна согласована, известны административная роль и высота города. Недостаёт конкретных культурных, архитектурных или природных особенностей самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q160493",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип и региональный контекст согласованы. Площадь позволяет сопоставлять территориальный масштаб городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q162442",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Характеристика метрополии, расположение в Уттар-Прадеше и площадь дают основания для сравнения городского масштаба и регионального контекста."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1631583",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["kind", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип провинциального парка согласован с карточкой, известна его площадь. Недостаёт конкретных природных особенностей, характеризующих парк как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16507472",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NZ/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад в Новой Зеландии соответствует категории природных достопримечательностей. Высота 155 метров даёт конкретное основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16558",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.namedAfter"],
+          "reason": "Известны административная роль, возраст, площадь и происхождение названия города. Недостаёт конкретных городских достопримечательностей или культурных особенностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q167109",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип согласован с выбранной категорией. Площадь 92,2 квадратного километра позволяет сопоставлять территориальный масштаб городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16810",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип аэропорта создаёт риск подмены самостоятельной цели поездки транспортным узлом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16921416",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Статус объекта Всемирного наследия согласован с категорией достопримечательностей. Статус и год включения дают конкретные характеристики для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q171639",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IL/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Город в Израиле соответствует стране и категории сравнения. Площадь и год основания характеризуют территориальный масштаб и возраст города."
+        }
+      ]
+    }
+  ]
+}

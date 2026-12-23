@@ -1,0 +1,291 @@
+{
+  "packet": "L054",
+  "places": [
+    {
+      "id": "wd:Q2946",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/filmLocations",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Французская принадлежность дворца согласована, но отсутствуют сведения о конкретных съёмках."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Описание дворца и музея не содержит сведений о его использовании в кинематографе."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3015338",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка подтверждён, площадь позволяет сравнивать масштабы природоохранных территорий."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q308805",
+      "findings": [
+        {
+          "path": "/rps_interest/caves",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание буддийских храмовых гротов устанавливает конкретный тип пещерного объекта и его культурный контекст."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3320514",
+      "findings": [
+        {
+          "path": "/rps_country/MX",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Курорт расположен в Мексике, но конкретные характеристики горнолыжного отдыха или других курортных занятий отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q336438",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Городской тип согласован, указаны региональная принадлежность, площадь и год основания города."
+        },
+        {
+          "path": "/rps_country/JP",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Принадлежность Японии установлена, но отсутствуют конкретные культурные, исторические или природные особенности города как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q33935",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает городской тип, площадь и год основания дают конкретные параметры сравнения городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3486815",
+      "findings": [
+        {
+          "path": "/rps_country/IL",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Тип объекта и страна согласованы, но отсутствуют сведения о природных или исторических особенностях самого парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3497",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Итальянская принадлежность согласована, площадь и высота муниципального объекта дают конкретные параметры сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q385191",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Аэропорт обслуживает Хургаду, поэтому возникает риск переноса привлекательности обслуживаемого города на самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country/EG",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Египетская принадлежность согласована, но транспортная функция аэропорта создаёт риск подмены самостоятельной цели поездки обслуживаемым городом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3895694",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка согласован, указана конкретная площадь природоохранной территории."
+        },
+        {
+          "path": "/rps_country_interest/IE/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Национальный парк расположен в Ирландии, его площадь позволяет сравнивать масштабы парков страны."
+        },
+        {
+          "path": "/rps_country/IE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна, тип и площадь парка известны, но отсутствует описание конкретных ландшафтов, экосистем или иных особенностей цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4078778",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание указывает на конкретное геологическое образование, которое служит основанием для сравнения самостоятельных природных целей поездки."
+        },
+        {
+          "path": "/rps_country/YE",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Принадлежность Йемену согласована, геологический провал представляет конкретный предмет сравнения природных объектов страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q44856",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Обслуживание Тайбэя создаёт риск переноса характеристик города на аэропорт при сравнении самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q463141",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Масштаб национального парка и указанный год ЮНЕСКО дают конкретные основания для сравнения природных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q476465",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание относится к коммуне, тогда как подтип обозначает горнолыжный курорт. Возможна подмена муниципального объекта курортом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4775016",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Песчаные дюны представляют конкретную природную особенность самого объекта для сравнения целей поездки."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Природоохранный тип согласован со сведениями об управляющей организации и конкретной среде обитания среди песчаных дюн."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Американский контекст согласован, наличие песчаных дюн даёт конкретное основание для сравнения природных объектов страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49486187",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Американская принадлежность парка согласована, но отсутствуют конкретные характеристики его территории, ландшафта или природной среды."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание парка не содержит сведений о площади, природных особенностях или других характеристиках для сравнения региональных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4984158",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип музея и год основания известны, но отсутствуют конкретные сведения об экспозиции или архитектурных особенностях достопримечательности."
+        },
+        {
+          "path": "/rps_country_interest/TW/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Принадлежность Тайваню согласована, но отсутствуют сведения об особенностях музея для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q500945",
+      "findings": [
+        {
+          "path": "/rps_country_interest/HU/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип аэропорта и венгерская принадлежность согласованы, год открытия позволяет сравнивать исторический возраст аэропортов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5017386",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Американский природоохранный контекст согласован, но отсутствуют конкретные сведения об охраняемых экосистемах, видах или площади территории."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Принадлежность США согласована, но отсутствует описание природных особенностей территории как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5140411",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Описание подтверждает тип провинциального парка, но отсутствуют конкретные сведения о его площади, ландшафте или природных особенностях."
+        }
+      ]
+    }
+  ]
+}

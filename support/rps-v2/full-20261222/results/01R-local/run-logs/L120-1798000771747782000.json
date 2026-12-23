@@ -1,0 +1,231 @@
+{
+  "packet": "L120",
+  "places": [
+    {
+      "id": "wd:Q2661366",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание подтверждает тип объекта и страну. Площадь и высота над уровнем моря дают конкретные характеристики природной достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2670579",
+      "findings": [
+        {
+          "path": "/rps_country/IL",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна согласована, но отсутствуют сведения о размерах, природных образованиях или других особенностях пещеры как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2672127",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BE/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна и тип достопримечательности согласованы. Не указаны геологические, природные или исторические особенности пещеры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2687278",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Карточка описывает улицу без конкретных архитектурных, исторических или культурных характеристик, важных для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q271417",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип города, год основания и площадь известны. Отсутствуют сведения о его природных или культурных особенностях как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q28209184",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Описание и год основания характеризуют парк административно и хронологически. Не указаны природные особенности или другие основания для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2834810",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание определяет объект как муниципальный округ со статусом города. Возникает риск переноса характеристик всего округа на городскую цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q283536",
+      "findings": [
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера согласован с интересом. Площадь и высота над уровнем моря позволяют сравнивать его физические характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q284817",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип национального парка подтверждён описанием. Площадь и год основания дают конкретные характеристики для тематического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2908664",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны местоположение, тип и год основания парка. Отсутствуют конкретные исторические, природные или культурные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2946551",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип памятника и площадь конкретизированы. Отсутствуют сведения о связи именно этих каменных кругов с объектом наследия ЮНЕСКО."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q30016718",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указанный провинциальный подтип расходится с описанием объекта как территориального парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q30016722",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указанный провинциальный подтип расходится с описанием объекта как территориального парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3079168",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters", "facts.managedBy"],
+          "reason": "Национальный лес описан как охраняемая территория. Площадь, высота над уровнем моря и управляющая организация дают основания для природоохранного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3094799",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Известны профиль музея и год открытия. Отсутствуют характеристики коллекции, экспозиции или культурного значения как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/GB/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна и музейный тип согласованы. Художественный профиль и год открытия дают конкретные основания для тематического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3117388",
+      "findings": [
+        {
+          "path": "/rps_interest/museums",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Исторический профиль музея и год открытия дают конкретные основания для сравнения в рамках музейного интереса."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3179958",
+      "findings": [
+        {
+          "path": "/rps_interest/waterfalls",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип соответствует интересу к водопадам. Отсутствуют сведения о высоте падения воды, каскадах или других физических особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3181816",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Местоположение здания и год открытия известны. Не указаны его архитектурные особенности, историческая функция или культурное значение для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3238270",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Исторический объект имеет указанную площадь и год ЮНЕСКО. Эти характеристики согласуются с тематикой сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q32796",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Подтип обозначает место погружения, тогда как факты характеризуют подводную лодку и её принадлежность. Возникает риск подмены места историческим судном."
+        }
+      ]
+    }
+  ]
+}

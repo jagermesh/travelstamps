@@ -1,0 +1,249 @@
+{
+  "packet": "L093",
+  "places": [
+    {
+      "id": "wd:Q1414059",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "countries", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Французский городской парк имеет конкретные характеристики площади и года открытия для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Недостаточно сведений об особенностях парка как самостоятельной цели поездки по Франции."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14407",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CH/lakes",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип объекта и страна согласованы, площадь и высота дают конкретные параметры сравнения швейцарских озёр."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14436",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CH/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Швейцарское озеро включено в достопримечательности и имеет конкретные географические характеристики для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1456525",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "kind", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Категория охраняемого объекта и страна согласованы, однако отсутствует описание конкретных природных особенностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14710461",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип парка соответствует интересу, но отсутствуют сведения о его площади, ландшафтах или природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1474238",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Расположение у залива Фанди, площадь парка и указанная высшая точка дают конкретные основания для географического сравнения самостоятельных направлений."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14917275",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Художественный профиль музея и год открытия дают основания для сравнения культурных достопримечательностей."
+        },
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Музей находится в Германии, его художественный профиль и год открытия применимы к сравнению достопримечательностей страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1497827",
+      "findings": [
+        {
+          "path": "/rps_country/BG",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Для сравнения музея как самостоятельной цели поездки по Болгарии недостаёт конкретных сведений о коллекциях или экспозициях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15262467",
+      "findings": [
+        {
+          "path": "/rps_country/SY",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указана группа норий в Сирии, однако отсутствуют сведения о её масштабе, истории и особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1546685",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters", "facts.inceptionYear"],
+          "reason": "Тип национального парка подтверждён описанием, площадь, высота и год создания позволяют сравнивать парки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1548443",
+      "findings": [
+        {
+          "path": "/rps_country_interest/OM/historicSites",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна согласована, однако одного года основания мечети недостаточно для характеристики её исторического значения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1557760",
+      "findings": [
+        {
+          "path": "/rps_country/LI",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Для сравнения исторического музея как самостоятельной цели поездки по Лихтенштейну недостаёт сведений о содержании коллекций."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1563354",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Художественный профиль и год открытия французского музея дают конкретные основания для сравнения культурных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1573293",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь и расположение морской охраняемой территории указаны, однако отсутствуют сведения о её собственных природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q165069",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Итальянский замок имеет конкретные исторические и архитектурные характеристики для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q166684",
+      "findings": [
+        {
+          "path": "/rps_country_interest/LV/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административная роль, год основания и площадь города дают конкретные основания для сравнения региональных городов Латвии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16739",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Общие географические и исторические параметры города не раскрывают его особенностей как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Страна согласована, однако для сравнения самостоятельных направлений США недостаёт сведений о конкретных достопримечательностях или особенностях города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1699032",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Для сравнения парка как самостоятельной цели поездки по Австралии недостаёт сведений о его характерных ландшафтах или природных объектах."
+        },
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип и страна согласованы, год создания, площадь и высота дают параметры сравнения австралийских национальных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1702815",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NL/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и страна согласованы, указанные год создания и площадь предоставляют конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q172415",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Год основания, площадь и высота города дают конкретные исторические и географические параметры сравнения региональных городов."
+        }
+      ]
+    }
+  ]
+}

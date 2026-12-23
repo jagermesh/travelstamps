@@ -1,0 +1,225 @@
+{
+  "packet": "L114",
+  "places": [
+    {
+      "id": "wd:Q894563",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Охраняемая территория и управляющая организация указаны, но отсутствуют конкретные характеристики природных комплексов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q894634",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Ботанический сад расположен в Великобритании. Площадь и год открытия дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q907366",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters", "facts.architect"],
+          "reason": "Тип монумента, высота, дата создания и авторство позволяют сравнивать колонну как самостоятельный объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q907387",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters"],
+          "reason": "Возраст и высота характеризуют скульптуру, однако указано прежнее местоположение. Возникает риск подмены объекта его историческим окружением."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q913099",
+      "findings": [
+        {
+          "path": "/rps_country/PS",
+          "status": "scope",
+          "fields": ["countries", "kind", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Карточка национального парка описывает гору и содержит несколько стран. Границы парка и контекст именно PS не конкретизированы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q916536",
+      "findings": [
+        {
+          "path": "/rps_country_interest/HN/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городской тип и страна согласованы. Отсутствуют конкретные особенности городской среды, культурных объектов или природного контекста."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q9279",
+      "findings": [
+        {
+          "path": "/rps_country/BN",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Столичный статус, положение крупнейшего города Брунея и площадь дают основания для сравнения городских направлений внутри страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q938835",
+      "findings": [
+        {
+          "path": "/rps_country/MX",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Указаны административная роль, возраст, площадь и высота города. Недостаёт конкретных особенностей, характеризующих его как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q94535085",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание исторического места не раскрывает его характеристики в качестве парка. Возможна подмена паркового интереса историческим."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q946194",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Озеро включено в соответствующую группу. Площадь и высота характеризуют непосредственно природный объект для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q954222",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Профиль музея, страна и год открытия согласованы. Недостаёт конкретных характеристик коллекции, экспозиции или музейного здания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q955433",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Сведения характеризуют транспортный объект. Возникает риск подмены сравнения самостоятельных целей поездки сравнением аэропортовой инфраструктуры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q970335",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IR/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Музейный тип и иранский контекст согласованы. Год открытия, архитектурное авторство и стиль дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q974478",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип и высота характеризуют горнолыжный курорт. Возможна подмена сравнения достопримечательностей сравнением горнолыжных направлений."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q974525",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AF/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Указаны тип природного объекта и высота. Недостаёт характеристик ландшафта, протяжённости или конкретных особенностей долины."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q990738",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EC/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип города и региональная принадлежность согласованы. Недостаёт конкретных городских, культурных или природных особенностей для сравнения направлений."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q210161",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EC/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters", "facts.areaSquareKm"],
+          "reason": "Статус столицы провинции, площадь и высота 2580 метров дают конкретный административный и географический контекст сравнения региональных городов Эквадора."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14475870",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CN/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Указаны тип пляжа и местоположение. Отсутствуют конкретные характеристики береговой линии, размеров или природного окружения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1865583",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["name", "countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Национальный монумент связан по названию с полем сражения. Природоохранный интерес не раскрыт, возможна его подмена историческим."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4874735",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип парка и страна согласованы. Недостаёт конкретных характеристик территории, природных объектов или рекреационных возможностей."
+        }
+      ]
+    }
+  ]
+}

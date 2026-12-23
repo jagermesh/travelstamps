@@ -1,0 +1,273 @@
+{
+  "packet": "L068",
+  "places": [
+    {
+      "id": "wd:Q317524",
+      "findings": [
+        {
+          "path": "/rps_country/BE",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Парк расположен в двух странах, площадь приведена без выделения бельгийской части."
+        },
+        {
+          "path": "/rps_country_interest/BE/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["groups", "countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тематика природных парков согласована, но отсутствуют отдельные характеристики территории парка в Бельгии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q32155309",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NZ/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Указаны тип природного объекта и страна, но отсутствуют отличительные особенности бухты как достопримечательности."
+        },
+        {
+          "path": "/rps_country/NZ",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Расположение в Новой Зеландии подтверждено, но конкретные особенности бухты для сравнения самостоятельных целей поездки отсутствуют."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Описание бухты не содержит отличительных природных или визуальных характеристик, значимых для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q330643",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип города, дата основания и площадь указаны, но отсутствуют конкретные культурные или природные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3358410",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IS/museums",
+          "status": "consistent",
+          "fields": ["subtype", "countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Музейный профиль, расположение в Исландии, масштаб учреждения изобразительного искусства и год открытия дают основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364080",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["subtype", "countries", "facts.shortDescription", "facts.highestPoint"],
+          "reason": "Тип парка штата и американская локализация согласованы, указана конкретная высшая точка парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364342",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание общественного парка в центре города не уточняет принадлежность к паркам штата или региональным паркам."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q337",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Страна и количественные параметры озера указаны, но отсутствуют отличительные природные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q338844",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городской тип согласован с тематикой, дата основания, площадь и высота дают конкретные параметры сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3480309",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IS/museums",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Страна и музейный профиль согласованы, но отсутствуют конкретные сведения о коллекции или специализации художественного музея."
+        },
+        {
+          "path": "/rps_country/IS",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Расположение музея в Исландии указано, но отсутствуют отличительные характеристики его собрания или культурной роли."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37408",
+      "findings": [
+        {
+          "path": "/rps_interest/waterfalls",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Тип водопада подтверждён, но отсутствуют сведения о высоте, каскадах или других физических характеристиках."
+        },
+        {
+          "path": "/rps_country_interest/LK/waterfalls",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Тип водопада и страна согласованы, но отсутствуют конкретные характеристики для сравнения водопадов Шри-Ланки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37424",
+      "findings": [
+        {
+          "path": "/rps_country/LK",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Указан водопад в Шри-Ланке без отличительных природных характеристик, значимых для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3748",
+      "findings": [
+        {
+          "path": "/rps_country/LR",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Столичный статус и сведения об основании и наименовании города указаны, но отсутствуют конкретные особенности его культурной или природной среды."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37820",
+      "findings": [
+        {
+          "path": "/rps_interest/waterfalls",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Тип объекта подтверждён, но высота, строение водопада и другие физические характеристики отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q38305",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Каскадный водопад высотой 900 метров описан как высочайший в США, что даёт конкретное основание для сравнения природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3895644",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Итальянская локализация, площадь и дата основания природной территории указаны, но отсутствуют сведения о её природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q42153",
+      "findings": [
+        {
+          "path": "/rps_country/KR",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны южнокорейская локализация и площадь города, но отсутствуют его конкретные культурные или природные особенности."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и площадь города не раскрывают его отличительные характеристики как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4255374",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.heightMeters", "facts.floors", "facts.architect"],
+          "reason": "Российская локализация, высота небоскрёба, этажность и архитектурное авторство дают конкретные основания для сравнения архитектурных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q428858",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Особая религиозная значимость мечети, высота и архитектурный стиль дают конкретные основания для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4442880",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Указаны охраняемый характер территории, площадь и дата основания, но отсутствуют конкретные ландшафтные или природные особенности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4750692",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Охраняемая природная территория согласована с тематикой, площадь и дата основания дают конкретные параметры сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип охраняемой территории и площадь указаны, но отсутствуют отличительные ландшафтные или биологические характеристики."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Американская локализация и площадь территории указаны, но отсутствуют конкретные природные особенности самостоятельной цели поездки."
+        }
+      ]
+    }
+  ]
+}

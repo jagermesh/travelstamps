@@ -1,0 +1,317 @@
+{
+  "packet": "F092",
+  "places": [
+    {
+      "id": "wd:Q39510",
+      "name": "Ashtarak",
+      "countries": [
+        {
+          "code": "AM",
+          "name": "Armenia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Armenia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q39510",
+      "coordinates": [
+        40.3,
+        44.4
+      ],
+      "paths": [
+        "/rps_country/AM",
+        "/rps_country_interest/AM/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4013975",
+      "name": "Virginia Museum of Fine Arts",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Richmond, Virginia",
+        "openedYear": 1934,
+        "architect": "Rick Mather"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4013975",
+      "coordinates": [
+        37.5564,
+        -77.4747
+      ],
+      "paths": [
+        "/rps_interest/museums",
+        "/rps_country_interest/US/museums",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q44057",
+      "name": "Millennium Bridge",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Guardians of the Galaxy",
+        "Harry Potter"
+      ],
+      "facts": {
+        "shortDescription": "bridge in London",
+        "openedYear": 2000,
+        "architect": "Norman Foster",
+        "lengthMeters": 325
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q44057",
+      "coordinates": [
+        51.5102,
+        -0.0984
+      ],
+      "paths": [
+        "/rps_country_interest/GB/filmLocations",
+        "/rps_interest/filmLocations"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q461793",
+      "name": "Cairo International Airport",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "International Airport just outside Cairo, Egypt",
+        "namedAfter": "Cairo, Cairo Governorate",
+        "managedBy": "Cairo Airport Company"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q461793",
+      "coordinates": [
+        30.1219,
+        31.4056
+      ],
+      "paths": [
+        "/rps_country/EG",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q466786",
+      "name": "Newark Liberty International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in Newark, New Jersey",
+        "openedYear": 1928,
+        "namedAfter": "Newark",
+        "managedBy": "Port Authority of New York and New Jersey"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q466786",
+      "coordinates": [
+        40.6925,
+        -74.1686
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q47157",
+      "name": "King Khalid International Airport",
+      "countries": [
+        {
+          "code": "SA",
+          "name": "Saudi Arabia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Riyadh, Saudi Arabia",
+        "openedYear": 1983,
+        "namedAfter": "Riyadh, Khalid of Saudi Arabia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q47157",
+      "coordinates": [
+        24.9576,
+        46.6988
+      ],
+      "paths": [
+        "/rps_country_interest/SA/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q478926",
+      "name": "Casa Rosada",
+      "countries": [
+        {
+          "code": "AR",
+          "name": "Argentina"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Executive mansion and office of the President of Argentina"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q478926",
+      "coordinates": [
+        -34.6081,
+        -58.3703
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4870048",
+      "name": "Battle Ground Lake State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Washington State, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4870048",
+      "coordinates": [
+        45.8054,
+        -122.494
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q49227",
+      "name": "Winston-Salem",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in and the county seat of Forsyth County, North Carolina, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49227",
+      "coordinates": [
+        36.1025,
+        -80.2606
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5024893",
+      "name": "Cama Beach Historical State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Washington State, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5024893",
+      "coordinates": [
+        48.1422,
+        -122.515
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

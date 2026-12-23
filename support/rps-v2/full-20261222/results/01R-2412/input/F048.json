@@ -1,0 +1,315 @@
+{
+  "packet": "F048",
+  "places": [
+    {
+      "id": "wd:Q3364736",
+      "name": "French River Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park of Ontario, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364736",
+      "coordinates": [
+        45.9656,
+        -80.8708
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/CA/stateAndRegionalParks",
+        "/rps_country/CA"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q38522",
+      "name": "Gibbon Falls",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall on the Gibbon River in northwestern Yellowstone National Park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q38522",
+      "coordinates": [
+        44.654,
+        -110.7707
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/waterfalls",
+        "/rps",
+        "/rps_interest/waterfalls"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4784185",
+      "name": "Arapaho National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Colorado",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4784185",
+      "coordinates": [
+        40.1833,
+        -105.8506
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q5035043",
+      "name": "Cape Sebastian State Scenic Corridor",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Cape Sebastian Scenic Corridor, administered by the Oregon Parks and Recreation Department, is a state park known for its panoramic views and hiking trails​​.",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5035043",
+      "coordinates": [
+        42.3323,
+        -124.428
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q700908",
+      "name": "Yubu Island",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "island"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q700908",
+      "coordinates": [
+        24.345,
+        123.935
+      ],
+      "paths": [
+        "/rps_country_interest/JP/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7588055",
+      "name": "St. Francois State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Missouri, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7588055",
+      "coordinates": [
+        37.9769,
+        -90.5183
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q852238",
+      "name": "Onitsha",
+      "countries": [
+        {
+          "code": "NG",
+          "name": "Nigeria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "City in Anambra state, Nigeria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q852238",
+      "coordinates": [
+        6.133,
+        6.7924
+      ],
+      "paths": [
+        "/rps_country_interest/NG/regionalCities",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q92089",
+      "name": "Fort Boyard",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "fort in Charente-Maritime, France",
+        "architect": "military engineering"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q92089",
+      "coordinates": [
+        45.9996,
+        -1.2139
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/FR/historicSites",
+        "/rps_country/FR"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q929859",
+      "name": "Orlando International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Orlando, Florida, United States",
+        "openedYear": 1976,
+        "namedAfter": "Orlando"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q929859",
+      "coordinates": [
+        28.4294,
+        -81.3089
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q52998",
+      "name": "Richmond Hill",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Ontario, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q52998",
+      "coordinates": [
+        43.8714,
+        -79.4372
+      ],
+      "paths": [
+        "/rps_country/CA",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/CA/regionalCities",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

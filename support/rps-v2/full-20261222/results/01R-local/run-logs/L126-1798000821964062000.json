@@ -1,0 +1,225 @@
+{
+  "packet": "L126",
+  "places": [
+    {
+      "id": "wd:Q842143",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BR/regionalCities",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка города описывает муниципалитет, площадь которого может охватывать территорию за пределами городской застройки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q845880",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SE/lakes",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Озеро находится в Швеции, его площадь и высотное положение дают конкретные характеристики для сравнения озёр."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q856259",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IN/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Страновой контекст согласован, назначение сооружения и архитектура Великих Моголов дают основание для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q862200",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["kind", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Морской охраняемый парк площадью 100 квадратных километров соответствует природоохранной тематике и имеет конкретную характеристику масштаба."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q869788",
+      "findings": [
+        {
+          "path": "/rps_country/BH",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Местоположение, тип и год открытия музея указаны, но отсутствуют сведения о тематике и содержании коллекции."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q874270",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PH/regionalCities",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Город расположен на Филиппинах, а роль административного центра провинции и площадь позволяют сравнивать его с региональными городами."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q883831",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны тип населённого пункта и площадь, но отсутствуют сведения о его региональной роли или характерных городских особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8854",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Степень урбанизации, дата основания и площадь характеризуют город, но отсутствуют конкретные особенности, обосновывающие самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q891027",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Известны расположение озера в национальном парке и высота, но отсутствуют сведения об отличительных природных особенностях самого озера."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q893086",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип национального парка подтверждается описанием, площадь и высотное положение дают конкретные параметры сравнения парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q895056",
+      "findings": [
+        {
+          "path": "/rps_interest/beaches",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип пляжа согласован с интересом, но отсутствуют сведения о береговом ландшафте, покрытии или других характерных особенностях пляжа."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q895368",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Расположение в Великобритании, военная тематика музея и год открытия дают конкретное основание для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q9067090",
+      "findings": [
+        {
+          "path": "/rps_country/SZ",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Страна, природоохранный тип, площадь и дата основания указаны, но отсутствуют характерные сведения о природе парка как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q910370",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BR/historicSites",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Подтип обозначает археологический объект, тогда как описание идентифицирует объект как футбольный стадион."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q912192",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Дворцовое сооружение с барочной архитектурой, датой основания и указанным государственным назначением имеет конкретные архитектурные и исторические характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q918064",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание соответствует национальному парку, площадь и высотное положение предоставляют конкретные параметры для тематического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q926536",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.heightMeters"],
+          "reason": "Авторство скульптуры, дата создания и высота дают конкретные художественные и масштабные характеристики самостоятельного памятника."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q940746",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны конкретное архитектурное сооружение, его автор и период строительства, позволяющие сравнивать его с другими достопримечательностями."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q943839",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь, расположение и речной сток характеризуют озеро, но отсутствуют сведения о природных особенностях, обосновывающих отдельную поездку."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q954262",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/unesco",
+          "status": "scope",
+          "fields": ["groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Указан год ЮНЕСКО, однако принадлежность колокольни собору требует уточнения границ объекта наследия и основания включения самой башни."
+        }
+      ]
+    }
+  ]
+}

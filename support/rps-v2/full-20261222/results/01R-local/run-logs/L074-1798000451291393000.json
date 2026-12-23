@@ -1,0 +1,249 @@
+{
+  "packet": "L074",
+  "places": [
+    {
+      "id": "wd:Q192225",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Городской тип подтверждается описанием, год основания и площадь позволяют сравнивать историю и масштаб городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1929363",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/beaches",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание относится к морскому курорту, карточка обозначает пляж. Возникает риск переноса характеристик всего курорта на отдельный пляж."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q193420",
+      "findings": [
+        {
+          "path": "/rps_country/RO",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны административная роль города в Румынии и год основания. Не описаны конкретные исторические или культурные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1938854",
+      "findings": [
+        {
+          "path": "/rps_country/MX",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип водопада и мексиканский контекст согласованы. Не указаны высота, ширина или особенности природного окружения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1970614",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип, площадь и год основания парка известны. Не описаны природные особенности, позволяющие сравнить его как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1970945",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architect"],
+          "reason": "Художественный профиль музея, год основания и указанные архитекторы дают конкретные культурные и архитектурные основания для сравнения."
+        },
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architect"],
+          "reason": "Описание подтверждает художественный музей в США. Год основания и сведения об архитекторах дают основания для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q19746970",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ID/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Пляж расположен в Индонезии согласно описанию. Не указаны особенности берега или ландшафта, характеризующие его как достопримечательность."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указаны тип объекта и местоположение. Отсутствуют конкретные природные характеристики пляжа для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country/ID",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Индонезийский контекст согласован. Не описаны размеры пляжа, особенности побережья или природного окружения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q199551",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IR/lakes",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание подтверждает солёное озеро в Иране. Площадь, высота и солёный характер водоёма непосредственно относятся к сравнению озёр."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q200605",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны французский заморский контекст, административная роль и площадь города. Конкретные культурные или природные особенности самостоятельной цели поездки отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q202905",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/lakes",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает пресноводное озеро в США. Площадь и тип воды дают конкретные характеристики для сравнения озёр."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q20473484",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TR/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Геопарк расположен в Турции. Его площадь и год основания дают конкретные основания для сравнения парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q205119",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Известны административная роль, площадь и высота города. Не описаны конкретные культурные или природные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2060860",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Музейный тип и страновой контекст согласованы. Указанные архитектор, георгианский стиль и год основания конкретизируют историко-архитектурные характеристики объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q207680",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Вулкан относится к Грузии и России. Высота и относительная высота характеризуют весь объект, без уточнения особенностей российской стороны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2097137",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Известны тип, площадь и год основания парка. Не описаны ландшафты или другие природные особенности самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип национального парка подтверждён описанием. Площадь и год основания позволяют сравнивать масштаб и историю национальных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q21283576",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Карточка обозначает природный парк, описание характеризует горный массив. Возникает риск переноса характеристик всего массива на парк."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q215327",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FI/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear", "facts.managedBy"],
+          "reason": "Описание подтверждает международный аэропорт в Финляндии. Площадь, год открытия и управляющая организация дают конкретные основания для сравнения аэропортов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q218861",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Городской тип согласован. Прежняя столичная роль, год основания и высота дают исторические и географические основания для сравнения городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2233532",
+      "findings": [
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Описание относится к объекту Всемирного наследия в Париже, подтип обозначает исторический город. Возможна подмена конкретного объекта городом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2297982",
+      "findings": [
+        {
+          "path": "/rps_interest/museums",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Музейный тип подтверждён описанием. Указанные архитектор и год открытия позволяют сравнивать архитектурные характеристики и историю музеев."
+        }
+      ]
+    }
+  ]
+}

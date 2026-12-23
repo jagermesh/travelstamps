@@ -1,0 +1,323 @@
+{
+  "packet": "F071",
+  "places": [
+    {
+      "id": "wd:Q15523",
+      "name": "Lake Como",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "filmLocations",
+        "lakes",
+        "landmarks"
+      ],
+      "films": [
+        "Star Wars: Episode II – Attack of the Clones",
+        "Casino Royale",
+        "Quantum of Solace",
+        "Once Upon a Time in America",
+        "Ocean's Eleven",
+        "Ocean's Twelve"
+      ],
+      "facts": {
+        "shortDescription": "lake in Lombardy, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15523",
+      "coordinates": [
+        46.0,
+        9.2667
+      ],
+      "paths": [
+        "/rps_country_interest/IT/filmLocations",
+        "/rps_interest/filmLocations"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q1552366",
+      "name": "Château du Haut-Koenigsbourg",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "La Grande Illusion"
+      ],
+      "facts": {
+        "shortDescription": "castle in Alsace, France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1552366",
+      "coordinates": [
+        48.2494,
+        7.3442
+      ],
+      "paths": [
+        "/rps_country_interest/FR/filmLocations",
+        "/rps_interest/filmLocations"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1552915",
+      "name": "Lake Guatavita",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Cundinamarca Department, Colombia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1552915",
+      "coordinates": [
+        4.9772,
+        -73.7756
+      ],
+      "paths": [
+        "/rps_country_interest/CO/lakes",
+        "/rps_country_interest/CO/landmarks",
+        "/rps_interest/landmarks",
+        "/rps_country/CO"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1573860",
+      "name": "Hammersmith Bridge",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "suspension bridge in London, England, UK",
+        "openedYear": 1827,
+        "lengthMeters": 210
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1573860",
+      "coordinates": [
+        51.4889,
+        -0.2297
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ],
+      "checks": [
+        "access",
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q1579682",
+      "name": "Lal Suhanra National Park",
+      "countries": [
+        {
+          "code": "PK",
+          "name": "Pakistan"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Punjab, Pakistan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1579682",
+      "coordinates": [
+        29.3167,
+        71.9167
+      ],
+      "paths": [
+        "/rps_country/PK"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1582404",
+      "name": "Jervis Bay National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1582404",
+      "coordinates": [
+        -34.9872,
+        150.756
+      ],
+      "paths": [
+        "/rps_country_interest/AU/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q163758",
+      "name": "Vinson Massif",
+      "countries": [
+        {
+          "code": "AQ",
+          "name": "Antarctica"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "massif containing the highest peak in Antarctica",
+        "prominenceMeters": 4892,
+        "namedAfter": "Carl Vinson"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q163758",
+      "coordinates": [
+        -78.5256,
+        -85.6172
+      ],
+      "paths": [
+        "/rps_country_interest/AQ/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1730",
+      "name": "Tanauan",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city of the Philippines in the province of Batangas"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1730",
+      "coordinates": [
+        14.0833,
+        121.15
+      ],
+      "paths": [
+        "/rps_country_interest/PH/regionalCities",
+        "/rps_country/PH"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q173270",
+      "name": "Veracruz",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Veracruz Municipality, State of Veracruz, Mexico"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q173270",
+      "coordinates": [
+        19.1903,
+        -96.1533
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/MX/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1801226",
+      "name": "Lalbagh Fort",
+      "countries": [
+        {
+          "code": "BD",
+          "name": "Bangladesh"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Mughal Architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1801226",
+      "coordinates": [
+        23.719,
+        90.3881
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/BD",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/BD/historicSites"
+      ],
+      "checks": []
+    }
+  ]
+}

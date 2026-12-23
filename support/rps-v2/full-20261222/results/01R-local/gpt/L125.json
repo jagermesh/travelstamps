@@ -1,0 +1,237 @@
+{
+  "packet": "L125",
+  "places": [
+    {
+      "id": "wd:Q729370",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Астрономические часы 1410 года обладают конкретной исторической характеристикой для сравнения самостоятельных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q730139",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Тип парка соответствует интересу, но отсутствуют сведения о природных или рекреационных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7335382",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип, площадь и год основания рекреационной территории указаны, однако конкретные особенности для сравнения самостоятельных целей поездки отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q733738",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Страна согласована, но характеристики международного аэропорта не раскрывают его особенности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q742598",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип пещеры указан, но отсутствуют сведения о её геологических, исторических или других отличительных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7590832",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Подтип исторического города противоречит описанию отдельной крепости возле города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q764186",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "groups", "facts.shortDescription"],
+          "reason": "Различие между подтипом зоопарка и описанием тематического парка создаёт риск смешения zoolогического интереса и опыта посещения всего парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q774882",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["kind", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Характер охраняемой водно-болотной территории и её площадь дают конкретные основания для сравнения природных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7825165",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, однако подтип парка и описание исторического дома с усадьбой создают неопределённость относительно границ сравниваемого объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7842405",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание пляжа штата соответствует региональному интересу и указывает конкретный тип рекреационной территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q791635",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Размер и возраст национального парка известны, но отсутствуют характеристики природных объектов, определяющих его самостоятельную привлекательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7971803",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна и тип согласованы, исторический характер парка, год основания и площадь дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q79880",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городские географические параметры указаны, но отсутствуют сведения о региональной роли или характерных городских достопримечательностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7991937",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Канадский провинциальный парк соответствует стране и интересу, его площадь позволяет сравнивать масштаб территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8002059",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Страна и интерес согласованы, но происхождение названия не раскрывает природные, исторические или рекреационные особенности парка."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Тип парка соответствует интересу, но отсутствуют конкретные характеристики территории для сравнения с другими региональными парками."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8033864",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и год основания парка указаны, но отсутствуют сведения о характере его территории и рекреационных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q805442",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["name", "subtype", "facts.heightMeters", "facts.inceptionYear"],
+          "reason": "Монументальная статуя высотой 33 метра имеет конкретные физические и хронологические характеристики для самостоятельного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q815584",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.heightMeters", "facts.architect"],
+          "reason": "Тип базилики, высота и сведения об архитекторе дают конкретные основания для сравнения архитектурных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q816669",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна согласована, но для сравнения музея как достопримечательности недостаёт особенностей здания или музейного содержания."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип и дата открытия музея известны, но отсутствуют конкретные архитектурные или культурные особенности достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q829805",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["kind", "subtype", "groups", "facts.areaSquareKm"],
+          "reason": "Каталожный тип соответствует интересу, а указанная площадь даёт конкретное основание для сравнения масштаба национальных парков."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "packet": "L124",
+  "places": [
+    {
+      "id": "wd:Q617",
+      "name": "Padua",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        45.4078,
+        11.8733
+      ],
+      "facts": {
+        "shortDescription": "commune and capital city of the Province of Padua, Veneto, Italy",
+        "areaSquareKm": 93.0,
+        "elevationMeters": 12.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q622500",
+      "name": "Château d'If",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "coordinates": [
+        43.2799,
+        5.3251
+      ],
+      "facts": {
+        "shortDescription": "fortification near Marseille, France",
+        "inceptionYear": 1527,
+        "architecturalStyle": "medieval architecture"
+      },
+      "paths": [
+        "/rps_country_interest/FR/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q628746",
+      "name": "Booker T. Washington National Monument",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "coordinates": [
+        37.1233,
+        -79.7658
+      ],
+      "facts": {
+        "shortDescription": "224 acres managed by the U.S. National Park Service",
+        "inceptionYear": 1956,
+        "managedBy": "National Park Service",
+        "namedAfter": "Booker T. Washington"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q639791",
+      "name": "Whitney Museum of American Art",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        40.7396,
+        -74.0089
+      ],
+      "facts": {
+        "shortDescription": "art museum in New York City",
+        "inceptionYear": 1931,
+        "openedYear": 1931,
+        "architect": "Renzo Piano"
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q6466698",
+      "name": "Labadi Beach",
+      "countries": [
+        "GH"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        5.5624,
+        -0.1394
+      ],
+      "facts": {
+        "shortDescription": "beach in Labadi, Ghana"
+      },
+      "paths": [
+        "/rps_country/GH"
+      ]
+    },
+    {
+      "id": "wd:Q6477933",
+      "name": "Lake Taghkanic State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        42.0914,
+        -73.7083
+      ],
+      "facts": {
+        "shortDescription": "lake in United States",
+        "managedBy": "New York State Office of Parks, Recreation and Historic Preservation"
+      },
+      "paths": [
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q6523617",
+      "name": "Leo Carrillo State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        34.0442,
+        -118.9392
+      ],
+      "facts": {
+        "shortDescription": "state park in California, United States",
+        "inceptionYear": 1953,
+        "namedAfter": "Leo Carrillo"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q663558",
+      "name": "German cruiser Karlsruhe",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "coordinates": [
+        58.0667,
+        8.0667
+      ],
+      "facts": {
+        "shortDescription": "1927 Königsberg-class cruiser",
+        "managedBy": "Kriegsmarine"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q6672465",
+      "name": "Sipi Falls",
+      "countries": [
+        "UG"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        1.3378,
+        34.3794
+      ],
+      "facts": {
+        "shortDescription": "waterfalls in Uganda"
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q670490",
+      "name": "Gifford Pinchot National Forest",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "coordinates": [
+        46.189,
+        -121.756
+      ],
+      "facts": {
+        "shortDescription": "protected area in the state of Washington, United States",
+        "inceptionYear": 1908,
+        "areaSquareKm": 5340.6
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q680312",
+      "name": "Conguillío National Park",
+      "countries": [
+        "CL"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -38.6667,
+        -71.65
+      ],
+      "facts": {
+        "shortDescription": "national park in Chile",
+        "inceptionYear": 1950,
+        "areaSquareKm": 608.3,
+        "elevationMeters": 1941.0,
+        "highestPoint": "Llaima"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q680501",
+      "name": "Berlin–Ichthyosaur State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        38.8786,
+        -117.595
+      ],
+      "facts": {
+        "shortDescription": "state park and ghost town in Nevada, United States",
+        "inceptionYear": 1957,
+        "areaSquareKm": 4.514
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q684594",
+      "name": "Porte Saint-Denis",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        48.8697,
+        2.3525
+      ],
+      "facts": {
+        "shortDescription": "Parisian monument",
+        "inceptionYear": 1672,
+        "heightMeters": 24.6,
+        "architect": "François Blondel",
+        "architecturalStyle": "classical architecture"
+      },
+      "paths": [
+        "/rps_country/FR"
+      ]
+    },
+    {
+      "id": "wd:Q6900485",
+      "name": "Monitor National Marine Sanctuary",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "coordinates": [
+        35.0019,
+        -75.4064
+      ],
+      "facts": {
+        "shortDescription": "protected marine area near Cape Hatteras, North Carolina, United States"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q6974484",
+      "name": "National Museum of Medieval Art",
+      "countries": [
+        "AL"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        40.6122,
+        20.7867
+      ],
+      "facts": {
+        "shortDescription": "art museum in Korçë, Albania",
+        "inceptionYear": 1980
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q705097",
+      "name": "Eifel National Park",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        50.6167,
+        6.4333
+      ],
+      "facts": {
+        "shortDescription": "national park in North Rhine-Westphalia, Germany",
+        "inceptionYear": 2004,
+        "areaSquareKm": 107.7,
+        "namedAfter": "Eifel"
+      },
+      "paths": [
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q7081911",
+      "name": "Okefenokee National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        30.7381,
+        -82.1397
+      ],
+      "facts": {
+        "shortDescription": "nature center in Folkston, Georgia, USA",
+        "inceptionYear": 1937,
+        "areaSquareKm": 1626.8,
+        "managedBy": "United States Fish and Wildlife Service",
+        "unescoYear": 2026
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q7197866",
+      "name": "Pirates Cove Marine Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        49.0964,
+        -123.7258
+      ],
+      "facts": {
+        "shortDescription": "provincial park in British Columbia, Canada"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q723951",
+      "name": "Azerbaijan Museum",
+      "countries": [
+        "IR"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        38.0733,
+        46.3
+      ],
+      "facts": {
+        "shortDescription": "museum in Tabriz, Iranian national heritage site",
+        "inceptionYear": 1958,
+        "openedYear": 1958,
+        "architecturalStyle": "Pahlavi architecture"
+      },
+      "paths": [
+        "/rps_interest/museums"
+      ]
+    },
+    {
+      "id": "wd:Q724310",
+      "name": "Thaidene Nëné National Park Reserve",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        62.7075,
+        -108.6344
+      ],
+      "facts": {
+        "shortDescription": "National park reserve in the Northwest Territories of Canada",
+        "inceptionYear": 2019,
+        "areaSquareKm": 14305.0,
+        "managedBy": "Parks Canada"
+      },
+      "paths": [
+        "/rps_interest/nationalParks"
+      ]
+    }
+  ]
+}

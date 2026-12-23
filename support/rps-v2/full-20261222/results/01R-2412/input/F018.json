@@ -1,0 +1,347 @@
+{
+  "packet": "F018",
+  "places": [
+    {
+      "id": "wd:Q370992",
+      "name": "Small Prespa lake",
+      "countries": [
+        {
+          "code": "AL",
+          "name": "Albania"
+        },
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Greece and Albania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q370992",
+      "coordinates": [
+        40.7661,
+        21.1
+      ],
+      "paths": [
+        "/rps_country/GR",
+        "/rps_country_interest/GR/lakes"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q488346",
+      "name": "Bad Kissingen",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Bavaria, Germany"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q488346",
+      "coordinates": [
+        50.2,
+        10.0667
+      ],
+      "paths": [
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q608090",
+      "name": "Caves of Aggtelek Karst and Slovak Karst",
+      "countries": [
+        {
+          "code": "HU",
+          "name": "Hungary"
+        },
+        {
+          "code": "SK",
+          "name": "Slovakia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "caves in Hungary and Slovakia",
+        "unescoYear": 1995
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q608090",
+      "coordinates": [
+        48.4718,
+        20.4953
+      ],
+      "paths": [
+        "/rps_country/SK",
+        "/rps_country_interest/SK/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q631356",
+      "name": "Baradla cave",
+      "countries": [
+        {
+          "code": "HU",
+          "name": "Hungary"
+        },
+        {
+          "code": "SK",
+          "name": "Slovakia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Hungarian cave"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q631356",
+      "coordinates": [
+        48.4718,
+        20.4953
+      ],
+      "paths": [
+        "/rps_country_interest/HU/landmarks"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q1139153",
+      "name": "Three-Country Cairn",
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        },
+        {
+          "code": "NO",
+          "name": "Norway"
+        },
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international tripoint between Sweden, Norway and Finland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1139153",
+      "coordinates": [
+        69.06,
+        20.5486
+      ],
+      "paths": [
+        "/rps_country_interest/NO/landmarks",
+        "/rps_country_interest/SE/landmarks",
+        "/rps_country_interest/FI/landmarks"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q12069422",
+      "name": "Solang Valley",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "located 14 km northwest of the seaside resort of Manali (India)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q12069422",
+      "coordinates": [
+        32.3151,
+        77.1554
+      ],
+      "paths": [
+        "/rps_interest/skiResorts"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q1433064",
+      "name": "Tijuana International Airport",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "commercial airport serving Tijuana and Baja California, Mexico",
+        "openedYear": 1958,
+        "namedAfter": "Abelardo L. Rodríguez, Tijuana",
+        "managedBy": "Grupo Aeroportuario del Pacífico"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1433064",
+      "coordinates": [
+        32.5408,
+        -116.97
+      ],
+      "paths": [
+        "/rps_country_interest/MX/airports"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q16396",
+      "name": "Tsing Ma Bridge",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "suspension bridge in Hong Kong",
+        "heightMeters": 206,
+        "openedYear": 1997,
+        "lengthMeters": 2160,
+        "namedAfter": "Tsing Yi, Ma Wan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q16396",
+      "coordinates": [
+        22.3514,
+        114.0742
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q178168",
+      "name": "Mitrovica",
+      "countries": [
+        {
+          "code": "RS",
+          "name": "Serbia"
+        },
+        {
+          "code": "XK",
+          "name": "Kosovo"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Kosovo"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q178168",
+      "coordinates": [
+        42.8833,
+        20.8667
+      ],
+      "paths": [
+        "/rps_country/XK"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q1865041",
+      "name": "Lithuanian National Museum of Art",
+      "countries": [
+        {
+          "code": "LT",
+          "name": "Lithuania"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Vilnius, Lithuania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1865041",
+      "coordinates": [
+        54.6808,
+        25.29
+      ],
+      "paths": [
+        "/rps_country_interest/LT/museums"
+      ],
+      "checks": [
+        "geography"
+      ]
+    }
+  ]
+}

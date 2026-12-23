@@ -1,0 +1,495 @@
+{
+  "packet": "L078",
+  "places": [
+    {
+      "id": "wd:Q5598315",
+      "name": "Grayland Beach State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        46.7886,
+        -124.093
+      ],
+      "facts": {
+        "shortDescription": "state park along the Pacific Ocean in Washington state, USA"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q5677201",
+      "name": "Harvey Gap State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        39.6144,
+        -107.656
+      ],
+      "facts": {
+        "shortDescription": "State park in Garfield County, Colorado, United States",
+        "inceptionYear": 1987
+      },
+      "paths": [
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q5680816",
+      "name": "Hat Rock State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        45.9149,
+        -119.165
+      ],
+      "facts": {
+        "shortDescription": "state park near Hermiston, Oregon, United States",
+        "managedBy": "Oregon Parks and Recreation Department",
+        "namedAfter": "Hat Rock"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q5749527",
+      "name": "Heyburn State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        47.3532,
+        -116.7613
+      ],
+      "facts": {
+        "shortDescription": "State park in Idaho, United States",
+        "inceptionYear": 1908
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q5838",
+      "name": "Kabul",
+      "countries": [
+        "AF"
+      ],
+      "groups": [
+        "capitals",
+        "cities"
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "coordinates": [
+        34.5328,
+        69.1658
+      ],
+      "facts": {
+        "shortDescription": "capital and the largest city of Afghanistan",
+        "inceptionYear": 1200,
+        "areaSquareKm": 275.0,
+        "elevationMeters": 1790.0,
+        "namedAfter": "Kabul River"
+      },
+      "paths": [
+        "/rps_country_interest/AF/cities",
+        "/rps_country/AF",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q59771785",
+      "name": "Green Mountain National Park",
+      "countries": [
+        "SH"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -7.95,
+        -14.35
+      ],
+      "facts": {
+        "shortDescription": "National Park on Ascension Island",
+        "areaSquareKm": 10.2,
+        "managedBy": "Vicky Anne Knight"
+      },
+      "paths": [
+        "/rps_country_interest/SH/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q6111315",
+      "name": "Hel Lighthouse",
+      "countries": [
+        "PL"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "coordinates": [
+        54.6,
+        18.8129
+      ],
+      "facts": {
+        "shortDescription": "lighthouse in Hel, Pomeranian Voivodeship, Poland",
+        "inceptionYear": 1942
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q616334",
+      "name": "Vyšehrad",
+      "countries": [
+        "CZ"
+      ],
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "coordinates": [
+        50.0644,
+        14.4176
+      ],
+      "facts": {
+        "shortDescription": "historic fort in Prague",
+        "inceptionYear": 1000,
+        "elevationMeters": 232.0
+      },
+      "paths": [
+        "/rps_country_interest/CZ/castles"
+      ]
+    },
+    {
+      "id": "wd:Q616509",
+      "name": "Sherkala",
+      "countries": [
+        "KZ"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        44.2564,
+        52.0061
+      ],
+      "facts": {
+        "shortDescription": "mountain",
+        "elevationMeters": 332.0
+      },
+      "paths": [
+        "/rps_country/KZ"
+      ]
+    },
+    {
+      "id": "wd:Q6175522",
+      "name": "Jefferson Landing State Historic Site",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        38.5812,
+        -92.1719
+      ],
+      "facts": {
+        "shortDescription": "state park in the U.S. state of Missouri",
+        "inceptionYear": 1976,
+        "managedBy": "Missouri Department of Natural Resources"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q643667",
+      "name": "Arevik National Park",
+      "countries": [
+        "AM"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        39.0,
+        46.15
+      ],
+      "facts": {
+        "shortDescription": "national park in Armenia",
+        "inceptionYear": 2009,
+        "areaSquareKm": 344.0
+      },
+      "paths": [
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q65119385",
+      "name": "Protea Banks Marine Protected Area",
+      "countries": [
+        "ZA"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "coordinates": [
+        -30.8383,
+        30.9517
+      ],
+      "facts": {
+        "shortDescription": "marine conservation area in the coastal waters of southern kwaZulu-Natal in South Africa"
+      },
+      "paths": [
+        "/rps_country/ZA"
+      ]
+    },
+    {
+      "id": "wd:Q666886",
+      "name": "Moscow Kiyevsky railway station",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        55.7432,
+        37.5674
+      ],
+      "facts": {
+        "shortDescription": "railway station",
+        "inceptionYear": 1918,
+        "openedYear": 1918,
+        "namedAfter": "Bryansk, Kyiv",
+        "architect": "Vladimir Shukhov, Ivan Rerberg",
+        "architecturalStyle": "Byzantine Revival architecture"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/RU"
+      ]
+    },
+    {
+      "id": "wd:Q6724288",
+      "name": "Mackay Island National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        36.4979,
+        -75.9635
+      ],
+      "facts": {
+        "shortDescription": "United States National Wildlife Refuge in Virginia",
+        "inceptionYear": 1960,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q6754669",
+      "name": "Marais des Cygnes Massacre Site",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        38.2811,
+        -94.62
+      ],
+      "facts": {
+        "shortDescription": "state historic site near Trading Post, Kansas"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q685318",
+      "name": "Mactan",
+      "countries": [
+        "PH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        10.3,
+        123.9667
+      ],
+      "facts": {
+        "shortDescription": "island in the Philippines",
+        "areaSquareKm": 65.0,
+        "elevationMeters": 6.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/PH/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q6878939",
+      "name": "Mississagi Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        46.5883,
+        -82.6883
+      ],
+      "facts": {
+        "shortDescription": "provincial park in Ontario",
+        "inceptionYear": 1973,
+        "areaSquareKm": 83.3,
+        "managedBy": "Ontario Parks"
+      },
+      "paths": [
+        "/rps_country/CA"
+      ]
+    },
+    {
+      "id": "wd:Q6894163",
+      "name": "Mohican State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        40.6091,
+        -82.263
+      ],
+      "facts": {
+        "shortDescription": "state park in Ashland County, Ohio, United States",
+        "inceptionYear": 1949
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q6909045",
+      "name": "Moraine State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        40.9536,
+        -80.1275
+      ],
+      "facts": {
+        "shortDescription": "State park in Butler County, Pennsylvania, United States",
+        "inceptionYear": 1970
+      },
+      "paths": [
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q6920692",
+      "name": "Mount Evans Wilderness",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "coordinates": [
+        39.5878,
+        -105.643
+      ],
+      "facts": {
+        "shortDescription": "wilderness area in Colorado, U.S",
+        "inceptionYear": 1980,
+        "areaSquareKm": 297.3,
+        "elevationMeters": 4343.1,
+        "managedBy": "United States Forest Service",
+        "namedAfter": "Mount Blue Sky",
+        "highestPoint": "Mount Blue Sky"
+      },
+      "paths": [
+        "/rps"
+      ]
+    }
+  ]
+}

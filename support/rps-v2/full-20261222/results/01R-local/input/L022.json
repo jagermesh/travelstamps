@@ -1,0 +1,538 @@
+{
+  "packet": "L022",
+  "places": [
+    {
+      "id": "wd:Q130321",
+      "name": "Mount Athos",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        40.1583,
+        24.3272
+      ],
+      "facts": {
+        "shortDescription": "mountain in northeastern Greece",
+        "areaSquareKm": 330.4,
+        "elevationMeters": 2033.0,
+        "namedAfter": "Athos",
+        "prominenceMeters": 2012
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/GR",
+        "/rps_interest/mountains"
+      ]
+    },
+    {
+      "id": "wd:Q14216476",
+      "name": "Giant City State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        37.605,
+        -89.1883
+      ],
+      "facts": {
+        "shortDescription": "state park in Illinois, USA",
+        "inceptionYear": 1927,
+        "areaSquareKm": 16.2
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1576733",
+      "name": "Hortus Botanicus Amsterdam",
+      "countries": [
+        "NL"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "coordinates": [
+        52.367,
+        4.9084
+      ],
+      "facts": {
+        "shortDescription": "botanical garden in Amsterdam",
+        "inceptionYear": 1638,
+        "openedYear": 1638
+      },
+      "paths": [
+        "/rps_country_interest/NL/landmarks",
+        "/rps_country/NL"
+      ]
+    },
+    {
+      "id": "wd:Q1618819",
+      "name": "Huldefossen",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        61.4313,
+        5.9933
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Norway",
+        "heightMeters": 90.0
+      },
+      "paths": [
+        "/rps_country/NO",
+        "/rps_country_interest/NO/waterfalls",
+        "/rps_country_interest/NO/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q16555",
+      "name": "Houston",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        29.7628,
+        -95.3831
+      ],
+      "facts": {
+        "shortDescription": "seat of Harris County, and largest city in State of Texas, United States",
+        "inceptionYear": 1836,
+        "areaSquareKm": 1724.5,
+        "elevationMeters": 13.0,
+        "namedAfter": "Sam Houston"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q178021",
+      "name": "Dublin Airport",
+      "countries": [
+        "IE"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        53.4214,
+        -6.27
+      ],
+      "facts": {
+        "shortDescription": "international airport in Dublin, Ireland",
+        "inceptionYear": 1940,
+        "elevationMeters": 73.8,
+        "openedYear": 1940,
+        "managedBy": "DAA Public Limited Company",
+        "namedAfter": "Dublin"
+      },
+      "paths": [
+        "/rps_country_interest/IE/airports"
+      ]
+    },
+    {
+      "id": "wd:Q193103",
+      "name": "Herceg Novi",
+      "countries": [
+        "ME"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        42.4531,
+        18.5375
+      ],
+      "facts": {
+        "shortDescription": "city in Montenegro",
+        "inceptionYear": 1382,
+        "areaSquareKm": 235.0,
+        "elevationMeters": 40.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/ME",
+        "/rps_country_interest/ME/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1950718",
+      "name": "Mount Seymour",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        49.3933,
+        -122.9444
+      ],
+      "facts": {
+        "shortDescription": "mountain in British Columbia, Canada",
+        "elevationMeters": 1449.0
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q19675",
+      "name": "Louvre Museum",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        48.8611,
+        2.3358
+      ],
+      "facts": {
+        "shortDescription": "art and archeology museum in Paris, France",
+        "inceptionYear": 1793,
+        "areaSquareKm": 0.21,
+        "elevationMeters": 44.0,
+        "openedYear": 1793,
+        "managedBy": "Service of the Museums of France",
+        "namedAfter": "Louvre Palace",
+        "architect": "Pierre Lescot, Claude Perrault"
+      },
+      "paths": [
+        "/rps_country_interest/FR/filmLocations",
+        "/rps_interest/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q1972207",
+      "name": "Albert Bridge",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        51.4824,
+        -0.1668
+      ],
+      "facts": {
+        "shortDescription": "road bridge over the River Thames in West London",
+        "openedYear": 1873,
+        "namedAfter": "Prince Albert of Saxe-Coburg and Gotha",
+        "heightMeters": 20.0,
+        "lengthMeters": 217
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ]
+    },
+    {
+      "id": "wd:Q216357",
+      "name": "Grande Arche",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        48.8928,
+        2.2358
+      ],
+      "facts": {
+        "shortDescription": "monument and building in Paris's La Défense",
+        "inceptionYear": 1989,
+        "openedYear": 1989,
+        "heightMeters": 111,
+        "architect": "Johan Otto von Spreckelsen, Erik Reitzel"
+      },
+      "paths": [
+        "/rps_country/FR",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q248543",
+      "name": "Parco Regionale di Gallipoli Cognato Piccole Dolomiti Lucane",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "coordinates": [
+        40.5109,
+        16.1078
+      ],
+      "facts": {
+        "shortDescription": "nature reserve in Italy",
+        "inceptionYear": 1997,
+        "areaSquareKm": 270.3
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/IT/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q3082266",
+      "name": "Philadelphia Zoo",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        39.9725,
+        -75.1967
+      ],
+      "facts": {
+        "shortDescription": "zoo in Philadelphia, Pennsylvania, United States",
+        "inceptionYear": 1874
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q3329592",
+      "name": "Museum of Contemporary Art Skopje",
+      "countries": [
+        "MK"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        42.0039,
+        21.4328
+      ],
+      "facts": {
+        "shortDescription": "museum in Skopje, North Macedonia",
+        "inceptionYear": 1964,
+        "openedYear": 1964
+      },
+      "paths": [
+        "/rps_country_interest/MK/landmarks",
+        "/rps_country_interest/MK/museums",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q3330690",
+      "name": "National Museum of Japanese History",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        35.7245,
+        140.2191
+      ],
+      "facts": {
+        "shortDescription": "museum in Japan",
+        "inceptionYear": 1981,
+        "openedYear": 1983,
+        "managedBy": "National Institutes for the Humanities",
+        "architect": "Yoshinobu Ashihara"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/JP",
+        "/rps_interest/museums",
+        "/rps_country_interest/JP/museums"
+      ]
+    },
+    {
+      "id": "wd:Q3364512",
+      "name": "Chicamocha National Park",
+      "countries": [
+        "CO"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        6.7898,
+        -73.004
+      ],
+      "facts": {
+        "shortDescription": "national park in Colombia",
+        "elevationMeters": 1300.0
+      },
+      "paths": [
+        "/rps_country_interest/CO/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q3364736",
+      "name": "French River Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        45.9656,
+        -80.8708
+      ],
+      "facts": {
+        "shortDescription": "provincial park of Ontario, Canada",
+        "inceptionYear": 1989,
+        "areaSquareKm": 735.3
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/CA/stateAndRegionalParks",
+        "/rps_country/CA"
+      ]
+    },
+    {
+      "id": "wd:Q38522",
+      "name": "Gibbon Falls",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        44.654,
+        -110.7707
+      ],
+      "facts": {
+        "shortDescription": "waterfall on the Gibbon River in northwestern Yellowstone National Park"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/waterfalls",
+        "/rps",
+        "/rps_interest/waterfalls"
+      ]
+    },
+    {
+      "id": "wd:Q4121",
+      "name": "IJsselmeer",
+      "countries": [
+        "NL"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        52.8167,
+        5.25
+      ],
+      "facts": {
+        "shortDescription": "artificial lake in the Netherlands",
+        "inceptionYear": 1932,
+        "areaSquareKm": 1100.0,
+        "elevationMeters": -0.3
+      },
+      "paths": [
+        "/rps_country_interest/NL/lakes",
+        "/rps_country_interest/NL/landmarks",
+        "/rps_interest/landmarks",
+        "/rps_country/NL",
+        "/rps_interest/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q4784185",
+      "name": "Arapaho National Recreation Area",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "coordinates": [
+        40.1833,
+        -105.8506
+      ],
+      "facts": {
+        "shortDescription": "protected area in Colorado",
+        "inceptionYear": 1978,
+        "areaSquareKm": 124.2,
+        "managedBy": "United States Forest Service"
+      },
+      "paths": [
+        "/rps_country/US"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "packet": "F080",
+  "places": [
+    {
+      "id": "wd:Q200003",
+      "name": "Hornindalsvatnet",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Norway, and Europe's deepest lake"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q200003",
+      "coordinates": [
+        61.9333,
+        6.35
+      ],
+      "paths": [
+        "/rps_country/NO",
+        "/rps_interest/landmarks",
+        "/rps_interest/lakes",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2028082",
+      "name": "Arikok National Park",
+      "countries": [
+        {
+          "code": "AW",
+          "name": "Aruba"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Aruba"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2028082",
+      "coordinates": [
+        12.4988,
+        -69.9265
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/AW"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2060910",
+      "name": "Fuvahmulah",
+      "countries": [
+        {
+          "code": "MV",
+          "name": "Maldives"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "inhabited island in Gnaviyani Atoll, Maldives"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2060910",
+      "coordinates": [
+        -0.2932,
+        73.4236
+      ],
+      "paths": [
+        "/rps_country/MV",
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q20932",
+      "name": "Incheon International Airport",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport, near Seoul in South Korea",
+        "openedYear": 2001,
+        "namedAfter": "Incheon",
+        "managedBy": "Incheon International Airport Corporation"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q20932",
+      "coordinates": [
+        37.4625,
+        126.4392
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2148228",
+      "name": "Rhododendron State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Fitzwilliam, New Hampshire"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2148228",
+      "coordinates": [
+        42.7847,
+        -72.1917
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2266081",
+      "name": "Galleria Nazionale d'Arte Antica",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Rome, Italy",
+        "openedYear": 1893,
+        "architect": "Carlo Maderno, Gian Lorenzo Bernini"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2266081",
+      "coordinates": [
+        41.9028,
+        12.4895
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_interest/museums"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q2314135",
+      "name": "Sproat Lake Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park on Vancouver Island in British Columbia, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2314135",
+      "coordinates": [
+        49.2961,
+        -124.927
+      ],
+      "paths": [
+        "/rps_country/CA",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2423544",
+      "name": "Jomtien",
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Chon Buri province, Thailand"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2423544",
+      "coordinates": [
+        12.8823,
+        100.8937
+      ],
+      "paths": [
+        "/rps_country_interest/TH/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2745537",
+      "name": "Della Falls",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall on Vancouver Island, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2745537",
+      "coordinates": [
+        49.4544,
+        -125.5342
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CA/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q285488",
+      "name": "Iligan",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city of the Philippines"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q285488",
+      "coordinates": [
+        8.2333,
+        124.25
+      ],
+      "paths": [
+        "/rps_country/PH"
+      ],
+      "checks": []
+    }
+  ]
+}

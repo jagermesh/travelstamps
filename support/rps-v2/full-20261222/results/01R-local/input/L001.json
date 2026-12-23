@@ -1,0 +1,553 @@
+{
+  "packet": "L001",
+  "places": [
+    {
+      "id": "wd:Q1405154",
+      "name": "Tsingy de Bemaraha Strict Nature Reserve",
+      "countries": [
+        "MG"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        -18.6667,
+        44.7514
+      ],
+      "facts": {
+        "shortDescription": "strict nature reserve of Madagascar",
+        "inceptionYear": 1991,
+        "areaSquareKm": 853.0,
+        "unescoYear": 1990
+      },
+      "paths": [
+        "/rps_country/MG",
+        "/rps_country_interest/MG/natureReserves",
+        "/rps_interest/natureReserves",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q374096",
+      "name": "Chauvet Cave",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "caves",
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        44.3881,
+        4.4161
+      ],
+      "facts": {
+        "shortDescription": "cave in France",
+        "areaSquareKm": 0.09,
+        "namedAfter": "Jean-Marie Chauvet",
+        "unescoYear": 2014
+      },
+      "paths": [
+        "/rps_country_interest/FR/historicSites",
+        "/rps_country_interest/FR/unesco",
+        "/rps_country/FR",
+        "/rps_interest/historicSites",
+        "/rps_interest/unesco",
+        "/rps_country_interest/FR/caves",
+        "/rps_interest/caves",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2603196",
+      "name": "Chiribiquete National Park",
+      "countries": [
+        "CO"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        0.7006,
+        -72.8054
+      ],
+      "facts": {
+        "shortDescription": "national park in Colombia",
+        "inceptionYear": 1989,
+        "areaSquareKm": 27634.0,
+        "elevationMeters": 189.0,
+        "unescoYear": 2018
+      },
+      "paths": [
+        "/rps_country/CO",
+        "/rps_country_interest/CO/nationalParks",
+        "/rps_interest/nationalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q172125",
+      "name": "Lascaux",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "caves",
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        45.0538,
+        1.171
+      ],
+      "facts": {
+        "shortDescription": "cave in southwestern France famous for its Paleolithic cave paintings"
+      },
+      "paths": [
+        "/rps_country_interest/FR/caves",
+        "/rps_interest/caves",
+        "/rps_country/FR",
+        "/rps_country_interest/FR/historicSites",
+        "/rps_interest/historicSites",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q4345340",
+      "name": "Pripyat amusement park",
+      "countries": [
+        "UA"
+      ],
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        51.4081,
+        30.0571
+      ],
+      "facts": {
+        "shortDescription": "amusement park closed down after Chernobyl disaster",
+        "inceptionYear": 1986
+      },
+      "paths": [
+        "/rps_country_interest/UA/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ]
+    },
+    {
+      "id": "wd:Q2616711",
+      "name": "Antikythera wreck",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "coordinates": [
+        35.8897,
+        23.3078
+      ],
+      "facts": {
+        "shortDescription": "Roman shipwreck dating from the 2nd quarter of the 1st century BC"
+      },
+      "paths": [
+        "/rps_country/GR",
+        "/rps",
+        "/rps_country_interest/GR/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q116155241",
+      "name": "Raine Island National Park (Scientific)",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -11.5917,
+        144.034
+      ],
+      "facts": {
+        "shortDescription": "national park in Queensland, Australia",
+        "inceptionYear": 2007,
+        "areaSquareKm": 0.36
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/AU",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/AU/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1190524",
+      "name": "Cave of the Crystals",
+      "countries": [
+        "MX"
+      ],
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        27.8508,
+        -105.4964
+      ],
+      "facts": {
+        "shortDescription": "cave in Mexico"
+      },
+      "paths": [
+        "/rps_country_interest/MX/caves",
+        "/rps_country_interest/MX/landmarks",
+        "/rps_interest/caves",
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country/MX"
+      ]
+    },
+    {
+      "id": "wd:Q2662478",
+      "name": "Mongefossen",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        62.4428,
+        7.8953
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Rauma, Norway",
+        "heightMeters": 773
+      },
+      "paths": [
+        "/rps_country_interest/NO/waterfalls",
+        "/rps_country/NO",
+        "/rps_country_interest/NO/landmarks",
+        "/rps",
+        "/rps_interest/waterfalls",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q215692",
+      "name": "HMHS Britannic",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "coordinates": [
+        37.7014,
+        24.2839
+      ],
+      "facts": {
+        "shortDescription": "British Olympic-class ocean liner and hospital ship (1915–1916)",
+        "managedBy": "White Star Line"
+      },
+      "paths": [
+        "/rps_country/GR",
+        "/rps",
+        "/rps_country_interest/GR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1051476",
+      "name": "KV7",
+      "countries": [
+        "EG"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        25.7407,
+        32.6017
+      ],
+      "facts": {
+        "shortDescription": "ancient Egyptian tomb"
+      },
+      "paths": [
+        "/rps_country/EG",
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/EG/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q3776436",
+      "name": "Cueva de La Pasiega",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        43.2889,
+        -3.9658
+      ],
+      "facts": {
+        "shortDescription": "cultural property in Puente Viesgo, Spain",
+        "areaSquareKm": 0.6893
+      },
+      "paths": [
+        "/rps_country/ES",
+        "/rps_country_interest/ES/landmarks",
+        "/rps",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q924944",
+      "name": "Luna Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        40.5778,
+        -73.9786
+      ],
+      "facts": {
+        "shortDescription": "1903 Coney Island amusement park",
+        "namedAfter": "A Trip to the Moon"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q708046",
+      "name": "Kormoran",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "coordinates": [
+        -26.0971,
+        111.2243
+      ],
+      "facts": {
+        "shortDescription": "ship scuttled off the coast of Western Australia after battle with HMAS Sydney during the second World War",
+        "managedBy": "Kriegsmarine"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/AU"
+      ]
+    },
+    {
+      "id": "wd:Q25379596",
+      "name": "W-Arly-Pendjari Complex",
+      "countries": [
+        "BF",
+        "BJ",
+        "NE"
+      ],
+      "groups": [
+        "nationalParks",
+        "unesco"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        11.53,
+        2.29
+      ],
+      "facts": {
+        "shortDescription": "Natural UNESCO World Heritage Site in Benin, Burkina Faso and Niger",
+        "areaSquareKm": 14948.3,
+        "unescoYear": 1996
+      },
+      "paths": [
+        "/rps_country/NE",
+        "/rps_country_interest/NE/nationalParks",
+        "/rps_country_interest/NE/unesco",
+        "/rps_country/BF",
+        "/rps_country_interest/BF/nationalParks",
+        "/rps",
+        "/rps_country_interest/BF/unesco",
+        "/rps_country/BJ"
+      ]
+    },
+    {
+      "id": "wd:Q787425",
+      "name": "Papahānaumokuākea Marine National Monument",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "coordinates": [
+        25.5,
+        -170.5
+      ],
+      "facts": {
+        "shortDescription": "national monument in the United States",
+        "inceptionYear": 2006,
+        "areaSquareKm": 1508870.0,
+        "managedBy": "United States Fish and Wildlife Service",
+        "unescoYear": 2010
+      },
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves",
+        "/rps",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q63751",
+      "name": "Rubin Museum of Art",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        40.7401,
+        -73.9978
+      ],
+      "facts": {
+        "shortDescription": "museum in New York, New York",
+        "inceptionYear": 2004
+      },
+      "paths": [
+        "/rps_country_interest/US/museums",
+        "/rps_interest/museums",
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1348082",
+      "name": "KV5",
+      "countries": [
+        "EG"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        25.7407,
+        32.6021
+      ],
+      "facts": {
+        "shortDescription": "ancient Egyptian tomb"
+      },
+      "paths": [
+        "/rps_country/EG",
+        "/rps_country_interest/EG/landmarks",
+        "/rps",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q387771",
+      "name": "Lechuguilla Cave",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        32.1906,
+        -104.5033
+      ],
+      "facts": {
+        "shortDescription": "cave in Eddy County, New Mexico, U.S."
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1625335",
+      "name": "Holy Land Experience",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        28.4962,
+        -81.433
+      ],
+      "facts": {
+        "shortDescription": "Christian theme park in Orlando, Florida",
+        "inceptionYear": 2001
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps",
+        "/rps_interest/landmarks"
+      ]
+    }
+  ]
+}

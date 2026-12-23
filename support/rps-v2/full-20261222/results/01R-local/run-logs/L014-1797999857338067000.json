@@ -1,0 +1,435 @@
+{
+  "packet": "L014",
+  "places": [
+    {
+      "id": "wd:Q25394719",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "countries", "facts.shortDescription"],
+          "reason": "Тип и страна согласованы, но отсутствуют конкретные природные характеристики пляжа для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps_country/GR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указано расположение пляжа на Крите, но отсутствуют характеристики его привлекательности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q26082",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Историческая функция и датировка указаны, но отсутствует характеристика современного состояния объекта как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["subtype", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Функция ворот внутреннего города Вавилона и датировка дают конкретное основание для исторического сравнения."
+        },
+        {
+          "path": "/rps_country/IQ",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна указана, но историческое описание не раскрывает современное состояние объекта как самостоятельной цели поездки в Ираке."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3895759",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Охраняемый характер территории, её площадь и год учреждения дают конкретные основания для сравнения охраняемых природных территорий."
+        },
+        {
+          "path": "/rps_country_interest/IT/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "kind", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Итальянская принадлежность охраняемой территории согласована, указаны её площадь и год учреждения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q466835",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/airports",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип и страна согласованы, указаны обслуживаемая столичная агломерация и год открытия аэропорта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5027175",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["name", "subtype", "countries", "facts.shortDescription"],
+          "reason": "Название включает музей, а описание характеризует парк штата. Границы сравниваемого объекта требуют уточнения."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["name", "countries", "facts.shortDescription"],
+          "reason": "Возможна подмена самостоятельной цели поездки между музеем и парком штата."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Не уточнено, относится карточка к парку целиком или к музейному объекту."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5314133",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Тип и страна согласованы, но посвящение названия пещере не устанавливает природные характеристики территории парка."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Отсутствуют сведения о природных объектах, площади или особенностях территории парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5395494",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Указаны тип и управляющая организация, но отсутствуют конкретные природные характеристики парка."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Региональная принадлежность и управление согласованы, но природные особенности территории не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6175562",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "conflict",
+          "fields": ["kind", "subtype", "facts.shortDescription"],
+          "reason": "Каталог классифицирует объект как парк штата, тогда как структурированное описание классифицирует его как архивную организацию."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "conflict",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, но классификация парка штата противоречит описанию архивной организации."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "conflict",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Принадлежность к категории парков штатов противоречит указанному типу архивной организации."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "conflict",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип парка штата в каталоге противоречит классификации объекта как архивной организации."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q636088",
+      "findings": [
+        {
+          "path": "/rps_country_interest/HU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны национальный статус, этнографическая специализация, расположение в Венгрии и год учреждения музея."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q68986",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "groups", "facts.shortDescription"],
+          "reason": "Каталог выделяет горнолыжный курорт, а описание относится к курортному городу. Возможна подмена границ объекта."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Курортный характер города, расположение в долине и высота дают конкретный профиль самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/CH/landmarks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, но характеристики курортного города могут относиться к иной территории, чем горнолыжный курорт."
+        },
+        {
+          "path": "/rps_country/CH",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Швейцарская принадлежность, курортная функция города и его высотное положение дают конкретное основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2396956",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городской тип согласован, площадь и высотное положение дают конкретные параметры сравнения городов."
+        },
+        {
+          "path": "/rps_country_interest/HN/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городской тип и принадлежность Гондурасу согласованы, указаны площадь и высота."
+        },
+        {
+          "path": "/rps_country/HN",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Географические параметры города указаны, но отсутствуют особенности, характеризующие его как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q51684",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городской тип согласован, площадь и высотное положение пригодны для конкретного сравнения городов."
+        },
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городское описание и принадлежность США согласованы, указаны площадь и высота города."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Указаны местоположение и физические параметры города, но отсутствуют характеристики самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q827202",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Каталог указывает озеро, тогда как описание прямо характеризует объект как бывшее озеро."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "conflict",
+          "fields": ["subtype", "groups", "facts.shortDescription"],
+          "reason": "Классификация озёрной достопримечательности противоречит описанию бывшего озера."
+        },
+        {
+          "path": "/rps_country/RU",
+          "status": "conflict",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Российская принадлежность согласована, но указанный тип озера противоречит описанию бывшего озера."
+        },
+        {
+          "path": "/rps_country_interest/RU/landmarks",
+          "status": "conflict",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория озёрной достопримечательности противоречит описанию бывшего озера, использовавшегося для размещения радиоактивных отходов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1060785",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание исторического крейсера не уточняет соответствующий объект погружений как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Принадлежность корабля флоту не устанавливает территориальную принадлежность соответствующего места погружений."
+        },
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Возможна подмена британского места погружений историческим кораблём, характеристики которого приведены в описании."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Характеристики бронированного крейсера относятся к кораблю. Связь с указанным местом погружений не раскрыта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1089516",
+      "findings": [
+        {
+          "path": "/rps_country_interest/HU/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.lengthMeters", "facts.architect"],
+          "reason": "Характеристики относятся к мосту целиком, а особенности его венгерской части не уточнены."
+        },
+        {
+          "path": "/rps_country_interest/SK/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.lengthMeters", "facts.architect"],
+          "reason": "Характеристики относятся к мосту целиком, а особенности его словацкой части не уточнены."
+        },
+        {
+          "path": "/rps_country/HU",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указаны две страны, но отсутствует характеристика моста как самостоятельной цели поездки с венгерской стороны."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.lengthMeters", "facts.architect", "facts.inceptionYear"],
+          "reason": "Тип моста согласован, длина, авторство и датировка дают конкретные основания архитектурного и исторического сравнения."
+        },
+        {
+          "path": "/rps_country/SK",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указаны две страны, но отсутствует характеристика моста как самостоятельной цели поездки со словацкой стороны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1311736",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Характеристика пещер как высеченных в скале даёт конкретное основание для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps_country_interest/IN/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Индийская принадлежность согласована, указана конкретная особенность объекта в виде высеченных в скале пещер."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q157055",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Физические параметры города указаны, но отсутствуют характеристики его как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/UA/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городской тип и украинская принадлежность согласованы, площадь и высота дают конкретные сравнительные параметры."
+        },
+        {
+          "path": "/rps_country/UA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Принадлежность Украине и географические параметры указаны, но особенности самостоятельной цели поездки не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2086076",
+      "findings": [
+        {
+          "path": "/rps_country/BH",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны расположение мечети и год основания, но отсутствуют архитектурные или культурные особенности самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/BH/historicSites",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и датировка указаны, но конкретная историческая роль или значимое событие не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2487646",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Российская принадлежность указана в каталоге, литературная специализация и год открытия характеризуют конкретную достопримечательность."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Посвящение музея Фёдору Достоевскому даёт конкретную культурную характеристику для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps_interest/museums",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Музейный тип согласован, указаны тематическая специализация и год учреждения и открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q253042",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AT/landmarks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание и площадь относятся к австрийскому муниципалитету. Границы указанного горнолыжного курорта не установлены."
+        },
+        {
+          "path": "/rps_country/AT",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Возможна подмена горнолыжного курорта муниципалитетом, географические характеристики которого приведены в записи."
+        }
+      ]
+    }
+  ]
+}

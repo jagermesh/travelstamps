@@ -1,0 +1,527 @@
+{
+  "packet": "L032",
+  "places": [
+    {
+      "id": "wd:Q11585",
+      "name": "Tulcea",
+      "countries": [
+        "RO"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        45.1775,
+        28.8036
+      ],
+      "facts": {
+        "shortDescription": "capital of the county of Tulcea, Romania",
+        "inceptionYear": 1506,
+        "areaSquareKm": 200.0,
+        "elevationMeters": 30.0
+      },
+      "paths": [
+        "/rps_country/RO",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/RO/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q11697959",
+      "name": "Collserola Natural Park",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        41.4244,
+        2.1089
+      ],
+      "facts": {
+        "shortDescription": "protected area in Spain",
+        "inceptionYear": 2010,
+        "areaSquareKm": 82.6
+      },
+      "paths": [
+        "/rps_country_interest/ES/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q120306",
+      "name": "Mount Logan",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        60.5672,
+        -140.4053
+      ],
+      "facts": {
+        "shortDescription": "highest mountain in Canada, in Yukon",
+        "elevationMeters": 5959.0,
+        "namedAfter": "William Edmond Logan",
+        "prominenceMeters": 5250
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CA/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1260267",
+      "name": "Nagelfluhkette Nature Park",
+      "countries": [
+        "AT",
+        "DE"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        47.4892,
+        10.0375
+      ],
+      "facts": {
+        "shortDescription": "German-Austrian nature park",
+        "inceptionYear": 2008,
+        "areaSquareKm": 154.0
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1292306",
+      "name": "Navy Petty-Officers School of Mechanics",
+      "countries": [
+        "AR"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        -34.5384,
+        -58.4636
+      ],
+      "facts": {
+        "shortDescription": "Argentine military school and detention center",
+        "unescoYear": 2023
+      },
+      "paths": [
+        "/rps_interest/unesco",
+        "/rps_country_interest/AR/unesco",
+        "/rps_country/AR"
+      ]
+    },
+    {
+      "id": "wd:Q13678",
+      "name": "Agrigento",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        37.3123,
+        13.5747
+      ],
+      "facts": {
+        "shortDescription": "Italian comune in Sicily",
+        "inceptionYear": -580,
+        "areaSquareKm": 245.3,
+        "elevationMeters": 230.0
+      },
+      "paths": [
+        "/rps_country_interest/IT/regionalCities",
+        "/rps_country/IT"
+      ]
+    },
+    {
+      "id": "wd:Q1408428",
+      "name": "Jones-Confluence Point State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        38.8175,
+        -90.1197
+      ],
+      "facts": {
+        "shortDescription": "state park in Missouri, United States",
+        "inceptionYear": 2001,
+        "areaSquareKm": 4.538
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q1427489",
+      "name": "Quebec Bridge",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        46.7456,
+        -71.2881
+      ],
+      "facts": {
+        "shortDescription": "Saint Lawrence River crossing bridge, between Quebec City and Levis, Quebec",
+        "inceptionYear": 1918,
+        "openedYear": 1917,
+        "heightMeters": 104,
+        "architect": "Theodore Cooper",
+        "lengthMeters": 987
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q15127",
+      "name": "Finsteraarhorn",
+      "countries": [
+        "CH"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        46.5374,
+        8.1261
+      ],
+      "facts": {
+        "shortDescription": "highest mountain of the Bernese Alps at the border of Berne and Valais in Switzerland",
+        "elevationMeters": 4274.0,
+        "prominenceMeters": 2278
+      },
+      "paths": [
+        "/rps_country/CH",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q15477047",
+      "name": "Biblical Tels - Megiddo, Hazor, Beer Sheba",
+      "countries": [
+        "IL"
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        32.5972,
+        35.1822
+      ],
+      "facts": {
+        "shortDescription": "three tells (prehistoric settlement mounds) typical of the eastern Mediterranean (Levant).",
+        "areaSquareKm": 0.9604,
+        "unescoYear": 2005
+      },
+      "paths": [
+        "/rps_interest/historicSites",
+        "/rps_country/IL",
+        "/rps",
+        "/rps_country_interest/IL/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q157741",
+      "name": "Cologne Bonn Airport",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        50.8659,
+        7.1427
+      ],
+      "facts": {
+        "shortDescription": "international airport of Germany's fourth-largest city Cologne, and also serves Bonn, the former capital of West Germany",
+        "inceptionYear": 1939,
+        "areaSquareKm": 10.0,
+        "elevationMeters": 92.0,
+        "openedYear": 1938,
+        "namedAfter": "Konrad Adenauer, Cologne"
+      },
+      "paths": [
+        "/rps_country_interest/DE/airports"
+      ]
+    },
+    {
+      "id": "wd:Q162722",
+      "name": "Ueno Zoo",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        35.7175,
+        139.7714
+      ],
+      "facts": {
+        "shortDescription": "zoo in Tokyo, Japan",
+        "inceptionYear": 1882,
+        "areaSquareKm": 0.143,
+        "openedYear": 1882,
+        "managedBy": "Tokyo Zoological Park Society"
+      },
+      "paths": [
+        "/rps_country/JP",
+        "/rps_country_interest/JP/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1635297",
+      "name": "Shoshone Falls",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        42.5952,
+        -114.4009
+      ],
+      "facts": {
+        "shortDescription": "waterfall on the Snake River in Twin Falls and Jerome counties in Idaho, United States",
+        "elevationMeters": 992.0,
+        "heightMeters": 64.7
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/waterfalls"
+      ]
+    },
+    {
+      "id": "wd:Q16556",
+      "name": "Phoenix",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        33.4483,
+        -112.0739
+      ],
+      "facts": {
+        "shortDescription": "capital city of the U.S. state of Arizona and seat of Maricopa County",
+        "inceptionYear": 1868,
+        "areaSquareKm": 1341.5,
+        "elevationMeters": 331.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q168954",
+      "name": "Tripoli",
+      "countries": [
+        "LB"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        34.4367,
+        35.8344
+      ],
+      "facts": {
+        "shortDescription": "city in northern Lebanon",
+        "areaSquareKm": 14.0,
+        "elevationMeters": 222.0
+      },
+      "paths": [
+        "/rps_country_interest/LB/regionalCities",
+        "/rps_country/LB"
+      ]
+    },
+    {
+      "id": "wd:Q182147",
+      "name": "Winter Palace",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        59.9398,
+        30.3146
+      ],
+      "facts": {
+        "shortDescription": "former imperial palace in Saint Petersburg, Russia",
+        "inceptionYear": 1754,
+        "openedYear": 1762,
+        "architect": "Francesco Bartolomeo Rastrelli",
+        "architecturalStyle": "Elizabethan Baroque"
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q184403",
+      "name": "São Bernardo do Campo",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -23.6939,
+        -46.565
+      ],
+      "facts": {
+        "shortDescription": "municipality of São Paulo state, Brazil",
+        "inceptionYear": 1553,
+        "areaSquareKm": 406.2,
+        "elevationMeters": 762.0
+      },
+      "paths": [
+        "/rps_country/BR",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/BR/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1902867",
+      "name": "Sainte Marie de La Tourette",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        45.8194,
+        4.6225
+      ],
+      "facts": {
+        "shortDescription": "convent located in Rhône, in France",
+        "inceptionYear": 1960,
+        "areaSquareKm": 0.1792
+      },
+      "paths": [
+        "/rps_country/FR"
+      ]
+    },
+    {
+      "id": "wd:Q1950464",
+      "name": "Mount Fernie Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        49.489,
+        -115.102
+      ],
+      "facts": {
+        "shortDescription": "provincial park in British Columbia",
+        "inceptionYear": 1959,
+        "areaSquareKm": 2.59
+      },
+      "paths": [
+        "/rps_country/CA"
+      ]
+    },
+    {
+      "id": "wd:Q196982",
+      "name": "Zeugma Mosaic Museum",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        37.0749,
+        37.3862
+      ],
+      "facts": {
+        "shortDescription": "museum in Şehitkamil District",
+        "inceptionYear": 2011,
+        "openedYear": 2011
+      },
+      "paths": [
+        "/rps_country_interest/TR/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    }
+  ]
+}

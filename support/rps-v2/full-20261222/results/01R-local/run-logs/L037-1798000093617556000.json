@@ -1,0 +1,327 @@
+{
+  "packet": "L037",
+  "places": [
+    {
+      "id": "wd:Q1783719",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "kind", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Страна указана, связь особняка с основателем журнала и архитектурные стили дают конкретные основания для сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Биографическая связь, авторство и архитектурные стили характеризуют особняк как самостоятельный объект интереса."
+        },
+        {
+          "path": "/rps_country_interest/US/filmLocations",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Отсутствуют сведения о конкретных фильмах или съёмках, связанных с особняком."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1801226",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указана архитектурная традиция, но отсутствуют сведения о масштабе, сохранившихся сооружениях и особенностях крепости."
+        },
+        {
+          "path": "/rps_country/BD",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна указана, однако конкретные особенности крепости как самостоятельной цели поездки не раскрыты."
+        },
+        {
+          "path": "/rps_country_interest/BD/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип крепости и принадлежность к могольской архитектурной традиции согласуются с историческим интересом в указанной стране."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Могольская архитектурная традиция представляет конкретную историко-архитектурную характеристику крепости."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q185562",
+      "findings": [
+        {
+          "path": "/rps_country/PK",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Местоположение и археологический тип согласованы, однако особенности памятника как самостоятельной цели поездки не описаны."
+        },
+        {
+          "path": "/rps_country_interest/PK/historicSites",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Археологический памятник расположен в указанной стране, но отсутствуют сведения о периоде, находках или сохранившихся сооружениях."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Археологический тип согласуется с интересом, однако исторический период и особенности памятника не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q185672",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание заброшенной китобойной станции и поселения создаёт риск подмены регионального города объектом другого масштаба и назначения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q188856",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/sacredPlaces",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "При согласованном страновом контексте описание характеризует мавзолей, а его религиозная функция для сравнения сакральных мест не установлена."
+        },
+        {
+          "path": "/rps_interest/sacredPlaces",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория собора требует уточнения относительно указанной функции мавзолея, чтобы обосновать именно сакральный интерес."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q192770",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FI/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Крупнейшее озеро Финляндии с указанной площадью имеет конкретную характеристику для сравнения природных достопримечательностей страны."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь и положение среди крупнейших европейских озёр дают основание для сравнения самостоятельных природных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q19877",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Местоположение в Италии, древнеегипетская специализация музея и дата открытия дают конкретные основания для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q20547599",
+      "findings": [
+        {
+          "path": "/rps_country/AD",
+          "status": "conflict",
+          "fields": ["countries", "kind", "facts.shortDescription"],
+          "reason": "Страна согласована, однако региональная классификация карточки расходится с указанным статусом национального парка."
+        },
+        {
+          "path": "/rps_country_interest/AD/stateAndRegionalParks",
+          "status": "conflict",
+          "fields": ["countries", "groups", "kind", "facts.shortDescription"],
+          "reason": "Классификация в группе региональных парков расходится с описанием объекта как национального парка Андорры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2105159",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип маяка, местоположение в США и дата основания дают конкретный исторический контекст для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип сооружения и дата основания маяка позволяют сравнивать его с другими историческими достопримечательностями."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q212027",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание населённого греческого острова, его площадь и высота дают конкретные характеристики природно-географического объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q213962",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Сочетание моста и тоннеля, автомобильного и железнодорожного сообщения и протяжённость комплекса характеризуют самостоятельный инженерный объект."
+        },
+        {
+          "path": "/rps_country/DK",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.lengthMeters", "facts.openedYear"],
+          "reason": "Местоположение в Дании, конструктивный тип, протяжённость и дата открытия дают основания для сравнения инженерных достопримечательностей страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q220027",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип зоопарка согласован, а дата основания и площадь дают конкретные параметры сравнения достопримечательностей указанной страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q220055",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип зоологического сада, дата основания и площадь дают конкретные параметры сравнения в указанной стране."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип зоологического сада согласован, дата основания и площадь позволяют сравнивать объект с другими достопримечательностями."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2357731",
+      "findings": [
+        {
+          "path": "/rps_country/IL",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указаны две страны, а характеристика музея как израильского не уточняет его территориальную привязку для странового сравнения."
+        },
+        {
+          "path": "/rps_country_interest/IL/museums",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Музейный тип согласован, однако двойная страновая привязка оставляет неопределённым территориальный контекст объекта для серии IL."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2383378",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AZ/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Страна и национальный статус парка согласованы, площадь и дата основания дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q244898",
+      "findings": [
+        {
+          "path": "/rps_country/TW",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и городской тип согласованы, лидерство по численности населения среди муниципалитетов Тайваня и площадь характеризуют масштаб городской цели."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q25004788",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Указан тип парка, однако отсутствуют сведения о природных особенностях или иных характеристиках самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип и страна согласованы, однако конкретные природные характеристики парка для сравнения самостоятельных целей поездки отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2565876",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CO/historicSites",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна, подземная религиозная функция и дата основания указаны, однако историческая роль объекта не раскрыта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q262958",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Категория парка и дата основания указаны, однако отсутствуют сведения о площади, природных особенностях или ландшафте."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и категория парка согласованы, однако конкретные природные характеристики для сравнения парков США отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2660049",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MY/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Местоположение в Малайзии, специализация на птицах и дата основания дают конкретное основание для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Специализация объекта как вольера для птиц и дата основания дают конкретные характеристики для сравнения достопримечательностей."
+        }
+      ]
+    }
+  ]
+}

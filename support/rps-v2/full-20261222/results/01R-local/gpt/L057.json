@@ -1,0 +1,327 @@
+{
+  "packet": "L057",
+  "places": [
+    {
+      "id": "wd:Q1014783",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известна площадь озера, но отсутствуют сведения о природных особенностях, характеризующих его как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1017730",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TH/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Тип населённого пункта и страна согласованы, но отсутствуют конкретные культурные, исторические или городские особенности для сравнения."
+        },
+        {
+          "path": "/rps_country/TH",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Подтверждён город в Таиланде, но отсутствуют характеристики его привлекательности как цели поездки по стране."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Описание населённого пункта не содержит конкретных особенностей, характеризующих самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1053014",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип и страна согласованы, но отсутствуют сведения о физических или ландшафтных особенностях пляжа."
+        },
+        {
+          "path": "/rps_country/ES",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указано расположение пляжа в Испании, но отсутствуют конкретные характеристики его привлекательности как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1074949",
+      "findings": [
+        {
+          "path": "/rps_country/PK",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Национальный парк расположен в Пакистане, но сведения о его природных особенностях отсутствуют."
+        },
+        {
+          "path": "/rps_country_interest/PK/nationalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна и категория парка согласованы, но отсутствуют сведения о площади, ландшафтах или биоразнообразии."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Категория национального парка не раскрывает его конкретные особенности как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория национального парка согласована, но отсутствуют конкретные природные характеристики для сравнения парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1123879",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Итальянский дворец с указанной датой основания и архитектурой Ренессанса имеет конкретные историко-архитектурные характеристики для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1130612",
+      "findings": [
+        {
+          "path": "/rps_country/ES",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Запись описывает испанский аэропорт, обслуживающий остров Гран-Канария. Возникает риск переноса привлекательности острова на транспортный объект."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Аэропорт и обслуживаемый им остров являются разными объектами сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q113085463",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория парка штата и страна согласованы, но отсутствуют сведения о площади и природных особенностях парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11309665",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PL/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип маяка и страна согласованы, дата основания позволяет сравнивать исторический возраст сооружения."
+        },
+        {
+          "path": "/rps_country/PL",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Известна дата основания польского маяка, но отсутствуют сведения об архитектурных или видовых особенностях самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q113523",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Страна и категория согласованы, площадь, высотная отметка и год основания дают конкретные параметры сравнения национальных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12367079",
+      "findings": [
+        {
+          "path": "/rps_country/EE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Известны исторический характер и дата открытия моста, но отсутствуют сведения об особенностях сооружения как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Исторический характер моста установлен описанием, но отсутствуют конкретные архитектурные или культурные особенности для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/EE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Исторический каменный мост с указанной датой открытия имеет конкретные конструктивную и хронологическую характеристики для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q125316",
+      "findings": [
+        {
+          "path": "/rps_country/DK",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Каталог указывает тематический парк в Дании, а площадь и дата основания дают конкретные характеристики рекреационного объекта."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Рекреационная направленность тематического парка, его площадь и дата основания дают основание для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q129143",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Описание прямо указывает туристическую достопримечательность, дата основания и посвящение историческому событию характеризуют её культурный контекст."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12919",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Столичный статус, площадь и высотная отметка не раскрывают конкретных культурных или природных особенностей самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q130775",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Указаны категория и год открытия музея, но отсутствуют конкретные архитектурные или культурные характеристики достопримечательности."
+        },
+        {
+          "path": "/rps_country_interest/GB/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна задана каталогом, национальный уровень музея и дата открытия дают конкретные институциональные характеристики для сравнения музеев."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1325866",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["kind", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Каталог описывает природный резерват, факты описывают полуостров. Указанный управляющий орган не устанавливает совпадение границ этих объектов."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Страна согласована, но остаётся неопределённым соотношение территории полуострова и указанного в каталоге природного резервата."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q135959",
+      "findings": [
+        {
+          "path": "/rps_country/PY",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Каталог указывает город, описание объединяет город и округ. Не уточнено, к какой территории относится указанная площадь."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q142874",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Категория национального парка согласована, площадь и год основания дают конкретные параметры сравнения масштаба и истории парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1429520",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Описание провинциального парка согласуется с группой, но дата основания не раскрывает его природных особенностей или масштаба."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1456119",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Известны дата основания и происхождение названия музея, но отсутствуют сведения о тематике и особенностях коллекции."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "История основания и названия музея указана, но отсутствуют конкретные архитектурные или культурные особенности достопримечательности."
+        },
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и тип объекта согласованы, но отсутствуют конкретные характеристики музея как достопримечательности."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Известны местоположение и год открытия музея, но отсутствуют сведения об экспозиции, существенные для сравнения целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1524363",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ID/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Индонезийский остров имеет конкретные физико-географические характеристики для сравнения природных достопримечательностей страны."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высотная отметка острова дают конкретные параметры сравнения природных достопримечательностей."
+        }
+      ]
+    }
+  ]
+}

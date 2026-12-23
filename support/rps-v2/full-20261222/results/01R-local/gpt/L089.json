@@ -1,0 +1,291 @@
+{
+  "packet": "L089",
+  "places": [
+    {
+      "id": "wd:Q6063132",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["kind", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип природного парка согласуется с описанием охраняемой территории, а площадь позволяет сравнивать масштаб региональных парков."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание и площадь характеризуют территорию, но не раскрывают природные особенности, способные обосновать самостоятельную поездку."
+        },
+        {
+          "path": "/rps_country_interest/ES/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Испанский географический контекст согласован, тип и площадь позволяют сравнивать природные парки страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6106257",
+      "findings": [
+        {
+          "path": "/rps_country/ES",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и тип территории согласованы, но отсутствуют сведения о морских экосистемах и характерных природных объектах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6177128",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts"],
+          "reason": "Категория рекреационной территории не раскрывает её природные особенности или конкретные основания для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q637187",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Музейный тип согласован, даты основания и открытия дают конкретную историческую характеристику достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6378133",
+      "findings": [
+        {
+          "path": "/rps_country/MX",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Национальный парк расположен в указанной стране, но сведения о его характерных ландшафтах и природных особенностях отсутствуют."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип национального парка подтверждается описанием, площадь и год основания дают сопоставимые характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6476685",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.namedAfter"],
+          "reason": "Площадь и происхождение названия парка не раскрывают его конкретные природные особенности для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q650992",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DZ/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и принадлежность Алжиру согласованы, площадь даёт конкретное основание для сравнения масштаба."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q655633",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Замок соответствует категории достопримечательностей, дата основания и готический архитектурный стиль дают историко-архитектурное основание для сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Замок с датой основания 1270 год и указанным архитектурным стилем обладает конкретными характеристиками самостоятельной культурной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q658437",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "conflict",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка классифицирует объект как город, тогда как фактическое описание определяет его как остров."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q664330",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AT/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание относится к австрийскому муниципалитету, поэтому его площадь и высоту нельзя автоматически считать характеристиками отдельного курорта или достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q66815885",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PT/unesco",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Португальский контекст согласован, но описание памятника не раскрывает основания включения конкретного объекта в категорию ЮНЕСКО."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Название и описание выделяют центральную зону города, тогда как подтип создаёт риск сравнения с историческим городом целиком."
+        },
+        {
+          "path": "/rps_country/PT",
+          "status": "scope",
+          "fields": ["name", "countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, однако сравнение центральной исторической зоны требует исключить перенос характеристик всего города."
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Описание памятника культурного наследия не содержит конкретных сведений о признании ЮНЕСКО или ценности объекта в рамках этого интереса."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q680685",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "scope",
+          "fields": ["name", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Фактическое описание характеризует зал славы, поэтому даты учреждения и открытия требуют разграничения институции и конкретного музейного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6919427",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Австралийский контекст согласован, но площадь охраняемой территории не раскрывает её характерные ландшафты и природные особенности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q694109",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EC/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип города и принадлежность Эквадору согласованы, площадь и высота дают конкретные характеристики для сравнения городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6970475",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SG/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна и музейный тип согласованы, национальная музейная функция и год открытия дают конкретный культурно-исторический контекст."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7076619",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Описание относится к историческому блокгаузу, возникает риск переноса характеристик отдельного сооружения на территорию парка."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Историческое сооружение пограничья Южной Каролины и датировка основания дают конкретное основание для культурно-исторического сравнения."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Исторический контекст согласован со страной, однако описание блокгауза не определяет характеристики всего парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7214285",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Год ЮНЕСКО указан для объекта, описанного как площадь, тогда как подтип создаёт риск сравнения с историческим городом целиком."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7230673",
+      "findings": [
+        {
+          "path": "/rps_country/MC",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Роль главного порта Монако установлена, но отсутствуют конкретные характеристики порта как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/MC/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Описание подтверждает страну и портовую функцию, но не раскрывает архитектурные, исторические или пространственные особенности достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q724367",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Тип пограничной горы согласован, абсолютная и относительная высоты позволяют сравнивать сам природный объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q725404",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters"],
+          "reason": "Древняя пирамида в Италии имеет конкретные хронологические и архитектурные характеристики для сравнения самостоятельных культурных целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters"],
+          "reason": "Страна и тип памятника согласованы, датировка и высота дают конкретные основания для сравнения достопримечательностей Италии."
+        }
+      ]
+    }
+  ]
+}

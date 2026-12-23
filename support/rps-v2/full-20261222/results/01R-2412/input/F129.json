@@ -1,0 +1,305 @@
+{
+  "packet": "F129",
+  "places": [
+    {
+      "id": "wd:Q524956",
+      "name": "Dorrigo National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q524956",
+      "coordinates": [
+        -30.3817,
+        152.7511
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q527548",
+      "name": "Mount Karthala",
+      "countries": [
+        {
+          "code": "KM",
+          "name": "Comoros"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Volcano in Comores"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q527548",
+      "coordinates": [
+        -11.7603,
+        43.3531
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q54356",
+      "name": "Nyköping",
+      "countries": [
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "urban area in Nyköping Municipality, Sweden"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q54356",
+      "coordinates": [
+        58.7582,
+        17.0185
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/SE/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5454923",
+      "name": "Fishermen's Memorial State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Washington County, Rhode Island"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5454923",
+      "coordinates": [
+        41.3811,
+        -71.4894
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5472324",
+      "name": "Fort Wilkins Historic State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park in Keweenaw County, Michigan, United States of America"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5472324",
+      "coordinates": [
+        47.4672,
+        -87.8697
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5674056",
+      "name": "Hart-Miller Island State Park, Maryland",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Public park only accessible by boat"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5674056",
+      "coordinates": [
+        39.2517,
+        -76.3733
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q578862",
+      "name": "Pico Cristóbal Colón",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain in Colombia",
+        "prominenceMeters": 5509,
+        "namedAfter": "Christopher Columbus"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q578862",
+      "coordinates": [
+        10.8383,
+        -73.6867
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q579893",
+      "name": "Trsteno Arboretum",
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Game of Thrones"
+      ],
+      "facts": {
+        "shortDescription": "arboretum",
+        "namedAfter": "Trsteno",
+        "managedBy": "Croatian Academy of Sciences and Arts"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q579893",
+      "coordinates": [
+        42.7123,
+        17.9765
+      ],
+      "paths": [
+        "/rps_interest/filmLocations"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q590096",
+      "name": "KV8",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ancient Egyptian tomb"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q590096",
+      "coordinates": [
+        25.7408,
+        32.6011
+      ],
+      "paths": [
+        "/rps_country_interest/EG/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q59227",
+      "name": "Chaozhou",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "prefecture-level city in Guangdong, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q59227",
+      "coordinates": [
+        23.67,
+        116.63
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

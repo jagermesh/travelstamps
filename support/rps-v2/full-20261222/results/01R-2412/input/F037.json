@@ -1,0 +1,323 @@
+{
+  "packet": "F037",
+  "places": [
+    {
+      "id": "wd:Q20751446",
+      "name": "Deception Pass State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Washington state, United States",
+        "namedAfter": "Deception Pass"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q20751446",
+      "coordinates": [
+        48.4075,
+        -122.645
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q220036",
+      "name": "Frankfurt Zoological Garden",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in Frankfurt, Germany"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q220036",
+      "coordinates": [
+        50.1156,
+        8.7031
+      ],
+      "paths": [
+        "/rps_country_interest/DE/landmarks",
+        "/rps_country/DE",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q233737",
+      "name": "Vasco da Gama Bridge",
+      "countries": [
+        {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bridge in Portugal",
+        "heightMeters": 155,
+        "openedYear": 1998,
+        "architect": "Michel Virlogeux, Charles Lavigne",
+        "lengthMeters": 12345,
+        "namedAfter": "Vasco da Gama"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q233737",
+      "coordinates": [
+        38.7622,
+        -9.0433
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PT"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q235190",
+      "name": "Manizales",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of the Colombian department of Caldas"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q235190",
+      "coordinates": [
+        5.0675,
+        -75.51
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CO"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2665933",
+      "name": "Snowbasin",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "resort in Weber County, Utah, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2665933",
+      "coordinates": [
+        41.2119,
+        -111.852
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q27118296",
+      "name": "Cascata dos Anjos",
+      "countries": [
+        {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Madeira, Portugal",
+        "heightMeters": 90.0
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q27118296",
+      "coordinates": [
+        32.6867,
+        -17.1138
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country_interest/PT/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q328488",
+      "name": "Salonga National Park",
+      "countries": [
+        {
+          "code": "CD",
+          "name": "Democratic Republic of the Congo"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in the Democratic Republic of the Congo",
+        "unescoYear": 1984
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q328488",
+      "coordinates": [
+        -1.7652,
+        21.4972
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q3312744",
+      "name": "Sea Life London Aquarium",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "aquarium in London, England"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3312744",
+      "coordinates": [
+        51.5019,
+        -0.1189
+      ],
+      "paths": [
+        "/rps_country_interest/GB/landmarks",
+        "/rps_country/GB",
+        "/rps",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q331996",
+      "name": "Vizcaya Bridge",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "transporter bridge between Portugalete and Getxo, Spain",
+        "heightMeters": 45.0,
+        "openedYear": 1893,
+        "architect": "Alberto Palacio",
+        "unescoYear": 2006
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q331996",
+      "coordinates": [
+        43.3231,
+        -3.0169
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/ES"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3331761",
+      "name": "Malvarrosa Beach, Valencia",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3331761",
+      "coordinates": [
+        39.4792,
+        -0.3231
+      ],
+      "paths": [
+        "/rps_country_interest/ES/landmarks",
+        "/rps_country/ES",
+        "/rps_interest/landmarks",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

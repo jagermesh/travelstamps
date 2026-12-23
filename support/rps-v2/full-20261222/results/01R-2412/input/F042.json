@@ -1,0 +1,323 @@
+{
+  "packet": "F042",
+  "places": [
+    {
+      "id": "wd:Q700927",
+      "name": "U-864",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "1943 Type IXD-1 submarine",
+        "managedBy": "Kriegsmarine"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q700927",
+      "coordinates": [
+        60.7694,
+        4.6208
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/NO",
+        "/rps_country_interest/NO/landmarks",
+        "/rps_interest/diveSites",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/NO/diveSites"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q7197385",
+      "name": "Pipestem Resort State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Summers County and Mercer County, West Virginia, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7197385",
+      "coordinates": [
+        37.5342,
+        -80.9983
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7253",
+      "name": "Padang",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in West Sumatra Province, Indonesia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7253",
+      "coordinates": [
+        -0.9556,
+        100.3606
+      ],
+      "paths": [
+        "/rps_country/ID",
+        "/rps_country_interest/ID/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7581417",
+      "name": "Spruce Knob–Seneca Rocks National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in West Virginia, US",
+        "namedAfter": "Spruce Knob, Seneca Rocks"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7581417",
+      "coordinates": [
+        38.8006,
+        -79.4889
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q853886",
+      "name": "Harry Reid International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport near Las Vegas, Nevada, United States",
+        "openedYear": 1942,
+        "namedAfter": "Pat McCarran, Las Vegas"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q853886",
+      "coordinates": [
+        36.0853,
+        -115.1506
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q930376",
+      "name": "Kremlin Senate",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "palace",
+        "architect": "Matvey Kazakov",
+        "architecturalStyle": "classical architecture, Classicism",
+        "namedAfter": "Governing Senate"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q930376",
+      "coordinates": [
+        55.7532,
+        37.6186
+      ],
+      "paths": [
+        "/rps_country/RU",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q943221",
+      "name": "Lake Togo",
+      "countries": [
+        {
+          "code": "TG",
+          "name": "Togo"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Togo"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q943221",
+      "coordinates": [
+        6.25,
+        1.4167
+      ],
+      "paths": [
+        "/rps_country/TG"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q9694",
+      "name": "Amsterdam Schiphol Airport",
+      "countries": [
+        {
+          "code": "NL",
+          "name": "Kingdom of the Netherlands"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Haarlemmermeer, Netherlands",
+        "openedYear": 1916,
+        "namedAfter": "Amsterdam, Fort aan het Schiphol"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q9694",
+      "coordinates": [
+        52.3081,
+        4.7642
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q113140909",
+      "name": "Seven Streams Staging Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "area within Vinzenz Lausmann Memorial State Natural Area, Hood River County, Oregon; gateway to the Post Canyon Trail System, a network of hiking, equestrian, mountain biking, and ATV trails",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q113140909",
+      "coordinates": [
+        45.703,
+        -121.6186
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1017369",
+      "name": "Kokopo",
+      "countries": [
+        {
+          "code": "PG",
+          "name": "Papua New Guinea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1017369",
+      "coordinates": [
+        -4.35,
+        152.2736
+      ],
+      "paths": [
+        "/rps_country_interest/PG/regionalCities",
+        "/rps_country/PG",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "packet": "F090",
+  "places": [
+    {
+      "id": "wd:Q2154684",
+      "name": "Area marina protetta Isola di Ustica",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP0170)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2154684",
+      "coordinates": [
+        38.7167,
+        13.1833
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q2180837",
+      "name": "Peyragudes",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ski station in the Pyrenees, France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2180837",
+      "coordinates": [
+        42.7846,
+        0.4596
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q221189",
+      "name": "Krapina",
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town and settlement in Krapina-Zagorje County, Croatia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q221189",
+      "coordinates": [
+        46.1589,
+        15.8744
+      ],
+      "paths": [
+        "/rps_country/HR"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q227190",
+      "name": "Zrće",
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Croatia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q227190",
+      "coordinates": [
+        44.5387,
+        14.915
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/HR/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2362338",
+      "name": "Copper Mountain",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Ski resort in Colorado, USA",
+        "managedBy": "Powdr"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2362338",
+      "coordinates": [
+        39.5017,
+        -106.156
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2376227",
+      "name": "Ballons des Vosges Regional Natural Park",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in northeastern France",
+        "highestPoint": "Grand Ballon"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2376227",
+      "coordinates": [
+        48.0781,
+        6.9434
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2397554",
+      "name": "Bhagwan Mahaveer Sanctuary and Mollem National Park",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Goa, India"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2397554",
+      "coordinates": [
+        15.3736,
+        74.2586
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/IN/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2416732",
+      "name": "Spasskaya Tower",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "tower of the Moscow Kremlin",
+        "heightMeters": 71.0,
+        "architect": "Pietro Antonio Solari",
+        "architecturalStyle": "Gothic art",
+        "namedAfter": "Image of Edessa"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2416732",
+      "coordinates": [
+        55.7525,
+        37.6214
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q244095",
+      "name": "Bellagio",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Italian comune"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q244095",
+      "coordinates": [
+        45.9875,
+        9.2619
+      ],
+      "paths": [
+        "/rps_country_interest/IT/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q263883",
+      "name": "Odzala National Park",
+      "countries": [
+        {
+          "code": "CG",
+          "name": "Republic of the Congo"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park",
+        "unescoYear": 2023
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q263883",
+      "coordinates": [
+        0.8,
+        14.9
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "packet": "L019",
+  "places": [
+    {
+      "id": "wd:Q579958",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Национальный музей железнодорожного транспорта в Великобритании имеет конкретную тематику и установленный год открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q616058",
+      "findings": [
+        {
+          "path": "/rps_country/NO",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад в Норвегии высотой 755 метров имеет конкретную природную характеристику для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/NO/waterfalls",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип объекта и страна согласованы, высота позволяет сравнивать водопады."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6537216",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Тип территории и страна согласованы, отсутствуют сведения об охраняемых видах, экосистемах и природных особенностях."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Дата создания и управляющая организация не раскрывают природные характеристики заповедной территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q658262",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Монастырь с датой основания 1201 год имеет конкретную историческую характеристику для сравнения."
+        },
+        {
+          "path": "/rps_country/RU",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна указана в каталоге, тип монастыря и дата основания позволяют проводить историческое сравнение."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Монастырь соответствует интересу к достопримечательностям, дата основания характеризует его исторический контекст."
+        },
+        {
+          "path": "/rps_country_interest/RU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и категория согласованы с карточкой, монастырь имеет конкретную дату основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q692370",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Отсутствуют конкретные особенности национального памятника, характеризующие его как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["groups", "kind", "facts.shortDescription"],
+          "reason": "Для сравнения охраняемых территорий отсутствуют сведения о природных объектах и предметах охраны."
+        },
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "kind", "facts.shortDescription"],
+          "reason": "Страна и охраняемый тип территории согласованы, отсутствуют конкретные природные характеристики."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Расположение в США подтверждается описанием, но особенности памятника, значимые для самостоятельной поездки, не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q700927",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["kind", "subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует подводную лодку, возникает риск подмены самостоятельной цели поездки историческим судном."
+        },
+        {
+          "path": "/rps_country/NO",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Норвегия указана в каталоге, однако описание подводной лодки не устанавливает её характер как самостоятельного объекта поездки."
+        },
+        {
+          "path": "/rps_country_interest/NO/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Возникает риск подмены достопримечательности в Норвегии исторической подводной лодкой."
+        },
+        {
+          "path": "/rps_interest/diveSites",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание подводной лодки не устанавливает соответствие объекта интересу к местам погружения."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Тип исторического судна создаёт риск подмены объекта интереса к достопримечательностям."
+        },
+        {
+          "path": "/rps_country_interest/NO/diveSites",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Принадлежность карточки Норвегии не разрешает вопрос соответствия подводной лодки категории мест погружения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7197385",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка согласован, отсутствуют характеристики ландшафта, природных объектов или рекреационных возможностей."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Парк штата расположен в США, его природные и рекреационные особенности не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка и дата основания не раскрывают конкретные особенности, значимые для самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7253",
+      "findings": [
+        {
+          "path": "/rps_country/ID",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна, возраст и площадь города известны, отсутствуют конкретные культурные или природные особенности самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/ID/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Город в индонезийской провинции имеет конкретные характеристики исторического возраста и территориального масштаба."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7581417",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters", "facts.namedAfter"],
+          "reason": "Страна и высота указаны, отсутствуют сведения о конкретных природных и рекреационных особенностях самой территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q853886",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Аэропорт в США создаёт риск подмены самостоятельной цели поездки транспортным объектом."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип аэропорта и дата открытия не устраняют риск подмены самостоятельной цели поездки транспортной инфраструктурой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q930376",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Страна указана в каталоге, дворец характеризуется датой основания, архитектором и архитектурным стилем."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Дворец имеет конкретные исторические и архитектурные характеристики для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q930795",
+      "findings": [
+        {
+          "path": "/rps_country_interest/HT/castles",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, описание дворца оставляет риск подмены интереса к замкам дворцовой архитектурой."
+        },
+        {
+          "path": "/rps_interest/castles",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Дворцовый тип объекта не устанавливает соответствие категории замков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q943221",
+      "findings": [
+        {
+          "path": "/rps_country/TG",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и площадь озера известны, отсутствуют особенности природной среды или рекреации, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q9694",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип аэропорта и год открытия оставляют риск подмены самостоятельной цели поездки транспортным объектом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q113140909",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка описывает участок внутри природной территории, возникает риск переноса характеристик всей территории на данный объект."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Участок внутри природной территории может ошибочно сравниваться с целыми парками."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["facts.shortDescription"],
+          "reason": "Описание связывает участок с сетью маршрутов, возникает риск приписывания ему характеристик всей сети."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна указана, но существует риск переноса опыта посещения всей природной территории и сети маршрутов на отдельный участок."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q934922",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Тип замка и управляющая организация известны, отсутствуют конкретные исторические или архитектурные особенности объекта."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Для исторического сравнения отсутствуют сведения о периоде строительства, исторических событиях или особенностях сооружения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1017369",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PG/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна и городской тип указаны, отсутствуют характеристики масштаба, региональной роли или культурной среды города."
+        },
+        {
+          "path": "/rps_country/PG",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна и высота города указаны, отсутствуют конкретные особенности, значимые для самостоятельной поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Городской тип и высота не раскрывают культурные, исторические или природные особенности города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1133851",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Парк развлечений в Японии имеет конкретные характеристики времени открытия и архитектурного авторства."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Тип достопримечательности согласован, известны год открытия и архитектор парка развлечений."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1142219",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип аэропорта создаёт риск подмены самостоятельной цели поездки транспортным объектом."
+        },
+        {
+          "path": "/rps_country/PE",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, остаётся риск подмены самостоятельной цели поездки в Перу транспортной инфраструктурой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12237378",
+      "findings": [
+        {
+          "path": "/rps_country/LB",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание населённого пункта, его площадь и высота не устанавливают соответствие типу горнолыжного курорта."
+        }
+      ]
+    }
+  ]
+}

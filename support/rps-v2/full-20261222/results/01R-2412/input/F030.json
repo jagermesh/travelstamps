@@ -1,0 +1,321 @@
+{
+  "packet": "F030",
+  "places": [
+    {
+      "id": "wd:Q3397857",
+      "name": "Pooladkaf",
+      "countries": [
+        {
+          "code": "IR",
+          "name": "Iran"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ski resort in Fars Province, Iran"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3397857",
+      "coordinates": [
+        30.3703,
+        51.9072
+      ],
+      "paths": [
+        "/rps_country/IR"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q15725130",
+      "name": "Thungyai-Huai Kha Khaeng Wildlife Sanctuaries",
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "world heritage site in Thailand",
+        "unescoYear": 1991
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15725130",
+      "coordinates": [
+        15.3333,
+        98.9167
+      ],
+      "paths": [
+        "/rps_country/TH",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1621256",
+      "name": "Pont de l'Alma",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bridge in Paris",
+        "openedYear": 1856,
+        "lengthMeters": 153,
+        "namedAfter": "Battle of Alma"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1621256",
+      "coordinates": [
+        48.8633,
+        2.3017
+      ],
+      "paths": [
+        "/rps_country/FR",
+        "/rps",
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q194450",
+      "name": "Thermopylae",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ancient fortified passage in central Greece"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q194450",
+      "coordinates": [
+        38.7956,
+        22.5367
+      ],
+      "paths": [
+        "/rps_country/GR",
+        "/rps_country_interest/GR/historicSites",
+        "/rps",
+        "/rps_interest/historicSites"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1994806",
+      "name": "Zoo Aquarium de Madrid",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo and aquarium in Madrid, Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1994806",
+      "coordinates": [
+        40.4086,
+        -3.7625
+      ],
+      "paths": [
+        "/rps_country_interest/ES/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q223649",
+      "name": "Tugela Falls",
+      "countries": [
+        {
+          "code": "ZA",
+          "name": "South Africa"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in South Africa and the second tallest waterfall in the world",
+        "heightMeters": 983
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q223649",
+      "coordinates": [
+        -28.7522,
+        28.8941
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q3895714",
+      "name": "Lower U Minh National Park",
+      "countries": [
+        {
+          "code": "VN",
+          "name": "Vietnam"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Vietnam"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3895714",
+      "coordinates": [
+        9.2514,
+        104.9453
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/VN",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/VN/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5015969",
+      "name": "Cache River State Natural Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Johnson County, Illinois, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5015969",
+      "coordinates": [
+        37.3622,
+        -88.9556
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q641967",
+      "name": "Cancún International Airport",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "commercial airport serving Cancún, Quintana Roo, Mexico",
+        "openedYear": 1975,
+        "namedAfter": "Cancún",
+        "managedBy": "Grupo Aeroportuario del Sureste"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q641967",
+      "coordinates": [
+        21.0367,
+        -86.8769
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/MX",
+        "/rps_interest/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q381653",
+      "name": "Viracopos International Airport",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Brazil",
+        "openedYear": 1960,
+        "managedBy": "Infraero"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q381653",
+      "coordinates": [
+        -23.0069,
+        -47.1344
+      ],
+      "paths": [
+        "/rps_country_interest/BR/airports"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

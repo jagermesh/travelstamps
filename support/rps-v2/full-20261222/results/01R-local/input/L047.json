@@ -1,0 +1,504 @@
+{
+  "packet": "L047",
+  "places": [
+    {
+      "id": "wd:Q1783857",
+      "name": "Kootenai National Forest",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "coordinates": [
+        48.5415,
+        -115.431
+      ],
+      "facts": {
+        "shortDescription": "National Forest in Idaho and Montana in the United States",
+        "inceptionYear": 1907,
+        "managedBy": "United States Forest Service"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q1800487",
+      "name": "Lagodekhi Protected Areas",
+      "countries": [
+        "GE"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        41.82,
+        46.28
+      ],
+      "facts": {
+        "shortDescription": "Protected nature reserves in Georgia",
+        "inceptionYear": 1912,
+        "areaSquareKm": 244.5
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q18207676",
+      "name": "Sihanoukville",
+      "countries": [
+        "KH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        10.6333,
+        103.5
+      ],
+      "facts": {
+        "shortDescription": "city in Preah Sihanouk Province, Cambodia",
+        "inceptionYear": 1964,
+        "areaSquareKm": 80.0,
+        "elevationMeters": 15.0,
+        "namedAfter": "Norodom Sihanouk"
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1850416",
+      "name": "Museu Nacional",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        -22.9058,
+        -43.2261
+      ],
+      "facts": {
+        "shortDescription": "museum of UFRJ in Rio de Janeiro, Brazil",
+        "inceptionYear": 1818,
+        "openedYear": 1818,
+        "managedBy": "Federal University of Rio de Janeiro"
+      },
+      "paths": [
+        "/rps_country_interest/BR/landmarks",
+        "/rps_country_interest/BR/museums",
+        "/rps_country/BR"
+      ]
+    },
+    {
+      "id": "wd:Q188754",
+      "name": "Himeji Castle",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "castles",
+        "filmLocations",
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "coordinates": [
+        34.8394,
+        134.6936
+      ],
+      "facts": {
+        "shortDescription": "Japanese castle complex",
+        "inceptionYear": 1347,
+        "areaSquareKm": 1.07,
+        "unescoYear": 1993,
+        "architecturalStyle": "Japanese castle architecture"
+      },
+      "paths": [
+        "/rps_country_interest/JP/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q1970634",
+      "name": "Rieserferner-Ahrn Nature Park",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "coordinates": [
+        46.9105,
+        12.0564
+      ],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP0938)",
+        "inceptionYear": 1988,
+        "areaSquareKm": 315.1
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q19842286",
+      "name": "Semmering",
+      "countries": [
+        "AT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        47.6435,
+        15.8315
+      ],
+      "facts": {
+        "shortDescription": "Austrian ski resort"
+      },
+      "paths": [
+        "/rps_country/AT"
+      ]
+    },
+    {
+      "id": "wd:Q200578",
+      "name": "Yokosuka",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        35.2813,
+        139.6721
+      ],
+      "facts": {
+        "shortDescription": "city in Kanagawa Prefecture, Japan",
+        "inceptionYear": 1889,
+        "areaSquareKm": 100.8
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2018359",
+      "name": "Old Fort Harrod State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        37.7619,
+        -84.8489
+      ],
+      "facts": {
+        "shortDescription": "Park in the U.S. state of Kentucky"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q2033282",
+      "name": "National Museum of Slovenia",
+      "countries": [
+        "SI"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        46.0522,
+        14.4994
+      ],
+      "facts": {
+        "shortDescription": "Slovenian museum",
+        "inceptionYear": 1821,
+        "openedYear": 1831
+      },
+      "paths": [
+        "/rps_country_interest/SI/museums"
+      ]
+    },
+    {
+      "id": "wd:Q2043770",
+      "name": "Þjófafoss",
+      "countries": [
+        "IS"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        64.0569,
+        -19.8669
+      ],
+      "facts": {
+        "shortDescription": "waterfall on the river Þjórsá in Iceland"
+      },
+      "paths": [
+        "/rps_country/IS"
+      ]
+    },
+    {
+      "id": "wd:Q2073524",
+      "name": "Belarusian Great Patriotic War Museum",
+      "countries": [
+        "BY"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        53.9163,
+        27.5379
+      ],
+      "facts": {
+        "shortDescription": "war museum in Minsk, Belarus",
+        "inceptionYear": 1943,
+        "openedYear": 1944
+      },
+      "paths": [
+        "/rps_country_interest/BY/landmarks",
+        "/rps_country/BY"
+      ]
+    },
+    {
+      "id": "wd:Q210559",
+      "name": "Oslo Airport",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        60.2028,
+        11.0839
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Oslo, Norway",
+        "inceptionYear": 1998,
+        "elevationMeters": 208.0,
+        "openedYear": 1998,
+        "managedBy": "Avinor",
+        "namedAfter": "Oslo, Gardermoen"
+      },
+      "paths": [
+        "/rps_country_interest/NO/airports",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q211734",
+      "name": "Athens International Airport \"Eleftherios Venizelos\"",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        37.9364,
+        23.9444
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Athens, Greece",
+        "inceptionYear": 2001,
+        "elevationMeters": 93.9,
+        "openedYear": 2001,
+        "namedAfter": "Eleftherios Venizelos, Athens"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/GR/airports"
+      ]
+    },
+    {
+      "id": "wd:Q213717",
+      "name": "O'Hare International Airport",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        41.9786,
+        -87.9047
+      ],
+      "facts": {
+        "shortDescription": "airport in Chicago, Illinois, United States",
+        "areaSquareKm": 29.1,
+        "elevationMeters": 203.6,
+        "openedYear": 1944,
+        "namedAfter": "Edward O'Hare, Chicago"
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q2154684",
+      "name": "Area marina protetta Isola di Ustica",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "coordinates": [
+        38.7167,
+        13.1833
+      ],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP0170)",
+        "inceptionYear": 1986,
+        "areaSquareKm": 159.5
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2180837",
+      "name": "Peyragudes",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        42.7846,
+        0.4596
+      ],
+      "facts": {
+        "shortDescription": "ski station in the Pyrenees, France"
+      },
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q221189",
+      "name": "Krapina",
+      "countries": [
+        "HR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        46.1589,
+        15.8744
+      ],
+      "facts": {
+        "shortDescription": "town and settlement in Krapina-Zagorje County, Croatia",
+        "areaSquareKm": 47.7,
+        "elevationMeters": 203.0
+      },
+      "paths": [
+        "/rps_country/HR"
+      ]
+    },
+    {
+      "id": "wd:Q227190",
+      "name": "Zrće",
+      "countries": [
+        "HR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        44.5387,
+        14.915
+      ],
+      "facts": {
+        "shortDescription": "beach in Croatia"
+      },
+      "paths": [
+        "/rps_country_interest/HR/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2336343",
+      "name": "St. Leonard's Church, Zoutleeuw",
+      "countries": [
+        "BE"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "coordinates": [
+        50.8333,
+        5.103
+      ],
+      "facts": {
+        "shortDescription": "church in Zoutleeuw, Belgium",
+        "inceptionYear": 1231
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country/BE"
+      ]
+    }
+  ]
+}

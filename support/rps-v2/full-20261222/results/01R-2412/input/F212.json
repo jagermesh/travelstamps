@@ -1,0 +1,293 @@
+{
+  "packet": "F212",
+  "places": [
+    {
+      "id": "wd:Q12061839",
+      "name": "Minneopa State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Blue Earth County, Minnesota, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q12061839",
+      "coordinates": [
+        44.1622,
+        -94.1022
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q12072389",
+      "name": "Wai'anapanapa State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Hana, Maui, Hawaii"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q12072389",
+      "coordinates": [
+        20.7858,
+        -155.997
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q122896545",
+      "name": "Pete French Round Barn State Heritage Site",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Oregon, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q122896545",
+      "coordinates": [
+        43.1326,
+        -118.6428
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1247287",
+      "name": "Column of Constantine",
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Roman triumphal column in Constantinople (Istanbul, Turkey)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1247287",
+      "coordinates": [
+        41.0086,
+        28.9711
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q127671",
+      "name": "Arturo Merino Benítez International Airport",
+      "countries": [
+        {
+          "code": "CL",
+          "name": "Chile"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in Chile",
+        "openedYear": 1967,
+        "namedAfter": "Arturo Merino Benítez"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q127671",
+      "coordinates": [
+        -33.3928,
+        -70.7856
+      ],
+      "paths": [
+        "/rps_country_interest/CL/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q128269",
+      "name": "Frisco",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Collin and Denton counties in Texas, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q128269",
+      "coordinates": [
+        33.1414,
+        -96.8131
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1294439",
+      "name": "Salalah",
+      "countries": [
+        {
+          "code": "OM",
+          "name": "Oman"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Oman"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1294439",
+      "coordinates": [
+        17.0197,
+        54.0897
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q131546626",
+      "name": "Managua",
+      "countries": [
+        {
+          "code": "NI",
+          "name": "Nicaragua"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of Nicaragua and seat of Managua Municipality and Managua Department"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q131546626",
+      "coordinates": [
+        12.1547,
+        -86.2737
+      ],
+      "paths": [
+        "/rps_country_interest/NI/capitals"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1318339",
+      "name": "Schlaube Valley Nature Park",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "nature park in Brandenburg, Germany",
+        "namedAfter": "Schlaube"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1318339",
+      "coordinates": [
+        52.0793,
+        14.4796
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1335201",
+      "name": "St Martin-in-the-Fields",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "church in London",
+        "architect": "James Gibbs",
+        "architecturalStyle": "Greek Revival architecture, Georgian architecture",
+        "namedAfter": "Martin of Tours"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1335201",
+      "coordinates": [
+        51.5089,
+        -0.1269
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

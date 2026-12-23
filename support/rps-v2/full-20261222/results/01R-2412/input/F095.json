@@ -1,0 +1,312 @@
+{
+  "packet": "F095",
+  "places": [
+    {
+      "id": "wd:Q7242890",
+      "name": "Priest Wilderness",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "wilderness area in Virginia, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7242890",
+      "coordinates": [
+        37.8178,
+        -79.0703
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q774940",
+      "name": "Pinacoteca Vaticana",
+      "countries": [
+        {
+          "code": "VA",
+          "name": "Vatican City"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "branch of the Vatican Museums",
+        "openedYear": 1932
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q774940",
+      "coordinates": [
+        41.9057,
+        12.4528
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/VA/landmarks"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q8030602",
+      "name": "Wolvesey Castle",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Les Misérables"
+      ],
+      "facts": {
+        "shortDescription": "Grade I listed castle in Winchester, Hampshire, England, UK"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q8030602",
+      "coordinates": [
+        51.0592,
+        -1.31
+      ],
+      "paths": [
+        "/rps_country/GB"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q828291",
+      "name": "Los Alerces National Park",
+      "countries": [
+        {
+          "code": "AR",
+          "name": "Argentina"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park of Argentina",
+        "unescoYear": 2017,
+        "highestPoint": "Cordón de las Pirámides",
+        "managedBy": "National Parks Administration of Argentina"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q828291",
+      "coordinates": [
+        -42.8075,
+        -71.8989
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q84055",
+      "name": "La Tania",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "human settlement"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q84055",
+      "coordinates": [
+        45.4322,
+        6.5944
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/FR"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q845891",
+      "name": "Pielinen",
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in North Karelia, Finland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q845891",
+      "coordinates": [
+        63.251,
+        29.6994
+      ],
+      "paths": [
+        "/rps_country_interest/FI/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q848416",
+      "name": "Vácrátót Botanical Garden",
+      "countries": [
+        {
+          "code": "HU",
+          "name": "Hungary"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "botanical garden in Vácrátót, Hungary"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q848416",
+      "coordinates": [
+        47.7072,
+        19.2344
+      ],
+      "paths": [
+        "/rps_country/HU"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q864639",
+      "name": "Bioparco di Roma",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in Rome"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q864639",
+      "coordinates": [
+        41.9175,
+        12.4852
+      ],
+      "paths": [
+        "/rps_country/IT",
+        "/rps",
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q865607",
+      "name": "Currency Museum of the Bank of Japan",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum",
+        "openedYear": 1985,
+        "managedBy": "Institute for Monetary and Economic Studies"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q865607",
+      "coordinates": [
+        35.6855,
+        139.7717
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/JP"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q900",
+      "name": "Kazan",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in the Republic of Tatarstan, Russia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q900",
+      "coordinates": [
+        55.7908,
+        49.1144
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

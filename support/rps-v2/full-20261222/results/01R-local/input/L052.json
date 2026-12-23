@@ -1,0 +1,512 @@
+{
+  "packet": "L052",
+  "places": [
+    {
+      "id": "wd:Q1130900",
+      "name": "Eucla National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -31.6803,
+        128.945
+      ],
+      "facts": {
+        "shortDescription": "national park in Western Australia",
+        "inceptionYear": 1979,
+        "areaSquareKm": 33.0,
+        "elevationMeters": 99.0,
+        "managedBy": "Department of Parks and Wildlife"
+      },
+      "paths": [
+        "/rps_country_interest/AU/nationalParks",
+        "/rps",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1149264",
+      "name": "Leningrad Zoo",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        59.9535,
+        30.3085
+      ],
+      "facts": {
+        "shortDescription": "zoo in Saint Petersburg, Russia",
+        "inceptionYear": 1865,
+        "areaSquareKm": 0.072
+      },
+      "paths": [
+        "/rps_country_interest/RU/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1169",
+      "name": "Lake Michigan",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        44.0079,
+        -86.7565
+      ],
+      "facts": {
+        "shortDescription": "one of the Great Lakes of North America",
+        "areaSquareKm": 57750.0,
+        "elevationMeters": 176.0
+      },
+      "paths": [
+        "/rps_interest/lakes",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1191845",
+      "name": "Huis Ten Bosch",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        33.0865,
+        129.7869
+      ],
+      "facts": {
+        "shortDescription": "theme-park in Japan with rebuild buildings from the Netherlands",
+        "inceptionYear": 1992,
+        "openedYear": 1992,
+        "namedAfter": "Huis ten Bosch"
+      },
+      "paths": [
+        "/rps_country_interest/JP/landmarks",
+        "/rps_country/JP"
+      ]
+    },
+    {
+      "id": "wd:Q1192174",
+      "name": "Fuji-Q Highland",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        35.4875,
+        138.7802
+      ],
+      "facts": {
+        "shortDescription": "amusement park",
+        "inceptionYear": 1964,
+        "openedYear": 1968
+      },
+      "paths": [
+        "/rps_country_interest/JP/landmarks",
+        "/rps_country/JP",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q124393371",
+      "name": "Asmara: A Modernist African City",
+      "countries": [
+        "ER"
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "coordinates": [
+        15.3353,
+        38.9358
+      ],
+      "facts": {
+        "shortDescription": "world heritage site in Eritrea",
+        "areaSquareKm": 4.81,
+        "unescoYear": 2017
+      },
+      "paths": [
+        "/rps_country/ER"
+      ]
+    },
+    {
+      "id": "wd:Q13689",
+      "name": "The Battery",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        40.7036,
+        -74.0161
+      ],
+      "facts": {
+        "shortDescription": "public park in Manhattan, New York City, New York, United States",
+        "inceptionYear": 1823,
+        "areaSquareKm": 0.1
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q1370924",
+      "name": "Los Angeles Zoo",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        34.1481,
+        -118.284
+      ],
+      "facts": {
+        "shortDescription": "public zoo and botanical garden",
+        "inceptionYear": 1966
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1422878",
+      "name": "Great Sandy National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -25.045,
+        153.2097
+      ],
+      "facts": {
+        "shortDescription": "national park in Queensland, Australia",
+        "inceptionYear": 1971,
+        "areaSquareKm": 2210.7,
+        "elevationMeters": 59.0,
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/AU/nationalParks",
+        "/rps_country/AU"
+      ]
+    },
+    {
+      "id": "wd:Q1425838",
+      "name": "St. Louis Lambert International Airport",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        38.7472,
+        -90.3614
+      ],
+      "facts": {
+        "shortDescription": "commercial airport serving St. Louis, Missouri, USA",
+        "elevationMeters": 184.4,
+        "openedYear": 1910,
+        "namedAfter": "Albert Bond Lambert, St. Louis"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/airports",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q14379",
+      "name": "Lake Maggiore",
+      "countries": [
+        "CH",
+        "IT"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        46.0981,
+        8.7147
+      ],
+      "facts": {
+        "shortDescription": "lake in Italy and Switzerland",
+        "areaSquareKm": 212.5,
+        "elevationMeters": 193.0
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q144786",
+      "name": "Zakopane",
+      "countries": [
+        "PL"
+      ],
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        49.2994,
+        19.9519
+      ],
+      "facts": {
+        "shortDescription": "city and urban gmina of Lesser Poland Voivodeship, Poland",
+        "inceptionYear": 1578,
+        "areaSquareKm": 84.3,
+        "elevationMeters": 837.0
+      },
+      "paths": [
+        "/rps_interest/skiResorts",
+        "/rps_country_interest/PL/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1471930",
+      "name": "Serpentine",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        51.5053,
+        -0.1694
+      ],
+      "facts": {
+        "shortDescription": "lake in Hyde Park, London, United Kingdom",
+        "areaSquareKm": 0.11
+      },
+      "paths": [
+        "/rps_country_interest/GB/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q153592",
+      "name": "King Abdulaziz International Airport",
+      "countries": [
+        "SA"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        21.6617,
+        39.173
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Jeddah, Saudi Arabia",
+        "inceptionYear": 1981,
+        "elevationMeters": 14.0,
+        "openedYear": 1981,
+        "namedAfter": "Ibn Saud, Jeddah"
+      },
+      "paths": [
+        "/rps_country_interest/SA/airports",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q155921",
+      "name": "Bletchley Park",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        51.9981,
+        -0.7411
+      ],
+      "facts": {
+        "shortDescription": "WWII code-breaking site and British country house, and museum, United Kingdom",
+        "inceptionYear": 1877
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q15965866",
+      "name": "Little Limestone Lake Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "provincial_park",
+      "coordinates": [
+        53.7667,
+        -99.3336
+      ],
+      "facts": {
+        "shortDescription": "provincial park in Manitoba",
+        "inceptionYear": 2011,
+        "areaSquareKm": 48.1
+      },
+      "paths": [
+        "/rps_country/CA",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1643261",
+      "name": "Slītere National Park",
+      "countries": [
+        "LV"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        57.6242,
+        22.2944
+      ],
+      "facts": {
+        "shortDescription": "national park in Latvia",
+        "inceptionYear": 2000,
+        "areaSquareKm": 264.9
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1754233",
+      "name": "Monterey Bay Aquarium",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        36.6183,
+        -121.9015
+      ],
+      "facts": {
+        "shortDescription": "nonprofit public aquarium in Monterey, California",
+        "inceptionYear": 1984
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q176872",
+      "name": "Barmah National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -35.8667,
+        145.1181
+      ],
+      "facts": {
+        "shortDescription": "national park in Victoria, Australia",
+        "inceptionYear": 2010,
+        "areaSquareKm": 285.1,
+        "managedBy": "Parks Victoria"
+      },
+      "paths": [
+        "/rps_country_interest/AU/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1786400",
+      "name": "The Breakers",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        41.4697,
+        -71.2986
+      ],
+      "facts": {
+        "shortDescription": "Gilded Age Vanberbilt mansion in Newport, Rhode Island",
+        "inceptionYear": 1893
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    }
+  ]
+}

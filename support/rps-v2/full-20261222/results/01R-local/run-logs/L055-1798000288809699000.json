@@ -1,0 +1,279 @@
+{
+  "packet": "L055",
+  "places": [
+    {
+      "id": "wd:Q5457238",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "groups", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Американская рекреационная территория включена в природную категорию каталога. Площадь и высота местности дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5471550",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Подтверждены тип парка и страна. Отсутствуют сведения о природных, исторических или рекреационных особенностях самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q552906",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад высотой 121 метр обладает конкретной природной характеристикой для сравнения самостоятельных достопримечательностей."
+        },
+        {
+          "path": "/rps_interest/waterfalls",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип объекта соответствует интересу к водопадам, высота позволяет проводить профильное сравнение."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q55399",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Музей в Германии соответствует категории достопримечательностей. Дата открытия не раскрывает особенности экспозиции или архитектуры."
+        },
+        {
+          "path": "/rps_country/DE",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Известны местоположение и год открытия музея. Недостаёт конкретных сведений о его содержании для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q587612",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны испанский парк развлечений и год основания. Отсутствуют характеристики аттракционов, масштаба или тематического содержания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q601223",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NL/unesco",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.unescoYear"],
+          "reason": "Страна соответствует каталогу, год ЮНЕСКО указан непосредственно. Основание музея в 1781 году даёт исторический параметр сравнения."
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.unescoYear"],
+          "reason": "Категория ЮНЕСКО подкреплена соответствующим годом, дата основания музея характеризует исторический контекст объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q625610",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RS/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны сербский зоопарк и дата основания. Недостаёт характеристик коллекции животных, территории или других особенностей достопримечательности."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и дата основания известны. Конкретные особенности зоопарка для сравнения достопримечательностей не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q626640",
+      "findings": [
+        {
+          "path": "/rps_country/IS",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Указан водопад в Исландии. Отсутствуют характеристики масштаба или природного облика для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/IS/waterfalls",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Тип и страна соответствуют оси. Недостаёт высоты, ширины, особенностей потока или других характеристик водопада."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q636400",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.openedYear", "facts.architect"],
+          "reason": "Основание музея в 1683 году, дата открытия и сведения об архитекторах дают конкретный исторический и архитектурный контекст сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q63724",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "countries", "facts.shortDescription"],
+          "reason": "Описание охватывает разновидность средневековых надгробий нескольких стран. Конкретный памятник или ограниченный комплекс для сравнения не выделен."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q65070822",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Определены американский музей на острове Либерти и год основания. Недостаёт характеристик собственной экспозиции музея."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Для сравнения достопримечательностей необходимы конкретные содержательные или архитектурные особенности самого музея."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q652464",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RU/natureReserves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория природного резервата сопоставлена с описанием старинной царской усадьбы. Возникает риск подмены природной тематики исторической."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует царскую усадьбу. Связь рассматриваемого объекта с природоохранной тематикой и его природные особенности не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6728863",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Известны тип национального парка и дата основания. Недостаёт сведений о ландшафтах, экосистемах или животном мире."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q679075",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Указаны музей и год открытия. Не раскрыты особенности собрания, экспозиции или архитектуры, важные для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q680596",
+      "findings": [
+        {
+          "path": "/rps_country/DO",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Географические параметры города известны. Недостаёт конкретных культурных, исторических или природных особенностей для сравнения целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/DO/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Город соответствует указанной стране и городской категории каталога. Площадь и высота дают параметры географического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6815902",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Описание относится к некоммерческой организации. Существует риск переноса характеристик учреждения на зоопарк как физическую достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q686835",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад входит в категорию достопримечательностей каталога, высота 297 метров характеризует масштаб природного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q688324",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BJ/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Город в Бенине соответствует городской категории каталога. Площадь и высота позволяют сравнивать географические характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q694747",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AT/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.architect"],
+          "reason": "Указаны австрийское здание и его архитекторы. Отсутствуют конкретные сведения о связанных с объектом киносъёмках."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.architect"],
+          "reason": "Архитектурная характеристика присутствует. Для профильного сравнения недостаёт сведений о фильмах, сценах или съёмочных событиях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q695774",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Городская карточка описана как столичный муниципалитет острова. Возможна подмена конкретного населённого пункта административной территорией."
+        }
+      ]
+    }
+  ]
+}

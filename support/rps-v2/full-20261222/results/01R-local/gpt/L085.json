@@ -1,0 +1,225 @@
+{
+  "packet": "L085",
+  "places": [
+    {
+      "id": "wd:Q2074361",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип парка подтверждён, но отсутствуют характеристики аттракционов и тематических зон, существенные для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q210610",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Дворцовый объект со статусом национального наследия и указанным годом включения в список ЮНЕСКО соответствует интересу к достопримечательностям."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q212862",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Описание определяет приливный пролив, но не раскрывает его отличительные характеристики как достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2174",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна, северное положение, год основания и площадь указаны, но конкретные особенности города как самостоятельной цели поездки не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2250035",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["name", "groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Год включения в список ЮНЕСКО относится к группе зданий, которая целиком составляет предмет сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2313567",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Описание выделяет отдельный тематический парк внутри Disneyland Paris, поэтому существует риск переноса характеристик всего комплекса на данный парк."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2334856",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Местоположение и высота пляжа указаны, но отсутствуют сведения о его отличительных природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2385782",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["name", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип природного парка согласуется с описанием охраняемой территории, а площадь и год основания дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q239028",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.unescoYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Исторический особняк имеет указанный год включения в список ЮНЕСКО, конкретного архитектора и определённый архитектурный стиль."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2450190",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Страна согласована, а охранная категория моста, дата открытия, авторство и архитектурный стиль дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q249007",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание указывает город окружного уровня, поэтому существует риск подмены характеристик собственно города показателями всей административной территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q252071",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Национальный художественный профиль и год основания музея указаны, но конкретные особенности коллекции или здания не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2561339",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Год основания и географические параметры города не раскрывают конкретные исторические, культурные или природные причины самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2574469",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна и музейный тип согласованы, но отсутствуют конкретные сведения об экспонатах, коллекции или архитектурных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2603814",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Название связывает музей с наскальным искусством и всемирным наследием, создавая риск переноса характеристик соответствующих объектов наследия на музей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q26155",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Указаны страна и высота города, но отсутствуют конкретные характеристики, существенные для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q267971",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Барочный стиль фонтана указан, но для сравнения самостоятельных целей поездки недостаёт сведений о композиции, масштабе или исторической значимости."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q272799",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Описание выделяет город на одноимённом острове, поэтому существует риск переноса характеристик всего острова на город."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2746",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Ранний год основания и географические параметры указаны, но конкретные исторические или культурные особенности самостоятельной цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2780219",
+      "findings": [
+        {
+          "path": "/rps_country/MY",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна, национальный статус парка и год основания согласованы, но отсутствуют конкретные сведения о природных особенностях и биоразнообразии."
+        }
+      ]
+    }
+  ]
+}

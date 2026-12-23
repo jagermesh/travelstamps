@@ -1,0 +1,313 @@
+{
+  "packet": "F097",
+  "places": [
+    {
+      "id": "wd:Q1121848",
+      "name": "Quoddy Head State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Washington County, Maine"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1121848",
+      "coordinates": [
+        44.807,
+        -66.9675
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1126279",
+      "name": "Connemara National Park",
+      "countries": [
+        {
+          "code": "IE",
+          "name": "Ireland"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park",
+        "managedBy": "National Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1126279",
+      "coordinates": [
+        53.5511,
+        -9.9447
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1130900",
+      "name": "Eucla National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Western Australia",
+        "managedBy": "Department of Parks and Wildlife"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1130900",
+      "coordinates": [
+        -31.6803,
+        128.945
+      ],
+      "paths": [
+        "/rps_country_interest/AU/nationalParks",
+        "/rps",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1149264",
+      "name": "Leningrad Zoo",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in Saint Petersburg, Russia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1149264",
+      "coordinates": [
+        59.9535,
+        30.3085
+      ],
+      "paths": [
+        "/rps_country_interest/RU/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1191845",
+      "name": "Huis Ten Bosch",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "theme-park in Japan with rebuild buildings from the Netherlands",
+        "openedYear": 1992,
+        "namedAfter": "Huis ten Bosch"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1191845",
+      "coordinates": [
+        33.0865,
+        129.7869
+      ],
+      "paths": [
+        "/rps_country_interest/JP/landmarks",
+        "/rps_country/JP"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1192174",
+      "name": "Fuji-Q Highland",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "amusement park",
+        "openedYear": 1968
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1192174",
+      "coordinates": [
+        35.4875,
+        138.7802
+      ],
+      "paths": [
+        "/rps_country_interest/JP/landmarks",
+        "/rps_country/JP",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q124393371",
+      "name": "Asmara: A Modernist African City",
+      "countries": [
+        {
+          "code": "ER",
+          "name": "Eritrea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "world heritage site in Eritrea",
+        "unescoYear": 2017
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q124393371",
+      "coordinates": [
+        15.3353,
+        38.9358
+      ],
+      "paths": [
+        "/rps_country/ER"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q13689",
+      "name": "The Battery",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Superman Returns",
+        "The Adjustment Bureau"
+      ],
+      "facts": {
+        "shortDescription": "public park in Manhattan, New York City, New York, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q13689",
+      "coordinates": [
+        40.7036,
+        -74.0161
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q1370924",
+      "name": "Los Angeles Zoo",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "public zoo and botanical garden"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1370924",
+      "coordinates": [
+        34.1481,
+        -118.284
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1425838",
+      "name": "St. Louis Lambert International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "commercial airport serving St. Louis, Missouri, USA",
+        "openedYear": 1910,
+        "namedAfter": "Albert Bond Lambert, St. Louis"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1425838",
+      "coordinates": [
+        38.7472,
+        -90.3614
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/airports",
+        "/rps_country/US"
+      ],
+      "checks": []
+    }
+  ]
+}

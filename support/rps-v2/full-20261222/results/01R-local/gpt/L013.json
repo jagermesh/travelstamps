@@ -1,0 +1,429 @@
+{
+  "packet": "L013",
+  "places": [
+    {
+      "id": "wd:Q5944942",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Страна и категория монумента согласованы, но отсутствует описание охраняемых природных объектов."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Категория национального монумента и управляющая организация не раскрывают природоохранный профиль территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q729447",
+      "findings": [
+        {
+          "path": "/rps_country/LV",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны расположение, административная роль и площадь города, но отсутствуют характеристики его самостоятельной туристической привлекательности."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административная роль, год основания и площадь не раскрывают содержание самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/LV/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Город расположен в Латвии, является административным центром муниципалитета и имеет указанную площадь для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q10345069",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BR/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип парка штата и расположение в Бразилии согласованы, площадь характеризует масштаб территории."
+        },
+        {
+          "path": "/rps_country/BR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны регион и площадь парка, но отсутствуют сведения о его отличительных природных особенностях."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Размер и год создания парка не раскрывают природные особенности, способные обосновать самостоятельную поездку."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Подтверждён тип парка штата, указаны площадь и год создания для сравнения парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q104855095",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Морской заповедник соответствует природоохранному интересу, указанная площадь характеризует масштаб охраняемой акватории."
+        },
+        {
+          "path": "/rps_country_interest/NZ/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Морской заповедник расположен в территориальных водах Новой Зеландии, известна его площадь."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1054191",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MU/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Городской тип согласован, но отсутствуют сведения об административной роли, масштабе или особенностях города."
+        },
+        {
+          "path": "/rps_country/MU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип населённого пункта и высота не раскрывают его особенности как самостоятельной цели поездки по Маврикию."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Отсутствуют конкретные культурные, исторические или природные особенности города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11074678",
+      "findings": [
+        {
+          "path": "/rps_country/CN",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Расположение аэропорта в Китае согласовано, но самостоятельная туристическая ценность объекта не раскрыта."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип аэропорта и год открытия не дают конкретного основания для самостоятельной туристической поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11643",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Музей имеет филиалы в Массачусетсе и Квебеке, характеристики конкретного американского филиала не выделены."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Запись описывает музей с несколькими филиалами, создавая риск сравнения организации как отдельной достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q118468",
+      "findings": [
+        {
+          "path": "/rps_country_interest/OM/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Культурный ландшафт отнесён к Оману, указаны площадь и год ЮНЕСКО как конкретные характеристики."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Культурный ландшафт характеризуется конкретной площадью и указанным годом ЮНЕСКО."
+        },
+        {
+          "path": "/rps_country_interest/OM/unesco",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Карточка относит культурный ландшафт к Оману и категории ЮНЕСКО, указывая соответствующий год."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1205940",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.namedAfter"],
+          "reason": "Известны тип аэропорта, год открытия и происхождение названия, но отсутствуют характеристики самостоятельной туристической цели."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1286354",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["name", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Музейный тип согласован, название обозначает морскую тематику, указан год открытия."
+        },
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "consistent",
+          "fields": ["name", "countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Карточка относит музей к Испании, название обозначает морскую тематику, известен год открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1450630",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Художественный музей имеет конкретный год основания и указанную связь названия с родом Чарторыйских."
+        },
+        {
+          "path": "/rps_country_interest/PL/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Художественный музей расположен в Кракове, Польша, указан год основания для исторического сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Известны художественный профиль и история основания, но отсутствуют конкретные сведения о коллекции или иных отличительных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1564046",
+      "findings": [
+        {
+          "path": "/rps_interest/diveSites",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Факты характеризуют боевой корабль, а карточка представляет объект погружения без установленной связи с его подводными остатками."
+        },
+        {
+          "path": "/rps_country_interest/AU/diveSites",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Возникает риск переноса характеристик боевого корабля на расположенный в Австралии объект погружения, описания которого нет."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Историческая идентичность боевого корабля может подменить характеристики объекта погружения как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Карточка относит место погружения к Австралии, тогда как факты описывают корабль без характеристик соответствующего места."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q168618",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Тип национального парка и расположение в Австралии согласованы, указаны площадь и управляющая организация."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Известны категория, площадь и высота парка, но отсутствуют описания его характерных природных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1744024",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SK/museums",
+          "status": "conflict",
+          "fields": ["facts.inceptionYear", "facts.openedYear"],
+          "reason": "Указанный год открытия галереи предшествует указанному году её основания."
+        },
+        {
+          "path": "/rps_country/SK",
+          "status": "conflict",
+          "fields": ["facts.inceptionYear", "facts.openedYear"],
+          "reason": "Хронология открытия и основания одной галереи представлена противоречивыми датами."
+        },
+        {
+          "path": "/rps_country_interest/SK/landmarks",
+          "status": "conflict",
+          "fields": ["facts.inceptionYear", "facts.openedYear"],
+          "reason": "Галерея датирована как открытая за пять лет до указанного основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q180921",
+      "findings": [
+        {
+          "path": "/rps_country/SD",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Расположение в Судане и масштаб города известны, но содержание самостоятельной туристической поездки не раскрыто."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота города не характеризуют конкретные культурные, исторические или природные достопримечательности."
+        },
+        {
+          "path": "/rps_country_interest/SD/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип и расположение в Судане согласованы, площадь даёт конкретную характеристику городского масштаба."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1858111",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FJ/filmLocations",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Расположение островка на Фиджи согласовано, но отсутствуют сведения о конкретном фильме или съёмках."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Описание островка не содержит конкретной связи с кинопроизводством."
+        },
+        {
+          "path": "/rps_country/FJ",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Известны расположение островка, площадь и высота, но отсутствуют отличительные природные или культурные характеристики для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q188195",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Озеро характеризуется как второе по величине в Швеции, указана его площадь."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Масштаб озера конкретизирован площадью и положением среди озёр Швеции."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Размер второго по величине озера Швеции даёт конкретное основание для сравнения самостоятельных природных целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/SE/lakes",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и страна согласованы, указаны площадь и положение озера по величине в Швеции."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1970662",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.namedAfter"],
+          "reason": "Известны масштаб парка и происхождение названия, но отсутствует описание его отличительных природных объектов."
+        },
+        {
+          "path": "/rps_country/DE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Расположение парка в Германии и его площадь известны, но конкретное содержание самостоятельной поездки не раскрыто."
+        },
+        {
+          "path": "/rps_country_interest/DE/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Природный парк отнесён к региональной категории, расположен в Германии и имеет указанную площадь."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип природного парка согласован с региональной категорией, известны площадь и год создания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1995542",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BY/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Музей расположен в Витебске, Беларусь, посвящён Марку Шагалу и имеет указанный год открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2499504",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BY/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.architect"],
+          "reason": "Археологический музей расположен в Беларуси, конкретизирована архитектурная принадлежность указанием авторов."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Указаны археологическая специализация музея, год открытия и архитекторы."
+        },
+        {
+          "path": "/rps_country/BY",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.architect"],
+          "reason": "Страна, специализация и архитекторы известны, но отсутствуют конкретные сведения об археологических экспонатах или архитектурных особенностях."
+        }
+      ]
+    }
+  ]
+}

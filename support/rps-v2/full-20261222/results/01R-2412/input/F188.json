@@ -1,0 +1,301 @@
+{
+  "packet": "F188",
+  "places": [
+    {
+      "id": "wd:Q1209241",
+      "name": "Diawling National Park",
+      "countries": [
+        {
+          "code": "MR",
+          "name": "Mauritania"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1209241",
+      "coordinates": [
+        16.4167,
+        -16.35
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q12183776",
+      "name": "Castle Clinton National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "namedAfter": "Castle Clinton",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q12183776",
+      "coordinates": [
+        40.7033,
+        -74.0169
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q12245",
+      "name": "Stanley",
+      "countries": [
+        {
+          "code": "FK",
+          "name": "Falkland Islands"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of the Falkland Islands, a British Overseas Territory",
+        "namedAfter": "Edward Smith-Stanley, 14th Earl of Derby"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q12245",
+      "coordinates": [
+        -51.6939,
+        -57.8496
+      ],
+      "paths": [
+        "/rps_country/FK"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1234343",
+      "name": "Petőfi Literary Museum",
+      "countries": [
+        {
+          "code": "HU",
+          "name": "Hungary"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Budapest, Hungary",
+        "namedAfter": "Sándor Petőfi"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1234343",
+      "coordinates": [
+        47.4916,
+        19.0582
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q124387374",
+      "name": "Helena–Lewis and Clark National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest in Montana, United States",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q124387374",
+      "coordinates": [
+        47.2704,
+        -112.6578
+      ],
+      "paths": [
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q124957052",
+      "name": "Jinotega",
+      "countries": [
+        {
+          "code": "NI",
+          "name": "Nicaragua"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city and capital of Jinotega Department, Nicaragua"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q124957052",
+      "coordinates": [
+        13.091,
+        -86.0023
+      ],
+      "paths": [
+        "/rps_country_interest/NI/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q125068",
+      "name": "Williamsburg Bridge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bridge in New York City",
+        "architect": "Leffert L. Buck",
+        "lengthMeters": 2227
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q125068",
+      "coordinates": [
+        40.713,
+        -73.97
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1254575",
+      "name": "Tirad Pass National Park",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "historical national park in the Philippines"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1254575",
+      "coordinates": [
+        17.0414,
+        120.633
+      ],
+      "paths": [
+        "/rps_country/PH"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q131818",
+      "name": "Oran",
+      "countries": [
+        {
+          "code": "DZ",
+          "name": "Algeria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "coastal city in Oran Province, Algeria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q131818",
+      "coordinates": [
+        35.6969,
+        -0.6331
+      ],
+      "paths": [
+        "/rps_country_interest/DZ/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1332397",
+      "name": "Pipestone National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "located near Pipestone, Minnesota",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1332397",
+      "coordinates": [
+        44.0133,
+        -96.325
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

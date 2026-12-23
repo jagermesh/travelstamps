@@ -293,9 +293,20 @@ def verify(catalog_path, details_path, db_path):
     # Expected counts from the task.
     n = {t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
          for t in ("places", "countries", "aliases", "details", "rps")}
-    for t, expect in (("places", 22634), ("countries", 216), ("aliases", 59), ("details", 22513), ("rps", 0)):
+    for t, expect in (("places", 22634), ("countries", 216), ("aliases", 59), ("details", 22513)):
         if n[t] != expect:
             errs.append(f"{t} count {n[t]} (expected {expect})")
+    # rps accepts any count (Scripts/rps_import.py fills it) but every row must be well-formed.
+    bad_ref = conn.execute(
+        "SELECT count(*) FROM rps r LEFT JOIN places p ON p.id = r.place_id WHERE p.id IS NULL").fetchone()[0]
+    if bad_ref:
+        errs.append(f"{bad_ref} rps rows reference a missing place")
+    bad_scope = conn.execute(
+        "SELECT count(*) FROM rps WHERE scope NOT IN (0,1,2,3) "
+        "OR (scope IN (0,2) AND country != '') OR (scope IN (0,1) AND grp != '') "
+        "OR (scope IN (1,3) AND country = '') OR (scope IN (2,3) AND grp = '')").fetchone()[0]
+    if bad_scope:
+        errs.append(f"{bad_scope} rps rows with an invalid scope or key combination")
     conn.close()
     return errs
 

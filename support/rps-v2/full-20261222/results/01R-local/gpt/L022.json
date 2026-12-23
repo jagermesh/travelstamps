@@ -1,0 +1,405 @@
+{
+  "packet": "L022",
+  "places": [
+    {
+      "id": "wd:Q130321",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Высота и топографическая выраженность горы дают конкретные основания для сравнения самостоятельных природных целей поездки."
+        },
+        {
+          "path": "/rps_country/GR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Греческий контекст согласован, высота и топографическая выраженность позволяют сравнивать гору с другими целями поездки."
+        },
+        {
+          "path": "/rps_interest/mountains",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Горный тип согласован с интересом, представлены две непосредственно относящиеся к нему сравнительные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14216476",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны тип, возраст и площадь парка, но отсутствуют сведения о его природных особенностях как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и площадь согласованы, недостаточно сведений о характерных природных особенностях парка."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип парка соответствует интересу, площадь и год основания дают конкретные параметры сравнения."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Парк штата расположен в США, известны площадь и год основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1576733",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NL/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Ботанический сад соответствует категории достопримечательностей, дата открытия в 1638 году даёт исторический параметр сравнения."
+        },
+        {
+          "path": "/rps_country/NL",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Амстердамский ботанический сад имеет конкретную историческую характеристику для сравнения целей поездки в Нидерландах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1618819",
+      "findings": [
+        {
+          "path": "/rps_country/NO",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Норвежский водопад имеет измеримую высоту 90 метров, позволяющую сравнивать природные цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/NO/waterfalls",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Страна и тип объекта согласованы, известна непосредственно значимая для водопадов характеристика высоты."
+        },
+        {
+          "path": "/rps_country_interest/NO/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад в Норвегии представлен как природная достопримечательность с конкретной измеримой характеристикой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16555",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Масштаб, административное значение и возраст города известны, отсутствуют конкретные характеристики самостоятельной туристической цели."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q178021",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IE/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Международный аэропорт в Ирландии соответствует интересу, дата открытия даёт конкретную историческую характеристику."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q193103",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны возраст и площадь города, отсутствуют сведения о его культурных, архитектурных или природных особенностях как цели поездки."
+        },
+        {
+          "path": "/rps_country/ME",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Черногорский контекст согласован, недостаточно конкретных характеристик города как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/ME/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Городской тип и страна согласованы, год основания и площадь позволяют сравнивать городские объекты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1950718",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Подтип обозначает горнолыжный курорт, факты характеризуют гору. Возникает риск переноса характеристик горы на курорт."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q19675",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/filmLocations",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.architect"],
+          "reason": "Французский музей описан через музейный и архитектурный контекст, отсутствует конкретная связь объекта с киносъёмками."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.architect"],
+          "reason": "Музейные и архитектурные характеристики создают риск подмены интереса к местам киносъёмок, конкретная связь со съёмками отсутствует."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1972207",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.lengthMeters", "facts.heightMeters"],
+          "reason": "Мост имеет конкретные исторические и конструктивные характеристики для сравнения самостоятельных архитектурных целей поездки."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear", "facts.lengthMeters"],
+          "reason": "Лондонский контекст согласован со страной, известны дата открытия и длина моста."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q216357",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters", "facts.architect"],
+          "reason": "Парижский монумент имеет конкретную высоту и архитектурное авторство для сравнения целей поездки во Франции."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.architect", "facts.openedYear"],
+          "reason": "Монументальный и архитектурный характер объекта конкретизирован высотой, авторством и датой открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q248543",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Каталог указывает региональный парк, факты описывают природный резерват. Требуется уточнение соответствия объекта категории региональных парков."
+        },
+        {
+          "path": "/rps_country_interest/IT/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Итальянский контекст согласован, остаётся риск подмены категории регионального парка категорией природного резервата."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3082266",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Зоопарк в США соответствует каталожной категории достопримечательностей, год основания даёт исторический параметр сравнения."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна, тип и возраст объекта известны, отсутствуют конкретные сведения о коллекции животных или особенностях зоопарка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3329592",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MK/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна и музейный тип согласованы, отсутствуют конкретные архитектурные, культурные или экспозиционные особенности достопримечательности."
+        },
+        {
+          "path": "/rps_country_interest/MK/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "name", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Название указывает профиль современного искусства, музейный тип и страна согласованы, известна дата открытия."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Известны музейный тип и дата открытия, недостаточно сведений о характерных особенностях достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3330690",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["name", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Обозначены музейная тематика, дата открытия и архитектор, отсутствуют конкретные характеристики коллекций, экспозиции или здания."
+        },
+        {
+          "path": "/rps_country/JP",
+          "status": "insufficient",
+          "fields": ["countries", "name", "facts.shortDescription", "facts.architect"],
+          "reason": "Японский контекст и историческая тематика согласованы, недостаточно сведений об особенностях музея как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/museums",
+          "status": "consistent",
+          "fields": ["groups", "name", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Название обозначает исторический профиль музея, известны дата открытия и архитектурное авторство."
+        },
+        {
+          "path": "/rps_country_interest/JP/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "name", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Музейный тип и японский контекст согласованы, обозначены историческая тематика и дата открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364512",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CO/nationalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна и тип парка согласованы, одной высоты недостаточно для сравнения природных особенностей национальных парков."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип национального парка согласован, отсутствуют сведения о площади, ландшафтах или экосистемах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364736",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Площадь и возраст парка известны, отсутствует конкретное описание природных особенностей как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Канадский провинциальный парк соответствует интересу, площадь и дата основания дают основания для сравнения."
+        },
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Канадский контекст и площадь известны, недостаточно сведений о характерных природных особенностях объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q38522",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Известно расположение водопада в национальном парке, отсутствуют конкретные характеристики самого водопада как цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/US/waterfalls",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна и тип объекта согласованы, отсутствуют сведения о высоте, ширине или характере падения воды."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Описание устанавливает тип и географический контекст водопада, конкретные характеристики самостоятельной цели поездки отсутствуют."
+        },
+        {
+          "path": "/rps_interest/waterfalls",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Принадлежность к водопадам согласована, отсутствуют физические характеристики для содержательного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4121",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NL/lakes",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Искусственное озеро в Нидерландах соответствует интересу, известна площадь водоёма."
+        },
+        {
+          "path": "/rps_country_interest/NL/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Искусственное происхождение, площадь и год образования озера дают конкретные характеристики достопримечательности в Нидерландах."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Масштаб искусственного водоёма и дата его образования позволяют сравнивать объект как достопримечательность."
+        },
+        {
+          "path": "/rps_country/NL",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Нидерландский контекст согласован, происхождение, площадь и возраст озера дают конкретные основания для сравнения целей поездки."
+        },
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера согласован с интересом, известны происхождение, площадь и высотное положение водоёма."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4784185",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны страна, тип и площадь охраняемой территории, отсутствуют конкретные сведения о её природных или рекреационных особенностях."
+        }
+      ]
+    }
+  ]
+}

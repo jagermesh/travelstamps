@@ -1,0 +1,302 @@
+{
+  "packet": "F134",
+  "places": [
+    {
+      "id": "wd:Q1098583",
+      "name": "Varigotti",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "human settlement in Finale Ligure, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1098583",
+      "coordinates": [
+        44.1817,
+        8.3961
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1132918",
+      "name": "National Museum of Art, Architecture and Design",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Museum in Oslo",
+        "openedYear": 2003
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1132918",
+      "coordinates": [
+        59.9117,
+        10.7292
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1142134",
+      "name": "Vauxhall Bridge",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "arch bridge in central London",
+        "openedYear": 1906,
+        "architect": "Alexander Binnie, Maurice Fitzmaurice",
+        "lengthMeters": 270
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1142134",
+      "coordinates": [
+        51.4875,
+        -0.1269
+      ],
+      "paths": [
+        "/rps_country/GB"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1143684",
+      "name": "Cumberland Falls State Resort Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park located in the Daniel Boone National Forest, Kentucky, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1143684",
+      "coordinates": [
+        36.8409,
+        -84.3327
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1156690",
+      "name": "Kushiro-shitsugen National Park",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park of Japan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1156690",
+      "coordinates": [
+        43.108,
+        144.401
+      ],
+      "paths": [
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1165341",
+      "name": "Siuslaw National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "federally managed forest tract in Oregon, USA",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1165341",
+      "coordinates": [
+        44.3333,
+        -123.917
+      ],
+      "paths": [
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q116661",
+      "name": "Loch Lomond and The Trossachs National Park",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Scotland",
+        "highestPoint": "Ben More"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q116661",
+      "coordinates": [
+        56.25,
+        -4.6167
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q117321420",
+      "name": "Castner Range National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "U.S. national monument in Texas",
+        "namedAfter": "Castner Range",
+        "managedBy": "United States Army"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q117321420",
+      "coordinates": [
+        31.8987,
+        -106.4664
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q122905480",
+      "name": "Portland Women's Forum State Scenic Viewpoint",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Oregon, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q122905480",
+      "coordinates": [
+        45.5347,
+        -122.2614
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q122972338",
+      "name": "World Shooting and Recreational Complex",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "1,600-acre recreation complex designed for shooters, located in southern Illinois near the city of Sparta"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q122972338",
+      "coordinates": [
+        38.1876,
+        -89.7546
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "packet": "F013",
+  "places": [
+    {
+      "id": "wd:Q2925869",
+      "name": "Fertö / Neusiedlersee Cultural Landscape",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        },
+        {
+          "code": "HU",
+          "name": "Hungary"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cultural_landscape",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "unescoYear": 2001
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2925869",
+      "coordinates": [
+        47.8006,
+        16.7347
+      ],
+      "paths": [
+        "/rps_country/HU"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q317524",
+      "name": "High Fens – Eifel Nature Park",
+      "countries": [
+        {
+          "code": "BE",
+          "name": "Belgium"
+        },
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "nature park in Germany and Belgium"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q317524",
+      "coordinates": [
+        50.508,
+        6.37
+      ],
+      "paths": [
+        "/rps_country/BE",
+        "/rps_country_interest/BE/stateAndRegionalParks"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q52274",
+      "name": "Bourg-en-Lavaux",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality in the canton of Vaud in Switzerland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q52274",
+      "coordinates": [
+        46.5,
+        6.7167
+      ],
+      "paths": [
+        "/rps_country/CH",
+        "/rps"
+      ],
+      "checks": [
+        "geography",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q65118617",
+      "name": "Tr'ondëk-Klondike",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cultural_landscape",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage Site in Canada",
+        "unescoYear": 2023
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q65118617",
+      "coordinates": [
+        64.0,
+        -139.0
+      ],
+      "paths": [
+        "/rps_country_interest/CA/unesco",
+        "/rps_country/CA"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q66057620",
+      "name": "Migratory Bird Sanctuaries along the Coast of Yellow Sea-Bohai Gulf of China (Phase I)",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "world heritage site in China",
+        "unescoYear": 2019
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q66057620",
+      "coordinates": [
+        32.9319,
+        121.0168
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q685476",
+      "name": "Fagus Factory",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "industrial_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "factory in Alfeld, Germany",
+        "unescoYear": 2011
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q685476",
+      "coordinates": [
+        51.9837,
+        9.8126
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q852427",
+      "name": "Palaces and Parks of Potsdam and Berlin",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage site in Germany",
+        "unescoYear": 1990
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q852427",
+      "coordinates": [
+        52.4,
+        13.0333
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q738901",
+      "name": "Ferizaj",
+      "countries": [
+        {
+          "code": "XK",
+          "name": "Kosovo"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "third largest city of Kosovo"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q738901",
+      "coordinates": [
+        42.37,
+        21.155
+      ],
+      "paths": [
+        "/rps_country/XK"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q1121835",
+      "name": "Wouda pumping station",
+      "countries": [
+        {
+          "code": "NL",
+          "name": "Kingdom of the Netherlands"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "industrial_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "steam-powered pumping station and museum in Lemmer, the Netherlands",
+        "unescoYear": 1998
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1121835",
+      "coordinates": [
+        52.8458,
+        5.6789
+      ],
+      "paths": [
+        "/rps_country_interest/NL/landmarks"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q134720951",
+      "name": "Maratha Military Landscapes of India",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage Site in India",
+        "unescoYear": 2025
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q134720951",
+      "coordinates": [
+        20.7225,
+        73.9425
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/historicSites",
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    }
+  ]
+}

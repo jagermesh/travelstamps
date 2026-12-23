@@ -1,0 +1,309 @@
+{
+  "packet": "L041",
+  "places": [
+    {
+      "id": "wd:Q1353643",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["kind", "facts.shortDescription", "facts.architecturalStyle", "facts.inceptionYear"],
+          "reason": "Декоративный замок в неоготическом стиле имеет конкретные архитектурные и исторические характеристики для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1365010",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип сооружения согласован, высота 314 метров характеризует масштаб самостоятельного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1370087",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["kind", "facts.shortDescription", "facts.architecturalStyle", "facts.architect"],
+          "reason": "Дворец имеет указанные архитектурные стили и установленное авторство, позволяющие сравнивать его как самостоятельный объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q140084",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Гора представляет самостоятельный природный объект с указанной абсолютной высотой."
+        },
+        {
+          "path": "/rps_country/IS",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна соответствует карточке, тип природного объекта и абсолютная высота дают основание для сравнения."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Гора включена в группу достопримечательностей и характеризуется абсолютной высотой 2110 метров."
+        },
+        {
+          "path": "/rps_country_interest/IS/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна и группа согласованы, высота горы служит конкретной характеристикой природной достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q140304",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EG/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Страна и городской тип согласованы, отсутствуют сведения о культурных, исторических или иных особенностях города."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Год основания и абсолютная высота не раскрывают особенностей города как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/EG",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Принадлежность к Египту согласована, однако конкретные особенности городской среды и достопримечательностей отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1413595",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["kind", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Масштабная лестница с указанным годом возникновения представляет конкретный исторический архитектурный объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1515080",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип тематического парка согласован, отсутствуют конкретные сведения о его тематике, аттракционах и особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15661566",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MX/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Доисторический характер археологических объектов в Мексике и принадлежность к Всемирному наследию дают основание для исторического сравнения."
+        },
+        {
+          "path": "/rps_country_interest/MX/unesco",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Мексиканские доисторические объекты прямо описаны как Всемирное наследие с указанным годом включения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16324987",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.unescoYear"],
+          "reason": "Тип культурного ландшафта и год включения в ЮНЕСКО указаны, конкретные природные и культурные особенности отсутствуют."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Культурный ландшафт с указанным годом включения в ЮНЕСКО имеет конкретный контекст наследия для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1638890",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Страна и тип национального парка согласованы, площадь и управляющая организация дают конкретные характеристики для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16895556",
+      "findings": [
+        {
+          "path": "/rps_interest/museums",
+          "status": "insufficient",
+          "fields": ["name", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Название обозначает историческую тематику музея, однако состав, масштаб и особенности коллекции не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1702892",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Площадь и год возникновения парка указаны, отсутствуют конкретные сведения о его ландшафтах и природных особенностях."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка согласован, площадь 425,7 квадратного километра характеризует масштаб территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q170967",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TR/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Страна и городской тип согласованы, площадь и высота не раскрывают культурных и исторических особенностей города."
+        },
+        {
+          "path": "/rps_country/TR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Принадлежность к Турции согласована, отсутствуют конкретные характеристики города как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q181376",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Год основания и административная роль города указаны, отсутствуют сведения о конкретных исторических и культурных объектах."
+        },
+        {
+          "path": "/rps_country/BY",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и региональная административная роль согласованы, конкретные особенности города как цели поездки не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q18424",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка классифицирует объект как город, описание определяет его как район Нью-Йорка, создавая риск подмены объекта."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Объект описан как район Нью-Йорка, поэтому сравнение самостоятельных целей поездки требует соблюдения границ этой сущности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1866604",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters", "facts.namedAfter"],
+          "reason": "Высота города и происхождение его названия не раскрывают конкретных особенностей самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/ZM",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Страна согласована, отсутствуют сведения о конкретных достопримечательностях и особенностях самого города."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters", "facts.namedAfter"],
+          "reason": "Городской тип согласован, отсутствуют конкретные сведения о культурной среде, исторических объектах или региональной роли города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1867505",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ML/museums",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и музейный тип согласованы, отсутствуют сведения о профиле, составе и особенностях коллекции."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q187284",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Городской тип и административное расположение указаны, конкретные культурные, исторические и городские особенности отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1888993",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание объединяет населённый пункт и соляной рудник при городской классификации, создавая риск переноса характеристик между объектами."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q191161",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle", "facts.architect"],
+          "reason": "Небоскрёб имеет конкретные характеристики масштаба, архитектурного стиля и авторства для сравнения самостоятельных объектов."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters", "facts.floors", "facts.architecturalStyle"],
+          "reason": "Архитектурная достопримечательность характеризуется высотой, этажностью и указанным архитектурным стилем."
+        }
+      ]
+    }
+  ]
+}

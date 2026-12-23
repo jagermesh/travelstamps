@@ -1,0 +1,307 @@
+{
+  "packet": "F139",
+  "places": [
+    {
+      "id": "wd:Q2568412",
+      "name": "Museum of the Americas",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Madrid, Spain",
+        "openedYear": 1944,
+        "architect": "Luis Moya Blanco",
+        "managedBy": "Ministry of Culture of Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2568412",
+      "coordinates": [
+        40.4381,
+        -3.7221
+      ],
+      "paths": [
+        "/rps_country_interest/ES/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2780809",
+      "name": "Mount Windsor National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Australia",
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2780809",
+      "coordinates": [
+        -16.2732,
+        145.0031
+      ],
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/AU/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q28126147",
+      "name": "President Lincoln and Soldiers’ Home National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national Monument in Washington, D.C"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q28126147",
+      "coordinates": [
+        38.9417,
+        -77.0117
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q28198",
+      "name": "Jackson",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of the U.S. state of Mississippi and seat of Hinds County, also located in Madison and Rankin counties",
+        "namedAfter": "Andrew Jackson"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q28198",
+      "coordinates": [
+        32.2989,
+        -90.1847
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q28209203",
+      "name": "Jamaica State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Jamaica, Vermont, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q28209203",
+      "coordinates": [
+        43.1057,
+        -72.7734
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2930683",
+      "name": "Suối Tiên Theme Park",
+      "countries": [
+        {
+          "code": "VN",
+          "name": "Vietnam"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "amusement park in Ho Chi Minh city, Vietnam"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2930683",
+      "coordinates": [
+        10.8639,
+        106.8022
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country/VN",
+        "/rps_country_interest/VN/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q295844",
+      "name": "Church of Saint-Sulpice",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "building in Paris, France (1646-)",
+        "heightMeters": 73.0,
+        "architect": "Giovanni Niccolò Servandoni, Daniel Gittard",
+        "architecturalStyle": "baroque architecture",
+        "namedAfter": "Sulpicius the Pious"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q295844",
+      "coordinates": [
+        48.851,
+        2.3349
+      ],
+      "paths": [
+        "/rps_country/FR"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3162430",
+      "name": "Saigon Zoo and Botanical Gardens",
+      "countries": [
+        {
+          "code": "VN",
+          "name": "Vietnam"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in District , Ho Chi Minh City"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3162430",
+      "coordinates": [
+        10.7881,
+        106.7047
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q319743",
+      "name": "Kashiwa",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Chiba Prefecture, Japan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q319743",
+      "coordinates": [
+        35.8676,
+        139.9758
+      ],
+      "paths": [
+        "/rps_country_interest/JP/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q319804",
+      "name": "Sanya",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "prefecture-level city in Hainan, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q319804",
+      "coordinates": [
+        18.2533,
+        109.5036
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    }
+  ]
+}

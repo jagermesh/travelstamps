@@ -1,0 +1,459 @@
+{
+  "packet": "L010",
+  "places": [
+    {
+      "id": "wd:Q6246996",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип парка согласован, но отсутствуют конкретные сведения о природных особенностях территории."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна и категория согласованы, но природные характеристики для сравнения парков не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7473516",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Запись описывает специальные районы японской метрополии, ранее составлявшие единый город. Границы сравниваемого городского объекта требуют уточнения."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Категория города может подменять совокупность специальных районов или распространяться на всю метрополию."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q756561",
+      "findings": [
+        {
+          "path": "/rps_country/NO",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указана дорога в Норвегии, но отсутствуют характеристики, обосновывающие самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Описание дороги не содержит конкретных природных, инженерных или культурных особенностей для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Для сравнения достопримечательностей необходимы конкретные сведения об инженерных или ландшафтных особенностях дороги."
+        },
+        {
+          "path": "/rps_country_interest/NO/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Норвежский контекст согласован, но отличительные характеристики дороги как достопримечательности отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7928386",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Тип парка, страна и управление согласованы, но природные особенности территории не описаны."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.managedBy"],
+          "reason": "Категория и управляющая организация указаны, но отсутствуют характеристики ландшафта или экосистем."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Принадлежность к паркам штата установлена, но конкретная привлекательность самостоятельной поездки не описана."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q10127",
+      "findings": [
+        {
+          "path": "/rps_country/ID",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Местоположение и площадь индонезийского города указаны, но самостоятельная цель поездки конкретными особенностями не обоснована."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Городской тип согласован, площадь и год возникновения дают конкретные параметры сравнения городов."
+        },
+        {
+          "path": "/rps_country_interest/ID/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает город в Индонезии, указанная площадь позволяет сравнивать территориальный масштаб городов."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Площадь и год возникновения города известны, но конкретные культурные или природные основания самостоятельной поездки отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1190657",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Указаны художественный профиль и год открытия музея, но отсутствуют сведения об отличительных произведениях или коллекциях."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Художественная специализация и дата открытия известны, но конкретное основание самостоятельной поездки не раскрыто."
+        },
+        {
+          "path": "/rps_country_interest/IT/museums",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип музея согласован, художественная специализация и открытие в 1881 году дают основания профильного сравнения."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Музейный профиль и дата открытия указаны, но конкретные архитектурные или культурные особенности достопримечательности не раскрыты."
+        },
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страновая принадлежность указана, но отличительные характеристики музея для общего сравнения достопримечательностей отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1254270",
+      "findings": [
+        {
+          "path": "/rps_country/NA",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Глубокая пещера в Намибии с потенциально крупнейшим неподледниковым озером обладает конкретной природной особенностью для сравнения целей поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Глубокая пещера с озером потенциально исключительного размера имеет конкретную природную особенность для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/NA/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна и тип объекта согласованы, наличие озера потенциально исключительного размера служит основанием сравнения природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1516547",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Запись подтверждает национальный памятник США, но его соответствие интересу к природным заповедникам требует уточнения природоохранного профиля."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Статус национального памятника указан, однако природоохранная специализация объекта, необходимая для этой категории, не раскрыта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q154828",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Зоопарк в Германии имеет указанную дату возникновения, но его отличительные характеристики как достопримечательности отсутствуют."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип зоопарка и дата возникновения известны, но конкретные особенности коллекции или территории не описаны."
+        },
+        {
+          "path": "/rps_country/DE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и дата возникновения зоопарка согласованы, но особенности, обосновывающие самостоятельную поездку, не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q170732",
+      "findings": [
+        {
+          "path": "/rps_country/BW",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указан город в Ботсване и год его возникновения, но конкретные основания самостоятельной поездки отсутствуют."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Городской характер согласован, но сведения о территориальном масштабе, региональной роли или культурных особенностях отсутствуют."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Год возникновения и высота расположения города не раскрывают конкретных особенностей самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/BW/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и городской характер согласованы, но региональная роль и конкретные характеристики городской среды не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q174373",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PH/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описан филиппинский муниципалитет со статусом провинциальной столицы. Соответствие его территориальных границ сравниваемому городу требует уточнения."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь относится к описанному муниципалитету, поэтому её сопоставление с территорией города требует уточнения границ объекта."
+        },
+        {
+          "path": "/rps_country/PH",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна и административная роль муниципалитета известны, но конкретные особенности самостоятельной цели поездки не указаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Административная роль и площадь муниципалитета указаны, но сведения о его конкретных туристически значимых особенностях отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2037692",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание относится к археологическому объекту. Его соответствие категории национальных парков и границы соответствующей территории требуют уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q222297",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BE/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна, естественноисторический профиль и дата открытия согласованы, но отличительные экспонаты или архитектурные особенности не указаны."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Профиль музея и год открытия известны, но конкретные особенности для сравнения достопримечательностей отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q259253",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SA/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип и принадлежность к Саудовской Аравии согласованы, указанная площадь позволяет сравнивать территориальный масштаб городов."
+        },
+        {
+          "path": "/rps_country/SA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и площадь города указаны, но конкретные культурные или природные основания самостоятельной поездки отсутствуют."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип согласован, площадь 1291 квадратный километр даёт конкретный параметр территориального сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q290817",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Французский горнолыжный курорт идентифицирован, но его конкретные природные, архитектурные или культурные особенности для сравнения достопримечательностей не описаны."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Известна горнолыжная специализация, но отсутствуют отличительные характеристики курорта как достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q31026",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Район описан как фактическая столица Науру, но конкретные особенности самостоятельной цели поездки отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q31683747",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Холм имеет конкретную культурную особенность, связанную с его использованием в качестве съёмочной площадки."
+        },
+        {
+          "path": "/rps_country_interest/NZ/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Новозеландский контекст согласован, использование холма для съёмок Властелина колец даёт основание сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps_country/NZ",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Конкретная связь новозеландского холма со съёмками Властелина колец обосновывает его культурную привлекательность как цели поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription"],
+          "reason": "Использование холма для съёмок Властелина колец представляет конкретное основание для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q328505",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Высота небоскрёба 366 метров и деконструктивистский стиль дают конкретное основание для сравнения архитектурных целей поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Американский контекст согласован, высота и архитектурный стиль здания позволяют сравнивать его как самостоятельную архитектурную цель поездки."
+        },
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Страна и тип небоскрёба согласованы, высота и архитектурный стиль являются конкретными сравнительными характеристиками достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3423281",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип природоохранной территории и страна согласованы, площадь 6313 квадратных километров позволяет сравнивать масштаб заповедников."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Природоохранный профиль согласован, указанная площадь даёт конкретное основание для сравнения масштаба территорий."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3654706",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "conflict",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Описана коллекция искусства всех исторических периодов, однако указанный год открытия предшествует году возникновения музея."
+        },
+        {
+          "path": "/rps_country_interest/VN/museums",
+          "status": "conflict",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Страна и музейный профиль согласованы, однако открытие в 1963 году предшествует возникновению музея в 1966 году."
+        },
+        {
+          "path": "/rps_country/VN",
+          "status": "conflict",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Страна и конкретный художественный профиль согласованы, но хронология возникновения и открытия музея противоречива."
+        },
+        {
+          "path": "/rps_country_interest/VN/landmarks",
+          "status": "conflict",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Вьетнамский культурный контекст согласован, однако год открытия достопримечательности предшествует указанному году её возникновения."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "conflict",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Художественная коллекция охватывает все исторические периоды, однако музей согласно указанным датам открыт раньше своего возникновения."
+        }
+      ]
+    }
+  ]
+}

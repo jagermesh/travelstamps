@@ -1,0 +1,521 @@
+{
+  "packet": "F010",
+  "places": [
+    {
+      "id": "wd:Q51678",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q51678",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название и координаты соответствуют Паго-Паго, столице Американского Самоа."
+        },
+        {
+          "ref": "S2",
+          "url": "https://home.nps.gov/npsa/planyourvisit/visitorcenters.htm",
+          "publisher": "National Park Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В Паго-Паго находится общедоступный центр с экспозицией о самоанской культуре и островной природе."
+        },
+        {
+          "ref": "S3",
+          "url": "https://home.nps.gov/npsa/planyourvisit/upload/NPSA-Visitor-Guide.pdf",
+          "publisher": "National Park Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Паго-Паго расположен у гавани острова Тутуила. Рынок Фагатого относится к соседнему поселению."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "verified",
+          "fact": "Столица Американского Самоа, территории США. Интерес представляют жизнь портового поселения, гавань и экспозиция о самоанской культуре.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "verified",
+          "fact": "Посещение тихоокеанского административного центра США с доступным культурно-природным визит-центром. Сопоставимая островная городская альтернатива — Гонолулу.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5299800",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.afcd.gov.hk/english/country/cou_vis/cou_vis_mar/cou_vis_mar_des/cou_vis_mar_des_yan.html",
+          "publisher": "Hong Kong Agriculture, Fisheries and Conservation Department",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Морской парк на северо-востоке Гонконга, учреждённый в 1996 году. Охраняет около 680 гектаров акватории с манграми и морскими травами."
+        },
+        {
+          "ref": "S2",
+          "url": "https://enjoyleisure.afcd.gov.hk/en-US/activities/fisheries/yan-chau-tong-marine-park-64",
+          "publisher": "Hong Kong Agriculture, Fisheries and Conservation Department",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены водные экскурсии, каякинг и наблюдение природы в акватории парка."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "uncertain",
+          "fact": "Подтверждён охраняемый морской парк в Гонконге, КНР. Конкретная причина посещения — водный маршрут среди защищённых бухт и наблюдение прибрежных экосистем.",
+          "refs": ["S1", "S2"],
+          "missing": "Прямая проверка Q5299800 и положения заданной точки внутри юридических границ парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7878103",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q49332708",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Перенаправление на Q7878103 подтверждает название, координаты и административное объединение в 2007 году."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.fs.usda.gov/media/117642",
+          "publisher": "US Forest Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Историческая территория леса включает горы Тимпаногос и Небо, пустынные участки и охраняемые территории wilderness."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.fs.usda.gov/Internet/FSE_DOCUMENTS/stelprdb5370807.pdf",
+          "publisher": "US Forest Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены пешеходные маршруты в Mount Timpanogos Wilderness, включая Timpooneke."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.fs.usda.gov/sites/nfs/files/r04/ashley/publication/Ashley%20Visitor%20Guide.pdf",
+          "publisher": "US Forest Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Ashley National Forest также предоставляет доступ к высокогорным озёрам и маршрутам по дикой природе Юты."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "verified",
+          "fact": "Исторический национальный лес в Юте, административно входящий в Uinta–Wasatch–Cache National Forest. Причина визита — горные маршруты Тимпаногоса. Сопоставимая альтернатива — Ashley National Forest.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "verified",
+          "fact": "Национальный лес многоцелевого использования включает специально охраняемые участки wilderness. Пешее посещение таких участков позволяет познакомиться с горными экосистемами.",
+          "refs": ["S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q853364",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q853364",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, страна и одна из координатных привязок соответствуют карточке."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Природный серийный объект из семи кластеров, включённый в список в 2007 году и расширенный в 2014 году."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/1248/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Координаты карточки соответствуют компоненту Putao Fenglin Karst в Гуйлине."
+        },
+        {
+          "ref": "S4",
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=2026080281ede4ea627842fdb2daa1bbd3366008",
+          "publisher": "Xinhua",
+          "checked_at": "2026-12-22",
+          "valid_for": "2026-08-02",
+          "license": "internal_only",
+          "support": "Зафиксировано посещение туристами места наблюдения карстовых пиков в районе посёлка Путао."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "verified",
+          "fact": "Охраняемый природный серийный объект ЮНЕСКО. В районе указанной точки интерес представляют известняковые башенные останцы Путао, которые можно наблюдать с обзорных мест.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/CN/natureReserves",
+          "status": "uncertain",
+          "fact": "В КНР подтверждена возможность наблюдения карстового ландшафта Путао. Другие компоненты серии имеют собственные маршруты и режимы охраны.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": "Актуальный режим входа в ядро компонента Путао и документированная сопоставимая альтернатива за пределами серии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8987086",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://media.palafittes.org/fundstelle.html?sid=258",
+          "publisher": "International Coordination Group Pile Dwellings",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Археологический участок содержит деревянные остатки древних переправ через мелководный пролив Цюрихского озера."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1363/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Швейцарский компонент 1363-027 площадью 4,32 гектара. Официальная центральная точка находится приблизительно в 140 метрах от координат карточки."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.rapperswil-jona.ch/naherholungimfreien/6552?_display-mode=a11y",
+          "publisher": "Stadt Rapperswil-Jona",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Современный пешеходный мост между Рапперсвилем и Хурденом открыт в 2001 году."
+        },
+        {
+          "ref": "S4",
+          "url": "https://vitrine.palafittes.org/fundstelle-en.html?sid=177",
+          "publisher": "International Coordination Group Pile Dwellings",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Находки другого швейцарского свайного памятника Gachnang-Niederwil доступны в археологическом музее Фрауэнфельда."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "uncertain",
+          "fact": "Подлинный археологический памятник расположен в мелководье. Современная переправа позволяет увидеть окружающий исторический ландшафт.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Прямая проверка Q8987086 и возможность увидеть сохранившиеся оригинальные конструкции во время обычного визита."
+        },
+        {
+          "path": "/rps_country/CH",
+          "status": "uncertain",
+          "fact": "Место древнего пересечения Цюрихского озера. Для знакомства с подлинными находками свайной культуры сопоставимая альтернатива — археологический музей Фрауэнфельда.",
+          "refs": ["S1", "S3", "S4"],
+          "missing": "Подтверждение доступной посетителям интерпретации непосредственно на участке Rosshorn."
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Hurden Rosshorn официально входит в серийный объект ЮНЕСКО «Доисторические свайные поселения в Альпах». Подтверждён конкретный компонент и его местоположение.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "uncertain",
+          "fact": "Обнаружены остатки переправ разных эпох, включая бронзовый век. Археологическая ценность подтверждена исследованиями древесины.",
+          "refs": ["S1", "S2"],
+          "missing": "Публичный доступ к оригинальным остаткам, специализированные экскурсии или разрешённое подводное посещение."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q10498496",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q10498496",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует группе архитектурных сооружений Фрэнка Ллойда Райта в США."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1496",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Серийный культурный объект из восьми зданий, включённый в список в 2019 году."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/1496/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Координаты карточки соответствуют компоненту Fallingwater в Пенсильвании."
+        },
+        {
+          "ref": "S4",
+          "url": "https://fallingwater.org/visit/fallingwater-tours/",
+          "publisher": "Western Pennsylvania Conservancy",
+          "checked_at": "2026-12-22",
+          "valid_for": "Сезон посещений 2026 года",
+          "license": "internal_only",
+          "support": "Предусмотрены экскурсии внутрь дома по забронированному времени и отдельное посещение внешней территории."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Карточка обозначает архитектурную серию, а координаты указывают на Fallingwater. Здесь можно осмотреть дом над водопадом и его непосредственную связь с природным окружением.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Fallingwater позволяет изучить оригинальную органическую архитектуру Райта. Доступны внешний осмотр с территории и экскурсия по интерьеру по записи. Остальные семь зданий расположены отдельно.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1169",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q1169",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, тип озера и координаты соответствуют записи со ссылкой на американский GNIS."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.epa.gov/sites/default/files/2015-11/documents/lake-michigan-lamp-2004-224pp.pdf",
+          "publisher": "US Environmental Protection Agency",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Озеро Мичиган целиком находится в США и входит в систему Великих озёр."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.nps.gov/places/000/pierce-stocking-scenic-drive.htm",
+          "publisher": "National Park Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Обзорные площадки дают вид непосредственно на озеро Мичиган. Автомобильный маршрут обычно доступен с конца мая до конца октября."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/lakes",
+          "status": "verified",
+          "fact": "Крупное пресноводное озеро полностью в США. С обзорных площадок Sleeping Bear Dunes можно наблюдать масштаб его акватории и дюнное побережье.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Доступный способ познакомиться с озером — панорамный маршрут Pierce Stocking Scenic Drive. Автомобильный сезон обычно длится с конца мая до конца октября, зимой и весной возможен пеший доступ.",
+          "refs": ["S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1422878",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://parks.qld.gov.au/parks/kgari-fraser/about",
+          "publisher": "Queensland Parks and Wildlife Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Официально подтверждена принадлежность участка K'gari к Great Sandy National Park и наличие доступных озёрных и лесных троп."
+        },
+        {
+          "ref": "S2",
+          "url": "https://parks.qld.gov.au/parks/cooloola/journeys/walking-tracks",
+          "publisher": "Queensland Parks and Wildlife Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Материковый участок Cooloola также входит в национальный парк и располагает собственными маршрутами по дюнам и лесам."
+        },
+        {
+          "ref": "S3",
+          "url": "https://parks.qld.gov.au/parks/great-walks-kgari-fraser/visiting-safely",
+          "publisher": "Queensland Parks and Wildlife Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Для самостоятельного въезда автомобиля на K'gari необходимо разрешение. Доступ к маршрутам возможен также пешком от мест прибытия."
+        },
+        {
+          "ref": "S4",
+          "url": "https://parks.qld.gov.au/parks/noosa/journeys/coastal-walk",
+          "publisher": "Queensland Parks and Wildlife Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Noosa National Park предоставляет сопоставимые возможности пешего знакомства с природой побережья Квинсленда."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "uncertain",
+          "fact": "Подтверждён национальный парк Квинсленда. На островном участке доступны прогулки к пресноводным дюнным озёрам и через тропические леса.",
+          "refs": ["S1", "S3"],
+          "missing": "Прямая проверка Q1422878 и точного положения координат относительно официальной границы парка."
+        },
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "verified",
+          "fact": "Австралийский национальный парк охраняет песчаные ландшафты. Конкретные маршруты позволяют увидеть озеро Boorangoora и леса Central Station на K'gari. Сопоставимая альтернатива — Noosa National Park.",
+          "refs": ["S1", "S2", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "verified",
+          "fact": "Причина посещения — сочетание дюнных озёр, лесов и песчаного побережья K'gari. Для автомобильного въезда требуется разрешение. Альтернатива на побережье Австралии — Noosa National Park.",
+          "refs": ["S1", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14379",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q14379",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, координаты и принадлежность озера Италии и Швейцарии соответствуют карточке."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.ticino.ch/en/plan/getting-around/by-boat",
+          "publisher": "Ticino Turismo",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Пассажирские суда связывают Локарно, Аскону, острова Бриссаго и итальянское побережье озера."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Трансграничная озёрная достопримечательность Италии и Швейцарии. Конкретный опыт посещения — водная прогулка с видами на альпийское обрамление озера, острова и прибрежные поселения.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q203299",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q203299",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, египетская принадлежность, городской тип и координаты соответствуют карточке."
+        },
+        {
+          "ref": "S2",
+          "url": "https://cabinet.gov.eg/News/Details/32725",
+          "publisher": "Совет министров Египта",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены восстановление традиционных водоподъёмных колёс непосредственно в городе и благоустройство прилегающей общественной территории."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.gocp.gov.eg/articles.aspx?ArticleID=161737",
+          "publisher": "General Organization for Cultural Palaces",
+          "checked_at": "2026-12-22",
+          "valid_for": "2023 год",
+          "license": "internal_only",
+          "support": "На городской площади водяных колёс проводилось публичное культурное мероприятие."
+        },
+        {
+          "ref": "S4",
+          "url": "https://sis.gov.eg/en/media-center/news/govt-denies-reports-on-removal-of-fayoum-historic-waterwheels/",
+          "publisher": "Egypt State Information Service",
+          "checked_at": "2026-12-22",
+          "valid_for": "2021-10-15",
+          "license": "internal_only",
+          "support": "Демонтаж колёс в 2021 году был временным и связан с реставрацией."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/EG",
+          "status": "verified",
+          "fact": "Региональный город Египта. Самостоятельная причина посещения — городская площадь с восстановленными традиционными водоподъёмными колёсами. Сопоставимая альтернатива для знакомства с жизнью египетского оазиса — Сива.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    }
+  ]
+}

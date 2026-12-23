@@ -1,0 +1,243 @@
+{
+  "packet": "L083",
+  "places": [
+    {
+      "id": "wd:Q1540273",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка согласуется с описанием охраняемой территории, площадь позволяет сравнивать масштабы парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1547654",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание относится к пещере, тогда как категория предполагает природный резерват. Неясно, к какой территории относится указанная площадь."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1553329",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["kind", "facts.shortDescription", "facts.managedBy", "facts.areaSquareKm"],
+          "reason": "Региональная классификация согласуется с принадлежностью парка Квебеку и управляющей организацией, площадь позволяет сравнить его масштаб."
+        },
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "kind", "facts.shortDescription", "facts.managedBy", "facts.areaSquareKm"],
+          "reason": "Канадский контекст указан в карточке, принадлежность парка Квебеку и его площадь дают основание для регионального сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1554840",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Известны масштаб лесной территории и название высшей точки, но отсутствуют конкретные характеристики природных достопримечательностей для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1557148",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Американский парк штата соответствует категории, но отсутствуют сведения о площади, ландшафте или природных особенностях для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1568140",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Описание подтверждает тип природной достопримечательности, высота водопада даёт конкретное основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q156974",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Город указан в региональном контексте, площадь и год основания позволяют сравнивать масштаб и историческую глубину."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1570082",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EG/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна соответствует карточке, описание гладкостенной пирамиды задаёт конкретную архитектурную характеристику памятника для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1571016",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип, площадь и год создания парка известны, но отсутствует описание природных особенностей, значимых для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Канадский контекст согласован, но площадь парка не раскрывает конкретных природных достопримечательностей для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1574010",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны тип, возраст и площадь парка, но отсутствуют характеристики его природных объектов, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15933552",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка объединяет два местонахождения объекта Всемирного наследия. Не установлены границы и характеристики отдельных природных резерватов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q160556",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.architect"],
+          "reason": "Описание характеризует аэропорт как транспортный объект. Сведения об архитекторах не раскрывают его самостоятельной туристической ценности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q162279",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Возраст и площадь города известны, но отсутствуют конкретные культурные, архитектурные или природные достопримечательности для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1625209",
+      "findings": [
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Канадский контекст согласован, однако тип и площадь парка не раскрывают природных особенностей, значимых для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "kind", "facts.shortDescription", "facts.managedBy", "facts.areaSquareKm"],
+          "reason": "Канадский контекст и региональная классификация согласуются с принадлежностью парка Квебеку, площадь позволяет сравнивать масштаб."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16318627",
+      "findings": [
+        {
+          "path": "/rps_country/JP",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters", "facts.floors", "facts.architect"],
+          "reason": "Страна и тип объекта согласованы. Высота, этажность и авторство дают конкретные архитектурные основания для сравнения самостоятельных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q165204",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Столичный статус, возраст и площадь города известны, но отсутствуют конкретные культурные или архитектурные достопримечательности для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16919503",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Известны тип и год создания парка, но отсутствуют конкретные характеристики его ландшафта и природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q172822",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/filmLocations",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Американский контекст согласован, но описание плотины и архитектурного стиля не содержит конкретных сведений о связи с кинематографом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q172996",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Столичный статус и масштаб города известны, но отсутствуют конкретные достопримечательности, обосновывающие самостоятельную поездку."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1742613",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и австралийский контекст согласованы, указанная площадь позволяет сравнивать масштаб парков."
+        }
+      ]
+    }
+  ]
+}

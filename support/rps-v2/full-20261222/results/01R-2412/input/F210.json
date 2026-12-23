@@ -1,0 +1,310 @@
+{
+  "packet": "F210",
+  "places": [
+    {
+      "id": "wd:Q6234569",
+      "name": "John G. Neihardt State Historic Site",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "managedBy": "History Nebraska"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6234569",
+      "coordinates": [
+        42.0114,
+        -96.577
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1018484",
+      "name": "Haw Par Villa",
+      "countries": [
+        {
+          "code": "SG",
+          "name": "Singapore"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "theme park in Singapore"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1018484",
+      "coordinates": [
+        1.2842,
+        103.7822
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1024788",
+      "name": "Cabeza Prieta National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1024788",
+      "coordinates": [
+        32.266,
+        -113.3924
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1030463",
+      "name": "Mode Gakuen Cocoon Tower",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "building in Tokyo, Japan",
+        "heightMeters": 204,
+        "openedYear": 2008,
+        "architect": "Tange Associates",
+        "architecturalStyle": "high-tech architecture",
+        "managedBy": "Nihon Kyoiku Zaidan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1030463",
+      "coordinates": [
+        35.6917,
+        139.6969
+      ],
+      "paths": [
+        "/rps_country/JP"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q10333874",
+      "name": "Museum of Tomorrow",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "science museum"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q10333874",
+      "coordinates": [
+        -22.8941,
+        -43.1794
+      ],
+      "paths": [
+        "/rps_country_interest/BR/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1049423",
+      "name": "Castle Clinton",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "former fortress in New York City",
+        "heightMeters": 12.0,
+        "architect": "John McComb Jr.",
+        "namedAfter": "DeWitt Clinton",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1049423",
+      "coordinates": [
+        40.7035,
+        -74.0168
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1077984",
+      "name": "Lake Kasumigaura",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Ibaraki Prefecture, Kantō region, Japan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1077984",
+      "coordinates": [
+        36.0403,
+        140.3942
+      ],
+      "paths": [
+        "/rps_interest/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1080683",
+      "name": "Tatra National Park",
+      "countries": [
+        {
+          "code": "SK",
+          "name": "Slovakia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Slovakia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1080683",
+      "coordinates": [
+        49.1803,
+        19.9194
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q108379504",
+      "name": "Malpelo Fauna and Flora Sanctuary",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "unescoYear": 2006
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q108379504",
+      "coordinates": [
+        4.0,
+        -81.6
+      ],
+      "paths": [
+        "/rps_country/CO"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1086637",
+      "name": "Dolomiti Bellunesi National Park",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park of Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1086637",
+      "coordinates": [
+        46.1699,
+        12.0366
+      ],
+      "paths": [
+        "/rps_country/IT"
+      ],
+      "checks": []
+    }
+  ]
+}

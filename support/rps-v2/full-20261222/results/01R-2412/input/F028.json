@@ -1,0 +1,327 @@
+{
+  "packet": "F028",
+  "places": [
+    {
+      "id": "wd:Q1190657",
+      "name": "Museo Poldi Pezzoli",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Milan",
+        "openedYear": 1881,
+        "namedAfter": "Gian Giacomo Poldi Pezzoli"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1190657",
+      "coordinates": [
+        45.4687,
+        9.1916
+      ],
+      "paths": [
+        "/rps_country/IT",
+        "/rps",
+        "/rps_country_interest/IT/museums",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1516547",
+      "name": "Grand Portage National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national monument in the United States",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1516547",
+      "coordinates": [
+        47.9964,
+        -89.7342
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q170732",
+      "name": "Maun",
+      "countries": [
+        {
+          "code": "BW",
+          "name": "Botswana"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Botswana"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q170732",
+      "coordinates": [
+        -19.9833,
+        23.4167
+      ],
+      "paths": [
+        "/rps_country/BW",
+        "/rps_interest/regionalCities",
+        "/rps",
+        "/rps_country_interest/BW/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2037692",
+      "name": "Shivta",
+      "countries": [
+        {
+          "code": "IL",
+          "name": "Israel"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "archeological site in Israel"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2037692",
+      "coordinates": [
+        30.88,
+        34.63
+      ],
+      "paths": [
+        "/rps_interest/nationalParks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q222297",
+      "name": "Museum of Natural Sciences of Belgium",
+      "countries": [
+        {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "natural history museum in Brussels, Belgium",
+        "openedYear": 1846
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q222297",
+      "coordinates": [
+        50.8365,
+        4.3766
+      ],
+      "paths": [
+        "/rps_country_interest/BE/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q259253",
+      "name": "Burayda",
+      "countries": [
+        {
+          "code": "SA",
+          "name": "Saudi Arabia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Saudi Arabia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q259253",
+      "coordinates": [
+        26.3333,
+        43.9667
+      ],
+      "paths": [
+        "/rps_country_interest/SA/regionalCities",
+        "/rps_country/SA",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q290817",
+      "name": "Courchevel",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ski resort in Savoie, France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q290817",
+      "coordinates": [
+        45.415,
+        6.6339
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q31683747",
+      "name": "Mount Sunday",
+      "countries": [
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Lord of the Rings"
+      ],
+      "facts": {
+        "shortDescription": "hill in Canterbury, New Zealand, used as a Lord of the Rings set"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q31683747",
+      "coordinates": [
+        -43.548,
+        170.893
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/NZ/landmarks",
+        "/rps_country/NZ",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q328505",
+      "name": "Bank of America Tower",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "skyscraper in Midtown Manhattan, New York City, United States",
+        "heightMeters": 366,
+        "openedYear": 2009,
+        "architect": "Cookfox",
+        "architecturalStyle": "deconstructivism",
+        "namedAfter": "Bank of America"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q328505",
+      "coordinates": [
+        40.7553,
+        -73.9842
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3423281",
+      "name": "Nowitna National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "wildlife Refuge in Alaska, USA",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3423281",
+      "coordinates": [
+        64.6667,
+        -154.001
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

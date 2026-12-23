@@ -1,0 +1,237 @@
+{
+  "packet": "L118",
+  "places": [
+    {
+      "id": "wd:Q1743116",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Тип художественного музея согласован с описанием, указаны год открытия и архитекторы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1756286",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SE/historicSites",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Исторический район расположен в указанной стране, однако отсутствуют сведения о его исторической застройке и периоде формирования."
+        },
+        {
+          "path": "/rps_country_interest/SE/unesco",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Страна согласована с описанием района, указан конкретный год включения в список ЮНЕСКО."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1775086",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RS/museums",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Подтверждены расположение в Сербии, формат исторического дома-музея и год открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1786462",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SK/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает тип заповедника и страну, указаны площадь и год учреждения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1787671",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип национального парка подтверждён описанием, площадь и год учреждения дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1809612",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SI/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание согласуется с категорией городских поселений Словении, указаны площадь и высота."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q18201640",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.heightMeters"],
+          "reason": "Тип скульптуры, год создания и высота известны, но отсутствуют сведения о её особенностях, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1847928",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Описание относится к торфяному массиву в указанной стране, при этом соответствие его территории конкретному природному резервату не установлено."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1850670",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Карточка классифицирует объект как национальный парк, тогда как описание определяет его как памятник природы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1884722",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип пещеры согласован, но отсутствуют сведения о её размерах, геологических или культурных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1914604",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип национального парка подтверждён, однако отсутствуют сведения о площади, ландшафтах и природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q191652",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание относится к муниципалитету, поэтому применимость указанной площади к собственно городскому поселению требует уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1918837",
+      "findings": [
+        {
+          "path": "/rps_country/BD",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Страна и тип города согласованы, но отсутствуют сведения о культурных, исторических или природных особенностях для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q193682",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/airports",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Тип аэропорта и страна согласованы, указаны обслуживаемые города, год открытия и архитектор."
+        },
+        {
+          "path": "/rps_interest/airports",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.managedBy", "facts.architect"],
+          "reason": "Тип аэропорта подтверждён описанием, указаны обслуживаемые города, год открытия, управляющая организация и архитектор."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1950297",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип национального парка согласован с описанием, известны площадь и год учреждения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1970666",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны тип природного парка, площадь и год учреждения, но отсутствуют конкретные природные особенности, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q199889",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип города согласован с описанием, год основания и площадь позволяют сравнивать его исторический и территориальный контекст."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q20898533",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип провинциального парка согласован, указан год учреждения, но отсутствуют сведения о площади и природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2095497",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание характеризует природную местность в США, но не уточняет соответствие её границ территории резерва указанной площади."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q211055",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ZA/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Тип города и страна согласованы, год основания и высота характеризуют исторический и географический контекст."
+        }
+      ]
+    }
+  ]
+}

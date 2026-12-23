@@ -1,0 +1,237 @@
+{
+  "packet": "L107",
+  "places": [
+    {
+      "id": "wd:Q2265459",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ME/museums",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип учреждения, страна и год основания указаны, но отсутствуют сведения о тематике музея или его коллекциях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2322083",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MU/regionalCities",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Указан населённый пункт Маврикия без конкретных характеристик городской среды или масштаба поселения."
+        },
+        {
+          "path": "/rps_country/MU",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Страна подтверждается описанием, однако особенности поселения как самостоятельной цели поездки не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q24024359",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип парка согласован с описанием объекта в Испании, площадь и год основания дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q240694",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TH/airports",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.managedBy", "facts.elevationMeters"],
+          "reason": "Указаны страна, тип объекта, управляющая организация и высота расположения, но отсутствуют характеристики аэропортовой инфраструктуры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2471263",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AZ/lakes",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание подтверждает озеро в Азербайджане, площадь и высота дают конкретные географические параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q25025214",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип охраняемой территории согласован с описанием объекта в США, указаны площадь и год основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2504719",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PK/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание соляной шахты в Пакистане не раскрывает её исторических или промышленных особенностей, существенных для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q25304",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CL/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка классифицирует объект как пляж, тогда как описание относится к городу. Есть риск переноса характеристик города на пляж."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q253241",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Указаны конкретный тип исторического сооружения в Италии и год включения в список ЮНЕСКО."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Конкретный тип археологического объекта и год включения в список ЮНЕСКО дают основания для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2552701",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Тип парка подтверждён, но отсутствуют сведения о площади, природных особенностях или рекреационной инфраструктуре."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q25589",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RU/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Указаны страна, тип парка и даты его создания и открытия, однако конкретные тематические или архитектурные особенности отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q25732",
+      "findings": [
+        {
+          "path": "/rps_country/SE",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Год основания и площадь характеризуют городскую территорию Швеции, но отсутствуют конкретные особенности города как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2596325",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SI/regionalCities",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание подтверждает город в Словении, площадь и высота характеризуют его масштаб и географическое положение."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q262837",
+      "findings": [
+        {
+          "path": "/rps_interest/skiResorts",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип горнолыжного курорта подтверждён, высота расположения является конкретной географической характеристикой для профильного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q270500",
+      "findings": [
+        {
+          "path": "/rps_country/BH",
+          "status": "consistent",
+          "fields": ["facts.shortDescription"],
+          "reason": "Историческая роль бывшей столицы Бахрейна даёт конкретное основание для сравнения города как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2717874",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "groups", "facts.shortDescription"],
+          "reason": "Указаны археологическая категория и принадлежность к культурному наследию, но отсутствуют конкретные характеристики памятника, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q276537",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IS/regionalCities",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Описание подтверждает город в Исландии, но не содержит характеристик его масштаба, истории или городской среды."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q278021",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IR/natureReserves",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны биосферный резерват в Иране, горный характер территории и её площадь."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2887224",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.unescoYear"],
+          "reason": "Археологический тип объекта и год включения в список ЮНЕСКО дают конкретное основание для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2890127",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание подтверждает музей в Испании с конкретной тематикой шоколада, значимой для сравнения достопримечательностей."
+        }
+      ]
+    }
+  ]
+}

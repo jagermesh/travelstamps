@@ -1,0 +1,243 @@
+{
+  "packet": "L122",
+  "places": [
+    {
+      "id": "wd:Q41496",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и площадь города известны, но отсутствуют сведения о его культурных, исторических или природных особенностях как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4306061",
+      "findings": [
+        {
+          "path": "/rps_interest/museums",
+          "status": "scope",
+          "fields": ["name", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка относится к музею, а структурированное описание характеризует парк-памятник садово-паркового искусства. Возможна подмена музейного объекта парковой территорией."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4362259",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Подтверждается тип пещеры, но отсутствуют сведения о её размерах, геологических особенностях или других характеристиках самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q44211",
+      "findings": [
+        {
+          "path": "/rps_country/AR",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Аргентинский контекст согласован. Статус столицы провинции и дата основания дают конкретные основания для сравнения городских направлений."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административная роль, дата основания и площадь позволяют сравнивать город с другими региональными центрами."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q44255",
+      "findings": [
+        {
+          "path": "/rps_country/AR",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна согласована, а положение столицы провинции на севере Аргентины и дата основания дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q45114",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EE/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип и принадлежность к Эстонии согласованы. Площадь позволяет сравнивать масштаб региональных городов страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q466027",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SA/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, но описание населённого места не уточняет городской тип, административную роль или масштаб объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q472925",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Дата основания и площадь характеризуют город, но отсутствуют сведения об особенностях, определяющих его как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country/UZ",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Принадлежность к Узбекистану согласована, но отсутствуют конкретные культурные, исторические или природные особенности для сравнения самостоятельных направлений страны."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Городской тип согласован, дата основания и площадь дают конкретные параметры сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q472975",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters"],
+          "reason": "Тип рунического памятника, дата его возникновения и высота характеризуют самостоятельный исторический объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q474868",
+      "findings": [
+        {
+          "path": "/rps_country/MY",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Малайзийский контекст согласован. Статус столицы штата и дата основания позволяют сравнивать городские направления страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q477677",
+      "findings": [
+        {
+          "path": "/rps_country_interest/UA/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Международный аэропорт Украины характеризуется обслуживаемым городом, годом открытия и управляющей организацией, что соответствует указанному интересу."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4808547",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "kind", "subtype", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Карточка обозначает охраняемое национальное побережье, а описание характеризует барьерный остров. Совпадение границ этих объектов не установлено."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q483223",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Тип аэропорта, год открытия и управляющая организация известны, но отсутствуют характеристики аэропорта как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4879578",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Тип парка штата и региональный контекст согласованы, но отсутствуют сведения о площади, природных особенностях или рекреационных характеристиках парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4919631",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "kind", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип национального парка согласован. Площадь и дата основания предоставляют конкретные параметры сравнения национальных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49241",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна и городской тип согласованы. Статус административного центра округа, дата основания и площадь соответствуют интересу к региональным городам."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49259",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административный статус, дата основания и площадь известны, но отсутствуют конкретные особенности города как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49650",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера согласован. Площадь, высота и особенности гидрографических связей дают конкретные основания для сравнения природных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4978905",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["kind", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип охраняемой территории дикой природы согласован, а её площадь характеризует масштаб самостоятельного природного направления."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q500275",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TW/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Территориальный контекст согласован. Статус высочайшей горы Тайваня, абсолютная и топографическая высота дают конкретные основания для сравнения достопримечательностей."
+        }
+      ]
+    }
+  ]
+}

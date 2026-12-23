@@ -1,0 +1,523 @@
+{
+  "packet": "L035",
+  "places": [
+    {
+      "id": "wd:Q67842",
+      "name": "Trub",
+      "countries": [
+        "CH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        46.9331,
+        7.8831
+      ],
+      "facts": {
+        "shortDescription": "municipality in the canton of Bern, Switzerland",
+        "areaSquareKm": 62.0,
+        "elevationMeters": 861.5
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/CH/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps_country/CH"
+      ]
+    },
+    {
+      "id": "wd:Q6826662",
+      "name": "Meziadin Lake Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        56.068,
+        -129.279
+      ],
+      "facts": {
+        "shortDescription": "provincial park in British Columbia",
+        "inceptionYear": 1987
+      },
+      "paths": [
+        "/rps_country_interest/CA/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q7206544",
+      "name": "Pocosin Lakes National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        35.751,
+        -76.5102
+      ],
+      "facts": {
+        "shortDescription": "National Wildlife Refuge in North Carolina, United States",
+        "inceptionYear": 1963,
+        "areaSquareKm": 462.0,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q7335222",
+      "name": "Rio Grande National Forest",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "coordinates": [
+        37.74,
+        -106.835
+      ],
+      "facts": {
+        "shortDescription": "national forest in Colorado, United States",
+        "inceptionYear": 1908,
+        "namedAfter": "Rio Grande",
+        "highestPoint": "Blanca Peak"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q7355451",
+      "name": "Rockland Lake State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        41.135,
+        -73.923
+      ],
+      "facts": {
+        "shortDescription": "state park in New York, United States"
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q748028",
+      "name": "Puerto Madryn",
+      "countries": [
+        "AR"
+      ],
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        -42.773,
+        -65.0366
+      ],
+      "facts": {
+        "shortDescription": "coastal city in the province of Chubut, Argentina",
+        "inceptionYear": 1865,
+        "areaSquareKm": 330.0,
+        "elevationMeters": 17.0
+      },
+      "paths": [
+        "/rps_country_interest/AR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q751987",
+      "name": "Masmak Fort",
+      "countries": [
+        "SA"
+      ],
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "coordinates": [
+        24.6311,
+        46.7133
+      ],
+      "facts": {
+        "shortDescription": "clay and mud-brick fort in the center of Riyadh",
+        "inceptionYear": 1865
+      },
+      "paths": [
+        "/rps_country_interest/SA/castles",
+        "/rps_country/SA"
+      ]
+    },
+    {
+      "id": "wd:Q794130",
+      "name": "Grassholm Island",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        51.7309,
+        -5.4797
+      ],
+      "facts": {
+        "shortDescription": "island off Pembrokeshire",
+        "areaSquareKm": 0.089,
+        "elevationMeters": 42.0,
+        "managedBy": "Royal Society for the Protection of Birds"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ]
+    },
+    {
+      "id": "wd:Q827735",
+      "name": "King Fahd Causeway",
+      "countries": [
+        "BH",
+        "SA"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        26.1825,
+        50.3358
+      ],
+      "facts": {
+        "shortDescription": "road bridge in Persian Gulf",
+        "inceptionYear": 1981,
+        "openedYear": 1986,
+        "namedAfter": "Fahd bin Abdulaziz Al Saud",
+        "lengthMeters": 25000
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/BH"
+      ]
+    },
+    {
+      "id": "wd:Q838587",
+      "name": "Lenin Peak",
+      "countries": [
+        "KG",
+        "TJ"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        39.3437,
+        72.8779
+      ],
+      "facts": {
+        "shortDescription": "mountain on the Kyrgyzstan–Tajikistan border",
+        "elevationMeters": 7134.0,
+        "namedAfter": "Konstantin von Kaufman, Vladimir Lenin",
+        "prominenceMeters": 2853
+      },
+      "paths": [
+        "/rps_country_interest/KG/landmarks",
+        "/rps",
+        "/rps_country/KG"
+      ]
+    },
+    {
+      "id": "wd:Q842089",
+      "name": "Nelson's Column",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        51.5078,
+        -0.1279
+      ],
+      "facts": {
+        "shortDescription": "victory column in London",
+        "inceptionYear": 1840,
+        "heightMeters": 51.7,
+        "architect": "William Railton"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ]
+    },
+    {
+      "id": "wd:Q845529",
+      "name": "Marble Arch",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        51.5131,
+        -0.1589
+      ],
+      "facts": {
+        "shortDescription": "triumphal arch in London",
+        "inceptionYear": 1828,
+        "namedAfter": "Carrara marble",
+        "architect": "John Nash"
+      },
+      "paths": [
+        "/rps_country/GB",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q848912",
+      "name": "Leicester Square",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        51.5103,
+        -0.1303
+      ],
+      "facts": {
+        "shortDescription": "square in London, United Kingdom",
+        "inceptionYear": 1670,
+        "namedAfter": "Leicester House",
+        "architect": "Robert Sidney, 2nd Earl of Leicester"
+      },
+      "paths": [
+        "/rps_country/GB",
+        "/rps",
+        "/rps_country_interest/GB/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q876280",
+      "name": "Lagoa Mirim",
+      "countries": [
+        "BR",
+        "UY"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        -32.75,
+        -52.8333
+      ],
+      "facts": {
+        "shortDescription": "lake on the border of Brazil and Uruguay",
+        "areaSquareKm": 3994.0,
+        "elevationMeters": 1.0
+      },
+      "paths": [
+        "/rps_country_interest/UY/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q890671",
+      "name": "Manzhouli",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        49.5881,
+        117.4525
+      ],
+      "facts": {
+        "shortDescription": "county-level city in Hulunbuir, Inner Mongolia, China",
+        "areaSquareKm": 734.6
+      },
+      "paths": [
+        "/rps_country_interest/CN/regionalCities",
+        "/rps_country/CN"
+      ]
+    },
+    {
+      "id": "wd:Q919184",
+      "name": "Krubera Cave",
+      "countries": [
+        "GE"
+      ],
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        43.4097,
+        40.3622
+      ],
+      "facts": {
+        "shortDescription": "cave in Georgia",
+        "elevationMeters": 2320.0
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country_interest/GE/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q8047096",
+      "name": "Yakima Sportsman State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        46.5908,
+        -120.458
+      ],
+      "facts": {
+        "shortDescription": "state park in Washington State, USA",
+        "inceptionYear": 1945
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q667749",
+      "name": "Port St. Lucie",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        27.2758,
+        -80.355
+      ],
+      "facts": {
+        "shortDescription": "city in St. Lucie County, Florida, United States",
+        "inceptionYear": 1961,
+        "areaSquareKm": 312.1,
+        "elevationMeters": 5.0
+      },
+      "paths": [
+        "/rps_country_interest/US/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q157134",
+      "name": "Makiivka",
+      "countries": [
+        "UA"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        48.0556,
+        37.9611
+      ],
+      "facts": {
+        "shortDescription": "city in Donetsk Raion, Donetsk Oblast of Ukraine",
+        "inceptionYear": 1690,
+        "areaSquareKm": 426.0,
+        "elevationMeters": 169.0
+      },
+      "paths": [
+        "/rps_country_interest/UA/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1011711",
+      "name": "Phōnsavan",
+      "countries": [
+        "LA"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        19.45,
+        103.2
+      ],
+      "facts": {
+        "shortDescription": "town in Laos",
+        "elevationMeters": 1100.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/LA",
+        "/rps_country_interest/LA/regionalCities",
+        "/rps_interest/regionalCities"
+      ]
+    }
+  ]
+}

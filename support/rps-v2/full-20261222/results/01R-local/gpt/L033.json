@@ -1,0 +1,339 @@
+{
+  "packet": "L033",
+  "places": [
+    {
+      "id": "wd:Q204249",
+      "findings": [
+        {
+          "path": "/rps_country/JP",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна, административная роль, возраст и площадь города указаны. Недостаёт конкретных городских достопримечательностей или культурных особенностей."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административное значение, дата основания и площадь характеризуют город. Недостаёт особенностей, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2095534",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка и страна согласованы. Недостаёт сведений о природных особенностях, ландшафтах или рекреационных объектах парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2130701",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DO/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Статус провинциальной столицы, дата основания и площадь дают конкретные характеристики для сравнения региональных городов Доминиканской Республики."
+        },
+        {
+          "path": "/rps_country/DO",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна и характеристики города указаны. Недостаёт сведений о культурных, архитектурных или природных объектах, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q215661",
+      "findings": [
+        {
+          "path": "/rps_country/TN",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Подтверждён городской контекст Туниса. Недостаёт сведений о достопримечательностях или характерных особенностях города."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип населённого пункта и высота местности указаны. Недостаёт конкретных характеристик, значимых для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/TN/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Городской тип и страна согласованы. Недостаёт сведений об истории, административной роли, масштабе или культурных особенностях города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q220221",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Итальянский контекст согласован, однако описание научного института создаёт риск подмены его характеристик характеристиками зоопарка."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Карточка указывает зоопарк, факты описывают научный институт с датой основания. Необходимо установить характеристики именно самостоятельного объекта поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2305375",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters", "facts.architect"],
+          "reason": "Тип маяка согласован. Высота, дата создания и авторство дают конкретные архитектурные и исторические характеристики объекта."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters", "facts.architect"],
+          "reason": "Британский контекст подтверждён описанием. Высота, дата создания и архитектор дают основания для сравнения исторического сооружения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2350498",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Указаны пляж и его соседство с парком. Недостаёт характеристик самого пляжа, например протяжённости или особенностей побережья."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Местоположение пляжа конкретизировано. Недостаёт собственных природных или рекреационных особенностей, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2449490",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна указана в каталоге. Сочетание тематического парка и морского зоологического парка конкретизирует профиль достопримечательности."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Морская зоологическая специализация, формат тематического парка и дата создания дают конкретные характеристики для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2598142",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/museums",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Страна, музейный тип и исторические даты указаны. Недостаёт сведений о тематике коллекций или экспозициях."
+        },
+        {
+          "path": "/rps_interest/museums",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Тип музея и даты его создания и открытия согласованы. Недостаёт характеристик коллекций или экспозиционного профиля."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Музейный тип и исторические даты указаны. Недостаёт конкретных культурных, архитектурных или экспозиционных особенностей достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2740892",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна указана в каталоге. Внесение объекта в реестр исторических мест и дата создания характеризуют его исторический контекст."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Музейный тип, указанное включение в реестр исторических мест и дата создания дают основание для сравнения исторических достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q29894",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Замок соответствует категории достопримечательностей. Романский архитектурный стиль и дата создания дают конкретные историко-архитектурные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2993079",
+      "findings": [
+        {
+          "path": "/rps_country/ES",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Испанский контекст и тип пещеры согласованы. Доисторическая живопись представляет конкретную культурную особенность объекта."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Пещера с доисторической живописью обладает конкретной природной и культурной характеристикой, значимой для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q30963",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Австралийский контекст, столичная роль и дата основания указаны. Недостаёт конкретных культурных, архитектурных или природных особенностей города."
+        },
+        {
+          "path": "/rps_country_interest/AU/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Статус столицы острова Норфолк и дата основания дают конкретные административные и исторические характеристики для сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q332721",
+      "findings": [
+        {
+          "path": "/rps_country/PL",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание и площадь относятся к трансграничному резервату целиком. Недостаёт характеристик польской части для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/UA/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип резервата согласован, однако характеристики относятся ко всей трансграничной территории. Недостаёт природных особенностей украинской части."
+        },
+        {
+          "path": "/rps_country/UA",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Общая площадь и международное значение характеризуют трансграничный объект. Недостаёт конкретных сведений об украинской части как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/PL/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Общие характеристики трансграничной охраняемой территории создают риск переноса свойств других частей резервата на польскую часть."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364017",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка согласован, дата создания указана. Недостаёт конкретных сведений о ландшафтах, экосистемах или рекреационных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3571276",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Испанский контекст согласован. Сочетание палеонтологического музея и тематического парка даёт конкретную характеристику достопримечательности."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Палеонтологическая специализация музея в сочетании с форматом тематического парка характеризует объект как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Палеонтологический музей, формат тематического парка и дата открытия дают конкретные характеристики для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37316",
+      "findings": [
+        {
+          "path": "/rps_country/CR",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип водопада и принадлежность к Коста-Рике согласованы. Высота водопада и указанная река конкретизируют природный объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q387762",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка и дата создания указаны. Недостаёт сведений о геологических, природных или рекреационных особенностях его территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q43421",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Столичный статус, дата основания и площадь характеризуют город. Недостаёт конкретных исторических, культурных или архитектурных объектов для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Американский городской контекст согласован. Недостаёт сведений о достопримечательностях или характерных городских особенностях, значимых для поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q44923",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Описание характеризует международный аэропорт как транспортный объект. Возникает риск подмены самостоятельной цели поездки обслуживающей её инфраструктурой."
+        }
+      ]
+    }
+  ]
+}

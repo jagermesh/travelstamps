@@ -1,0 +1,308 @@
+{
+  "packet": "F160",
+  "places": [
+    {
+      "id": "wd:Q422929",
+      "name": "Sarazm",
+      "countries": [
+        {
+          "code": "TJ",
+          "name": "Tajikistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "archaeological site",
+        "unescoYear": 2010
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q422929",
+      "coordinates": [
+        39.5167,
+        67.5667
+      ],
+      "paths": [
+        "/rps_interest/historicSites"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q43286",
+      "name": "Mogao Caves",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "caves",
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "caves in Dunhuang City, Gansu, China",
+        "unescoYear": 1987
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q43286",
+      "coordinates": [
+        40.0372,
+        94.8042
+      ],
+      "paths": [
+        "/rps_interest/caves",
+        "/rps_country_interest/CN/caves"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q43595",
+      "name": "Cotonou",
+      "countries": [
+        {
+          "code": "BJ",
+          "name": "Benin"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Benin, seat of the government"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q43595",
+      "coordinates": [
+        6.3667,
+        2.4167
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q4484",
+      "name": "Bosphorus Bridge",
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bridge in İstanbul, Turkey",
+        "heightMeters": 169,
+        "openedYear": 1973,
+        "lengthMeters": 1560
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4484",
+      "coordinates": [
+        41.0456,
+        29.034
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q4502138",
+      "name": "Turku Art Museum",
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Finland",
+        "openedYear": 1904
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4502138",
+      "coordinates": [
+        60.4542,
+        22.2617
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q459787",
+      "name": "Iloilo City",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city of the Philippines and capital of the province of Iloilo"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q459787",
+      "coordinates": [
+        10.7,
+        122.5667
+      ],
+      "paths": [
+        "/rps_country_interest/PH/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q477399",
+      "name": "Michaelmas and Upolu Cays National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Australia",
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q477399",
+      "coordinates": [
+        -16.6083,
+        145.9725
+      ],
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q4884413",
+      "name": "Belmont Regional Park",
+      "countries": [
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "regional park in Wellington, New Zealand"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4884413",
+      "coordinates": [
+        -41.19,
+        174.875
+      ],
+      "paths": [
+        "/rps_country/NZ"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q489898",
+      "name": "Nukus",
+      "countries": [
+        {
+          "code": "UZ",
+          "name": "Uzbekistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of the Republic of Karakalpakstan, Uzbekistan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q489898",
+      "coordinates": [
+        42.4647,
+        59.6022
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4911384",
+      "name": "Bill Williams River National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Protected area in Arizona",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4911384",
+      "coordinates": [
+        34.2763,
+        -114.0461
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": []
+    }
+  ]
+}

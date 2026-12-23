@@ -1,0 +1,531 @@
+{
+  "packet": "L005",
+  "places": [
+    {
+      "id": "wd:Q26046204",
+      "name": "Sounio National Park",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        37.651,
+        24.0275
+      ],
+      "facts": {
+        "shortDescription": "national park in Greece",
+        "inceptionYear": 1974,
+        "areaSquareKm": 34.8
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/GR",
+        "/rps_country_interest/GR/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q309276",
+      "name": "Northeast Greenland National Park",
+      "countries": [
+        "GL"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        77.0,
+        -31.0
+      ],
+      "facts": {
+        "shortDescription": "national park in Greenland",
+        "inceptionYear": 1974,
+        "areaSquareKm": 972000.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/GL/nationalParks",
+        "/rps_country/GL",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q3885480",
+      "name": "Ordino",
+      "countries": [
+        "AD"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        42.555,
+        1.5331
+      ],
+      "facts": {
+        "elevationMeters": 1296.0
+      },
+      "paths": [
+        "/rps_country/AD",
+        "/rps_country_interest/AD/regionalCities",
+        "/rps",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q2915959",
+      "name": "Disney's River Country",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        28.4113,
+        -81.5647
+      ],
+      "facts": {
+        "shortDescription": "former water park at Walt Disney World Resort",
+        "openedYear": 1976,
+        "managedBy": "Disney Experiences"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps",
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q111238811",
+      "name": "Van Mijenfjorden National Park",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        77.8667,
+        15.3167
+      ],
+      "facts": {
+        "inceptionYear": 2021,
+        "areaSquareKm": 4251.0
+      },
+      "paths": [
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q2597058",
+      "name": "Sacred Cenote",
+      "countries": [
+        "MX"
+      ],
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "coordinates": [
+        20.6877,
+        -88.5677
+      ],
+      "facts": {
+        "shortDescription": "water-filled sinkhole at the Maya archaeological site of Chichen Itza,",
+        "elevationMeters": 34.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/MX",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/MX/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2895643",
+      "name": "Benagil",
+      "countries": [
+        "PT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        37.0875,
+        -8.4258
+      ],
+      "facts": {
+        "shortDescription": "beach in Lagoa, Algarve, Portugal"
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/PT/landmarks",
+        "/rps",
+        "/rps_country/PT"
+      ]
+    },
+    {
+      "id": "wd:Q2916538",
+      "name": "Hamat Tiberias",
+      "countries": [
+        "IL"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        32.7667,
+        35.5511
+      ],
+      "facts": {
+        "shortDescription": "Israeli national park and archaeological site",
+        "inceptionYear": 1967,
+        "areaSquareKm": 13.0
+      },
+      "paths": [
+        "/rps_country_interest/IL/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q309475",
+      "name": "El-Obeid",
+      "countries": [
+        "SD"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        13.1833,
+        30.2167
+      ],
+      "facts": {
+        "shortDescription": "city and capital of North Kurdufan, Sudan",
+        "inceptionYear": 1821,
+        "elevationMeters": 568.0
+      },
+      "paths": [
+        "/rps_country_interest/SD/regionalCities",
+        "/rps_country/SD",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q749497",
+      "name": "Soekarno Hatta International Airport",
+      "countries": [
+        "ID"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        -6.1274,
+        106.6538
+      ],
+      "facts": {
+        "shortDescription": "airport serving Jakarta metropolitan area, Indonesia",
+        "inceptionYear": 1985,
+        "elevationMeters": 9.8,
+        "openedYear": 1985,
+        "managedBy": "InJourney Airports",
+        "namedAfter": "Sukarno, Mohammad Hatta"
+      },
+      "paths": [
+        "/rps_country_interest/ID/airports",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q8691",
+      "name": "London Heathrow Airport",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        51.4775,
+        -0.4614
+      ],
+      "facts": {
+        "shortDescription": "main airport serving London, England, United Kingdom",
+        "elevationMeters": 24.4,
+        "openedYear": 1946,
+        "managedBy": "Heathrow Airport Holdings",
+        "namedAfter": "London, Heathrow"
+      },
+      "paths": [
+        "/rps_country/GB",
+        "/rps",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q908296",
+      "name": "New Chitose Airport",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        42.7752,
+        141.6923
+      ],
+      "facts": {
+        "shortDescription": "airport in Hokkaido, Japan",
+        "inceptionYear": 1988,
+        "elevationMeters": 21.0,
+        "openedYear": 1988,
+        "managedBy": "Hokkaido Airports"
+      },
+      "paths": [
+        "/rps_country_interest/JP/airports",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q41183",
+      "name": "Aleppo",
+      "countries": [
+        "SY"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        36.2,
+        37.16
+      ],
+      "facts": {
+        "shortDescription": "city in Aleppo Governorate, Syria",
+        "areaSquareKm": 190.0,
+        "elevationMeters": 379.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q5250784",
+      "name": "Deer Lake State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        30.3039,
+        -86.0789
+      ],
+      "facts": {
+        "shortDescription": "State park in Florida, United States"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q639217",
+      "name": "Messel Pit",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        49.9175,
+        8.7567
+      ],
+      "facts": {
+        "shortDescription": "disused quarry near the village of Messel, paleontological site",
+        "areaSquareKm": 0.42,
+        "namedAfter": "Messel",
+        "unescoYear": 1995
+      },
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/DE/natureReserves",
+        "/rps_country/DE"
+      ]
+    },
+    {
+      "id": "wd:Q6978175",
+      "name": "Patara Beach",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        36.2695,
+        29.2924
+      ],
+      "facts": {
+        "shortDescription": "Turkish beach"
+      },
+      "paths": [
+        "/rps_country_interest/TR/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q742353",
+      "name": "The Gully Marine Protected Area",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "coordinates": [
+        43.845,
+        -58.9381
+      ],
+      "facts": {
+        "shortDescription": "marine protected area in Nova Scotia, Canada",
+        "inceptionYear": 2004,
+        "areaSquareKm": 2363.0
+      },
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country/CA",
+        "/rps",
+        "/rps_country_interest/CA/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q157137",
+      "name": "Kryvyi Rih",
+      "countries": [
+        "UA"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        47.91,
+        33.39
+      ],
+      "facts": {
+        "shortDescription": "city of regional significance in Dnipropetrovsk Oblast in central Ukraine",
+        "inceptionYear": 1775,
+        "areaSquareKm": 410.0,
+        "elevationMeters": 84.0
+      },
+      "paths": [
+        "/rps_country_interest/UA/regionalCities",
+        "/rps_country/UA",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q170495",
+      "name": "Topkapı Palace",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        41.013,
+        28.984
+      ],
+      "facts": {
+        "shortDescription": "palace museum in Istanbul, Turkey",
+        "inceptionYear": 1460,
+        "areaSquareKm": 0.35,
+        "managedBy": "Directorate of National Palaces",
+        "architect": "Mehmed II",
+        "architecturalStyle": "Ottoman architecture"
+      },
+      "paths": [
+        "/rps_country_interest/TR/filmLocations",
+        "/rps_interest/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q2548788",
+      "name": "Terem Palace",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        55.7506,
+        37.6156
+      ],
+      "facts": {
+        "shortDescription": "building of Terem Palace, Russia",
+        "inceptionYear": 1635,
+        "architect": "Aloisio da Milano",
+        "architecturalStyle": "Uzorochye"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/RU",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    }
+  ]
+}

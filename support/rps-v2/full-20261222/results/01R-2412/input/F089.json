@@ -1,0 +1,308 @@
+{
+  "packet": "F089",
+  "places": [
+    {
+      "id": "wd:Q1970634",
+      "name": "Rieserferner-Ahrn Nature Park",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP0938)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1970634",
+      "coordinates": [
+        46.9105,
+        12.0564
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q19842286",
+      "name": "Semmering",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Austrian ski resort"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q19842286",
+      "coordinates": [
+        47.6435,
+        15.8315
+      ],
+      "paths": [
+        "/rps_country/AT"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q200578",
+      "name": "Yokosuka",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Kanagawa Prefecture, Japan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q200578",
+      "coordinates": [
+        35.2813,
+        139.6721
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2018359",
+      "name": "Old Fort Harrod State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Park in the U.S. state of Kentucky"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2018359",
+      "coordinates": [
+        37.7619,
+        -84.8489
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2033282",
+      "name": "National Museum of Slovenia",
+      "countries": [
+        {
+          "code": "SI",
+          "name": "Slovenia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Slovenian museum",
+        "openedYear": 1831
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2033282",
+      "coordinates": [
+        46.0522,
+        14.4994
+      ],
+      "paths": [
+        "/rps_country_interest/SI/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2043770",
+      "name": "Þjófafoss",
+      "countries": [
+        {
+          "code": "IS",
+          "name": "Iceland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall on the river Þjórsá in Iceland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2043770",
+      "coordinates": [
+        64.0569,
+        -19.8669
+      ],
+      "paths": [
+        "/rps_country/IS"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q2073524",
+      "name": "Belarusian Great Patriotic War Museum",
+      "countries": [
+        {
+          "code": "BY",
+          "name": "Belarus"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "war museum in Minsk, Belarus",
+        "openedYear": 1944
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2073524",
+      "coordinates": [
+        53.9163,
+        27.5379
+      ],
+      "paths": [
+        "/rps_country_interest/BY/landmarks",
+        "/rps_country/BY"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q210559",
+      "name": "Oslo Airport",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Oslo, Norway",
+        "openedYear": 1998,
+        "namedAfter": "Oslo, Gardermoen",
+        "managedBy": "Avinor"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q210559",
+      "coordinates": [
+        60.2028,
+        11.0839
+      ],
+      "paths": [
+        "/rps_country_interest/NO/airports",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q211734",
+      "name": "Athens International Airport \"Eleftherios Venizelos\"",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Athens, Greece",
+        "openedYear": 2001,
+        "namedAfter": "Eleftherios Venizelos, Athens"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q211734",
+      "coordinates": [
+        37.9364,
+        23.9444
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/GR/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q213717",
+      "name": "O'Hare International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Chicago, Illinois, United States",
+        "openedYear": 1944,
+        "namedAfter": "Edward O'Hare, Chicago"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q213717",
+      "coordinates": [
+        41.9786,
+        -87.9047
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/airports"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

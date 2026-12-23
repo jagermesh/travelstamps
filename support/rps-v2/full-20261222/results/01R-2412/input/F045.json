@@ -1,0 +1,318 @@
+{
+  "packet": "F045",
+  "places": [
+    {
+      "id": "wd:Q3462692",
+      "name": "Pla d'Adet",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ski resort in France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3462692",
+      "coordinates": [
+        42.8125,
+        0.2944
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q391162",
+      "name": "Walibi Holland",
+      "countries": [
+        {
+          "code": "NL",
+          "name": "Kingdom of the Netherlands"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Dutch amusement park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q391162",
+      "coordinates": [
+        52.44,
+        5.7625
+      ],
+      "paths": [
+        "/rps_country_interest/NL/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5038784",
+      "name": "Cardrona Alpine Resort",
+      "countries": [
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ski resort in New Zealand"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5038784",
+      "coordinates": [
+        -44.8739,
+        168.95
+      ],
+      "paths": [
+        "/rps_country_interest/NZ/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q5363986",
+      "name": "Elk City State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Kansas, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5363986",
+      "coordinates": [
+        37.2556,
+        -95.7711
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q663673",
+      "name": "Château de Vincennes",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "filmLocations",
+        "historicSites"
+      ],
+      "films": [
+        "Dangerous Liaisons"
+      ],
+      "facts": {
+        "shortDescription": "castle",
+        "namedAfter": "Vincennes"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q663673",
+      "coordinates": [
+        48.8428,
+        2.4358
+      ],
+      "paths": [
+        "/rps_country/FR",
+        "/rps_country_interest/FR/historicSites",
+        "/rps",
+        "/rps_interest/historicSites"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q68103",
+      "name": "Interlaken",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "resort town in the Swiss canton of Bern"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q68103",
+      "coordinates": [
+        46.6872,
+        7.8649
+      ],
+      "paths": [
+        "/rps_country_interest/CH/regionalCities",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6914568",
+      "name": "Mortenson Lake National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Wyoming, United States",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6914568",
+      "coordinates": [
+        41.2203,
+        -105.859
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q7653098",
+      "name": "Swallow Falls State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Maryland, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7653098",
+      "coordinates": [
+        39.4967,
+        -79.4253
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q776956",
+      "name": "Lake Pamvotida",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Epirus, Greece"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q776956",
+      "coordinates": [
+        39.6625,
+        20.885
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7960331",
+      "name": "Wairere Falls",
+      "countries": [
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Waikato, New Zealand",
+        "heightMeters": 153
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7960331",
+      "coordinates": [
+        -37.734,
+        175.88
+      ],
+      "paths": [
+        "/rps_country_interest/NZ/landmarks",
+        "/rps_country/NZ",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

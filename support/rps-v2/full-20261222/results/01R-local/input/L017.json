@@ -1,0 +1,538 @@
+{
+  "packet": "L017",
+  "places": [
+    {
+      "id": "wd:Q5786",
+      "name": "Arch of Constantine",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        41.8898,
+        12.4906
+      ],
+      "facts": {
+        "shortDescription": "triumphal arch in Rome",
+        "openedYear": 315,
+        "namedAfter": "Constantine the Great"
+      },
+      "paths": [
+        "/rps_country/IT",
+        "/rps",
+        "/rps_country_interest/IT/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q57900",
+      "name": "U.S. Bank Tower",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "coordinates": [
+        34.051,
+        -118.2544
+      ],
+      "facts": {
+        "shortDescription": "skyscraper in Los Angeles, United States",
+        "inceptionYear": 1989,
+        "areaSquareKm": 0.121,
+        "heightMeters": 310,
+        "architect": "PCF Architects",
+        "architecturalStyle": "postmodern architecture",
+        "floors": 73
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps",
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q623163",
+      "name": "Aquarium of Genoa",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        44.4102,
+        8.9265
+      ],
+      "facts": {
+        "shortDescription": "aquarium in Genoa, Italy",
+        "inceptionYear": 1992,
+        "openedYear": 1992
+      },
+      "paths": [
+        "/rps_country_interest/IT/landmarks",
+        "/rps_country/IT"
+      ]
+    },
+    {
+      "id": "wd:Q6429226",
+      "name": "Kongou Falls",
+      "countries": [
+        "GA"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        0.2907,
+        12.5891
+      ],
+      "facts": {
+        "shortDescription": "waterfall on the Ivindo River in Gabon"
+      },
+      "paths": [
+        "/rps_country_interest/GA/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q746452",
+      "name": "Sydney Harbour National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -33.8131,
+        151.2917
+      ],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "inceptionYear": 1975,
+        "areaSquareKm": 3.89,
+        "elevationMeters": 66.0,
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/AU/nationalParks",
+        "/rps",
+        "/rps_country/AU"
+      ]
+    },
+    {
+      "id": "wd:Q751318",
+      "name": "Porta Maggiore",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "gate",
+      "coordinates": [
+        41.8915,
+        12.5152
+      ],
+      "facts": {
+        "shortDescription": "building in Esquilino, Italy"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/IT",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/IT/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q753791",
+      "name": "Temple of Vesta",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "coordinates": [
+        41.8917,
+        12.4862
+      ],
+      "facts": {
+        "shortDescription": "ancient religious monument in Rome, Italy",
+        "namedAfter": "Vesta",
+        "architecturalStyle": "ancient Greek architecture"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/IT"
+      ]
+    },
+    {
+      "id": "wd:Q7784788",
+      "name": "Yavuz Sultan Selim Bridge",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        41.2031,
+        29.1117
+      ],
+      "facts": {
+        "shortDescription": "bridge in İstanbul, Turkey",
+        "inceptionYear": 2016,
+        "openedYear": 2016,
+        "namedAfter": "Selim I",
+        "heightMeters": 322,
+        "architect": "Michel Virlogeux",
+        "lengthMeters": 2164
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/TR"
+      ]
+    },
+    {
+      "id": "wd:Q8703",
+      "name": "London Gatwick Airport",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        51.1472,
+        -0.1903
+      ],
+      "facts": {
+        "shortDescription": "international airport in West Sussex, England",
+        "elevationMeters": 62.0,
+        "openedYear": 1958,
+        "managedBy": "Heathrow Airport Holdings",
+        "namedAfter": "London, Gatwick Manor"
+      },
+      "paths": [
+        "/rps_country_interest/GB/airports"
+      ]
+    },
+    {
+      "id": "wd:Q911953",
+      "name": "Camino Real de Tierra Adentro",
+      "countries": [
+        "MX",
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "cultural_landscape",
+      "coordinates": [
+        22.6081,
+        -102.3792
+      ],
+      "facts": {
+        "shortDescription": "northernmost of Mexico City‘s four \"royal roads\"",
+        "inceptionYear": 1500,
+        "areaSquareKm": 31.0,
+        "unescoYear": 2010
+      },
+      "paths": [
+        "/rps_country_interest/MX/landmarks",
+        "/rps_country/MX",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1034248",
+      "name": "Cape Melville National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -14.2764,
+        144.516
+      ],
+      "facts": {
+        "shortDescription": "national park of Australia",
+        "inceptionYear": 1973,
+        "areaSquareKm": 1.714,
+        "elevationMeters": 39.0,
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/AU/nationalParks",
+        "/rps_country/AU",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q11299",
+      "name": "Manhattan",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        40.7283,
+        -73.9942
+      ],
+      "facts": {
+        "shortDescription": "borough of New York City, New York, United States",
+        "inceptionYear": 1624,
+        "areaSquareKm": 87.0,
+        "elevationMeters": 85.0
+      },
+      "paths": [
+        "/rps_country_interest/US/regionalCities",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q11550847",
+      "name": "Eshima Ohashi Bridge",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        35.5192,
+        133.2
+      ],
+      "facts": {
+        "shortDescription": "Japanese rigid-frame bridge",
+        "openedYear": 2004
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/JP"
+      ]
+    },
+    {
+      "id": "wd:Q127530",
+      "name": "Miami International Airport",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        25.7933,
+        -80.2906
+      ],
+      "facts": {
+        "shortDescription": "the primary airport serving the South Florida, United States area",
+        "elevationMeters": 2.4,
+        "openedYear": 1928,
+        "namedAfter": "Miami"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/airports"
+      ]
+    },
+    {
+      "id": "wd:Q1461076",
+      "name": "Louis Armstrong New Orleans International Airport",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        29.9933,
+        -90.2581
+      ],
+      "facts": {
+        "shortDescription": "airport near New Orleans, LA, USA",
+        "elevationMeters": 1.2,
+        "openedYear": 1944,
+        "managedBy": "New Orleans",
+        "namedAfter": "Louis Armstrong, New Orleans"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q147875",
+      "name": "Tsar Bell",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        55.7508,
+        37.6183
+      ],
+      "facts": {
+        "shortDescription": "Bell on display in Moscow Kremlin",
+        "inceptionYear": 1733,
+        "heightMeters": 6.2
+      },
+      "paths": [
+        "/rps_country/RU",
+        "/rps",
+        "/rps_country_interest/RU/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q15278408",
+      "name": "Gebel Barkal and the Sites of the Napatan Region",
+      "countries": [
+        "SD"
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        18.5333,
+        31.8167
+      ],
+      "facts": {
+        "areaSquareKm": 1.825,
+        "unescoYear": 2003
+      },
+      "paths": [
+        "/rps_interest/historicSites",
+        "/rps",
+        "/rps_interest/unesco"
+      ]
+    },
+    {
+      "id": "wd:Q1544549",
+      "name": "Green Island National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -16.7597,
+        145.9744
+      ],
+      "facts": {
+        "shortDescription": "national park in Australia",
+        "inceptionYear": 1937,
+        "areaSquareKm": 793.0,
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/AU/nationalParks",
+        "/rps_interest/nationalParks",
+        "/rps_country/AU"
+      ]
+    },
+    {
+      "id": "wd:Q16258",
+      "name": "Maldonado",
+      "countries": [
+        "UY"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -34.9087,
+        -54.9583
+      ],
+      "facts": {
+        "shortDescription": "city in Uruguay",
+        "inceptionYear": 1755,
+        "areaSquareKm": 59.8,
+        "elevationMeters": 24.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps",
+        "/rps_country/UY"
+      ]
+    },
+    {
+      "id": "wd:Q1648266",
+      "name": "Nanda Devi National Park",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        30.4186,
+        79.8497
+      ],
+      "facts": {
+        "shortDescription": "national park in India",
+        "inceptionYear": 1982,
+        "areaSquareKm": 624.6,
+        "unescoYear": 1988
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/IN"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "packet": "F022",
+  "places": [
+    {
+      "id": "wd:Q5034944",
+      "name": "Cape Meares National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "wildlife refuge in Oregon, United States",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5034944",
+      "coordinates": [
+        45.4873,
+        -123.964
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q5074869",
+      "name": "Charles A. Lindbergh State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Morrison County, Minnesota, United States",
+        "namedAfter": "Charles August Lindbergh"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5074869",
+      "coordinates": [
+        45.9589,
+        -94.3953
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q56759",
+      "name": "Olongapo",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "highly urbanized city in Central Luzon, Philippines"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q56759",
+      "coordinates": [
+        14.8333,
+        120.2833
+      ],
+      "paths": [
+        "/rps_country_interest/PH/regionalCities"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q7590832",
+      "name": "St. Nicholas Fortress",
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "fortress near the town of Šibenik, Croatia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7590832",
+      "coordinates": [
+        43.7216,
+        15.8545
+      ],
+      "paths": [
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "group",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q940746",
+      "name": "Villa Savoye",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "building by Le Corbusier in Poissy (built 1928-31)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q940746",
+      "coordinates": [
+        48.9244,
+        2.0283
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q954262",
+      "name": "Tour Pey-Berland",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Belltower of the Bordeaux cathedral",
+        "heightMeters": 66.0,
+        "unescoYear": 1998,
+        "architecturalStyle": "Gothic architecture",
+        "namedAfter": "Pey Berland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q954262",
+      "coordinates": [
+        44.8376,
+        -0.5766
+      ],
+      "paths": [
+        "/rps_country_interest/FR/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q1048147",
+      "name": "Kampong Chhnang",
+      "countries": [
+        {
+          "code": "KH",
+          "name": "Cambodia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Cambodia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1048147",
+      "coordinates": [
+        12.25,
+        104.6667
+      ],
+      "paths": [
+        "/rps_country_interest/KH/regionalCities",
+        "/rps_country/KH",
+        "/rps_interest/regionalCities",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q193439",
+      "name": "Dubai International Airport",
+      "countries": [
+        {
+          "code": "AE",
+          "name": "United Arab Emirates"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in Dubai, United Arab Emirates",
+        "openedYear": 1960,
+        "namedAfter": "Dubai",
+        "managedBy": "Dubai Airports Company"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q193439",
+      "coordinates": [
+        25.2528,
+        55.3644
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/AE"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q369075",
+      "name": "Column of Phocas",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Roman monumental column in the Roman Forum of Rome, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q369075",
+      "coordinates": [
+        41.8925,
+        12.4847
+      ],
+      "paths": [
+        "/rps_country/IT",
+        "/rps_country_interest/IT/landmarks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q447047",
+      "name": "Altyn-Emel National Park",
+      "countries": [
+        {
+          "code": "KZ",
+          "name": "Kazakhstan"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q447047",
+      "coordinates": [
+        44.0,
+        78.8
+      ],
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

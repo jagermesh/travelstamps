@@ -1,0 +1,318 @@
+{
+  "packet": "F035",
+  "places": [
+    {
+      "id": "wd:Q2086076",
+      "name": "Al Fateh Grand Mosque",
+      "countries": [
+        {
+          "code": "BH",
+          "name": "Bahrain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mosque",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mosque in Bahrain (Juffair)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2086076",
+      "coordinates": [
+        26.2189,
+        50.5981
+      ],
+      "paths": [
+        "/rps_country/BH",
+        "/rps_country_interest/BH/historicSites"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2487646",
+      "name": "Dostoevsky Museum",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum dedicated to Fyodor Dostoevsky",
+        "openedYear": 1971
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2487646",
+      "coordinates": [
+        59.9272,
+        30.3508
+      ],
+      "paths": [
+        "/rps_country_interest/RU/landmarks",
+        "/rps_interest/landmarks",
+        "/rps_interest/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q25583809",
+      "name": "Parc Naturel Mëllerdall / Naturpark Mëllerdall",
+      "countries": [
+        {
+          "code": "LU",
+          "name": "Luxembourg"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Luxembourg (PN MD)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q25583809",
+      "coordinates": [
+        49.7856,
+        6.3249
+      ],
+      "paths": [
+        "/rps_country/LU",
+        "/rps_country_interest/LU/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2720654",
+      "name": "Kings Dominion",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "amusement park in Doswell, Virginia, United States of America",
+        "managedBy": "Six Flags"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2720654",
+      "coordinates": [
+        37.84,
+        -77.4433
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q29272",
+      "name": "Ryugyong Hotel",
+      "countries": [
+        {
+          "code": "KP",
+          "name": "North Korea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "unfinished pyramid-shaped skyscraper in North Korea",
+        "heightMeters": 335,
+        "architect": "Baikdoosan Architects & Engineers",
+        "architecturalStyle": "neo-futurism"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q29272",
+      "coordinates": [
+        39.0367,
+        125.7308
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q305169",
+      "name": "Los Katíos National Park",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Colombia",
+        "unescoYear": 1994
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q305169",
+      "coordinates": [
+        7.8,
+        -77.15
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/nationalParks",
+        "/rps_country/CO"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q32190",
+      "name": "Beijing Capital International Airport",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "main airport serving Beijing, China",
+        "openedYear": 1958,
+        "namedAfter": "Beijing",
+        "managedBy": "Civil Aviation Administration of China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q32190",
+      "coordinates": [
+        40.08,
+        116.5844
+      ],
+      "paths": [
+        "/rps_country_interest/CN/airports",
+        "/rps_interest/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3364093",
+      "name": "Sand Hollow State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Washington County, Utah, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364093",
+      "coordinates": [
+        37.1156,
+        -113.376
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q42800",
+      "name": "Belo Horizonte",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality of Minas Gerais state, Brazil"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q42800",
+      "coordinates": [
+        -19.9281,
+        -43.9419
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/BR/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7208054",
+      "name": "Point Isabel Regional Shoreline",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "multi-use park",
+        "managedBy": "East Bay Regional Park District"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7208054",
+      "coordinates": [
+        37.899,
+        -122.3243
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US"
+      ],
+      "checks": []
+    }
+  ]
+}

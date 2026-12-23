@@ -1,0 +1,329 @@
+{
+  "packet": "F026",
+  "places": [
+    {
+      "id": "wd:Q28375893",
+      "name": "Thridrangaviti Lighthouse",
+      "countries": [
+        {
+          "code": "IS",
+          "name": "Iceland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "groups": [
+        "landmarks",
+        "lighthouses"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lighthouse in Iceland",
+        "heightMeters": 4.0,
+        "architect": "Axel Sveinsson"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q28375893",
+      "coordinates": [
+        63.4888,
+        -20.5132
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IS"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q3045228",
+      "name": "Coatepeque Caldera",
+      "countries": [
+        {
+          "code": "SV",
+          "name": "El Salvador"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in El Salvador"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3045228",
+      "coordinates": [
+        13.87,
+        -89.55
+      ],
+      "paths": [
+        "/rps_country_interest/SV/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3364115",
+      "name": "Mount Washington State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Coös County, New Hampshire"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364115",
+      "coordinates": [
+        44.2694,
+        -71.3017
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3384238",
+      "name": "Roques de Anaga",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3384238",
+      "coordinates": [
+        28.598,
+        -16.159
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/ES",
+        "/rps_country_interest/ES/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q5584089",
+      "name": "Goose Lake State Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state recreation area in Oregon, USA",
+        "namedAfter": "Goose Lake",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5584089",
+      "coordinates": [
+        41.9943,
+        -120.323
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q860559",
+      "name": "Aeropuerto Internacional Benito Juárez",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "commercial airport that serves Mexico City, capital of Mexico",
+        "openedYear": 1952,
+        "namedAfter": "Mexico City",
+        "managedBy": "Aeropuertos y Servicios Auxiliares"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q860559",
+      "coordinates": [
+        19.4361,
+        -99.0719
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/MX"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1379640",
+      "name": "Hranice Abyss",
+      "countries": [
+        {
+          "code": "CZ",
+          "name": "Czech Republic"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "abyss in the Czech Republic"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1379640",
+      "coordinates": [
+        49.532,
+        17.7508
+      ],
+      "paths": [
+        "/rps_country/CZ",
+        "/rps",
+        "/rps_country_interest/CZ/landmarks"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1467",
+      "name": "Cebu City",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city of the Philippines and capital of the province of Cebu"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1467",
+      "coordinates": [
+        10.293,
+        123.902
+      ],
+      "paths": [
+        "/rps_country_interest/PH/regionalCities",
+        "/rps_country/PH",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1807521",
+      "name": "Royal Botanic Garden Edinburgh",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Botanical garden in Edinburgh, Scotland, UK"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1807521",
+      "coordinates": [
+        55.9651,
+        -3.2085
+      ],
+      "paths": [
+        "/rps_country_interest/GB/landmarks",
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country/GB"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q187893",
+      "name": "San Pedro de Atacama",
+      "countries": [
+        {
+          "code": "CL",
+          "name": "Chile"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Chile"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q187893",
+      "coordinates": [
+        -22.9108,
+        -68.2001
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CL",
+        "/rps_country_interest/CL/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

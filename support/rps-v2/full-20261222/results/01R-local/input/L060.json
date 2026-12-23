@@ -1,0 +1,493 @@
+{
+  "packet": "L060",
+  "places": [
+    {
+      "id": "wd:Q321224",
+      "name": "Vancouver International Airport",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        49.1947,
+        -123.184
+      ],
+      "facts": {
+        "shortDescription": "airport located in British Columbia, Canada",
+        "elevationMeters": 4.3,
+        "openedYear": 1929,
+        "namedAfter": "Vancouver"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3363750",
+      "name": "Bois-de-Saraguay Nature Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "coordinates": [
+        45.5153,
+        -73.7406
+      ],
+      "facts": {
+        "shortDescription": "regional forest in Montreal"
+      },
+      "paths": [
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q3364018",
+      "name": "Bear Head Lake State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        47.7953,
+        -92.07
+      ],
+      "facts": {
+        "shortDescription": "state park of Minnesota, United States",
+        "inceptionYear": 1961,
+        "areaSquareKm": 18.3
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q3410394",
+      "name": "Pu'uka'oku Falls",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        21.1595,
+        -156.851
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Molokai, Hawaii, United States",
+        "heightMeters": 840
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q3457459",
+      "name": "Qomolangma National Nature Preserve",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        28.1811,
+        86.8031
+      ],
+      "facts": {
+        "shortDescription": "protected natural area in Tibet, China",
+        "inceptionYear": 1989,
+        "areaSquareKm": 3.381,
+        "namedAfter": "Mount Everest",
+        "highestPoint": "Mount Everest"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3549",
+      "name": "Šibenik",
+      "countries": [
+        "HR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        43.7339,
+        15.8956
+      ],
+      "facts": {
+        "shortDescription": "city and settlement in Šibenik-Knin County, Croatia",
+        "inceptionYear": 860,
+        "areaSquareKm": 399.5,
+        "elevationMeters": 0.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q35493",
+      "name": "Almaty",
+      "countries": [
+        "KZ"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        43.24,
+        76.915
+      ],
+      "facts": {
+        "shortDescription": "largest city of Kazakhstan",
+        "inceptionYear": 1854,
+        "areaSquareKm": 682.0,
+        "elevationMeters": 893.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3561",
+      "name": "Algiers",
+      "countries": [
+        "DZ"
+      ],
+      "groups": [
+        "capitals",
+        "cities"
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "coordinates": [
+        36.7764,
+        3.0586
+      ],
+      "facts": {
+        "shortDescription": "capital city of Algeria",
+        "inceptionYear": 944,
+        "areaSquareKm": 363.0,
+        "elevationMeters": 0.0
+      },
+      "paths": [
+        "/rps_interest/capitals"
+      ]
+    },
+    {
+      "id": "wd:Q35778579",
+      "name": "Okanogan–Wenatchee National Forest",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "coordinates": [
+        48.5517,
+        -120.385
+      ],
+      "facts": {
+        "shortDescription": "national forest in Washington state, United States of America"
+      },
+      "paths": [
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q363166",
+      "name": "Ganzhou",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        25.8292,
+        114.9336
+      ],
+      "facts": {
+        "shortDescription": "prefecture-level city in Jiangxi, China",
+        "areaSquareKm": 39363.0,
+        "elevationMeters": 107.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q37272",
+      "name": "Nairn Falls Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        50.2937,
+        -122.819
+      ],
+      "facts": {
+        "shortDescription": "Canadian park",
+        "inceptionYear": 1966,
+        "areaSquareKm": 1.7
+      },
+      "paths": [
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q37683",
+      "name": "Maletsunyane Falls",
+      "countries": [
+        "LS"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -29.8686,
+        28.0517
+      ],
+      "facts": {
+        "shortDescription": "waterfall on the Maletsunyane River in Lesotho",
+        "heightMeters": 192
+      },
+      "paths": [
+        "/rps_country_interest/LS/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q37801",
+      "name": "Bălți",
+      "countries": [
+        "MD"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        47.7617,
+        27.9289
+      ],
+      "facts": {
+        "shortDescription": "city in Moldova",
+        "areaSquareKm": 41.4,
+        "elevationMeters": 102.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q3861073",
+      "name": "Tianmen Mountain",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        29.0528,
+        110.483
+      ],
+      "facts": {
+        "shortDescription": "mountain in People's Republic of China",
+        "elevationMeters": 1519.0
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_interest/mountains"
+      ]
+    },
+    {
+      "id": "wd:Q3895744",
+      "name": "Alto Garda Bresciano Regional Park",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "coordinates": [
+        45.7118,
+        10.6624
+      ],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP0193)",
+        "inceptionYear": 1989,
+        "areaSquareKm": 382.7
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q390474",
+      "name": "Los Alcornocales Natural Park",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        36.3484,
+        -5.604
+      ],
+      "facts": {
+        "shortDescription": "protected area in Andalusia, Spain",
+        "inceptionYear": 1989,
+        "areaSquareKm": 167.8
+      },
+      "paths": [
+        "/rps_country_interest/ES/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q391626",
+      "name": "Šilutė",
+      "countries": [
+        "LT"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        55.35,
+        21.4833
+      ],
+      "facts": {
+        "shortDescription": "city in Lithuania",
+        "elevationMeters": 9.0
+      },
+      "paths": [
+        "/rps_country_interest/LT/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q44016",
+      "name": "Markham",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        43.8833,
+        -79.25
+      ],
+      "facts": {
+        "shortDescription": "city in the Greater Toronto Area, Ontario, Canada",
+        "inceptionYear": 1794,
+        "areaSquareKm": 212.6,
+        "elevationMeters": 200.0,
+        "namedAfter": "John Markham"
+      },
+      "paths": [
+        "/rps_country_interest/CA/regionalCities",
+        "/rps_country/CA"
+      ]
+    },
+    {
+      "id": "wd:Q443909",
+      "name": "Alton Towers",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        52.9906,
+        -1.8925
+      ],
+      "facts": {
+        "shortDescription": "major theme park in central England",
+        "openedYear": 1963
+      },
+      "paths": [
+        "/rps_country_interest/GB/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q4734199",
+      "name": "Aloha State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        45.5194,
+        -84.4647
+      ],
+      "facts": {
+        "shortDescription": "state park in Michigan, USA",
+        "inceptionYear": 1923
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    }
+  ]
+}

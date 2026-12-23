@@ -1,0 +1,310 @@
+{
+  "packet": "F190",
+  "places": [
+    {
+      "id": "wd:Q1432585",
+      "name": "Kazansky railway station",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "railway station in Moscow, Russia",
+        "openedYear": 1864,
+        "architect": "Alexey Shchusev",
+        "architecturalStyle": "Art Nouveau architecture",
+        "namedAfter": "Kazan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1432585",
+      "coordinates": [
+        55.7736,
+        37.6557
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1439433",
+      "name": "Joggins Fossil Cliffs",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "site",
+        "unescoYear": 2008
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1439433",
+      "coordinates": [
+        45.7519,
+        -64.4181
+      ],
+      "paths": [
+        "/rps_country_interest/CA/natureReserves"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q14465",
+      "name": "Lake Hallwil",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Switzerland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14465",
+      "coordinates": [
+        47.2842,
+        8.2161
+      ],
+      "paths": [
+        "/rps_country/CH",
+        "/rps_country_interest/CH/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1461848",
+      "name": "Château de Ferrières",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Ninth Gate"
+      ],
+      "facts": {
+        "shortDescription": "château in Seine-et-Marne, France",
+        "architect": "Joseph Paxton",
+        "architecturalStyle": "Renaissance Revival architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1461848",
+      "coordinates": [
+        48.8197,
+        2.7119
+      ],
+      "paths": [
+        "/rps_country/FR"
+      ],
+      "checks": [
+        "access",
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q1463552",
+      "name": "Kubenskoe",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Vologda Oblast, Russia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1463552",
+      "coordinates": [
+        59.6403,
+        39.4469
+      ],
+      "paths": [
+        "/rps_country_interest/RU/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1466711",
+      "name": "Somiedo Natural Park",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "UNESCO Biosphere Reserve"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1466711",
+      "coordinates": [
+        43.07,
+        -6.22
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q14684302",
+      "name": "Bear Creek Regional Park and Nature Center",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park in Colorado Springs, Colorado"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14684302",
+      "coordinates": [
+        38.821,
+        -104.862
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1468683",
+      "name": "Pilot Mountain State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in North Carolina"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1468683",
+      "coordinates": [
+        36.3428,
+        -80.4827
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1469728",
+      "name": "Lake  Valencia",
+      "countries": [
+        {
+          "code": "VE",
+          "name": "Venezuela"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "endorheic basin"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1469728",
+      "coordinates": [
+        10.1833,
+        -67.7333
+      ],
+      "paths": [
+        "/rps_country/VE"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q14705277",
+      "name": "Spring Mountains National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "recreation area in Nevada, United States",
+        "namedAfter": "Spring Mountains"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14705277",
+      "coordinates": [
+        36.2717,
+        -115.6944
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": []
+    }
+  ]
+}

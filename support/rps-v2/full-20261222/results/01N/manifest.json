@@ -1,0 +1,86 @@
+{
+  "stage": "01N",
+  "created": "2026-12-23T03:12:30.128140+00:00",
+  "method_sha256": "68bde58b67ed2952702ce120a3fb86edd57780d48db02387a07b6b6bebd6367c",
+  "inputs_sha256": "26467ace4650fa5ba2add3f59423cf938bccca4d2808b3cc3b8f8f84b3c81267",
+  "audit_sha256": "6548c43418cf1ff3c88a2b50e22b9558bdfd30b591707328ce4c372776efd316",
+  "validation_sha256": {
+    "gpt": "1a8390c874e48457051692cbfac35c2982fb766039103b670687f6cbbc703624",
+    "claude": "a5adc1e1ca151302340a59e67a1d61b68aecf7c84c313e5d46f057c7e3c36213"
+  },
+  "axes": {
+    "rps": {
+      "raw_only": 12892,
+      "adjusted_only": 369,
+      "weak": 8075,
+      "neither": 661,
+      "both": 614
+    },
+    "rps_country": {
+      "raw_only": 10597,
+      "weak": 8094,
+      "both": 516,
+      "neither": 3261,
+      "adjusted_only": 436
+    },
+    "rps_interest": {
+      "raw_only": 15696,
+      "neither": 1300,
+      "weak": 9052,
+      "adjusted_only": 388,
+      "both": 610
+    },
+    "rps_country_interest": {
+      "raw_only": 14193,
+      "weak": 9248,
+      "both": 778,
+      "neither": 2725,
+      "adjusted_only": 601
+    }
+  },
+  "total": {
+    "raw_only": 53378,
+    "adjusted_only": 1794,
+    "weak": 34469,
+    "neither": 7947,
+    "both": 2518
+  },
+  "places": {
+    "raw": 14296,
+    "paired": 14758,
+    "issue": 9897,
+    "gap": 2524,
+    "sparse_low": 460,
+    "weak": 8757,
+    "bothweak": 4313
+  },
+  "unique_by_primary": {
+    "gap": 2524,
+    "weak": 8627,
+    "issue": 3008,
+    "sparse_low": 250,
+    "audit": 485
+  },
+  "issues_by_place": {
+    "access": 3803,
+    "series": 648,
+    "geography": 1098,
+    "group": 2036,
+    "evidence": 3797,
+    "identity": 605
+  },
+  "rules": {
+    "threshold": 1.5,
+    "confidence_min": 2,
+    "sparse_low": "check_facts and both reliable scores <4 in same context",
+    "audit": "First ceil(n/10) per group of remaining check_facts IDs ordered by SHA256(seed + '-01N-' + group + '-' + id), union by ID"
+  },
+  "files": {
+    "gaps.csv": "01a8c2485d1549ea8aad465147b4b26deaf4ca1184b00b9e005052a785cd2c8c",
+    "scores.csv": "e9a90f8b58f72d2498c69df69e3a8f0aada17903445322c72ca7372fedd8e704",
+    "review.csv": "631154d905114c629aeb4f6000a31a2922e059f69ffa3da9155f52807adb5615",
+    "issues.csv": "d1833aee3cb20f4dd75a199f18ec0dba69f3ec31a10897c3be2f6923970173f4",
+    "disputed-places.csv": "c62ecbce9a8f34fd7095092c5c7beefba6f6dc4557d288d8c5932aeede232efb",
+    "distributions.json": "38becf27e67386aa2ea47ecd47b5ed8ce49dc4737ae1deb9be7a7a9741ad9942"
+  }
+}

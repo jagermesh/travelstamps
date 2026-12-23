@@ -1,0 +1,307 @@
+{
+  "packet": "F057",
+  "places": [
+    {
+      "id": "wd:Q6398024",
+      "name": "Key Cave National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Wildlife Refuge",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6398024",
+      "coordinates": [
+        34.752,
+        -87.7825
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q6612760",
+      "name": "Mariana Trench Marine National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "US national monument in the Mariana Archipelago"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6612760",
+      "coordinates": [
+        15.175,
+        147.505
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/natureReserves",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q707850",
+      "name": "Jewish Museum in Prague",
+      "countries": [
+        {
+          "code": "CZ",
+          "name": "Czech Republic"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Czechia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q707850",
+      "coordinates": [
+        50.0903,
+        14.4211
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CZ/landmarks",
+        "/rps_interest/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q726993",
+      "name": "Cotabato City",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city of the Philippines"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q726993",
+      "coordinates": [
+        7.2167,
+        124.25
+      ],
+      "paths": [
+        "/rps_country_interest/PH/regionalCities"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q7493888",
+      "name": "Shelly Beach",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Manly, New South Wales, Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7493888",
+      "coordinates": [
+        -33.8005,
+        151.298
+      ],
+      "paths": [
+        "/rps_country_interest/AU/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7538120",
+      "name": "Skyway Fishing Pier State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Florida State Park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7538120",
+      "coordinates": [
+        27.6781,
+        -82.6781
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7753203",
+      "name": "The National Museum of Play",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national museum dedicated to toys and play located in Rochester, New York, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7753203",
+      "coordinates": [
+        43.1525,
+        -77.6017
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q821557",
+      "name": "Nice Côte d'Azur Airport",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Côte d'Azur, France",
+        "openedYear": 1944,
+        "namedAfter": "Nice, French Riviera"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q821557",
+      "coordinates": [
+        43.6653,
+        7.215
+      ],
+      "paths": [
+        "/rps_country_interest/FR/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q854130",
+      "name": "Cape Town International Airport",
+      "countries": [
+        {
+          "code": "ZA",
+          "name": "South Africa"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Cape Town, South Africa",
+        "openedYear": 1954,
+        "managedBy": "Airports Company South Africa"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q854130",
+      "coordinates": [
+        -33.9694,
+        18.5972
+      ],
+      "paths": [
+        "/rps_country/ZA",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q880046",
+      "name": "Saltos del Monday",
+      "countries": [
+        {
+          "code": "PY",
+          "name": "Paraguay"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q880046",
+      "coordinates": [
+        -25.5619,
+        -54.6314
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/PY/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

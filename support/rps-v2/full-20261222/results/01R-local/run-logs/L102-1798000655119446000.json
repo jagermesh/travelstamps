@@ -1,0 +1,249 @@
+{
+  "packet": "L102",
+  "places": [
+    {
+      "id": "wd:Q1072834",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип парка и страна согласованы. Площадь позволяет сравнивать масштаб региональных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q109123298",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.unescoYear"],
+          "reason": "Указан год признания ЮНЕСКО, но отсутствуют характеристики промышленного наследия, существенные для самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1113311",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Административное значение, площадь и высота города известны, но отсутствуют конкретные характеристики его достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1122925",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Тип провинциального парка согласован с интересом, но отсутствуют сведения о площади, ландшафтах или природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q112581488",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Известны масштаб, возраст и управление парком, но отсутствуют характеристики природных объектов, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q112581932",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Площадь, дата основания и управление описывают парк, но отсутствуют сведения о его конкретных природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1136822",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AZ/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Страна и музейный тип согласованы с категорией. Архитектор и год открытия дают конкретные основания для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1139153",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NO/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Объект расположен на стыке трёх стран. Отсутствуют характеристики, относящиеся непосредственно к норвежской стороне."
+        },
+        {
+          "path": "/rps_country_interest/SE/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Объект расположен на стыке трёх стран. Отсутствуют характеристики, относящиеся непосредственно к шведской стороне."
+        },
+        {
+          "path": "/rps_country_interest/FI/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Объект расположен на стыке трёх стран. Отсутствуют характеристики, относящиеся непосредственно к финской стороне."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1139574",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Известны назначение аэропорта, архитектор и год открытия. Отсутствует описание особенностей, значимых для самостоятельной поездки к этому объекту."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1140044",
+      "findings": [
+        {
+          "path": "/rps_country/NO",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Известны тип, площадь и дата основания парка, но отсутствуют конкретные характеристики его природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q114839797",
+      "findings": [
+        {
+          "path": "/rps_country/BE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Указаны масштаб, возраст и управление парком, но отсутствуют сведения о природных особенностях, существенных для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/BE/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип национального парка и страна согласованы. Площадь и дата основания позволяют сравнивать парки соответствующей категории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1204586",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка классифицирует объект как горнолыжный курорт, тогда как факты описывают населённый пункт. Возможна подмена курорта муниципалитетом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12069422",
+      "findings": [
+        {
+          "path": "/rps_interest/skiResorts",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Указаны высота долины и положение относительно Манали, но отсутствуют характеристики горнолыжных склонов или инфраструктуры самой долины."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1207989",
+      "findings": [
+        {
+          "path": "/rps_country/JP",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters", "facts.openedYear"],
+          "reason": "Тип маяка и страна согласованы. Конкретная высота сооружения и год открытия дают основания для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1209241",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Известны площадь, высота и дата основания парка, но отсутствуют характеристики природных объектов, значимые для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип национального парка согласован с интересом. Площадь и высота дают конкретные параметры для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12183776",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.inceptionYear", "facts.managedBy", "facts.namedAfter"],
+          "reason": "Известны тип памятника, дата основания, управление и происхождение названия. Отсутствуют конкретные характеристики самого памятника."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12245",
+      "findings": [
+        {
+          "path": "/rps_country/FK",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters", "facts.namedAfter"],
+          "reason": "Указаны столичная роль, высота и происхождение названия города, но отсутствуют конкретные характеристики его достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1234343",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["name", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Музейный тип согласован с категорией. Литературная тематика названия, посвящение конкретной личности и дата основания дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q124387374",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Тип национального леса согласован с каталогизацией природной территории. Площадь и управляющая организация дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q124957052",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NI/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна и тип города согласованы. Административная роль центра департамента и высота дают конкретные параметры сравнения региональных городов."
+        }
+      ]
+    }
+  ]
+}

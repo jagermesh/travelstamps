@@ -1,0 +1,381 @@
+{
+  "packet": "L024",
+  "places": [
+    {
+      "id": "wd:Q241122",
+      "findings": [
+        {
+          "path": "/rps_country/MD",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна, возраст и площадь города указаны, но отсутствуют сведения о его особенностях как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/MD/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип и страна согласованы, год основания и площадь позволяют сравнивать возраст и масштаб городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q268533",
+      "findings": [
+        {
+          "path": "/rps_country/LT",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и страна согласованы, площадь характеризует масштаб самостоятельного природного объекта."
+        },
+        {
+          "path": "/rps_country_interest/LT/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Категория национального парка подтверждена описанием, площадь и год основания дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2713354",
+      "findings": [
+        {
+          "path": "/rps_country/DO",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка города описывает муниципалитет, поэтому его площадь может характеризовать территорию с другими границами."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Существует риск сравнения административной территории муниципалитета с отдельным городом как целью поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q281465",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Карточка описывает конкретный мемориал, для которого указаны дата создания, архитектор и архитектурный стиль."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Назначение мемориала, авторство и архитектурный стиль дают конкретное основание для сравнения памятников."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2933610",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание подтверждает страну и указывает каланку, но классификация объекта как пляжа требует отдельного основания."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория достопримечательностей допускает природный объект, однако подтип пляжа создаёт риск подмены его характеристик."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Существует риск сравнения каланки как пляжной цели поездки без подтверждения соответствующего подтипа."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, однако описание каланки не устанавливает соответствие объекта указанному подтипу пляжа."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3079103",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип национального леса согласован, площадь и высота дают параметры сравнения природных территорий."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание конкретизирует расположение национального леса, площадь и высота характеризуют природный объект."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Национальный лес описан как территориальный природный объект с конкретными показателями площади и высоты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3083447",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "name", "facts.shortDescription"],
+          "reason": "Административное объединение лесов в 2007 году создаёт риск переноса характеристик объединённого объекта на первоначальный лес."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["name", "facts.shortDescription"],
+          "reason": "Описание фиксирует объединение лесов, поэтому необходимо различать первоначальную территорию и образованный административный объект."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q30990",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание города-призрака требует учитывать риск переноса характеристик функционирующих региональных городов на этот объект."
+        },
+        {
+          "path": "/rps_country_interest/MS/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, однако указанный в описании город-призрак требует особого контекста сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q31454590",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание относится к кальдере, поэтому её площадь нельзя автоматически считать площадью национального парка."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["kind", "subtype", "facts.shortDescription"],
+          "reason": "Карточка относит кальдеру к национальным паркам, создавая риск подмены природного объекта парковой территорией."
+        },
+        {
+          "path": "/rps_country_interest/TR/nationalParks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, но описание кальдеры не устанавливает её соответствие категории национальных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q319654",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Характеристики аэропорта создают риск подмены самостоятельной цели поездки транспортным объектом."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип аэропорта и дата открытия не устанавливают его самостоятельную привлекательность как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364012",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип парка согласован, но отсутствуют сведения о площади, ландшафтах или природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364117",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и год основания парка указаны, но отсутствуют характеристики его природной территории для профильного сравнения."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Год основания характеризует историю парка, но отсутствуют сведения о площади и ландшафтах."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Отсутствуют конкретные природные или иные особенности парка, значимые для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3492947",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Факты характеризуют подводную лодку, тогда как карточка классифицирует объект как место погружения."
+        },
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Историческая характеристика подводной лодки не устанавливает соответствие объекта указанному подтипу места погружения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3672499",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и категория парка согласованы, но отсутствуют сведения о площади или природных особенностях территории."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Островное расположение и год основания указаны, но отсутствуют характеристики ландшафтов самого парка."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Отсутствуют конкретные особенности парка, позволяющие сравнить его с другими самостоятельными целями поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37804",
+      "findings": [
+        {
+          "path": "/rps_country/NO",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна и тип объекта подтверждены, но отсутствуют сведения о масштабе или особенностях водопада."
+        },
+        {
+          "path": "/rps_country_interest/NO/waterfalls",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип и страна согласованы, но отсутствуют высота падения воды и другие сравнительные характеристики водопада."
+        },
+        {
+          "path": "/rps_country_interest/NO/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Описание определяет природную достопримечательность, но не содержит конкретных характеристик её масштаба или формы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3846204",
+      "findings": [
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип мечети и год основания указаны, но историческая значимость, необходимая для соответствующего интереса, не установлена."
+        },
+        {
+          "path": "/rps_country_interest/DZ/historicSites",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна согласована, однако дата основания мечети сама по себе не обосновывает отнесение к историческим достопримечательностям."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q43070",
+      "findings": [
+        {
+          "path": "/rps_country_interest/UA/regionalCities",
+          "status": "conflict",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Поле страны указывает Украину, а структурированное описание относит город к России."
+        },
+        {
+          "path": "/rps_country/UA",
+          "status": "conflict",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна в карточке прямо расходится со страной, указанной в описании города."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип города согласован, площадь и год основания позволяют сравнивать города независимо от страновой принадлежности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q465071",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.namedAfter"],
+          "reason": "Характеристики аэропорта и его наименования создают риск подмены самостоятельной цели поездки транспортным объектом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4820243",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Страна, охраняемый тип территории и управление указаны, но отсутствуют сведения о площади, видах животных или экосистемах."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Назначение территории и управляющая организация указаны, но отсутствуют конкретные характеристики охраняемой природы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4821667",
+      "findings": [
+        {
+          "path": "/rps_country_interest/LT/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Страна и тип регионального парка согласованы, площадь и год основания дают параметры профильного сравнения."
+        },
+        {
+          "path": "/rps_country/LT",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и страна согласованы, указанная площадь характеризует масштаб самостоятельного природного объекта."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "packet": "F009",
+  "places": [
+    {
+      "id": "wd:Q64590253",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://whc.unesco.org/en/list/759/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Нидерландская система оборонительных сооружений протяжённостью около 200 км. Первоначальная регистрация в 1996 году, расширение в 2021 году."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.hollandsewaterlinies.nl/nl/locaties/2147529457/waterliniemuseum-fort-bij-vechten",
+          "publisher": "Hollandse Waterlinies",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В форте Вехтен действует музей водной обороны с интерактивной моделью затопления территории и экскурсиями."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.government.nl/binaries/government/documenten/leaflets/2012/12/19/icons-of-dutch-spatial-planning/icons-of-dutch-spatial-planning.pdf#page=33",
+          "publisher": "Government of the Netherlands",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Старая Голландская водная линия XVII–XVIII веков предшествовала Новой Голландской водной линии."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/NL",
+          "status": "uncertain",
+          "fact": "Посещение форта Вехтен позволяет познакомиться с характерным для Нидерландов применением гидротехники в военной обороне. Сопоставимая альтернатива в стране — Старая Голландская водная линия.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Прямая сверка Q64590253 и принадлежности координат 52.0586, 5.1683 конкретному компоненту."
+        },
+        {
+          "path": "/rps_country_interest/NL/unesco",
+          "status": "verified",
+          "fact": "Объект ЮНЕСКО объединяет оборонительное кольцо Амстердама и Новую Голландскую водную линию. В форте Вехтен доступна музейная интерпретация системы. Другой объект ЮНЕСКО военной истории страны — Нижнегерманский лимес.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/NL/historicSites",
+          "status": "verified",
+          "fact": "Исторический интерес представляют фортификация и инженерные сооружения управляемого затопления. Вехтен предлагает экскурсии и музейный вход. Историческая альтернатива — Старая Голландская водная линия.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Статус ЮНЕСКО относится к распределённой системе обороны. Категория castle слишком узка для объекта в целом.",
+          "refs": ["S1"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "verified",
+          "fact": "Самостоятельный исторический интерес имеет сочетание фортов, шлюзов, дамб и затопляемых территорий. Посещение включает внешние маршруты и вход в отдельные музеефицированные форты.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q753162",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q753162",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, Италия, координаты 45°58′28.4″N, 9°10′10.4″E и регистрация ЮНЕСКО в 2003 году."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1068/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Девять исторических религиозно-архитектурных ансамблей Пьемонта и Ломбардии."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/uploads/nominations/1068rev.pdf#page=1",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Координаты карточки соответствуют компоненту 1068-006 в Оссуччо."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.sacrimonti.org/en/web/guest/sacro-monte-di-ossuccio",
+          "publisher": "Ente di gestione dei Sacri Monti",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Пешеходный паломнический маршрут Оссуччо, посвящённый розарию, и посещение святилища."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Координаты указывают на Оссуччо, один из девяти ансамблей ЮНЕСКО. Конкретная причина визита — подъём вдоль исторических часовен с видом на озеро Комо и посещение святилища. Тип cathedral некорректно передаёт масштаб серийного объекта.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8032604",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q8032604",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует трансграничному серийному объекту деревянного церковного зодчества."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1424/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Шестнадцать деревянных церквей Польши и Украины зарегистрированы в 2013 году."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/1424/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Координаты карточки находятся возле церкви в Брунарах-Выжних, Польша. Украинский компонент в Дрогобыче имеет отдельные координаты."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.karpaty.info/en/uk/lv/dr/drogobych/museums/cerkva/",
+          "publisher": "Karpaty.info",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Для церкви Святого Юра в Дрогобыче опубликованы сведения о музейном входе, экскурсиях, росписях и иконостасе XVII века."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/UA",
+          "status": "uncertain",
+          "fact": "Украинская часть серии включает церковь Святого Юра в Дрогобыче с историческими росписями. Координаты карточки относятся к польской части.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Подтвердить непосредственно у украинского музея актуальные условия входа и проведения экскурсий."
+        },
+        {
+          "path": "/rps_country_interest/UA/historicSites",
+          "status": "uncertain",
+          "fact": "Исторический интерес украинских компонентов состоит в сохранении местных традиций деревянного строительства и церковного искусства. Дрогобыч и Ужок представляют разные архитектурные традиции внутри серии.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": "Актуальная доступность украинских компонентов и сопоставимая украинская альтернатива вне серии."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "verified",
+          "fact": "Серия сохраняет несколько региональных традиций карпатского деревянного церковного зодчества. Музейный вход документирован для Дрогобыча. Тип cathedral не соответствует серии приходских церквей.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q864109",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q864109",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Морондава — коммуна Мадагаскара в регионе Менабе. Координаты 20°17′5″S, 44°19′3″E соответствуют карточке."
+        },
+        {
+          "ref": "S2",
+          "url": "https://madagascar-tourisme.com/fr/destination/tulear/",
+          "publisher": "Office National du Tourisme de Madagascar",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Тулиара — сопоставимый региональный центр на побережье Мозамбикского пролива."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/MG",
+          "status": "uncertain",
+          "fact": "Морондава соответствует региональному городу на западном побережье Мадагаскара. Сопоставимая городская альтернатива — Тулиара.",
+          "refs": ["S1", "S2"],
+          "missing": "Открытая официальная страница с подтверждением самостоятельной привлекательности городской прибрежной зоны и района Нуси-Кели."
+        },
+        {
+          "path": "/rps_country_interest/MG/regionalCities",
+          "status": "uncertain",
+          "fact": "Идентичность города и его региональная принадлежность установлены. Аллея баобабов требует отдельной географической атрибуции.",
+          "refs": ["S1"],
+          "missing": "Подтверждение конкретных городских достопримечательностей, доступных непосредственно в Морондаве."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1034760",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q1034760",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Капо-Ватикано обозначает одновременно мыс и населённую местность коммуны Рикади. Координаты карточки соответствуют одному из указанных положений."
+        },
+        {
+          "ref": "S2",
+          "url": "https://calabriastraordinaria.it/storage/files/NavigandoLungoLeCosteDellaCalabria.pdf#page=37",
+          "publisher": "Regione Calabria",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "На мысе имеется панорамная тропа с видом на скалистые бухты, Сицилию и Эолийские острова."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.marina.difesa.it/cosa-facciamo/per-la-difesa-sicurezza/fari/Pagine/2708.aspx",
+          "publisher": "Marina Militare",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "На мысе расположен действующий маяк Рикади с отдельными координатами."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.italia.it/en/campania/salerno/cape-palinuro",
+          "publisher": "Italia.it",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Мыс Палинуро в Кампании также сочетает скалистый берег, маяк и морские пейзажи."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Конкретная природная достопримечательность — высокий мыс Капо-Ватикано с панорамной тропой над бухтами Тирренского моря. Подтверждён внешний осмотр.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "verified",
+          "fact": "Мыс в Калабрии интересен панорамой скалистого побережья и островов. Сопоставимая итальянская альтернатива — мыс Палинуро. Вход внутрь действующего маяка не подтверждён.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2336343",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q2336343",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID относится к церкви Святого Леонарда в Зутлеу."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.zoutleeuw.be/sint-leonarduskerk",
+          "publisher": "Stad Zoutleeuw",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Готическая церковь XIII–XVI веков сохраняет богатое художественное наследие. Башня Святой Варвары входит в серию ЮНЕСКО."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.visitvlaamsbrabant.be/zien-en-doen/vind-iets-om-te-doen/sint-leonarduskerk",
+          "publisher": "Visit Vlaams-Brabant",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Координаты церкви 50.83328107, 5.10303756. Посещение интерьера сезонное, групповые экскурсии по записи."
+        },
+        {
+          "ref": "S4",
+          "url": "https://mkantwerpen.be/en/churches/cathedral-of-our-lady/",
+          "publisher": "Monumentale Kerken Antwerpen",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Антверпенский собор доступен для посещения и содержит произведения Рубенса и другие памятники религиозного искусства."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Посещение оправдано сохранностью готического интерьера и монументальной дарохранительницей 1552 года высотой 18 м. Тип tower относится лишь к части церкви. Серийный статус ЮНЕСКО связан с её башней-беффруа.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/BE",
+          "status": "verified",
+          "fact": "Доступен внешний осмотр и сезонный вход в церковь. В апреле–сентябре открыта со вторника по воскресенье, в марте и октябре по выходным, в ноябре–феврале в первое воскресенье месяца. Группы по записи. Альтернатива для интереса к церковному искусству — Антверпенский собор.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3279767",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q3279767",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, культурный центр в Фирмини, Франция, координаты 45°22′59.9″N, 4°17′21″E и принадлежность к серии Ле Корбюзье."
+        },
+        {
+          "ref": "S2",
+          "url": "https://sitelecorbusier.com/decouvrir/maison-de-la-culture/",
+          "publisher": "Site Le Corbusier",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Дом культуры построен в 1961–1965 годах. Сохранились характерная изогнутая кровля и интерьерная мебель Пьера Гуариша."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/1321/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Дом культуры Фирмини входит в транснациональную серию архитектурных произведений Ле Корбюзье."
+        },
+        {
+          "ref": "S4",
+          "url": "https://sitelecorbusier.com/billetterie-en-ligne/",
+          "publisher": "Site Le Corbusier",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Дом культуры доступен для самостоятельного посещения и экскурсий."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Конкретный компонент ЮНЕСКО представляет модернистскую общественную архитектуру Ле Корбюзье с выразительной кровлей, наклонными фасадами и сохранившейся мебелью. Подтверждён вход в здание.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q33800328",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q33800328",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, тип культурного ландшафта, ЮАР и год регистрации 2017."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1545/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Культурный ландшафт народа ǂKhomani San совпадает с территорией национального парка Kalahari Gemsbok. Координаты соответствуют карточке."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.sanparks.org/parks/kgalagadi/what-to-do/facilities/twee-rivieren-interpretation-centre",
+          "publisher": "SANParks",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Центр интерпретации Twee Rivieren знакомит посетителей с культурным наследием народа ǂKhomani."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.sanparks.org/news/tourism-honours-the-khomani-with-the-launch-of-the-twee-rivieren-interpretative-centre-in-the-kgalagadi-transfrontier-park",
+          "publisher": "SANParks",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В 2023 году открыт центр интерпретации, также заявлены культурные прогулки с местными гидами."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Культурный интерес состоит в знакомстве с историческим освоением Калахари народом ǂKhomani San. Для обычного посетителя подтверждён центр Twee Rivieren. Посещение парка и специализированная культурная прогулка представляют разные форматы доступа.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Актуальное расписание специализированных прогулок и условия их бронирования."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4587786",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q4587786",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID церкви Святого Августина в Макао, Китай. Координаты 22°11′31.934″N, 113°32′17.786″E соответствуют карточке."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.wh.mo/en/site/detail/10",
+          "publisher": "Cultural Affairs Bureau of Macao",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Церковь основана в 1591 году, имеет неоклассический фасад и исторический интерьер. Опубликованы часы посещения 10:00–18:00."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Статус ЮНЕСКО относится к историческому центру Макао."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Доступная для посещения историческая церковь Макао с неоклассическим фасадом, декорированным нефом и традицией пасхальных процессий. Часть объекта ЮНЕСКО «Исторический центр Макао».",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/CN",
+          "status": "verified",
+          "fact": "Конкретная причина визита — наследие европейской религиозной архитектуры Макао и интерьер действующего храма. Сопоставимая альтернатива — церковь Святого Доминика в Макао.",
+          "refs": ["S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4921711",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q4921711",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID охраняемой территории Black Rock Desert Wilderness в Неваде. Координаты 41°13′0.5″N, 118°45′21.6″W соответствуют карточке."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www-26.blm.gov/visit/black-rock-desert-wilderness",
+          "publisher": "Bureau of Land Management",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Самостоятельная охраняемая пустынная территория с подходами от дорог вдоль восточной и северной границ. Географически отличается от Black Rock Desert Playa."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Причина специализированного природного посещения — удалённые пустынные пространства и протяжённые открытые горизонты охраняемой wilderness. Основные подходы расположены вдоль северной и восточной границ. Площадка Burning Man относится к другой территории.",
+          "refs": ["S1", "S2"],
+          "missing": "Актуальное состояние подъездных дорог и независимое подтверждение положения координат внутри официальных границ."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "packet": "F081",
+  "places": [
+    {
+      "id": "wd:Q3118982",
+      "name": "Urdaibai",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Biosphere reserve in Biscay, Basque Country, Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3118982",
+      "coordinates": [
+        43.35,
+        -2.68
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q3125051",
+      "name": "Meteora",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "For Your Eyes Only"
+      ],
+      "facts": {
+        "shortDescription": "rock formation with cluster of Greek Orthodox monasteries",
+        "unescoYear": 1988
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3125051",
+      "coordinates": [
+        39.7125,
+        21.6267
+      ],
+      "paths": [
+        "/rps_country_interest/GR/filmLocations",
+        "/rps_interest/filmLocations"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q314045",
+      "name": "Spreepark",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "former amusement park in Berlin",
+        "openedYear": 1969
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q314045",
+      "coordinates": [
+        52.4858,
+        13.4878
+      ],
+      "paths": [
+        "/rps_country/DE"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q3216452",
+      "name": "Lake Chelan National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national recreation area in Chelan County, Washington, United States of America",
+        "namedAfter": "Lake Chelan",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3216452",
+      "coordinates": [
+        48.3219,
+        -120.678
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q32804",
+      "name": "U-352",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "1941 Type VIIC submarine",
+        "managedBy": "Kriegsmarine"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q32804",
+      "coordinates": [
+        34.2278,
+        -76.5648
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q3329876",
+      "name": "Sexmuseum Amsterdam",
+      "countries": [
+        {
+          "code": "NL",
+          "name": "Kingdom of the Netherlands"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Amsterdam, the Netherlands"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3329876",
+      "coordinates": [
+        52.3766,
+        4.8973
+      ],
+      "paths": [
+        "/rps_country_interest/NL/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q33581",
+      "name": "Sloviansk",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Kramatorsk Raion, Donetsk Oblast, Ukraine"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q33581",
+      "coordinates": [
+        48.8533,
+        37.6059
+      ],
+      "paths": [
+        "/rps_country/UA",
+        "/rps_country_interest/UA/regionalCities"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q3643226",
+      "name": "Chott Ech Chergui",
+      "countries": [
+        {
+          "code": "DZ",
+          "name": "Algeria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "large endorheic salt lake in Saïda Province"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3643226",
+      "coordinates": [
+        34.35,
+        0.5
+      ],
+      "paths": [
+        "/rps_country_interest/DZ/lakes"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q3703",
+      "name": "Bamako",
+      "countries": [
+        {
+          "code": "ML",
+          "name": "Mali"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of Mali"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3703",
+      "coordinates": [
+        12.6458,
+        -7.9922
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q3738170",
+      "name": "Ramat Gan National Park",
+      "countries": [
+        {
+          "code": "IL",
+          "name": "Israel"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "large urban park in Tel Aviv District, Israel"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3738170",
+      "coordinates": [
+        32.0492,
+        34.8258
+      ],
+      "paths": [
+        "/rps_country_interest/IL/nationalParks"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

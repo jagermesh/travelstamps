@@ -1,0 +1,535 @@
+{
+  "packet": "L004",
+  "places": [
+    {
+      "id": "wd:Q25338950",
+      "name": "Osmangazi Bridge",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        40.755,
+        29.5156
+      ],
+      "facts": {
+        "shortDescription": "suspension bridge between Yalova and Kocaeli",
+        "inceptionYear": 2016,
+        "openedYear": 2016,
+        "namedAfter": "Osman I",
+        "heightMeters": 234,
+        "architect": "Dissing+Weitling",
+        "lengthMeters": 2682
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/TR",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/TR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q850602",
+      "name": "Hira",
+      "countries": [
+        "SA"
+      ],
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        21.4576,
+        39.8594
+      ],
+      "facts": {
+        "shortDescription": "cave"
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/SA/landmarks",
+        "/rps_country_interest/SA/caves",
+        "/rps_country/SA",
+        "/rps_interest/caves"
+      ]
+    },
+    {
+      "id": "wd:Q863815",
+      "name": "Phoenix Islands Protected Area",
+      "countries": [
+        "KI"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "coordinates": [
+        -3.6497,
+        -172.8575
+      ],
+      "facts": {
+        "shortDescription": "large marine protected area in the central pacific",
+        "inceptionYear": 2008,
+        "areaSquareKm": 397447.0,
+        "unescoYear": 2010
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q1345100",
+      "name": "Kryptos",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        38.9523,
+        -77.1458
+      ],
+      "facts": {
+        "shortDescription": "encrypted sculpture by American artist Jim Sanborn",
+        "inceptionYear": 1990,
+        "openedYear": 1990
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q489820",
+      "name": "Seokguram",
+      "countries": [
+        "KR"
+      ],
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        35.795,
+        129.3492
+      ],
+      "facts": {
+        "shortDescription": "cave/grotto in South Korea"
+      },
+      "paths": [
+        "/rps_country_interest/KR/caves",
+        "/rps_interest/caves"
+      ]
+    },
+    {
+      "id": "wd:Q658893",
+      "name": "Italica",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        37.4412,
+        -6.0445
+      ],
+      "facts": {
+        "shortDescription": "ancient city of Hispania Baetica",
+        "inceptionYear": -206
+      },
+      "paths": [
+        "/rps_country_interest/ES/filmLocations",
+        "/rps_interest/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q1668658",
+      "name": "Marahoué National Park",
+      "countries": [
+        "CI"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        7.1,
+        -6.025
+      ],
+      "facts": {
+        "shortDescription": "protected areas of Côte d'Ivoire",
+        "inceptionYear": 1968,
+        "areaSquareKm": 1001.0
+      },
+      "paths": [
+        "/rps_country_interest/CI/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q37415",
+      "name": "Mekedaatu",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        12.2582,
+        77.4487
+      ],
+      "facts": {
+        "shortDescription": "waterfall in India"
+      },
+      "paths": [
+        "/rps_country_interest/IN/waterfalls",
+        "/rps_interest/waterfalls"
+      ]
+    },
+    {
+      "id": "wd:Q38402",
+      "name": "Dry Falls",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        47.6057,
+        -119.3536
+      ],
+      "facts": {
+        "shortDescription": "waterfall",
+        "elevationMeters": 460.0,
+        "heightMeters": 121
+      },
+      "paths": [
+        "/rps_interest/waterfalls",
+        "/rps_country_interest/US/waterfalls",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q81788",
+      "name": "Giza",
+      "countries": [
+        "EG"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        29.987,
+        31.2118
+      ],
+      "facts": {
+        "shortDescription": "city in Egypt",
+        "inceptionYear": 642,
+        "areaSquareKm": 187.0,
+        "elevationMeters": 30.0
+      },
+      "paths": [
+        "/rps_country/EG",
+        "/rps",
+        "/rps_country_interest/EG/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q204200",
+      "name": "Cavern of the Patriarchs",
+      "countries": [
+        "IL",
+        "JO",
+        "PS"
+      ],
+      "groups": [
+        "caves",
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        31.5247,
+        35.1108
+      ],
+      "facts": {
+        "shortDescription": "series of caves located in the heart of the old city of Hebron",
+        "elevationMeters": 890.0
+      },
+      "paths": [
+        "/rps_interest/caves",
+        "/rps_country_interest/PS/caves"
+      ]
+    },
+    {
+      "id": "wd:Q242895",
+      "name": "Saharanpur",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        29.964,
+        77.546
+      ],
+      "facts": {
+        "shortDescription": "city in Uttar Pradesh, India",
+        "areaSquareKm": 46.7,
+        "elevationMeters": 268.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/IN/regionalCities",
+        "/rps_country/IN",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q639000",
+      "name": "Wupatki National Monument",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "coordinates": [
+        35.5575,
+        -111.3958
+      ],
+      "facts": {
+        "shortDescription": "U.S. National Monument located in north-central Arizona",
+        "inceptionYear": 1924,
+        "areaSquareKm": 143.3,
+        "managedBy": "National Park Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q1252424",
+      "name": "Cerklje na Gorenjskem",
+      "countries": [
+        "SI"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        46.2488,
+        14.4855
+      ],
+      "facts": {
+        "shortDescription": "town in Slovenia",
+        "elevationMeters": 409.0
+      },
+      "paths": [
+        "/rps_country_interest/SI/regionalCities",
+        "/rps_country/SI",
+        "/rps",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q11025",
+      "name": "Semarang",
+      "countries": [
+        "ID"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -6.99,
+        110.4225
+      ],
+      "facts": {
+        "shortDescription": "city in Central Java Province, Indonesia",
+        "inceptionYear": 1547,
+        "areaSquareKm": 373.8,
+        "elevationMeters": 4.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/ID",
+        "/rps_country_interest/ID/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q156747",
+      "name": "Poltava",
+      "countries": [
+        "UA"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        49.5894,
+        34.5514
+      ],
+      "facts": {
+        "shortDescription": "capital city of Poltava Oblast in central Ukraine",
+        "areaSquareKm": 103.0,
+        "elevationMeters": 132.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/UA",
+        "/rps_country_interest/UA/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q188904",
+      "name": "Gao",
+      "countries": [
+        "ML"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        16.2667,
+        -0.05
+      ],
+      "facts": {
+        "shortDescription": "city in Mali",
+        "elevationMeters": 226.0
+      },
+      "paths": [
+        "/rps_country/ML",
+        "/rps_country_interest/ML/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q273834",
+      "name": "Longmen Grottoes",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "caves",
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "temple",
+      "coordinates": [
+        34.5556,
+        112.4697
+      ],
+      "facts": {
+        "shortDescription": "cave in People's Republic of China",
+        "areaSquareKm": 3.31,
+        "unescoYear": 2000
+      },
+      "paths": [
+        "/rps_country_interest/CN/caves",
+        "/rps_interest/caves"
+      ]
+    },
+    {
+      "id": "wd:Q4392418",
+      "name": "Putin's Palace",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        44.4192,
+        38.2052
+      ],
+      "facts": {
+        "shortDescription": "palace in Russia, believed to be built for Vladimir Putin",
+        "inceptionYear": 2005,
+        "architect": "Lanfranco Cirillo",
+        "architecturalStyle": "Italianate architecture",
+        "floors": 3
+      },
+      "paths": [
+        "/rps_country/RU",
+        "/rps",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q460222",
+      "name": "Ulhasnagar",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        19.2167,
+        73.15
+      ],
+      "facts": {
+        "shortDescription": "a suburb of Mumbai",
+        "elevationMeters": 19.0
+      },
+      "paths": [
+        "/rps_country_interest/IN/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps_country/IN",
+        "/rps"
+      ]
+    }
+  ]
+}

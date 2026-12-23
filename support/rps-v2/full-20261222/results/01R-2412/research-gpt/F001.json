@@ -1,0 +1,763 @@
+{
+  "packet": "F001",
+  "places": [
+    {
+      "id": "wd:Q30988",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.visitguam.com/blog/post/2663/",
+          "publisher": "Guam Visitors Bureau",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Столица Гуама. Пешеходный исторический маршрут длиной около 4 км объединяет 17 объектов, включая Plaza de España, мост Сан-Антонио и парк камней латте."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.wikidata.org/wiki/Q30988",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название и координаты 13°29′ с. ш., 144°45′ в. д. совпадают. Административный тип — village of Guam, столица территории США."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.nps.gov/saju/learn/historyculture/citywalls.htm",
+          "publisher": "National Park Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Сопоставимая альтернатива на территории США — исторический Сан-Хуан в Пуэрто-Рико с сохранившимися испанскими укреплениями."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "verified",
+          "fact": "Компактная административная столица Гуама с доступным пешеходным историческим маршрутом. Сопоставимая альтернатива — Сан-Хуан в Пуэрто-Рико.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "verified",
+          "fact": "Знакомство с историей народа чаморро и испанского управления на тихоокеанской территории США через сохранившиеся памятники столицы.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Маршрут по остаткам резиденции испанского губернатора, каменному мосту и традиционным каменным основаниям построек чаморро. Подтверждён наружный осмотр.",
+          "refs": ["S1"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "verified",
+          "fact": "Исторический административный центр острова с самостоятельным городским маршрутом. Формальный местный статус поселения — village.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q861580",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://transports.gov.mr/sites/default/files/2022-07/Rapport%20final%20PAR%20Pont%20de%20%20Rosso.pdf#page=83",
+          "publisher": "Министерство транспорта Мавритании",
+          "checked_at": "2026-12-22",
+          "valid_for": "2022",
+          "license": "internal_only",
+          "support": "Мавританский Россо — административный центр Трарзы, торговый узел и место паромной переправы через реку Сенегал."
+        },
+        {
+          "ref": "S2",
+          "url": "https://ard-rosso.org/fr/rosso-mauritanie/",
+          "publisher": "Association des Rossossois de la Diaspora",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Город расположен на правом берегу Сенегала. Исторически развивался как торговая пристань, современная экономика связана с земледелием, рыболовством и торговлей."
+        },
+        {
+          "ref": "S3",
+          "url": "https://as.com/actualidad/sociedad/marruecos-desbloquea-una-ruta-vital-para-africa-occidental-tras-semanas-de-caos-en-la-frontera-entre-mauritania-y-senegal-f202608-n/",
+          "publisher": "AS",
+          "checked_at": "2026-12-22",
+          "valid_for": "2026-08-02",
+          "license": "internal_only",
+          "support": "Летом 2026 года неисправность паромов вызвала серьёзные перебои на переправе. К 2 августа сообщалось о восстановлении грузового сообщения."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.wikidata.org/wiki/Q861580",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID относится к приграничному городу и коммуне Мавритании. Координаты центра 16°30′46″ с. ш., 15°48′18″ з. д. совпадают с карточкой."
+        },
+        {
+          "ref": "S5",
+          "url": "https://apim.gov.mr/fr/pourquoi-la-mauritanie-fr/infrastructure/",
+          "publisher": "Agence de Promotion des Investissements en Mauritanie",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Нуадибу — другой значимый мавританский торговый и рыболовный центр с портовой экономикой."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/MR/regionalCities",
+          "status": "verified",
+          "fact": "Региональный центр на мавританском берегу Сенегала, интересный речной торговлей и соседством с одноимённым сенегальским городом. Альтернатива для знакомства с портовой городской экономикой — Нуадибу.",
+          "refs": ["S1", "S2", "S4", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/MR",
+          "status": "verified",
+          "fact": "Причина остановки в Россо — знакомство с сельскохозяйственным и торговым центром речной долины и жизнью приграничной пристани. Пересечение границы требует отдельного прохождения формальностей.",
+          "refs": ["S1", "S2", "S3", "S5"],
+          "missing": "Актуальное расписание пассажирской переправы и условия доступа к причалу."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "verified",
+          "fact": "Городская жизнь сформирована речным транспортом, региональным сельским хозяйством и трансграничной торговлей. Подтверждён собственный административный и экономический характер мавританского Россо.",
+          "refs": ["S1", "S2", "S4"],
+          "missing": "Отдельный оборудованный туристический маршрут по городу не подтверждён."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q196786",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.visituglich.ru/pro_uglich/",
+          "publisher": "Туристско-информационный центр Углича",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Исторический город Ярославской области на Волге, бывший центр удельного княжества. Здесь произошла гибель царевича Дмитрия в 1591 году."
+        },
+        {
+          "ref": "S2",
+          "url": "https://visituglich.ru/info/museums/muzej_kreml_v_ugliche/",
+          "publisher": "Туристско-информационный центр Углича",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В историческом ядре города доступны музейные экспозиции в княжеских палатах, церкви царевича Дмитрия и других зданиях кремля."
+        },
+        {
+          "ref": "S3",
+          "url": "https://uglmus.ru/visitors/contacts/",
+          "publisher": "Угличский государственный историко-архитектурный и художественный музей",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Опубликованы условия посещения территории кремля, музейных экспозиций и заказа экскурсий."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.wikidata.org/wiki/Q196786",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, российская принадлежность, тип города и координаты 57°32′ с. ш., 38°20′ в. д. совпадают."
+        },
+        {
+          "ref": "S5",
+          "url": "https://whc.unesco.org/en/list/1170/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Ярославль — сопоставимый исторический волжский город с архитектурным наследием XVII века."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "В Угличе можно посетить исторические княжеские палаты и церковь, посвящённую гибели царевича Дмитрия. Доступны прогулка по кремлёвской территории и посещение музейных экспозиций.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/RU",
+          "status": "verified",
+          "fact": "Исторический волжский город, связанный с удельными княжествами и династическим кризисом конца XVI века. Сопоставимая альтернатива — исторический центр Ярославля.",
+          "refs": ["S1", "S2", "S3", "S5"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q132892788",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.avilaturismo.com/paginas/avila-accesible",
+          "publisher": "Ayuntamiento de Ávila",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Ворота Puerta de la Santa, также называемые Montenegro, входят в городской пешеходный маршрут к монастырю Святой Терезы. Доступ на верхний ход стены предусмотрен через другие входы."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/348/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Городские укрепления с девятью воротами являются частью объекта Всемирного наследия «Старый город Авилы и церкви вне его стен»."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/348/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Ворота относятся к компоненту 348-001, охватывающему укреплённый город. Самостоятельный компонент Puerta de la Santa отсутствует."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.wikidata.org/wiki/Q132892788",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует конкретным городским воротам в Испании. Координаты 40°39′17.662″ с. ш., 4°42′10.753″ з. д. совпадают."
+        },
+        {
+          "ref": "S5",
+          "url": "https://whc.unesco.org/en/list/987",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Сопоставимая испанская достопримечательность Всемирного наследия — сохранившиеся городские стены Луго."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/ES",
+          "status": "verified",
+          "fact": "Конкретные исторические ворота Авилы на пути к монастырю Святой Терезы. Доступны наружный осмотр и проход по городской улице. Альтернатива — укрепления Луго.",
+          "refs": ["S1", "S4", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Через проход можно увидеть устройство исторического периметра города и связь ворот с маршрутом к месту рождения Святой Терезы.",
+          "refs": ["S1", "S2"],
+          "missing": "Самостоятельная экспозиция внутри ворот не подтверждена."
+        },
+        {
+          "path": "/rps_country_interest/ES/unesco",
+          "status": "verified",
+          "fact": "Ворота являются частью укреплённого города, включённого в объект ЮНЕСКО. Сопоставимая испанская альтернатива — стены Луго.",
+          "refs": ["S1", "S2", "S3", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "verified",
+          "fact": "Исторические ворота Montenegro непосредственно включены в городской маршрут. Сходный архитектурный интерес представляют ворота укреплений Луго.",
+          "refs": ["S1", "S4", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Доступный для наружного осмотра городской проход в средневековой оборонительной стене. Подъём на стену через эти ворота не подтверждён.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Возможен осмотр подлинного элемента укреплений в составе компонента 348-001 объекта Всемирного наследия. Отдельной записи ЮНЕСКО у ворот нет.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5351808",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.elpasotexas.gov/international-bridges",
+          "publisher": "City of El Paso",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Международный мост Paso del Norte связывает центральные улицы двух городов и обслуживает пешеходное движение в обоих направлениях через пограничный пункт."
+        },
+        {
+          "ref": "S2",
+          "url": "https://visitelpaso.com/mx",
+          "publisher": "Destination El Paso",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Туристические ведомства рассматривают Эль-Пасо и Сьюдад-Хуарес как связанные культурой приграничные города с возможностью посещения обоих центров."
+        },
+        {
+          "ref": "S3",
+          "url": "https://visitelpaso.com/things-to-do/juarez-mexico",
+          "publisher": "Destination El Paso",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "На мексиканской стороне доступны историческая миссия Гваделупе и музей истории пограничного региона в здании бывшей таможни."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.wikidata.org/wiki/Q5351808",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID обозначает двунациональную агломерацию США и Мексики. Координаты 31°44′22″ с. ш., 106°29′13″ з. д. совпадают."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.sandiego.gov/mayor/san-diego-and-tijuana-selected-2024-world-design-capital",
+          "publisher": "City of San Diego",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Сан-Диего и Тихуана представляют другую двунациональную городскую агломерацию на границе США и Мексики."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "verified",
+          "fact": "Интерес представляет городская агломерация по обе стороны государственной границы. Посещение обоих центров позволяет познакомиться с их историческими и культурными связями.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "verified",
+          "fact": "На американской стороне можно посетить центр Эль-Пасо и международный пограничный переход. Сопоставимая двунациональная агломерация — Сан-Диего и Тихуана.",
+          "refs": ["S1", "S2", "S4", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Конкретный маршрут знакомства с агломерацией проходит через пешеходный мост Paso del Norte и исторические центры двух городов. Посещение обеих сторон зависит от права пересечения границы.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Индивидуальные требования к въездным документам и текущие условия прохождения границы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2487302",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/parna-e-historico-do-monte-pascoal/informacoes-sobre-visitacao-parna-e-historico-do-monte-pascoal/guia-do-visitante-setor-florestal-1.pdf",
+          "publisher": "ICMBio",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В национальном парке Monte Pascoal оборудованы лесные маршруты, подъём на вершину и наблюдение за птицами. Посещение достопримечательностей требует сопровождения представителем народа паташо."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.veracel.com.br/rppn-estacao-veracel-completa-24-anos-de-conservacao-a-biodiversidade/",
+          "publisher": "Veracel",
+          "checked_at": "2026-12-22",
+          "valid_for": "2022",
+          "license": "internal_only",
+          "support": "В резервате Estação Veracel проводятся природоведческие занятия, наблюдение за птицами и научные исследования. Групповые посещения организуются по предварительной записи."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/892/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Серийный природный объект ЮНЕСКО с 1999 года включает восемь охраняемых участков атлантического леса в штатах Баия и Эспириту-Санту."
+        },
+        {
+          "ref": "S4",
+          "url": "https://whc.unesco.org/en/list/892/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Опубликованы отдельные координаты всех восьми компонентов. Точка карточки −16.4424, −39.0638 отсутствует среди координат компонентов."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/copy_of_unidades-de-conservacao/rebio",
+          "publisher": "ICMBio",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Для биологических резерватов предусмотрены регулируемые образовательные посещения; научные исследования требуют предварительного разрешения."
+        },
+        {
+          "ref": "S6",
+          "url": "https://www.wikidata.org/wiki/Q2487302",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует всей серии в Бразилии. Карточка использует одну из двух приведённых в реестре координат."
+        },
+        {
+          "ref": "S7",
+          "url": "https://whc.unesco.org/en/list/893/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Сопоставимая бразильская серия природного наследия — Atlantic Forest South-East Reserves."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Серию можно посетить через конкретные доступные компоненты, включая Monte Pascoal, где сохраняются атлантический лес и природный ландшафт. У других компонентов собственные режимы охраны.",
+          "refs": ["S1", "S3", "S4", "S5"],
+          "missing": "Принадлежность координат карточки конкретному охраняемому участку не установлена."
+        },
+        {
+          "path": "/rps_country_interest/BR/unesco",
+          "status": "verified",
+          "fact": "Природное наследие Бразилии, сохраняющее фрагменты атлантического леса. Подтверждён вариант посещения Monte Pascoal с сопровождающим. Альтернатива — лесные резерваты юго-восточного атлантического побережья.",
+          "refs": ["S1", "S3", "S4", "S7"],
+          "missing": "Точная связь исходной точки с границами серии."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "verified",
+          "fact": "Непосредственное знакомство с лесом возможно на маршрутах Monte Pascoal. В Estação Veracel документированы групповые природоведческие визиты по записи и наблюдение за птицами. В биологических резерватах действуют специальные ограничения.",
+          "refs": ["S1", "S2", "S3", "S5"],
+          "missing": "Актуальность программы записи Estação Veracel после 2022 года."
+        },
+        {
+          "path": "/rps_country_interest/BR/natureReserves",
+          "status": "verified",
+          "fact": "Охраняемые участки позволяют изучать сохранившиеся экосистемы атлантического леса через специализированные маршруты. Сопоставимая национальная альтернатива — Atlantic Forest South-East Reserves.",
+          "refs": ["S1", "S2", "S3", "S5", "S7"],
+          "missing": "Текущий режим посещения остальных компонентов серии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q393878",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://gov.gs/wp-content/uploads/2025/11/GRY01-Grytviken.pdf",
+          "publisher": "Government of South Georgia and the South Sandwich Islands",
+          "checked_at": "2026-12-22",
+          "valid_for": "Редакция июня 2019 года",
+          "license": "internal_only",
+          "support": "Посещение King Edward Point возможно после согласования с правительственным представителем. Вход в здания допускается по приглашению и в сопровождении сотрудника. Производственные работы могут ограничивать доступ."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.bas.ac.uk/polar-operations/sites-and-facilities/facility/king-edward-point/",
+          "publisher": "British Antarctic Survey",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Действующая научная станция на Южной Георгии, специализирующаяся на исследованиях морских экосистем и рыбных ресурсов. Приблизительные координаты станции −54.283333, −36.5."
+        },
+        {
+          "ref": "S3",
+          "url": "https://gov.gs/frequently-asked-questions/",
+          "publisher": "Government of South Georgia and the South Sandwich Islands",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Южная Георгия относится к британской заморской территории и не имеет постоянного населения. Туристы прибывают морем и ночуют на судах."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.wikidata.org/wiki/Q393878",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует King Edward Point. Координаты карточки близки к одной из опубликованных точек. Тип — исследовательская станция, административная столица территории."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Условно доступный наружный осмотр действующего субантарктического научного и административного поселения. Возможна высадка по согласованию. Осмотр рабочих помещений требует приглашения.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Подтверждение возможности посещения станции в дату конкретной экспедиции."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "identity_conflict",
+          "fact": "Объект представляет собой малонаселённую научную станцию с административными функциями. Постоянное городское население отсутствует. Музей и историческая китобойная станция расположены в соседнем Грютвикене.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Обоснование отнесения исследовательской станции к regionalCities."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q912579",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://npmavrovo.org.mk/en/%D0%BA%D0%BB%D0%B8%D0%BC%D0%B0-2/",
+          "publisher": "National Park Mavrovo",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Горный массив Кораб расположен вдоль границы Северной Македонии и Албании, в западной части национального парка Маврово."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.fpsm.org.mk/35-%D1%82%D0%BE-%D1%82%D1%80%D0%B0%D0%B4%D0%B8%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D0%BD%D0%BE-%D0%B8%D1%81%D0%BA%D0%B0%D1%87%D1%83%D0%B2%D0%B0%D1%9A%D0%B5-%D0%BD%D0%B0-%D0%BA%D0%BE%D1%80%D0%B0%D0%B1/",
+          "publisher": "Федерация горных видов спорта Северной Македонии",
+          "checked_at": "2026-12-22",
+          "valid_for": "2025",
+          "license": "internal_only",
+          "support": "Документировано организованное сентябрьское восхождение на высшую вершину страны высотой 2764 м."
+        },
+        {
+          "ref": "S3",
+          "url": "https://wanderbalkans.com/korab-mountain/",
+          "publisher": "Wander Balkans",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Кораб — высшая вершина обеих стран. Маршрут с македонской стороны начинается у Стрезимира, занимает приблизительно 7–9 часов. Обычный сезон восхождений — конец июня–сентябрь. Требования пограничного контроля менялись."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.wikidata.org/wiki/Q912579",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, горный тип, обе страны и координаты 41°47′25.1″ с. ш., 20°32′48.1″ в. д. совпадают."
+        },
+        {
+          "ref": "S5",
+          "url": "https://visitmacedonia.mk/about-macedonia/national-parks/pelister-national-park",
+          "publisher": "Visit Macedonia",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Сопоставимая македонская вершина для горного туризма — Пелистер высотой 2601 м."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/MK/mountains",
+          "status": "verified",
+          "fact": "Восхождение из Стрезимира на высшую вершину Северной Македонии, 2764 м. Сопоставимая альтернатива в стране — Пелистер.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": "Актуальные требования к допуску в приграничную зону."
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Специализированный горный маршрут к общей высшей точке Албании и Северной Македонии. Обычный период пешего восхождения — конец июня–сентябрь.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Текущие условия самостоятельного восхождения и состояние подходов."
+        },
+        {
+          "path": "/rps_country/MK",
+          "status": "verified",
+          "fact": "Возможность подняться на высшую точку страны по маршруту со стороны национального парка Маврово. Альтернативное высокогорное направление — Пелистер.",
+          "refs": ["S1", "S2", "S3", "S5"],
+          "missing": "Актуальный порядок регистрации и допуска к старту маршрута."
+        },
+        {
+          "path": "/rps_country_interest/MK/landmarks",
+          "status": "verified",
+          "fact": "Пограничная вершина имеет конкретное географическое значение как высшая точка страны. Для её посещения требуется горный поход. Сопоставимая природная достопримечательность — Пелистер.",
+          "refs": ["S1", "S2", "S3", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/mountains",
+          "status": "verified",
+          "fact": "Продолжительное высокогорное восхождение с большим набором высоты на вершину двух стран. Зимой требуются альпинистские навыки и соответствующее снаряжение.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": "Актуальные пограничные правила для конкретного маршрута."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q104855095",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.doc.govt.nz/ulva-island-marine-reserve",
+          "publisher": "New Zealand Department of Conservation",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Морской резерват площадью 1075 га учреждён в 2004 году. Разрешены каякинг, сноркелинг и дайвинг. Запрещены рыбалка и изъятие природных объектов."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.doc.govt.nz/nature/habitats/marine/type-1-marine-protected-areas-marine-reserves/marine-reserve-report-cards/ulva-island-te-wharawhara-marine-reserve/",
+          "publisher": "New Zealand Department of Conservation",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Резерват состоит из трёх морских участков в заливе Paterson Inlet. Охраняет разнообразные подводные местообитания холодных прибрежных вод."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.doc.govt.nz/documents/conservation/marine-and-coastal/marine-protected-areas/ulva-is-mr-boundaries.pdf",
+          "publisher": "New Zealand Department of Conservation",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Опубликованы координаты морских границ в системе WGS84. Исходная точка находится в географическом районе резервата."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.wikidata.org/wiki/Q104855095",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует новозеландскому морскому резервату. Координаты 46°56′26.999″ ю. ш., 168°6′24.120″ в. д. совпадают."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/poor-knights-islands-marine-reserve",
+          "publisher": "New Zealand Department of Conservation",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Сопоставимый новозеландский морской резерват Poor Knights Islands предлагает дайвинг и наблюдение за подводными экосистемами."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "verified",
+          "fact": "Причина посещения самого морского резервата — наблюдение за рыбами и лесами бурых водорослей при сноркелинге, дайвинге или плавании на каяке. Охраняемый объект охватывает три участка акватории.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/NZ/natureReserves",
+          "status": "verified",
+          "fact": "Возможность познакомиться с охраняемыми холодноводными морскими экосистемами юга Новой Зеландии без изъятия животных и растений. Сопоставимая альтернатива — Poor Knights Islands Marine Reserve.",
+          "refs": ["S1", "S2", "S5"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q118468",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://experienceoman.om/media/pigfokjz/oman-tourism-directory.pdf#page=86",
+          "publisher": "Ministry of Heritage and Tourism of Oman",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Туристический справочник описывает посещение археологических памятников Shisr, Al-Baleed и Khor Rori. Для Shisr указан утренний режим посещения."
+        },
+        {
+          "ref": "S2",
+          "url": "https://experienceoman.om/en/destinations/dhofar/sumhuram-archaeological-park",
+          "publisher": "Ministry of Heritage and Tourism of Oman",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В археологическом парке Sumhuram доступны руины древнего порта, экспозиционный зал и инфраструктура для посетителей."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/1010/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Серийный культурный объект ЮНЕСКО с 2000 года демонстрирует историческую торговлю ладаном через четыре компонента: места выращивания деревьев, караванный оазис и два древних порта."
+        },
+        {
+          "ref": "S4",
+          "url": "https://whc.unesco.org/en/list/1010/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Компоненты имеют номера 1010-001–1010-004. Официальная точка Shisr — 18°15′4″ с. ш., 53°38′7″ в. д., приблизительно в 1,3 км от координат карточки."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.wikidata.org/wiki/Q118468",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует всему культурному ландшафту в Омане. Координаты карточки совпадают с записью Wikidata для серии."
+        },
+        {
+          "ref": "S6",
+          "url": "https://whc.unesco.org/en/list/1537",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Древний Калхат — сопоставимый археологический памятник Омана, связанный с исторической морской торговлей."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/OM/landmarks",
+          "status": "verified",
+          "fact": "В составе культурного ландшафта можно посетить остатки караванного оазиса Shisr и археологические парки древних портов. Сопоставимая альтернатива в Омане — Калхат.",
+          "refs": ["S1", "S2", "S3", "S6"],
+          "missing": "Точное положение исходной координаты относительно границ и входа в Shisr."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Конкретный интерес ближайшего к координатам карточки компонента Shisr — археологические остатки караванной остановки и исторического источника воды в пустыне. Остальные компоненты посещаются отдельно.",
+          "refs": ["S1", "S3", "S4", "S5"],
+          "missing": "Актуальное время допуска в Shisr и точные координаты входа."
+        },
+        {
+          "path": "/rps_country_interest/OM/unesco",
+          "status": "verified",
+          "fact": "Четыре компонента объекта ЮНЕСКО позволяют проследить историческую цепочку производства и торговли ладаном от района произрастания деревьев и караванных путей до морских портов. Альтернатива для изучения древней торговли — Калхат.",
+          "refs": ["S1", "S2", "S3", "S4", "S6"],
+          "missing": "Актуальные часы и условия посещения каждого компонента."
+        }
+      ]
+    }
+  ]
+}

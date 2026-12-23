@@ -1,0 +1,501 @@
+{
+  "packet": "L053",
+  "places": [
+    {
+      "id": "wd:Q1800",
+      "name": "Kochi",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        9.9667,
+        76.2833
+      ],
+      "facts": {
+        "shortDescription": "city in Kerala, India",
+        "areaSquareKm": 94.9,
+        "elevationMeters": 0.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q181016",
+      "name": "Jungfrau Park",
+      "countries": [
+        "CH"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        46.6822,
+        7.8881
+      ],
+      "facts": {
+        "shortDescription": "Amusement park in Switzerland",
+        "inceptionYear": 2003
+      },
+      "paths": [
+        "/rps_country_interest/CH/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q18705",
+      "name": "Bajram Curri",
+      "countries": [
+        "AL"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        42.3582,
+        20.076
+      ],
+      "facts": {
+        "shortDescription": "town in Kukës County, Albania",
+        "inceptionYear": 1952,
+        "elevationMeters": 360.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q188894",
+      "name": "Kütahya",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        39.4242,
+        29.9833
+      ],
+      "facts": {
+        "shortDescription": "central district and city in Kütahya Province, Turkey",
+        "elevationMeters": 970.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q194316",
+      "name": "Suvarnabhumi Airport",
+      "countries": [
+        "TH"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        13.6811,
+        100.7472
+      ],
+      "facts": {
+        "shortDescription": "international airport in Bangkok, Thailand",
+        "inceptionYear": 2006,
+        "areaSquareKm": 32.8,
+        "elevationMeters": 1.5,
+        "openedYear": 2006,
+        "managedBy": "Airports of Thailand",
+        "namedAfter": "Suvarnabhumi"
+      },
+      "paths": [
+        "/rps_country_interest/TH/airports"
+      ]
+    },
+    {
+      "id": "wd:Q1968946",
+      "name": "Muránska planina National Park",
+      "countries": [
+        "SK"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        48.7833,
+        20.0333
+      ],
+      "facts": {
+        "shortDescription": "Slovak national park",
+        "inceptionYear": 1997,
+        "areaSquareKm": 203.3
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q203299",
+      "name": "Faiyum",
+      "countries": [
+        "EG"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        29.3,
+        30.8333
+      ],
+      "facts": {
+        "shortDescription": "city in Egypt",
+        "elevationMeters": 29.0
+      },
+      "paths": [
+        "/rps_country/EG"
+      ]
+    },
+    {
+      "id": "wd:Q207294",
+      "name": "Babruysk",
+      "countries": [
+        "BY"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        53.15,
+        29.2333
+      ],
+      "facts": {
+        "shortDescription": "city in Belarus",
+        "areaSquareKm": 96.4,
+        "elevationMeters": 157.0
+      },
+      "paths": [
+        "/rps_country_interest/BY/regionalCities",
+        "/rps_country/BY"
+      ]
+    },
+    {
+      "id": "wd:Q2143020",
+      "name": "Red Lake",
+      "countries": [
+        "HR"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        43.455,
+        17.1983
+      ],
+      "facts": {
+        "shortDescription": "lake in Croatia",
+        "elevationMeters": 522.0
+      },
+      "paths": [
+        "/rps_interest/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q216993",
+      "name": "Ios",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        36.7167,
+        25.3167
+      ],
+      "facts": {
+        "shortDescription": "Greek island",
+        "areaSquareKm": 108.7,
+        "elevationMeters": 713.0
+      },
+      "paths": [
+        "/rps_country_interest/GR/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q221921",
+      "name": "Comodoro Rivadavia",
+      "countries": [
+        "AR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -45.8667,
+        -67.5
+      ],
+      "facts": {
+        "shortDescription": "city in Chubut, Argentina",
+        "inceptionYear": 1901,
+        "areaSquareKm": 548.2,
+        "elevationMeters": 61.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/AR/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q233098",
+      "name": "Museum für Naturkunde - Leibniz Institute for Evolution and Biodiversity Science",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        52.5302,
+        13.3792
+      ],
+      "facts": {
+        "shortDescription": "natural history museum in Berlin, Germany",
+        "inceptionYear": 1810,
+        "openedYear": 1889
+      },
+      "paths": [
+        "/rps_country_interest/DE/landmarks",
+        "/rps_interest/landmarks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2331186",
+      "name": "MOMus–Thessaloniki Museum of Photography",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        40.633,
+        22.9355
+      ],
+      "facts": {
+        "shortDescription": "museum in Greece",
+        "inceptionYear": 1997,
+        "openedYear": 1998
+      },
+      "paths": [
+        "/rps_country_interest/GR/landmarks",
+        "/rps_country/GR",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2468128",
+      "name": "Hortus botanicus Leiden",
+      "countries": [
+        "NL"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "coordinates": [
+        52.1561,
+        4.4842
+      ],
+      "facts": {
+        "shortDescription": "botanical garden in the Netherlands",
+        "inceptionYear": 1590,
+        "openedYear": 1587
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q25041855",
+      "name": "Lekki Conservation Centre",
+      "countries": [
+        "NG"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        6.4364,
+        3.5356
+      ],
+      "facts": {
+        "shortDescription": "Biodiversity conservation centre in Lagos, Nigeria",
+        "inceptionYear": 1990
+      },
+      "paths": [
+        "/rps_country/NG"
+      ]
+    },
+    {
+      "id": "wd:Q2571867",
+      "name": "Museum of Communism",
+      "countries": [
+        "CZ"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        50.0879,
+        14.43
+      ],
+      "facts": {
+        "shortDescription": "Czech Republic",
+        "inceptionYear": 2001
+      },
+      "paths": [
+        "/rps_country_interest/CZ/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2719230",
+      "name": "Great Palace Mosaic Museum",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        41.0044,
+        28.9767
+      ],
+      "facts": {
+        "shortDescription": "museum",
+        "inceptionYear": 1953,
+        "openedYear": 1953,
+        "architecturalStyle": "Byzantine architecture"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/TR"
+      ]
+    },
+    {
+      "id": "wd:Q272254",
+      "name": "São Vicente",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -23.9664,
+        -46.3861
+      ],
+      "facts": {
+        "shortDescription": "municipality of São Paulo state, Brazil",
+        "inceptionYear": 1532,
+        "areaSquareKm": 148.0,
+        "elevationMeters": 56.5
+      },
+      "paths": [
+        "/rps_country/BR",
+        "/rps_country_interest/BR/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q2733031",
+      "name": "Zhuhai Jinwan Airport",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        22.0105,
+        113.3749
+      ],
+      "facts": {
+        "shortDescription": "airport in Jinwan District, People's Republic of China",
+        "inceptionYear": 1995,
+        "elevationMeters": 7.0,
+        "namedAfter": "Zhuhai"
+      },
+      "paths": [
+        "/rps_country_interest/CN/airports"
+      ]
+    },
+    {
+      "id": "wd:Q2916397",
+      "name": "Beth Alpha synagogue",
+      "countries": [
+        "IL"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        32.5217,
+        35.4324
+      ],
+      "facts": {
+        "shortDescription": "Sixth-century CE synagogue"
+      },
+      "paths": [
+        "/rps_interest/nationalParks"
+      ]
+    }
+  ]
+}

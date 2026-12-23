@@ -1,0 +1,332 @@
+{
+  "packet": "F016",
+  "places": [
+    {
+      "id": "wd:Q1570082",
+      "name": "Pyramid of Userkaf",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "smooth-sided pyramid"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1570082",
+      "coordinates": [
+        29.8735,
+        31.2189
+      ],
+      "paths": [
+        "/rps_country_interest/EG/landmarks"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q15933552",
+      "name": "Australian Fossil Mammal Sites (Riversleigh / Naracoorte)",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage site in Australia",
+        "unescoYear": 1994
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15933552",
+      "coordinates": [
+        -19.0833,
+        138.7167
+      ],
+      "paths": [
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "geography",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q17633458",
+      "name": "Isolino Virginia",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "archaeological site in Biandronno, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q17633458",
+      "coordinates": [
+        45.812,
+        8.7181
+      ],
+      "paths": [
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q2004104",
+      "name": "Sanctuary of the Madonna di San Luca",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "church building in Bologna, Italy",
+        "architect": "Carlo Francesco Dotti",
+        "architecturalStyle": "baroque architecture, Baroque",
+        "namedAfter": "Mary"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2004104",
+      "coordinates": [
+        44.4791,
+        11.2979
+      ],
+      "paths": [
+        "/rps_country_interest/IT/historicSites"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q201843",
+      "name": "Khanka",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        },
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "freshwater lake located on the border between Primorsky Krai, Russia and Heilongjiang province, Northeast China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q201843",
+      "coordinates": [
+        45.0167,
+        132.4167
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q204392",
+      "name": "Lake Prespa",
+      "countries": [
+        {
+          "code": "AL",
+          "name": "Albania"
+        },
+        {
+          "code": "GR",
+          "name": "Greece"
+        },
+        {
+          "code": "MK",
+          "name": "North Macedonia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lakes in Southeastern Europe"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q204392",
+      "coordinates": [
+        40.9,
+        21.05
+      ],
+      "paths": [
+        "/rps_country_interest/GR/lakes"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q2250035",
+      "name": "Luther Memorials in Eisleben and Wittenberg",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "group of buildings",
+        "unescoYear": 1996
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2250035",
+      "coordinates": [
+        51.8647,
+        12.6528
+      ],
+      "paths": [
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q249007",
+      "name": "Wuwei",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "prefecture-level city in Gansu, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q249007",
+      "coordinates": [
+        37.9278,
+        102.6329
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q2603814",
+      "name": "World Heritage Rock Art Centre - Alta Museum",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Finnmark, Norway"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2603814",
+      "coordinates": [
+        69.9475,
+        23.1866
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q3364623",
+      "name": "Parc naturel régional de la Martinique",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in France (FR8000023)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364623",
+      "coordinates": [
+        14.6111,
+        -61.0842
+      ],
+      "paths": [
+        "/rps_country/FR"
+      ],
+      "checks": [
+        "geography"
+      ]
+    }
+  ]
+}

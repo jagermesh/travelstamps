@@ -1,0 +1,308 @@
+{
+  "packet": "F040",
+  "places": [
+    {
+      "id": "wd:Q1843206",
+      "name": "Siam Park",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "water park in Tenerife",
+        "openedYear": 2008
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1843206",
+      "coordinates": [
+        28.0718,
+        -16.7266
+      ],
+      "paths": [
+        "/rps_country_interest/ES/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q20808678",
+      "name": "Kazungula Bridge",
+      "countries": [
+        {
+          "code": "BW",
+          "name": "Botswana"
+        },
+        {
+          "code": "ZM",
+          "name": "Zambia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bridge connecting Botswana and Zambia",
+        "lengthMeters": 923
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q20808678",
+      "coordinates": [
+        -17.7911,
+        25.2625
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/ZM"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q2326924",
+      "name": "Pitsusköngäs",
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Enontekiö, Finland",
+        "heightMeters": 17.0
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2326924",
+      "coordinates": [
+        69.2005,
+        21.2783
+      ],
+      "paths": [
+        "/rps_country_interest/FI/waterfalls",
+        "/rps_country_interest/FI/landmarks",
+        "/rps_country/FI"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q28303",
+      "name": "Campo de' Fiori",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "square in Rome, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q28303",
+      "coordinates": [
+        41.8957,
+        12.472
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks",
+        "/rps_country/IT"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3088422",
+      "name": "Kartalkaya",
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ski resort in Turkey"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3088422",
+      "coordinates": [
+        40.5903,
+        31.8081
+      ],
+      "paths": [
+        "/rps_country_interest/TR/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q36168",
+      "name": "Bridgetown",
+      "countries": [
+        {
+          "code": "BB",
+          "name": "Barbados"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of Barbados",
+        "namedAfter": "Tobias Bridge"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q36168",
+      "coordinates": [
+        13.0975,
+        -59.6167
+      ],
+      "paths": [
+        "/rps_interest/capitals"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3688",
+      "name": "Nouakchott",
+      "countries": [
+        {
+          "code": "MR",
+          "name": "Mauritania"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of Mauritania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3688",
+      "coordinates": [
+        18.0858,
+        -15.9785
+      ],
+      "paths": [
+        "/rps_country/MR",
+        "/rps_country_interest/MR/capitals"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q393309",
+      "name": "Žabljak",
+      "countries": [
+        {
+          "code": "ME",
+          "name": "Montenegro"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "village in Montenegro"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q393309",
+      "coordinates": [
+        43.1583,
+        19.1303
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/ME/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4113712",
+      "name": "National Gallery of Zimbabwe",
+      "countries": [
+        {
+          "code": "ZW",
+          "name": "Zimbabwe"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "contemporary art museum"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4113712",
+      "coordinates": [
+        -17.8253,
+        31.0489
+      ],
+      "paths": [
+        "/rps_country_interest/ZW/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4356944",
+      "name": "Vätsärin erämaa-alue",
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "wilderness area in Inari, Finland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4356944",
+      "coordinates": [
+        69.4651,
+        29.1303
+      ],
+      "paths": [
+        "/rps_country_interest/FI/natureReserves",
+        "/rps_country/FI"
+      ],
+      "checks": []
+    }
+  ]
+}

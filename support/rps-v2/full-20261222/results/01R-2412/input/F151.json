@@ -1,0 +1,306 @@
+{
+  "packet": "F151",
+  "places": [
+    {
+      "id": "wd:Q1348719",
+      "name": "Notre-Dame Cathedral",
+      "countries": [
+        {
+          "code": "LU",
+          "name": "Luxembourg"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Roman Catholic cathedral of Luxembourg"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1348719",
+      "coordinates": [
+        49.6097,
+        6.1316
+      ],
+      "paths": [
+        "/rps_country/LU"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1351046",
+      "name": "Marijampolė",
+      "countries": [
+        {
+          "code": "LT",
+          "name": "Lithuania"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Lithuania",
+        "namedAfter": "Vincas Mickevičius-Kapsukas"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1351046",
+      "coordinates": [
+        54.5567,
+        23.3544
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1374",
+      "name": "Matterhorn",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        },
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "4,478 m mountain between Zermatt (Valais, Switzerland) and Valtournenche (Aosta Valley, Italy)",
+        "prominenceMeters": 1043
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1374",
+      "coordinates": [
+        45.9764,
+        7.6586
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q14182",
+      "name": "Banjarmasin",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in South Kalimantan Province, Indonesia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14182",
+      "coordinates": [
+        -3.3144,
+        114.5923
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1431631",
+      "name": "Juanda International Airport",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in Surabaya, Indonesia",
+        "openedYear": 1990,
+        "managedBy": "InJourney Airports"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1431631",
+      "coordinates": [
+        -7.38,
+        112.7855
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1434767",
+      "name": "King's Gallery",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "the main public art gallery of Buckingham Palace",
+        "openedYear": 1962
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1434767",
+      "coordinates": [
+        51.4998,
+        -0.1424
+      ],
+      "paths": [
+        "/rps_country_interest/GB/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1439427",
+      "name": "Fossil Butte National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national monument in the United States",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1439427",
+      "coordinates": [
+        41.8644,
+        -110.776
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1445750",
+      "name": "Okinawa Churaumi Aquarium",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "aquarium in Okinawa, Japan",
+        "openedYear": 2002,
+        "managedBy": "Okinawa Churashima Foundation"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1445750",
+      "coordinates": [
+        26.6944,
+        127.8779
+      ],
+      "paths": [
+        "/rps_country_interest/JP/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1456246",
+      "name": "Saadjärv",
+      "countries": [
+        {
+          "code": "EE",
+          "name": "Estonia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Estonia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1456246",
+      "coordinates": [
+        58.5333,
+        26.6667
+      ],
+      "paths": [
+        "/rps_country_interest/EE/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q14638420",
+      "name": "Lake Ilopango",
+      "countries": [
+        {
+          "code": "SV",
+          "name": "El Salvador"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Crater lake in El Salvador"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14638420",
+      "coordinates": [
+        13.6667,
+        -89.05
+      ],
+      "paths": [
+        "/rps_country_interest/SV/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

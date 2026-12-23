@@ -1,0 +1,514 @@
+{
+  "packet": "L028",
+  "places": [
+    {
+      "id": "wd:Q49569262",
+      "name": "Tāwharanui Regional Park",
+      "countries": [
+        "NZ"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "coordinates": [
+        -36.3722,
+        174.8269
+      ],
+      "facts": {
+        "shortDescription": "regional park in New Zealand"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q500189",
+      "name": "M'banza-Kongo",
+      "countries": [
+        "AO"
+      ],
+      "groups": [
+        "regionalCities",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -6.2667,
+        14.25
+      ],
+      "facts": {
+        "shortDescription": "capital of Angola's northwestern Zaire Province",
+        "areaSquareKm": 0.622,
+        "elevationMeters": 408.0,
+        "unescoYear": 2017
+      },
+      "paths": [
+        "/rps_country/AO",
+        "/rps_country_interest/AO/regionalCities",
+        "/rps_country_interest/AO/unesco"
+      ]
+    },
+    {
+      "id": "wd:Q521251",
+      "name": "National Museum of Iraq",
+      "countries": [
+        "IQ"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        33.3286,
+        44.3858
+      ],
+      "facts": {
+        "shortDescription": "historical museum in Baghdad",
+        "inceptionYear": 1926,
+        "openedYear": 1926
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q5254696",
+      "name": "Delta National Forest",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "coordinates": [
+        32.7667,
+        -90.7833
+      ],
+      "facts": {
+        "shortDescription": "U.S. National Forest in Mississippi",
+        "namedAfter": "Mississippi River Delta"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q5254697",
+      "name": "Delta National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        29.25,
+        -89.2
+      ],
+      "facts": {
+        "shortDescription": "national Wildlife Refuge in Louisiana",
+        "inceptionYear": 1935,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q545033",
+      "name": "Randsfjorden",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        60.3903,
+        10.3942
+      ],
+      "facts": {
+        "shortDescription": "lake in Gran, Innlandet, Norway",
+        "areaSquareKm": 140.7,
+        "elevationMeters": 134.5
+      },
+      "paths": [
+        "/rps_country/NO",
+        "/rps",
+        "/rps_country_interest/NO/lakes",
+        "/rps_interest/landmarks",
+        "/rps_interest/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q5788",
+      "name": "Petra",
+      "countries": [
+        "JO"
+      ],
+      "groups": [
+        "filmLocations",
+        "historicSites",
+        "regionalCities",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        30.3286,
+        35.4419
+      ],
+      "facts": {
+        "shortDescription": "ancient rock-cut historical city in Jordan",
+        "inceptionYear": -800,
+        "areaSquareKm": 261.7,
+        "elevationMeters": 1075.0,
+        "unescoYear": 1985
+      },
+      "paths": [
+        "/rps_interest/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q595853",
+      "name": "Nakhon Nayok",
+      "countries": [
+        "TH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        14.2031,
+        101.215
+      ],
+      "facts": {
+        "shortDescription": "town in Nakhon Nayok province, Thailand"
+      },
+      "paths": [
+        "/rps_country_interest/TH/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps_country/TH"
+      ]
+    },
+    {
+      "id": "wd:Q614423",
+      "name": "Hovenweep National Monument",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "coordinates": [
+        37.3836,
+        -109.0683
+      ],
+      "facts": {
+        "shortDescription": "US national monument in San Juan County, Utah, and Montezuma County, Colorado in the United States",
+        "inceptionYear": 1923,
+        "areaSquareKm": 3.176,
+        "managedBy": "National Park Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q6398024",
+      "name": "Key Cave National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        34.752,
+        -87.7825
+      ],
+      "facts": {
+        "shortDescription": "National Wildlife Refuge",
+        "inceptionYear": 1997,
+        "elevationMeters": 161.0,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q661235",
+      "name": "Lagoa dos Patos",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        -31.15,
+        -51.39
+      ],
+      "facts": {
+        "shortDescription": "lake in Rio Grande do Sul, Brazil",
+        "areaSquareKm": 10000.0,
+        "elevationMeters": 5.0
+      },
+      "paths": [
+        "/rps_country_interest/BR/lakes",
+        "/rps_country_interest/BR/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q6612760",
+      "name": "Mariana Trench Marine National Monument",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "coordinates": [
+        15.175,
+        147.505
+      ],
+      "facts": {
+        "shortDescription": "US national monument in the Mariana Archipelago",
+        "inceptionYear": 2009
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/natureReserves",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q70114795",
+      "name": "Calle Plateros",
+      "countries": [
+        "PE"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "coordinates": [
+        -13.516,
+        -71.9802
+      ],
+      "facts": {
+        "shortDescription": "street in Cusco, Peru"
+      },
+      "paths": [
+        "/rps_country/PE",
+        "/rps_country_interest/PE/unesco",
+        "/rps_country_interest/PE/landmarks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q707850",
+      "name": "Jewish Museum in Prague",
+      "countries": [
+        "CZ"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        50.0903,
+        14.4211
+      ],
+      "facts": {
+        "shortDescription": "museum in Czechia",
+        "inceptionYear": 1906
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CZ/landmarks",
+        "/rps_interest/museums"
+      ]
+    },
+    {
+      "id": "wd:Q726993",
+      "name": "Cotabato City",
+      "countries": [
+        "PH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        7.2167,
+        124.25
+      ],
+      "facts": {
+        "shortDescription": "city of the Philippines",
+        "areaSquareKm": 176.0,
+        "elevationMeters": 102.0
+      },
+      "paths": [
+        "/rps_country_interest/PH/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q7493888",
+      "name": "Shelly Beach",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        -33.8005,
+        151.298
+      ],
+      "facts": {
+        "shortDescription": "beach in Manly, New South Wales, Australia",
+        "elevationMeters": 12.0
+      },
+      "paths": [
+        "/rps_country_interest/AU/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q7538120",
+      "name": "Skyway Fishing Pier State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        27.6781,
+        -82.6781
+      ],
+      "facts": {
+        "shortDescription": "Florida State Park",
+        "inceptionYear": 1994
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q7753203",
+      "name": "The National Museum of Play",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        43.1525,
+        -77.6017
+      ],
+      "facts": {
+        "shortDescription": "national museum dedicated to toys and play located in Rochester, New York, United States",
+        "inceptionYear": 1969
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q821557",
+      "name": "Nice Côte d'Azur Airport",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        43.6653,
+        7.215
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Côte d'Azur, France",
+        "elevationMeters": 4.0,
+        "openedYear": 1944,
+        "namedAfter": "Nice, French Riviera"
+      },
+      "paths": [
+        "/rps_country_interest/FR/airports"
+      ]
+    },
+    {
+      "id": "wd:Q854130",
+      "name": "Cape Town International Airport",
+      "countries": [
+        "ZA"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        -33.9694,
+        18.5972
+      ],
+      "facts": {
+        "shortDescription": "airport in Cape Town, South Africa",
+        "elevationMeters": 46.0,
+        "openedYear": 1954,
+        "managedBy": "Airports Company South Africa"
+      },
+      "paths": [
+        "/rps_country/ZA",
+        "/rps"
+      ]
+    }
+  ]
+}

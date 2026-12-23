@@ -1,0 +1,324 @@
+{
+  "packet": "F093",
+  "places": [
+    {
+      "id": "wd:Q5050277",
+      "name": "Castle Rock National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "offshore from Crescent City in northern California",
+        "namedAfter": "Castle Rock",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5050277",
+      "coordinates": [
+        41.7618,
+        -124.2495
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q513450",
+      "name": "Monongahela National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest in West Virginia, United States",
+        "highestPoint": "Spruce Knob",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q513450",
+      "coordinates": [
+        38.9292,
+        -79.8478
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/natureReserves",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5187744",
+      "name": "Cronulla Beach",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Sydney, NSW"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5187744",
+      "coordinates": [
+        -34.0515,
+        151.156
+      ],
+      "paths": [
+        "/rps_country/AU"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q530324",
+      "name": "Flaine",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "human settlement"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q530324",
+      "coordinates": [
+        46.0069,
+        6.6919
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q5511",
+      "name": "Lake Tanganyika",
+      "countries": [
+        {
+          "code": "BI",
+          "name": "Burundi"
+        },
+        {
+          "code": "CD",
+          "name": "Democratic Republic of the Congo"
+        },
+        {
+          "code": "TZ",
+          "name": "Tanzania"
+        },
+        {
+          "code": "ZM",
+          "name": "Zambia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake between Tanzania, DR Congo, Burundi and Zambia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5511",
+      "coordinates": [
+        -6.1,
+        29.5
+      ],
+      "paths": [
+        "/rps_country/BI",
+        "/rps_country_interest/BI/landmarks",
+        "/rps_country_interest/CD/lakes",
+        "/rps_country_interest/BI/lakes"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q555991",
+      "name": "Sarawak Chamber",
+      "countries": [
+        {
+          "code": "MY",
+          "name": "Malaysia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cave"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q555991",
+      "coordinates": [
+        4.0719,
+        114.8768
+      ],
+      "paths": [
+        "/rps_country_interest/MY/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q5598364",
+      "name": "Grays Lake National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5598364",
+      "coordinates": [
+        43.063,
+        -111.427
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q5617576",
+      "name": "Gulf of Mannar Marine National Park",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area of Indian coastline"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5617576",
+      "coordinates": [
+        9.1375,
+        79.4725
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q5898995",
+      "name": "Hopatcong State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Morris County, New Jersey",
+        "managedBy": "New Jersey Division of Parks and Forestry"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5898995",
+      "coordinates": [
+        40.9144,
+        -74.6653
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q61944",
+      "name": "Semey",
+      "countries": [
+        {
+          "code": "KZ",
+          "name": "Kazakhstan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Eastern Kazakhstan, capital of Abay Region"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q61944",
+      "coordinates": [
+        50.4111,
+        80.2275
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/KZ/regionalCities"
+      ],
+      "checks": []
+    }
+  ]
+}

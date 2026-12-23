@@ -1,0 +1,350 @@
+{
+  "packet": "F002",
+  "places": [
+    {
+      "id": "wd:Q6175562",
+      "name": "Jefferson Patterson Park & Museum",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "archive organization in Leonardtown, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6175562",
+      "coordinates": [
+        38.3996,
+        -76.5065
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": [
+        "evidence",
+        "geography",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2396956",
+      "name": "Coxen Hole",
+      "countries": [
+        {
+          "code": "HN",
+          "name": "Honduras"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Honduras"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2396956",
+      "coordinates": [
+        16.3167,
+        -86.5375
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/HN/regionalCities",
+        "/rps_country/HN"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q253042",
+      "name": "Saalbach-Hinterglemm",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality in Zell am See District, Salzburg, Austria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q253042",
+      "coordinates": [
+        47.3833,
+        12.6333
+      ],
+      "paths": [
+        "/rps_country_interest/AT/landmarks",
+        "/rps_country/AT"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q559834",
+      "name": "Bharatpur",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Rajasthan, India"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q559834",
+      "coordinates": [
+        27.2172,
+        77.49
+      ],
+      "paths": [
+        "/rps_country_interest/IN/regionalCities",
+        "/rps_country/IN",
+        "/rps"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q10532185",
+      "name": "High Coast/Kvarken Archipelago",
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        },
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage Site in Sweden and Finland",
+        "unescoYear": 2000,
+        "namedAfter": "High Coast, Kvarken Archipelago"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q10532185",
+      "coordinates": [
+        63.0667,
+        20.45
+      ],
+      "paths": [
+        "/rps_country_interest/FI/unesco",
+        "/rps_country/FI",
+        "/rps_country/SE",
+        "/rps_interest/unesco",
+        "/rps_country_interest/SE/unesco"
+      ],
+      "checks": [
+        "geography",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q1632877",
+      "name": "Rock Paintings of Hua Mountain",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "caves",
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "rock paintings on cliffs in Ningming County, Guangxi, China",
+        "unescoYear": 2016
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1632877",
+      "coordinates": [
+        22.2483,
+        107.0423
+      ],
+      "paths": [
+        "/rps_interest/caves",
+        "/rps_country_interest/CN/caves"
+      ],
+      "checks": [
+        "group",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q49233",
+      "name": "Orlando",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in and county seat of Orange County, Florida, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49233",
+      "coordinates": [
+        28.5336,
+        -81.3867
+      ],
+      "paths": [
+        "/rps_country_interest/US/regionalCities",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q911953",
+      "name": "Camino Real de Tierra Adentro",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        },
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cultural_landscape",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "northernmost of Mexico City‘s four \"royal roads\"",
+        "unescoYear": 2010
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q911953",
+      "coordinates": [
+        22.6081,
+        -102.3792
+      ],
+      "paths": [
+        "/rps_country_interest/MX/landmarks",
+        "/rps_country/MX",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": [
+        "geography",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q15278408",
+      "name": "Gebel Barkal and the Sites of the Napatan Region",
+      "countries": [
+        {
+          "code": "SD",
+          "name": "Sudan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "unescoYear": 2003
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15278408",
+      "coordinates": [
+        18.5333,
+        31.8167
+      ],
+      "paths": [
+        "/rps_interest/historicSites",
+        "/rps",
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q1544549",
+      "name": "Green Island National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Australia",
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1544549",
+      "coordinates": [
+        -16.7597,
+        145.9744
+      ],
+      "paths": [
+        "/rps_country_interest/AU/nationalParks",
+        "/rps_interest/nationalParks",
+        "/rps_country/AU"
+      ],
+      "checks": [
+        "geography"
+      ]
+    }
+  ]
+}

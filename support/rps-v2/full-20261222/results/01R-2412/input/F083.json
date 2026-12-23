@@ -1,0 +1,311 @@
+{
+  "packet": "F083",
+  "places": [
+    {
+      "id": "wd:Q49550396",
+      "name": "Ringing Rocks County Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "county park in Bucks County, Pennsylvania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49550396",
+      "coordinates": [
+        40.5614,
+        -75.1267
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5149398",
+      "name": "Colt Creek State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Florida, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5149398",
+      "coordinates": [
+        28.3033,
+        -82.0558
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5194321",
+      "name": "Cunningham Falls State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Maryland, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5194321",
+      "coordinates": [
+        39.5992,
+        -77.4508
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5448853",
+      "name": "Fillmore Glen State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Cayuga County, New York",
+        "managedBy": "New York State Office of Parks, Recreation and Historic Preservation"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5448853",
+      "coordinates": [
+        42.7,
+        -76.42
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q546122",
+      "name": "Eddystone Lighthouse",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "groups": [
+        "landmarks",
+        "lighthouses"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lighthouse on the Eddystone Rocks, England",
+        "heightMeters": 49.0,
+        "architect": "James Nicholas Douglass",
+        "managedBy": "Trinity House"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q546122",
+      "coordinates": [
+        50.18,
+        -4.265
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q5535556",
+      "name": "Geopark Shetland",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "geopark in Shetland Islands, Scotland, UK"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5535556",
+      "coordinates": [
+        60.3,
+        -1.2
+      ],
+      "paths": [
+        "/rps_country/GB",
+        "/rps",
+        "/rps_country_interest/GB/stateAndRegionalParks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q58337",
+      "name": "Banff",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "regionalCities",
+        "skiResorts"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Alberta, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q58337",
+      "coordinates": [
+        51.1781,
+        -115.572
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q597649",
+      "name": "Charlotte Douglas International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in Charlotte, North Carolina, United States",
+        "openedYear": 1935,
+        "namedAfter": "Ben Elbert Douglas, Sr., Charlotte"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q597649",
+      "coordinates": [
+        35.2139,
+        -80.9431
+      ],
+      "paths": [
+        "/rps_country_interest/US/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6610",
+      "name": "Yakutsk",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in eastern Russia, capital of the Republic of Sakha (Yakutia)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6610",
+      "coordinates": [
+        62.0272,
+        129.7319
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/RU/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q71719",
+      "name": "Hollywood Walk of Fame",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "more than 2,700 five-pointed terrazzo and brass stars embedded in the sidewalks along 15 blocks of Hollywood Boulevard and three blocks of Vine Street in Hollywood, California",
+        "openedYear": 1960
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q71719",
+      "coordinates": [
+        34.1014,
+        -118.345
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

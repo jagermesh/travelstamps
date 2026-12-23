@@ -1,0 +1,325 @@
+{
+  "packet": "F032",
+  "places": [
+    {
+      "id": "wd:Q5944942",
+      "name": "Tule Lake National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national monument in California",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5944942",
+      "coordinates": [
+        41.8894,
+        -121.3747
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q729447",
+      "name": "Dobele",
+      "countries": [
+        {
+          "code": "LV",
+          "name": "Latvia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city and capital of Dobele Municipality, Latvia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q729447",
+      "coordinates": [
+        56.6258,
+        23.2811
+      ],
+      "paths": [
+        "/rps_country/LV",
+        "/rps",
+        "/rps_country_interest/LV/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q10345069",
+      "name": "Desengano State Park",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in the state of Rio de Janeiro, Brazil"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q10345069",
+      "coordinates": [
+        -21.8655,
+        -41.9012
+      ],
+      "paths": [
+        "/rps_country_interest/BR/stateAndRegionalParks",
+        "/rps_country/BR",
+        "/rps",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1054191",
+      "name": "Centre de Flacq",
+      "countries": [
+        {
+          "code": "MU",
+          "name": "Mauritius"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1054191",
+      "coordinates": [
+        -20.2002,
+        57.7177
+      ],
+      "paths": [
+        "/rps_country_interest/MU/regionalCities",
+        "/rps_country/MU",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q11074678",
+      "name": "Chengdu Tianfu International Airport",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in Chengdu, Sichuan, China",
+        "openedYear": 2021,
+        "namedAfter": "Chengdu"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q11074678",
+      "coordinates": [
+        30.319,
+        104.445
+      ],
+      "paths": [
+        "/rps_country/CN",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1205940",
+      "name": "Prince Mohammad Bin Abdulaziz International Airport",
+      "countries": [
+        {
+          "code": "SA",
+          "name": "Saudi Arabia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Medina’s airport",
+        "openedYear": 1974,
+        "namedAfter": "Muhammad bin Abdulaziz Al Saud"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1205940",
+      "coordinates": [
+        24.5517,
+        39.7142
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1286354",
+      "name": "Maritime Museum of Barcelona",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum",
+        "openedYear": 1941
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1286354",
+      "coordinates": [
+        41.375,
+        2.1764
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/ES/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1450630",
+      "name": "Czartoryski Museum",
+      "countries": [
+        {
+          "code": "PL",
+          "name": "Poland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Art museum in Kraków, Poland",
+        "openedYear": 1887,
+        "namedAfter": "House of Czartoryski"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1450630",
+      "coordinates": [
+        50.0646,
+        19.94
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/PL/landmarks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1564046",
+      "name": "HMAS Australia",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "1911 Indefatigable-class battlecruiser",
+        "managedBy": "Royal Navy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1564046",
+      "coordinates": [
+        -33.8903,
+        151.7681
+      ],
+      "paths": [
+        "/rps_interest/diveSites",
+        "/rps_country_interest/AU/diveSites",
+        "/rps",
+        "/rps_country/AU"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1744024",
+      "name": "Slovak National Gallery",
+      "countries": [
+        {
+          "code": "SK",
+          "name": "Slovakia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Art Gallery in Bratislava, Slovakia",
+        "openedYear": 1943
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1744024",
+      "coordinates": [
+        48.14,
+        17.1086
+      ],
+      "paths": [
+        "/rps_country_interest/SK/museums",
+        "/rps_country/SK",
+        "/rps_country_interest/SK/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

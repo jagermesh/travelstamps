@@ -1,0 +1,237 @@
+{
+  "packet": "L108",
+  "places": [
+    {
+      "id": "wd:Q28934",
+      "findings": [
+        {
+          "path": "/rps_country/BE",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Международный аэропорт в Бельгии создаёт риск подмены самостоятельной цели поездки транспортным узлом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q292217",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MU/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны остров в Маврикии и его площадь, но отсутствуют конкретные достопримечательные особенности острова."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2985097",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IN/nationalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка, страна и год основания согласованы, однако отсутствуют сведения о конкретных видах животных, экосистемах или природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3034795",
+      "findings": [
+        {
+          "path": "/rps_country/SI",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Ботанический сад в Словении имеет определённую специализацию, известный год основания и указанную площадь."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3064279",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CL/museums",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Музей естественной истории в Чили имеет конкретную тематическую специализацию и документированный год основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q319327",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота характеризуют национальный парк, однако отсутствуют сведения о природных особенностях, определяющих его привлекательность как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q321475",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание города, площадь и высота не раскрывают конкретных особенностей, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q328625",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Указаны тип города, год основания и площадь, но отсутствуют конкретные культурные, исторические или природные объекты интереса."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3287362",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Страна указана в каталоге, а крупный комплекс мараэ, его площадь и год ЮНЕСКО дают конкретные основания исторического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3329434",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PL/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Национальный музей в Польше имеет документированную историю, однако отсутствуют конкретные характеристики музея как достопримечательности."
+        },
+        {
+          "path": "/rps_country_interest/PL/museums",
+          "status": "consistent",
+          "fields": ["name", "countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Археологический профиль в названии, характеристика национального музея в Польше и даты основания и открытия позволяют сравнивать музейные учреждения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364034",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка штата, страна и год основания согласованы, однако отсутствуют конкретные ландшафтные или природные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364602",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Региональный природный парк описан как охраняемая территория, а площадь 72 квадратных километра позволяет сравнивать масштаб таких парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3389250",
+      "findings": [
+        {
+          "path": "/rps_country/CH",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Страна указана в каталоге, тип объекта согласован с описанием, высота водопада 116 метров характеризует самостоятельную природную достопримечательность."
+        },
+        {
+          "path": "/rps_country_interest/CH/waterfalls",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Категория и описание согласованы, страна указана в каталоге, высота водопада служит конкретной характеристикой для профильного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q36405",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Ранний год основания характеризует историю города, однако отсутствуют сведения о конкретных сохранившихся исторических объектах или других достопримечательностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3679864",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны мечеть в Москве и год основания, однако отсутствуют конкретные архитектурные, художественные или культурные особенности объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q373023",
+      "findings": [
+        {
+          "path": "/rps_country/CN",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание города окружного уровня и его площадь создают риск смешения характеристик административной территории с характеристиками непосредственно городского поселения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37400",
+      "findings": [
+        {
+          "path": "/rps_country/MM",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Столичный статус и общие характеристики города согласованы, однако отсутствуют конкретные особенности, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3783595",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NL/landmarks",
+          "status": "insufficient",
+          "fields": ["name", "countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Название обозначает тематику музея, известны даты его истории, однако отсутствуют конкретные характеристики объекта, значимые для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3832",
+      "findings": [
+        {
+          "path": "/rps_country/CF",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Столица Центральноафриканской Республики описана общими историческими и географическими характеристиками без конкретных объектов самостоятельного туристического интереса."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3849858",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Указаны тип охраняемого объекта, расположение в Пуэрто-Рико и управляющая служба, однако отсутствуют характеристики охраняемых видов и экосистем."
+        }
+      ]
+    }
+  ]
+}

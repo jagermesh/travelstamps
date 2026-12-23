@@ -1,0 +1,511 @@
+{
+  "packet": "L083",
+  "places": [
+    {
+      "id": "wd:Q1540273",
+      "name": "Matsalu National Park",
+      "countries": [
+        "EE"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        58.76,
+        23.5969
+      ],
+      "facts": {
+        "shortDescription": "protected area in Estonia",
+        "inceptionYear": 2004,
+        "areaSquareKm": 488.6
+      },
+      "paths": [
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1547654",
+      "name": "Lummelunda cave",
+      "countries": [
+        "SE"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        57.7407,
+        18.4115
+      ],
+      "facts": {
+        "shortDescription": "cave on Gotland, Sweden",
+        "inceptionYear": 1989,
+        "areaSquareKm": 0.1663,
+        "managedBy": "Gotland County Administrative Board"
+      },
+      "paths": [
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q1553329",
+      "name": "Grands-Jardins National Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        47.6833,
+        -70.85
+      ],
+      "facts": {
+        "shortDescription": "national park of Quebec",
+        "inceptionYear": 1981,
+        "areaSquareKm": 318.9,
+        "managedBy": "Société des établissements de plein air du Québec"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1554840",
+      "name": "Gunnison National Forest",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "coordinates": [
+        38.7032,
+        -107.2167
+      ],
+      "facts": {
+        "shortDescription": "U.S. National Forest in Mesa, Gunnison, Hinsdale and Saguache Counties in Western part of the U.S. state of Colorado",
+        "inceptionYear": 1905,
+        "areaSquareKm": 6745.3,
+        "namedAfter": "John Williams Gunnison",
+        "highestPoint": "Castle Peak"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1557148",
+      "name": "Two Lights State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        43.5667,
+        -70.2167
+      ],
+      "facts": {
+        "shortDescription": "state park on Cape Elizabeth, Maine"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1568140",
+      "name": "Hafragilsfoss",
+      "countries": [
+        "IS"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        65.8325,
+        -16.4
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Iceland",
+        "heightMeters": 27.0
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q156974",
+      "name": "Ústí nad Labem",
+      "countries": [
+        "CZ"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        50.6592,
+        14.0417
+      ],
+      "facts": {
+        "shortDescription": "city in Ústí nad Labem Region, Czech Republic",
+        "inceptionYear": 1056,
+        "areaSquareKm": 94.0,
+        "elevationMeters": 218.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1570082",
+      "name": "Pyramid of Userkaf",
+      "countries": [
+        "EG"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        29.8735,
+        31.2189
+      ],
+      "facts": {
+        "shortDescription": "smooth-sided pyramid",
+        "elevationMeters": 58.0
+      },
+      "paths": [
+        "/rps_country_interest/EG/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1571016",
+      "name": "Hecla-Grindstone Provincial Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        51.185,
+        -96.5817
+      ],
+      "facts": {
+        "shortDescription": "provincial park in Manitoba",
+        "inceptionYear": 1969,
+        "areaSquareKm": 1084.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/CA"
+      ]
+    },
+    {
+      "id": "wd:Q1574010",
+      "name": "Mljet Nacionalni Park",
+      "countries": [
+        "HR"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        42.7817,
+        17.3852
+      ],
+      "facts": {
+        "shortDescription": "national park in Croatia",
+        "inceptionYear": 1960,
+        "areaSquareKm": 53.8
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q15933552",
+      "name": "Australian Fossil Mammal Sites (Riversleigh / Naracoorte)",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        -19.0833,
+        138.7167
+      ],
+      "facts": {
+        "shortDescription": "World Heritage site in Australia",
+        "inceptionYear": 1994,
+        "areaSquareKm": 103.3,
+        "unescoYear": 1994
+      },
+      "paths": [
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q160556",
+      "name": "Berlin Brandenburg Airport",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        52.3622,
+        13.5007
+      ],
+      "facts": {
+        "shortDescription": "airport serving Berlin, Germany",
+        "areaSquareKm": 14.7,
+        "elevationMeters": 47.5,
+        "openedYear": 2020,
+        "managedBy": "Flughafen Berlin Brandenburg GmbH",
+        "namedAfter": "Berlin, Brandenburg",
+        "architect": "Busmann + Haberer, Gerkan, Marg and Partners"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q162279",
+      "name": "Kuopio",
+      "countries": [
+        "FI"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        62.8925,
+        27.6783
+      ],
+      "facts": {
+        "shortDescription": "city in the region of Northern Savonia in Finland",
+        "inceptionYear": 1653,
+        "areaSquareKm": 3241.7,
+        "elevationMeters": 82.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1625209",
+      "name": "Frontenac National Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        45.8667,
+        -71.2167
+      ],
+      "facts": {
+        "shortDescription": "national park of Quebec",
+        "inceptionYear": 1987,
+        "areaSquareKm": 156.5,
+        "managedBy": "Société des établissements de plein air du Québec"
+      },
+      "paths": [
+        "/rps_country/CA",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q16318627",
+      "name": "Abeno Harukas",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "coordinates": [
+        34.6459,
+        135.5143
+      ],
+      "facts": {
+        "shortDescription": "skyscraper in Osaka",
+        "inceptionYear": 2014,
+        "areaSquareKm": 0.353,
+        "openedYear": 2014,
+        "managedBy": "Kintetsu Real Estate",
+        "heightMeters": 300,
+        "architect": "César Pelli, Takenaka Corporation",
+        "floors": 60
+      },
+      "paths": [
+        "/rps_country/JP"
+      ]
+    },
+    {
+      "id": "wd:Q165204",
+      "name": "Mérida",
+      "countries": [
+        "MX"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        20.97,
+        -89.62
+      ],
+      "facts": {
+        "shortDescription": "capital city of Yucatan, Mexico",
+        "inceptionYear": 1542,
+        "areaSquareKm": 883.4,
+        "elevationMeters": 12.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q16919503",
+      "name": "Portage Lakes State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        40.9692,
+        -81.5569
+      ],
+      "facts": {
+        "shortDescription": "park in Ohio, USA",
+        "inceptionYear": 1949
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q172822",
+      "name": "Hoover Dam",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        36.0158,
+        -114.7378
+      ],
+      "facts": {
+        "shortDescription": "hydroelectric dam on the Colorado River, United States",
+        "inceptionYear": 1931,
+        "openedYear": 1936,
+        "namedAfter": "Herbert Hoover, Boulder Canyon",
+        "heightMeters": 376,
+        "architect": "Gordon Kaufmann",
+        "architecturalStyle": "Art Deco architecture"
+      },
+      "paths": [
+        "/rps_country_interest/US/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q172996",
+      "name": "George Town",
+      "countries": [
+        "KY"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        19.2964,
+        -81.3817
+      ],
+      "facts": {
+        "shortDescription": "capital and largest city of the Cayman Islands",
+        "areaSquareKm": 29.0,
+        "elevationMeters": 10.0,
+        "namedAfter": "George III of Great Britain"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1742613",
+      "name": "Scheyville National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -33.5942,
+        150.8928
+      ],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "inceptionYear": 1996,
+        "areaSquareKm": 9.332,
+        "elevationMeters": 30.0,
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/AU/nationalParks"
+      ]
+    }
+  ]
+}

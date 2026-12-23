@@ -1,0 +1,312 @@
+{
+  "packet": "F182",
+  "places": [
+    {
+      "id": "wd:Q6477545",
+      "name": "Lake Roosevelt National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national recreation area in the U.S. state of Washington",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6477545",
+      "coordinates": [
+        48.1074,
+        -118.213
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q662652",
+      "name": "Imperial Crypt",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "burial place of the House of Habsburg"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q662652",
+      "coordinates": [
+        48.2056,
+        16.3697
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q675326",
+      "name": "Kunsthaus Bregenz",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "contemporary art museum in Austria",
+        "openedYear": 1997,
+        "architect": "Peter Zumthor"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q675326",
+      "coordinates": [
+        47.505,
+        9.7473
+      ],
+      "paths": [
+        "/rps_country/AT",
+        "/rps_country_interest/AT/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q676576",
+      "name": "Ronald Reagan Washington National Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Arlington County, Virginia, near Washington, D.C., United States",
+        "openedYear": 1941,
+        "architect": "César Pelli",
+        "namedAfter": "Ronald Reagan, Washington, D.C.",
+        "managedBy": "Metropolitan Washington Airports Authority"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q676576",
+      "coordinates": [
+        38.854,
+        -77.042
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q677383",
+      "name": "New Palace",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Barry Lyndon"
+      ],
+      "facts": {
+        "shortDescription": "Palace in Sanssouci, Potsdam, Brandenburg, Germany",
+        "openedYear": 1769,
+        "architect": "Johann Gottfried Büring, Heinrich Ludewig Manger",
+        "architecturalStyle": "baroque architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q677383",
+      "coordinates": [
+        52.4013,
+        13.016
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q679067",
+      "name": "Wilhelma",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoological-botanical garden in Germany",
+        "namedAfter": "Wilhelm I of Württemberg"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q679067",
+      "coordinates": [
+        48.805,
+        9.205
+      ],
+      "paths": [
+        "/rps_country_interest/DE/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6886445",
+      "name": "Moapa Valley National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in the United States",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6886445",
+      "coordinates": [
+        36.7083,
+        -114.713
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q7011245",
+      "name": "New River Gorge National Park and Preserve",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "unit of the United States National Park System in West Virginia",
+        "highestPoint": "Swell Mountain",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7011245",
+      "coordinates": [
+        37.9608,
+        -81.0817
+      ],
+      "paths": [
+        "/rps_country_interest/US/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7099832",
+      "name": "Orango Islands National Park",
+      "countries": [
+        {
+          "code": "GW",
+          "name": "Guinea-Bissau"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Guinea-Bissau"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7099832",
+      "coordinates": [
+        11.0658,
+        -16.138
+      ],
+      "paths": [
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7202498",
+      "name": "Platte River State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Nebraska, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7202498",
+      "coordinates": [
+        40.9925,
+        -96.2108
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "packet": "L117",
+  "places": [
+    {
+      "id": "wd:Q14440",
+      "name": "Iquique",
+      "countries": [
+        "CL"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -20.2141,
+        -70.1524
+      ],
+      "facts": {
+        "shortDescription": "port city in Chile",
+        "areaSquareKm": 20.9,
+        "elevationMeters": 1.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q14442",
+      "name": "Lake Brienz",
+      "countries": [
+        "CH"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        46.7167,
+        7.95
+      ],
+      "facts": {
+        "shortDescription": "lake in the Berne Canton, Switzerland",
+        "areaSquareKm": 29.8,
+        "elevationMeters": 564.0
+      },
+      "paths": [
+        "/rps_interest/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q14689340",
+      "name": "Waubonsie State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        40.6722,
+        -95.6883
+      ],
+      "facts": {
+        "shortDescription": "State park in Fremont County, Iowa",
+        "inceptionYear": 1926
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q14706379",
+      "name": "Hither Hills State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        41.01,
+        -72.01
+      ],
+      "facts": {
+        "shortDescription": "state park in Suffolk County, New York, United States",
+        "managedBy": "New York State Office of Parks, Recreation and Historic Preservation"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q14714352",
+      "name": "Tu-Endie-Wei State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        38.8392,
+        -82.1408
+      ],
+      "facts": {
+        "shortDescription": "State park in Mason County, West Virginia",
+        "elevationMeters": 173.0
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q147557",
+      "name": "Snaefell",
+      "countries": [
+        "IM"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        54.2633,
+        -4.4616
+      ],
+      "facts": {
+        "shortDescription": "621m high mountain in Isle of Man",
+        "elevationMeters": 621.0
+      },
+      "paths": [
+        "/rps_country_interest/IM/mountains"
+      ]
+    },
+    {
+      "id": "wd:Q1478056",
+      "name": "Ingapirca",
+      "countries": [
+        "EC"
+      ],
+      "groups": [
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        -2.5397,
+        -78.875
+      ],
+      "facts": {
+        "shortDescription": "Archaeological site in Ecuador",
+        "elevationMeters": 3123.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/EC/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q1516096",
+      "name": "Tochal",
+      "countries": [
+        "IR"
+      ],
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        35.8842,
+        51.4197
+      ],
+      "facts": {
+        "shortDescription": "mountain in Iran",
+        "elevationMeters": 3964.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q151765",
+      "name": "Commerzbank Tower",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "coordinates": [
+        50.1112,
+        8.6744
+      ],
+      "facts": {
+        "shortDescription": "skyscraper in Frankfurt, Germany",
+        "inceptionYear": 1997,
+        "areaSquareKm": 0.091,
+        "namedAfter": "Commerzbank AG",
+        "heightMeters": 300,
+        "architect": "Norman Foster",
+        "architecturalStyle": "modern architecture",
+        "floors": 56
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1551842",
+      "name": "Khao Laem Ya – Mu Ko Samet National Park",
+      "countries": [
+        "TH"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        12.5908,
+        101.4169
+      ],
+      "facts": {
+        "shortDescription": "national park of Thailand",
+        "inceptionYear": 1981,
+        "areaSquareKm": 131.0
+      },
+      "paths": [
+        "/rps_country_interest/TH/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q157034",
+      "name": "Kruševo",
+      "countries": [
+        "MK"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        41.37,
+        21.2483
+      ],
+      "facts": {
+        "shortDescription": "town and seat of Kruševo Municipality, North Macedonia",
+        "elevationMeters": 1350.0
+      },
+      "paths": [
+        "/rps_country/MK"
+      ]
+    },
+    {
+      "id": "wd:Q160493",
+      "name": "Inverness",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        57.4839,
+        -4.2258
+      ],
+      "facts": {
+        "shortDescription": "city in the Highlands of Scotland, United Kingdom",
+        "areaSquareKm": 20.7
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q162442",
+      "name": "Prayagraj",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        25.45,
+        81.85
+      ],
+      "facts": {
+        "shortDescription": "metropolis in Uttar Pradesh, India",
+        "areaSquareKm": 82.0,
+        "elevationMeters": 98.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1631583",
+      "name": "Jacques-Cartier National Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        47.3333,
+        -71.35
+      ],
+      "facts": {
+        "shortDescription": "provincial park north of Québec City, Canada",
+        "inceptionYear": 1981,
+        "areaSquareKm": 670.6,
+        "namedAfter": "Rivière Jacques-Cartier"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q16507472",
+      "name": "Stirling Falls",
+      "countries": [
+        "NZ"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -44.6101,
+        167.871
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Milford Sound, New Zealand",
+        "heightMeters": 155
+      },
+      "paths": [
+        "/rps_country_interest/NZ/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q16558",
+      "name": "Fort Worth",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        32.7564,
+        -97.3325
+      ],
+      "facts": {
+        "shortDescription": "city and county seat of Tarrant County, Texas, United States",
+        "inceptionYear": 1849,
+        "areaSquareKm": 916.8,
+        "elevationMeters": 216.0,
+        "namedAfter": "William J. Worth"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q167109",
+      "name": "Eger",
+      "countries": [
+        "HU"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        47.8989,
+        20.3747
+      ],
+      "facts": {
+        "shortDescription": "city in Hungary",
+        "areaSquareKm": 92.2,
+        "elevationMeters": 165.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q16810",
+      "name": "Kaohsiung International Airport",
+      "countries": [
+        "TW"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        22.5769,
+        120.35
+      ],
+      "facts": {
+        "shortDescription": "airport in Kaohsiung City, Taiwan",
+        "elevationMeters": 9.4,
+        "openedYear": 1938,
+        "managedBy": "Civil Aeronautics Administration",
+        "namedAfter": "Kaohsiung"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q16921416",
+      "name": "Maritime Greenwich",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "coordinates": [
+        51.4778,
+        0.0
+      ],
+      "facts": {
+        "shortDescription": "World Heritage site in the United Kingdom",
+        "unescoYear": 1997
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q171639",
+      "name": "Ashdod",
+      "countries": [
+        "IL"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        31.7978,
+        34.6503
+      ],
+      "facts": {
+        "shortDescription": "city in Israel",
+        "inceptionYear": 1956,
+        "areaSquareKm": 47.2,
+        "elevationMeters": 24.0
+      },
+      "paths": [
+        "/rps_country_interest/IL/regionalCities"
+      ]
+    }
+  ]
+}

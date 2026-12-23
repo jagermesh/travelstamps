@@ -1,0 +1,501 @@
+{
+  "packet": "L074",
+  "places": [
+    {
+      "id": "wd:Q192225",
+      "name": "Netanya",
+      "countries": [
+        "IL"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        32.3286,
+        34.8567
+      ],
+      "facts": {
+        "shortDescription": "city in Israel",
+        "inceptionYear": 1929,
+        "areaSquareKm": 29.0,
+        "elevationMeters": 35.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1929363",
+      "name": "Playa del Inglés",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        27.75,
+        -15.5806
+      ],
+      "facts": {
+        "shortDescription": "sea resort in the south coast of the island of Gran Canaria"
+      },
+      "paths": [
+        "/rps_country_interest/ES/beaches"
+      ]
+    },
+    {
+      "id": "wd:Q193420",
+      "name": "Miercurea Ciuc",
+      "countries": [
+        "RO"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        46.3594,
+        25.8039
+      ],
+      "facts": {
+        "shortDescription": "capital of the county of Harghita, Romania",
+        "inceptionYear": 1427,
+        "areaSquareKm": 118.8,
+        "elevationMeters": 662.0
+      },
+      "paths": [
+        "/rps_country/RO"
+      ]
+    },
+    {
+      "id": "wd:Q1938854",
+      "name": "Misol Há",
+      "countries": [
+        "MX"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        17.3908,
+        -91.9985
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Chiapas, Mexico"
+      },
+      "paths": [
+        "/rps_country/MX"
+      ]
+    },
+    {
+      "id": "wd:Q1970614",
+      "name": "Rila Monastery Nature Park",
+      "countries": [
+        "BG"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        42.1479,
+        23.6272
+      ],
+      "facts": {
+        "shortDescription": "nature park in Kyustendil, Bulgaria",
+        "inceptionYear": 1992,
+        "areaSquareKm": 252.5
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1970945",
+      "name": "Buffalo AKG Art Museum",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        42.9325,
+        -78.8756
+      ],
+      "facts": {
+        "shortDescription": "art museum in New York, US",
+        "inceptionYear": 1890,
+        "architect": "Augustus Saint-Gaudens, Edward Brodhead Green"
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q19746970",
+      "name": "Pandawa Beach",
+      "countries": [
+        "ID"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        -8.8453,
+        115.1864
+      ],
+      "facts": {
+        "shortDescription": "beach in Bali, Indonesia"
+      },
+      "paths": [
+        "/rps_country_interest/ID/landmarks",
+        "/rps",
+        "/rps_country/ID"
+      ]
+    },
+    {
+      "id": "wd:Q199551",
+      "name": "Urmia Lake",
+      "countries": [
+        "IR"
+      ],
+      "groups": [
+        "lakes",
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        37.662,
+        45.405
+      ],
+      "facts": {
+        "shortDescription": "salt lake in Iran",
+        "areaSquareKm": 5200.0,
+        "elevationMeters": 1270.0,
+        "namedAfter": "Urmia"
+      },
+      "paths": [
+        "/rps_country_interest/IR/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q200605",
+      "name": "Marigot",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        18.0667,
+        -63.0847
+      ],
+      "facts": {
+        "shortDescription": "town and capital of the French overseas collectivity of Saint Martin",
+        "areaSquareKm": 53.2
+      },
+      "paths": [
+        "/rps_country/FR"
+      ]
+    },
+    {
+      "id": "wd:Q202905",
+      "name": "Lake Okeechobee",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        26.95,
+        -80.8
+      ],
+      "facts": {
+        "shortDescription": "freshwater lake in the state of Florida, USA",
+        "areaSquareKm": 1890.0
+      },
+      "paths": [
+        "/rps_country_interest/US/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q20473484",
+      "name": "Kula-Salihli Geopark",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        38.5964,
+        28.6625
+      ],
+      "facts": {
+        "shortDescription": "geopark in Manisa, Turkey",
+        "inceptionYear": 2013,
+        "areaSquareKm": 2320.0
+      },
+      "paths": [
+        "/rps_country_interest/TR/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q205119",
+      "name": "Cajamarca",
+      "countries": [
+        "PE"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -7.1575,
+        -78.5175
+      ],
+      "facts": {
+        "shortDescription": "capital city of Cajamarca, Peru",
+        "areaSquareKm": 392.5,
+        "elevationMeters": 2750.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2060860",
+      "name": "Sir John Soane's Museum",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        51.5171,
+        -0.1169
+      ],
+      "facts": {
+        "shortDescription": "museum in London",
+        "inceptionYear": 1837,
+        "architect": "John Soane",
+        "architecturalStyle": "Georgian architecture"
+      },
+      "paths": [
+        "/rps_country/GB"
+      ]
+    },
+    {
+      "id": "wd:Q207680",
+      "name": "Mount Kazbek",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        42.6969,
+        44.5189
+      ],
+      "facts": {
+        "shortDescription": "Dormant volcano in Georgia and Russia",
+        "elevationMeters": 5033.0,
+        "prominenceMeters": 2373
+      },
+      "paths": [
+        "/rps_country/RU"
+      ]
+    },
+    {
+      "id": "wd:Q2097137",
+      "name": "Vashlovani National Park",
+      "countries": [
+        "GE"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        41.2,
+        46.3833
+      ],
+      "facts": {
+        "shortDescription": "national park in Georgia",
+        "inceptionYear": 1935,
+        "areaSquareKm": 251.1
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q21283576",
+      "name": "Yandang Mountains",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        28.37,
+        121.06
+      ],
+      "facts": {
+        "shortDescription": "mountain range in Zhejiang, China",
+        "areaSquareKm": 450.0,
+        "elevationMeters": 1108.0,
+        "highestPoint": "Baigang Jian"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q215327",
+      "name": "Helsinki Airport",
+      "countries": [
+        "FI"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        60.3172,
+        24.9633
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Helsinki, Finland",
+        "inceptionYear": 1952,
+        "areaSquareKm": 6.5,
+        "elevationMeters": 54.9,
+        "openedYear": 1952,
+        "managedBy": "Finavia",
+        "namedAfter": "Helsinki, Vantaa"
+      },
+      "paths": [
+        "/rps_country_interest/FI/airports"
+      ]
+    },
+    {
+      "id": "wd:Q218861",
+      "name": "Gondar",
+      "countries": [
+        "ET"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        12.6,
+        37.4667
+      ],
+      "facts": {
+        "shortDescription": "city, former capital of Ethiopia",
+        "inceptionYear": 1635,
+        "areaSquareKm": 209.3,
+        "elevationMeters": 2133.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q2233532",
+      "name": "Banks of the Seine",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "coordinates": [
+        48.85,
+        2.3589
+      ],
+      "facts": {
+        "shortDescription": "World Heritage Site in Paris, France",
+        "areaSquareKm": 5.31,
+        "unescoYear": 1991
+      },
+      "paths": [
+        "/rps_interest/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q2297982",
+      "name": "Design Museum Holon",
+      "countries": [
+        "IL"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        32.011,
+        34.7776
+      ],
+      "facts": {
+        "shortDescription": "museum in Israel",
+        "inceptionYear": 2010,
+        "openedYear": 2010,
+        "architect": "Ron Arad"
+      },
+      "paths": [
+        "/rps_interest/museums"
+      ]
+    }
+  ]
+}

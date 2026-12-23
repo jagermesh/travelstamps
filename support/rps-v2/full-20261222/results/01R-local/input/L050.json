@@ -1,0 +1,512 @@
+{
+  "packet": "L050",
+  "places": [
+    {
+      "id": "wd:Q5617576",
+      "name": "Gulf of Mannar Marine National Park",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        9.1375,
+        79.4725
+      ],
+      "facts": {
+        "shortDescription": "protected area of Indian coastline",
+        "inceptionYear": 1986,
+        "areaSquareKm": 6.23
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q5898995",
+      "name": "Hopatcong State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        40.9144,
+        -74.6653
+      ],
+      "facts": {
+        "shortDescription": "state park in Morris County, New Jersey",
+        "inceptionYear": 1922,
+        "areaSquareKm": 0.6596,
+        "managedBy": "New Jersey Division of Parks and Forestry"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q61944",
+      "name": "Semey",
+      "countries": [
+        "KZ"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        50.4111,
+        80.2275
+      ],
+      "facts": {
+        "shortDescription": "city in Eastern Kazakhstan, capital of Abay Region",
+        "inceptionYear": 1718,
+        "areaSquareKm": 210.0,
+        "elevationMeters": 206.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/KZ/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q643562",
+      "name": "Zayed International Airport",
+      "countries": [
+        "AE"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        24.4331,
+        54.6511
+      ],
+      "facts": {
+        "shortDescription": "largest airport serving Abu Dhabi, United Arab Emirates",
+        "areaSquareKm": 17.0,
+        "elevationMeters": 26.8,
+        "openedYear": 1982,
+        "managedBy": "Abu Dhabi Airports",
+        "namedAfter": "Abu Dhabi"
+      },
+      "paths": [
+        "/rps_country_interest/AE/airports"
+      ]
+    },
+    {
+      "id": "wd:Q646122",
+      "name": "Legoland Florida",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        27.9892,
+        -81.6899
+      ],
+      "facts": {
+        "shortDescription": "vacation resort in Winter Haven, Florida",
+        "inceptionYear": 2011,
+        "openedYear": 2011
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q652806",
+      "name": "Lisbon Oceanarium",
+      "countries": [
+        "PT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        38.7635,
+        -9.0938
+      ],
+      "facts": {
+        "shortDescription": "oceanarium in Lisbon, Portugal",
+        "inceptionYear": 1998,
+        "openedYear": 1998,
+        "architect": "Peter Chermayeff, Peter Chermayeff LLC"
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/PT/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q660029",
+      "name": "Dragon Bridge",
+      "countries": [
+        "SI"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        46.0519,
+        14.5103
+      ],
+      "facts": {
+        "shortDescription": "arch bridge in Ljubljana, Slovenia",
+        "openedYear": 1901,
+        "architecturalStyle": "Art Nouveau architecture, Vienna Secession",
+        "lengthMeters": 45.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q6755203",
+      "name": "Marble Mountain Wilderness",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "coordinates": [
+        41.4901,
+        -123.225
+      ],
+      "facts": {
+        "shortDescription": "protected wilderness area in California, United States"
+      },
+      "paths": [
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q686539",
+      "name": "Hamburg Wadden Sea National Park",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        53.9211,
+        8.5006
+      ],
+      "facts": {
+        "shortDescription": "national park in Germany",
+        "inceptionYear": 1990,
+        "areaSquareKm": 137.5,
+        "namedAfter": "Hamburg, Wadden Sea"
+      },
+      "paths": [
+        "/rps_country_interest/DE/nationalParks",
+        "/rps_interest/nationalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q6909032",
+      "name": "Moraine Hills State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        42.3103,
+        -88.2492
+      ],
+      "facts": {
+        "shortDescription": "State park in McHenry County, Illinois",
+        "inceptionYear": 1939,
+        "areaSquareKm": 8.984
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q6940773",
+      "name": "Museum of Arts and Design",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        40.7675,
+        -73.9819
+      ],
+      "facts": {
+        "shortDescription": "art museum in New York City",
+        "inceptionYear": 1956,
+        "openedYear": 1956
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q7021532",
+      "name": "Nez Perce National Forest",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "coordinates": [
+        45.45,
+        -115.918
+      ],
+      "facts": {
+        "shortDescription": "national forest in Idaho, United States"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q702771",
+      "name": "Tierpark Berlin",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        52.5003,
+        13.5325
+      ],
+      "facts": {
+        "shortDescription": "zoo in Germany",
+        "inceptionYear": 1954,
+        "areaSquareKm": 1.6
+      },
+      "paths": [
+        "/rps_country_interest/DE/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q7242890",
+      "name": "Priest Wilderness",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "coordinates": [
+        37.8178,
+        -79.0703
+      ],
+      "facts": {
+        "shortDescription": "wilderness area in Virginia, United States",
+        "inceptionYear": 2000
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q774940",
+      "name": "Pinacoteca Vaticana",
+      "countries": [
+        "VA"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        41.9057,
+        12.4528
+      ],
+      "facts": {
+        "shortDescription": "branch of the Vatican Museums",
+        "inceptionYear": 1932,
+        "openedYear": 1932
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/VA/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q7878103",
+      "name": "Uinta National Forest",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "coordinates": [
+        40.1503,
+        -111.3872
+      ],
+      "facts": {
+        "shortDescription": "US national forest in north-central Utah first established in 1897 as Uintah Forest Reserve, administratively combined in 2007 into the Uinta-Wasatch-Cache National Forest",
+        "inceptionYear": 1907,
+        "elevationMeters": 2224.0
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q8030602",
+      "name": "Wolvesey Castle",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        51.0592,
+        -1.31
+      ],
+      "facts": {
+        "shortDescription": "Grade I listed castle in Winchester, Hampshire, England, UK",
+        "inceptionYear": 970
+      },
+      "paths": [
+        "/rps_country/GB"
+      ]
+    },
+    {
+      "id": "wd:Q827480",
+      "name": "Antalya Airport",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        36.9003,
+        30.7928
+      ],
+      "facts": {
+        "shortDescription": "international airport in Antalya, Turkey",
+        "inceptionYear": 1998,
+        "elevationMeters": 53.6,
+        "openedYear": 1960,
+        "managedBy": "Fraport",
+        "namedAfter": "Antalya"
+      },
+      "paths": [
+        "/rps_interest/airports",
+        "/rps",
+        "/rps_country/TR",
+        "/rps_country_interest/TR/airports"
+      ]
+    },
+    {
+      "id": "wd:Q828291",
+      "name": "Los Alerces National Park",
+      "countries": [
+        "AR"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -42.8075,
+        -71.8989
+      ],
+      "facts": {
+        "shortDescription": "national park of Argentina",
+        "inceptionYear": 1937,
+        "areaSquareKm": 1883.8,
+        "elevationMeters": 827.0,
+        "managedBy": "National Parks Administration of Argentina",
+        "unescoYear": 2017,
+        "highestPoint": "Cordón de las Pirámides"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q84055",
+      "name": "La Tania",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        45.4322,
+        6.5944
+      ],
+      "facts": {
+        "shortDescription": "human settlement"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/FR"
+      ]
+    }
+  ]
+}

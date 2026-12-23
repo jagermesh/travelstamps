@@ -1,0 +1,307 @@
+{
+  "packet": "F087",
+  "places": [
+    {
+      "id": "wd:Q1275181",
+      "name": "Suramadu Bridge",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cable-stayed bridge in Indonesia",
+        "heightMeters": 146,
+        "openedYear": 2009,
+        "lengthMeters": 5438
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1275181",
+      "coordinates": [
+        -7.1833,
+        112.7803
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1311497",
+      "name": "Saatchi Gallery",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "physical and online contemporary art gallery in Chelsea, London",
+        "openedYear": 1985
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1311497",
+      "coordinates": [
+        51.4906,
+        -0.1589
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/GB/landmarks"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q1343833",
+      "name": "Pipe Spring National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national monument in Mohave County, Arizona, United States",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1343833",
+      "coordinates": [
+        36.8625,
+        -112.7375
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1365882",
+      "name": "Nachi Falls",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Wakayama Prefecture, Japan",
+        "heightMeters": 133
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1365882",
+      "coordinates": [
+        33.672,
+        135.891
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1420178",
+      "name": "Tocumen International Airport",
+      "countries": [
+        {
+          "code": "PA",
+          "name": "Panama"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in Panama City, Panama",
+        "openedYear": 1947
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1420178",
+      "coordinates": [
+        9.0714,
+        -79.3836
+      ],
+      "paths": [
+        "/rps_country/PA",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1435393",
+      "name": "Kerið",
+      "countries": [
+        {
+          "code": "IS",
+          "name": "Iceland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "volcanic crater lake in the Grímsnes area in south Iceland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1435393",
+      "coordinates": [
+        64.0408,
+        -20.8847
+      ],
+      "paths": [
+        "/rps_country_interest/IS/landmarks",
+        "/rps_country/IS"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q14711842",
+      "name": "Mount Timpanogos Wilderness",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "wilderness area on Mount Timpanogos in Utah County, Utah, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14711842",
+      "coordinates": [
+        40.3833,
+        -111.65
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1492516",
+      "name": "Gallo-Roman Museum",
+      "countries": [
+        {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial museum in Belgian city Tongeren",
+        "openedYear": 1954
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1492516",
+      "coordinates": [
+        50.7813,
+        5.4663
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1520257",
+      "name": "Tunkinsky National Park",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountainous national park Tunkinsky located southwest border if Mongolia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1520257",
+      "coordinates": [
+        51.6833,
+        102.1333
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/RU"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q15274198",
+      "name": "Saanane Island National Park",
+      "countries": [
+        {
+          "code": "TZ",
+          "name": "Tanzania"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Tanzanian National Park on an island in Lake Victoria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15274198",
+      "coordinates": [
+        -2.5444,
+        32.8897
+      ],
+      "paths": [
+        "/rps_country_interest/TZ/nationalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

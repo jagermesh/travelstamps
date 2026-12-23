@@ -1,0 +1,323 @@
+{
+  "packet": "F055",
+  "places": [
+    {
+      "id": "wd:Q3178547",
+      "name": "Legoland Deutschland",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Lego theme park",
+        "openedYear": 2002,
+        "managedBy": "Merlin Entertainments"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3178547",
+      "coordinates": [
+        48.4244,
+        10.2997
+      ],
+      "paths": [
+        "/rps_country_interest/DE/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q320704",
+      "name": "Benin City",
+      "countries": [
+        {
+          "code": "NG",
+          "name": "Nigeria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of Edo State, Nigeria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q320704",
+      "coordinates": [
+        6.3176,
+        5.6145
+      ],
+      "paths": [
+        "/rps_country/NG",
+        "/rps_country_interest/NG/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3215332",
+      "name": "Lake Engolasters",
+      "countries": [
+        {
+          "code": "AD",
+          "name": "Andorra"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Andorra"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3215332",
+      "coordinates": [
+        42.5197,
+        1.5686
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/lakes",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q330564",
+      "name": "La Madeleine",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Roman Catholic church in the 8th arrondissement of Paris",
+        "architecturalStyle": "Neoclassical architecture",
+        "namedAfter": "Mary Magdalene"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q330564",
+      "coordinates": [
+        48.87,
+        2.3244
+      ],
+      "paths": [
+        "/rps_country/FR",
+        "/rps_country_interest/FR/landmarks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3414570",
+      "name": "Quinta de San Pedro Alejandrino",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national monument of Colombia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3414570",
+      "coordinates": [
+        11.2281,
+        -74.1792
+      ],
+      "paths": [
+        "/rps_country_interest/CO/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q37790",
+      "name": "Tully Falls",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Queensland, Australia",
+        "heightMeters": 210
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q37790",
+      "coordinates": [
+        -17.7831,
+        145.5664
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/AU/landmarks"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q390804",
+      "name": "Lake Agassiz",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        },
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "glacial lake in North America"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q390804",
+      "coordinates": [
+        51.0,
+        -98.0
+      ],
+      "paths": [
+        "/rps_interest/lakes",
+        "/rps_country_interest/CA/lakes",
+        "/rps_country_interest/US/lakes",
+        "/rps"
+      ],
+      "checks": [
+        "evidence",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q401700",
+      "name": "Sardar Vallabhbhai Patel International Airport",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Ahmedabad, India",
+        "namedAfter": "Sardar Vallabhbhai Patel",
+        "managedBy": "Airports Authority of India"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q401700",
+      "coordinates": [
+        23.0772,
+        72.6347
+      ],
+      "paths": [
+        "/rps_country/IN",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q42074",
+      "name": "Gunsan",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in South Korea"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q42074",
+      "coordinates": [
+        35.9786,
+        126.7114
+      ],
+      "paths": [
+        "/rps_country_interest/KR/regionalCities",
+        "/rps_country/KR",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4273083",
+      "name": "Kualanamu International Airport",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Indonesia",
+        "openedYear": 2013,
+        "managedBy": "InJourney Airports"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4273083",
+      "coordinates": [
+        3.6417,
+        98.878
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/ID"
+      ],
+      "checks": []
+    }
+  ]
+}

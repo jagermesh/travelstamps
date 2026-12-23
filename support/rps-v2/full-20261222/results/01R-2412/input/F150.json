@@ -1,0 +1,309 @@
+{
+  "packet": "F150",
+  "places": [
+    {
+      "id": "wd:Q1202341",
+      "name": "Tokyo DisneySea",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "theme park in Japan, owned by The Oriental Land Company",
+        "openedYear": 2001,
+        "managedBy": "The Oriental Land Company"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1202341",
+      "coordinates": [
+        35.6267,
+        139.8881
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q12061001",
+      "name": "Killarney Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park in Ontario",
+        "managedBy": "Ontario Parks"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q12061001",
+      "coordinates": [
+        46.0833,
+        -81.3333
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1209404",
+      "name": "Hpa-An",
+      "countries": [
+        {
+          "code": "MM",
+          "name": "Myanmar"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Kayin State, Myanmar"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1209404",
+      "coordinates": [
+        16.8906,
+        97.6333
+      ],
+      "paths": [
+        "/rps_country/MM"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1236032",
+      "name": "Condé Museum",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in France in the Château de Chantilly",
+        "architect": "Jean Bullant, Honoré Daumet"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1236032",
+      "coordinates": [
+        49.1939,
+        2.4853
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q12375138",
+      "name": "Skien",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town/city in Skien Municipality, Norway"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q12375138",
+      "coordinates": [
+        59.2096,
+        9.609
+      ],
+      "paths": [
+        "/rps_country_interest/NO/regionalCities",
+        "/rps_country/NO"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q12497714",
+      "name": "Medewi",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "village in Jembrana Regency, Bali, Indonesia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q12497714",
+      "coordinates": [
+        -8.403,
+        114.8145
+      ],
+      "paths": [
+        "/rps_country_interest/ID/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q125673",
+      "name": "Verrazzano-Narrows Bridge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bridge in New York City",
+        "heightMeters": 211,
+        "openedYear": 1964,
+        "lengthMeters": 4176,
+        "namedAfter": "Giovanni da Verrazzano"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q125673",
+      "coordinates": [
+        40.6064,
+        -74.0456
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1258082",
+      "name": "Arch of Galerius and Rotunda",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "monument in Thessaloniki, Greece",
+        "architecturalStyle": "ancient Roman architecture",
+        "namedAfter": "Galerius"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1258082",
+      "coordinates": [
+        40.6322,
+        22.9517
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q131429",
+      "name": "Oaxaca City",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of the Mexican state of Oaxaca"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q131429",
+      "coordinates": [
+        17.0606,
+        -96.7253
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1319209",
+      "name": "Hanging Rock",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "filmLocations",
+        "natureReserves"
+      ],
+      "films": [
+        "Picnic at Hanging Rock"
+      ],
+      "facts": {
+        "shortDescription": "mountain / reserve in Victoria, Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1319209",
+      "coordinates": [
+        -37.3302,
+        144.5951
+      ],
+      "paths": [
+        "/rps_interest/filmLocations",
+        "/rps_country_interest/AU/filmLocations"
+      ],
+      "checks": []
+    }
+  ]
+}

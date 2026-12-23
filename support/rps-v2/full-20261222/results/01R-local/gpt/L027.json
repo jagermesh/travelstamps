@@ -1,0 +1,411 @@
+{
+  "packet": "L027",
+  "places": [
+    {
+      "id": "wd:Q2255375",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Французский музей назван в честь Пастера, но его исторические, архитектурные или экспозиционные особенности не описаны."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear", "facts.namedAfter"],
+          "reason": "Дата открытия и имя музея известны, однако конкретные особенности достопримечательности не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2347510",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Известны площадь и высотная отметка австралийского парка, но не описаны конкретные природные объекты для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип и страна согласованы, площадь и высотная отметка позволяют сравнивать физические характеристики национальных парков Австралии."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Размеры и высотная отметка парка известны, конкретные природные особенности самостоятельной цели поездки не раскрыты."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип объекта согласован, площадь и высотная отметка дают конкретные параметры сравнения национальных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2456076",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Каталог указывает национальный парк, а описание относится к населённому пункту. Связь между этими объектами не установлена."
+        },
+        {
+          "path": "/rps_country_interest/IL/nationalParks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Израиль указан согласованно, однако существует риск подмены национального парка населённым пунктом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2502803",
+      "findings": [
+        {
+          "path": "/rps_country/UA",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.namedAfter", "facts.openedYear"],
+          "reason": "Местоположение и исторические сведения о музее известны, но содержание самостоятельной поездки не раскрыто."
+        },
+        {
+          "path": "/rps_interest/museums",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.namedAfter", "facts.openedYear"],
+          "reason": "Тип музея согласован, посвящение имени Булгакова и год открытия дают конкретный исторический контекст для сравнения."
+        },
+        {
+          "path": "/rps_country_interest/UA/museums",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.namedAfter", "facts.openedYear"],
+          "reason": "Украина и музейный тип согласованы, известны год открытия и связь названия музея с Булгаковым."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q25340864",
+      "findings": [
+        {
+          "path": "/rps_country/TH",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Известны страна и год основания парка, однако конкретные природные особенности цели поездки не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и год основания парка не раскрывают его конкретные особенности как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/TH/nationalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и тип согласованы, отсутствуют сведения о площади, ландшафте или других природных характеристиках парка."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Кроме типа и года основания, не приведены конкретные природные характеристики для сравнения национальных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q26799668",
+      "findings": [
+        {
+          "path": "/rps_country_interest/HR/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Хорватский контекст задан каталогом, тип согласован с описанием, площадь позволяет сравнивать масштаб национальных парков."
+        },
+        {
+          "path": "/rps_country/HR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известна площадь национального парка в Хорватии, но его конкретные природные особенности как цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q26837",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ID/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип города и индонезийский контекст согласованы, принадлежность к провинции и площадь дают основания для регионального сравнения."
+        },
+        {
+          "path": "/rps_country/ID",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны региональная принадлежность и площадь города, но отсутствуют конкретные сведения о его достопримечательностях или городской среде."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип согласован, провинциальный контекст и площадь позволяют сравнивать региональные города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q271152",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Административный тип, площадь и высотная отметка известны, конкретное содержание самостоятельной поездки не раскрыто."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание относится к итальянской коммуне, поэтому существует риск переноса характеристик муниципальной территории на город."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q289427",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.namedAfter", "facts.architecturalStyle"],
+          "reason": "Итальянский контекст задан каталогом, мавзолей связан именем с Теодорихом и характеризуется конкретным архитектурным стилем."
+        },
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Тип памятника согласован, итальянский контекст указан, дороманский архитектурный стиль позволяет сравнивать достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3178547",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Германский контекст задан каталогом, описание подтверждает тематический парк Lego, известен год открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q320704",
+      "findings": [
+        {
+          "path": "/rps_country/NG",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны административная роль и площадь нигерийского города, однако конкретные особенности самостоятельной цели поездки не описаны."
+        },
+        {
+          "path": "/rps_country_interest/NG/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и страна согласованы, статус столицы штата и площадь дают конкретные параметры сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3215332",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота расположения озера известны, конкретные особенности для самостоятельной поездки не описаны."
+        },
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера согласован, площадь и высота расположения дают конкретные параметры сравнения озёр."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Озеро включено в группу достопримечательностей, его площадь и расположение на высоте 1616 метров дают природные характеристики для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q330564",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.architecturalStyle", "facts.inceptionYear"],
+          "reason": "Парижская церковь имеет конкретные архитектурную и историческую характеристики для сравнения целей поездки по Франции."
+        },
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Тип религиозного объекта и французский контекст согласованы, неоклассический стиль позволяет сравнивать архитектурные достопримечательности."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.architecturalStyle", "facts.inceptionYear"],
+          "reason": "Конкретная церковь с установленным архитектурным стилем и годом основания имеет характеристики для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3414570",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CO/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание подтверждает национальный памятник Колумбии, однако его архитектурные, исторические и музейные особенности не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37790",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.heightMeters"],
+          "reason": "Высота водопада в 210 метров даёт конкретную природную характеристику для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад включён в группу достопримечательностей, его высота позволяет проводить конкретное сравнение природных объектов."
+        },
+        {
+          "path": "/rps_country_interest/AU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Австралийский контекст согласован, высота водопада даёт конкретное основание для сравнения природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q390804",
+      "findings": [
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип озера согласован, ледниковое происхождение и общая площадь дают конкретные характеристики для сравнения озёр."
+        },
+        {
+          "path": "/rps_country_interest/CA/lakes",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка охватывает две страны, приведена общая площадь озера без характеристик, относящихся непосредственно к Канаде."
+        },
+        {
+          "path": "/rps_country_interest/US/lakes",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Общие характеристики озера охватывают трансграничный объект, сведения непосредственно о его части в США не выделены."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Приведены происхождение и общая площадь озера, но отсутствуют характеристики конкретного места как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q401700",
+      "findings": [
+        {
+          "path": "/rps_country/IN",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Описание индийского аэропорта и сведения об управлении создают риск подмены самостоятельной цели поездки транспортным объектом."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Приведены характеристики аэропорта как транспортного объекта, самостоятельный интерес к нему как цели поездки не раскрыт."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q42074",
+      "findings": [
+        {
+          "path": "/rps_country_interest/KR/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип и южнокорейский контекст согласованы, указанная площадь даёт количественный параметр сравнения региональных городов."
+        },
+        {
+          "path": "/rps_country/KR",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны страна, городской тип и площадь, но отсутствуют сведения о конкретных особенностях города как цели поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и площадь города известны, конкретные достопримечательности или особенности городской среды не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4273083",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Год открытия и управление характеризуют аэропорт, возникает риск подмены самостоятельной цели поездки транспортной инфраструктурой."
+        },
+        {
+          "path": "/rps_country/ID",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Индонезийский контекст согласован, однако характеристики аэропорта относятся к транспортному объекту и не раскрывают самостоятельного интереса поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4785133",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.managedBy"],
+          "reason": "Известны тип парка и управляющая организация, конкретные природные особенности самостоятельной цели поездки не описаны."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Американский контекст и управление парком установлены, отсутствуют конкретные сведения о природных особенностях для поездки."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Тип парка штата согласован, но отсутствуют сведения о площади, ландшафте или других природных характеристиках."
+        }
+      ]
+    }
+  ]
+}

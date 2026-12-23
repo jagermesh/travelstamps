@@ -1,0 +1,532 @@
+{
+  "packet": "L008",
+  "places": [
+    {
+      "id": "wd:Q228811",
+      "name": "Lankaran",
+      "countries": [
+        "AZ"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        38.7536,
+        48.8511
+      ],
+      "facts": {
+        "shortDescription": "city in Azerbaijan",
+        "areaSquareKm": 70.0,
+        "elevationMeters": 76.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/AZ",
+        "/rps_country_interest/AZ/regionalCities",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q28952462",
+      "name": "Lucayan National Park",
+      "countries": [
+        "BS"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        26.6042,
+        -78.4015
+      ],
+      "facts": {
+        "shortDescription": "national park in the Bahamas",
+        "areaSquareKm": 7.84
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/BS",
+        "/rps_country_interest/BS/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q466216",
+      "name": "Ta'izz",
+      "countries": [
+        "YE"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        13.5789,
+        44.0219
+      ],
+      "facts": {
+        "shortDescription": "city in the Yemeni Highlands",
+        "inceptionYear": 1200,
+        "elevationMeters": 1400.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/YE",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q5222",
+      "name": "Magas",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        43.1667,
+        44.8167
+      ],
+      "facts": {
+        "shortDescription": "town in the south of Russia",
+        "inceptionYear": 1995,
+        "areaSquareKm": 12.6,
+        "elevationMeters": 200.0
+      },
+      "paths": [
+        "/rps_country_interest/RU/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps_country/RU",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q595768",
+      "name": "Danyang–Kunshan Grand Bridge",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        31.6378,
+        120.2459
+      ],
+      "facts": {
+        "shortDescription": "world's longest bridge",
+        "inceptionYear": 2011,
+        "openedYear": 2011,
+        "lengthMeters": 164800
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/CN"
+      ]
+    },
+    {
+      "id": "wd:Q8011202",
+      "name": "Trbovlje",
+      "countries": [
+        "SI"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        46.15,
+        15.05
+      ],
+      "facts": {
+        "shortDescription": "town in Slovenia",
+        "areaSquareKm": 57.8,
+        "elevationMeters": 296.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/SI/regionalCities",
+        "/rps_country/SI",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q909592",
+      "name": "Washington Square Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        40.7308,
+        -73.9978
+      ],
+      "facts": {
+        "shortDescription": "park in the Greenwich Village neighborhood of Lower Manhattan, New York City",
+        "inceptionYear": 1827
+      },
+      "paths": [
+        "/rps_country_interest/US/filmLocations",
+        "/rps_interest/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q197889",
+      "name": "Zhongnanhai",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        39.9114,
+        116.3806
+      ],
+      "facts": {
+        "shortDescription": "imperial garden in central Beijing, China"
+      },
+      "paths": [
+        "/rps_country_interest/CN/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q216894",
+      "name": "Mount Arafat",
+      "countries": [
+        "SA"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        21.3548,
+        39.9839
+      ],
+      "facts": {
+        "shortDescription": "mountain in Saudi Arabia",
+        "elevationMeters": 454.0
+      },
+      "paths": [
+        "/rps_country_interest/SA/landmarks",
+        "/rps_interest/landmarks",
+        "/rps_country/SA"
+      ]
+    },
+    {
+      "id": "wd:Q27706",
+      "name": "Hamburg Airport",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        53.6304,
+        9.9882
+      ],
+      "facts": {
+        "shortDescription": "airport in Fuhlsbüttel, Hamburg, Germany",
+        "inceptionYear": 1911,
+        "areaSquareKm": 5.7,
+        "elevationMeters": 16.2,
+        "openedYear": 1912,
+        "namedAfter": "Hamburg, Helmut Schmidt"
+      },
+      "paths": [
+        "/rps_country_interest/DE/airports",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q5589777",
+      "name": "Governors Island National Monument",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "coordinates": [
+        40.6914,
+        -74.0161
+      ],
+      "facts": {
+        "shortDescription": "national monument in Manhattan, New York",
+        "inceptionYear": 2001,
+        "managedBy": "National Park Service",
+        "namedAfter": "Governors Island"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q8003058",
+      "name": "Will Rogers State Beach",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        34.0397,
+        -118.56
+      ],
+      "facts": {
+        "shortDescription": "state beach on Santa Monica Bay, Los Angeles, California, United States"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q845868",
+      "name": "Taymyr",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        74.5333,
+        101.6333
+      ],
+      "facts": {
+        "shortDescription": "lake in Krasnoyarsk Krai, Russia",
+        "areaSquareKm": 4560.0,
+        "elevationMeters": 6.0
+      },
+      "paths": [
+        "/rps_country/RU",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_country_interest/RU/lakes",
+        "/rps_interest/lakes",
+        "/rps",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1332478",
+      "name": "Wye Valley",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        51.6925,
+        -2.6628
+      ],
+      "facts": {
+        "shortDescription": "National Landscape and Site of Special Scientific Interest in Wales and England",
+        "inceptionYear": 1971
+      },
+      "paths": [
+        "/rps_country_interest/GB/filmLocations",
+        "/rps_interest/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q1329141",
+      "name": "Pont des Arts",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        48.8583,
+        2.3378
+      ],
+      "facts": {
+        "shortDescription": "bridge across the Seine in Paris",
+        "inceptionYear": 1804,
+        "lengthMeters": 155
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/FR",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/FR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q160236",
+      "name": "Metropolitan Museum of Art",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        40.7794,
+        -73.9633
+      ],
+      "facts": {
+        "shortDescription": "art museum in New York City, United States",
+        "inceptionYear": 1870,
+        "architect": "Richard Morris Hunt, Calvert Vaux"
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1789271",
+      "name": "Kristiansand Zoo and Amusement Park",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        58.1851,
+        8.1414
+      ],
+      "facts": {
+        "shortDescription": "zoo in Kristiansand, Norway"
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/NO/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1886016",
+      "name": "Mallee Cliffs National Park",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -34.1983,
+        142.4678
+      ],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "inceptionYear": 1977,
+        "areaSquareKm": 580.0,
+        "elevationMeters": 76.0,
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country/AU",
+        "/rps_country_interest/AU/nationalParks",
+        "/rps",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1963",
+      "name": "Khartoum",
+      "countries": [
+        "SD"
+      ],
+      "groups": [
+        "capitals",
+        "cities"
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "coordinates": [
+        15.6031,
+        32.5265
+      ],
+      "facts": {
+        "shortDescription": "capital city of Sudan",
+        "areaSquareKm": 30000.0,
+        "elevationMeters": 382.0
+      },
+      "paths": [
+        "/rps_country_interest/SD/cities",
+        "/rps_country/SD",
+        "/rps_country_interest/SD/capitals",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q242587",
+      "name": "Abéché",
+      "countries": [
+        "TD"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        13.8331,
+        20.8347
+      ],
+      "facts": {
+        "shortDescription": "city in Ouaddaï Region, Chad",
+        "elevationMeters": 542.0
+      },
+      "paths": [
+        "/rps_country_interest/TD/regionalCities",
+        "/rps_country/TD",
+        "/rps_interest/regionalCities"
+      ]
+    }
+  ]
+}

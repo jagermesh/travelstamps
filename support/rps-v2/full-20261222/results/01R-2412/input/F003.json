@@ -1,0 +1,413 @@
+{
+  "packet": "F003",
+  "places": [
+    {
+      "id": "wd:Q1648266",
+      "name": "Nanda Devi National Park",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in India",
+        "unescoYear": 1988
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1648266",
+      "coordinates": [
+        30.4186,
+        79.8497
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IN"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q180996",
+      "name": "Broad Peak",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        },
+        {
+          "code": "PK",
+          "name": "Pakistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "12th highest mountain in the world",
+        "prominenceMeters": 1701
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q180996",
+      "coordinates": [
+        35.8106,
+        76.5681
+      ],
+      "paths": [
+        "/rps_country_interest/PK/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q229269",
+      "name": "Rub' al Khali",
+      "countries": [
+        {
+          "code": "AE",
+          "name": "United Arab Emirates"
+        },
+        {
+          "code": "OM",
+          "name": "Oman"
+        },
+        {
+          "code": "SA",
+          "name": "Saudi Arabia"
+        },
+        {
+          "code": "YE",
+          "name": "Yemen"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Dune",
+        "Mission: Impossible – Dead Reckoning Part One"
+      ],
+      "facts": {
+        "shortDescription": "desert in the southern Arabian Peninsula"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q229269",
+      "coordinates": [
+        20.0,
+        50.0
+      ],
+      "paths": [
+        "/rps_country/AE",
+        "/rps_country/SA",
+        "/rps_country_interest/AE/landmarks",
+        "/rps_country_interest/SA/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access",
+        "evidence",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q33345",
+      "name": "Yevpatoriya",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Crimea, Ukraine",
+        "namedAfter": "Mithridates VI of Pontus"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q33345",
+      "coordinates": [
+        45.2,
+        33.3583
+      ],
+      "paths": [
+        "/rps_country/UA"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q128009257",
+      "name": "Moravian Church Settlements",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        },
+        {
+          "code": "DK",
+          "name": "Denmark"
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        },
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage Site in Denmark, Germany, USA and the UK",
+        "unescoYear": 2015
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q128009257",
+      "coordinates": [
+        51.0156,
+        14.7442
+      ],
+      "paths": [
+        "/rps_country_interest/US/historicSites",
+        "/rps_country_interest/DK/historicSites",
+        "/rps_country/DK",
+        "/rps_country_interest/US/unesco",
+        "/rps_country_interest/GB/historicSites"
+      ],
+      "checks": [
+        "evidence",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q211529",
+      "name": "Khan Tengri",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        },
+        {
+          "code": "KG",
+          "name": "Kyrgyzstan"
+        },
+        {
+          "code": "KZ",
+          "name": "Kazakhstan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain in Kyrgyzstan",
+        "prominenceMeters": 1685
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q211529",
+      "coordinates": [
+        42.2108,
+        80.175
+      ],
+      "paths": [
+        "/rps_country_interest/KG/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q31347",
+      "name": "Grand Canal",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "industrial_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "longest canal or artificial river in the world located in China",
+        "unescoYear": 2014
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q31347",
+      "coordinates": [
+        30.2614,
+        120.2239
+      ],
+      "paths": [
+        "/rps_interest/unesco",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CN/landmarks",
+        "/rps",
+        "/rps_country/CN"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q5484",
+      "name": "Caspian Sea",
+      "countries": [
+        {
+          "code": "AZ",
+          "name": "Azerbaijan"
+        },
+        {
+          "code": "IR",
+          "name": "Iran"
+        },
+        {
+          "code": "KZ",
+          "name": "Kazakhstan"
+        },
+        {
+          "code": "RU",
+          "name": "Russia"
+        },
+        {
+          "code": "TM",
+          "name": "Turkmenistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "largest landlocked salt lake, located between Europe and Asia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5484",
+      "coordinates": [
+        42.0,
+        50.5
+      ],
+      "paths": [
+        "/rps_country_interest/AZ/landmarks",
+        "/rps_country/AZ",
+        "/rps_country_interest/AZ/lakes",
+        "/rps_country_interest/IR/landmarks",
+        "/rps_country_interest/KZ/lakes",
+        "/rps_country_interest/IR/lakes",
+        "/rps_country_interest/KZ/landmarks"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q65936861",
+      "name": "Human Rights, Liberation and Reconciliation: Nelson Mandela Legacy Sites",
+      "countries": [
+        {
+          "code": "ZA",
+          "name": "South Africa"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage Site in South Africa",
+        "unescoYear": 2024
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q65936861",
+      "coordinates": [
+        -29.62,
+        30.38
+      ],
+      "paths": [
+        "/rps_country/ZA",
+        "/rps",
+        "/rps_country_interest/ZA/landmarks",
+        "/rps_country_interest/ZA/unesco",
+        "/rps_interest/landmarks",
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q4121",
+      "name": "IJsselmeer",
+      "countries": [
+        {
+          "code": "NL",
+          "name": "Kingdom of the Netherlands"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "artificial lake in the Netherlands"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4121",
+      "coordinates": [
+        52.8167,
+        5.25
+      ],
+      "paths": [
+        "/rps_country_interest/NL/lakes",
+        "/rps_country_interest/NL/landmarks",
+        "/rps_interest/landmarks",
+        "/rps_country/NL",
+        "/rps_interest/lakes"
+      ],
+      "checks": [
+        "geography"
+      ]
+    }
+  ]
+}

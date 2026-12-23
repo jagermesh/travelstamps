@@ -1,0 +1,303 @@
+{
+  "packet": "F086",
+  "places": [
+    {
+      "id": "wd:Q1020649",
+      "name": "Aybak",
+      "countries": [
+        {
+          "code": "AF",
+          "name": "Afghanistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Samangan Province, Afghanistan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1020649",
+      "coordinates": [
+        36.2534,
+        68.0394
+      ],
+      "paths": [
+        "/rps_country/AF"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1064813",
+      "name": "Taronga Zoo",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1064813",
+      "coordinates": [
+        -33.8433,
+        151.2411
+      ],
+      "paths": [
+        "/rps_country_interest/AU/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q11026",
+      "name": "Pekalongan",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Central Java Province, Indonesia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q11026",
+      "coordinates": [
+        -6.8883,
+        109.6753
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q112582824",
+      "name": "Lake Frome National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in South Australia, Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q112582824",
+      "coordinates": [
+        -30.7311,
+        139.811
+      ],
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps_country/AU",
+        "/rps_country_interest/AU/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1130019",
+      "name": "Kremlin Wall Necropolis",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cemetery"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1130019",
+      "coordinates": [
+        55.7538,
+        37.6193
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/RU"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1140980",
+      "name": "Mount Song",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain in Henan province, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1140980",
+      "coordinates": [
+        34.4847,
+        112.9603
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q11445",
+      "name": "Malang",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in East Java Province, Indonesia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q11445",
+      "coordinates": [
+        -7.9689,
+        112.6327
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1194336",
+      "name": "Field of Mars",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "square in Saint Petersburg, Russia",
+        "namedAfter": "Mars"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1194336",
+      "coordinates": [
+        59.9436,
+        30.3318
+      ],
+      "paths": [
+        "/rps_country/RU",
+        "/rps",
+        "/rps_country_interest/RU/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q11955121",
+      "name": "Prokletije National Park",
+      "countries": [
+        {
+          "code": "ME",
+          "name": "Montenegro"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Montenegro"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q11955121",
+      "coordinates": [
+        42.5317,
+        19.9139
+      ],
+      "paths": [
+        "/rps_country/ME",
+        "/rps",
+        "/rps_country_interest/ME/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1204533",
+      "name": "Yoshino-Kumano National Park",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park of Japan",
+        "highestPoint": "Mount Hakkyō",
+        "namedAfter": "Yoshino, Kumano Region"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1204533",
+      "coordinates": [
+        33.799,
+        135.94
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

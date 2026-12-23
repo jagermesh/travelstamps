@@ -1,0 +1,615 @@
+{
+  "packet": "L002",
+  "places": [
+    {
+      "id": "wd:Q1565641",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует военный корабль, тогда как подтип обозначает место погружения. Не установлена связь характеристик корабля с конкретной целью поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Сведения о корабле могут быть ошибочно перенесены на место погружения, характеристики которого не представлены."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49493915",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.namedAfter"],
+          "reason": "Установлены тип территории и происхождение названия, но отсутствуют конкретные природные особенности самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Принадлежность к США установлена, но особенности территории для сравнения с другими целями поездок не описаны."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип охраняемой территории согласован, но отсутствуют сведения об охраняемых экосистемах или видах."
+        },
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип территории и страна согласованы, но конкретные характеристики её природоохранной ценности отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q686392",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/diveSites",
+          "status": "consistent",
+          "fields": ["subtype", "countries", "facts.shortDescription"],
+          "reason": "Австралийская принадлежность согласована, а затонувшее судно представляет конкретный тип объекта для тематического сравнения мест погружения."
+        },
+        {
+          "path": "/rps_country_interest/AU/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Местоположение объекта в Австралии установлено, но его исторические или физические особенности как достопримечательности не раскрыты."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Известны страна и тип объекта, но отсутствуют характеристики его ценности как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/diveSites",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Сведения о затонувшем судне согласуются с подтипом и определяют конкретную разновидность объекта для сравнения мест погружения."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Описание затонувшего судна не раскрывает его индивидуальных исторических или физических особенностей, важных для самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Не представлены индивидуальные особенности затонувшего судна, позволяющие сравнивать его с другими достопримечательностями."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1592370",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Морской природоохранный тип согласован, но отсутствуют сведения об охраняемых экосистемах и видах."
+        },
+        {
+          "path": "/rps_country_interest/AU/natureReserves",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Установлены морской природоохранный тип и принадлежность к Австралии, но конкретные природоохранные характеристики отсутствуют."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Описание определяет тип территории, но не раскрывает её природных особенностей как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Австралийская принадлежность установлена, но отсутствуют индивидуальные природные характеристики территории для общего сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8709",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/airports",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна указана в каталоге, назначение пассажирского аэропорта согласовано с подтипом, год открытия даёт конкретную сравнительную характеристику."
+        },
+        {
+          "path": "/rps_interest/airports",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Пассажирское назначение и год открытия дают конкретные функциональные и исторические характеристики для сравнения аэропортов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1414019",
+      "findings": [
+        {
+          "path": "/rps_country/ES",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Испания указана в каталоге, а наскальная живопись представляет конкретную культурную особенность пещеры как цели поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Наскальная живопись характеризует индивидуальную культурную ценность пещеры и даёт основание для общего сравнения."
+        },
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна и категория согласованы, наличие наскальной живописи даёт конкретное основание для сравнения достопримечательностей."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Наскальная живопись является конкретной культурной характеристикой достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q233576",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/historicSites",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание древнего города в Греции согласуется с археологическим подтипом и устанавливает исторический характер и географический контекст объекта."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Исторический характер города установлен, но отсутствуют сведения о конкретных сохранившихся объектах, определяющих его особенности как цели поездки."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание древнего города согласуется с археологическим подтипом и определяет историческую разновидность объекта для тематического сравнения."
+        },
+        {
+          "path": "/rps_country/GR",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Греческая принадлежность и древность города установлены, но конкретные сохранившиеся достопримечательности не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14692644",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна, тип парка и год основания установлены, но природные или культурные особенности территории не описаны."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка согласован и известен год основания, но отсутствуют конкретные характеристики его территории."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Местоположение в США установлено, но отсутствуют сведения об особенностях парка как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Тип парка указан без конкретных природных или культурных особенностей для общего сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5296018",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь характеризует масштаб парка, но отсутствуют сведения о природных особенностях, определяющих его ценность как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/TW",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Принадлежность и масштаб территории установлены, но её индивидуальные природные особенности не раскрыты."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка согласован, площадь территории даёт измеримую характеристику для тематического сравнения."
+        },
+        {
+          "path": "/rps_country_interest/TW/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и территориальная принадлежность парка согласованы, площадь позволяет сравнивать масштаб национальных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q53890063",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Высота водопада является конкретной природной характеристикой объекта как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Измеримая высота водопада характеризует природную достопримечательность и даёт основание для сравнения."
+        },
+        {
+          "path": "/rps_country/HR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Хорватская принадлежность согласована, высота водопада характеризует его как конкретную цель поездки."
+        },
+        {
+          "path": "/rps_country_interest/HR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Страна и категория согласованы, высота водопада даёт конкретную характеристику природной достопримечательности."
+        },
+        {
+          "path": "/rps_country_interest/HR/waterfalls",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип водопада и принадлежность к Хорватии согласованы, высота позволяет проводить тематическое сравнение."
+        },
+        {
+          "path": "/rps_interest/waterfalls",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип объекта согласован, высота является непосредственно применимой характеристикой для сравнения водопадов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7427612",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Страна, природоохранный тип и управляющая организация указаны, но отсутствуют сведения об охраняемых видах и местообитаниях."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип территории согласован и известна высотная отметка, но конкретные природоохранные характеристики отсутствуют."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна и природоохранный тип указаны, но особенности территории как самостоятельной цели поездки не раскрыты."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип территории и высотная отметка известны, но отсутствуют индивидуальные природные особенности для общего сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1043463",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SI/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание населённого пункта в Словении согласуется с категорией, но его индивидуальные городские или культурные особенности не представлены."
+        },
+        {
+          "path": "/rps_country/SI",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Словенская принадлежность установлена, но отсутствуют характеристики населённого пункта как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип населённого пункта и высотная отметка известны, но отсутствуют конкретные городские или культурные характеристики."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Описание населённого пункта и его высотная отметка не раскрывают индивидуальные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q13190693",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EC/waterfalls",
+          "status": "conflict",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка относит объект в Эквадоре к водопадам, тогда как описание прямо характеризует его как бывший водопад."
+        },
+        {
+          "path": "/rps_interest/waterfalls",
+          "status": "conflict",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Подтип обозначает водопад, но описание прямо указывает, что водопад является бывшим."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["facts.shortDescription", "facts.heightMeters"],
+          "reason": "Характеристика бывшего водопада может быть ошибочно перенесена на современный объект как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country/EC",
+          "status": "scope",
+          "fields": ["facts.shortDescription", "facts.heightMeters"],
+          "reason": "Эквадорская принадлежность установлена, но высота бывшего водопада может подменить характеристики современного объекта."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "При сравнении достопримечательностей возникает риск использовать высоту бывшего водопада как современную характеристику места."
+        },
+        {
+          "path": "/rps_country_interest/EC/landmarks",
+          "status": "scope",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Описание подтверждает нахождение в Эквадоре, но характеристики бывшего водопада могут подменить характеристики современной достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q747992",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Указаны тип и страна, но отсутствуют индивидуальные природные или культурные особенности пещеры."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Французская принадлежность установлена, но особенности пещеры как самостоятельной цели поездки не представлены."
+        },
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип и страна согласованы, но конкретные характеристики пещеры как достопримечательности отсутствуют."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип пещеры согласован, но отсутствует конкретная природная или культурная характеристика для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16899337",
+      "findings": [
+        {
+          "path": "/rps_country/ZA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна указана и геологический контекст описан, но индивидуальные особенности строения или содержимого пещерной системы не раскрыты."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Геологическое окружение известно, но отсутствуют характеристики самой пещерной системы, определяющие особенности самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/ZA/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна указана, пещерный подтип согласован, сведения о доломитовом геологическом контексте дают конкретную характеристику природной достопримечательности."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Пещерная система описана в конкретном геологическом и географическом контексте, применимом для сравнения природных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1898465",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Французская принадлежность, тип океанариума и год открытия известны, но конкретные особенности экспозиции не представлены."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип объекта и год открытия установлены, но отсутствуют индивидуальные характеристики океанариума как цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Страна согласована, назначение океанариума и год открытия дают функциональную и историческую характеристики достопримечательности."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Назначение океанариума и год его открытия дают конкретные характеристики для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q194215",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание касается островов, а подтип обозначает гору. Неясно, к какой единице сравнения относятся площадь и высотная отметка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q750485",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Австралийская принадлежность и масштаб парка установлены, но индивидуальные природные особенности самостоятельной цели поездки отсутствуют."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип национального парка согласован, площадь и год основания дают конкретные сравнительные характеристики."
+        },
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Страна и тип парка согласованы, площадь и год основания позволяют сравнивать австралийские национальные парки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Известны масштаб и высотная отметка территории, но её конкретные природные особенности как цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8031892",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CN/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна указана, заброшенность объекта установлена, но отсутствуют сведения о его сохранившихся особенностях как достопримечательности."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Известно, что парк заброшен, но конкретные характеристики объекта как самостоятельной цели поездки отсутствуют."
+        },
+        {
+          "path": "/rps_country/CN",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Китайская принадлежность указана, состояние заброшенности описано, но индивидуальные особенности объекта для общего сравнения не представлены."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание заброшенного парка согласуется с его назначением в прошлом, но конкретные сохранившиеся характеристики достопримечательности отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q156011",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BE/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Общая площадь транснационального объекта не характеризует конкретную бельгийскую природоохранную территорию."
+        },
+        {
+          "path": "/rps_country_interest/DE/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Характеристики транснационального объекта могут быть ошибочно отнесены к немецкой природоохранной территории, отдельно не описанной в карточке."
+        },
+        {
+          "path": "/rps_country/BE",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Описан транснациональный объект, а конкретная бельгийская часть как самостоятельная цель поездки не определена."
+        },
+        {
+          "path": "/rps_country/RO",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Описан транснациональный объект, характеристики конкретной румынской части как самостоятельной цели поездки отсутствуют."
+        },
+        {
+          "path": "/rps_country_interest/RO/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Общая площадь транснационального объекта может подменить характеристики конкретной румынской природоохранной территории."
+        },
+        {
+          "path": "/rps_country_interest/BE/unesco",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Год включения транснационального объекта не определяет характеристики или историю включения конкретной бельгийской части."
+        },
+        {
+          "path": "/rps_country_interest/RO/unesco",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Сведения об объекте ЮНЕСКО в целом могут подменить характеристики и историю включения конкретной румынской части."
+        },
+        {
+          "path": "/rps_country_interest/PL/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Общая площадь транснационального объекта не определяет характеристики конкретной польской природоохранной территории."
+        },
+        {
+          "path": "/rps_country/PL",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Польша входит в перечень стран транснационального объекта, но конкретная польская цель поездки не определена."
+        },
+        {
+          "path": "/rps_country_interest/UA/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Характеристики транснационального объекта в целом могут ошибочно характеризовать отдельно не описанную украинскую природоохранную территорию."
+        }
+      ]
+    }
+  ]
+}

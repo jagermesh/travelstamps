@@ -1,0 +1,502 @@
+[
+  {
+    "id": "wd:Q15450218",
+    "rps": {"score": 3, "confidence": 1},
+    "rps_country": {"SI": {"score": 3.9, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 3.4, "confidence": 1}},
+    "rps_country_interest": {"SI": {"regionalCities": {"score": 4.2, "confidence": 1}}}
+  },
+  {
+    "id": "wd:Q137917",
+    "rps": {"score": 7.3, "confidence": 3},
+    "rps_country": {"AU": {"score": 7.7, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 7.5, "confidence": 3}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 7.6, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q495475",
+    "rps": {"score": 8.6, "confidence": 3},
+    "rps_country": {"UG": {"score": 9.4, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.6, "confidence": 3},
+      "waterfalls": {"score": 9, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "UG": {
+        "landmarks": {"score": 9.5, "confidence": 3},
+        "waterfalls": {"score": 9.7, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q2766344",
+    "rps": {"score": 3.5, "confidence": 2},
+    "rps_country": {"SI": {"score": 4.5, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 4.4, "confidence": 2}},
+    "rps_country_interest": {"SI": {"regionalCities": {"score": 5.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q22060903",
+    "rps": {"score": 3.4, "confidence": 2},
+    "rps_country": {"US": {"score": 3.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q4754029",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of this specific park's coastal features, recreational routes and visitor experience."}
+    ]
+  },
+  {
+    "id": "wd:Q3079101",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"US": {"score": 5.5, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 5.8, "confidence": 2}}},
+    "issues": [
+      {"path": "/rps_interest/natureReserves", "kind": "group", "note": "Multiple-use national forest with varied conservation management across its constituent areas."},
+      {"path": "/rps_country_interest/US/natureReserves", "kind": "group", "note": "Multiple-use national forest with varied conservation management across its constituent areas."}
+    ]
+  },
+  {
+    "id": "wd:Q2034945",
+    "rps": {"score": 6.5, "confidence": 2},
+    "rps_country": {"VA": {"score": 6.9, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 4.2, "confidence": 2},
+      "museums": {"score": 7.8, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "VA": {
+        "landmarks": {"score": 4.9, "confidence": 2},
+        "museums": {"score": 7.6, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "group", "note": "Specific modern religious art collection within the Vatican Museums, sharing the institution's visitor infrastructure."}
+    ]
+  },
+  {
+    "id": "wd:Q1534693",
+    "rps": {"score": 7.4, "confidence": 2},
+    "rps_country": {"TL": {"score": 9, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.8, "confidence": 2}},
+    "rps_country_interest": {"TL": {"nationalParks": {"score": 9.2, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Visitor routes and customary access vary across the park's remote terrestrial, marine and culturally significant areas."}
+    ]
+  },
+  {
+    "id": "wd:Q6348657",
+    "rps": {"score": 6.4, "confidence": 3},
+    "rps_country": {"NZ": {"score": 6.4, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": 8.1, "confidence": 3},
+      "stateAndRegionalParks": {"score": 6.7, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "NZ": {
+        "filmLocations": {"score": 7.9, "confidence": 3},
+        "stateAndRegionalParks": {"score": 6.8, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "Rivendell filming site retains the forest setting, with interpretive features and a replica archway following removal of the original sets."}
+    ]
+  },
+  {
+    "id": "wd:Q4952256",
+    "rps": {"score": 2.9, "confidence": 2},
+    "rps_country": {"US": {"score": 3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q266071",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"RU": {"score": 7, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 4.9, "confidence": 1},
+      "skiResorts": {"score": null, "confidence": 0}
+    },
+    "rps_country_interest": {
+      "RU": {
+        "landmarks": {"score": 5.8, "confidence": 1},
+        "skiResorts": {"score": null, "confidence": 0}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/skiResorts", "kind": "identity", "note": "Entity describes the settlement. The similarly named ski resort and the wider resort district have distinct terrain and facilities."},
+      {"path": "/rps_country_interest/RU/skiResorts", "kind": "identity", "note": "Exact ski resort boundary and identity are unresolved."}
+    ]
+  },
+  {
+    "id": "wd:Q808827",
+    "rps": {"score": 5.5, "confidence": 1},
+    "rps_country": {"AU": {"score": 5.7, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 6.1, "confidence": 1}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 6, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Remote Gulf of Carpentaria island park. Current landing arrangements and permitted visitor areas are unconfirmed."}
+    ]
+  },
+  {
+    "id": "wd:Q578703",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"GB": {"score": 7.8, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 6.6, "confidence": 3}},
+    "rps_country_interest": {"GB": {"landmarks": {"score": 7.3, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q2797858",
+    "rps": {"score": 6.1, "confidence": 2},
+    "rps_country": {"SI": {"score": 6.9, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"SI": {"regionalCities": {"score": 6.5, "confidence": 2}}},
+    "issues": [
+      {"path": "/rps_interest/regionalCities", "kind": "group", "note": "Small Alpine village whose distinctive visitor experience is substantially tied to its mountain surroundings."}
+    ]
+  },
+  {
+    "id": "wd:Q1649696",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"NO": {"score": null, "confidence": 0}},
+    "rps_interest": {"landmarks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"NO": {"landmarks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Sunken wartime cruiser. Recreational diving depth, wreck condition, legal access and any applicable war-grave restrictions are unconfirmed."}
+    ]
+  },
+  {
+    "id": "wd:Q5070013",
+    "rps": {"score": 4.6, "confidence": 2},
+    "rps_country": {"CA": {"score": 4.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.2, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 5.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q717804",
+    "rps": {"score": 8, "confidence": 3},
+    "rps_country": {"KR": {"score": 8.9, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.3, "confidence": 3}},
+    "rps_country_interest": {"KR": {"nationalParks": {"score": 9.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1139141",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"US": {"score": 5.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.2, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q4904951",
+    "rps": {"score": 5.2, "confidence": 2},
+    "rps_country": {"US": {"score": 5.4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q882447",
+    "rps": {"score": 6.2, "confidence": 2},
+    "rps_country": {"ZM": {"score": 6.9, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.2, "confidence": 2}},
+    "rps_country_interest": {"ZM": {"nationalParks": {"score": 7.4, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Seasonal flooding affects access and observation of Kafue Flats wetland wildlife."}
+    ]
+  },
+  {
+    "id": "wd:Q1026949",
+    "rps": {"score": 4.3, "confidence": 1},
+    "rps_country": {"TL": {"score": 6.2, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 4.7, "confidence": 1}},
+    "rps_country_interest": {"TL": {"regionalCities": {"score": 6.4, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Mountain setting and historical associations are known, with limited knowledge of surviving heritage and interpretation within the specified suco."}
+    ]
+  },
+  {
+    "id": "wd:Q4742194",
+    "rps": {"score": 7.9, "confidence": 3},
+    "rps_country": {"EC": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.5, "confidence": 3}},
+    "rps_country_interest": {"EC": {"nationalParks": {"score": 8.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1788128",
+    "rps": {"score": 6.2, "confidence": 2},
+    "rps_country": {"NG": {"score": 7.2, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.9, "confidence": 2}},
+    "rps_country_interest": {"NG": {"regionalCities": {"score": 7.8, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "Catalog entity specifies the local government area. The principal cultural attractions assessed are concentrated in Owo town."}
+    ]
+  },
+  {
+    "id": "wd:Q6518807",
+    "rps": {"score": 6.5, "confidence": 3},
+    "rps_country": {"US": {"score": 6.7, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.5, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q8029825",
+    "rps": {"score": 4.7, "confidence": 2},
+    "rps_country": {"US": {"score": 5.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.1, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "State-managed historic stagecoach inn, with visitor value primarily derived from its building and hospitality history."}
+    ]
+  },
+  {
+    "id": "wd:Q7265219",
+    "rps": {"score": 4.6, "confidence": 1},
+    "rps_country": {"CZ": {"score": 5.3, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.3, "confidence": 1}},
+    "rps_country_interest": {"CZ": {"stateAndRegionalParks": {"score": 5.9, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Tentative assessment of the granite-boulder and agricultural landscape. Specific visitor routes and interpretation are insufficiently known."}
+    ]
+  },
+  {
+    "id": "wd:Q27860",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"ID": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.2, "confidence": 2}},
+    "rps_country_interest": {"ID": {"regionalCities": {"score": 6.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q932640",
+    "rps": {"score": 3.9, "confidence": 1},
+    "rps_country": {"TL": {"score": 5.7, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 4.5, "confidence": 1}},
+    "rps_country_interest": {"TL": {"regionalCities": {"score": 6, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Known mountain setting and Manufahi rebellion associations. Accessible historical remains and contemporary cultural experiences are poorly documented here."}
+    ]
+  },
+  {
+    "id": "wd:Q38498",
+    "rps": {"score": 7.3, "confidence": 3},
+    "rps_country": {"CH": {"score": 7.3, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.2, "confidence": 3},
+      "waterfalls": {"score": 8.3, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "CH": {
+        "landmarks": {"score": 7.4, "confidence": 3},
+        "waterfalls": {"score": 8.6, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q2780219",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {"MY": {"score": 8.8, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.7, "confidence": 3}},
+    "rps_country_interest": {"MY": {"nationalParks": {"score": 9.1, "confidence": 3}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Assessment concerns the Sabah park and regulated turtle observation through its visitor programme."}
+    ]
+  },
+  {
+    "id": "wd:Q44206",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"AR": {"score": 6, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.7, "confidence": 2}},
+    "rps_country_interest": {"AR": {"regionalCities": {"score": 7.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q943221",
+    "rps": {"score": 5.6, "confidence": 2},
+    "rps_country": {"TG": {"score": 7.7, "confidence": 2}},
+    "rps_interest": {
+      "lakes": {"score": 5.7, "confidence": 2},
+      "landmarks": {"score": 5, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "TG": {
+        "lakes": {"score": 8, "confidence": 2},
+        "landmarks": {"score": 7.5, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q869315",
+    "rps": {"score": 7.1, "confidence": 2},
+    "rps_country": {"IT": {"score": 7.2, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.8, "confidence": 2}},
+    "rps_country_interest": {"IT": {"stateAndRegionalParks": {"score": 8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3083490",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"BR": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"BR": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "Description locates the park in Mato Grosso, whereas the region field gives Goiás."},
+      {"path": "", "kind": "access", "note": "Insufficient knowledge of permissible public routes and wildlife observation opportunities within the specific protected area."}
+    ]
+  },
+  {
+    "id": "wd:Q4823046",
+    "rps": {"score": 5.6, "confidence": 2},
+    "rps_country": {"US": {"score": 5.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.4, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.2, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Assessment concerns the usual upland trail and backcountry experience. Current post-fire access arrangements are unverified."}
+    ]
+  },
+  {
+    "id": "wd:Q83286477",
+    "rps": {"score": 5.7, "confidence": 2},
+    "rps_country": {"PE": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.7, "confidence": 2},
+      "unesco": {"score": 6.2, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "PE": {
+        "landmarks": {"score": 6.3, "confidence": 2},
+        "unesco": {"score": 6.8, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/unesco", "kind": "series", "note": "Specific historic street within the inscribed City of Cuzco, assessed for its contribution to the urban ensemble."},
+      {"path": "/rps_country_interest/PE/unesco", "kind": "series", "note": "Assessment is limited to the street's contribution to the City of Cuzco inscription."}
+    ]
+  },
+  {
+    "id": "wd:Q1252987",
+    "rps": {"score": 6.7, "confidence": 2},
+    "rps_country": {"NO": {"score": 6.6, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.4, "confidence": 2}},
+    "rps_country_interest": {"NO": {"nationalParks": {"score": 7.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q17634781",
+    "rps": {"score": 7.6, "confidence": 3},
+    "rps_country": {"SK": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 8.2, "confidence": 3},
+      "unesco": {"score": 8.1, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "SK": {
+        "historicSites": {"score": 9.1, "confidence": 3},
+        "unesco": {"score": 9.1, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q110129123",
+    "rps": {"score": 5.7, "confidence": 1},
+    "rps_country": {"US": {"score": 5.9, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.3, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.2, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Mountain lake setting is known. Final state park management arrangements and established public facilities are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q4926560",
+    "rps": {"score": 3.9, "confidence": 2},
+    "rps_country": {"US": {"score": 4.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.3, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.1, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Small marine park reached by water, with visitor experience principally suited to boaters and paddlers."}
+    ]
+  },
+  {
+    "id": "wd:Q111181456",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of this specific wildland park's habitats, feasible visitor routes and lawful wilderness recreation opportunities."}
+    ]
+  },
+  {
+    "id": "wd:Q7460485",
+    "rps": {"score": 3.1, "confidence": 2},
+    "rps_country": {"US": {"score": 3.2, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.9, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1134446",
+    "rps": {"score": 6.4, "confidence": 2},
+    "rps_country": {"CA": {"score": 6.7, "confidence": 2}},
+    "rps_interest": {
+      "lakes": {"score": 7.5, "confidence": 2},
+      "landmarks": {"score": 5.8, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "CA": {
+        "lakes": {"score": 7.6, "confidence": 2},
+        "landmarks": {"score": 6.2, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q203892",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"LT": {"score": 6, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.9, "confidence": 2}},
+    "rps_country_interest": {"LT": {"regionalCities": {"score": 7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1071076",
+    "rps": {"score": 7.7, "confidence": 3},
+    "rps_country": {"IT": {"score": 7.9, "confidence": 3}},
+    "rps_interest": {"natureReserves": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"IT": {"natureReserves": {"score": 6.2, "confidence": 2}}},
+    "issues": [
+      {"path": "/rps_interest/natureReserves", "kind": "group", "note": "Designed botanical garden and protected natural monument, with conservation experience shaped by cultivated plantings and historic ruins."},
+      {"path": "/rps_country_interest/IT/natureReserves", "kind": "group", "note": "Garden assessment excludes the separate surrounding wetland restoration and wildlife observation areas."},
+      {"path": "", "kind": "access", "note": "Garden visits operate on a regulated seasonal schedule."}
+    ]
+  },
+  {
+    "id": "wd:Q3364402",
+    "rps": {"score": 8.9, "confidence": 3},
+    "rps_country": {"VE": {"score": 9.3, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 9.1, "confidence": 3}},
+    "rps_country_interest": {"VE": {"nationalParks": {"score": 9.3, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q4939794",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"US": {"score": 5.3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q15174",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"CN": {"score": 7.9, "confidence": 3}},
+    "rps_interest": {"cities": {"score": 8.1, "confidence": 3}},
+    "rps_country_interest": {"CN": {"cities": {"score": 8.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q2495209",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"VC": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"VC": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of Georgetown's surviving historic fabric, distinctive local culture and specific visitor experiences."}
+    ]
+  }
+]

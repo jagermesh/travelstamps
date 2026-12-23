@@ -1,0 +1,315 @@
+{
+  "packet": "L049",
+  "places": [
+    {
+      "id": "wd:Q44057",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/filmLocations",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Не указано, с каким фильмом или съёмочным событием связан мост."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Отсутствуют конкретные сведения о кинематографической роли моста."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4587786",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Церковь с датой основания 1586 года имеет конкретную историческую характеристику для сравнения."
+        },
+        {
+          "path": "/rps_country/CN",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна указана в каталоге, местоположение уточнено, дата основания характеризует историческое значение церкви."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q461793",
+      "findings": [
+        {
+          "path": "/rps_country/EG",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Египетский контекст согласован, но отсутствуют сведения об особенностях аэропорта как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters", "facts.managedBy", "facts.namedAfter"],
+          "reason": "Не указаны архитектурные, исторические или иные особенности, способные обосновать самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q466786",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Площадь и дата открытия характеризуют аэропорт, но его конкретные особенности как самостоятельной цели поездки не раскрыты."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Для сравнения самостоятельных целей поездки в указанной стране недостаёт сведений об исторических или архитектурных особенностях аэропорта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q47157",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SA/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.namedAfter"],
+          "reason": "Тип и страна согласованы, год открытия и происхождение названия дают конкретные основания для исторического сравнения аэропортов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q478926",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Президентская резиденция и рабочая функция здания вместе с датой основания дают политический и исторический контекст."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4870048",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка и страна согласованы, но конкретные природные, исторические или рекреационные особенности не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4921711",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Отсутствуют сведения о ландшафте, природных объектах или других особенностях территории как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49227",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Административная роль, возраст и размеры города указаны, но конкретные культурные, исторические или природные особенности не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49557675",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Не раскрыты конкретные исторические объекты, природные особенности или рекреационные характеристики парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5024893",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Не указаны особенности парка, способные обосновать самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Недостаёт конкретных сведений о природных, исторических или рекреационных особенностях парка."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна согласована, но особенности парка как самостоятельной цели поездки не описаны."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Тип и страна согласованы, отсутствуют конкретные характеристики для сравнения с другими парками страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5050277",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Расположение у побережья северной Калифорнии и профиль управляющей организации дают конкретный географический и природоохранный контекст."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Морское расположение территории и профиль управляющей организации дают основания для географического и природоохранного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q513450",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.elevationMeters", "facts.highestPoint"],
+          "reason": "Национальный лес характеризуется указанной высотой и конкретной высшей точкой, предоставляющими основу для ландшафтного сравнения."
+        },
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.highestPoint", "facts.managedBy"],
+          "reason": "Страна и природоохранный контекст согласованы, указаны конкретная высшая точка и управляющая организация."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters", "facts.highestPoint"],
+          "reason": "Страна согласована, высота и названная высшая точка дают конкретное основание для сравнения природных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q51678",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Описание относит город к Американскому Самоа, поэтому применимость страновой серии US требует уточнения территориального охвата."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Необходимо уточнить, охватывает ли страновая серия US территории, к которым описание относит город."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5187744",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Не указаны конкретные характеристики пляжа, его природного окружения или рекреационной ценности для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5299800",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Не описаны морские природные объекты, экосистемы или другие особенности парка, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q530324",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters", "facts.inceptionYear"],
+          "reason": "Высота и дата основания известны, но конкретные характеристики горнолыжного курорта или другие особенности цели поездки не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5511",
+      "findings": [
+        {
+          "path": "/rps_country/BI",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Характеристики относятся к международному озеру целиком, особенности его части в Бурунди не указаны."
+        },
+        {
+          "path": "/rps_country_interest/BI/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Общая площадь международного озера не раскрывает особенности достопримечательности со стороны Бурунди."
+        },
+        {
+          "path": "/rps_country_interest/CD/lakes",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Характеристики всего озера не позволяют выделить особенности его части в Демократической Республике Конго."
+        },
+        {
+          "path": "/rps_country_interest/BI/lakes",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Отсутствуют характеристики конкретной части международного озера, относящейся к Бурунди."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q555991",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MY/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Не указаны размеры, геологические особенности или иные характеристики пещеры для сравнения достопримечательностей страны."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Тип объекта согласован, но конкретные геологические, пространственные или исторические особенности пещеры отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5598364",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Дата основания и управляющая организация указаны, но сведения об охраняемых видах, экосистемах или ландшафтах отсутствуют."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "packet": "F076",
+  "places": [
+    {
+      "id": "wd:Q616238",
+      "name": "FC Barcelona Museum",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "sports museum in Camp Nou, Barcelona",
+        "openedYear": 1984
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q616238",
+      "coordinates": [
+        41.3804,
+        2.1206
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q700606",
+      "name": "Museum of Sarajevo 1878–1918",
+      "countries": [
+        {
+          "code": "BA",
+          "name": "Bosnia and Herzegovina"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Museum in Sarajevo, Bosnia and Herzegovina",
+        "openedYear": 1984
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q700606",
+      "coordinates": [
+        43.8609,
+        18.4276
+      ],
+      "paths": [
+        "/rps_country_interest/BA/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q720015",
+      "name": "Karakul",
+      "countries": [
+        {
+          "code": "TJ",
+          "name": "Tajikistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Tajikistan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q720015",
+      "coordinates": [
+        39.04,
+        73.42
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/TJ/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q73122275",
+      "name": "Fort McHenry National Monument and Historic Shrine",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "former military fort in the United States",
+        "namedAfter": "Fort McHenry",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q73122275",
+      "coordinates": [
+        39.2631,
+        -76.5797
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q7425735",
+      "name": "Sasquatch Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park in British Columbia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7425735",
+      "coordinates": [
+        49.35,
+        -121.7
+      ],
+      "paths": [
+        "/rps_country_interest/CA/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/CA"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q7452583",
+      "name": "Sequoyah State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Oklahoma, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7452583",
+      "coordinates": [
+        35.9179,
+        -95.2511
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q753044",
+      "name": "Juazeiro",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "municipality of Bahia State, Brazil"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q753044",
+      "coordinates": [
+        -9.4139,
+        -40.5028
+      ],
+      "paths": [
+        "/rps_country/BR"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q806279",
+      "name": "Bandelier National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "U.S. national park in New Mexico",
+        "namedAfter": "Adolph Francis Alphonse Bandelier",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q806279",
+      "coordinates": [
+        35.7789,
+        -106.321
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q812894",
+      "name": "Beacon Rock State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Washington State, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q812894",
+      "coordinates": [
+        45.6617,
+        -122.016
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q823685",
+      "name": "Santa Maria sopra Minerva",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "church in Rome, Italy",
+        "architect": "Carlo Maderno",
+        "architecturalStyle": "Gothic architecture",
+        "namedAfter": "Mary"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q823685",
+      "coordinates": [
+        41.8981,
+        12.4783
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

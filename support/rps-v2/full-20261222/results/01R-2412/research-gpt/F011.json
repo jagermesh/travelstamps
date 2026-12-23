@@ -1,0 +1,540 @@
+{
+  "packet": "F011",
+  "places": [
+    {
+      "id": "wd:Q63724",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://unescobih.mcp.gov.ba/unesco-spomenici-svjetske-bastine-u-bih/stecci-srednjevjekovni-nadgrobni-spomenici/",
+          "publisher": "Национальная комиссия ЮНЕСКО Боснии и Герцеговины",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Стечки представляют собой разновидность средневековых надгробных памятников, распространённых в четырёх указанных странах."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1504/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Ближайший компонент серии к указанным координатам — некрополь Долови в Умоляни, Босния и Герцеговина."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.stecciwh.org/dolovi-in-the-village-of-umoljani-trnovo-fbih/",
+          "publisher": "Stećci WH",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подлинные средневековые надгробия расположены по обе стороны дороги перед Умоляни."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.wikidata.org/wiki/Q63724",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID обозначает общий тип надгробных памятников. Координаты карточки приблизительно соответствуют указанной точке."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "identity_conflict",
+          "fact": "Карточка объединяет целый класс средневековых надгробий четырёх стран. Координаты находятся около некрополя Долови, где самостоятельный интерес представляет наружный осмотр подлинных каменных памятников. Характеристики остальных некрополей нельзя приписывать этой точке.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Определить, обозначает ли карточка конкретный некрополь Долови, серию ЮНЕСКО или общий тип памятников. Подтвердить точку и условия доступа к Долови."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q695774",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.ascensionmpa.ac/explore/protecting/cultural-heritage",
+          "publisher": "Ascension Island Government",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В Джорджтауне находятся исторический музей с морскими артефактами и сохранившиеся черепашьи бассейны XIX века."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.gov.uk/guidance/british-forces-overseas-falkland-islands-and-ascension-island",
+          "publisher": "UK Ministry of Defence",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Описано посещение музея при форте Хейз и исторических памятников поселения."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.gov.uk/foreign-travel-advice/st-helena-ascension-and-tristan-da-cunha/entry-requirements",
+          "publisher": "UK Foreign, Commonwealth & Development Office",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Для туристического въезда на остров Вознесения требуется виза и подтверждение выполнения условий въезда."
+        },
+        {
+          "ref": "S4",
+          "url": "https://assets.publishing.service.gov.uk/media/5a74db66ed915d3c7d5287cf/overseas-territories.pdf",
+          "publisher": "UK Home Office",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Остров Вознесения относится к британским заморским территориям."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.wikidata.org/wiki/Q695774",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют административному центру острова Вознесения."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Небольшой административный центр удалённого атлантического острова представляет интерес благодаря наследию британского военно-морского поселения, форту Хейз, историческому музею и черепашьим бассейнам. Въезд требует предварительного оформления визы. Территориально остров имеет статус британского заморского владения.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7751872",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://whc.unesco.org/en/list/1484",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Японское серийное индустриальное наследие включено в Список всемирного наследия в 2015 году."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1484/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Координаты карточки соответствуют компоненту 1484-002, верфи Эбисугахана в городе Хаги."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.japansmeijiindustrialrevolution.com/en/site/hagi/component02.html",
+          "publisher": "Sites of Japan’s Meiji Industrial Revolution",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "На верфи Эбисугахана в XIX веке строили суда западного типа с применением японских и заимствованных технологий."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.japansmeijiindustrialrevolution.com/en/travel/tour.html",
+          "publisher": "Sites of Japan’s Meiji Industrial Revolution",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Предусмотрены специализированные маршруты посещения компонентов серии, расположенных в разных частях Японии."
+        },
+        {
+          "ref": "S5",
+          "url": "https://worldheritage.pref.gunma.jp/tomikinu/index.php/en/tomioka/",
+          "publisher": "Префектура Гумма",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Шёлковая фабрика Томиока представляет сопоставимый объект индустриального наследия эпохи Мэйдзи с доступными историческими зданиями и оборудованием."
+        },
+        {
+          "ref": "S6",
+          "url": "https://www.wikidata.org/wiki/Q7751872",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует всей серии индустриальных объектов, координаты — верфи Эбисугахана."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/landmarks",
+          "status": "verified",
+          "fact": "В указанной точке находится историческая верфь Эбисугахана. Причина визита — сохранившиеся элементы верфи и история освоения западного судостроения. Для знакомства с серией необходим отдельный маршрут по её компонентам. Сопоставимый японский памятник индустриализации — фабрика Томиока.",
+          "refs": ["S1", "S2", "S3", "S4", "S5", "S6"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Верфь представляет конкретный памятник ранней японской индустриализации и технологического обмена в судостроении. Осмотр исторической площадки относится к наружному посещению. Остальные шахты, заводы и сооружения серии требуют самостоятельных поездок.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7798933",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://oceanservice.noaa.gov/ocean/sanctuaries/thunder-bay.html",
+          "publisher": "NOAA National Ocean Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Охраняемая акватория расположена в пресноводном озере Гурон, штат Мичиган. Основное значение связано с морским историческим и археологическим наследием."
+        },
+        {
+          "ref": "S2",
+          "url": "https://sanctuaries.noaa.gov/magazine/4/thunder-bay/",
+          "publisher": "NOAA Office of National Marine Sanctuaries",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Доступные затонувшие суда можно осматривать при погружениях, сноркелинге и с маломерных плавсредств. Используются сезонные швартовочные буи."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q7798933",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название и координаты соответствуют охраняемой акватории Тандер-Бей."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "uncertain",
+          "fact": "Официально охраняемая акватория США в озере Гурон. Подтверждённый практический интерес посетителей связан преимущественно с подводной археологией и сохранившимися кораблекрушениями. Для посещения предусмотрены специализированные водные маршруты и погружения.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Подтвердить самостоятельный природоохранный и природоведческий интерес именно этой акватории для группы natureReserves. Уточнить период установки сезонных буёв."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q130775",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.ministryforheritage.gi/heritage-and-antiquities/gibraltar-museum-including-moorish-baths-1",
+          "publisher": "Gibraltar Ministry for Heritage",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Музей открыт в 1930 году в здании на Bomb House Lane, включающем исторические мавританские бани."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.gibmuseum.gi/visit-us",
+          "publisher": "Gibraltar National Museum",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Предусмотрен вход в музей, включая подвальные бани и исторические экспозиции. Групповые экскурсии организуются по запросу. Отдельный музей естественной истории расположен в Parson’s Lodge."
+        },
+        {
+          "ref": "S3",
+          "url": "https://assets.publishing.service.gov.uk/media/5a74db66ed915d3c7d5287cf/overseas-territories.pdf",
+          "publisher": "UK Home Office",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Гибралтар является британской заморской территорией с отдельным конституционным статусом."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.wikidata.org/wiki/Q130775",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют основному зданию музея Гибралтара."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "verified",
+          "fact": "Историческое здание содержит подлинные средневековые мавританские бани, доступные внутри музея. Объект расположен в Гибралтаре на Пиренейском полуострове. Принадлежность к GB возможна по принципу учёта британских заморских территорий.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/GB/museums",
+          "status": "verified",
+          "fact": "Основное здание национального музея представляет археологию, военную и социальную историю Гибралтара. Доступен вход в экспозиции. Сопоставимый музей в самом Гибралтаре — музей естественной истории в Parson’s Lodge, расположенный отдельно.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1325866",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.rspb.org.uk/days-out/reserves/the-oa",
+          "publisher": "Royal Society for the Protection of Birds",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "На юго-западе острова Айлей действует природный резерват с прибрежными скалами, вересковыми пустошами, пешеходными тропами и беркутами."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.islayinfo.com/about-islay/key-places/oa",
+          "publisher": "Islay Info",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Природный резерват занимает часть полуострова около Американского монумента. К монументу ведёт пешеходная тропа."
+        },
+        {
+          "ref": "S3",
+          "url": "https://web-cdn.rspb.org.uk/days-out/reserves/mull-of-galloway",
+          "publisher": "Royal Society for the Protection of Birds",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Mull of Galloway представляет сопоставимый шотландский прибрежный резерват с морскими птицами и тропой вдоль скал."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "uncertain",
+          "fact": "На полуострове Оа подтверждён природный резерват с прогулочным маршрутом вдоль морских обрывов, Американским мемориалом и возможностью наблюдения беркутов круглый год. Особенно характерное брачное поведение беркутов наблюдается с февраля до начала весны.",
+          "refs": ["S1", "S2"],
+          "missing": "Страница указанного ID недоступна. Необходимо установить, относится ли точка 55.6167, -6.2833 к границам резервата или к полуострову в целом."
+        },
+        {
+          "path": "/rps_country/GB",
+          "status": "uncertain",
+          "fact": "Подтверждён природный интерес территории на острове Айлей в Шотландии. Доступ предусмотрен по наружным природным тропам. Сопоставимая альтернатива в Великобритании — прибрежный резерват Mull of Galloway.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Подтвердить связь ID и координат с конкретной охраняемой территорией RSPB."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q156591",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://online-reservations.yadvashem.org/en/reservations",
+          "publisher": "Yad Vashem",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Мемориальный центр организует посещения для индивидуальных посетителей и групп, включая экскурсии по Музею истории Холокоста."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.yadvashemusa.org/plan-a-visit/",
+          "publisher": "American Society for Yad Vashem",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Мемориальный комплекс расположен на Горе памяти в Иерусалиме и включает памятники, музеи, архивы и исследовательские подразделения."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q156591",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют мемориальному комплексу Яд ва-Шем."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "В Иерусалиме расположен национальный мемориальный комплекс памяти жертв Холокоста. Самостоятельный мемориальный интерес представляют его памятники и пространственная организация территории. Дополнительно доступны музейные экспозиции и экскурсии по предварительной записи. Архивная и исследовательская деятельность имеет специализированный характер.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q17704",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.hongkongairport.com/en/media-centre/press-release/2022/pr_1616",
+          "publisher": "Airport Authority Hong Kong",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "С 1 ноября 2022 года пассажирам доступен переход Sky Bridge над рулёжной дорожкой, откуда можно наблюдать движение самолётов."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.hongkongairport.com/en/relax-fun/art-culture/sculptural-journey",
+          "publisher": "Airport Authority Hong Kong",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В терминале размещены произведения гонконгских художников, посвящённые авиации."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q17704",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют действующему международному аэропорту в специальном административном районе Гонконг, КНР."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Конкретный интерес действующего аэропорта связан с авиационной инженерией. Пассажирский переход Sky Bridge позволяет наблюдать самолёты, проходящие непосредственно под мостом. Доступ к этому сооружению осуществляется через контролируемую пассажирскую зону аэропорта. Гонконг имеет отдельный административный статус в составе КНР.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q292647",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://reservesdesiradepetiteterre.com/ilets-de-petite-terre-reglementation/",
+          "publisher": "Управляющая организация природных резерватов La Désirade и Petite Terre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Острова имеют статус национального природного резервата с 1998 года. Высадка на Terre de Haut запрещена. Предусмотрены бронирование швартовки и ограничения доступа к отдельным участкам лагуны."
+        },
+        {
+          "ref": "S2",
+          "url": "https://reservesdesiradepetiteterre.com/wp-content/uploads/2026/02/2025-AP_Autorisation_Activites_commerciales_RNN_PT_signe.pdf",
+          "publisher": "Префектура Гваделупы",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Правила 2025 года предусматривают морские экскурсии уполномоченных перевозчиков, посещение обозначенных троп Terre de Bas и водные занятия в разрешённой части лагуны."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q292647",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют островам Птит-Тер, административно относящимся к Гваделупе, Франция."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "verified",
+          "fact": "На островах Птит-Тер в французской заморской Гваделупе доступно регулируемое знакомство с островной природой, коралловыми и прибрежными экосистемами. Посещение организуется морским путём с предварительным бронированием швартовки либо через уполномоченного перевозчика. Высадка и прогулки предусмотрены на Terre de Bas. Terre de Haut закрыт для обычного посещения.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2990535",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://novoshkola.donets-osvita.gov.ua/wp-content/uploads/2025/10/geografiya-8-kl.pdf",
+          "publisher": "Украинское учебное издание по географии",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Высота водопада составляет 98,5 м. Расход воды возрастает при таянии снега и осадках. Летом водопад почти пересыхает. Водопад Джур-Джур отличается более устойчивым водотоком."
+        },
+        {
+          "ref": "S2",
+          "url": "https://mybook.dniprorada.gov.ua/uploads/94be9a7037944d86890dab04e8ab59abGeograf8part2imzo.pdf",
+          "publisher": "Украинское учебное издание по географии",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Независимое учебное издание подтверждает высоту 98,5 м и статус высочайшего водопада Украины."
+        },
+        {
+          "ref": "S3",
+          "url": "https://zapovedcrimea.ru/tpost/4g96gjufk1-otkritie-marshruta",
+          "publisher": "Заповедный Крым, фактическая администрация охраняемой территории",
+          "checked_at": "2026-12-22",
+          "valid_for": "Сообщение от 2026-02-06",
+          "license": "internal_only",
+          "support": "После временного закрытия маршрут вновь открыли для самостоятельных посещений при условии оформления разрешения."
+        },
+        {
+          "ref": "S4",
+          "url": "https://gazetacrimea.ru/news/vodopad-uchan-su-snova-otkryt-dlya-poseshcheniya/",
+          "publisher": "Газета Крым",
+          "checked_at": "2026-12-22",
+          "valid_for": "Сообщение от 2026-10-22",
+          "license": "internal_only",
+          "support": "Подтверждено повторное открытие тропы после временного закрытия вследствие сильных осадков."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.gov.uk/foreign-travel-advice/ukraine/regional-risks",
+          "publisher": "UK Foreign, Commonwealth & Development Office",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Крым находится под российской оккупацией. Возможность законного въезда иностранных граждан ограничена войной."
+        },
+        {
+          "ref": "S6",
+          "url": "https://www.wikidata.org/wiki/Q2990535",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют водопаду Учан-Су возле Ялты. Высота в карточке округлена до 98 м."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/UA",
+          "status": "uncertain",
+          "fact": "Учан-Су — высокий природный водопад Украины возле Ялты в оккупированном Крыму. Подтверждена существующая экскурсионная тропа. Последнее найденное сообщение о возобновлении местного доступа датировано 22 октября 2026 года. Сопоставимая альтернатива по природному интересу — Джур-Джур.",
+          "refs": ["S1", "S2", "S3", "S4", "S5", "S6"],
+          "missing": "Подтвердить актуальное состояние тропы на дату посещения и возможность законного доступа посетителя на оккупированную территорию."
+        },
+        {
+          "path": "/rps_country_interest/UA/waterfalls",
+          "status": "verified",
+          "fact": "Высочайший водопад Украины, высота около 98,5 м. Наиболее выраженный водопадный эффект приходится на весеннее снеготаяние и периоды сильных осадков, включая осень. Летом водоток может практически исчезать. Джур-Джур представляет местную альтернативу с более устойчивым расходом воды. Доступ ограничен обстоятельствами оккупации и состоянием тропы.",
+          "refs": ["S1", "S2", "S3", "S4", "S5", "S6"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/UA/landmarks",
+          "status": "verified",
+          "fact": "Самостоятельный природный памятник южного склона Крымских гор с падением воды почти на сто метров. Причина визита — непосредственный наружный осмотр высокого скального водопада в полноводный период. Местная тропа предусматривает разрешительный доступ и может временно закрываться при опасных погодных условиях. Возможность законного туристического посещения Крыма требует отдельной проверки.",
+          "refs": ["S1", "S2", "S3", "S4", "S5", "S6"],
+          "missing": null
+        }
+      ]
+    }
+  ]
+}

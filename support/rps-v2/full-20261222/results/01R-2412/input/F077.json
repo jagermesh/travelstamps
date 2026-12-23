@@ -1,0 +1,314 @@
+{
+  "packet": "F077",
+  "places": [
+    {
+      "id": "wd:Q865076",
+      "name": "Confederation Bridge",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "fixed link connecting Canadian province of Prince Edward Island with the mainland, at New Brunswick",
+        "heightMeters": 40.0,
+        "openedYear": 1997,
+        "lengthMeters": 12900,
+        "namedAfter": "Canadian Confederation"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q865076",
+      "coordinates": [
+        46.1997,
+        -63.7657
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q9055961",
+      "name": "Jaragua National Park",
+      "countries": [
+        {
+          "code": "DO",
+          "name": "Dominican Republic"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in the Dominican Republic"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q9055961",
+      "coordinates": [
+        17.7892,
+        -71.499
+      ],
+      "paths": [
+        "/rps_country/DO",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q645725",
+      "name": "Bhiwandi",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Big City Located In thane Dist."
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q645725",
+      "coordinates": [
+        19.3,
+        73.0667
+      ],
+      "paths": [
+        "/rps_country_interest/IN/regionalCities"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1061846",
+      "name": "I Gusti Ngurah Rai International Airport",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Denpasar, Indonesia",
+        "openedYear": 1931,
+        "architect": "HST Architects",
+        "namedAfter": "I Gusti Ngurah Rai",
+        "managedBy": "InJourney Airports"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1061846",
+      "coordinates": [
+        -8.7481,
+        115.1675
+      ],
+      "paths": [
+        "/rps_country/ID",
+        "/rps",
+        "/rps_country_interest/ID/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1068063",
+      "name": "National Gallery of Canada",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum of art in Ottawa, Canada",
+        "openedYear": 1988,
+        "architect": "Moshe Safdie"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1068063",
+      "coordinates": [
+        45.4295,
+        -75.6989
+      ],
+      "paths": [
+        "/rps_country_interest/CA/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1155735",
+      "name": "Glenfinnan Viaduct",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Harry Potter"
+      ],
+      "facts": {
+        "shortDescription": "railway viaduct in Scotland",
+        "heightMeters": 30.0,
+        "openedYear": 1901
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1155735",
+      "coordinates": [
+        56.8763,
+        -5.4317
+      ],
+      "paths": [
+        "/rps_country/GB",
+        "/rps_country_interest/GB/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1162281",
+      "name": "Fort Zachary Taylor Historic State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Florida State Park and National Historic Landmark centered on a Civil War-era fort in Key West, Florida"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1162281",
+      "coordinates": [
+        24.5478,
+        -81.8097
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1207145",
+      "name": "Phrae",
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Phrae province, Thailand"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1207145",
+      "coordinates": [
+        18.1436,
+        100.1417
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1265070",
+      "name": "Musée Grévin",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Paris, France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1265070",
+      "coordinates": [
+        48.8718,
+        2.3421
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/FR"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1265476",
+      "name": "Svitiaz",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Volyn Oblast, Ukraine"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1265476",
+      "coordinates": [
+        51.4969,
+        23.8389
+      ],
+      "paths": [
+        "/rps_country_interest/UA/landmarks",
+        "/rps_country/UA"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

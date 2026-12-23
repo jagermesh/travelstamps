@@ -1,0 +1,299 @@
+{
+  "packet": "F167",
+  "places": [
+    {
+      "id": "wd:Q909059",
+      "name": "Ramla Bay",
+      "countries": [
+        {
+          "code": "MT",
+          "name": "Malta"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bay"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q909059",
+      "coordinates": [
+        36.062,
+        14.283
+      ],
+      "paths": [
+        "/rps_interest/beaches"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q923362",
+      "name": "Jacmel",
+      "countries": [
+        {
+          "code": "HT",
+          "name": "Haiti"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Commune of Haiti"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q923362",
+      "coordinates": [
+        18.2342,
+        -72.5347
+      ],
+      "paths": [
+        "/rps_country/HT"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q991459",
+      "name": "Bruce Peninsula National Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park of Canada located in Ontario",
+        "managedBy": "Parks Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q991459",
+      "coordinates": [
+        45.2389,
+        -81.6142
+      ],
+      "paths": [
+        "/rps_country_interest/CA/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q992311",
+      "name": "Charlestown",
+      "countries": [
+        {
+          "code": "KN",
+          "name": "Saint Kitts and Nevis"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "human settlement, Saint Kitts and Nevis",
+        "namedAfter": "Charles I of England"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q992311",
+      "coordinates": [
+        17.1431,
+        -62.6269
+      ],
+      "paths": [
+        "/rps_country/KN"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q688546",
+      "name": "Mirabell Palace",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Sound of Music"
+      ],
+      "facts": {
+        "shortDescription": "château in Salzburg, Austria",
+        "architect": "Johann Lukas von Hildebrandt",
+        "architecturalStyle": "baroque architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q688546",
+      "coordinates": [
+        47.8055,
+        13.042
+      ],
+      "paths": [
+        "/rps_country_interest/AT/filmLocations"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q143782",
+      "name": "North Las Vegas",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Clark County, Nevada, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q143782",
+      "coordinates": [
+        36.2006,
+        -115.1216
+      ],
+      "paths": [
+        "/rps_country_interest/US/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q491128",
+      "name": "Fontana",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in San Bernardino County, California, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q491128",
+      "coordinates": [
+        34.1,
+        -117.4667
+      ],
+      "paths": [
+        "/rps_country_interest/US/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1001134",
+      "name": "Hilton Head Island",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "resort town in South Carolina, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1001134",
+      "coordinates": [
+        32.1789,
+        -80.7431
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1011201",
+      "name": "Yuyao City",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "county-level city in Ningbo, Zhejiang Province, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1011201",
+      "coordinates": [
+        30.0372,
+        121.1546
+      ],
+      "paths": [
+        "/rps_country/CN"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q101635",
+      "name": "Wielkopolska National Park",
+      "countries": [
+        {
+          "code": "PL",
+          "name": "Poland"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park of Poland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q101635",
+      "coordinates": [
+        52.2756,
+        16.8158
+      ],
+      "paths": [
+        "/rps_country_interest/PL/nationalParks",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

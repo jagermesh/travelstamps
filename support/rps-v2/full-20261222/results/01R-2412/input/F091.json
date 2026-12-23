@@ -1,0 +1,304 @@
+{
+  "packet": "F091",
+  "places": [
+    {
+      "id": "wd:Q270066",
+      "name": "7 World Trade Center",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "building in Lower Manhattan, New York City",
+        "heightMeters": 225,
+        "openedYear": 2006,
+        "architect": "David Childs"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q270066",
+      "coordinates": [
+        40.7133,
+        -74.012
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q2722153",
+      "name": "Riisitunturi National Park",
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Posio, Finland",
+        "managedBy": "Metsähallitus"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2722153",
+      "coordinates": [
+        66.2333,
+        28.5
+      ],
+      "paths": [
+        "/rps_country_interest/FI/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3079121",
+      "name": "Conecuh National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest in Alabama, US",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3079121",
+      "coordinates": [
+        31.0814,
+        -86.6208
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q3110294",
+      "name": "Wild Lake",
+      "countries": [
+        {
+          "code": "SI",
+          "name": "Slovenia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake and a karst spring near Idrija in western Slovenia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3110294",
+      "coordinates": [
+        45.9822,
+        14.0281
+      ],
+      "paths": [
+        "/rps_country_interest/SI/landmarks",
+        "/rps_country/SI",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3285419",
+      "name": "Mandalay Hill",
+      "countries": [
+        {
+          "code": "MM",
+          "name": "Myanmar"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "hill in Mandalay, Myanmar"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3285419",
+      "coordinates": [
+        22.0136,
+        96.1082
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3351830",
+      "name": "Wadden Sea National Park",
+      "countries": [
+        {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Denmark"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3351830",
+      "coordinates": [
+        55.25,
+        8.4833
+      ],
+      "paths": [
+        "/rps_country/DK",
+        "/rps_country_interest/DK/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3364025",
+      "name": "Camp Helen State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Florida, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364025",
+      "coordinates": [
+        30.2757,
+        -85.9905
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3364065",
+      "name": "Jay Cooke State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park of Minnesota, United States",
+        "namedAfter": "Jay Cooke"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364065",
+      "coordinates": [
+        46.6497,
+        -92.3307
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3694612",
+      "name": "Hundru Falls",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall on the Subarnarekha River in Jharkhand, India"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3694612",
+      "coordinates": [
+        23.45,
+        85.65
+      ],
+      "paths": [
+        "/rps_country_interest/IN/waterfalls"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q38148",
+      "name": "Jōren Falls",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Japan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q38148",
+      "coordinates": [
+        34.8718,
+        138.9221
+      ],
+      "paths": [
+        "/rps_interest/waterfalls"
+      ],
+      "checks": []
+    }
+  ]
+}

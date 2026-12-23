@@ -1,0 +1,328 @@
+{
+  "packet": "F058",
+  "places": [
+    {
+      "id": "wd:Q967224",
+      "name": "George Washington Carver National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national monument in the United States",
+        "openedYear": 1953,
+        "namedAfter": "George Washington Carver",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q967224",
+      "coordinates": [
+        36.9864,
+        -94.3542
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q988413",
+      "name": "Puerto Plata",
+      "countries": [
+        {
+          "code": "DO",
+          "name": "Dominican Republic"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial capital of Puerto Plata, Dominican Republic"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q988413",
+      "coordinates": [
+        19.7958,
+        -70.6944
+      ],
+      "paths": [
+        "/rps_country_interest/DO/regionalCities",
+        "/rps_country/DO"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q269960",
+      "name": "Shobra Elkhema",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Egyptian city north of Cairo"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q269960",
+      "coordinates": [
+        30.1286,
+        31.2422
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/EG/regionalCities",
+        "/rps_country/EG",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1476988",
+      "name": "Hohokam Pima National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ancient Hohokam village within the Gila River Indian Community",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1476988",
+      "coordinates": [
+        33.1834,
+        -111.934
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves",
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1051928",
+      "name": "Kröller-Müller Museum",
+      "countries": [
+        {
+          "code": "NL",
+          "name": "Kingdom of the Netherlands"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum and sculpture garden in Otterlo, Netherlands",
+        "openedYear": 1938,
+        "architect": "Henry van de Velde, Wim Quist",
+        "namedAfter": "Helene Kröller-Müller"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1051928",
+      "coordinates": [
+        52.0956,
+        5.8174
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/NL/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1120886",
+      "name": "KVLY-TV mast",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "tall television-transmitting mast in Blanchard, Traill County, North Dakota, United States",
+        "heightMeters": 605,
+        "openedYear": 1963
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1120886",
+      "coordinates": [
+        47.3422,
+        -97.2892
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q112582248",
+      "name": "Munga-Thirri—Simpson Desert National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in South Australia, Australia",
+        "managedBy": "National Parks and Wildlife Service South Australia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q112582248",
+      "coordinates": [
+        -26.2461,
+        137.873
+      ],
+      "paths": [
+        "/rps_country/AU",
+        "/rps_interest/nationalParks",
+        "/rps_country_interest/AU/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1136338",
+      "name": "National Museum of Decorative Arts",
+      "countries": [
+        {
+          "code": "AR",
+          "name": "Argentina"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Buenos Aires, Argentina",
+        "openedYear": 1937
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1136338",
+      "coordinates": [
+        -34.582,
+        -58.4015
+      ],
+      "paths": [
+        "/rps_country_interest/AR/landmarks",
+        "/rps_interest/landmarks",
+        "/rps_country/AR"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1188040",
+      "name": "Synevyr",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Zakarpattia Oblast, Ukraine"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1188040",
+      "coordinates": [
+        48.6167,
+        23.6839
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_interest/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1209035",
+      "name": "Diani Beach",
+      "countries": [
+        {
+          "code": "KE",
+          "name": "Kenya"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach on the Indian Ocean coast of Kenya"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1209035",
+      "coordinates": [
+        -4.3222,
+        39.575
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/KE/landmarks",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

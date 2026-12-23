@@ -1,0 +1,314 @@
+{
+  "packet": "F193",
+  "places": [
+    {
+      "id": "wd:Q1753590",
+      "name": "Old Royal Naval College",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Skyfall",
+        "The King's Speech",
+        "Pirates of the Caribbean: On Stranger Tides",
+        "The Crown",
+        "Les Misérables"
+      ],
+      "facts": {
+        "shortDescription": "architectural landmark in Greenwich, London and UNESCO World Heritage Site",
+        "architect": "Christopher Wren, John Webb",
+        "architecturalStyle": "English Baroque"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1753590",
+      "coordinates": [
+        51.4837,
+        -0.0059
+      ],
+      "paths": [
+        "/rps_country_interest/GB/filmLocations"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1787284",
+      "name": "Siesta Key",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "census-designated place and barrier island in Sarasota County, Florida, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1787284",
+      "coordinates": [
+        27.2762,
+        -82.5643
+      ],
+      "paths": [
+        "/rps_country_interest/US/beaches"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1790447",
+      "name": "National Museum of Lithuania",
+      "countries": [
+        {
+          "code": "LT",
+          "name": "Lithuania"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Vilnius, Lithuania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1790447",
+      "coordinates": [
+        54.6872,
+        25.2892
+      ],
+      "paths": [
+        "/rps_country_interest/LT/museums"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q180078",
+      "name": "Kermanshah",
+      "countries": [
+        {
+          "code": "IR",
+          "name": "Iran"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Kermanshah Province, Iran"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q180078",
+      "coordinates": [
+        34.3167,
+        47.0686
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q180522",
+      "name": "Aqaba",
+      "countries": [
+        {
+          "code": "JO",
+          "name": "Jordan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Jordanian coastal city"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q180522",
+      "coordinates": [
+        29.5322,
+        35.0061
+      ],
+      "paths": [
+        "/rps_country/JO"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q19101",
+      "name": "Roma Fiumicino Airport",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport of Rome, in Fiumicino, Italy",
+        "openedYear": 1960,
+        "namedAfter": "Rome, Fiumicino",
+        "managedBy": "Aeroporti di Roma SpA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q19101",
+      "coordinates": [
+        41.7956,
+        12.2499
+      ],
+      "paths": [
+        "/rps_country_interest/IT/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q191414",
+      "name": "Lenin's Mausoleum",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "architectural structure in Red Square, Moscow, Russia",
+        "heightMeters": 12.0,
+        "openedYear": 1930,
+        "architect": "Alexey Shchusev",
+        "architecturalStyle": "Egyptian Revival architecture",
+        "namedAfter": "Vladimir Lenin"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q191414",
+      "coordinates": [
+        55.7536,
+        37.6197
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1953536",
+      "name": "National Gallery of Slovenia",
+      "countries": [
+        {
+          "code": "SI",
+          "name": "Slovenia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Ljubljana",
+        "openedYear": 1918
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1953536",
+      "coordinates": [
+        46.054,
+        14.5002
+      ],
+      "paths": [
+        "/rps_country_interest/SI/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1968698",
+      "name": "National Museum of Costa Rica",
+      "countries": [
+        {
+          "code": "CR",
+          "name": "Costa Rica"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national museum in San José, Costa Rica",
+        "openedYear": 1887
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1968698",
+      "coordinates": [
+        9.9328,
+        -84.0717
+      ],
+      "paths": [
+        "/rps_country_interest/CR/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1970446",
+      "name": "Blockheide",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Nature Park in Austria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1970446",
+      "coordinates": [
+        48.7798,
+        14.9958
+      ],
+      "paths": [
+        "/rps_country_interest/AT/stateAndRegionalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

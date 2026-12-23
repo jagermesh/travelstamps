@@ -1,0 +1,255 @@
+{
+  "packet": "L086",
+  "places": [
+    {
+      "id": "wd:Q28114309",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IQ/museums",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип музея и страна согласованы, но год открытия не раскрывает тематику коллекции или особенности экспозиции."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q28752819",
+      "findings": [
+        {
+          "path": "/rps_country/FI",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны расположение и площадь парка, но отсутствуют характеристики природных объектов, определяющих самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q291093",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architect", "facts.lengthMeters"],
+          "reason": "Расположение над Сеной, дата создания, авторство и длина моста дают конкретный историко-архитектурный контекст для сравнения во Франции."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2933429",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Пляж соответствует категории и стране, но отсутствуют конкретные характеристики побережья или ландшафта."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание пляжа не раскрывает его индивидуальные особенности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3047891",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Тематика Lego, площадь и год открытия дают конкретные характеристики британского тематического парка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q30651",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны возраст и площадь города, но отсутствуют сведения о его культурных, исторических или природных достопримечательностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3090348",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип парка, расположение в Коннектикуте, площадь и год основания дают конкретные параметры сравнения парков США."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Площадь и год основания позволяют сравнивать масштаб и историю парка в указанной категории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3108308",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип природной территории, расположение в центральных Каскадных горах и площадь дают конкретное основание для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3224379",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Тип и страна курорта согласованы, но отсутствуют сведения о рельефе, масштабе или особенностях горнолыжной инфраструктуры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3285029",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Горнолыжный курорт расположен в указанной стране, но отсутствуют конкретные характеристики его рельефа или инфраструктуры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q328623",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.managedBy", "facts.architect", "facts.openedYear"],
+          "reason": "Автомобильная тематика, управление Porsche, авторство архитектуры и год открытия конкретизируют музей в Германии."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.managedBy", "facts.architect"],
+          "reason": "Автомобильная специализация, управляющая организация и авторство архитектуры дают конкретное основание для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3306218",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Общее описание живописного места и год основания не раскрывают его природные особенности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364112",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип парка штата, площадь и год основания дают конкретные параметры сравнения региональных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364623",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и масштаб охраняемой территории известны, но отсутствуют сведения о природных особенностях, определяющих самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364638",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известна площадь охраняемой территории, но отсутствуют конкретные характеристики её ландшафта и природных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364694",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Категория регионального парка, расположение в Онтарио, площадь и год основания дают параметры сравнения в Канаде."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3622007",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Морской тип охраняемой территории и её площадь дают конкретное основание для сравнения природоохранных объектов."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и площадь морской охраняемой территории известны, но особенности её природных объектов не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3646784",
+      "findings": [
+        {
+          "path": "/rps_country/PY",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна, тип и масштаб парка указаны, но отсутствуют характеристики его ландшафта или природных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3663554",
+      "findings": [
+        {
+          "path": "/rps_country/MY",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Расположение в Малайзии и площадь парка известны, но отсутствуют сведения о его индивидуальных природных особенностях."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и масштаб национального парка известны, но конкретные природные объекты самостоятельной цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3675",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Религиозный тип храма согласован, но отсутствуют сведения о его индивидуальных архитектурных особенностях или историческом контексте."
+        }
+      ]
+    }
+  ]
+}

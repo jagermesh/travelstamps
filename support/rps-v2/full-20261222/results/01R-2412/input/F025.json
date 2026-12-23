@@ -1,0 +1,338 @@
+{
+  "packet": "F025",
+  "places": [
+    {
+      "id": "wd:Q845868",
+      "name": "Taymyr",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Krasnoyarsk Krai, Russia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q845868",
+      "coordinates": [
+        74.5333,
+        101.6333
+      ],
+      "paths": [
+        "/rps_country/RU",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_country_interest/RU/lakes",
+        "/rps_interest/lakes",
+        "/rps",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1332478",
+      "name": "Wye Valley",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Sex Education"
+      ],
+      "facts": {
+        "shortDescription": "National Landscape and Site of Special Scientific Interest in Wales and England"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1332478",
+      "coordinates": [
+        51.6925,
+        -2.6628
+      ],
+      "paths": [
+        "/rps_country_interest/GB/filmLocations",
+        "/rps_interest/filmLocations"
+      ],
+      "checks": [
+        "access",
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q1329141",
+      "name": "Pont des Arts",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Emily in Paris"
+      ],
+      "facts": {
+        "shortDescription": "bridge across the Seine in Paris",
+        "lengthMeters": 155
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1329141",
+      "coordinates": [
+        48.8583,
+        2.3378
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/FR",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q160236",
+      "name": "Metropolitan Museum of Art",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in New York City, United States",
+        "architect": "Richard Morris Hunt, Calvert Vaux"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q160236",
+      "coordinates": [
+        40.7794,
+        -73.9633
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1789271",
+      "name": "Kristiansand Zoo and Amusement Park",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoo in Kristiansand, Norway"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1789271",
+      "coordinates": [
+        58.1851,
+        8.1414
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/NO/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1886016",
+      "name": "Mallee Cliffs National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1886016",
+      "coordinates": [
+        -34.1983,
+        142.4678
+      ],
+      "paths": [
+        "/rps_country/AU",
+        "/rps_country_interest/AU/nationalParks",
+        "/rps",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1963",
+      "name": "Khartoum",
+      "countries": [
+        {
+          "code": "SD",
+          "name": "Sudan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals",
+        "cities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of Sudan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1963",
+      "coordinates": [
+        15.6031,
+        32.5265
+      ],
+      "paths": [
+        "/rps_country_interest/SD/cities",
+        "/rps_country/SD",
+        "/rps_country_interest/SD/capitals",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q242587",
+      "name": "Abéché",
+      "countries": [
+        {
+          "code": "TD",
+          "name": "Chad"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Ouaddaï Region, Chad"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q242587",
+      "coordinates": [
+        13.8331,
+        20.8347
+      ],
+      "paths": [
+        "/rps_country_interest/TD/regionalCities",
+        "/rps_country/TD",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q250733",
+      "name": "Wa",
+      "countries": [
+        {
+          "code": "GH",
+          "name": "Ghana"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Upper West regional capital city"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q250733",
+      "coordinates": [
+        10.0667,
+        -2.5
+      ],
+      "paths": [
+        "/rps_country_interest/GH/regionalCities",
+        "/rps_country/GH",
+        "/rps_interest/regionalCities",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2731411",
+      "name": "Staro Nagoričane",
+      "countries": [
+        {
+          "code": "MK",
+          "name": "North Macedonia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "village and seat of Staro Nagoričane Municipality, Macedonia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2731411",
+      "coordinates": [
+        42.2,
+        21.83
+      ],
+      "paths": [
+        "/rps_country/MK",
+        "/rps_country_interest/MK/regionalCities",
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

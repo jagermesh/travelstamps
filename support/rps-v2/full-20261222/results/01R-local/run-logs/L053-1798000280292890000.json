@@ -1,0 +1,291 @@
+{
+  "packet": "L053",
+  "places": [
+    {
+      "id": "wd:Q1800",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип города подтверждён, площадь позволяет сравнивать его масштаб с другими городами."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Географическое положение и площадь города не раскрывают его особенности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q181016",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CH/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и тип парка согласованы, однако отсутствуют сведения о его тематике и аттракционах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q18705",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Тип населённого пункта согласован, год возникновения и высота дают характеристики для сравнения городов."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Отсутствуют конкретные культурные, природные или исторические особенности, способные характеризовать город как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q188894",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Описание объединяет город и административный район, создавая риск смешения характеристик двух территориальных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q194316",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TH/airports",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Страна и тип согласованы, международное назначение, площадь и год открытия дают основания для сравнения аэропортов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1968946",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Известны площадь и год создания парка, но отсутствуют характеристики его ландшафтов, природных объектов или биоразнообразия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q203299",
+      "findings": [
+        {
+          "path": "/rps_country/EG",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна согласована, однако отсутствуют конкретные особенности города, характеризующие его как цель поездки по Египту."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q207294",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BY/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип и страна согласованы, площадь города служит конкретной характеристикой для сравнения региональных городов Беларуси."
+        },
+        {
+          "path": "/rps_country/BY",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота города не раскрывают его культурные, исторические или природные особенности как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2143020",
+      "findings": [
+        {
+          "path": "/rps_interest/lakes",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип озера согласован, однако отсутствуют сведения о площади, глубине, происхождении или других особенностях водоёма."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q216993",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/regionalCities",
+          "status": "conflict",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка классифицирует объект как город, тогда как структурированное описание определяет его как остров."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q221921",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип города согласован, площадь и год возникновения позволяют сравнивать масштаб и историю городов."
+        },
+        {
+          "path": "/rps_country_interest/AR/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Принадлежность Аргентине и тип города согласованы, площадь и год возникновения дают конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q233098",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и тип согласованы, естественнонаучная специализация и год основания характеризуют музей среди достопримечательностей Германии."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Естественнонаучная специализация музея и год его основания дают тематическое и историческое основания для сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Естественнонаучная специализация и история музея дают конкретное основание для его рассмотрения как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2331186",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/landmarks",
+          "status": "consistent",
+          "fields": ["name", "countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и страна согласованы, указанная в названии тематика фотографии и год основания характеризуют музей."
+        },
+        {
+          "path": "/rps_country/GR",
+          "status": "consistent",
+          "fields": ["name", "countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна согласована, обозначенная тематика фотографии и история учреждения дают основание для сравнения целей поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["name", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Название определяет тематику фотографии, а год основания добавляет историческую характеристику музея."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2468128",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "conflict",
+          "fields": ["facts.inceptionYear", "facts.openedYear"],
+          "reason": "Указанный год открытия ботанического сада предшествует указанному году его возникновения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q25041855",
+      "findings": [
+        {
+          "path": "/rps_country/NG",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и природоохранная направленность указаны, однако отсутствуют конкретные сведения о природных объектах или особенностях биоразнообразия центра."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2571867",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CZ/landmarks",
+          "status": "consistent",
+          "fields": ["name", "countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна согласована, музейная тематика коммунизма обозначена в названии и дополнена годом основания учреждения."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["name", "subtype", "facts.inceptionYear"],
+          "reason": "Указанная в названии историческая тематика музея и год основания служат основаниями для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2719230",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["name", "subtype", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Тематика мозаики в названии и византийский архитектурный стиль конкретизируют музей как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country/TR",
+          "status": "consistent",
+          "fields": ["name", "countries", "subtype", "facts.architecturalStyle"],
+          "reason": "Карточка указывает Турцию, музейная тематика мозаики и византийский архитектурный стиль дают основания для сравнения целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q272254",
+      "findings": [
+        {
+          "path": "/rps_country/BR",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка обозначает город, описание относится к муниципалитету, поэтому территориальный охват его характеристик требует уточнения."
+        },
+        {
+          "path": "/rps_country_interest/BR/regionalCities",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Сравнение городов создаёт риск использования площади муниципалитета как характеристики собственно города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2733031",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CN/airports",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Страна и тип согласованы, однако отсутствуют конкретные характеристики масштаба, специализации или инфраструктуры аэропорта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2916397",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "conflict",
+          "fields": ["groups", "kind", "subtype", "facts.shortDescription"],
+          "reason": "Карточка классифицирует объект как национальный парк, тогда как структурированное описание определяет его как синагогу шестого века."
+        }
+      ]
+    }
+  ]
+}

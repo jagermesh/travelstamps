@@ -1,0 +1,255 @@
+{
+  "packet": "L081",
+  "places": [
+    {
+      "id": "wd:Q1114231",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architect"],
+          "reason": "Фонтан в Италии имеет конкретные исторические и архитектурные характеристики: дату создания и установленное авторство."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1122595",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Американский музей представлен как достопримечательность с конкретной архитектурной характеристикой — стилем греческого возрождения."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.architecturalStyle"],
+          "reason": "Архитектурный стиль музея служит конкретным основанием для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1123019",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.architecturalStyle", "facts.heightMeters"],
+          "reason": "Древнегреческий храм соответствует категории достопримечательностей Греции, указаны коринфский ордер и высота сооружения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1132510",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Два параллельных моста и протяжённость сооружения дают конкретное основание для сравнения его как инженерной достопримечательности."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Расположенный в США комплекс параллельных мостов обладает конкретной конструктивной характеристикой и указанной протяжённостью."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1135017",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип, площадь и дата основания парка указаны, но отсутствуют конкретные природные особенности, обосновывающие самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1137401",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Национальный парк США имеет указанную площадь и конкретную высшую точку, значимые для сравнения природных территорий."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1138408",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear", "facts.namedAfter"],
+          "reason": "Российский аэропорт описан как транспортный объект; отсутствует конкретная особенность, обосновывающая его сравнение как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Для аэропорта приведены административные и исторические сведения, но отсутствуют конкретные архитектурные, музейные или иные достопримечательные особенности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1138519",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/beaches",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует место исторической высадки; возникает риск подмены пляжного интереса военно-историческим без конкретных характеристик пляжа."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1144740",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CN/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована с каталогом, музейная категория подтверждается описанием, указана конкретная аэрокосмическая специализация."
+        },
+        {
+          "path": "/rps_interest/museums",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Аэрокосмическая специализация музея обеспечивает конкретное тематическое основание для сравнения музеев."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1156688",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Площадь национального парка и указанная высшая точка дают конкретное основание для сравнения природных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1187903",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка подтверждается описанием, указанная площадь позволяет сравнивать территориальный масштаб парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1191515",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Сочетание тоннеля и нескольких мостов с указанной общей протяжённостью характеризует комплекс как инженерную достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1200389",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.architect", "facts.openedYear"],
+          "reason": "Указаны архитекторы и год открытия станции метро, но отсутствуют конкретные особенности её архитектуры или оформления, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1202341",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тематический парк соответствует категории достопримечательностей, его площадь позволяет сравнить физический масштаб объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12061001",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Размер, дата основания и управление парком указаны, но отсутствуют конкретные природные особенности, определяющие его привлекательность как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1209404",
+      "findings": [
+        {
+          "path": "/rps_country/MM",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Город и его принадлежность Мьянме подтверждаются описанием, но отсутствуют конкретные культурные, исторические или природные характеристики для сравнения целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1236032",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.architect"],
+          "reason": "Музей расположен в замке Шантийи; возникает риск переноса архитектурной привлекательности замка на музей без описания собственных особенностей музея."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12375138",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NO/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип города и страна согласованы, указанная площадь позволяет сравнить территориальный масштаб региональных городов."
+        },
+        {
+          "path": "/rps_country/NO",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Географическая принадлежность и площадь города указаны, но отсутствуют конкретные достопримечательности или особенности, обосновывающие самостоятельную поездку."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12497714",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ID/landmarks",
+          "status": "conflict",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Каталог определяет объект как пляж, тогда как описание идентифицирует его как деревню в Индонезии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q125673",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.lengthMeters"],
+          "reason": "Тип моста согласован с описанием, конкретные показатели высоты и длины позволяют сравнивать его как инженерную достопримечательность."
+        }
+      ]
+    }
+  ]
+}

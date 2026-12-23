@@ -1,0 +1,645 @@
+{
+  "packet": "F007",
+  "places": [
+    {
+      "id": "wd:Q244898",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q244898",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название и координаты соответствуют New Taipei City."
+        },
+        {
+          "ref": "S2",
+          "url": "https://foreigner.ntpc.gov.tw/index.jsp",
+          "publisher": "New Taipei City Government",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Самостоятельный муниципалитет на севере Тайваня, окружающий Тайбэй."
+        },
+        {
+          "ref": "S3",
+          "url": "https://newtaipei.travel/en/Attractions/Detail/111800",
+          "publisher": "New Taipei City Government",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Историческая резиденция семьи Линь с традиционным садом открыта посетителям. Экскурсии по жилому комплексу предусматривают регистрацию."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.travel.taipei/file/3125/#page=10",
+          "publisher": "Taipei City Government",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В Тайбэе сохранился исторический торговый квартал Дадаочэн."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/TW",
+          "status": "verified",
+          "fact": "Крупный муниципалитет Тайваня. Конкретная причина визита в район Баньцяо — историческая усадьба семьи Линь с павильонами, садом и архитектурой эпохи Цин. Доступ в жилую часть организован через экскурсии. Сопоставимая городская альтернатива — Тайбэй с кварталом Дадаочэн.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Независимое подтверждение точной координатной привязки муниципалитета."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q46815",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q46815",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют Музею Израиля в Иерусалиме. В записи указана страна Israel."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.imj.org.il/sites/default/files/IMJ%20Great%20Isaiah%20Scroll%20Exhibition.pdf#page=7",
+          "publisher": "The Israel Museum",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В музейный комплекс входят Храм Книги, археологические коллекции, макет древнего Иерусалима и сад скульптур."
+        },
+        {
+          "ref": "S3",
+          "url": "https://services.israelpost.co.il/postboolaee.nsf/all/7B956800CB528352C2257E170026487E/%24file/alon%20Israel%20Museum.pdf#page=2",
+          "publisher": "Israel Post",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Храм Книги открыт в 1965 году. Его архитектурная композиция объединяет белый купол и чёрную стену."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.cicts.org/our-services/",
+          "publisher": "Christian Information Center",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Подтверждены расположение музея в Гиват-Раме, публичное посещение и существование сопоставимого Bible Lands Museum."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/IL/landmarks",
+          "status": "verified",
+          "fact": "Музей расположен в Гиват-Раме, в западной части Иерусалима. Самостоятельная архитектурная достопримечательность — Храм Книги с белым куполом и выставкой рукописей Мёртвого моря. Сопоставимая археологическая альтернатива — Bible Lands Museum.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Дополнительное основание для указания PS в карточке и действующий официальный режим входа."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Посетитель музейного комплекса может познакомиться с архитектурой Храма Книги, его экспозицией древних рукописей и садом скульптур.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": "Актуальный состав выставленных оригиналов рукописей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49472616",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.nps.gov/ania/faqs.htm",
+          "publisher": "National Park Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Дорожного доступа нет. Возможна доставка самолётом или лодкой. Для общего посещения и ночёвки разрешение NPS не требуется. Правила обновлены 26 февраля 2026 года."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.nps.gov/ania/planyourvisit/hunting.htm",
+          "publisher": "National Park Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Спортивная охота разрешена именно в National Preserve при наличии необходимых документов. В его границах имеются частные участки."
+        },
+        {
+          "ref": "S3",
+          "url": "https://parkplanning.nps.gov/showFile.cfm?projectID=25362&sfid=59373#page=8",
+          "publisher": "National Park Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Документ 2009 года различает территории Monument и Preserve. Нижнее течение реки и прибрежные участки относятся к Preserve."
+        },
+        {
+          "ref": "S4",
+          "url": "https://npgallery.nps.gov/GetAsset/a872b7c5566147a5b21c7c60afe1a654/original#page=11",
+          "publisher": "National Park Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Речной маршрут до Тихого океана предназначен для опытных участников автономных сплавов."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.nps.gov/lacl/planyourvisit/hunting.htm",
+          "publisher": "National Park Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Lake Clark National Preserve предлагает специализированные охотничьи поездки с возможностью авиационной доставки."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "uncertain",
+          "fact": "Национальный природный резерват на полуострове Аляска. Подтверждены специализированные охотничьи поездки и посещение удалённых прибрежных участков. Сопоставимая альтернатива — Lake Clark National Preserve.",
+          "refs": ["S1", "S2", "S3", "S5"],
+          "missing": "Прямое подтверждение ID Q49472616 и принадлежности исходной координаты территории Preserve."
+        },
+        {
+          "path": "/rps",
+          "status": "uncertain",
+          "fact": "Конкретный природный интерес представляет автономный сплав по нижнему течению реки Аниакчак до тихоокеанского побережья. Кальдера расположена в соседней территории National Monument. Доступ зависит от транспорта и погоды.",
+          "refs": ["S1", "S3", "S4"],
+          "missing": "Подтвердить ID, координатную привязку и остановки маршрута непосредственно в Preserve по действующим границам."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q55619850",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q55619850",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID обозначает международный серийный объект наследия Ле Корбюзье."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1321/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "17 архитектурных компонентов в семи странах включены во Всемирное наследие за вклад в архитектурный модернизм."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/1321/maps",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Координаты карточки относятся к вилле Le Lac в Швейцарии. Немецкий компонент расположен в Штутгарте."
+        },
+        {
+          "ref": "S4",
+          "url": "https://weissenhofmuseum.de/en/museum/",
+          "publisher": "Weissenhofmuseum",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В немецкий компонент входят два здания 1927 года. В музее воссоздан трансформируемый жилой интерьер."
+        },
+        {
+          "ref": "S5",
+          "url": "https://weissenhofmuseum.de/en/ihr-besuch/",
+          "publisher": "Weissenhofmuseum",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Музей доступен для внутреннего осмотра. Соседнее частное жилое здание доступно для внешнего осмотра."
+        },
+        {
+          "ref": "S6",
+          "url": "https://whc.unesco.org/en/list/729/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Ансамбли Баухауса в Германии представляют сопоставимое наследие модернистской архитектуры."
+        },
+        {
+          "ref": "S7",
+          "url": "https://www.fondationlecorbusier.fr/en/visit/villa-le-lac-suisse/",
+          "publisher": "Fondation Le Corbusier",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Вилла Le Lac демонстрирует компактное функциональное жилище с протяжённым горизонтальным окном."
+        },
+        {
+          "ref": "S8",
+          "url": "https://villalelac.ch/en/information",
+          "publisher": "Association Villa Le Lac Le Corbusier",
+          "checked_at": "2026-12-22",
+          "valid_for": "С 2026-10-26 до изменения режима",
+          "license": "internal_only",
+          "support": "Вилла посещается по предварительной записи. Индивидуальное посещение возможно по групповому тарифу."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/unesco",
+          "status": "verified",
+          "fact": "Немецкая часть серии — дома Ле Корбюзье и Пьера Жаннере в Вайсенхофе, Штутгарт. Внутри музея можно изучить экспериментальное жилище 1927 года. Второй дом осматривается снаружи. Сопоставимая альтернатива ЮНЕСКО — Баухаус.",
+          "refs": ["S1", "S2", "S3", "S4", "S5", "S6"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Серийный архитектурный объект в семи странах. Непосредственно по координатам карточки находится вилла Le Lac в Корсо, Швейцария, демонстрирующая принципы компактного модернистского жилья. С 26 октября 2026 года посещение по предварительной записи.",
+          "refs": ["S1", "S2", "S3", "S7", "S8"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "verified",
+          "fact": "В Штутгарте доступны оригинальные здания с экспериментальной планировкой, включая музейный интерьер с подвижными перегородками. Сопоставимая архитектурная альтернатива — здания Баухауса в Дессау.",
+          "refs": ["S3", "S4", "S5", "S6"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q593870",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q593870",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название и координаты соответствуют Девственным лесам Коми."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/719",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Природное наследие включает обширные первичные бореальные леса, болота и горные экосистемы Урала."
+        },
+        {
+          "ref": "S3",
+          "url": "https://tourism.rkomi.ru/en/treasures/virgin-komi-forests",
+          "publisher": "Туристический портал Республики Коми",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Объект объединяет территории национального парка Югыд ва и Печоро-Илычского заповедника."
+        },
+        {
+          "ref": "S4",
+          "url": "https://yugyd-va.ru/faq/",
+          "publisher": "ФГБУ Национальный парк Югыд ва",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Для посещения необходимо заблаговременное оформление разрешения. Сезон речных сплавов длится с июня по сентябрь."
+        },
+        {
+          "ref": "S5",
+          "url": "https://whc.unesco.org/document/228248#page=1",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": "2026",
+          "license": "internal_only",
+          "support": "Отчёт за 2026 год подтверждает использование маршрутов к Манараге и сплавов по Кожиму."
+        },
+        {
+          "ref": "S6",
+          "url": "https://pechora-reserve.ru/node/21116",
+          "publisher": "Печоро-Илычский государственный заповедник",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Посещение плато Маньпупунёр предусматривает выбор маршрута, даты и оформление разрешения."
+        },
+        {
+          "ref": "S7",
+          "url": "https://www.pechora-reserve.ru/taxonomy/term/798",
+          "publisher": "Печоро-Илычский государственный заповедник",
+          "checked_at": "2026-12-22",
+          "valid_for": "Туристические сезоны 2027 года",
+          "license": "internal_only",
+          "support": "Маршрут от истока Печоры к Маньпупунёру проводится с 15 июня по 15 сентября. Опубликованы условия записи на 2027 год."
+        },
+        {
+          "ref": "S8",
+          "url": "https://whc.unesco.org/en/list/754",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Байкал представляет другой российский объект природного Всемирного наследия с охраняемыми экосистемами."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Ценность объекта ЮНЕСКО связана с сохранностью таёжных экосистем Северного и Приполярного Урала. В Югыд ва подтверждены туристические маршруты к Манараге и по Кожиму. Посещение требует разрешения и подготовки.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/RU/unesco",
+          "status": "verified",
+          "fact": "В составе российского объекта доступны регулируемые маршруты через природные ландшафты Югыд ва и Печоро-Илычского заповедника. Пешеходный маршрут от истока Печоры к Маньпупунёру действует с 15 июня по 15 сентября по предварительному разрешению. Сопоставимая природная альтернатива ЮНЕСКО — Байкал.",
+          "refs": ["S2", "S3", "S4", "S6", "S7", "S8"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q692174",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q692174",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют поселению Сан-Басилио-де-Паленке в департаменте Боливар."
+        },
+        {
+          "ref": "S2",
+          "url": "https://patrimonio.mincultura.gov.co/salvaguardiapci/Lista-Representativa/Paginas/El-espacio-cultural-del-Palenque-de-San-Basilio.aspx",
+          "publisher": "Министерство культуры Колумбии",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Охраняемое культурное пространство связано с историей общины беглых рабов и сохранением музыкальных, языковых и устных традиций."
+        },
+        {
+          "ref": "S3",
+          "url": "https://colombia.travel/es/blog/turismo-comunitario/san-basilio-de-palenque-colombia",
+          "publisher": "Colombia Travel",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В поселении возможен культурный туризм с знакомством с местными музыкальными, танцевальными и кулинарными традициями. Подтверждён статус нематериального наследия ЮНЕСКО."
+        },
+        {
+          "ref": "S4",
+          "url": "https://whc.unesco.org/en/list/285/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Историческая Картахена является самостоятельным материальным объектом Всемирного наследия Колумбии."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/CO/unesco",
+          "status": "verified",
+          "fact": "ЮНЕСКО признаёт нематериальное культурное наследие общины Сан-Басилио-де-Паленке. Причина визита — знакомство с живыми афроколумбийскими традициями. Для интереса к материальному Всемирному наследию сопоставимой альтернативой служит Картахена.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Уточнить, включает ли группа unesco нематериальное наследие."
+        },
+        {
+          "path": "/rps_country_interest/CO/historicSites",
+          "status": "verified",
+          "fact": "Историческое поселение связано с борьбой за свободу беглых африканских рабов и наследием Бенкоса Биоо. Историю здесь можно изучать через местную общину и её культурные практики. Альтернатива для колониальной истории — Картахена.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Подтвердить режим посещения конкретных исторических сооружений."
+        },
+        {
+          "path": "/rps_country/CO",
+          "status": "verified",
+          "fact": "Причина визита именно в это поселение — знакомство с афроколумбийским культурным наследием, включая музыку, танец, устные традиции и кухню. Сопоставимая историко-культурная поездка — Картахена.",
+          "refs": ["S2", "S3", "S4"],
+          "missing": "Условия записи на конкретные программы местной общины."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7680184",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q7680184",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют Tallulah Gorge State Park в Tallulah Falls."
+        },
+        {
+          "ref": "S2",
+          "url": "https://gastateparks.org/TallulahGorge/",
+          "publisher": "Georgia Department of Natural Resources",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Парк штата включает ущелье глубиной около 300 метров, водопады, обзорные тропы и подвесной мост. Для спуска на дно требуется дневное разрешение после инструктажа."
+        },
+        {
+          "ref": "S3",
+          "url": "https://gastateparks.org/CloudlandCanyon/Trails",
+          "publisher": "Georgia Department of Natural Resources",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Cloudland Canyon State Park также предлагает обзорные тропы вдоль ущелья и маршруты к водопадам."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "verified",
+          "fact": "Парк штата расположен на северо-востоке Джорджии, США. Его самостоятельная достопримечательность — глубокое речное ущелье с водопадами, оборудованными обзорными тропами и подвесным мостом.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Доступен осмотр ущелья и водопадов с оборудованных троп. Спуск на дно требует отдельного разрешения, ограниченного 100 посетителями в сутки и зависящего от состояния воды.",
+          "refs": ["S2"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "verified",
+          "fact": "Причина визита — сочетание обзорных троп над каньоном, подвесного моста и регулируемого спуска к реке. Сопоставимая альтернатива в том же штате — Cloudland Canyon State Park.",
+          "refs": ["S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q844430",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q844430",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты относятся к городу Пхукет в Таиланде, административному центру одноимённой провинции."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.tatnews.org/2015/11/old-phuket-town-is-a-casserole-of-cultures-with-a-very-thai-taste/",
+          "publisher": "Tourism Authority of Thailand",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В старом городе сохранились китайско-европейские торговые дома и особняки периода развития оловянной промышленности. Музей Thai Hua посвящён истории местной китайской общины."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Причина поездки непосредственно в город Пхукет — исторический центр с китайско-европейской архитектурой торговых домов и наследием оловянной промышленности. Доступен внешний осмотр улиц, а музей Thai Hua представляет историю китайских переселенцев.",
+          "refs": ["S1", "S2"],
+          "missing": "Актуальный режим входа в музей Thai Hua и независимая координатная привязка города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1077596",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q1077596",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют национальному парку озера Малави."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/289/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Парк на юге озера Малави охраняет исключительное разнообразие эндемичных пресноводных рыб и представляет научный интерес для изучения эволюции."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.malawitourism.com/regions/south-malawi/lake-malawi-national-park/",
+          "publisher": "Malawi Tourism",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В районе мыса Маклир и островов непосредственно в национальном парке организуются сноркелинг, дайвинг и прогулки на каяках."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "verified",
+          "fact": "Национальный парк охраняет наземные и пресноводные экосистемы южной части озера Малави. Посетитель может наблюдать разнообразие местных рыб, включая эндемичных цихлид, в охраняемой акватории около мыса Маклир.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Актуальные официальные правила входа и водных экскурсий."
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Конкретный интерес представляет наблюдение за пресноводными цихлидами в естественной среде при сноркелинге в акватории национального парка. Возможны водные поездки к его островным участкам.",
+          "refs": ["S2", "S3"],
+          "missing": "Действующие условия доступа к конкретным участкам акватории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1214318",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q1214318",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует серийному итальянскому объекту наследия эпохи лангобардов."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1318/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Серия объединяет семь архитектурных комплексов, отражающих развитие лангобардской культуры и архитектуры раннего Средневековья."
+        },
+        {
+          "ref": "S3",
+          "url": "https://whc.unesco.org/en/list/1318/maps",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Исходные координаты соответствуют комплексу Гастальдага и епископскому ансамблю в Чивидале-дель-Фриули."
+        },
+        {
+          "ref": "S4",
+          "url": "https://longobardinitalia.it/scopri/cividale-del-friuli/tempietto-longobardo/",
+          "publisher": "Longobardi in Italia",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В лангобардской капелле сохранились раннесредневековые лепные фигуры, архитектурные детали и фрагменты росписей."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.tempiettolongobardo.it/",
+          "publisher": "Monastero di Santa Maria in Valle e Tempietto Longobardo",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Официальный сайт комплекса подтверждает возможность приобретения входного билета и принадлежность к объекту ЮНЕСКО с 2011 года."
+        },
+        {
+          "ref": "S6",
+          "url": "https://cultura.gov.it/luogo/monastero-di-santa-maria-in-valle-con-annesso-tempietto-longobardo",
+          "publisher": "Ministero della Cultura",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Государственная карточка комплекса обновлена 28 января 2022 года и указывает билетный вход с обязательным бронированием."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Семь итальянских комплексов внесены в список Всемирного наследия в 2011 году. В Чивидале-дель-Фриули, непосредственно по координатам карточки, можно посетить лангобардскую капеллу и изучить сочетание античных и раннесредневековых художественных традиций.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": "Проверить актуальное требование обязательной предварительной записи для индивидуального посещения."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Самостоятельная архитектурная достопримечательность в Чивидале — Tempietto Longobardo с сохранившимися лепными фигурами и росписями раннего Средневековья. Подтверждён билетный доступ внутрь комплекса.",
+          "refs": ["S3", "S4", "S5", "S6"],
+          "missing": "Уточнить обязательность бронирования с учётом расхождения между государственной карточкой 2022 года и действующим сайтом объекта."
+        }
+      ]
+    }
+  ]
+}

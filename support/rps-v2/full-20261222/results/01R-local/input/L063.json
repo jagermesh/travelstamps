@@ -1,0 +1,506 @@
+{
+  "packet": "L063",
+  "places": [
+    {
+      "id": "wd:Q821984",
+      "name": "Tenerife South Airport",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        28.0444,
+        -16.5725
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Tenerife, Canary Islands, Spain",
+        "elevationMeters": 63.7,
+        "openedYear": 1978,
+        "managedBy": "ENAIRE",
+        "namedAfter": "Tenerife, Queen Sofía of Spain"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q845876",
+      "name": "Lake of the Woods",
+      "countries": [
+        "CA",
+        "US"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        49.0903,
+        -95.2394
+      ],
+      "facts": {
+        "shortDescription": "large glacial lake in the Canadian provinces of Manitoba and Ontario and the U.S. state of Minnesota",
+        "areaSquareKm": 4350.0,
+        "elevationMeters": 321.0
+      },
+      "paths": [
+        "/rps_interest/lakes",
+        "/rps_country/CA"
+      ]
+    },
+    {
+      "id": "wd:Q865475",
+      "name": "Santos Dumont Airport",
+      "countries": [
+        "BR"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        -22.91,
+        -43.1625
+      ],
+      "facts": {
+        "shortDescription": "airport in Rio De Janeiro, Brazil",
+        "elevationMeters": 3.0,
+        "openedYear": 1944,
+        "managedBy": "Infraero",
+        "namedAfter": "Alberto Santos-Dumont"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/BR"
+      ]
+    },
+    {
+      "id": "wd:Q873702",
+      "name": "Stuben",
+      "countries": [
+        "AT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        47.1392,
+        10.1589
+      ],
+      "facts": {
+        "shortDescription": "village in Vorarlberg, Austria",
+        "elevationMeters": 1409.0
+      },
+      "paths": [
+        "/rps_country_interest/AT/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q884467",
+      "name": "Central/North Black Forest Nature Park",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        48.5615,
+        8.2219
+      ],
+      "facts": {
+        "shortDescription": "nature park in Baden-Württemberg, Germany",
+        "inceptionYear": 2003,
+        "areaSquareKm": 3742.6,
+        "namedAfter": "Black Forest"
+      },
+      "paths": [
+        "/rps_country_interest/DE/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q894653",
+      "name": "N.V. Tsitsin Main Botanical Garden",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "coordinates": [
+        55.8392,
+        37.6008
+      ],
+      "facts": {
+        "shortDescription": "botanical garden",
+        "inceptionYear": 1945,
+        "areaSquareKm": 340.0,
+        "namedAfter": "Nikolay Tsitsin"
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/RU/landmarks",
+        "/rps_country/RU"
+      ]
+    },
+    {
+      "id": "wd:Q894670",
+      "name": "Pisa Botanic Garden and Museum",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "coordinates": [
+        43.7198,
+        10.3962
+      ],
+      "facts": {
+        "shortDescription": "botanic garden and museum in Italy",
+        "inceptionYear": 1543
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q903403",
+      "name": "Studio Museum in Harlem",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        40.8083,
+        -73.9477
+      ],
+      "facts": {
+        "shortDescription": "art museum in New York, New York",
+        "inceptionYear": 1968,
+        "architect": "Bond Ryder & Associates, J. Max Bond, Jr."
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q957114",
+      "name": "Majlis al Jinn",
+      "countries": [
+        "OM"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        22.8806,
+        59.1052
+      ],
+      "facts": {
+        "shortDescription": "cave"
+      },
+      "paths": [
+        "/rps_country/OM",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q996541",
+      "name": "Farnese Gardens",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "coordinates": [
+        41.8903,
+        12.4864
+      ],
+      "facts": {
+        "shortDescription": "Renaissance gardens on the Palatine Hill, Rome, Italy",
+        "inceptionYear": 1630,
+        "namedAfter": "House of Farnese"
+      },
+      "paths": [
+        "/rps_country/IT"
+      ]
+    },
+    {
+      "id": "wd:Q777162",
+      "name": "Nakhon Phanom",
+      "countries": [
+        "TH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        17.4069,
+        104.7808
+      ],
+      "facts": {
+        "shortDescription": "town in Nakhon Phanom province, Thailand",
+        "elevationMeters": 149.0
+      },
+      "paths": [
+        "/rps_country_interest/TH/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1421504",
+      "name": "Pittsburgh International Airport",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        40.496,
+        -80.2567
+      ],
+      "facts": {
+        "shortDescription": "airport in Pennsylvania, United States",
+        "elevationMeters": 367.0,
+        "openedYear": 1952,
+        "managedBy": "Allegheny County Airport Authority",
+        "namedAfter": "Pittsburgh"
+      },
+      "paths": [
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q1001903",
+      "name": "Buffalo Springs National Reserve",
+      "countries": [
+        "KE"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        0.55,
+        37.6
+      ],
+      "facts": {
+        "shortDescription": "national park",
+        "inceptionYear": 1985,
+        "areaSquareKm": 131.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1017738",
+      "name": "Roi Et",
+      "countries": [
+        "TH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        16.0533,
+        103.6513
+      ],
+      "facts": {
+        "shortDescription": "town in Roi Et province, Thailand",
+        "inceptionYear": 1937,
+        "areaSquareKm": 11.6,
+        "elevationMeters": 150.0
+      },
+      "paths": [
+        "/rps_country_interest/TH/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1058344",
+      "name": "Simón Bolívar International Airport",
+      "countries": [
+        "VE"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        10.6031,
+        -66.9906
+      ],
+      "facts": {
+        "shortDescription": "International airport in Venezuela",
+        "elevationMeters": 71.0,
+        "openedYear": 1945,
+        "managedBy": "National Institute of Civil Aviation",
+        "namedAfter": "Simón Bolívar, Caracas"
+      },
+      "paths": [
+        "/rps_country_interest/VE/airports",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q1094168",
+      "name": "City of Rocks State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        32.59,
+        -107.976
+      ],
+      "facts": {
+        "shortDescription": "landform",
+        "inceptionYear": 1953
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q1118811",
+      "name": "Kopački Rit Nature Park",
+      "countries": [
+        "HR"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        45.6308,
+        18.8919
+      ],
+      "facts": {
+        "shortDescription": "protected area in Croatia and Serbia",
+        "inceptionYear": 1967,
+        "areaSquareKm": 231.4,
+        "namedAfter": "Kopačevo"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1138228",
+      "name": "History Museum of Armenia",
+      "countries": [
+        "AM"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        40.1787,
+        44.5142
+      ],
+      "facts": {
+        "shortDescription": "museum in Yerevan",
+        "inceptionYear": 1919,
+        "architect": "Mark Grigorian, Eduard Sarapyan"
+      },
+      "paths": [
+        "/rps_country/AM"
+      ]
+    },
+    {
+      "id": "wd:Q1141014",
+      "name": "Humber Bridge",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        53.7069,
+        -0.45
+      ],
+      "facts": {
+        "shortDescription": "suspension bridge near Kingston upon Hull, England",
+        "inceptionYear": 1981,
+        "openedYear": 1981,
+        "namedAfter": "Humber",
+        "heightMeters": 156,
+        "lengthMeters": 2220
+      },
+      "paths": [
+        "/rps_country/GB"
+      ]
+    },
+    {
+      "id": "wd:Q1142337",
+      "name": "Sopoćani monastery",
+      "countries": [
+        "RS"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "coordinates": [
+        43.1189,
+        20.4228
+      ],
+      "facts": {
+        "shortDescription": "monastery in Serbia",
+        "inceptionYear": 1259,
+        "architecturalStyle": "Romanesque architecture, vernacular architecture"
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    }
+  ]
+}

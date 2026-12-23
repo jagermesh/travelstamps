@@ -1,0 +1,530 @@
+{
+  "packet": "L020",
+  "places": [
+    {
+      "id": "wd:Q12501413",
+      "name": "National Nature Park Skole Beskids",
+      "countries": [
+        "UA"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        49.0658,
+        23.3954
+      ],
+      "facts": {
+        "shortDescription": "national nature park in Lviv Oblast, Ukraine",
+        "inceptionYear": 1999,
+        "areaSquareKm": 352.6
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/UA"
+      ]
+    },
+    {
+      "id": "wd:Q128009257",
+      "name": "Moravian Church Settlements",
+      "countries": [
+        "DE",
+        "DK",
+        "GB",
+        "US"
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "coordinates": [
+        51.0156,
+        14.7442
+      ],
+      "facts": {
+        "shortDescription": "World Heritage Site in Denmark, Germany, USA and the UK",
+        "unescoYear": 2015
+      },
+      "paths": [
+        "/rps_country_interest/US/historicSites",
+        "/rps_country_interest/DK/historicSites",
+        "/rps_country/DK",
+        "/rps_country_interest/US/unesco",
+        "/rps_country_interest/GB/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q131198",
+      "name": "Heard Island and McDonald Islands",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        -53.0783,
+        73.5075
+      ],
+      "facts": {
+        "shortDescription": "Australian external territory and volcanic group of barren Antarctic islands",
+        "areaSquareKm": 368.0,
+        "elevationMeters": 2745.0,
+        "unescoYear": 1997,
+        "highestPoint": "Mawson Peak"
+      },
+      "paths": [
+        "/rps_country_interest/AU/natureReserves",
+        "/rps_country_interest/AU/unesco",
+        "/rps",
+        "/rps_country/AU"
+      ]
+    },
+    {
+      "id": "wd:Q14453",
+      "name": "Egilsstaðir",
+      "countries": [
+        "IS"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        65.2667,
+        -14.4
+      ],
+      "facts": {
+        "shortDescription": "town in Iceland",
+        "inceptionYear": 1947,
+        "elevationMeters": 32.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country/IS",
+        "/rps_country_interest/IS/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q1456395",
+      "name": "Sellaronda",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        46.5093,
+        11.7592
+      ],
+      "facts": {
+        "shortDescription": "ski resort in Italy"
+      },
+      "paths": [
+        "/rps_country_interest/IT/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q15091803",
+      "name": "Bowen Falls",
+      "countries": [
+        "NZ"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -44.6653,
+        167.9253
+      ],
+      "facts": {
+        "shortDescription": "waterfall in New Zealand",
+        "heightMeters": 162
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/NZ",
+        "/rps_country_interest/NZ/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q154116",
+      "name": "Al-Kadhimiya Mosque",
+      "countries": [
+        "IQ"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        33.38,
+        44.338
+      ],
+      "facts": {
+        "shortDescription": "shrine mosque of Imams Musa al-Kadhim and Muhammad al-Jawad in Kadhimiya, Baghdad"
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1664156",
+      "name": "Innoko National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        63.3333,
+        -158.417
+      ],
+      "facts": {
+        "shortDescription": "national wildlife refuge in Alaska, USA",
+        "inceptionYear": 1980,
+        "areaSquareKm": 15.6,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q170715",
+      "name": "Kasane",
+      "countries": [
+        "BW"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -17.7983,
+        25.1536
+      ],
+      "facts": {
+        "shortDescription": "town in Botswana",
+        "elevationMeters": 970.0
+      },
+      "paths": [
+        "/rps_country_interest/BW/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps_country/BW"
+      ]
+    },
+    {
+      "id": "wd:Q192369",
+      "name": "Lake İznik",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        40.4436,
+        29.5083
+      ],
+      "facts": {
+        "shortDescription": "lake near İznik, Turkey",
+        "areaSquareKm": 290.0,
+        "elevationMeters": 85.0
+      },
+      "paths": [
+        "/rps_country_interest/TR/landmarks",
+        "/rps_country/TR",
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country_interest/TR/lakes"
+      ]
+    },
+    {
+      "id": "wd:Q1968325",
+      "name": "National History Museum",
+      "countries": [
+        "BG"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        42.6553,
+        23.2708
+      ],
+      "facts": {
+        "shortDescription": "museum in Sofia, Bulgaria",
+        "inceptionYear": 1973,
+        "openedYear": 1973
+      },
+      "paths": [
+        "/rps_country_interest/BG/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q19966843",
+      "name": "El Avila National park",
+      "countries": [
+        "VE"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        10.5333,
+        -66.8667
+      ],
+      "facts": {
+        "shortDescription": "national park in Venezuela",
+        "inceptionYear": 1958,
+        "areaSquareKm": 851.9,
+        "elevationMeters": 2765.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q211529",
+      "name": "Khan Tengri",
+      "countries": [
+        "CN",
+        "KG",
+        "KZ"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        42.2108,
+        80.175
+      ],
+      "facts": {
+        "shortDescription": "mountain in Kyrgyzstan",
+        "elevationMeters": 7010.0,
+        "prominenceMeters": 1685
+      },
+      "paths": [
+        "/rps_country_interest/KG/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2214",
+      "name": "Pskov",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        57.8167,
+        28.3333
+      ],
+      "facts": {
+        "shortDescription": "city and administrative center of Pskov Oblast in northwestern Russia",
+        "inceptionYear": 903,
+        "areaSquareKm": 96.0,
+        "elevationMeters": 45.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2370438",
+      "name": "National Museum of Mauritania",
+      "countries": [
+        "MR"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        18.0856,
+        -15.9747
+      ],
+      "facts": {
+        "shortDescription": "national museum in Nouakchott, Mauritania",
+        "inceptionYear": 1972
+      },
+      "paths": [
+        "/rps_country_interest/MR/museums",
+        "/rps_country_interest/MR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2389498",
+      "name": "Museum of the French Revolution",
+      "countries": [
+        "FR"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        45.0756,
+        5.7731
+      ],
+      "facts": {
+        "shortDescription": "art museum, design/textile museum, historic site in Dept. of Isère, Auvergne-Rhône-Alpes",
+        "inceptionYear": 1983,
+        "openedYear": 1984
+      },
+      "paths": [
+        "/rps_country_interest/FR/museums",
+        "/rps_interest/museums",
+        "/rps_country/FR",
+        "/rps_interest/landmarks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q25047797",
+      "name": "Los Volcanes National Park",
+      "countries": [
+        "SV"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        13.8272,
+        -89.6233
+      ],
+      "facts": {
+        "shortDescription": "national park in El Salvador"
+      },
+      "paths": [
+        "/rps_country/SV",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q266071",
+      "name": "Krasnaya Polyana",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        43.6786,
+        40.2053
+      ],
+      "facts": {
+        "shortDescription": "human settlement in Resort Town of Sochi (municipal formation), Krasnodar Krai, Russia",
+        "inceptionYear": 1869,
+        "elevationMeters": 533.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/RU"
+      ]
+    },
+    {
+      "id": "wd:Q31347",
+      "name": "Grand Canal",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "industrial_heritage",
+      "coordinates": [
+        30.2614,
+        120.2239
+      ],
+      "facts": {
+        "shortDescription": "longest canal or artificial river in the world located in China",
+        "areaSquareKm": 208.2,
+        "unescoYear": 2014
+      },
+      "paths": [
+        "/rps_interest/unesco",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CN/landmarks",
+        "/rps",
+        "/rps_country/CN"
+      ]
+    },
+    {
+      "id": "wd:Q33486",
+      "name": "Hartford",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        41.7633,
+        -72.685
+      ],
+      "facts": {
+        "shortDescription": "capital city of the U.S. state of Connecticut, located in Hartford County and the Capitol Planning Region",
+        "areaSquareKm": 46.8,
+        "elevationMeters": 18.0,
+        "namedAfter": "Hertford"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/regionalCities"
+      ]
+    }
+  ]
+}

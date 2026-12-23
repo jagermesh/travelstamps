@@ -1,0 +1,231 @@
+{
+  "packet": "L115",
+  "places": [
+    {
+      "id": "wd:Q6234569",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Год основания и управляющая организация не раскрывают историческое содержание или природные особенности объекта как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1018484",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Подтверждается тип тематического парка, но отсутствуют сведения о его тематике, оформлении или других отличительных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1024788",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Страна и природоохранный профиль согласованы, площадь и управляющая организация дают конкретные характеристики охраняемой территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1030463",
+      "findings": [
+        {
+          "path": "/rps_country/JP",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters", "facts.architect", "facts.architecturalStyle", "facts.floors"],
+          "reason": "Японское местоположение подтверждается описанием, высота, этажность, архитектор и архитектурный стиль позволяют сравнивать здание как самостоятельную достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q10333874",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BR/museums",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и музейная категория согласованы, научная специализация и год основания дают конкретные основания для музейного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1047206",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ZM/landmarks",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание относится к Зимбабве, а общие характеристики водохранилища не выделяют особенности его замбийской стороны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1049423",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters", "facts.architect"],
+          "reason": "Историческое назначение крепости, дата основания, высота и архитектор характеризуют самостоятельную историко-архитектурную достопримечательность."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.architect"],
+          "reason": "Страна согласована с карточкой, историческое назначение крепости, местоположение, дата основания и архитектор обеспечивают предметное сравнение."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1072369",
+      "findings": [
+        {
+          "path": "/rps_country/VU",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Страна и археологический профиль согласованы, площадь территории и включение во Всемирное наследие дают основания для историко-культурного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1077984",
+      "findings": [
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера подтверждается описанием, площадь и высота расположения позволяют сравнивать его с другими озёрами."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1080683",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны тип, возраст и масштаб парка, но отсутствуют конкретные природные особенности, характеризующие его как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q108379504",
+      "findings": [
+        {
+          "path": "/rps_country/CO",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Морской природоохранный профиль, масштаб территории и год включения во Всемирное наследие дают конкретные основания для сравнения в Колумбии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1086637",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Страна и тип парка согласованы, но площадь и год основания не раскрывают его отличительных природных особенностей как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1089340",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "consistent",
+          "fields": ["groups", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Природный профиль национального леса согласован с интересом, площадь территории и указание высшей точки дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q10923",
+      "findings": [
+        {
+          "path": "/rps_interest/skiResorts",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Факты описывают город, тогда как выбранная категория относится к горнолыжному курорту. Характеристики непосредственно курорта не выделены."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1123665",
+      "findings": [
+        {
+          "path": "/rps_interest/zoosAndGardens",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Ботанический профиль сада подтверждается описанием, площадь даёт конкретное основание для сравнения с другими садами."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1143722",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Посвящение Сальвадору Дали, переоборудование театра и год открытия характеризуют культурную достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1145098",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает тип парка штата, площадь и год основания дают конкретные основания для сравнения в выбранной категории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1151254",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны тип водного объекта и площадь, но отсутствуют его отличительные культурные, исторические или природные характеристики как достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1160343",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.elevationMeters"],
+          "reason": "Канадское местоположение и тип аэропорта подтверждаются описанием, год открытия и высота расположения дают конкретные характеристики для сравнения аэропортов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1186716",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SK/caves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Подтверждается тип пещеры, но отсутствуют сведения о её размерах, геологических образованиях или ледовых особенностях."
+        }
+      ]
+    }
+  ]
+}

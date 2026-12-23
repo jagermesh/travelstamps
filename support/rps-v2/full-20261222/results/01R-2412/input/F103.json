@@ -1,0 +1,312 @@
+{
+  "packet": "F103",
+  "places": [
+    {
+      "id": "wd:Q5471550",
+      "name": "Fort Loudoun State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Tennessee, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5471550",
+      "coordinates": [
+        35.5931,
+        -84.2125
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q552906",
+      "name": "Powerscourt Waterfall",
+      "countries": [
+        {
+          "code": "IE",
+          "name": "Ireland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Wicklow, Ireland",
+        "heightMeters": 121
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q552906",
+      "coordinates": [
+        53.146,
+        -6.211
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/waterfalls"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q55399",
+      "name": "Schokoladenmuseum Köln",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Cologne, Germany",
+        "openedYear": 1993
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q55399",
+      "coordinates": [
+        50.9322,
+        6.9643
+      ],
+      "paths": [
+        "/rps_country_interest/DE/landmarks",
+        "/rps_country/DE"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q587612",
+      "name": "Parque de Atracciones de Madrid",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "amusement park in Madrid, Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q587612",
+      "coordinates": [
+        40.4128,
+        -3.7508
+      ],
+      "paths": [
+        "/rps_country_interest/ES/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q601223",
+      "name": "Eise Eisinga Planetarium",
+      "countries": [
+        {
+          "code": "NL",
+          "name": "Kingdom of the Netherlands"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Franeker",
+        "unescoYear": 2023,
+        "namedAfter": "Eise Eisinga"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q601223",
+      "coordinates": [
+        53.1874,
+        5.5438
+      ],
+      "paths": [
+        "/rps_country_interest/NL/unesco",
+        "/rps_interest/unesco"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q625610",
+      "name": "Belgrade Zoo",
+      "countries": [
+        {
+          "code": "RS",
+          "name": "Serbia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "zoological garden in Belgrade, Serbia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q625610",
+      "coordinates": [
+        44.8258,
+        20.4533
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/RS/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q626640",
+      "name": "Barnafossar",
+      "countries": [
+        {
+          "code": "IS",
+          "name": "Iceland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Iceland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q626640",
+      "coordinates": [
+        64.7018,
+        -20.9734
+      ],
+      "paths": [
+        "/rps_country/IS",
+        "/rps_country_interest/IS/waterfalls"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q636400",
+      "name": "Ashmolean Museum",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Oxford, England, UK",
+        "openedYear": 1685,
+        "architect": "Charles Robert Cockerell, Rick Mather",
+        "namedAfter": "Elias Ashmole"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q636400",
+      "coordinates": [
+        51.7556,
+        -1.2606
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q65070822",
+      "name": "Statue of Liberty Museum",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum located on Liberty Island in New York City, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q65070822",
+      "coordinates": [
+        40.6901,
+        -74.0462
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q652464",
+      "name": "Kolomenskoye",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "old royal estate in Moscow"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q652464",
+      "coordinates": [
+        55.6677,
+        37.6666
+      ],
+      "paths": [
+        "/rps_country_interest/RU/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

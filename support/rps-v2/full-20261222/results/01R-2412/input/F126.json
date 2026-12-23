@@ -1,0 +1,308 @@
+{
+  "packet": "F126",
+  "places": [
+    {
+      "id": "wd:Q3037",
+      "name": "Kathmandu",
+      "countries": [
+        {
+          "code": "NP",
+          "name": "Nepal"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of Nepal"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3037",
+      "coordinates": [
+        27.71,
+        85.32
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3079158",
+      "name": "Superior National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national forest in Minnesota, United States",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3079158",
+      "coordinates": [
+        47.83,
+        -91.5247
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q309436",
+      "name": "Aït Benhaddou",
+      "countries": [
+        {
+          "code": "MA",
+          "name": "Morocco"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "filmLocations",
+        "historicSites",
+        "unesco"
+      ],
+      "films": [
+        "Game of Thrones",
+        "Gladiator",
+        "Lawrence of Arabia",
+        "The Odyssey"
+      ],
+      "facts": {
+        "shortDescription": "Historical village in southeastern Morocco",
+        "unescoYear": 1987
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q309436",
+      "coordinates": [
+        31.05,
+        -7.1333
+      ],
+      "paths": [
+        "/rps_interest/unesco"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q31584705",
+      "name": "Fort Morgan State Historic Site",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park in Baldwin County, Alabama, United States of America"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q31584705",
+      "coordinates": [
+        30.2647,
+        -87.6892
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q32155309",
+      "name": "Cathedral Cove",
+      "countries": [
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Chronicles of Narnia"
+      ],
+      "facts": {
+        "shortDescription": "bay in New Zealand"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q32155309",
+      "coordinates": [
+        -36.8278,
+        175.7898
+      ],
+      "paths": [
+        "/rps_country_interest/NZ/landmarks",
+        "/rps_country/NZ",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q330643",
+      "name": "Moradabad",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in the Indian state of Uttar Pradesh"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q330643",
+      "coordinates": [
+        28.8389,
+        78.7769
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3364080",
+      "name": "Mount Holyoke Range State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Hampshire County, Massachusetts",
+        "highestPoint": "Mount Norwottuck"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364080",
+      "coordinates": [
+        42.3078,
+        -72.5119
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3364342",
+      "name": "Centennial Olympic Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "public park in downtown Atlanta, Georgia, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364342",
+      "coordinates": [
+        33.76,
+        -84.3932
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q337",
+      "name": "Lake Chaubunagungamaug",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in the town of Webster, Massachusetts, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q337",
+      "coordinates": [
+        42.0425,
+        -71.8433
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q338844",
+      "name": "Batna",
+      "countries": [
+        {
+          "code": "DZ",
+          "name": "Algeria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "commune and city in Batna Province, Algeria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q338844",
+      "coordinates": [
+        35.55,
+        6.1667
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    }
+  ]
+}

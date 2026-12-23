@@ -1,0 +1,507 @@
+{
+  "packet": "L033",
+  "places": [
+    {
+      "id": "wd:Q204249",
+      "name": "Mito",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        36.3658,
+        140.4712
+      ],
+      "facts": {
+        "shortDescription": "city in Japan, seat of Ibaraki Prefecture",
+        "inceptionYear": 1889,
+        "areaSquareKm": 217.3
+      },
+      "paths": [
+        "/rps_country/JP",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2095534",
+      "name": "Pine Mountain State Resort Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        36.7511,
+        -83.7092
+      ],
+      "facts": {
+        "shortDescription": "Kentucky state park",
+        "inceptionYear": 1924
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q2130701",
+      "name": "Monte Cristi",
+      "countries": [
+        "DO"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        19.85,
+        -71.65
+      ],
+      "facts": {
+        "shortDescription": "capital of Monte Cristi Province, Dominican Republic",
+        "inceptionYear": 1506,
+        "areaSquareKm": 455.5,
+        "elevationMeters": 16.0
+      },
+      "paths": [
+        "/rps_country_interest/DO/regionalCities",
+        "/rps_country/DO"
+      ]
+    },
+    {
+      "id": "wd:Q215661",
+      "name": "Gabès",
+      "countries": [
+        "TN"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        33.8814,
+        10.0983
+      ],
+      "facts": {
+        "shortDescription": "Tunisian town",
+        "elevationMeters": 1.0
+      },
+      "paths": [
+        "/rps_country/TN",
+        "/rps",
+        "/rps_country_interest/TN/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q220221",
+      "name": "Stazione Zoologica Anton Dohrn",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        40.8327,
+        14.2358
+      ],
+      "facts": {
+        "shortDescription": "research institute in Naples, Italy",
+        "inceptionYear": 1872,
+        "namedAfter": "Anton Dohrn"
+      },
+      "paths": [
+        "/rps_country/IT",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2305375",
+      "name": "Bell Rock Lighthouse",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks",
+        "lighthouses"
+      ],
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "coordinates": [
+        56.4329,
+        -2.3881
+      ],
+      "facts": {
+        "shortDescription": "lighthouse off the coast of Angus, Scotland, UK",
+        "inceptionYear": 1810,
+        "managedBy": "Northern Lighthouse Board",
+        "heightMeters": 36.0,
+        "architect": "Robert Stevenson"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ]
+    },
+    {
+      "id": "wd:Q2350498",
+      "name": "Ocean Beach",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        37.7661,
+        -122.5107
+      ],
+      "facts": {
+        "shortDescription": "beach that runs adjacent to Golden Gate Park in San Francisco"
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q2449490",
+      "name": "SeaWorld Orlando",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        28.4108,
+        -81.4625
+      ],
+      "facts": {
+        "shortDescription": "theme park and marine zoological park",
+        "inceptionYear": 1973
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2598142",
+      "name": "The Mariners' Museum",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        37.055,
+        -76.4878
+      ],
+      "facts": {
+        "shortDescription": "museum",
+        "inceptionYear": 1930,
+        "openedYear": 1932
+      },
+      "paths": [
+        "/rps_country_interest/US/museums",
+        "/rps_interest/museums",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2740892",
+      "name": "Jacques Marchais Museum of Tibetan Art",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        40.5763,
+        -74.1383
+      ],
+      "facts": {
+        "shortDescription": "NY location listed on National Register of Historic Places",
+        "inceptionYear": 1947
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q29894",
+      "name": "Orava Castle",
+      "countries": [
+        "SK"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        49.2617,
+        19.3581
+      ],
+      "facts": {
+        "shortDescription": "castle in Slovakia",
+        "inceptionYear": 1241,
+        "architecturalStyle": "Romanesque architecture"
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2993079",
+      "name": "Santimamiñe kobazuloa",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        43.3467,
+        -2.6367
+      ],
+      "facts": {
+        "shortDescription": "cave in Vizkay with prehistoric paintures in Spain",
+        "areaSquareKm": 0.988
+      },
+      "paths": [
+        "/rps_country/ES",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q30963",
+      "name": "Kingston",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -29.05,
+        167.9667
+      ],
+      "facts": {
+        "shortDescription": "capital city of Norfolk Island, Australia",
+        "inceptionYear": 1788,
+        "elevationMeters": 20.0
+      },
+      "paths": [
+        "/rps_country/AU",
+        "/rps_country_interest/AU/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q332721",
+      "name": "East Carpathian Transboundary Biosphere Reserve",
+      "countries": [
+        "PL",
+        "SK",
+        "UA"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        49.0,
+        22.5
+      ],
+      "facts": {
+        "shortDescription": "transboundary protected area of global importance under UNESCO's Programme on Man and the Biosphere",
+        "inceptionYear": 1992,
+        "areaSquareKm": 2132.1
+      },
+      "paths": [
+        "/rps_country/PL",
+        "/rps_country_interest/UA/natureReserves",
+        "/rps_country/UA",
+        "/rps_country_interest/PL/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q3364017",
+      "name": "Banning State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        46.1647,
+        -92.8544
+      ],
+      "facts": {
+        "shortDescription": "state park in Minnesota, USA",
+        "inceptionYear": 1963
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q3571276",
+      "name": "Dinópolis",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "coordinates": [
+        40.3329,
+        -1.0805
+      ],
+      "facts": {
+        "shortDescription": "paleontological museum and theme park in Spain",
+        "inceptionYear": 2001,
+        "openedYear": 2001
+      },
+      "paths": [
+        "/rps_country_interest/ES/landmarks",
+        "/rps",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q37316",
+      "name": "La Paz Waterfall",
+      "countries": [
+        "CR"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        10.2017,
+        -84.1615
+      ],
+      "facts": {
+        "shortDescription": "waterfall on the Rio La Paz in Alajuela, Costa Rica",
+        "elevationMeters": 37.0,
+        "heightMeters": 37.0
+      },
+      "paths": [
+        "/rps_country/CR"
+      ]
+    },
+    {
+      "id": "wd:Q387762",
+      "name": "Kartchner Caverns State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        31.8375,
+        -110.3472
+      ],
+      "facts": {
+        "shortDescription": "state park in the US state of Arizona",
+        "inceptionYear": 1988
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q43421",
+      "name": "Richmond",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        37.5408,
+        -77.4367
+      ],
+      "facts": {
+        "shortDescription": "independent city in and capital of the U.S. state of Virginia",
+        "inceptionYear": 1607,
+        "areaSquareKm": 161.8,
+        "elevationMeters": 59.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q44923",
+      "name": "Addis Ababa Bole International Airport",
+      "countries": [
+        "ET"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        8.9778,
+        38.7994
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Addis Ababa, Ethiopia",
+        "elevationMeters": 2333.5,
+        "openedYear": 1961,
+        "namedAfter": "Bole, Addis Ababa"
+      },
+      "paths": [
+        "/rps"
+      ]
+    }
+  ]
+}

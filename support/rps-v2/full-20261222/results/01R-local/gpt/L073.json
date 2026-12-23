@@ -1,0 +1,297 @@
+{
+  "packet": "L073",
+  "places": [
+    {
+      "id": "wd:Q1345090",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Тематика аттракционов, связанная с кино, телевидением и музыкой, даёт конкретное основание для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q134720951",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Название обозначает военные ландшафты, тогда как подтип обозначает замок. Состав объекта как самостоятельной цели поездки не уточнён."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Не определено, какие исторические сооружения входят в объект и применим ли подтип замка ко всему комплексу."
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.unescoYear", "facts.areaSquareKm"],
+          "reason": "Описание объекта Всемирного наследия, год включения и площадь дают основания для сравнения объекта в целом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q135983",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Сведения о поселении, времени основания, площади и высоте не раскрывают его особенности как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/PY",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Страна указана, но отсутствуют конкретные культурные, исторические или природные особенности поселения для сравнения целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1360456",
+      "findings": [
+        {
+          "path": "/rps_country/PE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Археологический характер объекта и страна согласованы, однако отсутствуют сведения о его сооружениях, датировке или историческом значении."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q13664",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание относится к итальянской коммуне. Не уточнено, характеризует ли указанная площадь непосредственно город или административную территорию."
+        },
+        {
+          "path": "/rps_country/IT",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Границы сравниваемого объекта не определены однозначно между городом как целью поездки и территорией коммуны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q138833",
+      "findings": [
+        {
+          "path": "/rps_country_interest/EG/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип города и страна согласованы с осью, но высота не раскрывает его региональную роль, историю или городские особенности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1404704",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "kind", "subtype", "facts.shortDescription"],
+          "reason": "Каталог классифицирует объект как национальный парк, описание характеризует средневековую крепость. Границы и соотношение этих объектов не определены."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14705753",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Тип парка, страна и региональный контекст согласованы. Площадь и управляющая организация дают конкретные характеристики для сравнения."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип парка штата согласован с интересом, площадь и год основания позволяют сравнивать масштаб и возраст парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1493336",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип национального парка и год основания известны, но отсутствуют характеристики природных объектов или ландшафтов, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q155915",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание одновременно обозначает город и центральный район. Не уточнена принадлежность указанной площади и границы сравниваемой цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q156198",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.architect", "facts.architecturalStyle", "facts.floors"],
+          "reason": "Высота, этажность, авторство и постмодернистский стиль дают конкретное основание для сравнения небоскрёба как архитектурной цели поездки."
+        },
+        {
+          "path": "/rps_country/DE",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle", "facts.architect"],
+          "reason": "Германия подтверждается описанием, а высота, архитектурный стиль и авторство характеризуют самостоятельный объект сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q157024",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MK/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна и городской тип согласованы, положение административного центра муниципалитета характеризует региональную роль города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q166276",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/airports",
+          "status": "conflict",
+          "fields": ["facts.inceptionYear", "facts.openedYear"],
+          "reason": "Указанный год открытия аэропорта предшествует году его возникновения, что создаёт противоречие в хронологии объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1696",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Статус столицы провинции, год основания и площадь характеризуют региональную роль, историю и масштаб города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16965955",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Тип шахты, принадлежность к промышленному наследию и год включения в список ЮНЕСКО дают конкретный контекст сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1702747",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны тип, площадь и год основания парка, но отсутствуют конкретные природные особенности, характеризующие его как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Тип национального парка согласован с интересом, площадь и год основания позволяют сравнивать масштаб и возраст парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q171771",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.namedAfter"],
+          "reason": "Административная роль, возраст, площадь и происхождение названия города не раскрывают конкретные особенности самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Статус столицы Одиши, год основания и площадь дают конкретные характеристики региональной роли, истории и масштаба города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q174779",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["groups", "facts.unescoYear", "facts.architecturalStyle", "facts.inceptionYear"],
+          "reason": "Год включения в список ЮНЕСКО, датировка здания и сочетание архитектурных стилей дают конкретные основания для сравнения наследия."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.openedYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Историческая датировка, авторство и сочетание готики с мануэлино характеризуют здание как самостоятельную архитектурную цель поездки."
+        },
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["groups", "facts.inceptionYear", "facts.openedYear", "facts.architecturalStyle", "facts.architect"],
+          "reason": "Даты основания и открытия, архитектурные стили и авторство дают конкретные основания для сравнения исторических объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q180274",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Средневековая датировка, высота и классический готический стиль характеризуют собор как самостоятельную историко-архитектурную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1906201",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GE/lakes",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера и страна согласованы, площадь и высота над уровнем моря дают конкретные физические характеристики для сравнения озёр."
+        },
+        {
+          "path": "/rps_country/GE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Страна и размеры озера известны, но отсутствуют характеристики его ландшафта или природных особенностей, значимых для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/GE/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Физические параметры характеризуют озеро, однако отсутствуют конкретные особенности, раскрывающие его значение как достопримечательности."
+        }
+      ]
+    }
+  ]
+}

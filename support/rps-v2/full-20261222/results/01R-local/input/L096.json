@@ -1,0 +1,489 @@
+{
+  "packet": "L096",
+  "places": [
+    {
+      "id": "wd:Q2752664",
+      "name": "Oudenaarde Town Hall",
+      "countries": [
+        "BE"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "coordinates": [
+        50.8438,
+        3.6037
+      ],
+      "facts": {
+        "shortDescription": "town hall in East Flanders, Belgium"
+      },
+      "paths": [
+        "/rps_country_interest/BE/unesco"
+      ]
+    },
+    {
+      "id": "wd:Q2884459",
+      "name": "Sierra de Órganos National Park",
+      "countries": [
+        "MX"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        23.7494,
+        -103.7642
+      ],
+      "facts": {
+        "shortDescription": "national park in Mexico",
+        "inceptionYear": 2000,
+        "areaSquareKm": 11.2,
+        "namedAfter": "Sierra de Órganos"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2963663",
+      "name": "Shymbulak",
+      "countries": [
+        "KZ"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        43.1281,
+        77.0808
+      ],
+      "facts": {
+        "shortDescription": "Ski resort near Almaty, Kazakhstan"
+      },
+      "paths": [
+        "/rps_country/KZ"
+      ]
+    },
+    {
+      "id": "wd:Q29641860",
+      "name": "Umbagog Lake State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        44.7023,
+        -71.0555
+      ],
+      "facts": {
+        "shortDescription": "park in Errol, New Hampshire, USA",
+        "inceptionYear": 1998
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q2967738",
+      "name": "Russell Falls",
+      "countries": [
+        "AU"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -42.677,
+        146.7124
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Tasmania, Australia"
+      },
+      "paths": [
+        "/rps_country_interest/AU/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2967742",
+      "name": "Tamarind Falls",
+      "countries": [
+        "MU"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        -20.3444,
+        57.4664
+      ],
+      "facts": {
+        "shortDescription": "series of waterfalls in Mauritius",
+        "heightMeters": 250
+      },
+      "paths": [
+        "/rps_country/MU",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q2990890",
+      "name": "Three Arch Rocks National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        45.4623,
+        -123.9887
+      ],
+      "facts": {
+        "shortDescription": "protected area in Oregon, United States",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3090631",
+      "name": "Marrakech Museum",
+      "countries": [
+        "MA"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        31.6312,
+        -7.9868
+      ],
+      "facts": {
+        "shortDescription": "art museum in Marrakesh, Morocco",
+        "inceptionYear": 1990
+      },
+      "paths": [
+        "/rps_country_interest/MA/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q309484",
+      "name": "Al-Askari Shrine",
+      "countries": [
+        "IQ"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "coordinates": [
+        34.1989,
+        43.8736
+      ],
+      "facts": {
+        "shortDescription": "religious historical complex in Samarra, Iraq",
+        "inceptionYear": 945,
+        "namedAfter": "Hasan al-Askari",
+        "architecturalStyle": "Buyid architecture, Qajar architecture"
+      },
+      "paths": [
+        "/rps_country/IQ",
+        "/rps_country_interest/IQ/landmarks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q311581",
+      "name": "Ramesseum",
+      "countries": [
+        "EG"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "coordinates": [
+        25.7278,
+        32.6106
+      ],
+      "facts": {
+        "shortDescription": "memorial temple of Ramesses II",
+        "elevationMeters": 85.0
+      },
+      "paths": [
+        "/rps_country_interest/EG/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q32797097",
+      "name": "Venetian Works of Defence between the 16th and 17th centuries: Stato da Terra – Western Stato da Mar",
+      "countries": [
+        "HR",
+        "IT",
+        "ME"
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "coordinates": [
+        45.7033,
+        9.6636
+      ],
+      "facts": {
+        "shortDescription": "serial World Heritage Site in Italy, Croatia and Montenegro",
+        "unescoYear": 2017
+      },
+      "paths": [
+        "/rps_interest/unesco",
+        "/rps_interest/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q329266",
+      "name": "Crater Lake",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        42.9436,
+        -122.1067
+      ],
+      "facts": {
+        "shortDescription": "caldera lake in south-central Oregon and main feature of Crater Lake National Park",
+        "areaSquareKm": 53.2,
+        "elevationMeters": 1883.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3303191",
+      "name": "Gjergj Kastrioti Skënderbeu National Museum",
+      "countries": [
+        "AL"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        41.5074,
+        19.794
+      ],
+      "facts": {
+        "shortDescription": "museum in Krujë",
+        "inceptionYear": 1982
+      },
+      "paths": [
+        "/rps_country/AL",
+        "/rps_country_interest/AL/museums"
+      ]
+    },
+    {
+      "id": "wd:Q334331",
+      "name": "Tihany Abbey",
+      "countries": [
+        "HU"
+      ],
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "coordinates": [
+        46.9139,
+        17.8894
+      ],
+      "facts": {
+        "shortDescription": "monastery"
+      },
+      "paths": [
+        "/rps_country/HU",
+        "/rps_country_interest/HU/sacredPlaces"
+      ]
+    },
+    {
+      "id": "wd:Q335432",
+      "name": "Þingvallavatn",
+      "countries": [
+        "IS"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        64.1875,
+        -21.135
+      ],
+      "facts": {
+        "shortDescription": "lake in southwestern Iceland",
+        "areaSquareKm": 83.0,
+        "elevationMeters": 100.0
+      },
+      "paths": [
+        "/rps_country/IS"
+      ]
+    },
+    {
+      "id": "wd:Q3364076",
+      "name": "Meeman-Shelby Forest State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        35.3436,
+        -90.0604
+      ],
+      "facts": {
+        "shortDescription": "State park in Tennessee, United States",
+        "managedBy": "Tennessee Department of Environment and Conservation"
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3364103",
+      "name": "Trail of Tears State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        37.465,
+        -89.4886
+      ],
+      "facts": {
+        "shortDescription": "state park in Missouri, United States",
+        "inceptionYear": 1957,
+        "areaSquareKm": 13.8
+      },
+      "paths": [
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q3364506",
+      "name": "Îles des Madeleines National Park",
+      "countries": [
+        "SN"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        14.65,
+        -17.47
+      ],
+      "facts": {
+        "shortDescription": "National Park in Senegal",
+        "inceptionYear": 1976,
+        "areaSquareKm": 0.45
+      },
+      "paths": [
+        "/rps_country/SN"
+      ]
+    },
+    {
+      "id": "wd:Q337539",
+      "name": "10th of Ramadan City",
+      "countries": [
+        "EG"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        30.3022,
+        31.7456
+      ],
+      "facts": {
+        "shortDescription": "place in Sharqia, Egypt",
+        "inceptionYear": 1977,
+        "areaSquareKm": 384.5,
+        "elevationMeters": 111.0,
+        "namedAfter": "Yom Kippur War"
+      },
+      "paths": [
+        "/rps_country_interest/EG/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q3525242",
+      "name": "Shankumugham Beach",
+      "countries": [
+        "IN"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        8.4785,
+        76.912
+      ],
+      "facts": {
+        "shortDescription": "beach in Thiruvananthapuram district, Kerala, India"
+      },
+      "paths": [
+        "/rps_country_interest/IN/landmarks"
+      ]
+    }
+  ]
+}

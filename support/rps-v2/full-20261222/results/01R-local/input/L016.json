@@ -1,0 +1,526 @@
+{
+  "packet": "L016",
+  "places": [
+    {
+      "id": "wd:Q1367970",
+      "name": "Palace of Moncloa",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        40.4436,
+        -3.7369
+      ],
+      "facts": {
+        "shortDescription": "residence of the Prime Minister of Spain",
+        "inceptionYear": 1955,
+        "areaSquareKm": 0.05829,
+        "openedYear": 1955,
+        "managedBy": "Prime Minister of Spain",
+        "architect": "Diego Méndez"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/ES"
+      ]
+    },
+    {
+      "id": "wd:Q1395482",
+      "name": "Monts-Valin National Park",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        48.6167,
+        -70.8
+      ],
+      "facts": {
+        "shortDescription": "national park of Quebec (Canada)",
+        "inceptionYear": 1996,
+        "areaSquareKm": 153.6
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/CA"
+      ]
+    },
+    {
+      "id": "wd:Q15299",
+      "name": "Napf",
+      "countries": [
+        "CH"
+      ],
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "coordinates": [
+        47.0036,
+        7.9401
+      ],
+      "facts": {
+        "shortDescription": "mountain in Switzerland",
+        "elevationMeters": 1408.0,
+        "prominenceMeters": 552
+      },
+      "paths": [
+        "/rps_country_interest/CH/mountains",
+        "/rps_country/CH",
+        "/rps",
+        "/rps_country_interest/CH/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1632877",
+      "name": "Rock Paintings of Hua Mountain",
+      "countries": [
+        "CN"
+      ],
+      "groups": [
+        "caves",
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "coordinates": [
+        22.2483,
+        107.0423
+      ],
+      "facts": {
+        "shortDescription": "rock paintings on cliffs in Ningming County, Guangxi, China",
+        "areaSquareKm": 66.2,
+        "unescoYear": 2016
+      },
+      "paths": [
+        "/rps_interest/caves",
+        "/rps_country_interest/CN/caves"
+      ]
+    },
+    {
+      "id": "wd:Q1780883",
+      "name": "Stone Bridge in Skopje",
+      "countries": [
+        "MK"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        41.997,
+        21.4331
+      ],
+      "facts": {
+        "shortDescription": "bridge in Skopje, North Macedonia",
+        "architecturalStyle": "Ottoman architecture",
+        "lengthMeters": 214
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q20751446",
+      "name": "Deception Pass State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        48.4075,
+        -122.645
+      ],
+      "facts": {
+        "shortDescription": "state park in Washington state, United States",
+        "areaSquareKm": 15.6,
+        "namedAfter": "Deception Pass"
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q220036",
+      "name": "Frankfurt Zoological Garden",
+      "countries": [
+        "DE"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        50.1156,
+        8.7031
+      ],
+      "facts": {
+        "shortDescription": "zoo in Frankfurt, Germany"
+      },
+      "paths": [
+        "/rps_country_interest/DE/landmarks",
+        "/rps_country/DE",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q233737",
+      "name": "Vasco da Gama Bridge",
+      "countries": [
+        "PT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        38.7622,
+        -9.0433
+      ],
+      "facts": {
+        "shortDescription": "bridge in Portugal",
+        "inceptionYear": 1995,
+        "openedYear": 1998,
+        "namedAfter": "Vasco da Gama",
+        "heightMeters": 155,
+        "architect": "Michel Virlogeux, Charles Lavigne",
+        "lengthMeters": 12345
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/PT"
+      ]
+    },
+    {
+      "id": "wd:Q235190",
+      "name": "Manizales",
+      "countries": [
+        "CO"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        5.0675,
+        -75.51
+      ],
+      "facts": {
+        "shortDescription": "capital of the Colombian department of Caldas",
+        "inceptionYear": 1849,
+        "elevationMeters": 2200.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/CO"
+      ]
+    },
+    {
+      "id": "wd:Q2665933",
+      "name": "Snowbasin",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        41.2119,
+        -111.852
+      ],
+      "facts": {
+        "shortDescription": "resort in Weber County, Utah, United States",
+        "inceptionYear": 1939
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q27118296",
+      "name": "Cascata dos Anjos",
+      "countries": [
+        "PT"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        32.6867,
+        -17.1138
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Madeira, Portugal",
+        "heightMeters": 90.0
+      },
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country_interest/PT/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q328488",
+      "name": "Salonga National Park",
+      "countries": [
+        "CD"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -1.7652,
+        21.4972
+      ],
+      "facts": {
+        "shortDescription": "national park in the Democratic Republic of the Congo",
+        "inceptionYear": 1970,
+        "areaSquareKm": 36000.0,
+        "unescoYear": 1984
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q3312744",
+      "name": "Sea Life London Aquarium",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        51.5019,
+        -0.1189
+      ],
+      "facts": {
+        "shortDescription": "aquarium in London, England",
+        "inceptionYear": 2026
+      },
+      "paths": [
+        "/rps_country_interest/GB/landmarks",
+        "/rps_country/GB",
+        "/rps",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q331996",
+      "name": "Vizcaya Bridge",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "coordinates": [
+        43.3231,
+        -3.0169
+      ],
+      "facts": {
+        "shortDescription": "transporter bridge between Portugalete and Getxo, Spain",
+        "openedYear": 1893,
+        "unescoYear": 2006,
+        "heightMeters": 45.0,
+        "architect": "Alberto Palacio"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/ES"
+      ]
+    },
+    {
+      "id": "wd:Q3331761",
+      "name": "Malvarrosa Beach, Valencia",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "coordinates": [
+        39.4792,
+        -0.3231
+      ],
+      "facts": {
+        "shortDescription": "beach in Spain"
+      },
+      "paths": [
+        "/rps_country_interest/ES/landmarks",
+        "/rps_country/ES",
+        "/rps_interest/landmarks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3500546",
+      "name": "National Pantheon of the Heroes",
+      "countries": [
+        "PY"
+      ],
+      "groups": [
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "coordinates": [
+        -25.2822,
+        -57.6352
+      ],
+      "facts": {
+        "shortDescription": "church building and national monument in Asunción, Paraguay",
+        "inceptionYear": 1864
+      },
+      "paths": [
+        "/rps_country/PY",
+        "/rps_country_interest/PY/historicSites"
+      ]
+    },
+    {
+      "id": "wd:Q3738207",
+      "name": "Cerro Castillo National Park",
+      "countries": [
+        "CL"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        -46.05,
+        -72.1833
+      ],
+      "facts": {
+        "shortDescription": "national park in Chile",
+        "inceptionYear": 1970,
+        "areaSquareKm": 1435.0,
+        "elevationMeters": 1678.0
+      },
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3977",
+      "name": "Elista",
+      "countries": [
+        "RU"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        46.3167,
+        44.2667
+      ],
+      "facts": {
+        "shortDescription": "city in the Kalmyk Republic, Russia",
+        "inceptionYear": 1865,
+        "areaSquareKm": 208.0,
+        "elevationMeters": 120.0
+      },
+      "paths": [
+        "/rps_country/RU",
+        "/rps_country_interest/RU/regionalCities",
+        "/rps",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q42144",
+      "name": "Jinju",
+      "countries": [
+        "KR"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        35.1928,
+        128.0847
+      ],
+      "facts": {
+        "shortDescription": "Jinju City, the largest city in western South Gyeongsang Province, where the western office of Gyeongsangnam-do Office is located",
+        "areaSquareKm": 712.6,
+        "elevationMeters": 66.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/KR"
+      ]
+    },
+    {
+      "id": "wd:Q49233",
+      "name": "Orlando",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        28.5336,
+        -81.3867
+      ],
+      "facts": {
+        "shortDescription": "city in and county seat of Orange County, Florida, United States",
+        "inceptionYear": 1875,
+        "areaSquareKm": 308.4,
+        "elevationMeters": 34.0
+      },
+      "paths": [
+        "/rps_country_interest/US/regionalCities",
+        "/rps_interest/regionalCities"
+      ]
+    }
+  ]
+}

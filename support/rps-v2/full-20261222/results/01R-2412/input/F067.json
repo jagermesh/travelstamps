@@ -1,0 +1,309 @@
+{
+  "packet": "F067",
+  "places": [
+    {
+      "id": "wd:Q49504010",
+      "name": "Hungry Valley State Vehicular Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in California, USA",
+        "namedAfter": "Hungry Valley"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49504010",
+      "coordinates": [
+        34.7578,
+        -118.8772
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q5158246",
+      "name": "Conboy Lake National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national wildlife refuge in Kilicktat County, Washington state, United States of America",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5158246",
+      "coordinates": [
+        45.9582,
+        -121.318
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q520675",
+      "name": "Erlebnispark Tripsdrill",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "amusement park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q520675",
+      "coordinates": [
+        49.0353,
+        9.0525
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/DE/landmarks",
+        "/rps_country/DE"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q5253242",
+      "name": "Delaware Canal State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Bucks and Northampton counties, Pennsylvania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5253242",
+      "coordinates": [
+        40.5503,
+        -75.0856
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5527661",
+      "name": "Gauley River National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "11,145 acres in West Virginia (US) managed by the National Park Service",
+        "namedAfter": "Gauley River",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5527661",
+      "coordinates": [
+        38.22,
+        -80.89
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q5714816",
+      "name": "Hennepin Canal Parkway State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "canal in Illinois, United States of America"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5714816",
+      "coordinates": [
+        41.3789,
+        -89.6914
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q579803",
+      "name": "Mocoa",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Capital of the Colombian department of Putumayo"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q579803",
+      "coordinates": [
+        1.1492,
+        -76.6464
+      ],
+      "paths": [
+        "/rps_country/CO"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q607533",
+      "name": "Lake Manyara National Park",
+      "countries": [
+        {
+          "code": "TZ",
+          "name": "Tanzania"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Tanzania",
+        "managedBy": "Tanzania National Parks"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q607533",
+      "coordinates": [
+        -3.5,
+        35.8333
+      ],
+      "paths": [
+        "/rps_country_interest/TZ/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q61320",
+      "name": "Colima",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of the State of Colima, Mexico"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q61320",
+      "coordinates": [
+        19.2429,
+        -103.7281
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q631581",
+      "name": "Achill Island",
+      "countries": [
+        {
+          "code": "IE",
+          "name": "Ireland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Banshees of Inisherin"
+      ],
+      "facts": {
+        "shortDescription": "largest of the Irish isles, situated off the west coast of Ireland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q631581",
+      "coordinates": [
+        53.9589,
+        -10.0389
+      ],
+      "paths": [
+        "/rps_interest/filmLocations",
+        "/rps_country_interest/IE/filmLocations"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

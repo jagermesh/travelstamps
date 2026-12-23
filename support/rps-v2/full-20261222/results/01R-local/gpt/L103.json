@@ -1,0 +1,243 @@
+{
+  "packet": "L103",
+  "places": [
+    {
+      "id": "wd:Q125068",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.architect", "facts.lengthMeters"],
+          "reason": "Мост в Нью-Йорке с указанными архитектором и длиной имеет конкретные инженерные характеристики для сравнения достопримечательностей США."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.architect", "facts.lengthMeters"],
+          "reason": "Тип сооружения, авторство и длина дают конкретное основание для архитектурного и инженерного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1254575",
+      "findings": [
+        {
+          "path": "/rps_country/PH",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Исторический национальный парк на Филиппинах имеет указанные площадь и год основания, позволяющие сравнивать его с другими самостоятельными целями поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q131818",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DZ/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Прибрежный город в Алжире с указанной площадью имеет конкретные географические характеристики для сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1332397",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Национальный монумент включён в природоохранную категорию, однако описание и управляющая организация не уточняют природный профиль объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q13365510",
+      "findings": [
+        {
+          "path": "/rps_country_interest/UA/landmarks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Подтип обозначает памятник, а описание относится к холму в Украине. Неясно, какой именно объект составляет предмет сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q13386",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Административная принадлежность, площадь и высота города не раскрывают конкретных культурных, исторических или природных особенностей самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1339472",
+      "findings": [
+        {
+          "path": "/rps_country/CA",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание относится к океанскому лайнеру, тогда как карточка представляет место погружения в Канаде. Характеристика этого места отсутствует."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Сведения о судне не определяют характеристики соответствующего места погружения как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1344454",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "conflict",
+          "fields": ["facts.inceptionYear", "facts.openedYear"],
+          "reason": "Указанный год открытия предшествует году возникновения объекта. Для согласования хронологии необходимо уточнить значение дат."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1368396",
+      "findings": [
+        {
+          "path": "/rps_interest/museums",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Тип художественного музея и даты известны, однако отсутствуют сведения о тематике коллекции, её составе или характере экспозиции."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1369185",
+      "findings": [
+        {
+          "path": "/rps_country_interest/UA/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Стальная решётчатая конструкция и высота башни дают конкретное основание для сравнения инженерных достопримечательностей Украины."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1392962",
+      "findings": [
+        {
+          "path": "/rps_country_interest/KW/historicSites",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание и площадь относятся ко всему кувейтскому острову, тогда как подтип предполагает археологический объект с неопределёнными границами и характеристиками."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1408988",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AO/castles",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип крепости соответствует интересу, однако отсутствуют конкретные сведения о её архитектуре, истории или фортификационных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1412844",
+      "findings": [
+        {
+          "path": "/rps_country/XK",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание определяет конкретный национальный парк в части горного массива на территории Косово, а площадь характеризует масштаб объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1414854",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Бельгийский парк развлечений имеет установленный год основания и конкретные сведения о происхождении названия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1432585",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "conflict",
+          "fields": ["facts.inceptionYear", "facts.openedYear"],
+          "reason": "Год открытия предшествует году возникновения объекта. Необходимо уточнить, к каким этапам истории вокзала относятся даты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1433064",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MX/airports",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy", "facts.openedYear"],
+          "reason": "Коммерческий аэропорт в Мексике имеет указанные обслуживаемую территорию, управляющую организацию и год открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1439433",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Площадь и год ЮНЕСКО известны, однако отсутствует конкретное описание охраняемых природных особенностей территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q14465",
+      "findings": [
+        {
+          "path": "/rps_country/CH",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Географические параметры озера известны, однако отсутствуют сведения о ландшафтных или иных особенностях, характеризующих самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country_interest/CH/lakes",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип водоёма, площадь и высота дают конкретное основание для географического сравнения озёр Швейцарии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1461848",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Французское шато с указанными архитектором, архитектурным стилем и годом возникновения имеет конкретные характеристики самостоятельной культурной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1463552",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RU/lakes",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Расположение в России, площадь и высота озера дают конкретные параметры для сравнения водоёмов в рамках указанного интереса."
+        }
+      ]
+    }
+  ]
+}

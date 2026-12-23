@@ -1,0 +1,345 @@
+{
+  "packet": "L032",
+  "places": [
+    {
+      "id": "wd:Q11585",
+      "findings": [
+        {
+          "path": "/rps_country/RO",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Административная роль и дата основания города известны, но отсутствует характеристика его привлекательности как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Статус административного центра и дата основания дают основания для сравнения региональных городов."
+        },
+        {
+          "path": "/rps_country_interest/RO/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Румынский административный центр с указанной датой основания соответствует сравнению региональных городов страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11697959",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип природного парка согласуется с описанием охраняемой территории Испании, площадь позволяет сравнивать масштаб парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q120306",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Наивысшая гора Канады с указанными высотой и относительной высотой имеет конкретные характеристики природной достопримечательности."
+        },
+        {
+          "path": "/rps_country_interest/CA/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Наивысшая точка Канады с указанной высотой имеет выраженную географическую значимость для сравнения достопримечательностей страны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1260267",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Трансграничный природный парк соответствует интересу, указанная площадь характеризует масштаб парка в целом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1292306",
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Указанный год ЮНЕСКО и историческое назначение объекта дают основания для тематического сравнения."
+        },
+        {
+          "path": "/rps_country_interest/AR/unesco",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Аргентинская военная школа и центр заключения имеют конкретный исторический контекст и указанный год ЮНЕСКО."
+        },
+        {
+          "path": "/rps_country/AR",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Историческое назначение объекта и его связь с ЮНЕСКО дают основания сравнивать его с другими исторически значимыми целями поездок в Аргентине."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q13678",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание относится к коммуне Сицилии, поэтому существует риск переноса характеристик всей административной территории на непосредственно город."
+        },
+        {
+          "path": "/rps_country/IT",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Карточка города описывает коммуну, границы самостоятельной цели поездки и применимость даты основания к ней требуют уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1408428",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Парк штата соответствует тематической категории, площадь служит конкретной характеристикой масштаба территории."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Расположение в Миссури, тип парка и площадь дают основания для сравнения парков штатов США."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны расположение, тип и площадь парка, но отсутствует описание его характерных природных особенностей как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1427489",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "conflict",
+          "fields": ["facts.inceptionYear", "facts.openedYear"],
+          "reason": "Указанное открытие моста в 1917 году предшествует указанному году его возникновения, 1918."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15127",
+      "findings": [
+        {
+          "path": "/rps_country/CH",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Наивысшая гора Бернских Альп в Швейцарии имеет конкретную географическую характеристику для сравнения природных целей поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Первенство по высоте в горной системе, абсолютная и относительная высоты характеризуют самостоятельную природную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15477047",
+      "findings": [
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Серия из трёх доисторических поселений обладает конкретной общей археологической характеристикой для сравнения исторических объектов."
+        },
+        {
+          "path": "/rps_country/IL",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Карточка охватывает три археологических объекта, поэтому их совокупность требует уточнения масштаба самостоятельной цели поездки по стране."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Совокупные характеристики серии из трёх поселений создают риск подмены самостоятельной цели поездки несколькими отдельными объектами."
+        },
+        {
+          "path": "/rps_country_interest/IL/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Указанная страна и общая археологическая характеристика трёх поселений дают основания сравнивать серию исторических объектов целиком."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q157741",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/airports",
+          "status": "conflict",
+          "fields": ["facts.inceptionYear", "facts.openedYear"],
+          "reason": "Указанный год открытия аэропорта предшествует указанному году его возникновения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q162722",
+      "findings": [
+        {
+          "path": "/rps_country/JP",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.openedYear", "facts.areaSquareKm"],
+          "reason": "Тип, дата открытия и площадь зоопарка известны, но отсутствуют сведения о его характерных экспозициях или иных особенностях для самостоятельной поездки."
+        },
+        {
+          "path": "/rps_country_interest/JP/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Зоопарк в Токио с датой открытия в 1882 году имеет конкретную историческую характеристику для сравнения достопримечательностей Японии."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1635297",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад на реке Снейк имеет указанную высоту, позволяющую сравнивать масштаб природной достопримечательности."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад высотой 64,7 метра представляет конкретную природную цель поездки с измеримой физической характеристикой."
+        },
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Расположение в Айдахо и высота водопада дают основания для сравнения природных достопримечательностей США."
+        },
+        {
+          "path": "/rps_country_interest/US/waterfalls",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип, расположение и высота объекта непосредственно соответствуют сравнению водопадов США."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q16556",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административный статус, дата основания и площадь города известны, но отсутствуют конкретные особенности, характеризующие его как самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q168954",
+      "findings": [
+        {
+          "path": "/rps_country_interest/LB/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип города и принадлежность Ливану согласованы, но отсутствует характеристика его региональной роли или особенностей городской среды."
+        },
+        {
+          "path": "/rps_country/LB",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Расположение и площадь города известны, но конкретные особенности самостоятельной цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q182147",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.architect", "facts.architecturalStyle", "facts.openedYear"],
+          "reason": "Историческое назначение дворца, архитектор, архитектурный стиль и дата открытия дают конкретные основания для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q184403",
+      "findings": [
+        {
+          "path": "/rps_country/BR",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Данные характеризуют муниципалитет, поэтому существует риск подмены городской цели поездки всей административной территорией."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание муниципалитета и его площадь могут относиться к более широкой территории, чем непосредственно город."
+        },
+        {
+          "path": "/rps_country_interest/BR/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Принадлежность Бразилии согласована, но муниципальные характеристики требуют уточнения применительно к сравнению непосредственно городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1902867",
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Монастырь имеет указанные расположение, дату основания и площадь, но отсутствует конкретная архитектурная или историческая особенность для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1950464",
+      "findings": [
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип, площадь и дата основания парка известны, но отсутствует описание его природных особенностей, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q196982",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип и дата открытия музея известны, но отсутствует конкретная характеристика коллекции или здания для сравнения достопримечательностей Турции."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Описание подтверждает музейный тип объекта, но отсутствуют сведения о характерных экспонатах, архитектуре или исторической значимости."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "packet": "H01",
+  "places": [
+    {
+      "id": "wd:Q1051476",
+      "name": "KV7",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ancient Egyptian tomb"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1051476",
+      "region": "Luxor Governorate",
+      "verified_context": "KV7 — гробница Рамсеса II в Долине царей, отдельная от KV1 Рамсеса VII. В опубликованном списке доступных гробниц за июль 2026 года KV7 отсутствует. Это не доказательство постоянного закрытия. Обзор снаружи не установлен.",
+      "paths": [
+        "/rps",
+        "/rps_country/EG",
+        "/rps_country_interest/EG/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q16891784",
+      "name": "Gough and Inaccessible Islands",
+      "countries": [
+        {
+          "code": "SH",
+          "name": "Saint Helena, Ascension and Tristan da Cunha"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage Site",
+        "unescoYear": 1995
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q16891784",
+      "region": "Tristan da Cunha",
+      "verified_context": "Серийный объект включает острова Гоф и Инаксессибл с морскими скалами и местами гнездования птиц. Администрация Тристан-да-Кунья указывает на ограничения высадки на обоих островах. Обзор с моря и высадка требуют отдельного рассмотрения. Регулярность рейсов не установлена.",
+      "paths": [
+        "/rps",
+        "/rps_country/SH",
+        "/rps_country_interest/SH/natureReserves",
+        "/rps_country_interest/SH/unesco",
+        "/rps_interest/natureReserves",
+        "/rps_interest/unesco"
+      ]
+    },
+    {
+      "id": "wd:Q2597058",
+      "name": "Sacred Cenote",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "water-filled sinkhole at the Maya archaeological site of Chichen Itza,"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2597058",
+      "region": "Yucatán",
+      "verified_context": "Священный сенот — отдельная археологическая точка в Чичен-Ице, связанная с ритуальными приношениями. Зона памятника принимает посетителей. Археологические исследования воды не доказывают туристический допуск к погружениям. Весь комплекс имеет отдельный ID.",
+      "paths": [
+        "/rps",
+        "/rps_country/MX",
+        "/rps_country_interest/MX/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q309475",
+      "name": "El-Obeid",
+      "countries": [
+        {
+          "code": "SD",
+          "name": "Sudan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city and capital of North Kurdufan, Sudan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q309475",
+      "region": "North Kordofan",
+      "verified_context": "Эль-Обейд — город в Северном Кордофане. Документированы историческая роль рынка гуммиарабика и ворота Мадейра османского периода. Исторические материалы не подтверждают современную сохранность и доступность каждого объекта.",
+      "paths": [
+        "/rps_country/SD",
+        "/rps_country_interest/SD/regionalCities",
+        "/rps_interest/regionalCities"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,511 @@
+{
+  "packet": "L026",
+  "places": [
+    {
+      "id": "wd:Q6899575",
+      "name": "Mongold Day-Use Area",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        44.7157,
+        -122.193
+      ],
+      "facts": {
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q5349938",
+      "name": "Eisenhower State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        38.5203,
+        -95.7489
+      ],
+      "facts": {
+        "shortDescription": "state park in Kansas"
+      },
+      "paths": [
+        "/rps_country/US"
+      ]
+    },
+    {
+      "id": "wd:Q1015899",
+      "name": "Chanthaburi",
+      "countries": [
+        "TH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        12.6086,
+        102.1039
+      ],
+      "facts": {
+        "shortDescription": "town in Chanthaburi province, Thailand",
+        "elevationMeters": 10.0
+      },
+      "paths": [
+        "/rps_country/TH",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/TH/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1072823",
+      "name": "Aichi Kōgen Quasi-National Park",
+      "countries": [
+        "JP"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        35.034,
+        137.41
+      ],
+      "facts": {
+        "shortDescription": "quasi-national park in Aichi prefecture, Japan",
+        "inceptionYear": 1970,
+        "areaSquareKm": 217.4
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/JP/stateAndRegionalParks",
+        "/rps_country/JP",
+        "/rps_interest/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q11274",
+      "name": "Chrysler Building",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "coordinates": [
+        40.7514,
+        -73.9757
+      ],
+      "facts": {
+        "shortDescription": "building in New York City",
+        "inceptionYear": 1930,
+        "areaSquareKm": 0.1112,
+        "openedYear": 1931,
+        "namedAfter": "Stellantis North America, Walter Percy Chrysler Sr.",
+        "heightMeters": 319,
+        "architect": "William Van Alen",
+        "architecturalStyle": "Art Deco",
+        "floors": 77
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q15278644",
+      "name": "Old Towns of Djenné",
+      "countries": [
+        "ML"
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "coordinates": [
+        13.9064,
+        -4.555
+      ],
+      "facts": {
+        "shortDescription": "UNESCO World Heritage cite",
+        "unescoYear": 1988
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1547653",
+      "name": "Castellana Caves",
+      "countries": [
+        "IT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        40.8756,
+        17.1486
+      ],
+      "facts": {
+        "shortDescription": "karst cave system located in Castellana Grotte, Italy"
+      },
+      "paths": [
+        "/rps_country_interest/IT/landmarks",
+        "/rps_country/IT"
+      ]
+    },
+    {
+      "id": "wd:Q1571753",
+      "name": "Hallingskarvet National Park",
+      "countries": [
+        "NO"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        60.6,
+        7.7
+      ],
+      "facts": {
+        "shortDescription": "national park in Norway",
+        "inceptionYear": 2006,
+        "areaSquareKm": 451.6
+      },
+      "paths": [
+        "/rps_country/NO",
+        "/rps_country_interest/NO/nationalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1621383",
+      "name": "Hjálparfoss",
+      "countries": [
+        "IS"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        64.105,
+        -19.8369
+      ],
+      "facts": {
+        "shortDescription": "waterfall"
+      },
+      "paths": [
+        "/rps_country/IS",
+        "/rps_country_interest/IS/waterfalls",
+        "/rps_country_interest/IS/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q162835",
+      "name": "Trans-Iranian railway",
+      "countries": [
+        "IR"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "industrial_heritage",
+      "coordinates": [
+        35.6583,
+        51.3983
+      ],
+      "facts": {
+        "shortDescription": "railway in Iran",
+        "unescoYear": 2021
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1640500",
+      "name": "Wollaston Lake",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        58.2503,
+        -103.2506
+      ],
+      "facts": {
+        "shortDescription": "large glacial lake in Saskatchewan, Canada",
+        "areaSquareKm": 2286.0,
+        "elevationMeters": 398.0
+      },
+      "paths": [
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q177174",
+      "name": "Icelandic Phallological Museum",
+      "countries": [
+        "IS"
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "coordinates": [
+        64.1485,
+        -21.9358
+      ],
+      "facts": {
+        "shortDescription": "museum in Reykjavík, Iceland",
+        "inceptionYear": 1997,
+        "openedYear": 1997
+      },
+      "paths": [
+        "/rps_country_interest/IS/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q190210",
+      "name": "Mykonos",
+      "countries": [
+        "GR"
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        37.446,
+        25.3286
+      ],
+      "facts": {
+        "shortDescription": "island in the Cyclades, Greece",
+        "areaSquareKm": 105.8
+      },
+      "paths": [
+        "/rps_country_interest/GR/filmLocations",
+        "/rps_interest/filmLocations"
+      ]
+    },
+    {
+      "id": "wd:Q1971197",
+      "name": "Belfry of Kortrijk",
+      "countries": [
+        "BE"
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "coordinates": [
+        50.8276,
+        3.2656
+      ],
+      "facts": {
+        "shortDescription": "medieval bell tower in Kortrijk, Belgium"
+      },
+      "paths": [
+        "/rps_country_interest/BE/unesco",
+        "/rps_interest/unesco",
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country/BE",
+        "/rps_country_interest/BE/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q198963",
+      "name": "Zieleniec",
+      "countries": [
+        "PL"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "coordinates": [
+        50.3361,
+        16.3878
+      ],
+      "facts": {
+        "shortDescription": "village in Poland",
+        "areaSquareKm": 22.3,
+        "elevationMeters": 868.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/PL"
+      ]
+    },
+    {
+      "id": "wd:Q202158",
+      "name": "Hämeenlinna",
+      "countries": [
+        "FI"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        60.9944,
+        24.4667
+      ],
+      "facts": {
+        "shortDescription": "city in the region of Kanta-Häme in Finland",
+        "inceptionYear": 1639,
+        "areaSquareKm": 1785.3,
+        "elevationMeters": 80.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/FI/regionalCities",
+        "/rps_country/FI"
+      ]
+    },
+    {
+      "id": "wd:Q2039160",
+      "name": "Biržai Regional Park",
+      "countries": [
+        "LT"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "coordinates": [
+        56.201,
+        24.659
+      ],
+      "facts": {
+        "shortDescription": "regional park in Lithuania",
+        "inceptionYear": 1992,
+        "areaSquareKm": 144.0
+      },
+      "paths": [
+        "/rps_country/LT",
+        "/rps_country_interest/LT/stateAndRegionalParks"
+      ]
+    },
+    {
+      "id": "wd:Q220063",
+      "name": "Lisbon Zoo",
+      "countries": [
+        "PT"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "coordinates": [
+        38.7433,
+        -9.169
+      ],
+      "facts": {
+        "shortDescription": "a zoo in Lisbon, Portugal",
+        "inceptionYear": 1884
+      },
+      "paths": [
+        "/rps_country_interest/PT/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q223499",
+      "name": "Stockholm Arlanda Airport",
+      "countries": [
+        "SE"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        59.6519,
+        17.9186
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Stockholm, Sweden",
+        "inceptionYear": 1959,
+        "elevationMeters": 41.8,
+        "openedYear": 1959,
+        "managedBy": "Swedavia",
+        "namedAfter": "Stockholm"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/SE/airports"
+      ]
+    },
+    {
+      "id": "wd:Q223920",
+      "name": "Pointe-Noire",
+      "countries": [
+        "CG"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        -4.7975,
+        11.8503
+      ],
+      "facts": {
+        "shortDescription": "city in the Republic of the Congo",
+        "inceptionYear": 1883,
+        "areaSquareKm": 2134.0,
+        "elevationMeters": 14.0
+      },
+      "paths": [
+        "/rps_country_interest/CG/regionalCities"
+      ]
+    }
+  ]
+}

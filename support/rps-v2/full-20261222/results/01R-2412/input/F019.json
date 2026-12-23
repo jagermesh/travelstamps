@@ -1,0 +1,336 @@
+{
+  "packet": "F019",
+  "places": [
+    {
+      "id": "wd:Q19253",
+      "name": "Lake Peipus",
+      "countries": [
+        {
+          "code": "EE",
+          "name": "Estonia"
+        },
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Estonia and Russia, including Lake Pihkva"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q19253",
+      "coordinates": [
+        58.6767,
+        27.4917
+      ],
+      "paths": [
+        "/rps_country_interest/EE/lakes",
+        "/rps_country_interest/EE/landmarks"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q2265459",
+      "name": "National Museum of Montenegro",
+      "countries": [
+        {
+          "code": "ME",
+          "name": "Montenegro"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Museum in Cetinje, Montenegro"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2265459",
+      "coordinates": [
+        42.3893,
+        18.9229
+      ],
+      "paths": [
+        "/rps_country_interest/ME/museums"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q2887224",
+      "name": "San Agustin archeological park",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "in San Agustin, Huila, Colombia",
+        "unescoYear": 1995
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2887224",
+      "coordinates": [
+        1.8844,
+        -76.2961
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q3287362",
+      "name": "Taputapuatea marae",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "large marae complex at Opoa in Taputapuatea, on the south eastern coast of Raiatea",
+        "unescoYear": 2017
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3287362",
+      "coordinates": [
+        -16.8361,
+        -151.3592
+      ],
+      "paths": [
+        "/rps_country_interest/FR/historicSites"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q3849858",
+      "name": "Cabo Rojo National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "unit of the U.S. Fish and Wildlife Service in Cabo Rojo, Puerto Rico",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3849858",
+      "coordinates": [
+        17.9792,
+        -67.1683
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q422941",
+      "name": "Central Highlands of Sri Lanka",
+      "countries": [
+        {
+          "code": "LK",
+          "name": "Sri Lanka"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "geographic region",
+        "unescoYear": 2010
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q422941",
+      "coordinates": [
+        7.4524,
+        80.8021
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q42829300",
+      "name": "Garcilaso de la Vega's House",
+      "countries": [
+        {
+          "code": "PE",
+          "name": "Peru"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "cultural heritage site in Peru",
+        "namedAfter": "Inca Garcilaso de la Vega"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q42829300",
+      "coordinates": [
+        -13.5176,
+        -71.9803
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q5505",
+      "name": "Lake Victoria",
+      "countries": [
+        {
+          "code": "KE",
+          "name": "Kenya"
+        },
+        {
+          "code": "TZ",
+          "name": "Tanzania"
+        },
+        {
+          "code": "UG",
+          "name": "Uganda"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in east-central Africa"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5505",
+      "coordinates": [
+        -1.0,
+        33.0
+      ],
+      "paths": [
+        "/rps_country_interest/UG/lakes"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q605959",
+      "name": "Hong Kong Disneyland",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Disney theme park in Hong Kong",
+        "managedBy": "Hong Kong International Theme Parks"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q605959",
+      "coordinates": [
+        22.3133,
+        114.0433
+      ],
+      "paths": [
+        "/rps_country_interest/CN/entertainmentParks"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q64462328",
+      "name": "Modernist Kaunas: Architecture of Optimism, 1919-1939",
+      "countries": [
+        {
+          "code": "LT",
+          "name": "Lithuania"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage site in Lithuania",
+        "unescoYear": 2023
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q64462328",
+      "coordinates": [
+        54.8969,
+        23.9292
+      ],
+      "paths": [
+        "/rps_country/LT"
+      ],
+      "checks": [
+        "series"
+      ]
+    }
+  ]
+}

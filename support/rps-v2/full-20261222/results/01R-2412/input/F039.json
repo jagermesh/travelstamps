@@ -1,0 +1,325 @@
+{
+  "packet": "F039",
+  "places": [
+    {
+      "id": "wd:Q7784788",
+      "name": "Yavuz Sultan Selim Bridge",
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "bridge in İstanbul, Turkey",
+        "heightMeters": 322,
+        "openedYear": 2016,
+        "architect": "Michel Virlogeux",
+        "lengthMeters": 2164,
+        "namedAfter": "Selim I"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7784788",
+      "coordinates": [
+        41.2031,
+        29.1117
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/TR"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q8703",
+      "name": "London Gatwick Airport",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport in West Sussex, England",
+        "openedYear": 1958,
+        "namedAfter": "London, Gatwick Manor",
+        "managedBy": "Heathrow Airport Holdings"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q8703",
+      "coordinates": [
+        51.1472,
+        -0.1903
+      ],
+      "paths": [
+        "/rps_country_interest/GB/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1034248",
+      "name": "Cape Melville National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park of Australia",
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1034248",
+      "coordinates": [
+        -14.2764,
+        144.516
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/AU/nationalParks",
+        "/rps_country/AU",
+        "/rps_interest/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q11299",
+      "name": "Manhattan",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "borough of New York City, New York, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q11299",
+      "coordinates": [
+        40.7283,
+        -73.9942
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps_country_interest/US/regionalCities"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q11550847",
+      "name": "Eshima Ohashi Bridge",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Japanese rigid-frame bridge",
+        "openedYear": 2004
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q11550847",
+      "coordinates": [
+        35.5192,
+        133.2
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/JP"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q127530",
+      "name": "Miami International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "the primary airport serving the South Florida, United States area",
+        "openedYear": 1928,
+        "namedAfter": "Miami"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q127530",
+      "coordinates": [
+        25.7933,
+        -80.2906
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1461076",
+      "name": "Louis Armstrong New Orleans International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport near New Orleans, LA, USA",
+        "openedYear": 1944,
+        "namedAfter": "Louis Armstrong, New Orleans",
+        "managedBy": "New Orleans"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1461076",
+      "coordinates": [
+        29.9933,
+        -90.2581
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q147875",
+      "name": "Tsar Bell",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Bell on display in Moscow Kremlin",
+        "heightMeters": 6.2
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q147875",
+      "coordinates": [
+        55.7508,
+        37.6183
+      ],
+      "paths": [
+        "/rps_country/RU",
+        "/rps",
+        "/rps_country_interest/RU/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q16258",
+      "name": "Maldonado",
+      "countries": [
+        {
+          "code": "UY",
+          "name": "Uruguay"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Uruguay"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q16258",
+      "coordinates": [
+        -34.9087,
+        -54.9583
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps",
+        "/rps_country/UY"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1676130",
+      "name": "Izembek National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "wildlife refuge in Alaska, United States",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1676130",
+      "coordinates": [
+        55.25,
+        -162.75
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

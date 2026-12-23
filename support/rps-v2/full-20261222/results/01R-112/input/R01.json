@@ -1,0 +1,234 @@
+{
+  "packet": "R01",
+  "places": [
+    {
+      "id": "wd:Q309276",
+      "name": "Northeast Greenland National Park",
+      "countries": [
+        {
+          "code": "GL",
+          "name": "Greenland"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Greenland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q309276",
+      "coordinates": [
+        77.0,
+        -31.0
+      ],
+      "verified_context": "Организация экспедиций в парк Северной и Восточной Гренландии регулируется специальными правилами. Обычная инфраструктура посещения в карточке не описана.",
+      "paths": [
+        "/rps",
+        "/rps_country/GL",
+        "/rps_country_interest/GL/nationalParks",
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q111238811",
+      "name": "Van Mijenfjorden National Park",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {},
+      "region": "Svalbard",
+      "coordinates": [
+        77.8667,
+        15.3167
+      ],
+      "verified_context": "Для национального парка Ван-Мейенфьорден действуют специальные природоохранные правила, в том числе для передвижения по морскому льду.",
+      "paths": [
+        "/rps_interest/nationalParks"
+      ]
+    },
+    {
+      "id": "wd:Q8031892",
+      "name": "Wonderland Amusement Park",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Abandoned amusement park in Beijing"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q8031892",
+      "region": "Beijing",
+      "verified_context": "Репортаж о пекинском Wonderland фиксирует снос большей части недостроенного комплекса в 2013 году.",
+      "paths": [
+        "/rps",
+        "/rps_country/CN",
+        "/rps_country_interest/CN/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q188904",
+      "name": "Gao",
+      "countries": [
+        {
+          "code": "ML",
+          "name": "Mali"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Mali"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q188904",
+      "region": "Gao Region",
+      "verified_context": "UNESCO помещает гробницу Аскиа в северную часть Гао у Нигера и описывает работы по сохранению памятника.",
+      "paths": [
+        "/rps",
+        "/rps_country/ML",
+        "/rps_country_interest/ML/regionalCities",
+        "/rps_interest/regionalCities"
+      ]
+    },
+    {
+      "id": "wd:Q8691",
+      "name": "London Heathrow Airport",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "main airport serving London, England, United Kingdom",
+        "openedYear": 1946,
+        "namedAfter": "London, Heathrow",
+        "managedBy": "Heathrow Airport Holdings"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q8691",
+      "region": "England",
+      "verified_context": "Оператор Хитроу публикует точки наблюдения за самолётами в терминалах, в том числе площадку в T2.",
+      "paths": [
+        "/rps",
+        "/rps_country/GB",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q7427612",
+      "name": "Sauta Cave National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Wildlife refuge in Alabama",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q7427612",
+      "region": "Alabama",
+      "verified_context": "Вход в саму Sauta Cave закрыт. Служба охраны природы описывает сезонное наблюдение за вылетом летучих мышей с площадки снаружи.",
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q749497",
+      "name": "Soekarno Hatta International Airport",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport serving Jakarta metropolitan area, Indonesia",
+        "openedYear": 1985,
+        "namedAfter": "Sukarno, Mohammad Hatta",
+        "managedBy": "InJourney Airports"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q749497",
+      "region": "Banten",
+      "verified_context": "Архитектурный архив описывает систему павильонов и переходов, а также различия первых двух терминалов Сукарно-Хатта.",
+      "paths": [
+        "/rps_country_interest/ID/airports",
+        "/rps_interest/airports"
+      ]
+    },
+    {
+      "id": "wd:Q1625335",
+      "name": "Holy Land Experience",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Christian theme park in Orlando, Florida"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1625335",
+      "region": "Florida",
+      "verified_context": "Местное издание документирует снос построек бывшего Holy Land Experience в Орландо, включая колизей.",
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    }
+  ]
+}

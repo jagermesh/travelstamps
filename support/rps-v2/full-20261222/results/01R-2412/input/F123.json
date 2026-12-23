@@ -1,0 +1,320 @@
+{
+  "packet": "F123",
+  "places": [
+    {
+      "id": "wd:Q1968881",
+      "name": "Mae Moei National Park",
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Thailand"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1968881",
+      "coordinates": [
+        17.4818,
+        98.0734
+      ],
+      "paths": [
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q198106",
+      "name": "St. Paul's Church, Frankfurt am Main",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "church in Frankfurt/Main, Germany",
+        "heightMeters": 55.0,
+        "architect": "Johann Friedrich Christian Hess",
+        "architecturalStyle": "Neoclassical architecture",
+        "namedAfter": "Paul the Apostle"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q198106",
+      "coordinates": [
+        50.1111,
+        8.6808
+      ],
+      "paths": [
+        "/rps_interest/historicSites"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q19813",
+      "name": "Hatfield House",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "V for Vendetta",
+        "The King's Speech",
+        "Batman",
+        "Sleepy Hollow",
+        "The Favourite",
+        "Get Him to the Greek"
+      ],
+      "facts": {
+        "shortDescription": "country house in Hatfield, Hertfordshire, England, UK",
+        "architecturalStyle": "Tudor architecture, Jacobean architecture"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q19813",
+      "coordinates": [
+        51.7606,
+        -0.2092
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2047548",
+      "name": "Palazzo Chigi",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "building in Rome, Italy",
+        "openedYear": 1580,
+        "architect": "Giacomo della Porta",
+        "architecturalStyle": "Mannerist architecture, Renaissance architecture",
+        "namedAfter": "House of Chigi"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2047548",
+      "coordinates": [
+        41.9012,
+        12.4798
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IT"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q204853",
+      "name": "Tokyo International Airport",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Tokyo, Japan",
+        "namedAfter": "Tokyo",
+        "managedBy": "Ministry of Land, Infrastructure, Transport and Tourism"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q204853",
+      "coordinates": [
+        35.5533,
+        139.7811
+      ],
+      "paths": [
+        "/rps_country_interest/JP/airports",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q206277",
+      "name": "Copenhagen Airport",
+      "countries": [
+        {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Copenhagen, Denmark",
+        "openedYear": 1925,
+        "namedAfter": "Copenhagen, Kastrup"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q206277",
+      "coordinates": [
+        55.6181,
+        12.6561
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q20714648",
+      "name": "Military Working Dog Teams National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Monument of the United States in Texas"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q20714648",
+      "coordinates": [
+        29.3904,
+        -98.6171
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q211043",
+      "name": "Russian Museum",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Saint Petersburg, Russia",
+        "openedYear": 1895,
+        "architect": "Carlo Rossi"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q211043",
+      "coordinates": [
+        59.9387,
+        30.3324
+      ],
+      "paths": [
+        "/rps_country_interest/RU/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q211262",
+      "name": "Calouste Gulbenkian Museum",
+      "countries": [
+        {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "art museum in Lisbon, Portugal",
+        "openedYear": 1969,
+        "architect": "Rui Jervis Atouguia, Pedro Cid",
+        "namedAfter": "Calouste Gulbenkian"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q211262",
+      "coordinates": [
+        38.7367,
+        -9.1542
+      ],
+      "paths": [
+        "/rps_country_interest/PT/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q214215",
+      "name": "La Paz",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital city of Baja California Sur, México"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q214215",
+      "coordinates": [
+        24.1486,
+        -110.3067
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

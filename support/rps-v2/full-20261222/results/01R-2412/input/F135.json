@@ -1,0 +1,306 @@
+{
+  "packet": "F135",
+  "places": [
+    {
+      "id": "wd:Q1234240",
+      "name": "Lake Copais",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ancient lake in Greece, now dry"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1234240",
+      "coordinates": [
+        38.45,
+        23.05
+      ],
+      "paths": [
+        "/rps_interest/lakes"
+      ],
+      "checks": [
+        "evidence",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q123782",
+      "name": "Fansipan",
+      "countries": [
+        {
+          "code": "VN",
+          "name": "Vietnam"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain in Vietnam",
+        "prominenceMeters": 1613
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q123782",
+      "coordinates": [
+        22.3033,
+        103.7753
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1345090",
+      "name": "Disney's Hollywood Studios",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Walt Disney World Resort's third theme park, with attractions based on film, television, and music"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1345090",
+      "coordinates": [
+        28.3575,
+        -81.56
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q135983",
+      "name": "Saltos del Guairá",
+      "countries": [
+        {
+          "code": "PY",
+          "name": "Paraguay"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "human settlement"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q135983",
+      "coordinates": [
+        -24.0639,
+        -54.3089
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/PY"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q1360456",
+      "name": "Tambomachay",
+      "countries": [
+        {
+          "code": "PE",
+          "name": "Peru"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Archaeological site in Peru"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1360456",
+      "coordinates": [
+        -13.4808,
+        -71.9647
+      ],
+      "paths": [
+        "/rps_country/PE"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q13664",
+      "name": "Trapani",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Italian comune"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q13664",
+      "coordinates": [
+        38.0175,
+        12.515
+      ],
+      "paths": [
+        "/rps_country_interest/IT/regionalCities",
+        "/rps_country/IT"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q14705753",
+      "name": "Monmouth Battlefield State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park of New Jersey",
+        "managedBy": "New Jersey Division of Parks and Forestry"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q14705753",
+      "coordinates": [
+        40.2561,
+        -74.3207
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1493336",
+      "name": "Gan HaShlosha National Park",
+      "countries": [
+        {
+          "code": "IL",
+          "name": "Israel"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Israel"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1493336",
+      "coordinates": [
+        32.5036,
+        35.4472
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q155915",
+      "name": "Kastamonu",
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "central district and city in Kastamonu Province, Turkey"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q155915",
+      "coordinates": [
+        41.3833,
+        33.7833
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q156198",
+      "name": "Messeturm",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "skyscraper",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "skyscraper in Frankfurt, Germany",
+        "heightMeters": 256,
+        "openedYear": 1990,
+        "architect": "Helmut Jahn",
+        "architecturalStyle": "postmodern architecture",
+        "namedAfter": "Frankfurt fairgrounds"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q156198",
+      "coordinates": [
+        50.1122,
+        8.6528
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/DE"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

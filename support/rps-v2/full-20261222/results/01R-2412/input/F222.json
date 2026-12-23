@@ -1,0 +1,298 @@
+{
+  "packet": "F222",
+  "places": [
+    {
+      "id": "wd:Q3848455",
+      "name": "Historic Centre of Puebla",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "old town in Mexico",
+        "unescoYear": 1987
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3848455",
+      "coordinates": [
+        19.0472,
+        -98.2083
+      ],
+      "paths": [
+        "/rps_interest/historicSites"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q38606",
+      "name": "Tahquamenon Falls",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "two waterfalls in the Upper Peninsula of Michigan, United States",
+        "heightMeters": 15.0
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q38606",
+      "coordinates": [
+        46.574,
+        -85.256
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q388224",
+      "name": "Shamakhi",
+      "countries": [
+        {
+          "code": "AZ",
+          "name": "Azerbaijan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Azerbaijan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q388224",
+      "coordinates": [
+        40.6339,
+        48.6392
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q390370",
+      "name": "Windermere",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "largest natural lake in England"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q390370",
+      "coordinates": [
+        54.3583,
+        -2.9361
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q390945",
+      "name": "Agate Fossil Beds National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "U.S. National Monument near Harrison, Nebraska",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q390945",
+      "coordinates": [
+        42.4164,
+        -103.728
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q3915",
+      "name": "Antananarivo",
+      "countries": [
+        {
+          "code": "MG",
+          "name": "Madagascar"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital and largest city of Madagascar"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3915",
+      "coordinates": [
+        -18.91,
+        47.525
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4045",
+      "name": "Fujairah",
+      "countries": [
+        {
+          "code": "AE",
+          "name": "United Arab Emirates"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of the Emirate of Fujairah"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4045",
+      "coordinates": [
+        25.1222,
+        56.3344
+      ],
+      "paths": [
+        "/rps_country/AE"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q404763",
+      "name": "Nanyang",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "prefecture-level city in Henan, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q404763",
+      "coordinates": [
+        32.9987,
+        112.5292
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q41496",
+      "name": "Thanjavur",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "City in Tamil Nadu, India"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q41496",
+      "coordinates": [
+        10.787,
+        79.1378
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4306061",
+      "name": "Pirogov's Estate Museum in Vinnytsia",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park-monument of landscape art in Vinnytsia Oblast, Ukraine",
+        "openedYear": 1947
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4306061",
+      "coordinates": [
+        49.216,
+        28.4084
+      ],
+      "paths": [
+        "/rps_interest/museums"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

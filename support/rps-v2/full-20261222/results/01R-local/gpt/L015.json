@@ -1,0 +1,405 @@
+{
+  "packet": "L015",
+  "places": [
+    {
+      "id": "wd:Q25583809",
+      "findings": [
+        {
+          "path": "/rps_country/LU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и масштаб территории указаны, но отсутствуют конкретные природные особенности, характеризующие парк как самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country_interest/LU/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "kind", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Категория природного парка согласована со страной, площадь 256 км² позволяет сравнивать масштаб охраняемых территорий."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2720654",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Тип развлекательного парка и управляющая организация указаны, но отсутствуют характеристики аттракционов или тематического содержания."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Принадлежность к США согласована, но отсутствуют конкретные особенности развлекательного парка как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2757641",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высота характеризуют территорию, но отсутствуют сведения о ландшафтах, природных объектах или других особенностях самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и площадь парка согласованы, но конкретные природные особенности для сравнения самостоятельных целей поездки по Австралии отсутствуют."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Тип национального парка подтверждён, площадь 116,3 км² и управляющая организация дают конкретные основания для сравнения."
+        },
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.managedBy"],
+          "reason": "Австралийский национальный парк характеризуется конкретной площадью и указанной управляющей организацией."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q29272",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.architecturalStyle", "facts.floors"],
+          "reason": "Пирамидальная форма, высота 335 метров и неофутуристический стиль характеризуют архитектурный объект с явно указанной незавершённостью."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q305169",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Площадь и год включения в список ЮНЕСКО указаны, но отсутствуют конкретные природные особенности самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Категория национального парка согласована, площадь 720 км² и год включения в список ЮНЕСКО дают основания для сравнения."
+        },
+        {
+          "path": "/rps_country/CO",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Колумбийская принадлежность согласована, но отсутствует описание природных особенностей, важных для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q32190",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CN/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Аэропорт расположен в указанной стране, обозначен как основной аэропорт Пекина и имеет конкретный год открытия."
+        },
+        {
+          "path": "/rps_interest/airports",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Роль основного аэропорта Пекина и год открытия дают конкретные характеристики для сравнения аэропортов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364093",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка штата и страна согласованы, но отсутствуют сведения о площади, природных особенностях или рекреационном назначении."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Категория и год основания известны, но конкретные природные или функциональные характеристики парка отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q42800",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка обозначает город, тогда как описание относится к муниципалитету. Возникает риск переноса характеристик муниципальной территории на городскую цель поездки."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Для сравнения городов требуется уточнить, относится ли указанная площадь непосредственно к городскому объекту или муниципалитету."
+        },
+        {
+          "path": "/rps_country_interest/BR/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована, однако описание муниципалитета оставляет неопределённым соответствие объекта категории региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q538753",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Карточка классифицирует объект как город, а описание указывает коммуну. Территориальный охват самостоятельной цели поездки требует уточнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q559834",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IN/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Город и страна согласованы, но высота над уровнем моря не раскрывает конкретных городских, культурных или исторических особенностей."
+        },
+        {
+          "path": "/rps_country/IN",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Расположение в Индии подтверждено, но отсутствуют характеристики города как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип населённого пункта и высота указаны, но конкретное содержание самостоятельной цели поездки не раскрыто."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q713124",
+      "findings": [
+        {
+          "path": "/rps_country_interest/NL/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Зоопарк относится к заявленной группе достопримечательностей Нидерландов, основание в 1838 году даёт историческую характеристику для сравнения."
+        },
+        {
+          "path": "/rps_country/NL",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна, тип и год основания согласованы, но отсутствуют характеристики коллекции животных или иных особенностей самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип объекта согласован с каталогом, год основания позволяет сравнивать исторический возраст достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7208054",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Страна указана каталогом, многофункциональное назначение и региональная управляющая организация характеризуют парк в рамках заявленной категории."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Многофункциональное назначение указано без конкретизации природных особенностей или видов деятельности, важных для самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Региональный тип, многофункциональное назначение и управляющая организация дают функциональные и административные основания для сравнения парков."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Страна указана, но общее назначение парка не раскрывает конкретных особенностей самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q732986",
+      "findings": [
+        {
+          "path": "/rps_country/LV",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Латвийская принадлежность и административная роль города согласованы, но отсутствуют конкретные особенности самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Административная роль и площадь характеризуют город, но отсутствуют сведения о его культурных, исторических или природных особенностях."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип согласован, статус муниципального центра и площадь 15,1 км² дают основания для сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q741134",
+      "findings": [
+        {
+          "path": "/rps_country/GY",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна согласована, но отсутствуют конкретные характеристики города как самостоятельной цели поездки по Гайане."
+        },
+        {
+          "path": "/rps_country_interest/GY/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип и страна согласованы, но отсутствуют сведения о масштабе, административной роли или культурных особенностях города."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Описание города и высота над уровнем моря не раскрывают конкретных особенностей самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q860994",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Французская принадлежность и категория достопримечательности согласованы, год открытия и указанный архитектор дают исторические и архитектурные основания для сравнения."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Музей включён в заявленную группу достопримечательностей, год открытия и авторство архитектора конкретизируют его историко-архитектурные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8685",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описана транспортная функция международного аэропорта. Возникает риск подмены самостоятельной цели поездки транспортным узлом."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Принадлежность к США согласована, но сравнение самостоятельных целей поездки создаёт риск подмены назначения объекта его транспортной функцией."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q10532185",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FI/unesco",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Площадь и год включения в список ЮНЕСКО относятся к трансграничному объекту. Характеристики финской части отдельно отсутствуют."
+        },
+        {
+          "path": "/rps_country/FI",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание охватывает две страны, поэтому использование общих характеристик для самостоятельной цели поездки в Финляндии создаёт риск территориальной подмены."
+        },
+        {
+          "path": "/rps_country/SE",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание и площадь относятся к трансграничному объекту, а конкретные характеристики шведской части отдельно не указаны."
+        },
+        {
+          "path": "/rps_country_interest/SE/unesco",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Характеристики объекта Всемирного наследия приведены для общей территории Финляндии и Швеции. Сравнение шведской части требует её отдельных характеристик."
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "consistent",
+          "fields": ["groups", "countries", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Трансграничный объект Всемирного наследия согласован с категорией ЮНЕСКО, общая площадь и год включения дают основания для сравнения целого объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1105434",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.highestPoint"],
+          "reason": "Указаны тип территории и название высшей точки, но отсутствует описание природных особенностей леса как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1282738",
+      "findings": [
+        {
+          "path": "/rps_country_interest/LV/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Озеро относится к заявленной группе латвийских достопримечательностей, площадь 80,7 км² характеризует масштаб природного объекта."
+        },
+        {
+          "path": "/rps_country_interest/LV/lakes",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип озера и латвийская принадлежность согласованы, площадь и высота над уровнем моря дают конкретные географические характеристики для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q132830",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CM/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип и принадлежность к Камеруну согласованы, площадь 210 км² позволяет сравнивать территориальный масштаб городов."
+        },
+        {
+          "path": "/rps_country/CM",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Страна и географические параметры согласованы, но отсутствуют конкретные городские особенности, характеризующие самостоятельную цель поездки."
+        }
+      ]
+    }
+  ]
+}

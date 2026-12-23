@@ -1,0 +1,307 @@
+{
+  "packet": "F111",
+  "places": [
+    {
+      "id": "wd:Q273462",
+      "name": "Vnukovo International Airport",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Moscow, Russia",
+        "openedYear": 1941,
+        "namedAfter": "Andrei Tupolev"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q273462",
+      "coordinates": [
+        55.5961,
+        37.2675
+      ],
+      "paths": [
+        "/rps_country_interest/RU/airports"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q28041086",
+      "name": "Legoland Dubai",
+      "countries": [
+        {
+          "code": "AE",
+          "name": "United Arab Emirates"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Family theme park in Dubai",
+        "openedYear": 2016
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q28041086",
+      "coordinates": [
+        24.9191,
+        55.0101
+      ],
+      "paths": [
+        "/rps_country_interest/AE/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2828302",
+      "name": "Robert T. Stafford White Rocks National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Vermont, United States",
+        "namedAfter": "White Rocks, Robert Stafford"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2828302",
+      "coordinates": [
+        43.3804,
+        -72.9184
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q2899707",
+      "name": "Simon Janashia Museum of Georgia",
+      "countries": [
+        {
+          "code": "GE",
+          "name": "Georgia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Tbilisi, Georgia",
+        "openedYear": 1852,
+        "namedAfter": "Simon Janashia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2899707",
+      "coordinates": [
+        41.696,
+        44.8003
+      ],
+      "paths": [
+        "/rps_country_interest/GE/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q29641822",
+      "name": "Greenfield State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Greenfield, New Hampshire, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q29641822",
+      "coordinates": [
+        42.9545,
+        -71.8857
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3077988",
+      "name": "Starved Rock State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in LaSalle County, Illinois, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3077988",
+      "coordinates": [
+        41.3214,
+        -88.9903
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q308807",
+      "name": "Tadrart Acacus",
+      "countries": [
+        {
+          "code": "LY",
+          "name": "Libya"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain range in the desert of the Ghat District in western Libya",
+        "unescoYear": 1985
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q308807",
+      "coordinates": [
+        24.8334,
+        10.3333
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/LY"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q321224",
+      "name": "Vancouver International Airport",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport located in British Columbia, Canada",
+        "openedYear": 1929,
+        "namedAfter": "Vancouver"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q321224",
+      "coordinates": [
+        49.1947,
+        -123.184
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3363750",
+      "name": "Bois-de-Saraguay Nature Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "regional forest in Montreal"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3363750",
+      "coordinates": [
+        45.5153,
+        -73.7406
+      ],
+      "paths": [
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3364018",
+      "name": "Bear Head Lake State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park of Minnesota, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3364018",
+      "coordinates": [
+        47.7953,
+        -92.07
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

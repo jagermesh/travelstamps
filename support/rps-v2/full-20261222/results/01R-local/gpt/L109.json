@@ -1,0 +1,231 @@
+{
+  "packet": "L109",
+  "places": [
+    {
+      "id": "wd:Q38525",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип водопада согласован, но абсолютная высота местности не характеризует высоту падения воды, размеры или особенности водопада как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q38531",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/waterfalls",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна и интерес согласованы, но отсутствуют сведения о высоте падения воды, ширине или других сравнительных характеристиках водопада."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3885416",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Расположение парка в Луизиане согласовано, однако год основания не раскрывает исторические или природные особенности объекта как цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q392877",
+      "findings": [
+        {
+          "path": "/rps_country/BR",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и принадлежность Бразилии согласованы, а указанная площадь характеризует территориальный масштаб объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3932",
+      "findings": [
+        {
+          "path": "/rps_interest/capitals",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.namedAfter"],
+          "reason": "Столичный статус согласован, год основания и происхождение названия дают исторические характеристики для сравнения столиц."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3951389",
+      "findings": [
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Прибрежный скалистый обрыв на юге Сицилии соответствует стране и интересу, его характер и площадь позволяют сравнивать природные достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4115349",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Исторический городской центр согласован с классификацией, площадь и год включения в наследие характеризуют масштаб и признание самостоятельного объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4120763",
+      "findings": [
+        {
+          "path": "/rps_country/NE",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована с каталогом, а неолитические петроглифы представляют конкретную археологическую характеристику объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q41413",
+      "findings": [
+        {
+          "path": "/rps_country/TJ",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters", "facts.prominenceMeters"],
+          "reason": "Высочайшая вершина указанного хребта в Таджикистане имеет конкретные показатели абсолютной и относительной высоты для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4175950",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Общее описание природной территории и год основания не раскрывают её природные особенности или масштаб как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q42094",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип города согласован, однако местоположение, площадь и абсолютная высота не раскрывают особенности города, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q42112",
+      "findings": [
+        {
+          "path": "/rps_country_interest/KR/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и тип города согласованы, но площадь не раскрывает культурные, исторические или природные особенности, важные для сравнения региональных городов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q42117",
+      "findings": [
+        {
+          "path": "/rps_country/KR",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Город и страна согласованы, но территориальные показатели и год основания не раскрывают конкретных особенностей города как цели поездки по стране."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q42171362",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TR/nationalParks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Страна согласована, однако описание исторического места и связь с военной кампанией создают риск подмены интереса к национальным паркам историческим интересом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q422941",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Описание географического региона при классификации природного резервата оставляет неопределённым соответствие территории наследия границам самостоятельного объекта сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q42829300",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание культурного объекта не уточняет, относится ли классификация всемирного наследия непосредственно к этому дому или к более широкой территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q449256",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Описание парка соответствует достопримечательности, даты основания и открытия вместе с площадью характеризуют исторический контекст и масштаб объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q471249",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание прибрежной территории при классификации пляжа создаёт риск подмены отдельной достопримечательности более крупным географическим объектом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q473737",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Контекст парка штата Висконсин согласован с осью, наличие водопада и площадь дают конкретные характеристики для сравнения."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип парка соответствует интересу, наличие водопада и площадь характеризуют его природную особенность и территориальный масштаб."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q47800464",
+      "findings": [
+        {
+          "path": "/rps_country/NE",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Расположение объекта наследия в Нигере согласовано, площадь и год включения характеризуют масштаб и признание культурной достопримечательности."
+        }
+      ]
+    }
+  ]
+}

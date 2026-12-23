@@ -1,0 +1,312 @@
+{
+  "packet": "F038",
+  "places": [
+    {
+      "id": "wd:Q3500546",
+      "name": "National Pantheon of the Heroes",
+      "countries": [
+        {
+          "code": "PY",
+          "name": "Paraguay"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "church building and national monument in Asunción, Paraguay"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3500546",
+      "coordinates": [
+        -25.2822,
+        -57.6352
+      ],
+      "paths": [
+        "/rps_country/PY",
+        "/rps_country_interest/PY/historicSites"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3738207",
+      "name": "Cerro Castillo National Park",
+      "countries": [
+        {
+          "code": "CL",
+          "name": "Chile"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Chile"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3738207",
+      "coordinates": [
+        -46.05,
+        -72.1833
+      ],
+      "paths": [
+        "/rps_interest/nationalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3977",
+      "name": "Elista",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in the Kalmyk Republic, Russia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3977",
+      "coordinates": [
+        46.3167,
+        44.2667
+      ],
+      "paths": [
+        "/rps_country/RU",
+        "/rps_country_interest/RU/regionalCities",
+        "/rps",
+        "/rps_interest/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q42144",
+      "name": "Jinju",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Jinju City, the largest city in western South Gyeongsang Province, where the western office of Gyeongsangnam-do Office is located"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q42144",
+      "coordinates": [
+        35.1928,
+        128.0847
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/KR"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5786",
+      "name": "Arch of Constantine",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "triumphal arch in Rome",
+        "openedYear": 315,
+        "namedAfter": "Constantine the Great"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5786",
+      "coordinates": [
+        41.8898,
+        12.4906
+      ],
+      "paths": [
+        "/rps_country/IT",
+        "/rps",
+        "/rps_country_interest/IT/historicSites"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q623163",
+      "name": "Aquarium of Genoa",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "aquarium in Genoa, Italy",
+        "openedYear": 1992
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q623163",
+      "coordinates": [
+        44.4102,
+        8.9265
+      ],
+      "paths": [
+        "/rps_country_interest/IT/landmarks",
+        "/rps_country/IT"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6429226",
+      "name": "Kongou Falls",
+      "countries": [
+        {
+          "code": "GA",
+          "name": "Gabon"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall on the Ivindo River in Gabon"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6429226",
+      "coordinates": [
+        0.2907,
+        12.5891
+      ],
+      "paths": [
+        "/rps_country_interest/GA/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q746452",
+      "name": "Sydney Harbour National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q746452",
+      "coordinates": [
+        -33.8131,
+        151.2917
+      ],
+      "paths": [
+        "/rps_country_interest/AU/nationalParks",
+        "/rps",
+        "/rps_country/AU"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q751318",
+      "name": "Porta Maggiore",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "gate",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "building in Esquilino, Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q751318",
+      "coordinates": [
+        41.8915,
+        12.5152
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IT",
+        "/rps_interest/historicSites",
+        "/rps_country_interest/IT/historicSites"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q753791",
+      "name": "Temple of Vesta",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ancient religious monument in Rome, Italy",
+        "architecturalStyle": "ancient Greek architecture",
+        "namedAfter": "Vesta"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q753791",
+      "coordinates": [
+        41.8917,
+        12.4862
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/IT"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    }
+  ]
+}

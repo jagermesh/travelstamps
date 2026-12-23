@@ -1,0 +1,314 @@
+{
+  "packet": "F102",
+  "places": [
+    {
+      "id": "wd:Q44856",
+      "name": "Taoyuan International Airport",
+      "countries": [
+        {
+          "code": "TW",
+          "name": "Taiwan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Taipei, Taiwan",
+        "openedYear": 1979,
+        "namedAfter": "Taoyuan",
+        "managedBy": "Taoyuan International Airport Corporation"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q44856",
+      "coordinates": [
+        25.0764,
+        121.2239
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q463141",
+      "name": "Doñana National Park",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Andalusia, Spain",
+        "unescoYear": 1994,
+        "managedBy": "Spanish Ministry of the Environment"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q463141",
+      "coordinates": [
+        37.02,
+        -6.44
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q476465",
+      "name": "Saint-Véran",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "commune in Hautes-Alpes, France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q476465",
+      "coordinates": [
+        44.7,
+        6.8683
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q4775016",
+      "name": "Antioch Dunes National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "sand dune habitat located near Antioch, California",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4775016",
+      "coordinates": [
+        38.0152,
+        -121.794
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/natureReserves",
+        "/rps_country/US"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q49486187",
+      "name": "El Matador State Beach",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park in Los Angeles County, California, United States of America"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49486187",
+      "coordinates": [
+        34.0381,
+        -118.8828
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4984158",
+      "name": "Fo Guang Shan Buddha Museum",
+      "countries": [
+        {
+          "code": "TW",
+          "name": "Taiwan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Kaohsiung, Taiwan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4984158",
+      "coordinates": [
+        22.7571,
+        120.4413
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/TW/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q500945",
+      "name": "Budapest Ferenc Liszt International Airport",
+      "countries": [
+        {
+          "code": "HU",
+          "name": "Hungary"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Budapest, Hungary",
+        "openedYear": 1950,
+        "namedAfter": "Shirley, Franz Liszt"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q500945",
+      "coordinates": [
+        47.4394,
+        19.2619
+      ],
+      "paths": [
+        "/rps_country_interest/HU/airports"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q5017386",
+      "name": "Cahaba River National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national Wildlife Refuge in Alabama, US",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5017386",
+      "coordinates": [
+        33.0748,
+        -87.0644
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5140411",
+      "name": "Cody Caves Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park in Central Kootenay Regional District, British Columbia, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5140411",
+      "coordinates": [
+        49.7333,
+        -116.95
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q5457238",
+      "name": "Flaming Gorge National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "recreation area in Sweetwater County, Wyoming and Daggett County, Utah in the United States",
+        "namedAfter": "Flaming Gorge",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5457238",
+      "coordinates": [
+        40.9144,
+        -109.421
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

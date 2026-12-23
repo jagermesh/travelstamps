@@ -1,0 +1,324 @@
+{
+  "packet": "F033",
+  "places": [
+    {
+      "id": "wd:Q180921",
+      "name": "Omdurman",
+      "countries": [
+        {
+          "code": "SD",
+          "name": "Sudan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Sudan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q180921",
+      "coordinates": [
+        15.6835,
+        32.4629
+      ],
+      "paths": [
+        "/rps_country/SD",
+        "/rps",
+        "/rps_country_interest/SD/regionalCities"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1858111",
+      "name": "Monuriki",
+      "countries": [
+        {
+          "code": "FJ",
+          "name": "Fiji"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Cast Away"
+      ],
+      "facts": {
+        "shortDescription": "islet in Mamanuca Islands, Fiji"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1858111",
+      "coordinates": [
+        -17.6089,
+        177.0339
+      ],
+      "paths": [
+        "/rps_country_interest/FJ/filmLocations",
+        "/rps_interest/filmLocations",
+        "/rps_country/FJ"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q188195",
+      "name": "Vättern",
+      "countries": [
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "second largest lake in Sweden"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q188195",
+      "coordinates": [
+        58.4,
+        14.6
+      ],
+      "paths": [
+        "/rps_country_interest/SE/landmarks",
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country_interest/SE/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1970662",
+      "name": "Sternberg Lake District Nature Park",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "nature park in Mecklenburg-Vorpommern, Germany",
+        "namedAfter": "Sternberg lake district"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1970662",
+      "coordinates": [
+        53.7692,
+        11.7813
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/DE",
+        "/rps_country_interest/DE/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1995542",
+      "name": "Marc Chagall Museum",
+      "countries": [
+        {
+          "code": "BY",
+          "name": "Belarus"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum dedicated to the painter Marc Chagall, in Vitebsk, Belarus",
+        "openedYear": 1997,
+        "namedAfter": "Marc Chagall"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1995542",
+      "coordinates": [
+        55.2005,
+        30.1906
+      ],
+      "paths": [
+        "/rps_country_interest/BY/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2499504",
+      "name": "Berestye Archeological Museum",
+      "countries": [
+        {
+          "code": "BY",
+          "name": "Belarus"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "archaeological museum in Belarus",
+        "openedYear": 1982,
+        "architect": "Viktar Kramarenka, Vladimir Shcherbina"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2499504",
+      "coordinates": [
+        52.08,
+        23.6547
+      ],
+      "paths": [
+        "/rps_country_interest/BY/landmarks",
+        "/rps_interest/landmarks",
+        "/rps_country/BY"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q25394719",
+      "name": "Preveli Beach",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Crete, Greece"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q25394719",
+      "coordinates": [
+        35.1522,
+        24.4739
+      ],
+      "paths": [
+        "/rps_country_interest/GR/landmarks",
+        "/rps_country/GR"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q3895759",
+      "name": "Parco sommerso di Baia",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP0849)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3895759",
+      "coordinates": [
+        40.8181,
+        14.0761
+      ],
+      "paths": [
+        "/rps_interest/natureReserves",
+        "/rps_country_interest/IT/natureReserves"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q466835",
+      "name": "Washington Dulles International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Dulles, Virginia serving the Washington Metropolitan Area in the United States",
+        "openedYear": 1962,
+        "namedAfter": "Washington, D.C., John Foster Dulles",
+        "managedBy": "Metropolitan Washington Airports Authority"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q466835",
+      "coordinates": [
+        38.9444,
+        -77.4558
+      ],
+      "paths": [
+        "/rps_country_interest/US/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5027175",
+      "name": "Camp Floyd State Park Museum",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Fairfield, Utah, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5027175",
+      "coordinates": [
+        40.2614,
+        -112.0928
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

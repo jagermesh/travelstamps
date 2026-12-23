@@ -1,0 +1,321 @@
+{
+  "packet": "L050",
+  "places": [
+    {
+      "id": "wd:Q5617576",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны прибрежное расположение и площадь охраняемой территории, но отсутствуют конкретные природные особенности для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5898995",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Парк штата Нью-Джерси соответствует стране и интересу, указанная площадь позволяет сопоставлять масштаб региональных парков."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип парка подтверждён описанием, площадь является конкретной характеристикой для профильного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q61944",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Административная роль, возраст и площадь города известны, но отсутствуют сведения о его конкретных достопримечательностях или культурных особенностях."
+        },
+        {
+          "path": "/rps_country_interest/KZ/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Город расположен в Казахстане и является административным центром области, известны дата основания и площадь."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q643562",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AE/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Аэропорт соответствует стране и интересу, указаны его относительный масштаб среди обслуживающих Абу-Даби аэропортов и площадь."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q646122",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Курорт для отдыха во Флориде имеет самостоятельное туристическое назначение, известен год открытия."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Назначение объекта как курорта для отдыха согласуется с самостоятельной целью поездки, указан год открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q652806",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.architect", "facts.openedYear"],
+          "reason": "Океанариум соответствует категории достопримечательностей, известны архитектор и год открытия."
+        },
+        {
+          "path": "/rps_country_interest/PT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.architect", "facts.openedYear"],
+          "reason": "Океанариум расположен в Португалии, архитектурное авторство и год открытия дают конкретные характеристики для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q660029",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear", "facts.architecturalStyle", "facts.lengthMeters"],
+          "reason": "Арочный мост имеет конкретные архитектурные стили, известные год открытия и длину, позволяющие сравнивать его как архитектурную достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6755203",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Подтверждены страна и тип охраняемой территории, но отсутствуют конкретные характеристики её природной привлекательности для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q686539",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Тип национального парка и страна согласованы, имеются конкретные сведения о площади и годе основания."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Описание подтверждает тип национального парка, площадь и год основания позволяют проводить профильное сравнение."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Известны тип, площадь и возраст парка, но отсутствуют конкретные сведения о ландшафтах или природных объектах самостоятельного туристического интереса."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6909032",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Парк штата Иллинойс соответствует стране и интересу, известны площадь и год основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6940773",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Художественный музей в Нью-Йорке соответствует стране и категории достопримечательностей, известны его профиль и год основания."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Художественный профиль музея и год его основания дают конкретные характеристики культурной достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7021532",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Известны расположение и тип национального леса, но отсутствуют конкретные природные особенности, значимые для самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Указан национальный лес, отсутствуют конкретные сведения о природоохранных характеристиках, площади или охраняемых экосистемах."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q702771",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Зоопарк расположен в Германии, его тип, площадь и год основания дают конкретное основание для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7242890",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и тип природной территории согласованы, известен год основания, но отсутствуют площадь и характеристики охраняемой природы."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Известны тип природной территории и год основания, но отсутствуют конкретные характеристики её природного содержания или масштаба."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Указаны расположение, тип территории и год основания, но отсутствуют природные особенности, значимые для самостоятельного туристического интереса."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q774940",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Карточка относится к филиалу Ватиканских музеев. Отсутствуют характеристики собственной экспозиции, возникает риск переноса характеристик всего музейного комплекса."
+        },
+        {
+          "path": "/rps_country_interest/VA/landmarks",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна в каталоге соответствует оси сравнения, однако филиал требует собственных характеристик достопримечательности во избежание подмены всем музейным комплексом."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7878103",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Лес административно объединён с другой лесной территорией в 2007 году, возникает риск переноса характеристик объединённого объекта на исходную территорию."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание фиксирует административное объединение, поэтому необходимо различать характеристики исходного национального леса и объединённой территории при профильном сравнении."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8030602",
+      "findings": [
+        {
+          "path": "/rps_country/GB",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Замок расположен в Великобритании, указаны категория охраны Grade I и ранняя дата основания, характеризующие его историческую значимость."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q827480",
+      "findings": [
+        {
+          "path": "/rps_interest/airports",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Описание подтверждает международный аэропорт, указана управляющая организация, что даёт конкретные характеристики для профильного сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Подтверждена транспортная функция международного аэропорта, отсутствуют конкретные характеристики самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country/TR",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Международный аэропорт расположен в Турции, но отсутствуют характеристики его самостоятельной туристической привлекательности."
+        },
+        {
+          "path": "/rps_country_interest/TR/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Страна и тип международного аэропорта подтверждены описанием, известна управляющая организация."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q828291",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint", "facts.unescoYear"],
+          "reason": "Значительная площадь национального парка, конкретная высшая точка и указанный год ЮНЕСКО дают основания для сравнения самостоятельных природных направлений."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q84055",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Каталог классифицирует объект как горнолыжный курорт, описание указывает населённый пункт. Возникает риск переноса характеристик курорта на поселение."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна согласована с каталогом, однако описание населённого пункта оставляет неопределённой идентичность горнолыжного курорта как самостоятельной цели поездки."
+        }
+      ]
+    }
+  ]
+}

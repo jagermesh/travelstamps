@@ -1,0 +1,323 @@
+{
+  "packet": "F056",
+  "places": [
+    {
+      "id": "wd:Q4785133",
+      "name": "Arcadia Beach State Recreation Site",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Oregon, USA",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4785133",
+      "coordinates": [
+        45.8465,
+        -123.9624
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q49569262",
+      "name": "Tāwharanui Regional Park",
+      "countries": [
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "regional park in New Zealand"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49569262",
+      "coordinates": [
+        -36.3722,
+        174.8269
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q500189",
+      "name": "M'banza-Kongo",
+      "countries": [
+        {
+          "code": "AO",
+          "name": "Angola"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of Angola's northwestern Zaire Province",
+        "unescoYear": 2017
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q500189",
+      "coordinates": [
+        -6.2667,
+        14.25
+      ],
+      "paths": [
+        "/rps_country/AO",
+        "/rps_country_interest/AO/regionalCities",
+        "/rps_country_interest/AO/unesco"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q521251",
+      "name": "National Museum of Iraq",
+      "countries": [
+        {
+          "code": "IQ",
+          "name": "Iraq"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "historical museum in Baghdad",
+        "openedYear": 1926
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q521251",
+      "coordinates": [
+        33.3286,
+        44.3858
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q5254696",
+      "name": "Delta National Forest",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_forest",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "U.S. National Forest in Mississippi",
+        "namedAfter": "Mississippi River Delta"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5254696",
+      "coordinates": [
+        32.7667,
+        -90.7833
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5254697",
+      "name": "Delta National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national Wildlife Refuge in Louisiana",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5254697",
+      "coordinates": [
+        29.25,
+        -89.2
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q545033",
+      "name": "Randsfjorden",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Gran, Innlandet, Norway"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q545033",
+      "coordinates": [
+        60.3903,
+        10.3942
+      ],
+      "paths": [
+        "/rps_country/NO",
+        "/rps",
+        "/rps_country_interest/NO/lakes",
+        "/rps_interest/landmarks",
+        "/rps_interest/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5788",
+      "name": "Petra",
+      "countries": [
+        {
+          "code": "JO",
+          "name": "Jordan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "filmLocations",
+        "historicSites",
+        "regionalCities",
+        "unesco"
+      ],
+      "films": [
+        "Indiana Jones and the Last Crusade",
+        "Queen of the Desert"
+      ],
+      "facts": {
+        "shortDescription": "ancient rock-cut historical city in Jordan",
+        "unescoYear": 1985
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5788",
+      "coordinates": [
+        30.3286,
+        35.4419
+      ],
+      "paths": [
+        "/rps_interest/filmLocations"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q595853",
+      "name": "Nakhon Nayok",
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "town in Nakhon Nayok province, Thailand"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q595853",
+      "coordinates": [
+        14.2031,
+        101.215
+      ],
+      "paths": [
+        "/rps_country_interest/TH/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps_country/TH"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q614423",
+      "name": "Hovenweep National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "US national monument in San Juan County, Utah, and Montezuma County, Colorado in the United States",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q614423",
+      "coordinates": [
+        37.3836,
+        -109.0683
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    }
+  ]
+}

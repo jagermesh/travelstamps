@@ -1,0 +1,483 @@
+{
+  "packet": "L008",
+  "places": [
+    {
+      "id": "wd:Q228811",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь характеризует масштаб города, но отсутствуют сведения о самостоятельной туристической привлекательности."
+        },
+        {
+          "path": "/rps_country/AZ",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна подтверждена, но конкретные достопримечательности города не описаны."
+        },
+        {
+          "path": "/rps_country_interest/AZ/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Город находится в Азербайджане, его площадь позволяет сравнивать масштаб городских территорий."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Тип объекта согласован, указаны площадь и высотное положение города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q28952462",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны тип и площадь парка, но отсутствуют сведения о его природных особенностях."
+        },
+        {
+          "path": "/rps_country/BS",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Принадлежность Багамам подтверждена, но природная привлекательность парка как самостоятельной цели не раскрыта."
+        },
+        {
+          "path": "/rps_country_interest/BS/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и страна подтверждены, площадь предоставляет конкретный параметр сравнения."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Подтверждён тип национального парка, указана площадь территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q466216",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "История основания и горное положение характеризуют город, но конкретные объекты туристического интереса не указаны."
+        },
+        {
+          "path": "/rps_country/YE",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Географический контекст Йемена и дата основания согласованы, но туристические особенности города не раскрыты."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Городской тип подтверждён, год основания и высотное положение дают конкретные историко-географические параметры."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5222",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RU/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Российский городской населённый пункт характеризуется датой основания и площадью."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Дата основания и площадь позволяют сравнивать возраст и масштаб городских населённых пунктов."
+        },
+        {
+          "path": "/rps_country/RU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и дата основания известны, но конкретные причины самостоятельной поездки в город не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Указаны возраст и площадь города, отсутствует описание достопримечательностей или иных туристических особенностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q595768",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Рекордная протяжённость моста и её численное значение дают конкретное основание для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country/CN",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Каталог относит мост к Китаю, рекордная длина характеризует его инженерную уникальность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8011202",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Городской характер объекта согласован, площадь и высота дают измеримые параметры сравнения."
+        },
+        {
+          "path": "/rps_country_interest/SI/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Словенский городской населённый пункт имеет указанную площадь для сопоставления с другими городами."
+        },
+        {
+          "path": "/rps_country/SI",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна подтверждена, но особенности города как самостоятельной цели поездки не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высотное положение не раскрывают конкретных туристических особенностей города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q909592",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/filmLocations",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Описан городской парк, отсутствует конкретная связь этого объекта со съёмками фильмов в США."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "scope",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Принадлежность к тематике кинолокаций не подкреплена сведениями о съёмках непосредственно в парке."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q197889",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CN/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Императорский сад в центре Пекина представляет конкретный исторический тип достопримечательности Китая."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Характеристика императорского сада даёт конкретный историко-культурный признак для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q216894",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SA/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна, горный тип и высота подтверждены, но особая значимость горы как достопримечательности не раскрыта."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Известна высота горы, отсутствуют сведения о её отличительных природных или культурных особенностях."
+        },
+        {
+          "path": "/rps_country/SA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Принадлежность Саудовской Аравии подтверждена, но особенности горы как самостоятельной цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q27706",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/airports",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.openedYear", "facts.areaSquareKm"],
+          "reason": "Аэропорт расположен в Германии, указаны год открытия и площадь для профильного сравнения."
+        },
+        {
+          "path": "/rps_interest/airports",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear", "facts.areaSquareKm"],
+          "reason": "Тип аэропорта подтверждён, даты основания и открытия вместе с площадью характеризуют его историю и масштаб."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q5589777",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "kind", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Национальный монумент имеет указанного управляющего, но природоохранная специализация территории не установлена."
+        },
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Категория национального монумента не устанавливает принадлежность к природным резерватам или охраняемые природные ценности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8003058",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание подтверждает пляж штата в США, но его классификация в качестве парка штата требует уточнения."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Страна и расположение на заливе подтверждены, но отличительные характеристики пляжа не указаны."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Подтип парка штата сопоставляется с описанием пляжа штата без уточнения их классификационной связи."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription"],
+          "reason": "Известны тип пляжа и залив, отсутствуют конкретные характеристики побережья и отдыха."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q845868",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Российское озеро характеризуется значительным указанным масштабом водной поверхности как природная цель поездки."
+        },
+        {
+          "path": "/rps_country_interest/RU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь российского озера даёт конкретное основание для сравнения крупных природных достопримечательностей."
+        },
+        {
+          "path": "/rps_country_interest/RU/lakes",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип озера и российская принадлежность подтверждены, площадь позволяет проводить профильное сравнение."
+        },
+        {
+          "path": "/rps_interest/lakes",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Подтверждён тип озера, указаны площадь и высотное положение."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Площадь водной поверхности характеризует масштаб природного объекта как самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указанная площадь озера служит конкретной характеристикой крупной природной достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1332478",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/filmLocations",
+          "status": "scope",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Ландшафт расположен в Уэльсе и Англии, но конкретные места киносъёмок в его пределах не установлены."
+        },
+        {
+          "path": "/rps_interest/filmLocations",
+          "status": "scope",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Природоохранная характеристика долины не устанавливает связь конкретных участков территории с киносъёмками."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1329141",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.lengthMeters"],
+          "reason": "История основания моста через Сену и его протяжённость позволяют сравнивать исторические инженерные достопримечательности."
+        },
+        {
+          "path": "/rps_country/FR",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Каталог относит парижский мост к Франции, дата основания даёт конкретную историческую характеристику."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.lengthMeters"],
+          "reason": "Мост через Сену имеет указанную дату основания и измеримую протяжённость."
+        },
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.lengthMeters"],
+          "reason": "Географический контекст согласован, история основания и длина моста дают параметры сравнения французских достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q160236",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.architect"],
+          "reason": "Художественный музей характеризуется историей основания и указанными архитекторами."
+        },
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.architect"],
+          "reason": "Американская принадлежность художественного музея подтверждена, указаны исторические и архитектурные характеристики."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1789271",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Подтверждён тип зоопарка, отсутствуют конкретные сведения о животных, экспозициях или особенностях комплекса."
+        },
+        {
+          "path": "/rps_country_interest/NO/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Расположение зоопарка в Норвегии подтверждено, отличительные характеристики достопримечательности не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1886016",
+      "findings": [
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Австралийская принадлежность и площадь парка подтверждены, но сведения о его конкретных природных особенностях отсутствуют."
+        },
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Страна и тип национального парка подтверждены, указаны площадь, год основания и управляющая организация."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Площадь и история основания известны, но природные особенности парка как самостоятельной цели поездки не раскрыты."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear", "facts.managedBy"],
+          "reason": "Тип объекта подтверждён, площадь, дата основания и управляющая организация предоставляют конкретные параметры сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1963",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SD/cities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Город является столицей Судана, указанная площадь предоставляет параметр сравнения городских территорий."
+        },
+        {
+          "path": "/rps_country/SD",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Столичный статус и площадь известны, но конкретные особенности города для самостоятельной поездки не описаны."
+        },
+        {
+          "path": "/rps_country_interest/SD/capitals",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Столичный статус в Судане подтверждён, площадь даёт конкретный пространственный параметр сравнения."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Столичная функция и площадь характеризуют город, отсутствуют сведения о конкретных достопримечательностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q242587",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TD/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Город расположен в указанном регионе Чада, высота предоставляет конкретный географический параметр сравнения."
+        },
+        {
+          "path": "/rps_country/TD",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна, регион и высота известны, но туристические особенности города не описаны."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Городской тип подтверждён, указаны региональное положение и высота города."
+        }
+      ]
+    }
+  ]
+}

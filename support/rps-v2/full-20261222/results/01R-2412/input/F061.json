@@ -1,0 +1,312 @@
+{
+  "packet": "F061",
+  "places": [
+    {
+      "id": "wd:Q464257",
+      "name": "Omaha Beach",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "1944 one of the five sectors of the Allied invasion of German-occupied France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q464257",
+      "coordinates": [
+        49.3689,
+        -0.8686
+      ],
+      "paths": [
+        "/rps_interest/beaches",
+        "/rps_country_interest/FR/beaches"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4813175",
+      "name": "Athabasca Sand Dunes Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park in Saskatchewan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4813175",
+      "coordinates": [
+        59.0631,
+        -108.962
+      ],
+      "paths": [
+        "/rps_country/CA",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q4850331",
+      "name": "Bald Knob National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "wildlife refuge located in White County, Arkansas",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4850331",
+      "coordinates": [
+        35.2382,
+        -91.5733
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4918900",
+      "name": "Mentmore Towers",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "Batman Begins"
+      ],
+      "facts": {
+        "shortDescription": "country house in Mentmore, Buckinghamshire, England, UK",
+        "architecturalStyle": "Jacobethan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4918900",
+      "coordinates": [
+        51.8682,
+        -0.6906
+      ],
+      "paths": [
+        "/rps_country/GB",
+        "/rps_country_interest/GB/landmarks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q499499",
+      "name": "Namaqua National Park",
+      "countries": [
+        {
+          "code": "ZA",
+          "name": "South Africa"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q499499",
+      "coordinates": [
+        -30.0433,
+        17.5861
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5872855",
+      "name": "Hiwassee/Ocoee Scenic River State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Tennessee state park",
+        "managedBy": "United States Forest Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5872855",
+      "coordinates": [
+        35.2264,
+        -84.5028
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6078811",
+      "name": "Playa de La Malagueta",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Malaga, Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6078811",
+      "coordinates": [
+        36.7172,
+        -4.4098
+      ],
+      "paths": [
+        "/rps_country_interest/ES/landmarks",
+        "/rps_country/ES"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q643453",
+      "name": "National Museum of Sudan",
+      "countries": [
+        {
+          "code": "SD",
+          "name": "Sudan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Museum for the history of Sudan",
+        "openedYear": 1971
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q643453",
+      "coordinates": [
+        15.606,
+        32.508
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/SD",
+        "/rps_country_interest/SD/museums"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q644",
+      "name": "Sharm el-Sheikh",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in South Sinai, Egypt"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q644",
+      "coordinates": [
+        27.8519,
+        34.305
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/EG"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6477267",
+      "name": "Lake Owyhee State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Oregon, United States",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6477267",
+      "coordinates": [
+        43.6199,
+        -117.237
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

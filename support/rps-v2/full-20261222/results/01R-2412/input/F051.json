@@ -1,0 +1,308 @@
+{
+  "packet": "F051",
+  "places": [
+    {
+      "id": "wd:Q3846204",
+      "name": "Emir Abdelkader Mosque",
+      "countries": [
+        {
+          "code": "DZ",
+          "name": "Algeria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mosque",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mosque in Constantine, Algeria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3846204",
+      "coordinates": [
+        36.3471,
+        6.6033
+      ],
+      "paths": [
+        "/rps_interest/historicSites",
+        "/rps_country_interest/DZ/historicSites"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q4820243",
+      "name": "Audubon National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in North Dakota, United States",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4820243",
+      "coordinates": [
+        47.5906,
+        -101.173
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4821667",
+      "name": "Aukštadvaris Regional Park",
+      "countries": [
+        {
+          "code": "LT",
+          "name": "Lithuania"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "regional park in Lithuania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4821667",
+      "coordinates": [
+        54.57,
+        24.59
+      ],
+      "paths": [
+        "/rps_country_interest/LT/stateAndRegionalParks",
+        "/rps_country/LT"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4874721",
+      "name": "Bayou Cocodrie National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national Wildlife Refuge in Concordia Parish, Louisiana",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4874721",
+      "coordinates": [
+        31.5531,
+        -91.6208
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4929898",
+      "name": "Blue Spring State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Florida"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4929898",
+      "coordinates": [
+        28.9481,
+        -81.34
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q571536",
+      "name": "Tampa International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "airport in Tampa, Florida, United States",
+        "openedYear": 1928,
+        "namedAfter": "Tampa"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q571536",
+      "coordinates": [
+        27.9798,
+        -82.5348
+      ],
+      "paths": [
+        "/rps_country_interest/US/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6533865",
+      "name": "Lettuce Lake Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park just outside the city limits of Tampa, Florida"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6533865",
+      "coordinates": [
+        28.0753,
+        -82.3719
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q6886122",
+      "name": "Museum of Contemporary African Diasporan Arts",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in New York, New York",
+        "openedYear": 1999
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q6886122",
+      "coordinates": [
+        40.6853,
+        -73.9744
+      ],
+      "paths": [
+        "/rps_country_interest/US/museums"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q690894",
+      "name": "Málaga-Costa del Sol",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Costa del Sol, Malaga, Spain",
+        "openedYear": 1946,
+        "namedAfter": "Costa del Sol, Málaga",
+        "managedBy": "ENAIRE"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q690894",
+      "coordinates": [
+        36.675,
+        -4.4992
+      ],
+      "paths": [
+        "/rps_country_interest/ES/airports"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q74957",
+      "name": "Anshan",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "prefecture-level city in Liaoning, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q74957",
+      "coordinates": [
+        41.1066,
+        122.9895
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

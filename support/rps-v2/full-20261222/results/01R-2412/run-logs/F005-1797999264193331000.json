@@ -1,0 +1,604 @@
+{
+  "packet": "F005",
+  "places": [
+    {
+      "id": "wd:Q1971197",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.visitkortrijk.be/en/grote-markt",
+          "publisher": "Visit Kortrijk",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Башня на рыночной площади, сохранившаяся от средневековых торговых рядов, с механическими фигурами звонарей Manten и Kalle."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/document/5900#page=9",
+          "publisher": "UNESCO",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Башня Кортрейка зарегистрирована как компонент 943-011 транснационального объекта Всемирного наследия."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q1971197",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, страна, тип башни и координаты соответствуют карточке."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.visitbruges.be/nl/wat-te-doen/cultuur-en-erfgoed/belfort",
+          "publisher": "Visit Bruges",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Сопоставимая бельгийская башня в Брюгге доступна для подъёма по 366 ступеням."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/BE/unesco",
+          "status": "verified",
+          "fact": "Подлинный бельгийский компонент серии исторических башен ЮНЕСКО. Альтернатива в стране — башня Брюгге.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Компонент 943-011 демонстрирует связь средневековой городской башни с торговыми рядами.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "С площади видны историческая башня, позолоченная фигура Меркурия и механические звонари.",
+          "refs": ["S1"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Доступный для внешнего осмотра средневековый архитектурный памятник с характерными механическими фигурами.",
+          "refs": ["S1", "S2"],
+          "missing": "Возможность туристического подъёма внутрь башни."
+        },
+        {
+          "path": "/rps_country/BE",
+          "status": "verified",
+          "fact": "Историческая городская башня Кортрейка представляет бельгийское торговое наследие. Сопоставимый объект — башня Брюгге.",
+          "refs": ["S1", "S2", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/BE/landmarks",
+          "status": "verified",
+          "fact": "Осмотр башни и фигур звонарей на городской площади. В Брюгге сопоставимая башня дополнительно предлагает подъём.",
+          "refs": ["S1", "S4"],
+          "missing": "Условия входа в башню Кортрейка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q26837",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.indonesia.travel/my/en/travel-ideas/heritage/3-daya-tarik-pagoda-sapta-ratna-di-sorong-yang-perlu-kamu-tahu",
+          "publisher": "Indonesia Travel",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В Соронге расположена семиярусная пагода Sapta Ratna с видом на город, море и остров Doom."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.wikidata.org/wiki/Q26837",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID относится к городу Соронг в индонезийской провинции Юго-Западное Папуа. Координаты совпадают."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.indonesia.travel/id/id/destination/maluku-papua/papua/jayapura",
+          "publisher": "Indonesia Travel",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Джаяпура представляет другой региональный прибрежный город индонезийской части Новой Гвинеи."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/ID/regionalCities",
+          "status": "verified",
+          "fact": "Региональный портовый город с собственной достопримечательностью — пагодой Sapta Ratna и панорамой прибрежной застройки. Альтернатива — Джаяпура.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/ID",
+          "status": "verified",
+          "fact": "Посещение Соронга позволяет познакомиться с городской и религиозной культурой Юго-Западного Папуа. Сопоставимый город — Джаяпура.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "verified",
+          "fact": "Самостоятельный городской интерес создают китайская архитектура действующего буддийского комплекса и виды на портовый город.",
+          "refs": ["S1", "S2"],
+          "missing": "Условия доступа во внутренние помещения пагоды."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q661235",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.saolourencodosul.rs.gov.br/portal/turismo/0/9/783/camping-municipal-da-lagoa-dos-patos/",
+          "publisher": "Prefeitura de São Lourenço do Sul",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Муниципальный кемпинг непосредственно на берегу Lagoa dos Patos оборудован для пляжного отдыха и принимает посетителей за плату."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.gov.br/transportes/pt-br/assuntos/PIT/politica-e-planejamento/arquivos-pdz/pdz_rio_grande_2021_aprovado_portaria_minfra_1499_10_dezembro_2021.pdf#page=126",
+          "publisher": "Ministério dos Transportes, Brasil",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Лагуна связана судоходным путём с морским выходом у Риу-Гранди и береговыми населёнными пунктами."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q661235",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют водоёму в штате Риу-Гранди-ду-Сул."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/BR/lakes",
+          "status": "verified",
+          "fact": "Крупная прибрежная лагуна с морским сообщением и оборудованными местами отдыха непосредственно у воды. Сопоставимый водоём в Бразилии — Lagoa Mirim.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Независимая проверка сравнительных условий отдыха на Lagoa Mirim."
+        },
+        {
+          "path": "/rps_country_interest/BR/landmarks",
+          "status": "verified",
+          "fact": "Природный объект доступен для берегового отдыха в Сан-Лоренсу-ду-Сул. Географическая альтернатива — Lagoa Mirim.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Масштабный лагунный ландшафт с пляжами и протяжённой водной поверхностью, доступной с оборудованного берега.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q70114795",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/calles/INFORME%20CALLE%20PLATEROS.pdf#page=4",
+          "publisher": "Municipalidad del Cusco",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Calle Plateros находится в историческом ядре Куско, имеет собственную архитектурную ценность и историю, связанную с кварталом знати инков."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/273/",
+          "publisher": "UNESCO",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Всемирное наследие зарегистрировано как город Куско с исторической городской структурой."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q70114795",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, страна и координаты соответствуют улице в Куско."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/PE",
+          "status": "verified",
+          "fact": "Историческая улица для пешего осмотра городской архитектуры Куско. Сопоставимый городской объект — Plaza de Armas.",
+          "refs": ["S1", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/PE/unesco",
+          "status": "verified",
+          "fact": "Улица расположена внутри исторического ядра объекта ЮНЕСКО «Город Куско». Самостоятельной записи ЮНЕСКО у улицы нет. Альтернатива — исторический центр Лимы.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Отдельное подтверждение принадлежности именно улицы к объекту Qhapaq Ñan."
+        },
+        {
+          "path": "/rps_country_interest/PE/landmarks",
+          "status": "verified",
+          "fact": "Муниципалитет выделяет улицу за её исторические фасады и городской облик. Сопоставимый объект поблизости — Plaza de Armas.",
+          "refs": ["S1"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Короткий исторический городской маршрут с внешним осмотром архитектуры и знакомством с прежней планировкой города инков.",
+          "refs": ["S1", "S2"],
+          "missing": "Наличие доступной посетителям экспозиции археологических остатков непосредственно на улице."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q98769058",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://whc.unesco.org/en/list/1226/",
+          "publisher": "UNESCO",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Транснациональный археологический объект 2006 года. В Гамбии расположены комплексы Wassu и Kerbatch, оборудованные для приёма посетителей."
+        },
+        {
+          "ref": "S2",
+          "url": "https://visitthegambia.com/where-to-go/key-attractions/wassu-museum/",
+          "publisher": "Visit The Gambia",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Музей Wassu рядом с каменными кругами знакомит посетителей с археологическими находками."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q98769058",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует транснациональному объекту Гамбии и Сенегала. Координаты карточки относятся к компоненту Wassu."
+        },
+        {
+          "ref": "S4",
+          "url": "https://motc.gov.gm/n-a-select-committee-on-tourism-youth-sports-visits-projects-heritage-sites/",
+          "publisher": "Ministry of Tourism and Culture, The Gambia",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Власти Гамбии выделяют Wassu, Kerbatch и исторический остров James Island как отдельные объекты наследия страны."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/GM",
+          "status": "verified",
+          "fact": "На территории Гамбии доступны для знакомства подлинные мегалитические комплексы Wassu и Kerbatch. Другая историческая достопримечательность страны — Kunta Kinteh Island.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Актуальные часы работы и условия входа в Kerbatch."
+        },
+        {
+          "path": "/rps_country_interest/GM/historicSites",
+          "status": "verified",
+          "fact": "Каменные круги и связанные с ними погребальные сооружения свидетельствуют о древней погребальной культуре. В Wassu работает музей находок. Альтернативный археологический комплекс того же типа в стране — Kerbatch.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q125912",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q125912",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, координаты и тип озера соответствуют карточке. Озеро находится между ДР Конго и Руандой."
+        },
+        {
+          "ref": "S2",
+          "url": "https://visit.virunga.org/packages/tchegera-package/",
+          "publisher": "Virunga National Park",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Описана организованная поездка из Гомы на остров Tchegera с водными занятиями на озере."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/republique-democratique-du-congo/conseils-aux-voyageurs-securite",
+          "publisher": "France Diplomatie",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "По состоянию на 15 сентября 2026 года поездки в Гому, Букаву и окружающий регион настоятельно не рекомендуются из-за вооружённого конфликта."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.gov.uk/foreign-travel-advice/democratic-republic-of-the-congo",
+          "publisher": "Foreign, Commonwealth and Development Office",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В декабре 2026 года сохраняется предупреждение против поездок в Северное и Южное Киву, включая Гому и Букаву."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/republique-democratique-du-congo/conseils-aux-voyageurs-informations-utiles",
+          "publisher": "France Diplomatie",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В сентябре 2026 года сообщалось о пассажирском судоходстве между Гомой и Букаву."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/CD",
+          "status": "uncertain",
+          "fact": "Конголезская сторона озера имеет собственные береговые города и островной маршрут Tchegera. Вооружённый конфликт препятствует подтверждению обычного туристического посещения. Географическая альтернатива в ДР Конго — озеро Танганьика.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": "Текущее проведение туристических поездок на Tchegera и доступность конкретных участков конголезского берега."
+        },
+        {
+          "path": "/rps_country_interest/CD/landmarks",
+          "status": "uncertain",
+          "fact": "Причина посещения — пейзажи рифтового озера и водные маршруты у конголезского берега. Имеются сведения о пассажирском сообщении, но сохраняются серьёзные ограничения безопасности. Сопоставимый природный объект — озеро Танганьика.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": "Подтверждение действующего туристического маршрута или доступной береговой площадки в ДР Конго."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q295272",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://ojs.akademperiodyka.org.ua/index.php/Zoodiversity/article/download/629/276/#page=16",
+          "publisher": "Zoodiversity",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Исследование 2024 года идентифицирует Namak, Masileh и Aran-Bidgol как названия одного сезонного гиперсолёного озера восточнее Кума."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.discover-iran.com/en/provinces/qom/salt-lake",
+          "publisher": "Discover Iran",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Большую часть года поверхность озера сухая и соляная. После дождей и испарения образуются многоугольные солевые структуры."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q295272",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, страна, тип солёного озера и координаты соответствуют карточке."
+        },
+        {
+          "ref": "S4",
+          "url": "https://visitiran.ir/attraction/maharloo-lake",
+          "publisher": "Visit Iran",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Maharloo — другой сезонный солёный водоём Ирана, расположенный в провинции Фарс."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "uncertain",
+          "fact": "Соляная поверхность Namak Lake создаёт необычный пустынный ландшафт с многоугольными кристаллическими образованиями после испарения воды.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Подтверждённая туристическая точка осмотра, маршрут подъезда и календарные сроки наблюдения солевых структур."
+        },
+        {
+          "path": "/rps_country/IR",
+          "status": "uncertain",
+          "fact": "Сезонное солёное озеро восточнее Кума у пустыни Маранджаб. Сопоставимый объект в Иране — Maharloo.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Действующие условия посещения Namak Lake со стороны Маранджаба."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "uncertain",
+          "fact": "Природный интерес представляют обширные солевые поля и узоры, возникающие при высыхании поверхности.",
+          "refs": ["S1", "S2"],
+          "missing": "Доступная обзорная точка и точный сезон формирования видимых солевых узоров."
+        },
+        {
+          "path": "/rps_interest/lakes",
+          "status": "verified",
+          "fact": "Подтверждённый сезонный гиперсолёный водоём, большую часть года представляющий солончак. Самостоятельный интерес для изучения солёных озёр и процессов испарения.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Актуальная сезонная площадь воды и условия непосредственного доступа к берегу."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q629902",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://whc.unesco.org/en/list/1213",
+          "publisher": "UNESCO",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Объект Всемирного наследия 2006 года объединяет природные резерваты и горные территории Сычуани, важные для сохранения больших панд. Опорные координаты совпадают."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.wenchuan.gov.cn/wcxrmzf/jrwc/202610/aa4c1e35e3834cd3a2b5ee70572b1e39.shtml",
+          "publisher": "人民政府汶川县",
+          "checked_at": "2026-12-22",
+          "valid_for": "2026-10",
+          "license": "internal_only",
+          "support": "В октябре 2026 года база Shenshuping в Волуне принимала посетителей для наблюдения содержащихся в неволе панд и посещения музея."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.abazhou.gov.cn/abazhou/c109755/202604/4d36cc5c916042e992ba70034e766a32.shtml",
+          "publisher": "阿坝藏族羌族自治州人民政府",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В апреле 2026 года опубликованы параметры регулируемой туристической вместимости долин Shuangqiao, Changping и Haizi в районе горы Siguniang."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.wikidata.org/wiki/Q629902",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, страна, тип и координаты относятся к комплексу природных резерватов."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Посещение конкретных туристических зон комплекса позволяет познакомиться с горными местообитаниями панд у Siguniang и наблюдать содержащихся в неволе панд на базе Shenshuping в Волуне. Доступ регулируется по отдельным площадкам.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Доступ исследователей в охраняемые зоны и маршруты наблюдения диких панд."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q66155311",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://whc.unesco.org/document/155693#page=48",
+          "publisher": "UNESCO, dossier des États parties",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Буркинийский национальный парк W расположен на востоке страны и содержит саванны, приречные леса и разнообразную дикую фауну."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/749/maps/",
+          "publisher": "UNESCO",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Координаты карточки совпадают с опорной точкой буркинийской части комплекса W-Arly-Pendjari."
+        },
+        {
+          "ref": "S3",
+          "url": "https://oxygenemag.info/2026/02/24/sulaiman-kagone-d-g-de-faso-tourisme-notre-pays-cest-notre-tresor/",
+          "publisher": "Oxygène Mag",
+          "checked_at": "2026-12-22",
+          "valid_for": "2026-02-24",
+          "license": "internal_only",
+          "support": "Руководитель Faso Tourisme в феврале 2026 года сообщил о присутствии вооружённых групп непосредственно в районе парка W."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/burkina-faso/conseils-aux-voyageurs-securite",
+          "publisher": "France Diplomatie",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В 2026 году туристические поездки в Буркина-Фасо настоятельно не рекомендуются из-за ситуации с безопасностью."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "uncertain",
+          "fact": "Буркинийский национальный парк W имеет самостоятельный природный интерес благодаря саванным экосистемам и дикой фауне. В 2026 году доступ осложнён присутствием вооружённых групп. Координаты относятся к буркинийской части более крупного комплекса.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Прямая проверка ID Q66155311, положения точки внутри границ именно парка W и подтверждение действующих туристических маршрутов в его буркинийской части."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11402500",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://jomon-japan.jp/en/visit/summary-of-each-archaeological-site",
+          "publisher": "World Heritage Jomon Prehistoric Sites in Northern Japan",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В Sannai Maruyama доступны археологическая площадка, реконструированные жилища и музей. В Komakino можно осматривать подлинное каменное сооружение."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1632/",
+          "publisher": "UNESCO",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Серийный объект из 17 археологических компонентов северной Японии внесён в список Всемирного наследия в 2021 году."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q11402500",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, страна и опорные координаты соответствуют всему серийному археологическому объекту."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "verified",
+          "fact": "Археологические площадки позволяют изучать оседлую культуру Дзёмон. В Sannai Maruyama доступны реконструкции жилищ и музейные находки, в Komakino — подлинные каменные круги.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Серийный объект ЮНЕСКО, представляющий поселения, погребальные и ритуальные сооружения культуры Дзёмон. Посещение организуется отдельно по компонентам, включая Sannai Maruyama и Komakino.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Актуальные часы работы и сезонные ограничения отдельных компонентов."
+        }
+      ]
+    }
+  ]
+}

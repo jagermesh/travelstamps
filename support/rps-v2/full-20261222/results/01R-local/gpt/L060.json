@@ -1,0 +1,261 @@
+{
+  "packet": "L060",
+  "places": [
+    {
+      "id": "wd:Q321224",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип аэропорта подтверждён, но год открытия не раскрывает его особенности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3363750",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Канадский региональный парк описан как лесной массив; отсутствуют сведения о его масштабе и природных особенностях."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3364018",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Страна и площадь парка указаны; отсутствуют отличительные природные характеристики для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип парка и принадлежность США согласованы; площадь позволяет сравнивать масштаб парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3410394",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад относится к природным достопримечательностям США; высота даёт конкретное основание для сравнения."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип природной достопримечательности согласован с интересом; высота характеризует масштаб водопада."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3457459",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.namedAfter", "facts.highestPoint"],
+          "reason": "Необходимо сравнивать сам природный заповедник; связь с Эверестом создаёт риск переноса характеристик горы на охраняемую территорию."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3549",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Известны возраст и площадь города; отсутствуют конкретные культурные, исторические или природные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q35493",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Городской тип согласован с описанием; положение крупнейшего города Казахстана и площадь дают основание для сравнения городских целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3561",
+      "findings": [
+        {
+          "path": "/rps_interest/capitals",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Столичная функция подтверждена описанием; год основания и площадь позволяют сравнивать возраст и масштаб столиц."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q35778579",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Тип национального леса и страна согласованы; отсутствуют сведения о природных особенностях, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q363166",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание указывает на город окружного уровня; использование его площади для характеристики непосредственно городской цели поездки создаёт риск подмены территориального охвата."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37272",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание канадского парка совместимо с региональной категорией каталога; площадь даёт конкретную характеристику для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37683",
+      "findings": [
+        {
+          "path": "/rps_country_interest/LS/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Водопад в Лесото соответствует категории природных достопримечательностей; указана его высота."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Тип природной достопримечательности согласован; высота водопада является конкретной сравнительной характеристикой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q37801",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание города согласуется с категорией каталога; площадь позволяет сравнивать масштаб городских территорий."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3861073",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Гора соответствует категории природных достопримечательностей; абсолютная высота даёт конкретную характеристику для сравнения."
+        },
+        {
+          "path": "/rps_interest/mountains",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип горы подтверждён описанием; абсолютная высота непосредственно относится к сравнению гор."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q3895744",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание охраняемой территории совместимо с региональным парком; площадь характеризует масштаб территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q390474",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Природный парк согласуется с описанием охраняемой территории Испании; площадь позволяет сравнивать масштаб парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q391626",
+      "findings": [
+        {
+          "path": "/rps_country_interest/LT/regionalCities",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Тип города и страна согласованы; абсолютная высота не раскрывает его масштаб, региональное значение или культурные особенности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q44016",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Канадский городской контекст согласован с категорией каталога; собственные площадь и год основания позволяют сравнивать город."
+        },
+        {
+          "path": "/rps_country/CA",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Указаны положение в агломерации, возраст и площадь города; отсутствуют его отличительные характеристики как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q443909",
+      "findings": [
+        {
+          "path": "/rps_country_interest/GB/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Крупный тематический парк в Англии соответствует категории достопримечательностей Великобритании; указаны профиль и год открытия."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Описание крупного тематического парка даёт конкретный развлекательный профиль достопримечательности; год открытия дополняет сравнение."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q4734199",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип парка штата и страна согласованы; год создания указан, но отсутствуют характеристики территории и природных особенностей."
+        }
+      ]
+    }
+  ]
+}

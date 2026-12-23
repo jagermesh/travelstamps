@@ -84,8 +84,9 @@ struct PlaceRatingsTests {
         let ps = [place("a", "Alpha", g(5)), place("b", "Bravo", g(5)), place("c", "Charlie", g(7)), place("d", "Delta", nil), place("e", "Echo", nil)]
         let expected = RatingOrder.ordered(ps, context: RatingContext()).map(\.id)
         #expect(expected == ["c", "a", "b", "d", "e"])
+        var rng = SeededGenerator(seed: 20261222)
         for _ in 0..<20 {
-            #expect(RatingOrder.ordered(ps.shuffled(), context: RatingContext()).map(\.id) == expected)
+            #expect(RatingOrder.ordered(ps.shuffled(using: &rng), context: RatingContext()).map(\.id) == expected)
         }
     }
 
@@ -188,3 +189,16 @@ private func place(_ id: String, _ name: String, countries: [String] = ["US"], r
 }
 private func place(_ id: String, _ name: String, _ r: PlaceRatings?) -> Place { place(id, name, rps: r) }
 private func g(_ v: Double?) -> PlaceRatings? { v.map { PlaceRatings(global: $0) } }
+
+/// SplitMix64: a reproducible generator, so a shuffle failure can be replayed.
+private struct SeededGenerator: RandomNumberGenerator {
+    var state: UInt64
+    init(seed: UInt64) { state = seed }
+    mutating func next() -> UInt64 {
+        state &+= 0x9E3779B97F4A7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
+        z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+        return z ^ (z >> 31)
+    }
+}

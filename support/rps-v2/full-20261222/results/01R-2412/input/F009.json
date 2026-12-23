@@ -1,0 +1,334 @@
+{
+  "packet": "F009",
+  "places": [
+    {
+      "id": "wd:Q64590253",
+      "name": "Dutch Water Defence Lines",
+      "countries": [
+        {
+          "code": "NL",
+          "name": "Kingdom of the Netherlands"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage site in the Netherlands",
+        "unescoYear": 1996
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q64590253",
+      "coordinates": [
+        52.0586,
+        5.1683
+      ],
+      "paths": [
+        "/rps_country/NL",
+        "/rps_country_interest/NL/unesco",
+        "/rps_country_interest/NL/historicSites",
+        "/rps_interest/unesco",
+        "/rps_interest/historicSites"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q753162",
+      "name": "Sacri Monti of Piedmont and Lombardy",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "UNESCO World Heritage Site",
+        "unescoYear": 2003
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q753162",
+      "coordinates": [
+        45.9746,
+        9.1696
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "group",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q8032604",
+      "name": "Wooden Tserkvas of the Carpathian Region in Poland and Ukraine",
+      "countries": [
+        {
+          "code": "PL",
+          "name": "Poland"
+        },
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "World Heritage Site in Poland and Ukraine",
+        "unescoYear": 2013
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q8032604",
+      "coordinates": [
+        49.5339,
+        21.0322
+      ],
+      "paths": [
+        "/rps_country/UA",
+        "/rps_country_interest/UA/historicSites",
+        "/rps_interest/historicSites"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q864109",
+      "name": "Morondava",
+      "countries": [
+        {
+          "code": "MG",
+          "name": "Madagascar"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "commune in Madagascar"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q864109",
+      "coordinates": [
+        -20.2847,
+        44.3175
+      ],
+      "paths": [
+        "/rps_country/MG",
+        "/rps_country_interest/MG/regionalCities"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q1034760",
+      "name": "Capo Vaticano",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "frazione of Italy"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1034760",
+      "coordinates": [
+        38.6219,
+        15.8322
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q2336343",
+      "name": "St. Leonard's Church, Zoutleeuw",
+      "countries": [
+        {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "church in Zoutleeuw, Belgium"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2336343",
+      "coordinates": [
+        50.8333,
+        5.103
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country/BE"
+      ],
+      "checks": [
+        "group",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q3279767",
+      "name": "Cultural Centre of Firminy-Vert",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "building in France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3279767",
+      "coordinates": [
+        45.3833,
+        4.2892
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q33800328",
+      "name": "Khomani Cultural Landscape",
+      "countries": [
+        {
+          "code": "ZA",
+          "name": "South Africa"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cultural_landscape",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "UNESCO World Heritage Site in South Africa",
+        "unescoYear": 2017
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q33800328",
+      "coordinates": [
+        -25.6876,
+        20.3746
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q4587786",
+      "name": "St. Augustine's Church",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "church in Macau"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4587786",
+      "coordinates": [
+        22.1922,
+        113.5383
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/CN"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q4921711",
+      "name": "Black Rock Desert Wilderness",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Protected area in Nevada, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4921711",
+      "coordinates": [
+        41.2168,
+        -118.756
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "geography"
+      ]
+    }
+  ]
+}

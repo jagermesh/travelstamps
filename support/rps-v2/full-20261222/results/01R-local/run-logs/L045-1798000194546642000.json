@@ -1,0 +1,327 @@
+{
+  "packet": "L045",
+  "places": [
+    {
+      "id": "wd:Q843997",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тематический парк включён в достопримечательности каталога; год открытия позволяет сравнивать историю объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q864109",
+      "findings": [
+        {
+          "path": "/rps_country/MG",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны страна и площадь коммуны, но отсутствуют конкретные характеристики самостоятельной цели поездки."
+        },
+        {
+          "path": "/rps_country_interest/MG/regionalCities",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Карточка классифицирована как город, описание относится к коммуне; необходимо уточнить границы сравниваемого населённого пункта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q864675",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Статус столицы департамента даёт конкретное основание для сравнения региональных городов по административной роли."
+        },
+        {
+          "path": "/rps_country_interest/CO/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Город указан как столица колумбийского департамента Гуавьяре, что соответствует стране и региональному интересу."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q8731",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует аэропорт через обслуживание городской агломерации; возникает риск подмены самостоятельной цели поездки транспортной функцией."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Обслуживание агломерации характеризует транспортную функцию аэропорта; самостоятельная привлекательность объекта требует отдельного основания."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q937131",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны тип и площадь парка, отсутствуют конкретные природные особенности, характеризующие самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country_interest/FI/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Национальный парк расположен в Финляндии, указанная площадь позволяет сравнивать масштаб парков страны."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка указан непосредственно, площадь служит конкретной сравнительной характеристикой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q941342",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PE/lakes",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Озеро находится в Перу, площадь и высота над уровнем моря дают основания для сравнения озёр страны."
+        },
+        {
+          "path": "/rps_country_interest/PE/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Озеро включено в достопримечательности Перу; его площадь и высотное положение характеризуют природный объект."
+        },
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Озеро площадью 260 квадратных километров на высоте 4080 метров имеет конкретные природные характеристики для сравнения самостоятельных целей поездки."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Площадь и высотное положение озера дают конкретные характеристики природной достопримечательности."
+        },
+        {
+          "path": "/rps_country/PE",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Принадлежность Перу указана явно; масштаб и высотное положение озера позволяют сравнивать его как самостоятельную природную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q943873",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.heightMeters", "facts.architecturalStyle"],
+          "reason": "Историческая датировка, высота и архитектурный стиль башни дают конкретные основания для сравнения самостоятельных архитектурных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q957736",
+      "findings": [
+        {
+          "path": "/rps_country/IT",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Охраняемая территория находится в Италии, но её природные особенности, значимые для самостоятельной поездки, не описаны."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Известны охранный статус и площадь территории; отсутствуют характеристики её конкретных природных объектов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q96012243",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Название охватывает космологическую ось и исторические достопримечательности, тогда как подтип обозначает исторический город; требуется уточнение границ объекта наследия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q980794",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.architect", "facts.openedYear"],
+          "reason": "Для станции метро известны архитектор и год открытия, но отсутствует описание архитектурных особенностей, характеризующих самостоятельную цель поездки."
+        },
+        {
+          "path": "/rps_country_interest/RU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.architect", "facts.openedYear"],
+          "reason": "Станция включена в достопримечательности; авторство и датировка позволяют сравнивать её архитектурно-исторический контекст."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q99172",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Международный аэропорт характеризуется транспортной функцией; существует риск подмены самостоятельной цели поездки пунктом транспортного сообщения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q6475009",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription"],
+          "reason": "Указаны тип парка и расположение в Техасе; отсутствуют конкретные природные характеристики для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q29641897",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "scope",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.namedAfter"],
+          "reason": "Описание национального монумента и имена увековеченных людей указывают на мемориальный контекст; природоохранный интерес требует отдельного обоснования."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1010998",
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription"],
+          "reason": "Поселение расположено на острове Скай; островное положение характеризует его региональный контекст."
+        },
+        {
+          "path": "/rps_country_interest/GB/regionalCities",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription"],
+          "reason": "Страна соответствует карточке, а расположение поселения на острове Скай в Шотландии конкретизирует региональный контекст."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1020649",
+      "findings": [
+        {
+          "path": "/rps_country/AF",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Расположение в афганской провинции и высота поселения указаны; отсутствуют конкретные культурные или природные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1034760",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание относится к административной части населённого пункта; существует риск подмены конкретной достопримечательности территорией поселения."
+        },
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Принадлежность Италии согласована, но описание административной единицы требует уточнения конкретного объекта достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1064813",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Австралийский зоопарк включён в достопримечательности каталога; год основания позволяет сравнивать исторический контекст объектов."
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип зоопарка и год основания дают конкретное основание для исторического сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11026",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Расположение, год основания и площадь характеризуют город, однако конкретные особенности самостоятельной цели поездки отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q112582824",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Подтип национального парка согласуется с описанием охраняемой территории; площадь даёт конкретную характеристику масштаба."
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Расположение в Австралии и площадь охраняемой территории указаны; конкретные природные особенности самостоятельной цели поездки не описаны."
+        },
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Австралийская охраняемая территория классифицирована как национальный парк; площадь позволяет сравнивать масштаб объектов этой категории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1130019",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Известны тип некрополя и год основания; конкретные мемориальные или исторические особенности самостоятельной цели поездки отсутствуют."
+        },
+        {
+          "path": "/rps_country/RU",
+          "status": "insufficient",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Страна и датировка некрополя указаны; отсутствуют сведения о его конкретных мемориальных объектах или историческом значении."
+        }
+      ]
+    }
+  ]
+}

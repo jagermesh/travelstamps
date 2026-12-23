@@ -1,0 +1,249 @@
+{
+  "packet": "L066",
+  "places": [
+    {
+      "id": "wd:Q1954632",
+      "findings": [
+        {
+          "path": "/rps_country_interest/DE/museums",
+          "status": "consistent",
+          "fields": ["name", "subtype", "countries", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Музейный тип и страна согласованы, название указывает на тематику исламского искусства, год открытия характеризует историю учреждения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1968881",
+      "findings": [
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка подтверждается описанием, указанная площадь позволяет сравнивать масштаб территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q198106",
+      "findings": [
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Год основания церкви и неоклассический архитектурный стиль дают конкретные основания для исторического сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q19813",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "consistent",
+          "fields": ["groups", "facts.shortDescription", "facts.inceptionYear", "facts.architecturalStyle"],
+          "reason": "Загородная усадьба характеризуется годом основания и двумя указанными архитектурными стилями."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2047548",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Авторство и сочетание маньеризма с архитектурой Возрождения дают основание рассматривать здание как самостоятельную архитектурную цель поездки."
+        },
+        {
+          "path": "/rps_country/IT",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Расположение в Италии согласовано, архитектурное авторство и стили дают основание для сравнения самостоятельных целей поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q204853",
+      "findings": [
+        {
+          "path": "/rps_country_interest/JP/airports",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters", "facts.managedBy"],
+          "reason": "Тип и страна согласованы, отсутствуют конкретные характеристики терминалов, инфраструктуры или авиационной деятельности для сравнения аэропортов."
+        },
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Транспортная функция аэропорта создаёт риск подмены самостоятельной цели поездки обслуживающей её инфраструктурой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2052068",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Указаны категория территории и площадь, отсутствуют конкретные природные особенности, характеризующие самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q206277",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание аэропорта через обслуживание города создаёт риск подмены самостоятельной цели поездки транспортной инфраструктурой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q20714648",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "scope",
+          "fields": ["name", "countries", "groups", "facts.shortDescription"],
+          "reason": "Страна согласована, однако группа природных резерватов создаёт риск подмены военно-мемориальной тематики объекта природной."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q211043",
+      "findings": [
+        {
+          "path": "/rps_country_interest/RU/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.architect"],
+          "reason": "Страна и принадлежность к достопримечательностям согласованы, художественный профиль музея и указанное архитектурное авторство дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q211262",
+      "findings": [
+        {
+          "path": "/rps_country_interest/PT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.architect"],
+          "reason": "Расположение в Португалии согласовано, художественный профиль музея и сведения об архитекторах характеризуют достопримечательность."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q214215",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.elevationMeters"],
+          "reason": "Административное значение, год основания и высота города указаны, отсутствуют конкретные культурные или природные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q22463303",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Канадская привязка и категория провинциального парка согласованы между полями карточки, площадь характеризует масштаб территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q22552703",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Категория провинциального парка согласована, площадь служит конкретной сравнительной характеристикой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q22948398",
+      "findings": [
+        {
+          "path": "/rps_interest/museums",
+          "status": "scope",
+          "fields": ["groups", "subtype", "facts.shortDescription"],
+          "reason": "Описание объекта как выставочного пространства оставляет риск подмены музейной специфики характеристиками выставочной площадки."
+        },
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Отсутствуют конкретные сведения о содержании выставок или архитектурных особенностях, характеризующих самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q23430",
+      "findings": [
+        {
+          "path": "/rps_interest/capitals",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm"],
+          "reason": "Столичный статус согласован, положение крупнейшего города страны, год основания и площадь дают конкретные основания для сравнения."
+        },
+        {
+          "path": "/rps_country_interest/MN/capitals",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Принадлежность к Монголии и столичный статус согласованы, площадь и положение крупнейшего города страны характеризуют его масштаб."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2360976",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Описание и размеры острова даны, отсутствуют сведения о конкретных природных особенностях, характеризующих самостоятельную цель поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2388030",
+      "findings": [
+        {
+          "path": "/rps_interest/museums",
+          "status": "consistent",
+          "fields": ["name", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Военно-историческая тематика музея, указанная специализация и год открытия дают конкретные основания для музейного сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2471",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Столичный статус, площадь и высота города указаны, отсутствуют конкретные культурные или природные особенности самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2474542",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["facts.shortDescription"],
+          "reason": "Описание крупной крепости квадратной формы содержит конкретную архитектурную характеристику для сравнения самостоятельных целей поездки."
+        }
+      ]
+    }
+  ]
+}

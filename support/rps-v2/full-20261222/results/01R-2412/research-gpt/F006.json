@@ -1,0 +1,514 @@
+{
+  "packet": "F006",
+  "places": [
+    {
+      "id": "wd:Q15477047",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://whc.unesco.org/en/list/1108/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Серийный объект Всемирного наследия Израиля, включённый в список в 2005 году. Остатки городов бронзового и железного веков."
+        },
+        {
+          "ref": "S2",
+          "url": "https://en.parks.org.il/reserve-park/tel-megiddo-armageddon-national-park",
+          "publisher": "Israel Nature and Parks Authority",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Платное посещение Мегиддо, музей и экскурсии по предварительной записи."
+        },
+        {
+          "ref": "S3",
+          "url": "https://en.parks.org.il/reserve-park/tel-hazor-national-park/",
+          "publisher": "Israel Nature and Parks Authority",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Самостоятельный национальный парк Хацор с платным входом и бронированием."
+        },
+        {
+          "ref": "S4",
+          "url": "https://en.parks.org.il//reserve-park/tel-beer-sheva-national-park/",
+          "publisher": "Israel Nature and Parks Authority",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Самостоятельное посещение Тель-Беэр-Шевы по входному билету."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.wikidata.org/wiki/Q15477047",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, страна, археологический тип и координаты карточки совпадают с записью."
+        },
+        {
+          "ref": "S6",
+          "url": "https://whc.unesco.org/en/list/1108/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Три территориально раздельных компонента. Официальная координата Мегиддо отличается от координаты карточки."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "verified",
+          "fact": "Три археологических памятника позволяют изучить древнее градостроительство Леванта, укрепления, храмы и системы водоснабжения.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/IL",
+          "status": "verified",
+          "fact": "Посещение древних городов библейского периода возможно в трёх отдельных национальных парках Израиля. Сопоставимая местная альтернатива по археологической тематике — Тель-Лахиш.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Отдельная проверка актуального посещения Тель-Лахиша."
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Причина визита — сохранившиеся материальные свидетельства древних цивилизаций Леванта. Серия требует отдельных поездок к каждому теллю.",
+          "refs": ["S1", "S2", "S3", "S4", "S6"],
+          "missing": "Точное назначение координаты карточки, находящейся примерно в 1,4 км от официальной координаты компонента Мегиддо."
+        },
+        {
+          "path": "/rps_country_interest/IL/historicSites",
+          "status": "verified",
+          "fact": "В Мегиддо интерес представляют храмовые остатки, в Хацоре — дворец и укрепления, в Тель-Беэр-Шеве — планировка города железного века. Каждый объект имеет собственный режим входа.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1902867",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.couventdelatourette.fr/le-couvent/reserver-votre-visite.html",
+          "publisher": "Couvent Sainte-Marie de La Tourette",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Экскурсии по интерьеру действующего доминиканского монастыря требуют предварительного онлайн-бронирования. Наружная территория доступна самостоятельно с 8 до 19 часов."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1321/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Монастырь во Франции является компонентом серийного объекта архитектурного наследия Ле Корбюзье. Координаты совпадают с карточкой."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q1902867",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID относится к монастырю Сент-Мари-де-ла-Туретт в департаменте Рона. Координаты соответствуют карточке."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/FR",
+          "status": "verified",
+          "fact": "Действующий монастырь позволяет познакомиться с архитектурой Ле Корбюзье непосредственно в её религиозной среде. Наружный осмотр свободный, интерьер доступен с гидом по записи. Кельи и крыши исключены из экскурсии. Статус ЮНЕСКО относится к конкретному компоненту серии. Архитектурная альтернатива во Франции — вилла Савой.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Отдельная проверка режима посещения виллы Савой."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q204249",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q204249",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, страна, городской тип и координаты соответствуют Мито, административному центру префектуры Ибараки."
+        },
+        {
+          "ref": "S2",
+          "url": "https://visitmito.jp/en/highlight/park/kairakuen/",
+          "publisher": "Visit MITO",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Исторический сад Кайракуэн, сливовые деревья, связь с исторической школой Кодокан, круглогодичный доступ по сезонному расписанию."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/JP",
+          "status": "verified",
+          "fact": "Мито — региональный административный город с наследием княжества Токугава. Главная конкретная причина посещения — сад Кайракуэн и связанная с ним историческая школа Кодокан. Сопоставимые города с историческими садами — Канадзава и Окаяма.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Сад Кайракуэн позволяет увидеть исторический японский ландшафтный ансамбль и цветение приблизительно трёх тысяч сливовых деревьев. Основной сезон цветения приходится на февраль и март. Главный сад имеет платный вход.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q332721",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://bdpn.gov.pl/czlowiek-i-biosfera-mab",
+          "publisher": "Bieszczadzki Park Narodowy",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Трёхсторонний биосферный резерват Польши, Словакии и Украины с 1998 года. Польская часть включает лесные и горные охраняемые территории."
+        },
+        {
+          "ref": "S2",
+          "url": "https://bdpn.gov.pl/w-okresie-letnim",
+          "publisher": "Bieszczadzki Park Narodowy",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Пешеходные маршруты по Тарнице, полонинам и другим участкам польской части резервата."
+        },
+        {
+          "ref": "S3",
+          "url": "https://uzhanskyi-park.in.ua/pro-nas/istoriia-ta-kultura/",
+          "publisher": "Ужанський національний природний парк",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Ужанский парк входит в трансграничный резерват и охраняет в том числе старовозрастные буковые леса."
+        },
+        {
+          "ref": "S4",
+          "url": "https://uzhanskyi-park.in.ua/service/ekskursii-ekoturystychnymy-marshrutamy/",
+          "publisher": "Ужанський національний природний парк",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Самостоятельные платные маршруты, экскурсии по записи и отдельные приграничные маршруты с разрешением пограничной службы и сопровождением."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.wikidata.org/wiki/Q332721",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, три страны, координаты 49,0 и 22,5 и тип трансграничного биосферного резервата соответствуют карточке."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/PL",
+          "status": "verified",
+          "fact": "В польской части доступны горные походы по Бещадскому национальному парку, включая полонины и Тарницу. Сопоставимая горная альтернатива в Польше — Татранский национальный парк.",
+          "refs": ["S1", "S2", "S5"],
+          "missing": "Отдельная проверка альтернативы и текущего состояния зимних троп."
+        },
+        {
+          "path": "/rps_country_interest/UA/natureReserves",
+          "status": "verified",
+          "fact": "Украинская часть интересна охраняемыми карпатскими лесами. Ужанский парк предлагает самостоятельные экологические маршруты. Для отдельных приграничных участков предусмотрены специальное разрешение и сопровождение. Научные исследования относятся к отдельному виду деятельности.",
+          "refs": ["S3", "S4", "S5"],
+          "missing": "Актуальные ограничения конкретного маршрута и независимое подтверждение действующего приграничного режима."
+        },
+        {
+          "path": "/rps_country/UA",
+          "status": "verified",
+          "fact": "Визит возможен через Ужанский национальный природный парк в Закарпатье. Посетитель может выбрать природную тропу или экскурсию по предварительной записи. Сопоставимая природоохранная альтернатива — Карпатский биосферный заповедник.",
+          "refs": ["S3", "S4"],
+          "missing": "Текущая доступность выбранной тропы, независимое подтверждение пограничных ограничений и посещение альтернативы."
+        },
+        {
+          "path": "/rps_country_interest/PL/natureReserves",
+          "status": "verified",
+          "fact": "Польская часть представляет интерес благодаря естественным лесам и горным ландшафтам выше границы леса. Посещение организовано по размеченным тропам Бещадского национального парка.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q495276",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://royal.khs.go.kr/ENG/contents/E106010000.do",
+          "publisher": "Royal Palaces and Tombs Center",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Сорок королевских гробниц в Южной Корее получили статус Всемирного наследия в 2009 году. Сохраняются погребальная архитектура, конфуцианская традиция и ежегодные поминальные церемонии."
+        },
+        {
+          "ref": "S2",
+          "url": "https://royal.khs.go.kr/ENG/contents/E702000000.do?schGroupCode=rtm&schGroupCodeNm=Royal+Tombs",
+          "publisher": "Royal Palaces and Tombs Center",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Официальная система информации о посещении отдельных королевских гробниц."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.wikidata.org/wiki/Q495276",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, страна, серийный характер и статус ЮНЕСКО подтверждаются. Координата записи составляет приблизительно 37,1931 и 128,4500."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Серия из сорока гробниц представляет многовековую погребальную традицию корейской монархии, связь архитектуры с природным ландшафтом и сохраняющиеся обряды почитания предков. Посещение организуется отдельно для конкретных комплексов.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Координата карточки отличается от текущей записи Wikidata примерно на 500 метров. Требуется уточнить конкретный компонент и доступ к его погребальной зоне."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q64518271",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://whc.unesco.org/en/list/1660",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Серия пяти датских кольцевых крепостей эпохи викингов, связанная с укреплением власти Харальда Синезубого."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1660/maps/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Координаты карточки соответствуют компоненту Треллеборг, одному из пяти памятников серии."
+        },
+        {
+          "ref": "S3",
+          "url": "https://trelleborgvikingeborg.dk/en/page/openinghours",
+          "publisher": "Trelleborg Viking Fortress",
+          "checked_at": "2026-12-22",
+          "valid_for": "2026-11 — 2027-10",
+          "license": "internal_only",
+          "support": "Зимнее закрытие с ноября по март. Возобновление музейного сезона в апреле 2027 года."
+        },
+        {
+          "ref": "S4",
+          "url": "https://trelleborgvikingeborg.dk/en/practical-information?force=desktop",
+          "publisher": "Trelleborg Viking Fortress",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Посещение территории крепости и музея, запрет взбираться на сооружения."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.wikidata.org/wiki/Q64518271",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует серии датских укреплений, имеющей несколько отдельных координат."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/DK/historicSites",
+          "status": "verified",
+          "fact": "Подлинные археологические остатки кольцевых крепостей свидетельствуют о военном строительстве и централизации Дании в X веке. В Треллеборге можно осмотреть сохранившийся земляной контур крепости. Музей закрывается на зимний период.",
+          "refs": ["S1", "S2", "S3", "S4", "S5"],
+          "missing": "Зимний доступ непосредственно к земляным валам вне музейного расписания."
+        },
+        {
+          "path": "/rps_country/DK",
+          "status": "verified",
+          "fact": "Причина отдельной поездки — знакомство с датской системой укреплений эпохи викингов. Треллеборг относится к пяти самостоятельным компонентам наследия ЮНЕСКО 2023 года. Сопоставимая историческая альтернатива в Дании — памятники Еллинга.",
+          "refs": ["S1", "S2", "S3", "S5"],
+          "missing": "Режимы посещения остальных четырёх компонентов и отдельная проверка альтернативы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q748028",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q748028",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты относятся к аргентинскому городу Пуэрто-Мадрин в провинции Чубут."
+        },
+        {
+          "ref": "S2",
+          "url": "https://madryn.travel/ballenas-landing/",
+          "publisher": "Secretaría de Turismo de Puerto Madryn",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Городская береговая полоса между пирсом Луис-Пьедра-Буэна и памятником теуэльче. Основные специализированные места наблюдения за китами расположены за пределами города."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/AR/landmarks",
+          "status": "identity_conflict",
+          "fact": "Карточка обозначает целый прибрежный город, которому присвоен тип пляжа. В самом городе доступны набережная, пляжи и памятник теуэльче. Наблюдение китов в Эль-Дорадильо с мая по октябрь и морские экскурсии из Пуэрто-Пирамидес относятся к отдельным местам. Сопоставимый аргентинский прибрежный город — Мар-дель-Плата.",
+          "refs": ["S1", "S2"],
+          "missing": "Конкретный объект, обосновывающий группу landmarks и тип beach. Отдельная проверка альтернативы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q876280",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://turismorocha.gub.uy/atractivos/lagunas/laguna-merin",
+          "publisher": "Dirección de Turismo de Rocha",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Уругвайское побережье пресноводной лагуны Мерин имеет мелководные песчаные берега. Возможны летний пляжный отдых, наблюдение птиц, рыбалка и парусный спорт."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.wikidata.org/wiki/Q876280",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID, название, координаты, тип озера и расположение на границе Бразилии и Уругвая соответствуют карточке."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/UY/lakes",
+          "status": "verified",
+          "fact": "На уругвайской стороне пресноводное озеро представляет интерес для отдыха у воды и наблюдения птиц в прибрежных водно-болотных угодьях. Пляжный сезон приходится на местное лето, декабрь–февраль. Сопоставимая природная альтернатива — лагуна Роча.",
+          "refs": ["S1", "S2"],
+          "missing": "Конкретный общедоступный подъезд к берегу, условия купания на выбранном участке и отдельная проверка альтернативы."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q185672",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://gov.gs/whaling-stations/",
+          "publisher": "Government of South Georgia & the South Sandwich Islands",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Бывшая китобойная станция с сохранившимся промышленным оборудованием, музеем, церковью и могилой Эрнеста Шеклтона."
+        },
+        {
+          "ref": "S2",
+          "url": "https://gov.gs/visitor-permit-fee-update/",
+          "publisher": "Government of South Georgia & the South Sandwich Islands",
+          "checked_at": "2026-12-22",
+          "valid_for": "с 2026-07-01",
+          "license": "internal_only",
+          "support": "Посетителям требуется предварительное разрешение на въезд с установленным сроком действия."
+        },
+        {
+          "ref": "S3",
+          "url": "https://eches.cancilleria.gob.ar/es/content/antecedentes-hist%C3%B3ricos",
+          "publisher": "Ministerio de Relaciones Exteriores de Argentina",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Аргентина оспаривает суверенитет Великобритании над Южной Георгией и Южными Сандвичевыми островами."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.wikidata.org/wiki/Q185672",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют Грютвикену. Территориальная принадлежность оспаривается."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "identity_conflict",
+          "fact": "Грютвикен является бывшим промышленным поселением китобоев. Основная причина посещения — история китобойного промысла, музей и мемориал Шеклтона. Посещение территории регулирует администрация Южной Георгии, суверенитет которой оспаривает Аргентина. Вход требует предварительного разрешения.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": "Основание для отнесения бывшей китобойной станции к региональным городам. Актуальные условия высадки, доступа в отдельные здания и независимое подтверждение режима посещения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2357731",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wzo.org.il/sub/herzl_center/home/en",
+          "publisher": "World Zionist Organization",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Музей у входа на гору Герцля посвящён биографии Теодора Герцля, его деятельности и истории сионизма. Используется аудиовизуальная экспозиция."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.herzl.org.il/index.php?cs=3104&dir=site&op=item&page=content",
+          "publisher": "Herzl Museum",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Адрес музея на бульваре Герцля в Иерусалиме. Посещение длится около часа и организуется по предварительной записи."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country/IL",
+          "status": "uncertain",
+          "fact": "Музей на горе Герцля представляет историю политического сионизма через биографию Теодора Герцля. Посещение интерьера организовано по записи. Сопоставимая историческая альтернатива — Центр наследия Менахема Бегина.",
+          "refs": ["S1", "S2"],
+          "missing": "Независимая проверка ID, точных координат, положения относительно территориальных границ и посещения альтернативы."
+        },
+        {
+          "path": "/rps_country_interest/IL/museums",
+          "status": "verified",
+          "fact": "Музейный интерес подтверждён тематической аудиовизуальной экспозицией о жизни Герцля и становлении сионизма. Посещение самого музея занимает около часа. Экскурсии по горе Герцля предлагаются отдельно.",
+          "refs": ["S1", "S2"],
+          "missing": "Страница Wikidata для независимой сверки ID и координат недоступна."
+        }
+      ]
+    }
+  ]
+}

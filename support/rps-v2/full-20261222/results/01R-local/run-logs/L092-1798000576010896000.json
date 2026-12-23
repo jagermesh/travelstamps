@@ -1,0 +1,231 @@
+{
+  "packet": "L092",
+  "places": [
+    {
+      "id": "wd:Q106636",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription", "facts.unescoYear"],
+          "reason": "Описание относится к городу, а подтип обозначает объект наследия. Границы конкретной достопримечательности не определены."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q108094935",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/historicSites",
+          "status": "consistent",
+          "fields": ["name", "countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Исторический курортный город указан как объект наследия во Франции с определённой площадью территории."
+        },
+        {
+          "path": "/rps_country_interest/FR/unesco",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.unescoYear", "facts.areaSquareKm"],
+          "reason": "Принадлежность к наследию во Франции согласована с категорией, годом включения и площадью объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q108096731",
+      "findings": [
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "consistent",
+          "fields": ["name", "subtype", "facts.shortDescription"],
+          "reason": "Археологический подтип согласован с объектом наследия, посвящённым поселению и искусственной мумификации культуры Чинчорро."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1086670",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Описание характеризует французскую коммуну, тогда как подтип обозначает горнолыжный курорт. Характеристики непосредственно курорта отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q11234584",
+      "findings": [
+        {
+          "path": "/rps_country_interest/SI/museums",
+          "status": "consistent",
+          "fields": ["name", "countries", "subtype", "facts.shortDescription", "facts.openedYear", "facts.architect"],
+          "reason": "Художественный профиль учреждения в Словении согласован с музейным интересом, указаны год открытия и архитектор."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1136204",
+      "findings": [
+        {
+          "path": "/rps_country/BR",
+          "status": "scope",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Подтип обозначает город, описание характеризует муниципалитет Бразилии. Не уточнено, соответствует ли указанная площадь территории города."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1140475",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.lengthMeters"],
+          "reason": "Известны конструкция и длина пограничного моста, но недостаточно сведений о его привлекательности как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1146881",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CL/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Назначение объекта как резиденции президента Чили и год основания дают конкретный историко-политический контекст сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1165584",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Указаны транспортное назначение аэропорта и год открытия. Отсутствуют характеристики, обосновывающие самостоятельный интерес к объекту."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q121087198",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.managedBy", "facts.inceptionYear"],
+          "reason": "Тип, страна, управляющая организация и год создания известны. Конкретные особенности мемориального объекта как самостоятельной цели поездки не описаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q12132925",
+      "findings": [
+        {
+          "path": "/rps_country/UA",
+          "status": "consistent",
+          "fields": ["name", "countries", "facts.shortDescription", "facts.inceptionYear", "facts.openedYear"],
+          "reason": "Музей в Украине имеет конкретную заявленную тематику народного искусства Гуцульщины и Покутья, указаны даты основания и открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1277588",
+      "findings": [
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Описание подтверждает провинциальный парк, конкретная площадь позволяет сопоставлять масштаб региональных парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1327341",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.highestPoint"],
+          "reason": "Севернейший национальный парк Канады имеет указанную площадь и высшую точку, позволяющие сравнивать природные территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1333875",
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Тип национального парка и расположение в Австралии согласованы, известна площадь для сравнения масштаба парков."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q134620",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.inceptionYear", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Общие географические и исторические параметры города не раскрывают конкретных особенностей, значимых для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q134721311",
+      "findings": [
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Описание охватывает серию из трёх мемориальных объектов, тогда как подтип обозначает монумент. Характеристики отдельных компонентов не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1360424",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.openedYear"],
+          "reason": "Ботанический сад согласован с категорией достопримечательностей, указаны страна, конкретная площадь и год открытия."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1367137",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["facts.shortDescription", "facts.areaSquareKm", "facts.inceptionYear"],
+          "reason": "Указаны тип, площадь и год создания парка. Отсутствуют конкретные природные особенности, значимые для самостоятельной поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1368242",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип и страна согласованы, но отсутствуют конкретные сведения о животных, экспозициях или особенностях территории зоопарка."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q139318",
+      "findings": [
+        {
+          "path": "/rps_country/RU",
+          "status": "consistent",
+          "fields": ["countries", "facts.shortDescription", "facts.inceptionYear", "facts.architect", "facts.architecturalStyle"],
+          "reason": "Вокзальное здание имеет конкретные архитектурные и исторические характеристики для сравнения целей поездки в России."
+        }
+      ]
+    }
+  ]
+}

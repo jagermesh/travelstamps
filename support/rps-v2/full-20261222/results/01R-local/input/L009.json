@@ -1,0 +1,526 @@
+{
+  "packet": "L009",
+  "places": [
+    {
+      "id": "wd:Q250733",
+      "name": "Wa",
+      "countries": [
+        "GH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        10.0667,
+        -2.5
+      ],
+      "facts": {
+        "shortDescription": "Upper West regional capital city",
+        "elevationMeters": 305.0
+      },
+      "paths": [
+        "/rps_country_interest/GH/regionalCities",
+        "/rps_country/GH",
+        "/rps_interest/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q2731411",
+      "name": "Staro Nagoričane",
+      "countries": [
+        "MK"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        42.2,
+        21.83
+      ],
+      "facts": {
+        "shortDescription": "village and seat of Staro Nagoričane Municipality, Macedonia",
+        "elevationMeters": 427.0
+      },
+      "paths": [
+        "/rps_country/MK",
+        "/rps_country_interest/MK/regionalCities",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q28375893",
+      "name": "Thridrangaviti Lighthouse",
+      "countries": [
+        "IS"
+      ],
+      "groups": [
+        "landmarks",
+        "lighthouses"
+      ],
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "coordinates": [
+        63.4888,
+        -20.5132
+      ],
+      "facts": {
+        "shortDescription": "lighthouse in Iceland",
+        "heightMeters": 4.0,
+        "architect": "Axel Sveinsson"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/IS"
+      ]
+    },
+    {
+      "id": "wd:Q3045228",
+      "name": "Coatepeque Caldera",
+      "countries": [
+        "SV"
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "coordinates": [
+        13.87,
+        -89.55
+      ],
+      "facts": {
+        "shortDescription": "lake in El Salvador",
+        "areaSquareKm": 39.0,
+        "elevationMeters": 746.0
+      },
+      "paths": [
+        "/rps_country_interest/SV/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q3364115",
+      "name": "Mount Washington State Park",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        44.2694,
+        -71.3017
+      ],
+      "facts": {
+        "shortDescription": "State park in Coös County, New Hampshire"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q3384238",
+      "name": "Roques de Anaga",
+      "countries": [
+        "ES"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        28.598,
+        -16.159
+      ],
+      "facts": {
+        "shortDescription": "protected area in Spain",
+        "inceptionYear": 1987,
+        "areaSquareKm": 0.09809
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/ES",
+        "/rps_country_interest/ES/stateAndRegionalParks",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q5584089",
+      "name": "Goose Lake State Recreation Area",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "coordinates": [
+        41.9943,
+        -120.323
+      ],
+      "facts": {
+        "shortDescription": "state recreation area in Oregon, USA",
+        "inceptionYear": 1966,
+        "managedBy": "Oregon Parks and Recreation Department",
+        "namedAfter": "Goose Lake"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q860559",
+      "name": "Aeropuerto Internacional Benito Juárez",
+      "countries": [
+        "MX"
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "coordinates": [
+        19.4361,
+        -99.0719
+      ],
+      "facts": {
+        "shortDescription": "commercial airport that serves Mexico City, capital of Mexico",
+        "inceptionYear": 1928,
+        "elevationMeters": 2229.9,
+        "openedYear": 1952,
+        "managedBy": "Aeropuertos y Servicios Auxiliares",
+        "namedAfter": "Mexico City"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/MX"
+      ]
+    },
+    {
+      "id": "wd:Q1379640",
+      "name": "Hranice Abyss",
+      "countries": [
+        "CZ"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "coordinates": [
+        49.532,
+        17.7508
+      ],
+      "facts": {
+        "shortDescription": "abyss in the Czech Republic"
+      },
+      "paths": [
+        "/rps_country/CZ",
+        "/rps",
+        "/rps_country_interest/CZ/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1467",
+      "name": "Cebu City",
+      "countries": [
+        "PH"
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "coordinates": [
+        10.293,
+        123.902
+      ],
+      "facts": {
+        "shortDescription": "city of the Philippines and capital of the province of Cebu",
+        "inceptionYear": 1565,
+        "areaSquareKm": 315.0,
+        "elevationMeters": 135.0
+      },
+      "paths": [
+        "/rps_country_interest/PH/regionalCities",
+        "/rps_country/PH",
+        "/rps"
+      ]
+    },
+    {
+      "id": "wd:Q1807521",
+      "name": "Royal Botanic Garden Edinburgh",
+      "countries": [
+        "GB"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "coordinates": [
+        55.9651,
+        -3.2085
+      ],
+      "facts": {
+        "shortDescription": "Botanical garden in Edinburgh, Scotland, UK",
+        "inceptionYear": 1670,
+        "areaSquareKm": 0.32
+      },
+      "paths": [
+        "/rps_country_interest/GB/landmarks",
+        "/rps_interest/landmarks",
+        "/rps",
+        "/rps_country/GB"
+      ]
+    },
+    {
+      "id": "wd:Q187893",
+      "name": "San Pedro de Atacama",
+      "countries": [
+        "CL"
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "coordinates": [
+        -22.9108,
+        -68.2001
+      ],
+      "facts": {
+        "shortDescription": "town in Chile",
+        "areaSquareKm": 2.31,
+        "elevationMeters": 2407.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/CL",
+        "/rps_country_interest/CL/landmarks",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q1965730",
+      "name": "Nevado de Toluca National Park",
+      "countries": [
+        "MX"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "coordinates": [
+        19.1056,
+        -99.7565
+      ],
+      "facts": {
+        "shortDescription": "national Park in Mexico",
+        "inceptionYear": 1936,
+        "areaSquareKm": 535.9,
+        "namedAfter": "Nevado de Toluca"
+      },
+      "paths": [
+        "/rps",
+        "/rps_interest/natureReserves",
+        "/rps_country/MX"
+      ]
+    },
+    {
+      "id": "wd:Q3423290",
+      "name": "Crocodile Lake National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        25.2711,
+        -80.3208
+      ],
+      "facts": {
+        "shortDescription": "United States National Wildlife Refuge in Florida",
+        "inceptionYear": 1980,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_country/US",
+        "/rps",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q37799",
+      "name": "Churchill Falls",
+      "countries": [
+        "CA"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        53.5947,
+        -64.3083
+      ],
+      "facts": {
+        "shortDescription": "waterfall on the Churchill River in Newfoundland and Labrador, Canada",
+        "heightMeters": 75.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/CA/waterfalls",
+        "/rps_interest/waterfalls",
+        "/rps_country/CA"
+      ]
+    },
+    {
+      "id": "wd:Q4199195",
+      "name": "Ile-Alatau National Park",
+      "countries": [
+        "KZ"
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "coordinates": [
+        43.0667,
+        77.1667
+      ],
+      "facts": {
+        "shortDescription": "protected area in Kazakhstan",
+        "inceptionYear": 1996,
+        "areaSquareKm": 1864.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/KZ"
+      ]
+    },
+    {
+      "id": "wd:Q4856487",
+      "name": "Banks Lake National Wildlife Refuge",
+      "countries": [
+        "US"
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "coordinates": [
+        31.0197,
+        -83.1275
+      ],
+      "facts": {
+        "shortDescription": "wildlife refuge in Georgia, USA",
+        "inceptionYear": 1985,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps",
+        "/rps_interest/natureReserves"
+      ]
+    },
+    {
+      "id": "wd:Q487912",
+      "name": "Ripon Falls",
+      "countries": [
+        "UG"
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "coordinates": [
+        0.4339,
+        33.1935
+      ],
+      "facts": {
+        "shortDescription": "former waterfall at Lake Victoria in Uganda"
+      },
+      "paths": [
+        "/rps_country/UG",
+        "/rps_country_interest/UG/landmarks",
+        "/rps",
+        "/rps_interest/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q573852",
+      "name": "Uluburun shipwreck",
+      "countries": [
+        "TR"
+      ],
+      "groups": [
+        "diveSites",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "dive_site",
+      "coordinates": [
+        36.1286,
+        29.6858
+      ],
+      "facts": {
+        "shortDescription": "late Bronze Age shipwreck"
+      },
+      "paths": [
+        "/rps_country/TR",
+        "/rps",
+        "/rps_country_interest/TR/landmarks"
+      ]
+    },
+    {
+      "id": "wd:Q5922265",
+      "name": "Isla Cuale",
+      "countries": [
+        "MX"
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "coordinates": [
+        20.6058,
+        -105.2347
+      ],
+      "facts": {
+        "shortDescription": "human settlement in Mexico"
+      },
+      "paths": [
+        "/rps_country/MX",
+        "/rps"
+      ]
+    }
+  ]
+}

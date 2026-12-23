@@ -1,0 +1,301 @@
+{
+  "packet": "F098",
+  "places": [
+    {
+      "id": "wd:Q144786",
+      "name": "Zakopane",
+      "countries": [
+        {
+          "code": "PL",
+          "name": "Poland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city and urban gmina of Lesser Poland Voivodeship, Poland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q144786",
+      "coordinates": [
+        49.2994,
+        19.9519
+      ],
+      "paths": [
+        "/rps_interest/skiResorts",
+        "/rps_country_interest/PL/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q1471930",
+      "name": "Serpentine",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Hyde Park, London, United Kingdom"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1471930",
+      "coordinates": [
+        51.5053,
+        -0.1694
+      ],
+      "paths": [
+        "/rps_country_interest/GB/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q153592",
+      "name": "King Abdulaziz International Airport",
+      "countries": [
+        {
+          "code": "SA",
+          "name": "Saudi Arabia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "groups": [
+        "airports"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "international airport serving Jeddah, Saudi Arabia",
+        "openedYear": 1981,
+        "namedAfter": "Ibn Saud, Jeddah"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q153592",
+      "coordinates": [
+        21.6617,
+        39.173
+      ],
+      "paths": [
+        "/rps_country_interest/SA/airports",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q155921",
+      "name": "Bletchley Park",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "WWII code-breaking site and British country house, and museum, United Kingdom"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q155921",
+      "coordinates": [
+        51.9981,
+        -0.7411
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q15965866",
+      "name": "Little Limestone Lake Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "provincial_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park in Manitoba"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q15965866",
+      "coordinates": [
+        53.7667,
+        -99.3336
+      ],
+      "paths": [
+        "/rps_country/CA",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1643261",
+      "name": "Slītere National Park",
+      "countries": [
+        {
+          "code": "LV",
+          "name": "Latvia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Latvia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1643261",
+      "coordinates": [
+        57.6242,
+        22.2944
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1754233",
+      "name": "Monterey Bay Aquarium",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "nonprofit public aquarium in Monterey, California"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1754233",
+      "coordinates": [
+        36.6183,
+        -121.9015
+      ],
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q176872",
+      "name": "Barmah National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Victoria, Australia",
+        "managedBy": "Parks Victoria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q176872",
+      "coordinates": [
+        -35.8667,
+        145.1181
+      ],
+      "paths": [
+        "/rps_country_interest/AU/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1786400",
+      "name": "The Breakers",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Gilded Age Vanberbilt mansion in Newport, Rhode Island"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1786400",
+      "coordinates": [
+        41.4697,
+        -71.2986
+      ],
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q1800",
+      "name": "Kochi",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Kerala, India"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1800",
+      "coordinates": [
+        9.9667,
+        76.2833
+      ],
+      "paths": [
+        "/rps_interest/regionalCities",
+        "/rps"
+      ],
+      "checks": []
+    }
+  ]
+}

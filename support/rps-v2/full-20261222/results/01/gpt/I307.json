@@ -1,0 +1,590 @@
+[
+  {
+    "id": "wd:Q15299",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"CH": {"score": 5.7, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 4.8, "confidence": 2},
+      "mountains": {"score": 5.4, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "CH": {
+        "landmarks": {"score": 5.6, "confidence": 2},
+        "mountains": {"score": 5.3, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q3364412",
+    "rps": {"score": 7.3, "confidence": 3},
+    "rps_country": {"MX": {"score": 8, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 7, "confidence": 2}},
+    "rps_country_interest": {
+      "MX": {"nationalParks": {"score": 8, "confidence": 2}}
+    }
+  },
+  {
+    "id": "wd:Q2740497",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"PW": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {
+      "PW": {"regionalCities": {"score": null, "confidence": 0}}
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the village's distinctive cultural attractions and usual visitor experience."}
+    ]
+  },
+  {
+    "id": "wd:Q14942956",
+    "rps": {"score": 8.6, "confidence": 3},
+    "rps_country": {"BR": {"score": 9, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 8.4, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "BR": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 9, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "Exact filming site, scene significance and recognisability are insufficiently established."},
+      {"path": "/rps_country_interest/BR/filmLocations", "kind": "evidence", "note": "The film association lacks sufficient scene-specific and visitor experience evidence."}
+    ]
+  },
+  {
+    "id": "wd:Q867102",
+    "rps": {"score": 5.2, "confidence": 2},
+    "rps_country": {"LY": {"score": 6.7, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.9, "confidence": 2}},
+    "rps_country_interest": {
+      "LY": {"regionalCities": {"score": 7.1, "confidence": 2}}
+    },
+    "issues": [
+      {"path": "", "kind": "access", "note": "Visitor arrangements for Gharyan's traditional underground dwellings are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q4076051",
+    "rps": {"score": 6.7, "confidence": 2},
+    "rps_country": {"UA": {"score": 7.9, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {
+      "UA": {"landmarks": {"score": 8, "confidence": 2}}
+    },
+    "issues": [
+      {"path": "", "kind": "geography", "note": "The submerged settlement and surviving cave monastery are associated with Khmelnytskyi Oblast; the Vinnytsia attribution needs clarification."}
+    ]
+  },
+  {
+    "id": "wd:Q25579",
+    "rps": {"score": 6.1, "confidence": 3},
+    "rps_country": {"SE": {"score": 7, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 6.9, "confidence": 3}},
+    "rps_country_interest": {
+      "SE": {"regionalCities": {"score": 7.7, "confidence": 3}}
+    }
+  },
+  {
+    "id": "wd:Q5711198",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"IR": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {
+      "IR": {"nationalParks": {"score": null, "confidence": 0}}
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the park's distinctive habitats, permitted trails and viable wildlife observation opportunities."}
+    ]
+  },
+  {
+    "id": "wd:Q35178",
+    "rps": {"score": 6.5, "confidence": 3},
+    "rps_country": {"KW": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {"capitals": {"score": 6.9, "confidence": 3}},
+    "rps_country_interest": {
+      "KW": {"capitals": {"score": 8.8, "confidence": 3}}
+    }
+  },
+  {
+    "id": "wd:Q1815235",
+    "rps": {"score": 6.3, "confidence": 3},
+    "rps_country": {"ES": {"score": 7.1, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 5.5, "confidence": 2},
+      "museums": {"score": 8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "ES": {
+        "landmarks": {"score": 6.1, "confidence": 2},
+        "museums": {"score": 8.5, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q604550",
+    "rps": {"score": 5.3, "confidence": 3},
+    "rps_country": {"FR": {"score": 5.9, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 5.9, "confidence": 3}},
+    "rps_country_interest": {
+      "FR": {"landmarks": {"score": 6.3, "confidence": 3}}
+    }
+  },
+  {
+    "id": "wd:Q1392962",
+    "rps": {"score": 6.9, "confidence": 2},
+    "rps_country": {"KW": {"score": 8.5, "confidence": 3}},
+    "rps_interest": {"historicSites": {"score": 7.5, "confidence": 2}},
+    "rps_country_interest": {
+      "KW": {"historicSites": {"score": 9, "confidence": 2}}
+    },
+    "issues": [
+      {"path": "", "kind": "access", "note": "Island transport and access to individual archaeological remains and abandoned buildings require confirmation."}
+    ]
+  },
+  {
+    "id": "wd:Q5471761",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"US": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {
+      "US": {"natureReserves": {"score": 7.2, "confidence": 2}}
+    }
+  },
+  {
+    "id": "wd:Q11400402",
+    "rps": {"score": 6, "confidence": 2},
+    "rps_country": {"JP": {"score": 6.5, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 6.6, "confidence": 2}},
+    "rps_country_interest": {
+      "JP": {"natureReserves": {"score": 7.3, "confidence": 2}}
+    }
+  },
+  {
+    "id": "wd:Q273462",
+    "rps": {"score": 2.6, "confidence": 2},
+    "rps_country": {"RU": {"score": 3.2, "confidence": 2}},
+    "rps_interest": {"airports": {"score": 5, "confidence": 2}},
+    "rps_country_interest": {
+      "RU": {"airports": {"score": 6.3, "confidence": 2}}
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The airport's aviation history is established, but dedicated public observation and historical interpretation opportunities are unclear."}
+    ]
+  },
+  {
+    "id": "wd:Q4850260",
+    "rps": {"score": 5.2, "confidence": 2},
+    "rps_country": {"US": {"score": 5.8, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {
+      "US": {"natureReserves": {"score": 7.3, "confidence": 2}}
+    }
+  },
+  {
+    "id": "wd:Q933000",
+    "rps": {"score": 6.2, "confidence": 3},
+    "rps_country": {"GB": {"score": 6.8, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.1, "confidence": 3}},
+    "rps_country_interest": {
+      "GB": {"landmarks": {"score": 7.5, "confidence": 3}}
+    }
+  },
+  {
+    "id": "wd:Q314907",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"PH": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {
+      "PH": {"regionalCities": {"score": null, "confidence": 0}}
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The administrative role is known, but distinctive town experiences and cultural attractions are insufficiently established."}
+    ]
+  },
+  {
+    "id": "wd:Q6087152",
+    "rps": {"score": 3.5, "confidence": 2},
+    "rps_country": {"US": {"score": 4.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}},
+    "rps_country_interest": {
+      "US": {"stateAndRegionalParks": {"score": 5.2, "confidence": 2}}
+    },
+    "issues": [
+      {"path": "", "kind": "group", "note": "The wolf den is an individual historic attraction within Mashamoquet Brook State Park."}
+    ]
+  },
+  {
+    "id": "wd:Q1165427",
+    "rps": {"score": 4.4, "confidence": 1},
+    "rps_country": {"AU": {"score": 4.8, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 5.4, "confidence": 1}},
+    "rps_country_interest": {
+      "AU": {"nationalParks": {"score": 5.1, "confidence": 1}}
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Knowledge of the gorge and seasonal waterfall is partial; trail conditions and reliability of the visitor experience are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q271911",
+    "rps": {"score": 2.9, "confidence": 2},
+    "rps_country": {"IN": {"score": 3.7, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 3.1, "confidence": 2}},
+    "rps_country_interest": {
+      "IN": {"regionalCities": {"score": 3.8, "confidence": 2}}
+    },
+    "issues": [
+      {"path": "", "kind": "group", "note": "Dispur is an administrative locality within Guwahati; attractions elsewhere in Guwahati fall outside the specific entity."}
+    ]
+  },
+  {
+    "id": "wd:Q324394",
+    "rps": {"score": 8.7, "confidence": 3},
+    "rps_country": {"IN": {"score": 9, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 9.2, "confidence": 3},
+      "unesco": {"score": 8.7, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "IN": {
+        "historicSites": {"score": 9.3, "confidence": 3},
+        "unesco": {"score": 9, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/unesco", "kind": "evidence", "note": "The supplied 2026 inscription year is accepted provisionally; precise inscribed boundaries and criteria are unavailable."},
+      {"path": "/rps_country_interest/IN/unesco", "kind": "evidence", "note": "The assessment focuses on the Buddhist archaeological ensemble; the newly inscribed property's precise scope is uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q16363487",
+    "rps": {"score": 9.1, "confidence": 3},
+    "rps_country": {"UA": {"score": 9.7, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 9.4, "confidence": 3},
+      "unesco": {"score": 9.3, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "UA": {
+        "historicSites": {"score": 9.7, "confidence": 3},
+        "unesco": {"score": 9.8, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q5289355",
+    "rps": {"score": 7.1, "confidence": 3},
+    "rps_country": {"US": {"score": 7.5, "confidence": 3}},
+    "rps_interest": {"natureReserves": {"score": 7.7, "confidence": 3}},
+    "rps_country_interest": {
+      "US": {"natureReserves": {"score": 8, "confidence": 3}}
+    }
+  },
+  {
+    "id": "wd:Q6797548",
+    "rps": {"score": 3.3, "confidence": 1},
+    "rps_country": {"US": {"score": 3.8, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.5, "confidence": 1}},
+    "rps_country_interest": {
+      "US": {"stateAndRegionalParks": {"score": 4.6, "confidence": 1}}
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Partial knowledge of riverside recreation and the Falls Creek area; the full trail network and river access are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q139756894",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {
+      "AU": {"nationalParks": {"score": null, "confidence": 0}}
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient site-specific information on landscapes, habitats, public visitor facilities and permitted routes."}
+    ]
+  },
+  {
+    "id": "wd:Q11908072",
+    "rps": {"score": 6.2, "confidence": 3},
+    "rps_country": {"HR": {"score": 7.1, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 6.2, "confidence": 3}},
+    "rps_country_interest": {
+      "HR": {"landmarks": {"score": 7, "confidence": 3}}
+    }
+  },
+  {
+    "id": "wd:Q184998",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"HU": {"score": 6, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.9, "confidence": 2}},
+    "rps_country_interest": {
+      "HU": {"regionalCities": {"score": 6.8, "confidence": 2}}
+    }
+  },
+  {
+    "id": "wd:Q5371105",
+    "rps": {"score": 4, "confidence": 2},
+    "rps_country": {"US": {"score": 4.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.4, "confidence": 2}},
+    "rps_country_interest": {
+      "US": {"stateAndRegionalParks": {"score": 5.9, "confidence": 2}}
+    }
+  },
+  {
+    "id": "wd:Q213962",
+    "rps": {"score": 5.7, "confidence": 3},
+    "rps_country": {"DK": {"score": 6.8, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.6, "confidence": 3}},
+    "rps_country_interest": {
+      "DK": {"landmarks": {"score": 8.2, "confidence": 3}}
+    }
+  },
+  {
+    "id": "wd:Q28966828",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {
+      "CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The reserve's protected features, lawful access and characteristic visitor experiences are unknown."}
+    ]
+  },
+  {
+    "id": "wd:Q2059058",
+    "rps": {"score": 6.5, "confidence": 2},
+    "rps_country": {"BT": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 7.2, "confidence": 2}},
+    "rps_country_interest": {
+      "BT": {"regionalCities": {"score": 8.1, "confidence": 2}}
+    }
+  },
+  {
+    "id": "wd:Q1476014",
+    "rps": {"score": 7.9, "confidence": 3},
+    "rps_country": {"US": {"score": 8.1, "confidence": 3}},
+    "rps_interest": {"natureReserves": {"score": 8.4, "confidence": 3}},
+    "rps_country_interest": {
+      "US": {"natureReserves": {"score": 8.6, "confidence": 3}}
+    }
+  },
+  {
+    "id": "wd:Q515229",
+    "rps": {"score": 3.8, "confidence": 2},
+    "rps_country": {"PW": {"score": 5.6, "confidence": 2}},
+    "rps_interest": {"capitals": {"score": 5.6, "confidence": 2}},
+    "rps_country_interest": {
+      "PW": {"capitals": {"score": 6.9, "confidence": 2}}
+    },
+    "issues": [
+      {"path": "", "kind": "access", "note": "The civic complex has a distinctive exterior; public interior access and institutional interpretation opportunities remain uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q11787222",
+    "rps": {"score": 6.1, "confidence": 2},
+    "rps_country": {"PL": {"score": 7, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.6, "confidence": 2},
+      "museums": {"score": 7.1, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "PL": {
+        "landmarks": {"score": 6.4, "confidence": 2},
+        "museums": {"score": 7.9, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q30325064",
+    "rps": {"score": 7.8, "confidence": 2},
+    "rps_country": {"DE": {"score": 8.5, "confidence": 2}},
+    "rps_interest": {
+      "historicSites": {"score": 8.5, "confidence": 2},
+      "unesco": {"score": null, "confidence": 0}
+    },
+    "rps_country_interest": {
+      "DE": {
+        "historicSites": {"score": 8.9, "confidence": 2},
+        "unesco": {"score": null, "confidence": 0}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/unesco", "kind": "identity", "note": "The named cultural landscape corresponds to a broader nomination; the inscribed World Heritage property is Naumburg Cathedral."},
+      {"path": "/rps_country_interest/DE/unesco", "kind": "identity", "note": "The broader Saale and Unstrut landscape and the inscribed cathedral have materially different property boundaries."}
+    ]
+  },
+  {
+    "id": "wd:Q38225",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {"TH": {"score": 8.8, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.2, "confidence": 3},
+      "waterfalls": {"score": 8.9, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "TH": {
+        "landmarks": {"score": 8.8, "confidence": 3},
+        "waterfalls": {"score": 9.5, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "access", "note": "Protected-area access and approaches to the waterfall are subject to seasonal conditions and management restrictions."}
+    ]
+  },
+  {
+    "id": "wd:Q815977",
+    "rps": {"score": 4.7, "confidence": 1},
+    "rps_country": {"AU": {"score": 5.1, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 5.8, "confidence": 1}},
+    "rps_country_interest": {
+      "AU": {"nationalParks": {"score": 5.5, "confidence": 1}}
+    },
+    "issues": [
+      {"path": "", "kind": "access", "note": "Knowledge of steep forested terrain is partial; established public access routes and opportunities to experience the rainforest are unclear."}
+    ]
+  },
+  {
+    "id": "wd:Q7056992",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {
+      "CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the particular oxbow habitats, visitor facilities and lawful observation opportunities."}
+    ]
+  },
+  {
+    "id": "wd:Q1793773",
+    "rps": {"score": 6.1, "confidence": 2},
+    "rps_country": {"ES": {"score": 6.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.1, "confidence": 2}},
+    "rps_country_interest": {
+      "ES": {"stateAndRegionalParks": {"score": 7.4, "confidence": 2}}
+    }
+  },
+  {
+    "id": "wd:Q1010980",
+    "rps": {"score": 7.7, "confidence": 3},
+    "rps_country": {"IL": {"score": 8.4, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 6.7, "confidence": 2}},
+    "rps_country_interest": {
+      "IL": {"nationalParks": {"score": 8.3, "confidence": 3}}
+    },
+    "issues": [
+      {"path": "/rps_interest/nationalParks", "kind": "group", "note": "Israeli national park designation covers archaeological heritage here; the principal experience is Crusader fortifications and their landscape setting."}
+    ]
+  },
+  {
+    "id": "wd:Q183199",
+    "rps": {"score": 7.5, "confidence": 3},
+    "rps_country": {"GR": {"score": 8.1, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 8.2, "confidence": 3}},
+    "rps_country_interest": {
+      "GR": {"regionalCities": {"score": 8.7, "confidence": 3}}
+    }
+  },
+  {
+    "id": "wd:Q1123180",
+    "rps": {"score": 9, "confidence": 3},
+    "rps_country": {"ES": {"score": 9.3, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 9.2, "confidence": 3}},
+    "rps_country_interest": {
+      "ES": {"landmarks": {"score": 9.4, "confidence": 3}}
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Rodrigo Jiménez de Rada was a medieval archbishop associated with the cathedral's foundation; the management field is historically framed."}
+    ]
+  },
+  {
+    "id": "wd:Q1222398",
+    "rps": {"score": 6.3, "confidence": 2},
+    "rps_country": {"FR": {"score": 6.8, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": 4.5, "confidence": 2}},
+    "rps_country_interest": {
+      "FR": {"landmarks": {"score": 4.9, "confidence": 2}}
+    },
+    "issues": [
+      {"path": "", "kind": "group", "note": "The commune functions as a thermal spa and skiing gateway; the assigned landmark group captures only part of its appeal."}
+    ]
+  },
+  {
+    "id": "wd:Q2358526",
+    "rps": {"score": 4.4, "confidence": 1},
+    "rps_country": {"ML": {"score": 5.5, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 5, "confidence": 1}},
+    "rps_country_interest": {
+      "ML": {"regionalCities": {"score": 6, "confidence": 1}}
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Partial knowledge of the town's Sahelian setting and regional role; distinctive in-town cultural attractions are insufficiently documented."}
+    ]
+  },
+  {
+    "id": "wd:Q98995",
+    "rps": {"score": 3.6, "confidence": 2},
+    "rps_country": {"RU": {"score": 4.3, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 4.4, "confidence": 2}},
+    "rps_country_interest": {
+      "RU": {"regionalCities": {"score": 5, "confidence": 2}}
+    }
+  },
+  {
+    "id": "wd:Q6692540",
+    "rps": {"score": 3.4, "confidence": 2},
+    "rps_country": {"US": {"score": 3.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.3, "confidence": 2}},
+    "rps_country_interest": {
+      "US": {"stateAndRegionalParks": {"score": 4.5, "confidence": 2}}
+    }
+  },
+  {
+    "id": "wd:Q662440",
+    "rps": {"score": 5.2, "confidence": 2},
+    "rps_country": {"AT": {"score": 5.8, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.2, "confidence": 2}},
+    "rps_country_interest": {
+      "AT": {"regionalCities": {"score": 5.7, "confidence": 2}}
+    }
+  },
+  {
+    "id": "wd:Q38406",
+    "rps": {"score": 6.7, "confidence": 2},
+    "rps_country": {"AU": {"score": 7.2, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.8, "confidence": 2},
+      "waterfalls": {"score": 7.7, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "AU": {
+        "landmarks": {"score": 7.3, "confidence": 2},
+        "waterfalls": {"score": 8.4, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q3962345",
+    "rps": {"score": 9.3, "confidence": 3},
+    "rps_country": {"SD": {"score": 9.8, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 9.6, "confidence": 3},
+      "unesco": {"score": 9.5, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "SD": {
+        "historicSites": {"score": 9.8, "confidence": 3},
+        "unesco": {"score": 9.8, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "series", "note": "The named property encompasses Meroe, Musawwarat es-Sufra and Naqa; scores cover the entire archaeological ensemble."}
+    ]
+  }
+]

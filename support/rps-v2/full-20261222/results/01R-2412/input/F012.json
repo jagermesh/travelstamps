@@ -1,0 +1,346 @@
+{
+  "packet": "F012",
+  "places": [
+    {
+      "id": "wd:Q363166",
+      "name": "Ganzhou",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "prefecture-level city in Jiangxi, China"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q363166",
+      "coordinates": [
+        25.8292,
+        114.9336
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q546015",
+      "name": "Ordino-Arcalís",
+      "countries": [
+        {
+          "code": "AD",
+          "name": "Andorra"
+        },
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "ski resort in Andorra"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q546015",
+      "coordinates": [
+        42.6319,
+        1.4994
+      ],
+      "paths": [
+        "/rps_country/AD"
+      ],
+      "checks": [
+        "geography",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q5671143",
+      "name": "Upper Gulf of California and Colorado River Delta biosphere reserve",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "groups": [
+        "natureReserves",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Biosphere reserve in Mexico | designated in 1993. Extended in 1995",
+        "unescoYear": 2005
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5671143",
+      "coordinates": [
+        31.7372,
+        -114.5425
+      ],
+      "paths": [
+        "/rps_country/MX",
+        "/rps_country_interest/MX/unesco",
+        "/rps",
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q638250",
+      "name": "Notre Dame du Haut",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "chapel in Ronchamp, France",
+        "architect": "Le Corbusier",
+        "architecturalStyle": "modern architecture, neo-expressionism",
+        "namedAfter": "Mary"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q638250",
+      "coordinates": [
+        47.7045,
+        6.6206
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country/FR"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q1118811",
+      "name": "Kopački Rit Nature Park",
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Croatia and Serbia",
+        "namedAfter": "Kopačevo"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1118811",
+      "coordinates": [
+        45.6308,
+        18.8919
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q1430185",
+      "name": "Rockefeller Museum",
+      "countries": [
+        {
+          "code": "IL",
+          "name": "Israel"
+        },
+        {
+          "code": "PS",
+          "name": "Palestine"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "archaeological museum located in East Jerusalem",
+        "openedYear": 1938,
+        "architect": "Austen Harrison",
+        "namedAfter": "John D. Rockefeller Jr.",
+        "managedBy": "Israel Museum"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1430185",
+      "coordinates": [
+        31.7844,
+        35.2358
+      ],
+      "paths": [
+        "/rps_country_interest/PS/museums"
+      ],
+      "checks": [
+        "access",
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q1889313",
+      "name": "Bahrain Pearling Trail",
+      "countries": [
+        {
+          "code": "BH",
+          "name": "Bahrain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cultural_landscape",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "a serial cultural heritage site in Bahrain inscribed on the UNESCO World Heritage List",
+        "unescoYear": 2012
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1889313",
+      "coordinates": [
+        26.25,
+        50.61
+      ],
+      "paths": [
+        "/rps_interest/unesco"
+      ],
+      "checks": [
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q2052068",
+      "name": "Parco naturale dell'Adamello",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP0199)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2052068",
+      "coordinates": [
+        46.09,
+        10.42
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": [
+        "geography"
+      ]
+    },
+    {
+      "id": "wd:Q260465",
+      "name": "Budj Bim",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain in Victoria, Australia",
+        "unescoYear": 2019
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q260465",
+      "coordinates": [
+        -38.0667,
+        141.917
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/unesco",
+        "/rps_country/AU",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/AU/landmarks"
+      ],
+      "checks": [
+        "access",
+        "series"
+      ]
+    },
+    {
+      "id": "wd:Q28406792",
+      "name": "Royal Palace Of Oba Of Benin",
+      "countries": [
+        {
+          "code": "NG",
+          "name": "Nigeria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Palace of the Oba of Benin, Edo State Nigeria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q28406792",
+      "coordinates": [
+        6.3321,
+        5.6201
+      ],
+      "paths": [
+        "/rps_country/NG",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/NG/landmarks"
+      ],
+      "checks": [
+        "access",
+        "group",
+        "series"
+      ]
+    }
+  ]
+}

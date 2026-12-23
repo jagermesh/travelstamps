@@ -1,0 +1,298 @@
+{
+  "packet": "F143",
+  "places": [
+    {
+      "id": "wd:Q515229",
+      "name": "Ngerulmud",
+      "countries": [
+        {
+          "code": "PW",
+          "name": "Palau"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "capital",
+      "groups": [
+        "capitals"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of Palau"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q515229",
+      "coordinates": [
+        7.5006,
+        134.6242
+      ],
+      "paths": [
+        "/rps_country_interest/PW/capitals"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q51690",
+      "name": "Irving",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Dallas County, Texas, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q51690",
+      "coordinates": [
+        32.8117,
+        -96.9508
+      ],
+      "paths": [
+        "/rps_country_interest/US/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5185702",
+      "name": "Crimson Lake Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "provincial park in Alberta, Canada"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5185702",
+      "coordinates": [
+        52.4658,
+        -115.046
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q519117",
+      "name": "Savage River National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national park in Tasmania, Australia",
+        "managedBy": "Tasmania Parks and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q519117",
+      "coordinates": [
+        -41.3539,
+        145.409
+      ],
+      "paths": [
+        "/rps_country/AU"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q527809",
+      "name": "Kalymnos",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Greek island"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q527809",
+      "coordinates": [
+        36.9959,
+        26.995
+      ],
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q5396256",
+      "name": "Praia de Santa Mónica",
+      "countries": [
+        {
+          "code": "CV",
+          "name": "Cape Verde"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beach in Cape Verde"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5396256",
+      "coordinates": [
+        15.9778,
+        -22.8319
+      ],
+      "paths": [
+        "/rps_interest/landmarks",
+        "/rps_country_interest/CV/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5594699",
+      "name": "Grand Isle State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Louisiana, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5594699",
+      "coordinates": [
+        29.2586,
+        -89.9547
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5598315",
+      "name": "Grayland Beach State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park along the Pacific Ocean in Washington state, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5598315",
+      "coordinates": [
+        46.7886,
+        -124.093
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5677201",
+      "name": "Harvey Gap State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Garfield County, Colorado, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5677201",
+      "coordinates": [
+        39.6144,
+        -107.656
+      ],
+      "paths": [
+        "/rps_country/US"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5680816",
+      "name": "Hat Rock State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park near Hermiston, Oregon, United States",
+        "namedAfter": "Hat Rock",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5680816",
+      "coordinates": [
+        45.9149,
+        -119.165
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US"
+      ],
+      "checks": []
+    }
+  ]
+}

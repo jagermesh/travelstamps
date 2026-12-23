@@ -1,0 +1,332 @@
+{
+  "packet": "F031",
+  "places": [
+    {
+      "id": "wd:Q1646305",
+      "name": "Museum aan de Stroom",
+      "countries": [
+        {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "museum in Antwerp, Belgium",
+        "openedYear": 2011,
+        "namedAfter": "Scheldt"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1646305",
+      "coordinates": [
+        51.2289,
+        4.4047
+      ],
+      "paths": [
+        "/rps_interest/museums",
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/BE/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q257014",
+      "name": "Olonkinbyen",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "settlement in Jan Mayen municipality, Norway"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q257014",
+      "coordinates": [
+        70.922,
+        -8.715
+      ],
+      "paths": [
+        "/rps_country/NO",
+        "/rps"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q271700",
+      "name": "Noshaq",
+      "countries": [
+        {
+          "code": "AF",
+          "name": "Afghanistan"
+        },
+        {
+          "code": "PK",
+          "name": "Pakistan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "mountain in Afghanistan/Pakistan",
+        "prominenceMeters": 2024
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q271700",
+      "coordinates": [
+        36.4317,
+        71.8283
+      ],
+      "paths": [
+        "/rps_country_interest/AF/landmarks",
+        "/rps_country_interest/AF/mountains"
+      ],
+      "checks": [
+        "access",
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q307675",
+      "name": "Öxarárfoss",
+      "countries": [
+        {
+          "code": "IS",
+          "name": "Iceland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "waterfall in Iceland"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q307675",
+      "coordinates": [
+        64.2658,
+        -21.118
+      ],
+      "paths": [
+        "/rps_country_interest/IS/waterfalls"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q3117121",
+      "name": "Bruniquel Cave",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Cave in France, with prehistoric structures"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3117121",
+      "coordinates": [
+        44.062,
+        1.6762
+      ],
+      "paths": [
+        "/rps",
+        "/rps_interest/landmarks",
+        "/rps_country_interest/FR/landmarks",
+        "/rps_country/FR"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q3423292",
+      "name": "Koyukuk National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "conservation area in Alaska",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3423292",
+      "coordinates": [
+        65.5833,
+        -156.501
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves",
+        "/rps_interest/natureReserves",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q489313",
+      "name": "Walibi Belgium",
+      "countries": [
+        {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Theme park in Belgium",
+        "namedAfter": "Wavre, Limal"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q489313",
+      "coordinates": [
+        50.6986,
+        4.5906
+      ],
+      "paths": [
+        "/rps_country/BE"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q586295",
+      "name": "Biblioteka Imeni Lenina",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "Moscow Metro station",
+        "openedYear": 1935,
+        "architect": "Samuil Kravets",
+        "namedAfter": "Russian State Library"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q586295",
+      "coordinates": [
+        55.7522,
+        37.6087
+      ],
+      "paths": [
+        "/rps_country/RU",
+        "/rps",
+        "/rps_country_interest/RU/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q637089",
+      "name": "Varna Archaeological Museum",
+      "countries": [
+        {
+          "code": "BG",
+          "name": "Bulgaria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "archaeological museum"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q637089",
+      "coordinates": [
+        43.2075,
+        27.915
+      ],
+      "paths": [
+        "/rps_country_interest/BG/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q83317",
+      "name": "Mosul",
+      "countries": [
+        {
+          "code": "IQ",
+          "name": "Iraq"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in northern Iraq and capital of Nineveh Province"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q83317",
+      "coordinates": [
+        36.3417,
+        43.1292
+      ],
+      "paths": [
+        "/rps_country/IQ",
+        "/rps_country_interest/IQ/regionalCities",
+        "/rps_interest/regionalCities",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

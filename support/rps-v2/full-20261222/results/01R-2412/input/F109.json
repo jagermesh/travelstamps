@@ -1,0 +1,319 @@
+{
+  "packet": "F109",
+  "places": [
+    {
+      "id": "wd:Q1814848",
+      "name": "La Visite National Park",
+      "countries": [
+        {
+          "code": "HT",
+          "name": "Haiti"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "one of the two national parks of the Republic of Haiti"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1814848",
+      "coordinates": [
+        18.3344,
+        -71.9847
+      ],
+      "paths": [
+        "/rps_country/HT",
+        "/rps_country_interest/HT/nationalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q182984",
+      "name": "Kano",
+      "countries": [
+        {
+          "code": "NG",
+          "name": "Nigeria"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Nigeria"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q182984",
+      "coordinates": [
+        12.0022,
+        8.592
+      ],
+      "paths": [
+        "/rps_country_interest/NG/regionalCities",
+        "/rps_country/NG"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q1894724",
+      "name": "Rainbow Bridge National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_monument",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national monument in San Juan County, Utah, United States",
+        "namedAfter": "Rainbow Bridge",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q1894724",
+      "coordinates": [
+        37.0772,
+        -110.9642
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "access",
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q190689",
+      "name": "Central Armed Forces Museum",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "military museum",
+        "openedYear": 1919,
+        "managedBy": "Russia"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q190689",
+      "coordinates": [
+        55.7847,
+        37.6172
+      ],
+      "paths": [
+        "/rps_country_interest/RU/museums"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q195215",
+      "name": "Changhua City",
+      "countries": [
+        {
+          "code": "TW",
+          "name": "Taiwan"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "A county-administered city in Changhua County, Taiwan"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q195215",
+      "coordinates": [
+        24.0667,
+        120.5333
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q19841",
+      "name": "Knebworth House",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The King's Speech",
+        "Batman",
+        "Paddington 2"
+      ],
+      "facts": {
+        "shortDescription": "country house in Knebworth, Hertfordshire, England, UK",
+        "architect": "John Rebecca",
+        "architecturalStyle": "Gothic art"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q19841",
+      "coordinates": [
+        51.8728,
+        -0.2148
+      ],
+      "paths": [
+        "/rps_interest/filmLocations"
+      ],
+      "checks": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "wd:Q199500",
+      "name": "Gyumri",
+      "countries": [
+        {
+          "code": "AM",
+          "name": "Armenia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "second-largest city in Armenia and capital of Shirak Province in the northwestern part of the country",
+        "namedAfter": "Vladimir Lenin, Alexandra Feodorovna"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q199500",
+      "coordinates": [
+        40.7833,
+        43.8333
+      ],
+      "paths": [
+        "/rps_country/AM",
+        "/rps",
+        "/rps_country_interest/AM/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2000964",
+      "name": "Hunderfossen Familiepark",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "amusement park in Oppland, Norway"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2000964",
+      "coordinates": [
+        61.2242,
+        10.4283
+      ],
+      "paths": [
+        "/rps_country_interest/NO/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q202019",
+      "name": "Rainy Lake",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        },
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "lake in Ontario, Canada and Minnesota, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q202019",
+      "coordinates": [
+        48.7267,
+        -93.1308
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/lakes"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q2037477",
+      "name": "Plages du Prado",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "beaches in the south neighborhood of Marseille, France"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q2037477",
+      "coordinates": [
+        43.2628,
+        5.3714
+      ],
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "checks": []
+    }
+  ]
+}

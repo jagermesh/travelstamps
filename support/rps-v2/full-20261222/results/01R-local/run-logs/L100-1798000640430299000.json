@@ -1,0 +1,231 @@
+{
+  "packet": "L100",
+  "places": [
+    {
+      "id": "wd:Q720267",
+      "findings": [
+        {
+          "path": "/rps_country_interest/BR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.elevationMeters"],
+          "reason": "Страна и тип согласованы, однако высота над уровнем моря не раскрывает особенностей пляжа как достопримечательности."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q721152",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.heightMeters", "facts.lengthMeters", "facts.namedAfter"],
+          "reason": "Подвесная конструкция, размеры моста и исторический контекст названия дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q726781",
+      "findings": [
+        {
+          "path": "/rps_country_interest/FR/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип художественного музея, страна и год открытия согласованы, однако особенности коллекции или архитектуры не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q735257",
+      "findings": [
+        {
+          "path": "/rps_country_interest/ES/landmarks",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.inceptionYear"],
+          "reason": "Тип тематического парка согласован, но год основания не раскрывает тематику, масштаб или особенности аттракционов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7355870",
+      "findings": [
+        {
+          "path": "/rps_interest/natureReserves",
+          "status": "insufficient",
+          "fields": ["groups", "subtype", "facts.shortDescription", "facts.managedBy"],
+          "reason": "Тип охраняемой территории согласован с интересом, однако сведения о природных комплексах, видах животных или площади отсутствуют."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7361113",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription"],
+          "reason": "Провинциальный парк соответствует категории, однако конкретные природные особенности или размеры территории не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7368095",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "insufficient",
+          "fields": ["countries", "groups", "subtype"],
+          "reason": "Каталог указывает парк штата в США, однако отсутствуют конкретные природные или исторические характеристики территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q7432743",
+      "findings": [
+        {
+          "path": "/rps_country/US",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription"],
+          "reason": "Страна и тип парка согласованы, однако особенности территории как самостоятельной цели поездки не раскрыты."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q744001",
+      "findings": [
+        {
+          "path": "/rps_country/MT",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.elevationMeters"],
+          "reason": "Размер и высота населённого пункта известны, однако конкретные культурные, исторические или природные особенности не указаны."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q744591",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Круглая форма природного объекта и его расположение в пустыне дают конкретное основание для сравнения достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q745016",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["kind", "facts.shortDescription", "facts.heightMeters"],
+          "reason": "Башня высотой 421 метр обладает конкретной архитектурной характеристикой для сравнения самостоятельных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q773330",
+      "findings": [
+        {
+          "path": "/rps_country/VN",
+          "status": "insufficient",
+          "fields": ["countries", "subtype", "facts.shortDescription", "facts.openedYear", "facts.managedBy"],
+          "reason": "Страна и тип аэропорта согласованы, однако дата открытия и управляющая организация не раскрывают его особенностей как самостоятельной цели поездки."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q782896",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Кратерное происхождение и площадь озера дают конкретные основания для сравнения природных достопримечательностей."
+        },
+        {
+          "path": "/rps_country_interest/IT/landmarks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Кратерное озеро в Италии соответствует категории природных достопримечательностей, его происхождение и площадь позволяют проводить сравнение."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q794643",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Значительная площадь природного заповедника и указанный год ЮНЕСКО дают конкретные основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q80344288",
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/natureReserves",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Водная охраняемая территория в США соответствует интересу, её площадь и природная специфика дают основания для сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q806451",
+      "findings": [
+        {
+          "path": "/rps_country_interest/TH/landmarks",
+          "status": "scope",
+          "fields": ["subtype", "facts.shortDescription"],
+          "reason": "Каталог классифицирует объект как пляж, а описание относится к приморскому курорту, создавая риск подмены масштаба объекта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q810693",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "consistent",
+          "fields": ["subtype", "facts.shortDescription", "facts.architect"],
+          "reason": "Специализация музея на обуви и сведения об архитекторе дают конкретные основания для сравнения самостоятельных достопримечательностей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q812993",
+      "findings": [
+        {
+          "path": "/rps_country_interest/CA/stateAndRegionalParks",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm"],
+          "reason": "Провинциальный парк в Канаде соответствует категории, а указанная площадь позволяет сравнивать масштаб охраняемой территории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q832262",
+      "findings": [
+        {
+          "path": "/rps_country_interest/MW/historicSites",
+          "status": "consistent",
+          "fields": ["countries", "groups", "subtype", "facts.shortDescription", "facts.areaSquareKm", "facts.unescoYear"],
+          "reason": "Наскальное искусство в Малави соответствует историческому интересу, а площадь территории и год ЮНЕСКО конкретизируют объект сравнения."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q842297",
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "insufficient",
+          "fields": ["subtype", "facts.shortDescription", "facts.openedYear"],
+          "reason": "Тип международного аэропорта и год открытия известны, однако характеристики, обосновывающие его сравнение как самостоятельной цели поездки, отсутствуют."
+        }
+      ]
+    }
+  ]
+}

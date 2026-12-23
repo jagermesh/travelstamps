@@ -1,0 +1,298 @@
+{
+  "packet": "F179",
+  "places": [
+    {
+      "id": "wd:Q466562",
+      "name": "Parc naturel de l'Our / Naturpark Our",
+      "countries": [
+        {
+          "code": "LU",
+          "name": "Luxembourg"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q466562",
+      "coordinates": [
+        49.9934,
+        6.1003
+      ],
+      "paths": [
+        "/rps_country/LU"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4731236",
+      "name": "Allegany State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in New York, United States",
+        "managedBy": "New York State Office of Parks, Recreation and Historic Preservation"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4731236",
+      "coordinates": [
+        42.115,
+        -78.72
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4744643",
+      "name": "Cayambe Coca National Park",
+      "countries": [
+        {
+          "code": "EC",
+          "name": "Ecuador"
+        }
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "groups": [
+        "nationalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "nature reserve in Ecuador located along the Equator about 38 km (24 mi) from Quito",
+        "namedAfter": "Cayambe, Coca River"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4744643",
+      "coordinates": [
+        0.05,
+        -77.8
+      ],
+      "paths": [
+        "/rps_interest/nationalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4746825",
+      "name": "Amistad National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Val Verde County, Texas",
+        "managedBy": "National Park Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4746825",
+      "coordinates": [
+        29.4367,
+        -101.05
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q4750910",
+      "name": "Anaho Island National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "national Wildlife Refuge in Nevada",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4750910",
+      "coordinates": [
+        39.9542,
+        -119.508
+      ],
+      "paths": [
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q4861485",
+      "name": "Barnegat Lighthouse State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "park on Long Beach Island in Ocean County, New Jersey",
+        "managedBy": "New Jersey Division of Parks and Forestry"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4861485",
+      "coordinates": [
+        39.763,
+        -74.108
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q49473591",
+      "name": "Bannack State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Beaverhead County, Montana, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49473591",
+      "coordinates": [
+        45.1591,
+        -112.9986
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q49508799",
+      "name": "Jordanelle State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park on the Jordanelle Reservoir in Wasatch County, Utah, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q49508799",
+      "coordinates": [
+        40.6203,
+        -111.4117
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q499552",
+      "name": "Zhoukoudian Peking Man Site",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "archaeological site in Fangshan, Beijing, China",
+        "unescoYear": 1987
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q499552",
+      "coordinates": [
+        39.689,
+        115.9248
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q5019346",
+      "name": "Caledon State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Virginia, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q5019346",
+      "coordinates": [
+        38.3525,
+        -77.1328
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    }
+  ]
+}

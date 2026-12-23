@@ -342,6 +342,29 @@ struct CatalogPerformanceTests {
         #expect(zip(tail, tail.dropFirst()).allSatisfy { $0.popularity >= $1.popularity }, "unrated tail is popularity descending")
     }
 
+    /// Self-check of the reference on a tiny synthetic catalog, so neither branch of it can be dropped unnoticed:
+    /// rated first (rating desc, ties folded name then id), then unrated (popularity desc, then folded name, then id).
+    @Test func referencePopularOrdersRatedThenUnratedWithTieBreaks() throws {
+        func json(_ id: String, _ name: String, rating: Double?, pop: Int) -> String {
+            "{\"id\":\"\(id)\",\"name\":\"\(name)\",\"countryCodes\":[\"US\"],\"kind\":\"national\",\"subtype\":\"x\","
+                + "\"biome\":\"forest\",\"latitude\":10,\"longitude\":20,\"pop\":\(pop),\"ai_featured\":true"
+                + (rating.map { ",\"ai_rating\":\($0)" } ?? "") + "}"
+        }
+        let catalog = try TestFixtures.catalog(places: [
+            json("wd:u1", "Zulu", rating: nil, pop: 900),        // unrated, most popular, last name
+            json("wd:u2", "Yankee", rating: nil, pop: 100),      // unrated tie with u3 on popularity: name decides
+            json("wd:u3", "Xray", rating: nil, pop: 100),
+            json("wd:u4", "Xray", rating: nil, pop: 100),        // same name as u3: id decides
+            json("wd:r0", "Zero Rated", rating: 0.0, pop: 1),    // a stored 0 is rated: before every unrated place
+            json("wd:r1", "Beta", rating: 8.0, pop: 9_000),      // rating tie: name decides, not popularity or id
+            json("wd:r2", "Alpha", rating: 8.0, pop: 1),
+            json("wd:r3", "Álpha", rating: 8.0, pop: 1),         // folds equal to Alpha: id decides
+            json("wd:r4", "Top", rating: 9.5, pop: 1),
+        ])
+        let ids = Self.referencePopular(catalog, scope: .global, home: "US", kind: nil, limit: 100, excluding: []).map(\.id)
+        #expect(ids == ["wd:r4", "wd:r2", "wd:r3", "wd:r1", "wd:r0", "wd:u1", "wd:u3", "wd:u4", "wd:u2"], "got \(ids)")
+    }
+
     @Test func referenceQueriesAreNotAllEmpty() throws {
         // Guards against a vacuous differential test.
         let catalog = try Self.shared()

@@ -1,0 +1,301 @@
+{
+  "packet": "F113",
+  "places": [
+    {
+      "id": "wd:Q3895744",
+      "name": "Alto Garda Bresciano Regional Park",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP0193)"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q3895744",
+      "coordinates": [
+        45.7118,
+        10.6624
+      ],
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q390474",
+      "name": "Los Alcornocales Natural Park",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "protected area in Andalusia, Spain"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q390474",
+      "coordinates": [
+        36.3484,
+        -5.604
+      ],
+      "paths": [
+        "/rps_country_interest/ES/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q391626",
+      "name": "Šilutė",
+      "countries": [
+        {
+          "code": "LT",
+          "name": "Lithuania"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in Lithuania"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q391626",
+      "coordinates": [
+        55.35,
+        21.4833
+      ],
+      "paths": [
+        "/rps_country_interest/LT/regionalCities"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q44016",
+      "name": "Markham",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "city in the Greater Toronto Area, Ontario, Canada",
+        "namedAfter": "John Markham"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q44016",
+      "coordinates": [
+        43.8833,
+        -79.25
+      ],
+      "paths": [
+        "/rps_country_interest/CA/regionalCities",
+        "/rps_country/CA"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q443909",
+      "name": "Alton Towers",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "major theme park in central England",
+        "openedYear": 1963
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q443909",
+      "coordinates": [
+        52.9906,
+        -1.8925
+      ],
+      "paths": [
+        "/rps_country_interest/GB/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "checks": [
+        "group"
+      ]
+    },
+    {
+      "id": "wd:Q4734199",
+      "name": "Aloha State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state park in Michigan, USA"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4734199",
+      "coordinates": [
+        45.5194,
+        -84.4647
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q47916",
+      "name": "Lucknow",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "groups": [
+        "regionalCities"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "capital of Uttar Pradesh, India"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q47916",
+      "coordinates": [
+        26.847,
+        80.947
+      ],
+      "paths": [
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4837958",
+      "name": "Babler State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "State park in Wildwood, Missouri"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4837958",
+      "coordinates": [
+        38.62,
+        -90.6944
+      ],
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks",
+        "/rps_country/US",
+        "/rps"
+      ],
+      "checks": []
+    },
+    {
+      "id": "wd:Q4838565",
+      "name": "Baca National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "groups": [
+        "natureReserves"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "wildlife refuge in Colorado, United States",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4838565",
+      "coordinates": [
+        37.8667,
+        -105.8
+      ],
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "checks": [
+        "access"
+      ]
+    },
+    {
+      "id": "wd:Q4904293",
+      "name": "Bidwell Mansion State Historic Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "films": [],
+      "facts": {
+        "shortDescription": "state historic park in California, United States"
+      },
+      "factsSource": "https://www.wikidata.org/wiki/Q4904293",
+      "coordinates": [
+        39.7423,
+        -121.8478
+      ],
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "checks": [
+        "access"
+      ]
+    }
+  ]
+}

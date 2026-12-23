@@ -1,0 +1,616 @@
+{
+  "packet": "F002",
+  "places": [
+    {
+      "id": "wd:Q6175562",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://jefpat.maryland.gov/Pages/default.aspx",
+          "publisher": "Jefferson Patterson Park & Museum",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Парк-музей Мэриленда с археологическими памятниками, прогулочными маршрутами и реконструированным поселением коренных народов."
+        },
+        {
+          "ref": "S2",
+          "url": "https://jefpat.maryland.gov/Pages/visit-park/directions.aspx",
+          "publisher": "Jefferson Patterson Park & Museum",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Официальный адрес находится в Сент-Леонарде, округ Калверт, Мэриленд."
+        },
+        {
+          "ref": "S3",
+          "url": "https://jefpat.maryland.gov/Pages/visit-park/Hours-and-Policies.aspx",
+          "publisher": "Jefferson Patterson Park & Museum",
+          "checked_at": "2026-12-22",
+          "valid_for": "2026-12 — 2027-03",
+          "license": "internal_only",
+          "support": "Бесплатное посещение территории и троп с сезонными ограничениями. Часть программ требует регистрации. Большинство публичных зданий закрыто до апреля 2027 года."
+        },
+        {
+          "ref": "S4",
+          "url": "https://jefpat.maryland.gov/Pages/mac-lab/mac-lab.aspx",
+          "publisher": "Jefferson Patterson Park & Museum",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "При парке действует специализированная лаборатория археологических исследований, консервации и хранения находок."
+        },
+        {
+          "ref": "S5",
+          "url": "https://dnr.maryland.gov/publiclands/pages/southern/pointlookout.aspx?ms=modal",
+          "publisher": "Maryland Department of Natural Resources",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Point Lookout State Park сочетает прибрежный ландшафт и исторические памятники."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Причина визита — археология Чесапикского региона и прогулки вдоль реки Патаксент. Исходное указание Леонардтауна расходится с официальным адресом в Сент-Леонарде.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Независимое подтверждение ID и точных координат."
+        },
+        {
+          "path": "/rps_country/US",
+          "status": "verified",
+          "fact": "История коренных народов и археологическое наследие Мэриленда доступны через территорию парка и музейные программы. Сопоставимая историко-природная альтернатива — Point Lookout State Park.",
+          "refs": ["S1", "S2", "S3", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/US/stateAndRegionalParks",
+          "status": "uncertain",
+          "fact": "Функции регионального историко-природного парка подтверждены. Point Lookout имеет официальную категорию парка штата.",
+          "refs": ["S1", "S3", "S5"],
+          "missing": "Подтвердить формальную категорию state_park для Jefferson Patterson Park & Museum."
+        },
+        {
+          "path": "/rps_interest/stateAndRegionalParks",
+          "status": "uncertain",
+          "fact": "Для посетителя доступны береговые тропы и исторические объекты. Археологическая лаборатория выполняет специализированные исследовательские функции.",
+          "refs": ["S1", "S3", "S4"],
+          "missing": "Формальный природоохранный статус парка и условия посещения лаборатории."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q2396956",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q2396956",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует Coxen Hole в Гондурасе. Координаты 16°19′00″ с. ш., 86°32′15″ з. д. согласуются с карточкой."
+        },
+        {
+          "ref": "S2",
+          "url": "https://temp.ine.gob.hn/wp-content/uploads/2025/02/Roatan-Islas-de-la-Bahia-2018.pdf#page=2",
+          "publisher": "Instituto Nacional de Estadística de Honduras",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Город-порт Роатан, исторически Coxen Hole, является административным центром департамента Ислас-де-ла-Баия."
+        },
+        {
+          "ref": "S3",
+          "url": "https://roatantourismbureau.com/roatan-communities/",
+          "publisher": "Roatan Tourism Bureau",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В Coxen Hole расположены административный центр, центральный парк, местные заведения питания и порт."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "verified",
+          "fact": "Небольшой портовый город с административным центром и местной городской жизнью. Возможен самостоятельный осмотр центральных улиц.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/HN/regionalCities",
+          "status": "verified",
+          "fact": "Посещение административного центра островного департамента позволяет познакомиться с городской жизнью острова Роатан. Сопоставимый портовый город Гондураса — Ла-Сейба.",
+          "refs": ["S2", "S3"],
+          "missing": "Сравнительные сведения о конкретных городских достопримечательностях Ла-Сейбы."
+        },
+        {
+          "path": "/rps_country/HN",
+          "status": "verified",
+          "fact": "Причина остановки непосредственно в городе — порт, центральный парк и местная кухня.",
+          "refs": ["S2", "S3"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q253042",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q253042",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Австрийская община Заальбах-Хинтерглемм в округе Целль-ам-Зе. Координаты соответствуют карточке."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.saalbach.com/en/winter/ski-resort/operating-hours",
+          "publisher": "Tourismusverband Saalbach Hinterglemm",
+          "checked_at": "2026-12-22",
+          "valid_for": "2026-11-27 — 2027-04-04",
+          "license": "internal_only",
+          "support": "Опубликован зимний график работы объединённого горнолыжного района с подъёмниками непосредственно в Заальбахе и Хинтерглемме."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.saalbach.com/en/tour/village-round-hinterglemm-promenade-5_18115477",
+          "publisher": "Tourismusverband Saalbach Hinterglemm",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Пешеходный маршрут вокруг Хинтерглемма проходит по долине и открывает виды на поселение."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.saalbach.com/en/summer/hiking-outdoor",
+          "publisher": "Tourismusverband Saalbach Hinterglemm",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Летние горные маршруты и подъёмники обеспечивают доступ к альпийским ландшафтам."
+        },
+        {
+          "ref": "S5",
+          "url": "https://www.kitzbuehel.com/en/activities/ski-resort/skiing/",
+          "publisher": "Kitzbühel Tourismus",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Кицбюэль — сопоставимый австрийский горнолыжный курорт с историческим городским центром."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/AT/landmarks",
+          "status": "verified",
+          "fact": "Конкретная причина визита — альпийские поселения, панорамные прогулки и горные подъёмники. Объект является общиной и курортом. Сопоставимая альтернатива — Кицбюэль.",
+          "refs": ["S1", "S3", "S4", "S5"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/AT",
+          "status": "verified",
+          "fact": "Зимой доступно горнолыжное катание, заявленный сезон 27 ноября 2026 — 4 апреля 2027 года. Летом востребованы горные прогулки. Инфраструктура объединённого района выходит за границы общины.",
+          "refs": ["S1", "S2", "S4", "S5"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q559834",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q559834",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID относится к городу Бхаратпур в Раджастхане. Координаты согласуются с карточкой с небольшим расхождением долготы."
+        },
+        {
+          "ref": "S2",
+          "url": "https://culture.gov.in/files/inline-documents/Directory_of_Indian_Museums_080620231.pdf#page=494",
+          "publisher": "Ministry of Culture, Government of India",
+          "checked_at": "2026-12-22",
+          "valid_for": "2023",
+          "license": "internal_only",
+          "support": "Государственный музей расположен в городском форте Лохагарх и содержит археологические находки и историческое оружие."
+        },
+        {
+          "ref": "S3",
+          "url": "https://obms-tourist.rajasthan.gov.in/place-details/Government-museum-Bharatpur",
+          "publisher": "Government of Rajasthan",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Официальная страница музея. Индексируется сообщение о временном закрытии, однако подробности при открытии страницы недоступны."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.tourism.rajasthan.gov.in/content/dam/environment/Env/District%20Environment%20Plan/DEMP_Alwar.pdf#page=26",
+          "publisher": "Government of Rajasthan",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Алвар обладает собственным городским дворцом и крепостью Бала-Кила."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/IN/regionalCities",
+          "status": "verified",
+          "fact": "Исторический город с фортом Лохагарх и музейным наследием. Сопоставимая альтернатива в Раджастхане — Алвар с крепостью и дворцом.",
+          "refs": ["S1", "S2", "S4"],
+          "missing": "Актуальный режим допуска во внутренние помещения форта и музей."
+        },
+        {
+          "path": "/rps_country/IN",
+          "status": "verified",
+          "fact": "Самостоятельный интерес представляет городское наследие Раджастхана, прежде всего Лохагарх. Доступность музейной экспозиции требует уточнения.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Независимое подтверждение текущего закрытия или открытия музея."
+        },
+        {
+          "path": "/rps",
+          "status": "verified",
+          "fact": "Причина визита — историческая крепостная архитектура и наследие правителей Бхаратпура. Городская карточка самостоятельна по отношению к национальному парку Кеоладео.",
+          "refs": ["S1", "S2"],
+          "missing": "Текущие условия входа в музей."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q10532185",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q10532185",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID и координаты соответствуют трансграничному объекту High Coast/Kvarken Archipelago."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/898/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Шведская и финская части объекта демонстрируют взаимодополняющие формы послеледникового поднятия суши. Шведская часть внесена в 2000 году, финская добавлена в 2006 году."
+        },
+        {
+          "ref": "S3",
+          "url": "https://www.vaasa.fi/en/see-and-experience/stories-from-the-vaasa-region/finlands-only-natural-heritage-site-invites-you-for-an-adventure/",
+          "publisher": "City of Vaasa",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В финской части доступны наблюдение моренных гряд с башни Saltkaret и прогулки по тропам Svedjehamn."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.sverigesnationalparker.se/en/parks/skuleskogen-national-park/things-to-do",
+          "publisher": "Sweden's National Parks",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В шведской части доступны тропы национального парка Скулескуген, береговые маршруты и обзорные площадки."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/FI/unesco",
+          "status": "verified",
+          "fact": "В финской части можно наблюдать низкие моренные острова и гряды со смотровой башни Saltkaret. Финский компонент получил статус ЮНЕСКО в 2006 году.",
+          "refs": ["S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/FI",
+          "status": "verified",
+          "fact": "Посещение архипелага Кваркен позволяет увидеть ландшафт продолжающегося поднятия суши непосредственно на природных тропах. Это единственный природный объект Всемирного наследия Финляндии.",
+          "refs": ["S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/SE",
+          "status": "verified",
+          "fact": "На шведском Высоком Берегу доступны скалистые возвышенности, морские панорамы и наземные маршруты Скулескугена.",
+          "refs": ["S2", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "verified",
+          "fact": "Особенность объекта ЮНЕСКО — геологические свидетельства поднятия суши после отступления ледника. Для знакомства с двумя типами ландшафта необходимы посещения соответствующих берегов.",
+          "refs": ["S1", "S2", "S3", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/SE/unesco",
+          "status": "verified",
+          "fact": "Шведский компонент внесён в список в 2000 году. Его геологические особенности можно осматривать с природных троп Высокого Берега. Объект объединяет различные охраняемые территории.",
+          "refs": ["S2", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1632877",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q1632877",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID обозначает наскальные изображения Хуашань в уезде Нинмин, Гуанси. Координаты совпадают с карточкой."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1508",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Наскальная живопись входит в серийный культурный ландшафт Цзоцзян-Хуашань из 38 местонахождений изображений на речных обрывах."
+        },
+        {
+          "ref": "S3",
+          "url": "https://mzj.sh.gov.cn/lnb-lyxx/20250422/0780b700a9424203ae224efef619b089.html",
+          "publisher": "Shanghai Municipal Civil Affairs Bureau",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В апреле 2025 года описано посещение наскальных изображений с прогулочного судна по реке Минцзян и существование отдельной цифровой экспозиции."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/caves",
+          "status": "uncertain",
+          "fact": "Подтверждена древняя живопись на открытом скальном обрыве, доступная для наружного осмотра с реки. Категория пещер вызывает сомнение.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Подтвердить наличие посещаемой пещеры непосредственно у изображений Хуашань."
+        },
+        {
+          "path": "/rps_country_interest/CN/caves",
+          "status": "uncertain",
+          "fact": "Хуашань представляет археологический интерес как подлинная наскальная живопись Гуанси. Водный маршрут обеспечивает осмотр скалы снаружи.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Подтверждение пещерного маршрута данного объекта и текущего расписания судов."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q49233",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q49233",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует городу Орландо в округе Ориндж, Флорида, США."
+        },
+        {
+          "ref": "S2",
+          "url": "https://www.orlando.gov/Parks-the-Environment/Directory/Lake-Eola-Park",
+          "publisher": "City of Orlando",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В центре города находится общедоступный парк Lake Eola с прогулочным кольцом, фонтаном и прокатом водных велосипедов."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/US/regionalCities",
+          "status": "verified",
+          "fact": "Самостоятельный городской интерес представляет центр Орландо с озером Иола, общественным парком и прогулочной набережной.",
+          "refs": ["S1", "S2"],
+          "missing": "Независимая проверка точных координат городского центра."
+        },
+        {
+          "path": "/rps_interest/regionalCities",
+          "status": "verified",
+          "fact": "В городской черте доступны прогулки вокруг озера Иола, виды на городской силуэт и культурные мероприятия в амфитеатре.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q911953",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q911953",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует историческому торговому пути через Мексику и США. Координаты согласуются с карточкой."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1351",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В 2010 году внесена мексиканская серия объектов исторической дороги между Мехико и Валье-де-Альенде. Весь исторический путь продолжался до Санта-Фе."
+        },
+        {
+          "ref": "S3",
+          "url": "https://lugares.inah.gob.mx/es/node/4239?page=0%2C%2C%2C%2C%2C1%2C%2C0",
+          "publisher": "Instituto Nacional de Antropología e Historia",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В Тепоцотлане предусмотрен публичный вход в Национальный музей вице-королевства на территории исторического иезуитского комплекса."
+        },
+        {
+          "ref": "S4",
+          "url": "https://www.nps.gov/thingstodo/walk-on-el-camino-real-de-tierra-adentro.htm",
+          "publisher": "U.S. National Park Service",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "В Нью-Мексико существуют посещаемые участки американского Национального исторического маршрута, включая Yost Draw и Tomé Hill."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/MX/landmarks",
+          "status": "verified",
+          "fact": "В Мексике интерес представляют сохранившиеся сооружения торгового пути, включая бывший иезуитский комплекс Тепоцотлана. Посещения организуются по отдельным объектам.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/MX",
+          "status": "verified",
+          "fact": "Причина поездки — история серебряной торговли и колониальных поселений вдоль дороги. Мексиканская часть содержит серийный объект ЮНЕСКО.",
+          "refs": ["S2", "S3"],
+          "missing": null
+        },
+        {
+          "path": "/rps_interest/landmarks",
+          "status": "verified",
+          "fact": "Историческая дорога представляет протяжённый культурный маршрут с сохранившимися архитектурными памятниками и участками пути. Координаты карточки обозначают одну точку длинного маршрута.",
+          "refs": ["S1", "S2", "S4"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country_interest/US/landmarks",
+          "status": "verified",
+          "fact": "В США можно пройти сохранившийся участок дороги Yost Draw или подняться на исторический ориентир Tomé Hill в Нью-Мексико. Американский участок имеет национальный исторический статус. Границы объекта ЮНЕСКО 2010 года находятся в Мексике.",
+          "refs": ["S1", "S2", "S4"],
+          "missing": null
+        }
+      ]
+    },
+    {
+      "id": "wd:Q15278408",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://www.wikidata.org/wiki/Q15278408",
+          "publisher": "Wikidata",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "ID соответствует археологическому ансамблю в Судане. Координаты согласуются с карточкой."
+        },
+        {
+          "ref": "S2",
+          "url": "https://whc.unesco.org/en/list/1073/",
+          "publisher": "UNESCO World Heritage Centre",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Объект Всемирного наследия с 2003 года включает пять археологических территорий. Храмы, пирамиды и погребения свидетельствуют об истории царства Куш."
+        },
+        {
+          "ref": "S3",
+          "url": "https://sites.lsa.umich.edu/jbap/",
+          "publisher": "Jebel Barkal Archaeological Project, University of Michigan и National Corporation for Antiquities and Museums",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "После начала войны в апреле 2023 года международная команда лишилась возможности приезжать на объект. Суданские специалисты продолжили работы, включая раскопки в апреле 2025 года."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_interest/historicSites",
+          "status": "uncertain",
+          "fact": "Археологический интерес подтверждён храмами у Джебель-Баркала и царскими погребениями Нури и Эль-Курру. Продолжение научных работ подтверждено в 2025 году.",
+          "refs": ["S2", "S3"],
+          "missing": "Текущий режим туристического доступа к каждому компоненту и входа в погребальные камеры."
+        },
+        {
+          "path": "/rps",
+          "status": "uncertain",
+          "fact": "Причина визита — материальное наследие древнего царства Куш и священная гора Джебель-Баркал. Война ограничила международные научные визиты.",
+          "refs": ["S2", "S3"],
+          "missing": "Актуальное подтверждение возможности обычного туристического посещения."
+        },
+        {
+          "path": "/rps_interest/unesco",
+          "status": "uncertain",
+          "fact": "Статус ЮНЕСКО подтверждён для пятикомпонентного ансамбля 2003 года. Каждый компонент требует отдельной проверки доступности.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Действующие условия осмотра археологических территорий в период конфликта."
+        }
+      ]
+    },
+    {
+      "id": "wd:Q1544549",
+      "sources": [
+        {
+          "ref": "S1",
+          "url": "https://parks.qld.gov.au/parks/green-island",
+          "publisher": "Queensland Government",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Green Island National Park охраняет покрытый тропическим лесом коралловый остров в 27 км от Кэрнса."
+        },
+        {
+          "ref": "S2",
+          "url": "https://parks.qld.gov.au/parks/green-island/journeys/jetty-walk",
+          "publisher": "Queensland Government",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Остров доступен регулярными пассажирскими судами и частными лодками. Пирс позволяет осматривать окружающие воды."
+        },
+        {
+          "ref": "S3",
+          "url": "https://parks.qld.gov.au/parks/fitzroy-island/things-to-do",
+          "publisher": "Queensland Government",
+          "checked_at": "2026-12-22",
+          "valid_for": null,
+          "license": "internal_only",
+          "support": "Fitzroy Island National Park предоставляет сопоставимую возможность островных прогулок по тропическому лесу в районе Большого Барьерного рифа."
+        }
+      ],
+      "findings": [
+        {
+          "path": "/rps_country_interest/AU/nationalParks",
+          "status": "verified",
+          "fact": "Национальный парк Квинсленда интересен тропическим лесом на коралловом острове и доступными пешими прогулками. Сопоставимый островной национальный парк — Fitzroy Island.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": "Независимое подтверждение точного ID и координат."
+        },
+        {
+          "path": "/rps_interest/nationalParks",
+          "status": "verified",
+          "fact": "Подтверждены официальный статус национального парка, наземная природная тропа и доступ к острову. Сноркелинг и дайвинг относятся также к окружающей морской охраняемой территории.",
+          "refs": ["S1", "S2"],
+          "missing": null
+        },
+        {
+          "path": "/rps_country/AU",
+          "status": "verified",
+          "fact": "Причина поездки — сочетание кораллового острова, тропического леса и близкого знакомства с морской средой Большого Барьерного рифа. Из Кэрнса предусмотрено регулярное судовое сообщение.",
+          "refs": ["S1", "S2", "S3"],
+          "missing": null
+        }
+      ]
+    }
+  ]
+}
