@@ -1,0 +1,10 @@
+﻿country,method,k,coverage,NDCG,hits,leader,missed,extra
+MT,legacy,10,24,0.99889,10,Valletta,,
+MT,legacy,20,24,0.99212,19,Valletta,Dwejra Tower,St. Paul's Bay
+IM,legacy,5,5,0.99948,5,Castle Rushen,,
+MT,mean,10,23,0.99776,9,Valletta,Marsaxlokk,National Museum of Archaeology
+MT,mean,20,23,0.99916,20,Valletta,,
+IM,mean,5,4,0.91458,4,Castle Rushen,Tynwald National Park and Arboretum,
+MT,rps,10,23,0.99672,9,Valletta,Marsaxlokk,National Museum of Archaeology
+MT,rps,20,23,0.99596,19,Valletta,Fort Ricasoli,St. Paul's Bay
+IM,rps,5,4,0.91458,4,Castle Rushen,Tynwald National Park and Arboretum,

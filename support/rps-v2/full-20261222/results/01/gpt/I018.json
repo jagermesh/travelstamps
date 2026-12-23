@@ -1,0 +1,493 @@
+[
+  {
+    "id": "wd:Q7769718",
+    "rps": {"score": 2.8, "confidence": 2},
+    "rps_country": {"US": {"score": 3.2, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q4155225",
+    "rps": {"score": 5.3, "confidence": 2},
+    "rps_country": {"LV": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.3, "confidence": 2}},
+    "rps_country_interest": {"LV": {"stateAndRegionalParks": {"score": 8.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q626232",
+    "rps": {"score": 7.2, "confidence": 3},
+    "rps_country": {"ES": {"score": 7.6, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": 7.6, "confidence": 2},
+      "landmarks": {"score": 7.6, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "ES": {
+        "filmLocations": {"score": 8, "confidence": 2},
+        "landmarks": {"score": 7.8, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q6396",
+    "rps": {"score": 7.3, "confidence": 3},
+    "rps_country": {
+      "AT": {"score": 8.2, "confidence": 3},
+      "HU": {"score": 7.3, "confidence": 2}
+    },
+    "rps_interest": {
+      "lakes": {"score": 8, "confidence": 3},
+      "landmarks": {"score": 6.8, "confidence": 2},
+      "unesco": {"score": 7.5, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "AT": {
+        "lakes": {"score": 8.5, "confidence": 3},
+        "landmarks": {"score": 7.7, "confidence": 2},
+        "unesco": {"score": 8.1, "confidence": 2}
+      },
+      "HU": {
+        "lakes": {"score": 8, "confidence": 2},
+        "landmarks": {"score": 7.1, "confidence": 2},
+        "unesco": {"score": 7.7, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/unesco", "kind": "group", "note": "The inscription includes a wider cultural landscape of settlements, vineyards and traditional land uses beyond the lake itself."}
+    ]
+  },
+  {
+    "id": "wd:Q5099572",
+    "rps": {"score": 7.3, "confidence": 3},
+    "rps_country": {"CN": {"score": 7.6, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.9, "confidence": 3},
+      "museums": {"score": 7.7, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "CN": {
+        "landmarks": {"score": 8.1, "confidence": 3},
+        "museums": {"score": 8.3, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q12667706",
+    "rps": {"score": 4.1, "confidence": 2},
+    "rps_country": {"LT": {"score": 5.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.2, "confidence": 2}},
+    "rps_country_interest": {"LT": {"stateAndRegionalParks": {"score": 7.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1998125",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"RU": {"score": 6.9, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 6.3, "confidence": 2}},
+    "rps_country_interest": {"RU": {"natureReserves": {"score": 7.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2266782",
+    "rps": {"score": 6.7, "confidence": 2},
+    "rps_country": {"NO": {"score": 6.9, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.7, "confidence": 2}},
+    "rps_country_interest": {"NO": {"nationalParks": {"score": 7.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q127521592",
+    "rps": {"score": 6.3, "confidence": 1},
+    "rps_country": {"DK": {"score": 7.5, "confidence": 1}},
+    "rps_interest": {
+      "natureReserves": {"score": 6.7, "confidence": 1},
+      "unesco": {"score": 7.3, "confidence": 1}
+    },
+    "rps_country_interest": {
+      "DK": {
+        "natureReserves": {"score": 7.8, "confidence": 1},
+        "unesco": {"score": 8.1, "confidence": 1}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The exact inscribed boundaries, fossil exposures and permitted visitor routes within this property are insufficiently established."},
+      {"path": "/rps_interest/natureReserves", "kind": "group", "note": "The geological heritage designation does not establish the extent of a corresponding nature reserve."}
+    ]
+  },
+  {
+    "id": "wd:Q3901",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"KM": {"score": 8, "confidence": 2}},
+    "rps_interest": {"capitals": {"score": 6.6, "confidence": 2}},
+    "rps_country_interest": {"KM": {"capitals": {"score": 8.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7926079",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of this park's landscape, facilities and accessible recreational features."}
+    ]
+  },
+  {
+    "id": "wd:Q117974",
+    "rps": {"score": 6, "confidence": 2},
+    "rps_country": {"UA": {"score": 7.3, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {"UA": {"nationalParks": {"score": 7.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q676576",
+    "rps": {"score": 3.7, "confidence": 3},
+    "rps_country": {"US": {"score": 4.4, "confidence": 3}},
+    "rps_interest": {"airports": {"score": 7.5, "confidence": 3}},
+    "rps_country_interest": {"US": {"airports": {"score": 8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q49525958",
+    "rps": {"score": 3.9, "confidence": 2},
+    "rps_country": {"US": {"score": 4.3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q94535096",
+    "rps": {"score": 3.1, "confidence": 2},
+    "rps_country": {"US": {"score": 3.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2098074",
+    "rps": {"score": 7, "confidence": 3},
+    "rps_country": {"BE": {"score": 7.8, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.4, "confidence": 2},
+      "museums": {"score": 8.3, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "BE": {
+        "landmarks": {"score": 7, "confidence": 2},
+        "museums": {"score": 8.7, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q49560476",
+    "rps": {"score": 5.1, "confidence": 2},
+    "rps_country": {"US": {"score": 5.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q894983",
+    "rps": {"score": 5.2, "confidence": 1},
+    "rps_country": {"ML": {"score": 6.7, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 6, "confidence": 1}},
+    "rps_country_interest": {"ML": {"nationalParks": {"score": 7.4, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Uncertain established visitor routes, wildlife viewing conditions and access to archaeological remains within the national park."}
+    ]
+  },
+  {
+    "id": "wd:Q5000258",
+    "rps": {"score": 4.3, "confidence": 1},
+    "rps_country": {"US": {"score": 4.8, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.4, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.3, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "This is a state forest with dispersed recreation, distinct from a conventional developed state park."},
+      {"path": "", "kind": "evidence", "note": "The forest's specific recreational access points and trails are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q1017120",
+    "rps": {"score": 3.9, "confidence": 1},
+    "rps_country": {"PG": {"score": 5.6, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 4.9, "confidence": 1}},
+    "rps_country_interest": {"PG": {"regionalCities": {"score": 6.5, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of town-specific cultural attractions and ordinary visitor experiences within Mendi itself."}
+    ]
+  },
+  {
+    "id": "wd:Q14714560",
+    "rps": {"score": 4.3, "confidence": 2},
+    "rps_country": {"US": {"score": 4.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.2, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3364109",
+    "rps": {"score": 3.7, "confidence": 2},
+    "rps_country": {"US": {"score": 4.3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1609380",
+    "rps": {"score": 4.7, "confidence": 1},
+    "rps_country": {"AU": {"score": 5, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 5.8, "confidence": 1}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 5.5, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Specific visitor routes and distinctive habitat experiences within the park boundaries are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q1106855",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"AU": {"score": 7.5, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8, "confidence": 3}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 7.9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q37540",
+    "rps": {"score": 6.5, "confidence": 2},
+    "rps_country": {"LK": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.3, "confidence": 2},
+      "waterfalls": {"score": 7.1, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "LK": {
+        "landmarks": {"score": 7.4, "confidence": 2},
+        "waterfalls": {"score": 8.4, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q799956",
+    "rps": {"score": 4.5, "confidence": 2},
+    "rps_country": {"AU": {"score": 4.9, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 5.4, "confidence": 2}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 5.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q15233334",
+    "rps": {"score": 9, "confidence": 3},
+    "rps_country": {"ES": {"score": 9.2, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 9.3, "confidence": 3},
+      "unesco": {"score": 9.1, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "ES": {
+        "historicSites": {"score": 9.6, "confidence": 3},
+        "unesco": {"score": 9.3, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q12140602",
+    "rps": {"score": 4.1, "confidence": 1},
+    "rps_country": {"UA": {"score": 5.3, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 5.6, "confidence": 1}},
+    "rps_country_interest": {"UA": {"nationalParks": {"score": 6.5, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "The extent of established visitor routes through the Udai river floodplain habitats is uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q736011",
+    "rps": {"score": 3.7, "confidence": 2},
+    "rps_country": {"CA": {"score": 4.3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 4.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2087536",
+    "rps": {"score": 3.1, "confidence": 1},
+    "rps_country": {"LA": {"score": 4.4, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 4.1, "confidence": 1}},
+    "rps_country_interest": {"LA": {"regionalCities": {"score": 5.2, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of distinctive experiences within the town, especially its cultural sites and town centre."}
+    ]
+  },
+  {
+    "id": "wd:Q456817",
+    "rps": {"score": 9.3, "confidence": 3},
+    "rps_country": {"IN": {"score": 9.5, "confidence": 3}},
+    "rps_interest": {
+      "castles": {"score": 9.5, "confidence": 3},
+      "historicSites": {"score": 9.2, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "IN": {
+        "castles": {"score": 9.7, "confidence": 3},
+        "historicSites": {"score": 9.5, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q511",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {"FR": {"score": 8.3, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.1, "confidence": 2},
+      "museums": {"score": 9, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "FR": {
+        "landmarks": {"score": 7.1, "confidence": 2},
+        "museums": {"score": 8.9, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The stated TotalEnergies management attribution appears erroneous for this municipal museum."}
+    ]
+  },
+  {
+    "id": "wd:Q595121",
+    "rps": {"score": 8.5, "confidence": 3},
+    "rps_country": {"ZW": {"score": 9.1, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 9, "confidence": 3}},
+    "rps_country_interest": {"ZW": {"nationalParks": {"score": 9.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1969108",
+    "rps": {"score": 4.9, "confidence": 1},
+    "rps_country": {"AL": {"score": 5.7, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 5.9, "confidence": 1}},
+    "rps_country_interest": {"AL": {"nationalParks": {"score": 6.4, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "The former national park was incorporated into the larger Lurë-Mali i Dejës national park."},
+      {"path": "", "kind": "access", "note": "Established visitor routes within the original park boundaries are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q6939052",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"CA": {"score": 6.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.7, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 6.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1132269",
+    "rps": {"score": 8.4, "confidence": 3},
+    "rps_country": {"GR": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.8, "confidence": 2}},
+    "rps_country_interest": {"GR": {"landmarks": {"score": 8.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q241645",
+    "rps": {"score": 3.9, "confidence": 2},
+    "rps_country": {"BR": {"score": 4.5, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 4.9, "confidence": 2}},
+    "rps_country_interest": {"BR": {"regionalCities": {"score": 5.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q362959",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CN": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CN": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the urban experience, distinctive districts and cultural attractions within Xinyu itself."}
+    ]
+  },
+  {
+    "id": "wd:Q211828",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"TR": {"score": 6, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.4, "confidence": 2}},
+    "rps_country_interest": {"TR": {"regionalCities": {"score": 6.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1741175",
+    "rps": {"score": 5.6, "confidence": 2},
+    "rps_country": {"NO": {"score": 5.8, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.1, "confidence": 2}},
+    "rps_country_interest": {"NO": {"nationalParks": {"score": 6.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q5015852",
+    "rps": {"score": 7, "confidence": 3},
+    "rps_country": {"DM": {"score": 8.4, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 7, "confidence": 2}},
+    "rps_country_interest": {"DM": {"nationalParks": {"score": 8.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q5362265",
+    "rps": {"score": 4.6, "confidence": 2},
+    "rps_country": {"US": {"score": 5, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 5.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 5.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1756399",
+    "rps": {"score": 7.6, "confidence": 2},
+    "rps_country": {"IR": {"score": 8.3, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 7.3, "confidence": 2},
+      "museums": {"score": 8.6, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "IR": {
+        "landmarks": {"score": 7.9, "confidence": 2},
+        "museums": {"score": 9, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/museums", "kind": "access", "note": "Important holdings are displayed selectively; the visitor experience depends substantially on the exhibition programme."}
+    ]
+  },
+  {
+    "id": "wd:Q5071192",
+    "rps": {"score": 2.1, "confidence": 2},
+    "rps_country": {"US": {"score": 2.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 2.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 2.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1453427",
+    "rps": {"score": 8.4, "confidence": 3},
+    "rps_country": {"CZ": {"score": 9, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.7, "confidence": 3}},
+    "rps_country_interest": {"CZ": {"landmarks": {"score": 9.3, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1540116",
+    "rps": {"score": 8.6, "confidence": 3},
+    "rps_country": {"FR": {"score": 8.8, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.2, "confidence": 3}},
+    "rps_country_interest": {"FR": {"landmarks": {"score": 8.6, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q682401",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of this park's specific habitats, visitor routes and usual lawful recreational access."}
+    ]
+  },
+  {
+    "id": "wd:Q39080109",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the park's landscapes, ecosystems and established visitor experiences."}
+    ]
+  },
+  {
+    "id": "wd:Q1165021",
+    "rps": {"score": 7.9, "confidence": 3},
+    "rps_country": {"MN": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.6, "confidence": 3}},
+    "rps_country_interest": {"MN": {"landmarks": {"score": 9.2, "confidence": 3}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "The monument stands at Tsonjin Boldog in Töv Province, east of Ulaanbaatar."}
+    ]
+  },
+  {
+    "id": "wd:Q5609792",
+    "rps": {"score": 6.1, "confidence": 2},
+    "rps_country": {"US": {"score": 6.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.3, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.2, "confidence": 2}}}
+  }
+]

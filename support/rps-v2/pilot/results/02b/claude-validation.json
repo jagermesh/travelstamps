@@ -1,0 +1,55 @@
+{
+  "archive_sha256": "6fb24e5191f1d4c2a982f167bddaf824dca06490757abfae4e65def1d573a1e7",
+  "plan_sha256": "6b13ebabb81e1b2128be14ecec3ae7e529d6ca89d126a200a7c70ebde9a3e34b",
+  "reported": {
+    "model": "claude-sonnet-5-5",
+    "settings": "default, tools enabled, CLAUDE.md",
+    "retry": [
+      "T05"
+    ],
+    "attempts": 9
+  },
+  "checks": "archive CRC, frozen input hashes, packet, context, coverage, duplicate keys, scores, confidence, ranks, order, issues, contrasts and word limits",
+  "batches": {
+    "T01": {
+      "sha256": "fefb02a93f29762f60c5fd0dbd0787042289afe7b5b5fc5ed5e23e5d0754811c",
+      "ranked": 41,
+      "unknown": 0
+    },
+    "T02": {
+      "sha256": "df56b3d12335cb27b0188c49789959c2b046403e63809debaac617723e292c13",
+      "ranked": 43,
+      "unknown": 0
+    },
+    "T03": {
+      "sha256": "6edbf5aa35865c945e44a6c733debeaa8a41c7bc70a00031fc6ceda5c619805a",
+      "ranked": 41,
+      "unknown": 0
+    },
+    "T04": {
+      "sha256": "df0bb436a8baf5af45d80bfdeb095731c699811e6b8148673f4bd208a17a5848",
+      "ranked": 41,
+      "unknown": 0
+    },
+    "T05": {
+      "sha256": "ab284865e5248327762937599cba62270e07d47e6afda51ab7262de4c22d0655",
+      "ranked": 40,
+      "unknown": 0
+    },
+    "T06": {
+      "sha256": "ff33817f829274ddb062f2c8659351057f951fdc7bb15777bef640771012e313",
+      "ranked": 41,
+      "unknown": 0
+    },
+    "T07": {
+      "sha256": "e082a23f75e54b6d37c13593112aa470a08298106447796a1465f4fffc1db7d3",
+      "ranked": 42,
+      "unknown": 0
+    },
+    "T08": {
+      "sha256": "63abe7b9fe6876de3ea64842a4d7a1c83be39eeffd31e15642b6faff672a8eb9",
+      "ranked": 42,
+      "unknown": 0
+    }
+  }
+}

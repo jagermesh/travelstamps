@@ -1,0 +1,512 @@
+[
+  {
+    "id": "wd:Q588009",
+    "rps": {"score": 7.7, "confidence": 3},
+    "rps_country": {"ES": {"score": 8.3, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.4, "confidence": 3},
+      "unesco": {"score": 8.5, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "ES": {
+        "landmarks": {"score": 8.8, "confidence": 3},
+        "unesco": {"score": 8.7, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q6908562",
+    "rps": {"score": 3.2, "confidence": 2},
+    "rps_country": {"US": {"score": 3.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q806310",
+    "rps": {"score": 8.7, "confidence": 3},
+    "rps_country": {"IN": {"score": 9, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 9, "confidence": 3}},
+    "rps_country_interest": {"IN": {"nationalParks": {"score": 9.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q14874605",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Specific coastal features, anchorages and recreational experiences are insufficiently established."}
+    ]
+  },
+  {
+    "id": "wd:Q12061017",
+    "rps": {"score": 6.4, "confidence": 3},
+    "rps_country": {"US": {"score": 7, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.7, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.6, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q4878061",
+    "rps": {"score": 4.7, "confidence": 1},
+    "rps_country": {"US": {"score": 4.8, "confidence": 1}},
+    "rps_interest": {"natureReserves": {"score": 6.1, "confidence": 1}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 5.8, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Specific wilderness approaches and established visitor routes are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q1950302",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Visitor attractions within Mount Frankland North specifically require clarification, distinguishing it from Mount Frankland National Park."}
+    ]
+  },
+  {
+    "id": "wd:Q532776",
+    "rps": {"score": 3.3, "confidence": 1},
+    "rps_country": {"CN": {"score": 3.8, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 4.5, "confidence": 1}},
+    "rps_country_interest": {"CN": {"regionalCities": {"score": 4.3, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Knowledge of visitor experiences associated with Jinchang's industrial identity and urban attractions is limited."}
+    ]
+  },
+  {
+    "id": "wd:Q10345017",
+    "rps": {"score": 8.1, "confidence": 2},
+    "rps_country": {"BR": {"score": 8.6, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 9, "confidence": 2}},
+    "rps_country_interest": {"BR": {"stateAndRegionalParks": {"score": 9.2, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Remote plateau and waterfall expeditions require substantial logistical preparation; permitted routes and access conditions are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q2164413",
+    "rps": {"score": 6, "confidence": 2},
+    "rps_country": {"CZ": {"score": 6.7, "confidence": 2}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 7, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "CZ": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 7.2, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "The specific Amadeus scenes filmed here and their recognisability are unestablished."},
+      {"path": "/rps_country_interest/CZ/filmLocations", "kind": "evidence", "note": "Scene significance and surviving visitable filming features are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q2166915",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"ES": {"score": 8.1, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 7.8, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "ES": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 8.2, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "The exact location and narrative importance of scenes in The Invisible Guest require clarification."},
+      {"path": "/rps_country_interest/ES/filmLocations", "kind": "evidence", "note": "Insufficient knowledge of recognisable filming features and their accessibility."}
+    ]
+  },
+  {
+    "id": "wd:Q34126",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"TV": {"score": 8.3, "confidence": 2}},
+    "rps_interest": {"capitals": {"score": 6.6, "confidence": 2}},
+    "rps_country_interest": {"TV": {"capitals": {"score": 7.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q126726903",
+    "rps": {"score": 7.1, "confidence": 1},
+    "rps_country": {"TJ": {"score": 8.1, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 7.2, "confidence": 1}},
+    "rps_country_interest": {"TJ": {"nationalParks": {"score": 8, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "Exact park boundaries and inclusion of Yaghnob Valley's settlements and trekking routes are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q1734673",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Specific habitats, landscape highlights and visitor routes within this national park are insufficiently known."}
+    ]
+  },
+  {
+    "id": "wd:Q207294",
+    "rps": {"score": 5.1, "confidence": 2},
+    "rps_country": {"BY": {"score": 6.7, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6, "confidence": 2}},
+    "rps_country_interest": {"BY": {"regionalCities": {"score": 7.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q5182907",
+    "rps": {"score": 3.1, "confidence": 2},
+    "rps_country": {"US": {"score": 3.4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.4, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q121087198",
+    "rps": {"score": 7.2, "confidence": 3},
+    "rps_country": {"US": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {"natureReserves": {"score": 1, "confidence": 3}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 1, "confidence": 3}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "The monument commemorates civil rights history through geographically dispersed historic sites; nature conservation is incidental."}
+    ]
+  },
+  {
+    "id": "wd:Q2456642",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"PW": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"PW": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The remote Tobi Island settlement's usual visitor experience, cultural access and town-specific attractions are insufficiently established."},
+      {"path": "/rps_interest/regionalCities", "kind": "group", "note": "Hatohobei is a very small island settlement with limited conventional urban character."},
+      {"path": "/rps_country_interest/PW/regionalCities", "kind": "group", "note": "The settlement's role as a regional urban or cultural hub is uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q31708713",
+    "rps": {"score": 6.8, "confidence": 1},
+    "rps_country": {"IN": {"score": 7.5, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 7.2, "confidence": 1}},
+    "rps_country_interest": {"IN": {"nationalParks": {"score": 7.8, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "The relationship between designated park boundaries and the popular Kheerganga trekking and hot spring experience needs clarification."}
+    ]
+  },
+  {
+    "id": "wd:Q8017241",
+    "rps": {"score": 2.6, "confidence": 2},
+    "rps_country": {"US": {"score": 2.9, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7036906",
+    "rps": {"score": 7.2, "confidence": 3},
+    "rps_country": {"LK": {"score": 8, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"LK": {"landmarks": {"score": 6.5, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "Nilaveli's primary attraction is its beach resort setting, with relatively limited significance as a discrete landmark."}
+    ]
+  },
+  {
+    "id": "wd:Q5905775",
+    "rps": {"score": 4.1, "confidence": 2},
+    "rps_country": {"CA": {"score": 4.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.5, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 5.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1867657",
+    "rps": {"score": 3.6, "confidence": 1},
+    "rps_country": {"AU": {"score": 4, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 4.8, "confidence": 1}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 4.5, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Established public routes through the Lockyer Valley bushland and escarpments are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q1426466",
+    "rps": {"score": 8.7, "confidence": 3},
+    "rps_country": {"FR": {"score": 9.1, "confidence": 3}},
+    "rps_interest": {"natureReserves": {"score": 9.2, "confidence": 3}},
+    "rps_country_interest": {"FR": {"natureReserves": {"score": 9.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q3364555",
+    "rps": {"score": 6.2, "confidence": 2},
+    "rps_country": {"TJ": {"score": 7.6, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.2, "confidence": 2}},
+    "rps_country_interest": {"TJ": {"nationalParks": {"score": 8.1, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Practical public access to the park's dinosaur footprint sites and geological features is uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q20888920",
+    "rps": {"score": 8.8, "confidence": 3},
+    "rps_country": {"GB": {"score": 9.3, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.8, "confidence": 3}},
+    "rps_country_interest": {"GB": {"nationalParks": {"score": 9.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q839805",
+    "rps": {"score": 6.7, "confidence": 3},
+    "rps_country": {"US": {"score": 7, "confidence": 3}},
+    "rps_interest": {
+      "beaches": {"score": 6.9, "confidence": 3},
+      "landmarks": {"score": 5.6, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "US": {
+        "beaches": {"score": 7.5, "confidence": 3},
+        "landmarks": {"score": 6, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "group", "note": "The identified entity is a coastal resort city; beach judgments concern its beachfront, and landmark judgments concern its recognisable resort setting."}
+    ]
+  },
+  {
+    "id": "wd:Q79220",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"SE": {"score": 7.2, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {"SE": {"landmarks": {"score": 7.9, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Judgments reflect the surviving archaeological site and reconstructed gardens of Uraniborg, whose original observatory building was demolished."}
+    ]
+  },
+  {
+    "id": "wd:Q19865643",
+    "rps": {"score": 6.5, "confidence": 2},
+    "rps_country": {"US": {"score": 7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1107175",
+    "rps": {"score": 4.9, "confidence": 1},
+    "rps_country": {"NG": {"score": 6.4, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 5.9, "confidence": 1}},
+    "rps_country_interest": {"NG": {"nationalParks": {"score": 7, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Usual visitor facilities, lawful wildlife viewing routes and achievable sightings in the savanna woodland are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q216059",
+    "rps": {"score": 9.3, "confidence": 3},
+    "rps_country": {"CN": {"score": 9.5, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 9.5, "confidence": 3},
+      "mountains": {"score": 9.4, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "CN": {
+        "landmarks": {"score": 9.6, "confidence": 3},
+        "mountains": {"score": 9.7, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q2072918",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"AU": {"score": 8.4, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8.2, "confidence": 3}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 8.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q6475281",
+    "rps": {"score": 3, "confidence": 2},
+    "rps_country": {"US": {"score": 3.3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.3, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3394898",
+    "rps": {"score": 6.3, "confidence": 2},
+    "rps_country": {"ME": {"score": 7.4, "confidence": 3}},
+    "rps_interest": {
+      "beaches": {"score": 7, "confidence": 2},
+      "landmarks": {"score": 5.3, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "ME": {
+        "beaches": {"score": 8.1, "confidence": 3},
+        "landmarks": {"score": 6.4, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q2654419",
+    "rps": {"score": 6.3, "confidence": 3},
+    "rps_country": {"FR": {"score": 6.9, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.8, "confidence": 2},
+      "museums": {"score": 7.6, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "FR": {
+        "landmarks": {"score": 6.9, "confidence": 2},
+        "museums": {"score": 7.8, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q49278400",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"PT": {"score": 6.5, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.7, "confidence": 2}},
+    "rps_country_interest": {"PT": {"regionalCities": {"score": 7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7109400",
+    "rps": {"score": 3.9, "confidence": 2},
+    "rps_country": {"CA": {"score": 4.4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.4, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q814899",
+    "rps": {"score": 8, "confidence": 3},
+    "rps_country": {"LB": {"score": 9, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.6, "confidence": 3}},
+    "rps_country_interest": {"LB": {"landmarks": {"score": 9.2, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q49486220",
+    "rps": {"score": 4.7, "confidence": 2},
+    "rps_country": {"US": {"score": 5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7496115",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"JP": {"score": 6.4, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": 5.8, "confidence": 2}},
+    "rps_country_interest": {"JP": {"landmarks": {"score": 6.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q210055",
+    "rps": {"score": 8, "confidence": 3},
+    "rps_country": {"BA": {"score": 9, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.7, "confidence": 3},
+      "unesco": {"score": 8.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "BA": {
+        "landmarks": {"score": 9.2, "confidence": 3},
+        "unesco": {"score": 9.3, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q1043983",
+    "rps": {"score": 7.5, "confidence": 3},
+    "rps_country": {"US": {"score": 8, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 7.1, "confidence": 2},
+      "museums": {"score": 9, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "US": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 7.6, "confidence": 2},
+        "museums": {"score": 9.1, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "The Silence of the Lambs filming areas and their present recognisability are insufficiently established."},
+      {"path": "/rps_country_interest/US/filmLocations", "kind": "evidence", "note": "Knowledge of specific scenes and publicly accessible filming features is insufficient."}
+    ]
+  },
+  {
+    "id": "wd:Q955523",
+    "rps": {"score": 5.3, "confidence": 1},
+    "rps_country": {"YE": {"score": 6.3, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 6.4, "confidence": 1}},
+    "rps_country_interest": {"YE": {"regionalCities": {"score": 6.7, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Surviving historic fabric, market experiences and accessibility of archaeological collections require clarification."}
+    ]
+  },
+  {
+    "id": "wd:Q1970642",
+    "rps": {"score": 6.8, "confidence": 3},
+    "rps_country": {"DE": {"score": 7.6, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.8, "confidence": 3}},
+    "rps_country_interest": {"DE": {"stateAndRegionalParks": {"score": 8.3, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q4952447",
+    "rps": {"score": 3.8, "confidence": 2},
+    "rps_country": {"US": {"score": 4.2, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 5.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 5.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q956845",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {"IS": {"score": 8.4, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.5, "confidence": 3}},
+    "rps_country_interest": {"IS": {"landmarks": {"score": 8.7, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q10345095",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"BR": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"BR": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Park-specific landscape, conservation features and usual lawful visitor experiences are insufficiently established."},
+      {"path": "", "kind": "geography", "note": "Distinguish this state park from the separately designated Xingu Indigenous Territory."}
+    ]
+  },
+  {
+    "id": "wd:Q7885625",
+    "rps": {"score": 3.8, "confidence": 2},
+    "rps_country": {"US": {"score": 4.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.5, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.3, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Wildlife observation access may depend on seasonal management and hunting arrangements."}
+    ]
+  },
+  {
+    "id": "wd:Q38709",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"CL": {"score": 8, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.7, "confidence": 2},
+      "waterfalls": {"score": 7.7, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "CL": {
+        "landmarks": {"score": 8.2, "confidence": 2},
+        "waterfalls": {"score": 8.5, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The Torres del Paine Salto Grande is commonly described as approximately 15 metres high; the supplied 65-metre measurement appears inconsistent."}
+    ]
+  },
+  {
+    "id": "wd:Q31454590",
+    "rps": {"score": 8, "confidence": 2},
+    "rps_country": {"TR": {"score": 8.5, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 8.6, "confidence": 2}},
+    "rps_country_interest": {"TR": {"nationalParks": {"score": 9, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "The identified caldera is a geological protected landscape; its precise national park designation is uncertain."}
+    ]
+  }
+]

@@ -1,0 +1,497 @@
+[
+  {
+    "id": "wd:Q210292",
+    "rps": {"score": 3.4, "confidence": 2},
+    "rps_country": {"TR": {"score": 4.1, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 4.3, "confidence": 2}},
+    "rps_country_interest": {"TR": {"regionalCities": {"score": 4.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q25233",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"CH": {"score": 7.8, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 7.6, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "CH": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 8.1, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "Goldfinger's famous Swiss mountain pass sequence features Furka Pass. Specific filming at Gotthard requires confirmation."},
+      {"path": "/rps_country_interest/CH/filmLocations", "kind": "evidence", "note": "The exact filming location and recognisable scene at Gotthard are unconfirmed."}
+    ]
+  },
+  {
+    "id": "wd:Q1851283",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"FR": {"score": 8.1, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.6, "confidence": 3},
+      "museums": {"score": 9.1, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "FR": {
+        "landmarks": {"score": 7.1, "confidence": 3},
+        "museums": {"score": 9, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q13365510",
+    "rps": {"score": 6.1, "confidence": 3},
+    "rps_country": {"UA": {"score": 8.3, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 6.8, "confidence": 3}},
+    "rps_country_interest": {"UA": {"landmarks": {"score": 9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1111312",
+    "rps": {"score": 7.5, "confidence": 3},
+    "rps_country": {"US": {"score": 7.6, "confidence": 3}},
+    "rps_interest": {"natureReserves": {"score": 7.8, "confidence": 3}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 7.6, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q487174",
+    "rps": {"score": 8.2, "confidence": 3},
+    "rps_country": {"IT": {"score": 8.3, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 9, "confidence": 3}},
+    "rps_country_interest": {"IT": {"regionalCities": {"score": 8.8, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q2148635",
+    "rps": {"score": 2.6, "confidence": 1},
+    "rps_country": {"AZ": {"score": 3.2, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 3, "confidence": 1}},
+    "rps_country_interest": {"AZ": {"regionalCities": {"score": 3.8, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of distinctive attractions and the visitor experience within this Kura-Aras lowland town."}
+    ]
+  },
+  {
+    "id": "wd:Q35246",
+    "rps": {"score": 6.8, "confidence": 3},
+    "rps_country": {"BO": {"score": 7.7, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 7.8, "confidence": 3}},
+    "rps_country_interest": {"BO": {"regionalCities": {"score": 8.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1525623",
+    "rps": {"score": 6.1, "confidence": 2},
+    "rps_country": {"AU": {"score": 6.5, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.1, "confidence": 2}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q631356",
+    "rps": {"score": 8, "confidence": 3},
+    "rps_country": {
+      "HU": {"score": 9, "confidence": 3},
+      "SK": {"score": null, "confidence": 0}
+    },
+    "rps_interest": {"landmarks": {"score": 8.1, "confidence": 3}},
+    "rps_country_interest": {
+      "HU": {"landmarks": {"score": 9.1, "confidence": 3}},
+      "SK": {"landmarks": {"score": null, "confidence": 0}}
+    },
+    "issues": [
+      {"path": "/rps_country/SK", "kind": "geography", "note": "Baradla proper is the Hungarian cave, connected to Domica on the Slovak side. The Slovak component requires identity clarification."},
+      {"path": "/rps_country_interest/SK/landmarks", "kind": "geography", "note": "The Slovak visitor experience belongs to Domica. The supplied name identifies Baradla specifically."}
+    ]
+  },
+  {
+    "id": "wd:Q5094593",
+    "rps": {"score": 4.5, "confidence": 2},
+    "rps_country": {"US": {"score": 4.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.9, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q569767",
+    "rps": {"score": 6.9, "confidence": 3},
+    "rps_country": {"IT": {"score": 6.9, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.9, "confidence": 3}},
+    "rps_country_interest": {"IT": {"landmarks": {"score": 7.6, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q20626985",
+    "rps": {"score": 7.3, "confidence": 2},
+    "rps_country": {"KG": {"score": 8.6, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8.1, "confidence": 2}},
+    "rps_country_interest": {"KG": {"stateAndRegionalParks": {"score": 9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1530890",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of Glenbar's specific landscape, habitats and available visitor routes."}
+    ]
+  },
+  {
+    "id": "wd:Q137609314",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CD": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CD": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "The administrative division description leaves the identity and extent of the intended urban settlement uncertain."},
+      {"path": "", "kind": "evidence", "note": "Specific cultural attractions and conditions of a lawful visit within Bugarula are unknown."}
+    ]
+  },
+  {
+    "id": "wd:Q49474993",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"US": {"score": 5.6, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.9, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Island access requires boat transport. Availability of organised cultural programming is uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q591131",
+    "rps": {"score": 6.6, "confidence": 3},
+    "rps_country": {"TW": {"score": 7.3, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 5.6, "confidence": 3}},
+    "rps_country_interest": {"TW": {"landmarks": {"score": 6.6, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q55737",
+    "rps": {"score": 3.5, "confidence": 2},
+    "rps_country": {"PH": {"score": 4.2, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 4.2, "confidence": 2}},
+    "rps_country_interest": {"PH": {"regionalCities": {"score": 4.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q334263",
+    "rps": {"score": 7.2, "confidence": 3},
+    "rps_country": {"FR": {"score": 7.7, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 8.1, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "FR": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 8.3, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "The Last Duel association lacks specific scene identification and evidence of recognisability."},
+      {"path": "/rps_country_interest/FR/filmLocations", "kind": "evidence", "note": "Insufficient knowledge of the abbey's narrative role and surviving recognisable filming features."}
+    ]
+  },
+  {
+    "id": "wd:Q805956",
+    "rps": {"score": 3.7, "confidence": 2},
+    "rps_country": {"CA": {"score": 4.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.9, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 4.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q6378151",
+    "rps": {"score": 7.6, "confidence": 3},
+    "rps_country": {"MX": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 8, "confidence": 3}},
+    "rps_country_interest": {"MX": {"nationalParks": {"score": 8.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q634487",
+    "rps": {"score": 3.3, "confidence": 1},
+    "rps_country": {"DO": {"score": 4.2, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 3.8, "confidence": 1}},
+    "rps_country_interest": {"DO": {"regionalCities": {"score": 4.6, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of the town itself. Regional rural scenery and waterfalls may extend beyond the intended municipal destination."}
+    ]
+  },
+  {
+    "id": "wd:Q1132029",
+    "rps": {"score": 7.1, "confidence": 2},
+    "rps_country": {"JP": {"score": 7.6, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.9, "confidence": 2}},
+    "rps_country_interest": {"JP": {"nationalParks": {"score": 8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1918916",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {"FR": {"score": 8.6, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.8, "confidence": 3}},
+    "rps_country_interest": {"FR": {"landmarks": {"score": 9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q179830",
+    "rps": {"score": 5.5, "confidence": 3},
+    "rps_country": {"LV": {"score": 6.7, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 6.4, "confidence": 3}},
+    "rps_country_interest": {"LV": {"regionalCities": {"score": 7.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q2352160",
+    "rps": {"score": 4.6, "confidence": 1},
+    "rps_country": {"AZ": {"score": 5.5, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 5.4, "confidence": 1}},
+    "rps_country_interest": {"AZ": {"regionalCities": {"score": 6.1, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The mining heritage and mountain setting are known broadly. Surviving accessible industrial heritage within the town requires confirmation."}
+    ]
+  },
+  {
+    "id": "wd:Q4906472",
+    "rps": {"score": 3.8, "confidence": 2},
+    "rps_country": {"US": {"score": 4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.2, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q14687276",
+    "rps": {"score": 6.7, "confidence": 2},
+    "rps_country": {"US": {"score": 7, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 8, "confidence": 2}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 7.8, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "The national forest is a multiple-use management area with wilderness and recreation zones of differing conservation status."}
+    ]
+  },
+  {
+    "id": "wd:Q1009486",
+    "rps": {"score": 6.2, "confidence": 2},
+    "rps_country": {"AU": {"score": 6.6, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.4, "confidence": 2}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 7.2, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1511206",
+    "rps": {"score": 8.9, "confidence": 3},
+    "rps_country": {"GE": {"score": 9.5, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 9.2, "confidence": 3},
+      "sacredPlaces": {"score": 8.6, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "GE": {
+        "landmarks": {"score": 9.7, "confidence": 3},
+        "sacredPlaces": {"score": 9.2, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q6864294",
+    "rps": {"score": 3.5, "confidence": 2},
+    "rps_country": {"US": {"score": 3.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q212023",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"AU": {"score": 5, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 5.8, "confidence": 2}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 5.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q21951608",
+    "rps": {"score": 4.8, "confidence": 1},
+    "rps_country": {"AU": {"score": 5.2, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "/rps_interest/stateAndRegionalParks", "kind": "group", "note": "Ida Bay identifies a coastal bight. The corresponding protected park and its boundaries are unspecified."},
+      {"path": "/rps_country_interest/AU/stateAndRegionalParks", "kind": "group", "note": "The intended Australian park unit is unidentified."},
+      {"path": "", "kind": "access", "note": "Availability of the associated heritage railway and coastal visitor routes is uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q3159",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"RU": {"score": 6.1, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.2, "confidence": 2}},
+    "rps_country_interest": {"RU": {"regionalCities": {"score": 6.5, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Conflict-related restrictions may affect visits. Scores assess the city's ordinary visitor experience."}
+    ]
+  },
+  {
+    "id": "wd:Q7588564",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"US": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 7.2, "confidence": 2}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 7, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "This multiple-use national forest has varied conservation designations and land management purposes."}
+    ]
+  },
+  {
+    "id": "wd:Q83392727",
+    "rps": {"score": 4.5, "confidence": 2},
+    "rps_country": {"US": {"score": 4.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q5325145",
+    "rps": {"score": 3.6, "confidence": 2},
+    "rps_country": {"US": {"score": 3.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.7, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "The small marine park requires watercraft access."}
+    ]
+  },
+  {
+    "id": "wd:Q861608",
+    "rps": {"score": 6.7, "confidence": 3},
+    "rps_country": {"US": {"score": 7.3, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 5.4, "confidence": 3},
+      "museums": {"score": 8.3, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "US": {
+        "landmarks": {"score": 5.8, "confidence": 3},
+        "museums": {"score": 8.6, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q933439",
+    "rps": {"score": 6.1, "confidence": 3},
+    "rps_country": {"NI": {"score": 7.6, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 7.4, "confidence": 3}},
+    "rps_country_interest": {"NI": {"regionalCities": {"score": 8.5, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q522250",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CM": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CM": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Cross River gorilla conservation is significant, but established lawful visitor routes and realistic wildlife observation opportunities are unknown."}
+    ]
+  },
+  {
+    "id": "wd:Q48108",
+    "rps": {"score": 9, "confidence": 3},
+    "rps_country": {"CU": {"score": 9.4, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.9, "confidence": 3},
+      "unesco": {"score": 9, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "CU": {
+        "landmarks": {"score": 9.5, "confidence": 3},
+        "unesco": {"score": 9.4, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q185591",
+    "rps": {"score": 5.3, "confidence": 2},
+    "rps_country": {"ZA": {"score": 6.2, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.3, "confidence": 2}},
+    "rps_country_interest": {"ZA": {"regionalCities": {"score": 7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1179106",
+    "rps": {"score": 8, "confidence": 3},
+    "rps_country": {"IT": {"score": 8.3, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8.8, "confidence": 3}},
+    "rps_country_interest": {"IT": {"stateAndRegionalParks": {"score": 9.1, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q5464868",
+    "rps": {"score": 5.4, "confidence": 3},
+    "rps_country": {"US": {"score": 5.9, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.8, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.2, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1626931",
+    "rps": {"score": 7, "confidence": 2},
+    "rps_country": {"CN": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.2, "confidence": 2},
+      "museums": {"score": 7.7, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "CN": {
+        "landmarks": {"score": 5.7, "confidence": 2},
+        "museums": {"score": 8.1, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "access", "note": "The museum's former comprehensive permanent exhibition has undergone redevelopment. Current exhibition scope is uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q3363978",
+    "rps": {"score": 4.6, "confidence": 2},
+    "rps_country": {"US": {"score": 4.9, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.2, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q6630653",
+    "rps": {"score": 6.2, "confidence": 1},
+    "rps_country": {"IR": {"score": 7, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 7.6, "confidence": 2}},
+    "rps_country_interest": {"IR": {"nationalParks": {"score": 8.3, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "The mountainous Persian leopard habitat is distinctive. Permitted trekking routes and practical wildlife observation conditions require confirmation."}
+    ]
+  },
+  {
+    "id": "wd:Q584201",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"AU": {"score": 6.2, "confidence": 2}},
+    "rps_interest": {
+      "lakes": {"score": 6.9, "confidence": 2},
+      "landmarks": {"score": 6.2, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "AU": {
+        "lakes": {"score": 7.5, "confidence": 2},
+        "landmarks": {"score": 6.7, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "access", "note": "Lake views are known from scenic flights. Ground access permissions and shore routes are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q1626926",
+    "rps": {"score": 6.4, "confidence": 2},
+    "rps_country": {
+      "AT": {"score": 5.9, "confidence": 2},
+      "HU": {"score": 7.1, "confidence": 2},
+      "SI": {"score": 6.3, "confidence": 2}
+    },
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.5, "confidence": 2}},
+    "rps_country_interest": {
+      "AT": {"stateAndRegionalParks": {"score": 6.8, "confidence": 2}},
+      "HU": {"stateAndRegionalParks": {"score": 8.1, "confidence": 2}},
+      "SI": {"stateAndRegionalParks": {"score": 7.4, "confidence": 2}}
+    },
+    "issues": [
+      {"path": "", "kind": "geography", "note": "The named transboundary landscape comprises Austrian Raab, Hungarian Őrség and Slovenian Goričko, each with its own attractions and protected area designation."}
+    ]
+  },
+  {
+    "id": "wd:Q310114",
+    "rps": {"score": 3, "confidence": 1},
+    "rps_country": {"SD": {"score": 3.8, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 3.5, "confidence": 1}},
+    "rps_country_interest": {"SD": {"regionalCities": {"score": 4.2, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Conflict damage and access restrictions create substantial uncertainty about surviving visitor experiences in Khartoum North."},
+      {"path": "", "kind": "evidence", "note": "Limited knowledge of distinctive visitor attractions within Khartoum North itself."}
+    ]
+  }
+]

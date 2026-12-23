@@ -1,0 +1,123 @@
+{
+  "stage": "02b",
+  "requested_model": "gpt-6.2-sol",
+  "effort": "medium",
+  "verified_at": "2026-12-23T01:37:27.964933+00:00",
+  "input_sha256": "5fa1384f52a7daf7fc599c3517cb657426957c55cf546c99c56cd0705a933804",
+  "plan_sha256": "6b13ebabb81e1b2128be14ecec3ae7e529d6ca89d126a200a7c70ebde9a3e34b",
+  "validated": 8,
+  "observations": 331,
+  "distinct_keys": 271,
+  "distinct_places": 167,
+  "confidence": {
+    "3": 202,
+    "2": 126,
+    "1": 3
+  },
+  "batches": {
+    "T01": {
+      "sha256": "7173ed75d5fd685b47aca6ad6a7fbea1da0490df43b13d30e9ca9dea583ac86a",
+      "prompt_sha256": "f911a1fc8c0d2cff5c1e0b2918e6cfd5bde961e30ff8ed63ad8d9f01da3cb8da",
+      "ranked": 41,
+      "unknown": 0,
+      "usage": {
+        "input_tokens": 23888,
+        "cached_input_tokens": 11264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2751,
+        "reasoning_output_tokens": 1552
+      }
+    },
+    "T02": {
+      "sha256": "bf965884221ced12bf1eeaefb638ea87f8f5593704d4776697f171161d619508",
+      "prompt_sha256": "cf5b5fdebb550354502898a87c3b77dfedff5b177e70bf0134f0ec7dc58ae53d",
+      "ranked": 43,
+      "unknown": 0,
+      "usage": {
+        "input_tokens": 24696,
+        "cached_input_tokens": 11264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2779,
+        "reasoning_output_tokens": 1392
+      }
+    },
+    "T03": {
+      "sha256": "f1dc42d3e70a3e858f5ae2e792e5e826e0beff7c89f31172c7e4aa15fa1cfbaa",
+      "prompt_sha256": "e2bfc8b3c6b1e0309687cfd8e84cae16ca7788b74f6be1e790f20df3ea34233f",
+      "ranked": 41,
+      "unknown": 0,
+      "usage": {
+        "input_tokens": 24248,
+        "cached_input_tokens": 11264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2766,
+        "reasoning_output_tokens": 1476
+      }
+    },
+    "T04": {
+      "sha256": "65105255cc1c169a96cc3688d57bd9928b7586eaca54cddb8f06a593b6d3e617",
+      "prompt_sha256": "cb483a7c8b4719b2c6d66c6e7f96b396aa0baaf4961453ad6a5373d1c040a9ef",
+      "ranked": 41,
+      "unknown": 0,
+      "usage": {
+        "input_tokens": 24470,
+        "cached_input_tokens": 11264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2271,
+        "reasoning_output_tokens": 1010
+      }
+    },
+    "T05": {
+      "sha256": "e138322a04ddc5c6a6bb856a9b608153c8be19f5c6c74bc9d5c2a88c2a1298c4",
+      "prompt_sha256": "2482c31c0190b119aac5e6b4d0d79230d860b9e0b990e8534587fd0df15f7812",
+      "ranked": 40,
+      "unknown": 0,
+      "usage": {
+        "input_tokens": 24411,
+        "cached_input_tokens": 11264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2601,
+        "reasoning_output_tokens": 1402
+      }
+    },
+    "T06": {
+      "sha256": "a64f89dc3c2fec66aca159045d5786621cb5887beedc13b79b54ef40d43adc3c",
+      "prompt_sha256": "ca621f6a9bb0b585e272fe4cb533ec0efb28de475e392b1c5d2d6063435d2422",
+      "ranked": 41,
+      "unknown": 0,
+      "usage": {
+        "input_tokens": 23923,
+        "cached_input_tokens": 11264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2734,
+        "reasoning_output_tokens": 1552
+      }
+    },
+    "T07": {
+      "sha256": "e565f96e4876e81bda7c35376fba7f03b6622757ed0dc8282162b4e3f34c5c84",
+      "prompt_sha256": "6c7694a2c62877fa433f946e7926f4da8a99e357aed8e018a4ced213436c7934",
+      "ranked": 42,
+      "unknown": 0,
+      "usage": {
+        "input_tokens": 24765,
+        "cached_input_tokens": 11264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2342,
+        "reasoning_output_tokens": 1034
+      }
+    },
+    "T08": {
+      "sha256": "5a443b38eeb88101baed0b47c2b44c9ee3c8246ca2fb01b8e02a4f5afaf3e6ce",
+      "prompt_sha256": "07d2fefbeb75c6ee8e3c5471b1eb824d9e5d43469b8d6576382e16c91a18c834",
+      "ranked": 42,
+      "unknown": 0,
+      "usage": {
+        "input_tokens": 24726,
+        "cached_input_tokens": 11264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2610,
+        "reasoning_output_tokens": 1335
+      }
+    }
+  }
+}

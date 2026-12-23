@@ -1,0 +1,383 @@
+[
+  {
+    "id": "wd:Q2274974",
+    "rps": {"score": 8.2, "confidence": 3},
+    "rps_country": {"IR": {"score": 8.8, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.7, "confidence": 3}, "unesco": {"score": 8.5, "confidence": 3}},
+    "rps_country_interest": {"IR": {"landmarks": {"score": 9, "confidence": 3}, "unesco": {"score": 8.9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q661711",
+    "rps": {"score": 6.3, "confidence": 2},
+    "rps_country": {"RU": {"score": 6.9, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {"RU": {"nationalParks": {"score": 7.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q211227",
+    "rps": {"score": 7.1, "confidence": 2},
+    "rps_country": {"ML": {"score": 8.5, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 7.6, "confidence": 2}},
+    "rps_country_interest": {"ML": {"regionalCities": {"score": 8.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q22561875",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Specific landscape features, recreational opportunities and visitor routes are unknown."}]
+  },
+  {
+    "id": "wd:Q527809",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"GR": {"score": 7.8, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 6.4, "confidence": 2}},
+    "rps_country_interest": {"GR": {"regionalCities": {"score": 6.9, "confidence": 2}}},
+    "issues": [{"path": "/rps_interest/regionalCities", "kind": "group", "note": "The entity is an island; its settlement experience includes Pothia and the local sponge-diving heritage."}]
+  },
+  {
+    "id": "wd:Q1066518",
+    "rps": {"score": 5.6, "confidence": 2},
+    "rps_country": {"BG": {"score": 6.8, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": 5.2, "confidence": 2}, "museums": {"score": 6.7, "confidence": 2}},
+    "rps_country_interest": {"BG": {"landmarks": {"score": 6.1, "confidence": 2}, "museums": {"score": 8.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q5934942",
+    "rps": {"score": 8.5, "confidence": 3},
+    "rps_country": {"CN": {"score": 8.4, "confidence": 3}},
+    "rps_interest": {"historicSites": {"score": 9, "confidence": 3}, "unesco": {"score": 8.9, "confidence": 3}},
+    "rps_country_interest": {"CN": {"historicSites": {"score": 8.8, "confidence": 3}, "unesco": {"score": 8.7, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q134494",
+    "rps": {"score": 6.2, "confidence": 3},
+    "rps_country": {"HU": {"score": 7.4, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 6.9, "confidence": 3}},
+    "rps_country_interest": {"HU": {"regionalCities": {"score": 8.1, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q200521",
+    "rps": {"score": 7.6, "confidence": 3},
+    "rps_country": {"KN": {"score": 9.1, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 5.9, "confidence": 3}},
+    "rps_country_interest": {"KN": {"nationalParks": {"score": 8.1, "confidence": 2}}},
+    "issues": [{"path": "/rps_interest/nationalParks", "kind": "group", "note": "The park primarily protects a historic military fortress whose attraction centres on architecture, history and coastal views."}]
+  },
+  {
+    "id": "wd:Q4917694",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Insufficient knowledge of the park's distinguishing landscape and feasible visitor routes."}]
+  },
+  {
+    "id": "wd:Q1371375",
+    "rps": {"score": 5.6, "confidence": 2},
+    "rps_country": {"SE": {"score": 6.2, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": 4.7, "confidence": 2}, "museums": {"score": 6.6, "confidence": 2}},
+    "rps_country_interest": {"SE": {"landmarks": {"score": 5.1, "confidence": 2}, "museums": {"score": 7.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1125601",
+    "rps": {"score": 7.4, "confidence": 2},
+    "rps_country": {"MN": {"score": 8.1, "confidence": 2}},
+    "rps_interest": {"lakes": {"score": 8, "confidence": 2}, "landmarks": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {"MN": {"lakes": {"score": 8.6, "confidence": 2}, "landmarks": {"score": 7.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q685318",
+    "rps": {"score": 6.4, "confidence": 3},
+    "rps_country": {"PH": {"score": 6.7, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 4.8, "confidence": 2}},
+    "rps_country_interest": {"PH": {"regionalCities": {"score": 5.9, "confidence": 2}}},
+    "issues": [{"path": "/rps_interest/regionalCities", "kind": "group", "note": "Mactan is an island containing multiple urban settlements, resort areas and the historic Mactan Shrine."}]
+  },
+  {
+    "id": "wd:Q1018167",
+    "rps": {"score": 6.2, "confidence": 2},
+    "rps_country": {"MM": {"score": 7.1, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {"MM": {"regionalCities": {"score": 7.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q139745885",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "The reserve's protected features, visitor accessibility and recreational significance are unknown."}]
+  },
+  {
+    "id": "wd:Q966464",
+    "rps": {"score": 5.8, "confidence": 1},
+    "rps_country": {"CU": {"score": 6.8, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 6.6, "confidence": 1}},
+    "rps_country_interest": {"CU": {"nationalParks": {"score": 7.6, "confidence": 1}}},
+    "issues": [{"path": "", "kind": "access", "note": "The extent of visitor access to the Sierra Cristal mountain forests is uncertain."}]
+  },
+  {
+    "id": "wd:Q5039485",
+    "rps": {"score": 4.4, "confidence": 1},
+    "rps_country": {"CA": {"score": 4.8, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.5, "confidence": 1}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 5.3, "confidence": 1}}},
+    "issues": [{"path": "", "kind": "access", "note": "Details of established river access and recreational routes are uncertain."}]
+  },
+  {
+    "id": "wd:Q2609335",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"BJ": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.5, "confidence": 2}},
+    "rps_country_interest": {"BJ": {"regionalCities": {"score": 7.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q317998",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"NO": {"score": null, "confidence": 0}},
+    "rps_interest": {"landmarks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"NO": {"landmarks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "The cruiser sank during the Battle of Jutland; the attribution of the wreck to Norway requires verification."},
+      {"path": "", "kind": "access", "note": "Wreck depth, condition and lawful access to the military wreck are unestablished."}
+    ]
+  },
+  {
+    "id": "wd:Q289161",
+    "rps": {"score": 7.6, "confidence": 3},
+    "rps_country": {"US": {"score": 7.7, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.1, "confidence": 3}},
+    "rps_country_interest": {"US": {"landmarks": {"score": 7.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q895056",
+    "rps": {"score": 8.6, "confidence": 3},
+    "rps_country": {"ZA": {"score": 9, "confidence": 3}},
+    "rps_interest": {"beaches": {"score": 9, "confidence": 3}, "landmarks": {"score": 8.4, "confidence": 3}},
+    "rps_country_interest": {"ZA": {"beaches": {"score": 9.5, "confidence": 3}, "landmarks": {"score": 9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q28153633",
+    "rps": {"score": 4.4, "confidence": 2},
+    "rps_country": {"US": {"score": 4.9, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.4, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7654009",
+    "rps": {"score": 4.4, "confidence": 2},
+    "rps_country": {"US": {"score": 4.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.4, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q28363212",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"LV": {"score": 6.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.5, "confidence": 2}},
+    "rps_country_interest": {"LV": {"stateAndRegionalParks": {"score": 7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q373340",
+    "rps": {"score": 7, "confidence": 3},
+    "rps_country": {"TH": {"score": 7.3, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 7.2, "confidence": 3}},
+    "rps_country_interest": {"TH": {"regionalCities": {"score": 7.7, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q29238",
+    "rps": {"score": 9.2, "confidence": 3},
+    "rps_country": {"MX": {"score": 9.5, "confidence": 3}},
+    "rps_interest": {"historicSites": {"score": 9.5, "confidence": 3}},
+    "rps_country_interest": {"MX": {"historicSites": {"score": 9.6, "confidence": 3}}},
+    "issues": [{"path": "", "kind": "series", "note": "Scores concern the individual pyramid and its immediate setting within Teotihuacan."}]
+  },
+  {
+    "id": "wd:Q1651381",
+    "rps": {"score": 7, "confidence": 3},
+    "rps_country": {"NL": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {"nationalParks": {"score": 7.4, "confidence": 3}},
+    "rps_country_interest": {"NL": {"nationalParks": {"score": 8.9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q5904759",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"NZ": {"score": 5.4, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 6.2, "confidence": 2}},
+    "rps_country_interest": {"NZ": {"natureReserves": {"score": 6.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2190649",
+    "rps": {"score": 7, "confidence": 3},
+    "rps_country": {"EG": {"score": 7.2, "confidence": 3}},
+    "rps_interest": {"filmLocations": {"score": 6.7, "confidence": 1}, "landmarks": {"score": 7.3, "confidence": 3}},
+    "rps_country_interest": {"EG": {"filmLocations": {"score": 7.6, "confidence": 1}, "landmarks": {"score": 7.6, "confidence": 3}}},
+    "issues": [{"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "The surviving historic house setting is distinctive; the exact correspondence between accessible spaces and the Bond sequence needs confirmation."}]
+  },
+  {
+    "id": "wd:Q22452953",
+    "rps": {"score": 5.1, "confidence": 2},
+    "rps_country": {"CA": {"score": 5.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.1, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 7.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q22060988",
+    "rps": {"score": 5.2, "confidence": 2},
+    "rps_country": {"US": {"score": 5.6, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.2, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q508040",
+    "rps": {"score": 8.5, "confidence": 3},
+    "rps_country": {"BJ": {"score": 8.5, "confidence": 2}, "TG": {"score": 9.4, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.4, "confidence": 3}, "unesco": {"score": 8.8, "confidence": 3}},
+    "rps_country_interest": {
+      "BJ": {"landmarks": {"score": 8.7, "confidence": 2}, "unesco": {"score": 9, "confidence": 2}},
+      "TG": {"landmarks": {"score": 9.3, "confidence": 3}, "unesco": {"score": 9.5, "confidence": 3}}
+    },
+    "issues": [{"path": "", "kind": "geography", "note": "The 2004 Togolese inscription was extended to Benin in 2023; each country score concerns its own Batammariba cultural landscape."}]
+  },
+  {
+    "id": "wd:Q1330558",
+    "rps": {"score": 8.3, "confidence": 3},
+    "rps_country": {"MG": {"score": 8.8, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.4, "confidence": 2}},
+    "rps_country_interest": {"MG": {"landmarks": {"score": 8.2, "confidence": 2}}},
+    "issues": [{"path": "/rps_interest/landmarks", "kind": "group", "note": "Nosy Be is an entire island destination encompassing multiple distinct natural and cultural attractions."}]
+  },
+  {
+    "id": "wd:Q7636528",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Specific shoreline features and established visitor opportunities are insufficiently known."}]
+  },
+  {
+    "id": "wd:Q635045",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AO": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AO": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Insufficient knowledge of Ondjiva's identifiable cultural attractions, streetscapes and usual visitor experiences."}]
+  },
+  {
+    "id": "wd:Q203299",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"EG": {"score": 6.1, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 6.4, "confidence": 2}},
+    "rps_country_interest": {"EG": {"regionalCities": {"score": 7, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "geography", "note": "Judgments concern Faiyum city itself; major surrounding oasis, desert and lakeside attractions are outside this entity."}]
+  },
+  {
+    "id": "wd:Q271287",
+    "rps": {"score": 7, "confidence": 2},
+    "rps_country": {"IN": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.5, "confidence": 2}},
+    "rps_country_interest": {"IN": {"regionalCities": {"score": 6.1, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Lakshadweep entry and island visitation are subject to permits and applicable restrictions."},
+      {"path": "/rps_interest/regionalCities", "kind": "group", "note": "The entity is an island which also functions as Lakshadweep's administrative centre."}
+    ]
+  },
+  {
+    "id": "wd:Q2791013",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AU": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "The islands' ecological features, permitted landing arrangements and visitor experience are insufficiently known."}]
+  },
+  {
+    "id": "wd:Q4806956",
+    "rps": {"score": 6.6, "confidence": 3},
+    "rps_country": {"US": {"score": 6.8, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.4, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.6, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q537374",
+    "rps": {"score": 6.8, "confidence": 2},
+    "rps_country": {"CN": {"score": 7.2, "confidence": 2}},
+    "rps_interest": {"lakes": {"score": 7.5, "confidence": 2}, "natureReserves": {"score": 7.3, "confidence": 2}},
+    "rps_country_interest": {"CN": {"lakes": {"score": 7.9, "confidence": 2}, "natureReserves": {"score": 7.6, "confidence": 2}}},
+    "issues": [{"path": "/rps_interest/natureReserves", "kind": "access", "note": "The lake and wider protected wetlands differ in extent; permitted wildlife observation areas require confirmation."}]
+  },
+  {
+    "id": "wd:Q21930449",
+    "rps": {"score": 4.3, "confidence": 1},
+    "rps_country": {"AU": {"score": 4.6, "confidence": 1}},
+    "rps_interest": {"nationalParks": {"score": 4.6, "confidence": 1}},
+    "rps_country_interest": {"AU": {"nationalParks": {"score": 4.3, "confidence": 1}}},
+    "issues": [{"path": "", "kind": "group", "note": "The historical national park designation corresponds to present-day Kellidie Bay Conservation Park; visitor facilities are uncertain."}]
+  },
+  {
+    "id": "wd:Q27693",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"ID": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"ID": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "identity", "note": "The description identifies Merauke Regency while the classification identifies a city; these entities have substantially different visitor scopes."}]
+  },
+  {
+    "id": "wd:Q4064541",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"TM": {"score": null, "confidence": 0}},
+    "rps_interest": {"natureReserves": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"TM": {"natureReserves": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "access", "note": "The reserve protects Amu Darya riverine habitats; the availability of lawful visitor observation within the strict reserve is unknown."}]
+  },
+  {
+    "id": "wd:Q2051982",
+    "rps": {"score": 7.7, "confidence": 2},
+    "rps_country": {"CA": {"score": 7.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 9, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7236888",
+    "rps": {"score": 4.4, "confidence": 2},
+    "rps_country": {"US": {"score": 4.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3364023",
+    "rps": {"score": 5, "confidence": 2},
+    "rps_country": {"US": {"score": 5.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1435",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"HR": {"score": 8.4, "confidence": 3}},
+    "rps_interest": {"capitals": {"score": 7.8, "confidence": 3}, "cities": {"score": 7.5, "confidence": 3}},
+    "rps_country_interest": {"HR": {"capitals": {"score": 8.8, "confidence": 3}, "cities": {"score": 8.7, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1675236",
+    "rps": {"score": 7, "confidence": 3},
+    "rps_country": {"US": {"score": 7.7, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 8.3, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 8.7, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q523312",
+    "rps": {"score": 6.8, "confidence": 3},
+    "rps_country": {"FR": {"score": 7.4, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.6, "confidence": 3}},
+    "rps_country_interest": {"FR": {"landmarks": {"score": 8.2, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q3364639",
+    "rps": {"score": 6.9, "confidence": 2},
+    "rps_country": {"FR": {"score": 7.2, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.9, "confidence": 2}},
+    "rps_country_interest": {"FR": {"stateAndRegionalParks": {"score": 7.8, "confidence": 2}}}
+  }
+]

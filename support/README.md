@@ -1,6 +1,8 @@
 # Рабочие материалы Roampass
 
-**[RPS v2 · Актуальная методика оценки мест](rps-v2/METHOD.md)** — точка входа для нового анализа. Оценка приостановлена.
+**[Итоги RPS v2 после 02b](rps-v2/pilot/RESULTS.md)** · [Черновые оценки 400 мест](rps-v2/pilot/preview.csv)
+
+**[RPS v2 · Методика](rps-v2/METHOD.md)** · **[Пилот](rps-v2/pilot/README.md)** · **[Первый этап](rps-v2/pilot/results/01/README.md)** · **[Сравнение GPT и Claude](rps-v2/pilot/results/02/JOINT.md)**.
 
 | Задача | Где искать |
 |---|---|

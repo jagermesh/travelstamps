@@ -1,0 +1,512 @@
+[
+  {
+    "id": "wd:Q5243910",
+    "rps": {"score": 4.6, "confidence": 2},
+    "rps_country": {"US": {"score": 4.8, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1438571",
+    "rps": {"score": 5.1, "confidence": 1},
+    "rps_country": {
+      "AM": {"score": null, "confidence": 0},
+      "AZ": {"score": null, "confidence": 0}
+    },
+    "rps_interest": {
+      "lakes": {"score": 5.9, "confidence": 1},
+      "landmarks": {"score": 4.8, "confidence": 1}
+    },
+    "rps_country_interest": {
+      "AM": {
+        "lakes": {"score": null, "confidence": 0},
+        "landmarks": {"score": null, "confidence": 0}
+      },
+      "AZ": {
+        "lakes": {"score": null, "confidence": 0},
+        "landmarks": {"score": null, "confidence": 0}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "access", "note": "High-altitude border lake in a militarily sensitive area. Lawful visitor approaches and viewpoints on each national side are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q621001",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AO": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AO": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the city's own streetscapes, cultural institutions and visitor experiences. Major surrounding provincial attractions require separate evaluation."}
+    ]
+  },
+  {
+    "id": "wd:Q182378",
+    "rps": {"score": 6.2, "confidence": 3},
+    "rps_country": {"MY": {"score": 7.1, "confidence": 3}},
+    "rps_interest": {"capitals": {"score": 7.1, "confidence": 2}},
+    "rps_country_interest": {"MY": {"capitals": {"score": 7.7, "confidence": 3}}},
+    "issues": [
+      {"path": "/rps_interest/capitals", "kind": "group", "note": "Putrajaya is Malaysia's federal administrative centre. Kuala Lumpur remains the national capital."}
+    ]
+  },
+  {
+    "id": "wd:Q22362424",
+    "rps": {"score": 3.8, "confidence": 1},
+    "rps_country": {"CA": {"score": 4.4, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.7, "confidence": 1}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 4.8, "confidence": 1}}}
+  },
+  {
+    "id": "wd:Q174886",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"PH": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"PH": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of Catarman's distinctive townscape, heritage and cultural experiences within the municipality."}
+    ]
+  },
+  {
+    "id": "wd:Q1495651",
+    "rps": {"score": 7.1, "confidence": 3},
+    "rps_country": {"US": {"score": 7.3, "confidence": 3}},
+    "rps_interest": {
+      "lakes": {"score": 7.7, "confidence": 3},
+      "landmarks": {"score": 6.9, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "US": {
+        "lakes": {"score": 7.9, "confidence": 3},
+        "landmarks": {"score": 7.2, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q28785",
+    "rps": {"score": 8.8, "confidence": 3},
+    "rps_country": {"FR": {"score": 9, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 8.1, "confidence": 3},
+      "sacredPlaces": {"score": 8.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "FR": {
+        "historicSites": {"score": 8.4, "confidence": 3},
+        "sacredPlaces": {"score": 9, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "group", "note": "Sacré-Cœur is a basilica. The cathedral subtype is inaccurate."}
+    ]
+  },
+  {
+    "id": "wd:Q726539",
+    "rps": {"score": 6.4, "confidence": 2},
+    "rps_country": {"US": {"score": 6.6, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.5, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1971197",
+    "rps": {"score": 4.5, "confidence": 2},
+    "rps_country": {"BE": {"score": 5.4, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5, "confidence": 2},
+      "unesco": {"score": 5.4, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "BE": {
+        "landmarks": {"score": 5.9, "confidence": 2},
+        "unesco": {"score": 5.6, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q4929777",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of this park's forest features, public trails and distinctive landscape."}
+    ]
+  },
+  {
+    "id": "wd:Q18154291",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The protected area's specific habitats, observation opportunities and permitted visitor routes are insufficiently documented."}
+    ]
+  },
+  {
+    "id": "wd:Q37400",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"MM": {"score": 5.9, "confidence": 2}},
+    "rps_interest": {"capitals": {"score": 6.8, "confidence": 2}},
+    "rps_country_interest": {"MM": {"capitals": {"score": 7.5, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Public access to government buildings and civic spaces is uncertain. Assessment emphasizes the observable planned city and monumental architecture."}
+    ]
+  },
+  {
+    "id": "wd:Q862200",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"CA": {"score": 8, "confidence": 3}},
+    "rps_interest": {"natureReserves": {"score": 7.8, "confidence": 2}},
+    "rps_country_interest": {"CA": {"natureReserves": {"score": 8.3, "confidence": 2}}},
+    "issues": [
+      {"path": "/rps_interest/natureReserves", "kind": "group", "note": "A national marine park whose visitor experience includes freshwater habitats, island geology and submerged cultural heritage."}
+    ]
+  },
+  {
+    "id": "wd:Q45114",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"EE": {"score": 6.2, "confidence": 2}},
+    "rps_interest": {"regionalCities": {"score": 5.7, "confidence": 2}},
+    "rps_country_interest": {"EE": {"regionalCities": {"score": 6.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1621375",
+    "rps": {"score": 6.9, "confidence": 2},
+    "rps_country": {"IS": {"score": 6.6, "confidence": 2}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 7.3, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "IS": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 6.9, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "The specific filmed setting, its recognisability and its narrative importance in The Odyssey are unestablished."},
+      {"path": "/rps_country_interest/IS/filmLocations", "kind": "evidence", "note": "Insufficient scene-specific evidence to compare this filming location with Icelandic alternatives."}
+    ]
+  },
+  {
+    "id": "wd:Q605157",
+    "rps": {"score": 4.2, "confidence": 1},
+    "rps_country": {"IR": {"score": 4.8, "confidence": 1}},
+    "rps_interest": {"regionalCities": {"score": 5, "confidence": 1}},
+    "rps_country_interest": {"IR": {"regionalCities": {"score": 5.4, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Tentative assessment of its regional commercial character. Specific surviving historic buildings and visitor experiences are insufficiently known."}
+    ]
+  },
+  {
+    "id": "wd:Q2539582",
+    "rps": {"score": 6.3, "confidence": 2},
+    "rps_country": {"RS": {"score": 7.2, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.5, "confidence": 2},
+      "museums": {"score": 7.6, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "RS": {
+        "landmarks": {"score": 7.3, "confidence": 2},
+        "museums": {"score": 8.2, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q25006932",
+    "rps": {"score": 4.2, "confidence": 2},
+    "rps_country": {"US": {"score": 4.3, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q6063011",
+    "rps": {"score": 4.7, "confidence": 2},
+    "rps_country": {"MX": {"score": 5.1, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 3.8, "confidence": 2}},
+    "rps_country_interest": {"MX": {"nationalParks": {"score": 4.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1353",
+    "rps": {"score": 9.2, "confidence": 3},
+    "rps_country": {"IN": {"score": 9.6, "confidence": 3}},
+    "rps_interest": {"cities": {"score": 9.4, "confidence": 3}},
+    "rps_country_interest": {"IN": {"cities": {"score": 9.7, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q18191602",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"IL": {"score": 6.8, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 6.2, "confidence": 2}},
+    "rps_country_interest": {"IL": {"nationalParks": {"score": 7, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "geography", "note": "Assessment concerns the Yarkon sources and Tel Afek park in central Israel. The Jerusalem District listing appears inconsistent."}
+    ]
+  },
+  {
+    "id": "wd:Q175459",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AZ": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AZ": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Knowledge of Yevlakh's transport role is insufficient to assess its distinctive urban heritage and cultural experiences."}
+    ]
+  },
+  {
+    "id": "wd:Q72",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"CH": {"score": 8.4, "confidence": 3}},
+    "rps_interest": {"cities": {"score": 8.2, "confidence": 3}},
+    "rps_country_interest": {"CH": {"cities": {"score": 9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q1679526",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"UZ": {"score": null, "confidence": 0}},
+    "rps_interest": {"landmarks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"UZ": {"landmarks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "The Neanderthal discovery is archaeologically important. Permitted approaches, surviving visible evidence and on-site interpretation at the cave are uncertain."}
+    ]
+  },
+  {
+    "id": "wd:Q5178932",
+    "rps": {"score": 3.8, "confidence": 2},
+    "rps_country": {"US": {"score": 4, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.7, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q47531644",
+    "rps": {"score": 7.7, "confidence": 3},
+    "rps_country": {"ES": {"score": 8, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 8.4, "confidence": 3},
+      "unesco": {"score": 8.6, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "ES": {
+        "historicSites": {"score": 8.5, "confidence": 3},
+        "unesco": {"score": 8.5, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q614871",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"MK": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"MK": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the village's built heritage, local traditions and visitor experiences."},
+      {"path": "/rps_interest/regionalCities", "kind": "group", "note": "The settlement is described as a village in the supplied evidence."}
+    ]
+  },
+  {
+    "id": "wd:Q907980",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"NO": {"score": null, "confidence": 0}},
+    "rps_interest": {
+      "diveSites": {"score": null, "confidence": 0},
+      "landmarks": {"score": null, "confidence": 0}
+    },
+    "rps_country_interest": {
+      "NO": {
+        "diveSites": {"score": null, "confidence": 0},
+        "landmarks": {"score": null, "confidence": 0}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "access", "note": "The Jutland battlecruiser wreck is a military grave. Lawful diving arrangements, wreck condition and practically observable features are uncertain."},
+      {"path": "/rps_country/NO", "kind": "geography", "note": "Offshore North Sea wreck. Its applicable maritime jurisdiction and visitor approach require confirmation."}
+    ]
+  },
+  {
+    "id": "wd:Q28041086",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"AE": {"score": 6.5, "confidence": 2}},
+    "rps_interest": {"landmarks": {"score": 4.3, "confidence": 2}},
+    "rps_country_interest": {"AE": {"landmarks": {"score": 4.9, "confidence": 2}}},
+    "issues": [
+      {"path": "/rps_interest/landmarks", "kind": "group", "note": "The principal experience is a family theme park with rides and interactive LEGO displays."}
+    ]
+  },
+  {
+    "id": "wd:Q4804209",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"CA": {"score": 5.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.8, "confidence": 2}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 5.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2812162",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"PE": {"score": null, "confidence": 0}},
+    "rps_interest": {"nationalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"PE": {"nationalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Remote Amazonian wilderness with sensitive indigenous territories. Insufficient knowledge of authorized tourism routes and responsible firsthand wildlife observation."}
+    ]
+  },
+  {
+    "id": "wd:Q1552366",
+    "rps": {"score": 7.9, "confidence": 3},
+    "rps_country": {"FR": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": 7.1, "confidence": 2},
+      "landmarks": {"score": 8.4, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "FR": {
+        "filmLocations": {"score": 7.6, "confidence": 2},
+        "landmarks": {"score": 8.5, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q7531831",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"US": {"score": 6.1, "confidence": 2}},
+    "rps_interest": {"natureReserves": {"score": 6.1, "confidence": 1}},
+    "rps_country_interest": {"US": {"natureReserves": {"score": 6.3, "confidence": 1}}},
+    "issues": [
+      {"path": "", "kind": "group", "note": "Sitgreaves is a multiple-use national forest. Its boundary and visitor experiences must be distinguished from the jointly administered Apache National Forest."}
+    ]
+  },
+  {
+    "id": "wd:Q957441",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"RU": {"score": 8.5, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 8.4, "confidence": 3}},
+    "rps_country_interest": {"RU": {"landmarks": {"score": 8.9, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q5316",
+    "rps": {"score": 8.2, "confidence": 3},
+    "rps_country": {"HR": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {"historicSites": {"score": 8.1, "confidence": 3}},
+    "rps_country_interest": {"HR": {"historicSites": {"score": 8.6, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q43301",
+    "rps": {"score": 4.6, "confidence": 3},
+    "rps_country": {"US": {"score": 4.8, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 5.5, "confidence": 2}},
+    "rps_country_interest": {"US": {"regionalCities": {"score": 5.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q5332726",
+    "rps": {"score": 3.9, "confidence": 1},
+    "rps_country": {"CA": {"score": 4.2, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.8, "confidence": 1}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 4.7, "confidence": 1}}}
+  },
+  {
+    "id": "wd:Q482497",
+    "rps": {"score": 1.7, "confidence": 2},
+    "rps_country": {"KR": {"score": 2, "confidence": 2}},
+    "rps_interest": {"airports": {"score": 3.6, "confidence": 2}},
+    "rps_country_interest": {"KR": {"airports": {"score": 4.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q3895675",
+    "rps": {"score": 6.4, "confidence": 2},
+    "rps_country": {"IT": {"score": 6.7, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.1, "confidence": 2}},
+    "rps_country_interest": {"IT": {"stateAndRegionalParks": {"score": 7.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1983875",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"AZ": {"score": null, "confidence": 0}},
+    "rps_interest": {"regionalCities": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"AZ": {"regionalCities": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the city's architectural heritage, cultural institutions and distinctive experiences of regional life."}
+    ]
+  },
+  {
+    "id": "wd:Q635826",
+    "rps": {"score": 1.6, "confidence": 2},
+    "rps_country": {"AE": {"score": 1.9, "confidence": 2}},
+    "rps_interest": {"airports": {"score": 3.3, "confidence": 2}},
+    "rps_country_interest": {"AE": {"airports": {"score": 3.8, "confidence": 2}}},
+    "issues": [
+      {"path": "", "kind": "identity", "note": "Assessment concerns the operating international airport opened in 1977. Sharjah's historic Al Mahatta airfield and aviation museum are separate sites."}
+    ]
+  },
+  {
+    "id": "wd:Q2450190",
+    "rps": {"score": 6.5, "confidence": 3},
+    "rps_country": {"GB": {"score": 7.2, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 7.8, "confidence": 3}},
+    "rps_country_interest": {"GB": {"landmarks": {"score": 8.1, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q7515842",
+    "rps": {"score": 4.2, "confidence": 1},
+    "rps_country": {"CA": {"score": 4.5, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.2, "confidence": 1}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": 5.1, "confidence": 1}}}
+  },
+  {
+    "id": "wd:Q5600560",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"CA": {"score": null, "confidence": 0}},
+    "rps_interest": {"stateAndRegionalParks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"CA": {"stateAndRegionalParks": {"score": null, "confidence": 0}}},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the reserve's distinctive habitats and permitted public observation or walking opportunities."}
+    ]
+  },
+  {
+    "id": "wd:Q4878067",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"US": {"score": 5.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 5.9, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 5.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q6037673",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"TR": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 6.4, "confidence": 2}},
+    "rps_country_interest": {"TR": {"nationalParks": {"score": 7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q5586047",
+    "rps": {"score": 3.3, "confidence": 1},
+    "rps_country": {"US": {"score": 3.5, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4, "confidence": 1}}}
+  },
+  {
+    "id": "wd:Q328352",
+    "rps": {"score": 7.5, "confidence": 3},
+    "rps_country": {"DE": {"score": 7.9, "confidence": 3}},
+    "rps_interest": {
+      "filmLocations": {"score": null, "confidence": 0},
+      "landmarks": {"score": 8.1, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "DE": {
+        "filmLocations": {"score": null, "confidence": 0},
+        "landmarks": {"score": 8.3, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "Insufficient knowledge of the exact scenes, recognisable architectural features and narrative contribution in The Three Musketeers."},
+      {"path": "/rps_country_interest/DE/filmLocations", "kind": "evidence", "note": "The supplied film association provides insufficient scene-level evidence for comparison with other German locations."}
+    ]
+  },
+  {
+    "id": "wd:Q8826",
+    "rps": {"score": 8.3, "confidence": 3},
+    "rps_country": {"ES": {"score": 8.6, "confidence": 3}},
+    "rps_interest": {"regionalCities": {"score": 8.7, "confidence": 3}},
+    "rps_country_interest": {"ES": {"regionalCities": {"score": 8.9, "confidence": 3}}}
+  }
+]

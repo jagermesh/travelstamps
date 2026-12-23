@@ -1,0 +1,272 @@
+﻿id,axis,country,group,name,GPT02a,GPT02b,Claude02a,Claude02b,gap_gpt_minus_claude,position_GPT02a,position_GPT02b,position_Claude02a,position_Claude02b,spread_gpt,spread_claude,packets
+wd:Q220289,rps,,,Grand Canyon National Park,9.85,9.75,9.9,9.7,0.2,1,1,1,1,0.0,0.2,"T04,T05"
+wd:Q351,rps,,,Yellowstone National Park,9.8,9.7,9.8,9.35,0.45,4,4,2,6,0.0,0.3,"T04,T05"
+wd:Q36332,rps,,,Iguazu Falls,9.8,9.6,9.75,9.4,0.35,2,5,3,5,0.1,0.0,"T04,T05"
+wd:Q7343,rps,,,Great Barrier Reef,9.75,9.75,9.7,9.6,0.1,5,2,4,2,0.0,0.2,"T04,T05"
+wd:Q19675,rps,,,Louvre Museum,9.75,9.55,9.65,9.15,0.5,6,6,5,9,0.1,0.3,"T04,T05"
+wd:Q180402,rps,,,Yosemite National Park,9.65,9.4,9.65,9.3,0.35,8,8,6,7,0.1,0.0,"T04,T05"
+wd:Q522862,rps,,,Karnak Temple Complex,9.6,9.2,9.6,9.05,0.55,9,12,7,11,0.0,0.5,"T04,T05"
+wd:Q513,rps,,,Mount Everest,9.8,9.2,9.55,9.15,0.4,3,13,8,10,0.1,0.5,"T04,T05"
+wd:Q10285,rps,,,Colosseum,9.7,9.7,9.5,9.45,0.05,7,3,9,4,0.0,0.5,"T04,T05"
+wd:Q43278,rps,,,Victoria Falls,9.55,9.5,9.5,9.25,0.25,11,7,10,8,0.0,0.3,"T04,T05"
+wd:Q243,rps,,,Eiffel Tower,9.55,9.35,9.45,9.5,-0.05,10,9,11,3,0.1,0.2,"T04,T05"
+wd:Q85,rps,,,Cairo,9.5,8.85,9.2,8.35,0.85,12,18,12,16,0.0,0.5,"T04,T05"
+wd:Q34221,rps,,,Niagara Falls,9.5,9.0,9.1,8.65,0.45,13,15,13,13,0.0,0.1,"T04,T05"
+wd:Q181185,rps,,,Disneyland,9.05,8.65,9.0,7.95,1.05,17,20,14,25,0.2,0.7,"T04,T05"
+wd:Q193163,rps,,,Temple Mount,9.2,8.9,8.95,8.25,0.7,15,17,15,18,0.1,0.1,"T04,T05"
+wd:Q44889,rps,,,Son Doong Cave,9.05,8.9,8.9,8.4,0.5,18,16,16,15,0.2,0.2,"T04,T05"
+wd:Q80299,rps,,,Angel Falls,9.4,9.0,8.85,7.9,0.95,14,14,17,26,0.1,0.8,"T04,T05"
+wd:Q64004,rps,,,Grindelwald,8.75,7.7,8.75,7.65,1.1,24,41,18,29,0.1,0.1,"T04,T05"
+wd:Q45178,rps,,,Sydney Opera House,9.15,9.35,8.7,8.75,-0.05,16,10,19,12,0.4,0.1,"T04,T05"
+wd:Q23800,rps,,,Valletta,8.75,8.1,8.65,7.7,0.95,27,30,20,28,0.1,1.0,"T04,T05"
+wd:Q1031716,rps,,,Niagara Falls State Park,8.8,8.2,8.6,7.15,1.45,22,29,21,38,0.0,1.5,"T04,T05"
+wd:Q62378,rps,,,Tower of London,8.75,8.75,8.55,8.2,0.35,26,19,22,23,0.1,0.6,"T04,T05"
+wd:Q2868,rps,,,Lima,8.65,6.45,8.4,5.9,2.5,30,49,23,50,,,T05
+wd:Q931733,rps,,,Walls of Dubrovnik,8.45,8.5,8.4,8.2,0.2,36,23,24,24,0.0,0.8,"T04,T05"
+wd:Q194057,rps,,,Mount Rainier,8.55,8.2,8.35,7.55,0.8,31,28,25,32,0.3,0.3,"T04,T05"
+wd:Q11739,rps,,,Lahore,8.8,7.0,8.3,7.0,1.3,21,47,26,41,,,T04
+wd:Q14773,rps,,,Macau,8.75,7.25,8.3,6.8,1.5,25,46,27,45,,,T05
+wd:Q9202,rps,,,Statue of Liberty,8.95,8.65,8.3,8.35,-0.05,19,21,28,17,0.2,0.1,"T04,T05"
+wd:Q39671,rps,,,Stonehenge,8.7,8.4,8.25,8.2,0.05,29,26,29,22,0.1,0.4,"T04,T05"
+wd:Q206194,rps,,,Citadelle Laferrière,8.3,7.5,8.2,7.25,0.95,40,43,30,36,0.0,1.1,"T04,T05"
+wd:Q44440,rps,,,Golden Gate Bridge,8.8,9.3,8.2,8.5,-0.3,20,11,31,14,0.2,0.2,"T04,T05"
+wd:Q1670879,rps,,,San Blas Islands,8.45,7.4,8.2,6.9,1.3,34,44,32,43,,,T05
+wd:Q1080683,rps,,,Tatra National Park,8.45,6.85,8.2,6.6,1.6,35,48,33,46,,,T05
+wd:Q33986,rps,,,Valparaíso,8.35,7.3,8.1,7.2,0.9,39,45,34,37,,,T04
+wd:Q755514,rps,,,Hypogeum of Ħal Saflieni,8.3,7.7,8.0,6.85,1.15,42,42,35,44,0.4,1.1,"T04,T05"
+wd:Q127469,rps,,,Lake Wakatipu,8.5,7.9,8,8.2,-0.2,32,36,36,20,,,T04
+wd:Q173882,rps,,,St Paul's Cathedral,8.5,8.0,8,7.0,1.0,33,32,37,42,,,T05
+wd:Q3593555,rps,,,Chuuk Lagoon,8.0,8.55,7.9,7.3,0.6,45,22,38,35,,,T05
+wd:Q223385,rps,,,Cueva de las Manos,8.3,7.95,7.9,7.5,0.4,41,33,39,33,,,T04
+wd:Q1345090,rps,,,Disney's Hollywood Studios,8.35,7.7,7.9,7.0,0.9,38,40,40,40,,,T04
+wd:Q188617,rps,,,Kew Gardens,8.25,7.9,7.9,7.6,0.3,43,35,41,31,,,T04
+wd:Q6535830,rps,,,"Levoča, Spiš Castle and the associated cultural monuments",7.75,6.1,7.85,6.5,1.35,47,50,42,47,0.1,1.0,"T04,T05"
+wd:Q160409,rps,,,Central Park,8.0,8.3,7.8,7.1,0.7,44,27,43,39,,,T05
+wd:Q86486,rps,,,Great Blue Hole,8.75,8.4,7.8,8.2,-0.4,23,24,44,19,,,T04
+wd:Q869540,rps,,,Kleine Scheidegg,8.4,7.95,7.8,7.4,0.4,37,34,45,34,,,T04
+wd:Q148554,rps,,,National Museum of Natural History,7.9,7.8,7.8,6.5,1.3,46,37,46,48,,,T05
+wd:Q39739,rps,,,Aconcagua,8.7,8.0,7.7,7.6,0.1,28,31,47,30,,,T04
+wd:Q521527,rps,,,Bardenas Reales,7.3,7.7,7.6,6.2,1.4,50,39,48,49,,,T05
+wd:Q4243083,rps,,,Haʻena State Park,7.55,8.4,7.6,7.7,-0.1,49,25,49,27,,,T04
+wd:Q1362681,rps,,,Peyto Lake,7.6,7.8,7.5,8.2,-0.7,48,38,50,21,,,T04
+wd:Q56980144,rps,,,Lofotodden National Park,8.4,6.8,8.3,,,,,,,,,T05
+wd:Q1080683,rps_country,SK,,Tatra National Park,9.8,9.0,9.7,9.0,0.7,1,1,1,1,,,T02
+wd:Q16912647,rps_country,SK,,Historic Town of Banská Štiavnica and the Technical Monuments in its Vicinity,9.3,8.3,9.3,7.9,1.4,3,3,2,5,,,T02
+wd:Q6535830,rps_country,SK,,"Levoča, Spiš Castle and the associated cultural monuments",9.4,8.3,9.2,8.3,0.9,2,4,3,3,,,T02
+wd:Q1780,rps_country,SK,,Bratislava,9.25,7.65,9.1,7.8,1.3,4,7,4,6,,,T02
+wd:Q1507799,rps_country,SK,,Slovak Paradise National Park,9.15,8.3,9,8.4,0.6,5,5,5,2,,,T02
+wd:Q205558,rps_country,SK,,Spiš Castle,9.1,8.35,8.9,8.0,0.9,6,2,6,4,,,T02
+wd:Q29894,rps_country,SK,,Orava Castle,8.95,7.75,8.8,7.2,1.6,7,6,7,10,,,T02
+wd:Q17634781,rps_country,SK,,Bardejov Town Conservation Reserve,8.6,7.0,8.7,6.7,2.0,11,11,8,15,,,T02
+wd:Q25409,rps_country,SK,,Košice,8.8,7.0,8.6,7.1,1.5,9,12,9,11,,,T02
+wd:Q1567025,rps_country,SK,,Malá Fatra National Park,8.7,7.0,8.5,6.8,1.7,10,13,10,14,,,T02
+wd:Q471717,rps_country,SK,,Wooden churches of the Slovak Carpathians,8.5,7.15,8.5,6.5,2.0,13,10,11,17,,,T02
+wd:Q392489,rps_country,SK,,Štrbské pleso,8.45,6.8,8.4,6.9,1.5,15,17,12,13,,,T02
+wd:Q284340,rps_country,SK,,Dobšinská Ice Cave,8.3,7.4,8.3,7.3,1.0,17,8,13,9,,,T02
+wd:Q1767601,rps_country,SK,,Low Tatras National Park,8.55,7.2,8.3,7.6,0.7,12,9,14,7,,,T02
+wd:Q1783680,rps_country,SK,,Pieniny National Park,8.1,6.0,8.2,5.4,2.8,22,27,15,28,,,T02
+wd:Q144454,rps_country,SK,,Tatranská Lomnica,8.4,6.95,8.2,6.0,2.2,16,14,16,22,,,T02
+wd:Q608090,rps_country,SK,,Caves of Aggtelek Karst and Slovak Karst,8.8,6.0,8.1,7.0,1.1,8,24,17,12,,,T02
+wd:Q1075804,rps_country,SK,,Ochtinská Aragonite Cave,8.15,6.0,8.1,5.6,2.5,21,26,18,26,,,T02
+wd:Q392483,rps_country,SK,,Štrbské Pleso,8.5,5.75,8.1,5.0,3.1,14,30,19,32,,,T02
+wd:Q830976,rps_country,SK,,Devín Castle,8.15,6.35,8,6.1,1.9,20,22,20,21,,,T02
+wd:Q392365,rps_country,SK,,Vlkolínec,8.1,6.4,8,6.3,1.7,24,21,21,19,,,T02
+wd:Q593311,rps_country,SK,,Bratislava Castle,8.15,6.8,7.9,6.4,1.5,19,16,22,18,,,T02
+wd:Q672936,rps_country,SK,,Rysy,8.1,6.9,7.9,7.4,0.5,23,15,23,8,,,T02
+wd:Q908287,rps_country,SK,,Domica,7.9,5.8,7.8,6.2,1.6,26,29,24,20,,,T02
+wd:Q282536,rps_country,SK,,Jasná,7.9,6.4,7.8,5.7,2.1,27,20,25,25,,,T02
+wd:Q145002,rps_country,SK,,Trenčín,7.95,5.15,7.7,5.5,2.2,25,34,26,27,,,T02
+wd:Q958003,rps_country,SK,,Veľká Fatra National Park,7.8,6.2,7.7,4.9,2.8,29,23,27,33,,,T02
+wd:Q607612,rps_country,SK,,Poloniny National Park,7.7,5.0,7.6,4.2,3.4,33,38,28,40,,,T02
+wd:Q156011,rps_country,SK,,Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe,7.7,4.45,7.5,4.5,3.0,30,42,29,37,,,T02
+wd:Q144983,rps_country,SK,,Banská Bystrica,7.7,5.1,7.5,4.7,2.8,31,35,30,35,,,T02
+wd:Q15631840,rps_country,SK,,Museum of the Slovak Village,7.6,5.1,7.4,5.2,2.2,34,36,31,30,,,T02
+wd:Q721773,rps_country,SK,,Mengusovská dolina,7.7,6.0,7.3,4.8,2.5,32,25,32,34,,,T02
+wd:Q26397,rps_country,SK,,Nitra,7.4,5.3,7.3,4.6,2.7,37,33,33,36,,,T02
+wd:Q81213,rps_country,SK,,Gerlachovský štít,7.8,6.5,7.2,5.3,1.9,28,19,34,29,,,T02
+wd:Q1351150,rps_country,SK,,Slovak Karst National Park,8.2,6.0,7.2,5.9,1.3,18,28,35,23,,,T02
+wd:Q1186716,rps_country,SK,,Demänovská Ice Cave,7.3,6.7,7,6.6,0.4,40,18,36,16,,,T02
+wd:Q1968946,rps_country,SK,,Muránska planina National Park,7.5,4.95,7,4.1,2.9,35,40,37,41,,,T02
+wd:Q4120060,rps_country,SK,,Andy Warhol Museum of Modern Art,7.3,5.5,6.9,5.8,1.1,39,31,38,24,,,T02
+wd:Q1786462,rps_country,SK,,Stužica,7.4,4.75,6.9,3.9,3.0,38,41,39,43,,,T02
+wd:Q1744024,rps_country,SK,,Slovak National Gallery,7.5,4.4,6.8,4.0,2.8,36,43,40,42,,,T02
+wd:Q837291,rps_country,SK,,Bridge of the Slovak National Uprising,6.9,5.4,6.6,5.1,1.5,42,32,41,31,,,T02
+wd:Q920499,rps_country,SK,,Jasovská Cave,6.9,4.95,6.4,4.4,2.0,43,39,42,38,,,T02
+wd:Q1635442,rps_country,SK,,Manínska Gorge,7.0,5.0,6.3,4.3,2.0,41,37,43,39,,,T02
+wd:Q220289,rps_country,US,,Grand Canyon National Park,9.85,9.9,9.9,9.8,0.1,2,1,1,1,,,T03
+wd:Q351,rps_country,US,,Yellowstone National Park,9.9,9.85,9.9,9.7,0.2,1,2,2,2,,,T03
+wd:Q180402,rps_country,US,,Yosemite National Park,9.8,9.75,9.8,9.6,0.2,3,3,3,3,,,T03
+wd:Q9202,rps_country,US,,Statue of Liberty,9.7,9.3,9.5,8.9,0.6,4,4,4,5,,,T03
+wd:Q181185,rps_country,US,,Disneyland,9.05,8.15,9.1,8.2,0.9,8,12,5,9,,,T03
+wd:Q44440,rps_country,US,,Golden Gate Bridge,9.35,9.25,9,9.0,0.0,5,5,6,4,,,T03
+wd:Q194057,rps_country,US,,Mount Rainier,9.0,9.05,8.9,8.6,0.3,9,6,7,6,,,T03
+wd:Q34221,rps_country,US,,Niagara Falls,9.1,8.9,8.8,8.4,0.4,6,7,8,7,,,T03
+wd:Q1031716,rps_country,US,,Niagara Falls State Park,9.1,8.55,8.8,7.8,1.0,7,9,9,16,,,T03
+wd:Q160409,rps_country,US,,Central Park,8.9,8.6,8.7,8.2,0.5,10,8,10,8,,,T03
+wd:Q148554,rps_country,US,,National Museum of Natural History,8.6,8.3,8.6,8.0,0.6,11,11,11,11,,,T03
+wd:Q29247,rps_country,US,,Getty Center,8.55,7.2,8.4,7.4,1.0,12,22,12,20,,,T03
+wd:Q1803230,rps_country,US,,Custer State Park,8.5,7.9,8.3,7.7,0.6,13,13,13,17,,,T03
+wd:Q4243083,rps_country,US,,Haʻena State Park,8.15,8.45,8.2,8.0,0.2,16,10,14,10,,,T03
+wd:Q920014,rps_country,US,,Valley of Fire State Park,8.1,7.9,8.1,7.9,0.2,17,16,15,13,,,T03
+wd:Q49483307,rps_country,US,,Dinosaur National Monument,8.4,7.7,8,7.8,0.2,14,18,16,15,,,T03
+wd:Q1345090,rps_country,US,,Disney's Hollywood Studios,8.0,7.1,8,6.8,1.2,18,26,17,26,,,T03
+wd:Q129470,rps_country,US,,Dead Horse Point State Park,7.6,7.9,7.7,7.9,-0.2,21,14,18,12,,,T03
+wd:Q7974703,rps_country,US,,Watkins Glen State Park,7.6,7.75,7.7,7.7,0.0,22,17,19,18,,,T03
+wd:Q3364021,rps_country,US,,Big Basin Redwoods State Park,7.3,7.25,7.4,7.2,0.2,26,21,20,21,,,T03
+wd:Q636275,rps_country,US,,New York Botanical Garden,7.55,6.55,7.4,6.8,0.6,23,29,21,29,,,T03
+wd:Q5875771,rps_country,US,,Hocking Hills State Park,7.4,7.2,7.3,7.0,0.3,24,24,22,25,,,T03
+wd:Q1852803,rps_country,US,,Missouri Botanical Garden,7.7,7.6,7.3,6.8,0.5,20,19,23,27,,,T03
+wd:Q38586,rps_country,US,,Nevada Fall,7.8,7.9,7.3,6.8,0.5,19,15,24,28,,,T03
+wd:Q1226698,rps_country,US,,Dinosaur National Monument,8.25,7.15,7.2,7.8,-0.6,15,25,25,14,,,T03
+wd:Q1034391,rps_country,US,,Cape Disappointment State Park,6.9,6.6,7.1,7.0,0.1,32,28,26,23,,,T03
+wd:Q3545006,rps_country,US,,USS Cairo,7.15,5.35,7.1,4.8,2.3,29,36,27,41,,,T03
+wd:Q2360422,rps_country,US,,Bridalveil Fall,7.25,7.55,7,7.0,0.0,27,20,28,22,,,T03
+wd:Q38402,rps_country,US,,Dry Falls,7.35,6.1,6.9,5.8,1.1,25,32,29,35,,,T03
+wd:Q12069108,rps_country,US,,Silver Lake State Park,6.6,5.0,6.9,5.8,1.1,37,39,30,37,,,T03
+wd:Q1303080,rps_country,US,,Goosenecks State Park,7.0,6.3,6.8,6.3,0.5,31,30,31,32,,,T03
+wd:Q6773595,rps_country,US,,Marshall Gold Discovery State Historic Park,6.85,6.1,6.8,6.6,0.2,33,33,32,30,,,T03
+wd:Q2105159,rps_country,US,,Portland Head Light,7.2,7.1,6.8,7.6,-0.8,28,27,33,19,,,T03
+wd:Q14693765,rps_country,US,,Fort Stevens State Park,6.6,4.8,6.6,5.8,0.8,36,40,34,36,,,T03
+wd:Q895891,rps_country,US,,Boyce Thompson Arboretum,6.7,5.7,6.5,5.6,0.9,35,35,35,38,,,T03
+wd:Q5374101,rps_country,US,,Empire Mine State Historic Park,6.75,5.2,6.5,6.0,0.5,34,37,36,34,,,T03
+wd:Q37938140,rps_country,US,,Heceta Head Lighthouse State Scenic Viewpoint,7.1,7.2,6.5,7.0,-0.5,30,23,37,24,,,T03
+wd:Q5491714,rps_country,US,,Franklin Mountains State Park,6.4,4.4,6.3,4.8,1.5,40,41,38,40,,,T03
+wd:Q7193314,rps_country,US,,Pigeon Point Lighthouse,6.5,6.2,6.3,6.6,-0.3,38,31,39,31,,,T03
+wd:Q812894,rps_country,US,,Beacon Rock State Park,6.4,6.0,6.2,6.0,0.2,39,34,40,33,,,T03
+wd:Q4889745,rps_country,US,,Bennett Spring State Park,5.7,5.0,5.5,5.0,0.5,41,38,41,39,,,T03
+wd:Q1031716,rps_country_interest,US,stateAndRegionalParks,Niagara Falls State Park,9.7,9.25,9.6,9.1,0.5,1,1,1,1,,,T01
+wd:Q1803230,rps_country_interest,US,stateAndRegionalParks,Custer State Park,9.4,8.8,9.4,8.4,1.0,2,3,2,6,,,T01
+wd:Q920014,rps_country_interest,US,stateAndRegionalParks,Valley of Fire State Park,9.2,9.0,9.3,8.7,0.6,3,2,3,4,,,T01
+wd:Q129470,rps_country_interest,US,stateAndRegionalParks,Dead Horse Point State Park,8.9,8.8,8.9,8.8,0.1,5,4,4,3,,,T01
+wd:Q7974703,rps_country_interest,US,stateAndRegionalParks,Watkins Glen State Park,8.7,8.6,8.8,8.6,0.2,7,6,5,5,,,T01
+wd:Q5875771,rps_country_interest,US,stateAndRegionalParks,Hocking Hills State Park,8.5,8.0,8.7,8.0,0.7,8,9,6,7,,,T01
+wd:Q3364021,rps_country_interest,US,stateAndRegionalParks,Big Basin Redwoods State Park,8.8,8.3,8.6,7.8,0.8,6,7,7,8,,,T01
+wd:Q4243083,rps_country_interest,US,stateAndRegionalParks,Haʻena State Park,9.1,8.8,8.5,9.0,-0.5,4,5,8,2,,,T01
+wd:Q1034391,rps_country_interest,US,stateAndRegionalParks,Cape Disappointment State Park,8.05,7.6,7.9,7.6,0.3,9,10,9,9,,,T01
+wd:Q12069108,rps_country_interest,US,stateAndRegionalParks,Silver Lake State Park,7.75,6.9,7.8,6.1,1.7,12,15,10,18,,,T01
+wd:Q1303080,rps_country_interest,US,stateAndRegionalParks,Goosenecks State Park,7.95,7.35,7.7,6.7,1.0,10,12,11,14,,,T01
+wd:Q812894,rps_country_interest,US,stateAndRegionalParks,Beacon Rock State Park,7.6,7.4,7.6,7.0,0.6,14,11,12,12,,,T01
+wd:Q6773595,rps_country_interest,US,stateAndRegionalParks,Marshall Gold Discovery State Historic Park,7.4,7.25,7.6,7.2,0.4,16,13,13,11,,,T01
+wd:Q895891,rps_country_interest,US,stateAndRegionalParks,Boyce Thompson Arboretum,7.65,7.05,7.5,6.8,0.7,13,14,14,13,,,T01
+wd:Q14693765,rps_country_interest,US,stateAndRegionalParks,Fort Stevens State Park,7.3,6.75,7.5,6.3,1.2,18,17,15,16,,,T01
+wd:Q37938140,rps_country_interest,US,stateAndRegionalParks,Heceta Head Lighthouse State Scenic Viewpoint,7.85,8.0,7.5,7.4,0.1,11,8,16,10,,,T01
+wd:Q5374101,rps_country_interest,US,stateAndRegionalParks,Empire Mine State Historic Park,7.3,6.75,7.3,6.2,1.1,17,16,17,17,,,T01
+wd:Q5491714,rps_country_interest,US,stateAndRegionalParks,Franklin Mountains State Park,7.5,6.5,7.3,6.0,1.3,15,18,18,19,,,T01
+wd:Q12060088,rps_country_interest,US,stateAndRegionalParks,Highlands Hammock State Park,6.95,5.9,7.1,5.8,1.3,21,23,19,20,,,T01
+wd:Q1073221,rps_country_interest,US,stateAndRegionalParks,China Camp State Park,7.1,5.4,6.8,4.8,2.0,20,30,20,29,,,T01
+wd:Q1206843,rps_country_interest,US,stateAndRegionalParks,Devils Punch Bowl State Natural Area,6.5,5.85,6.7,5.0,1.7,30,25,21,27,,,T01
+wd:Q7913263,rps_country_interest,US,stateAndRegionalParks,Van Damme State Park,7.15,6.3,6.7,5.7,1.0,19,20,22,21,,,T01
+wd:Q3364003,rps_country_interest,US,stateAndRegionalParks,Alfred B. Maclay Gardens State Park,6.5,5.55,6.6,5.4,1.2,29,28,23,23,,,T01
+wd:Q4889745,rps_country_interest,US,stateAndRegionalParks,Bennett Spring State Park,6.8,6.05,6.6,5.5,1.1,23,22,24,22,,,T01
+wd:Q6817931,rps_country_interest,US,stateAndRegionalParks,Meramec State Park,6.55,5.75,6.6,5.2,1.4,27,26,25,25,,,T01
+wd:Q6523617,rps_country_interest,US,stateAndRegionalParks,Leo Carrillo State Park,6.95,6.4,6.5,6.4,0.1,22,19,26,15,,,T01
+wd:Q7071861,rps_country_interest,US,stateAndRegionalParks,O'Leno State Park,6.4,5.55,6.5,3.9,2.6,32,29,27,35,,,T01
+wd:Q49550396,rps_country_interest,US,stateAndRegionalParks,Ringing Rocks County Park,6.8,5.9,6.4,5.1,1.3,24,24,28,26,,,T01
+wd:Q34867210,rps_country_interest,US,stateAndRegionalParks,Twin Lights State Historic Site,6.55,5.35,6.4,4.4,2.0,28,31,29,33,,,T01
+wd:Q7996357,rps_country_interest,US,stateAndRegionalParks,Whitewater State Park,6.75,5.3,6.4,4.9,1.5,25,32,30,28,,,T01
+wd:Q7974749,rps_country_interest,US,stateAndRegionalParks,Watoga State Park,6.3,5.6,6.2,4.7,1.5,33,27,31,30,,,T01
+wd:Q7440533,rps_country_interest,US,stateAndRegionalParks,Seal Rock State Recreation Site,6.7,4.8,6.1,4.1,2.0,26,33,32,34,,,T01
+wd:Q7412337,rps_country_interest,US,stateAndRegionalParks,Samuel P. Taylor State Park,6.5,6.2,6.0,5.3,0.7,31,21,33,24,,,T01
+wd:Q7206280,rps_country_interest,US,stateAndRegionalParks,Pocahontas State Park,5.85,4.0,5.6,4.6,1.0,35,36,34,31,,,T01
+wd:Q5091041,rps_country_interest,US,stateAndRegionalParks,Chenango Valley State Park,5.5,4.7,5.4,3.8,1.6,36,34,35,36,,,T01
+wd:Q5433972,rps_country_interest,US,stateAndRegionalParks,Fannin Battleground State Historic Site,5.85,3.6,5.1,3.4,1.7,34,37,36,37,,,T01
+wd:Q5519740,rps_country_interest,US,stateAndRegionalParks,Gambrill State Park,5.4,4.7,5.0,4.5,0.5,37,35,37,32,,,T01
+wd:Q122832657,rps_country_interest,US,stateAndRegionalParks,Patos Island State Park,6.3,4.8,6.8,,,,,,,,,T01
+wd:Q49495251,rps_country_interest,US,stateAndRegionalParks,Granite State Park,5.7,4.0,,,,,,,,,,T01
+wd:Q7898741,rps_country_interest,US,stateAndRegionalParks,Upper Las Virgenes Canyon Open Space Preserve,5.5,5.3,5.0,,,,,,,,,T01
+wd:Q7993526,rps_country_interest,US,stateAndRegionalParks,Whetstone Gulf State Park,6.4,4.5,6.3,,,,,,,,,T01
+wd:Q243,rps_interest,,landmarks,Eiffel Tower,9.9,9.9,9.9,9.9,0.0,1,1,1,1,0.0,0.0,"T07,T08"
+wd:Q36332,rps_interest,,landmarks,Iguazu Falls,9.75,9.65,9.7,8.45,1.25,2,2,2,9,0.0,0.5,"T07,T08"
+wd:Q513,rps_interest,,landmarks,Mount Everest,9.75,8.7,9.7,7.9,1.8,3,10,3,12,0.2,1.0,"T07,T08"
+wd:Q9202,rps_interest,,landmarks,Statue of Liberty,9.75,9.45,9.65,9.4,0.25,4,6,4,4,0.3,0.2,"T07,T08"
+wd:Q45178,rps_interest,,landmarks,Sydney Opera House,9.7,9.65,9.6,9.6,0.0,6,3,5,2,0.0,0.0,"T07,T08"
+wd:Q43278,rps_interest,,landmarks,Victoria Falls,9.6,8.8,9.6,8.55,1.05,9,9,6,8,0.0,0.5,"T07,T08"
+wd:Q44440,rps_interest,,landmarks,Golden Gate Bridge,9.6,9.6,9.35,9.55,-0.2,7,4,7,3,0.1,0.3,"T07,T08"
+wd:Q34221,rps_interest,,landmarks,Niagara Falls,9.7,9.0,9.3,8.65,0.65,5,7,8,6,0.2,0.5,"T07,T08"
+wd:Q39671,rps_interest,,landmarks,Stonehenge,9.6,9.6,9.3,9.1,0.2,8,5,9,5,0.4,0.2,"T07,T08"
+wd:Q19675,rps_interest,,landmarks,Louvre Museum,9.35,8.8,9.25,8.55,0.7,10,8,10,7,0.1,0.1,"T07,T08"
+wd:Q80299,rps_interest,,landmarks,Angel Falls,9.2,8.3,9.15,7.8,1.35,11,11,11,13,0.3,0.4,"T07,T08"
+wd:Q44889,rps_interest,,landmarks,Son Doong Cave,9.15,7.15,8.9,6.75,2.15,13,26,12,19,0.0,0.7,"T07,T08"
+wd:Q931733,rps_interest,,landmarks,Walls of Dubrovnik,9.0,8.2,8.9,8.1,0.8,15,12,13,10,0.2,0.2,"T07,T08"
+wd:Q160409,rps_interest,,landmarks,Central Park,9.15,7.8,8.85,7.7,1.15,12,14,14,15,0.1,0.2,"T07,T08"
+wd:Q86486,rps_interest,,landmarks,Great Blue Hole,8.9,8.15,8.65,7.3,1.35,16,13,15,16,0.3,0.8,"T07,T08"
+wd:Q194057,rps_interest,,landmarks,Mount Rainier,8.8,7.6,8.6,5.85,2.75,18,18,16,31,0.2,1.3,"T07,T08"
+wd:Q1192804,rps_interest,,landmarks,Kyaiktiyo Pagoda,9.0,7.8,8.55,7.9,0.65,14,15,17,11,0.3,0.4,"T07,T08"
+wd:Q403134,rps_interest,,landmarks,Fingal's Cave,8.6,7.25,8.35,7.1,1.25,19,25,18,17,0.3,0.2,"T07,T08"
+wd:Q181185,rps_interest,,landmarks,Disneyland,8.8,6.6,8.3,6.9,1.4,17,38,19,18,0.6,0.2,"T07,T08"
+wd:Q82133,rps_interest,,landmarks,Bodleian Library,8.4,7.5,8.15,5.75,2.4,23,19,20,33,0.3,0.3,"T07,T08"
+wd:Q343053,rps_interest,,landmarks,Ħaġar Qim,8.45,6.3,8.15,6.4,1.75,22,43,21,24,0.5,0.8,"T07,T08"
+wd:Q869540,rps_interest,,landmarks,Kleine Scheidegg,8.2,6.0,8.05,4.8,3.25,26,44,22,43,0.1,0.8,"T07,T08"
+wd:Q39739,rps_interest,,landmarks,Aconcagua,8.55,7.45,8.0,5.5,2.5,20,21,23,37,0,1.0,"T07,T08"
+wd:Q188617,rps_interest,,landmarks,Kew Gardens,8.5,7.6,8,5.4,2.6,21,17,24,38,,,T07
+wd:Q29894,rps_interest,,landmarks,Orava Castle,8.2,6.5,8.0,5.7,2.3,27,39,25,34,0.4,0.8,"T07,T08"
+wd:Q1552568,rps_interest,,landmarks,Jeita Grotto,8.3,7.6,7.95,5.95,2.0,25,16,26,29,0.1,0.9,"T07,T08"
+wd:Q110289,rps_interest,,landmarks,Tivoli Gardens,8.1,6.5,7.95,6.4,1.55,30,40,27,23,0.3,0.4,"T07,T08"
+wd:Q1362681,rps_interest,,landmarks,Peyto Lake,8.2,7.5,7.9,6.3,1.6,28,20,28,26,,,T08
+wd:Q29247,rps_interest,,landmarks,Getty Center,8.3,5.55,7.8,5.55,2.25,24,47,29,36,0.0,0.3,"T07,T08"
+wd:Q1538617,rps_interest,,landmarks,Our Lady of the Rocks,7.8,5.5,7.8,6.3,1.5,39,48,30,25,,,T07
+wd:Q127469,rps_interest,,landmarks,Lake Wakatipu,8.05,5.9,7.65,5.35,2.3,31,46,31,39,0.1,0.9,"T07,T08"
+wd:Q1025465,rps_interest,,landmarks,Muktinath Temple,8.1,6.3,7.6,5.6,2.0,29,42,32,35,,,T08
+wd:Q1015079,rps_interest,,landmarks,Burghley House,8.0,4.7,7.5,5.0,2.5,32,50,33,42,,,T08
+wd:Q64004,rps_interest,,landmarks,Grindelwald,7.7,4.25,7.4,4.75,2.65,41,51,34,46,0.4,0.3,"T07,T08"
+wd:Q2206180,rps_interest,,landmarks,Rubjerg Knude lighthouse,7.6,7.05,7.4,6.7,0.7,43,28,35,20,,,T07
+wd:Q1454313,rps_interest,,landmarks,The Remarkables,7.45,3.5,7.4,4.35,3.05,45,52,36,50,0.2,0.1,"T07,T08"
+wd:Q2360422,rps_interest,,landmarks,Bridalveil Fall,7.8,7.05,7.3,5.1,2.2,35,27,37,40,,,T08
+wd:Q38402,rps_interest,,landmarks,Dry Falls,8.0,5.0,7.3,3.8,3.5,33,49,38,52,,,T07
+wd:Q776666,rps_interest,,landmarks,Lighthouse of Genoa,7.8,7.3,7.3,6.1,1.2,36,24,39,28,,,T07
+wd:Q2105159,rps_interest,,landmarks,Portland Head Light,7.9,7.4,7.2,6.2,1.0,34,22,40,27,,,T07
+wd:Q38586,rps_interest,,landmarks,Nevada Fall,7.8,6.4,7.1,4.2,2.9,38,41,41,51,,,T08
+wd:Q3737012,rps_interest,,landmarks,Bengtskär lighthouse,7.3,6.6,7,6.6,0.4,46,37,42,21,,,T08
+wd:Q1192728,rps_interest,,landmarks,Lake Wānaka,7.15,6.75,7,4.8,2.2,49,35,43,44,,,T08
+wd:Q2305375,rps_interest,,landmarks,Bell Rock Lighthouse,7.5,6.8,6.9,7.8,-0.9,44,34,44,14,,,T08
+wd:Q15091803,rps_interest,,landmarks,Bowen Falls,7.6,7.0,6.9,4.7,2.2,42,29,45,47,,,T07
+wd:Q148554,rps_interest,,landmarks,National Museum of Natural History,7.1,6.85,6.9,4.8,2.1,50,32,46,45,,,T07
+wd:Q1165470,rps_interest,,landmarks,Luna Park,7.8,6.0,6.7,5.1,1.6,37,45,47,41,,,T07
+wd:Q1670879,rps_interest,,landmarks,San Blas Islands,7.3,6.9,6.7,4.7,2.0,47,31,48,48,,,T08
+wd:Q3593555,rps_interest,,landmarks,Chuuk Lagoon,7.7,7.3,6.6,4.5,2.1,40,23,49,49,,,T08
+wd:Q454681,rps_interest,,landmarks,Lighthouse Westerheversand,7.2,7.0,6.5,5.9,0.6,48,30,50,30,,,T07
+wd:Q546122,rps_interest,,landmarks,Eddystone Lighthouse,6.9,6.65,6.3,6.5,-0.2,51,36,51,22,,,T07
+wd:Q623540,rps_interest,,landmarks,Ar Men,6.3,6.8,5.9,5.8,0.1,52,33,52,32,,,T07
+wd:Q1478212,rps_interest,,landmarks,Mihintale,8.1,6.2,7.7,,,,,,,,,T08
+wd:Q3378140,rps_interest,,landmarks,Les Eclaireurs Lighthouse,7.4,6.5,6.6,,,,,,,,,T08
+wd:Q1031716,rps_interest,,stateAndRegionalParks,Niagara Falls State Park,9.3,8.7,9.5,8.8,0.7,1,4,1,2,,,T06
+wd:Q1803230,rps_interest,,stateAndRegionalParks,Custer State Park,9.2,8.6,9.2,8.6,0.6,2,5,2,5,,,T06
+wd:Q920014,rps_interest,,stateAndRegionalParks,Valley of Fire State Park,9.1,8.9,9,9.0,0.0,3,3,3,1,,,T06
+wd:Q4243083,rps_interest,,stateAndRegionalParks,Haʻena State Park,8.75,8.9,8.9,8.7,0.2,5,2,4,3,,,T06
+wd:Q129470,rps_interest,,stateAndRegionalParks,Dead Horse Point State Park,8.7,8.9,8.8,8.6,0.2,6,1,5,6,,,T06
+wd:Q521527,rps_interest,,stateAndRegionalParks,Bardenas Reales,8.8,8.3,8.7,8.3,0.4,4,8,6,7,,,T06
+wd:Q7974703,rps_interest,,stateAndRegionalParks,Watkins Glen State Park,8.6,8.5,8.6,8.7,-0.1,7,6,7,4,,,T06
+wd:Q3364021,rps_interest,,stateAndRegionalParks,Big Basin Redwoods State Park,8.4,8.4,8.5,8.0,0.5,8,7,8,8,,,T06
+wd:Q5875771,rps_interest,,stateAndRegionalParks,Hocking Hills State Park,8.2,8.0,8.3,8.0,0.3,9,9,9,9,,,T06
+wd:Q1303080,rps_interest,,stateAndRegionalParks,Goosenecks State Park,7.4,7.0,7.9,6.5,1.4,14,13,10,17,,,T06
+wd:Q12069108,rps_interest,,stateAndRegionalParks,Silver Lake State Park,7.5,6.2,7.8,6.9,0.9,13,20,11,14,,,T06
+wd:Q1034391,rps_interest,,stateAndRegionalParks,Cape Disappointment State Park,7.85,7.65,7.7,7.4,0.3,10,10,12,11,,,T06
+wd:Q812894,rps_interest,,stateAndRegionalParks,Beacon Rock State Park,7.55,7.25,7.4,6.5,0.9,11,12,13,15,,,T06
+wd:Q6773595,rps_interest,,stateAndRegionalParks,Marshall Gold Discovery State Historic Park,7.3,6.8,7.4,7.0,0.4,17,14,14,13,,,T06
+wd:Q14693765,rps_interest,,stateAndRegionalParks,Fort Stevens State Park,7.25,6.05,7.3,6.3,1.0,18,22,15,19,,,T06
+wd:Q5374101,rps_interest,,stateAndRegionalParks,Empire Mine State Historic Park,7.15,6.35,7.2,6.5,0.7,19,17,16,16,,,T06
+wd:Q5491714,rps_interest,,stateAndRegionalParks,Franklin Mountains State Park,7.35,6.2,7.2,6.2,1.0,15,19,17,21,,,T06
+wd:Q37938140,rps_interest,,stateAndRegionalParks,Heceta Head Lighthouse State Scenic Viewpoint,7.35,7.4,7.2,7.8,-0.6,16,11,18,10,,,T06
+wd:Q895891,rps_interest,,stateAndRegionalParks,Boyce Thompson Arboretum,7.5,6.6,7.1,7.0,0.1,12,15,19,12,,,T06
+wd:Q12060088,rps_interest,,stateAndRegionalParks,Highlands Hammock State Park,7.0,6.3,7.1,6.3,0.8,20,18,20,20,,,T06
+wd:Q1073221,rps_interest,,stateAndRegionalParks,China Camp State Park,6.8,5.5,6.9,5.4,1.5,23,29,21,29,,,T06
+wd:Q7913263,rps_interest,,stateAndRegionalParks,Van Damme State Park,7.0,6.05,6.9,5.8,1.1,21,23,22,25,,,T06
+wd:Q6817931,rps_interest,,stateAndRegionalParks,Meramec State Park,6.05,5.4,6.8,5.5,1.3,35,30,23,28,,,T06
+wd:Q6523617,rps_interest,,stateAndRegionalParks,Leo Carrillo State Park,6.9,6.5,6.7,6.0,0.7,22,16,24,22,,,T06
+wd:Q49550396,rps_interest,,stateAndRegionalParks,Ringing Rocks County Park,6.8,5.6,6.7,5.0,1.7,25,28,25,31,,,T06
+wd:Q1206843,rps_interest,,stateAndRegionalParks,Devils Punch Bowl State Natural Area,6.5,6.0,6.6,5.5,1.1,27,24,26,27,,,T06
+wd:Q122832657,rps_interest,,stateAndRegionalParks,Patos Island State Park,6.8,5.4,6.5,4.8,1.7,24,31,27,33,,,T06
+wd:Q7071861,rps_interest,,stateAndRegionalParks,O'Leno State Park,6.4,5.15,6.4,5.3,1.1,31,34,28,30,,,T06
+wd:Q7412337,rps_interest,,stateAndRegionalParks,Samuel P. Taylor State Park,6.6,5.8,6.4,6.0,0.4,26,25,29,23,,,T06
+wd:Q34867210,rps_interest,,stateAndRegionalParks,Twin Lights State Historic Site,6.5,5.25,6.4,4.5,1.9,28,32,30,34,,,T06
+wd:Q4889745,rps_interest,,stateAndRegionalParks,Bennett Spring State Park,6.45,6.15,6.3,6.4,-0.1,30,21,31,18,,,T06
+wd:Q7974749,rps_interest,,stateAndRegionalParks,Watoga State Park,6.25,5.25,6.3,5.6,0.7,33,33,32,26,,,T06
+wd:Q7996357,rps_interest,,stateAndRegionalParks,Whitewater State Park,6.5,5.8,6.3,5.0,1.3,29,26,33,32,,,T06
+wd:Q3364003,rps_interest,,stateAndRegionalParks,Alfred B. Maclay Gardens State Park,6.15,5.65,6.2,5.8,0.4,34,27,34,24,,,T06
+wd:Q7440533,rps_interest,,stateAndRegionalParks,Seal Rock State Recreation Site,6.25,4.55,6.1,4.3,1.8,32,36,35,36,,,T06
+wd:Q7262348,rps_interest,,stateAndRegionalParks,Putnam Memorial State Park,5.8,4.2,5.6,3.8,1.8,36,37,36,37,,,T06
+wd:Q5519740,rps_interest,,stateAndRegionalParks,Gambrill State Park,5.5,4.65,5.3,4.4,0.9,37,35,37,35,,,T06
+wd:Q1218874,rps_interest,,stateAndRegionalParks,Novohrad – Nograd Geopark,7.45,,7.5,,,,,,,,,T06
+wd:Q7202498,rps_interest,,stateAndRegionalParks,Platte River State Park,5.7,4.6,,,,,,,,,,T06
+wd:Q7898741,rps_interest,,stateAndRegionalParks,Upper Las Virgenes Canyon Open Space Preserve,5.15,4.65,5,,,,,,,,,T06
+wd:Q7993526,rps_interest,,stateAndRegionalParks,Whetstone Gulf State Park,6.5,5.0,,,,,,,,,,T06

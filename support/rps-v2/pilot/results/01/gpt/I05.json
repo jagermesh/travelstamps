@@ -1,0 +1,678 @@
+[
+  {
+    "id": "wd:Q12069108",
+    "rps": {"score": 6.3, "confidence": 2},
+    "rps_country": {"US": {"score": 6.9, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.5, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q1380441",
+    "rps": {"score": 6.1, "confidence": 2},
+    "rps_country": {"IS": {"score": 6.5, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6, "confidence": 2},
+      "waterfalls": {"score": 7.5, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "IS": {
+        "landmarks": {"score": 6.2, "confidence": 2},
+        "waterfalls": {"score": 6.8, "confidence": 2}
+      }
+    },
+    "issues": [{"path": "", "kind": "access", "note": "Highland road access involves seasonal conditions and potentially difficult river crossings."}]
+  },
+  {
+    "id": "wd:Q37938140",
+    "rps": {"score": 6.1, "confidence": 2},
+    "rps_country": {"US": {"score": 6.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 7.3, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q212049",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"US": {"score": null, "confidence": 0}},
+    "rps_interest": {"landmarks": {"score": null, "confidence": 0}},
+    "rps_country_interest": {"US": {"landmarks": {"score": null, "confidence": 0}}},
+    "issues": [{"path": "", "kind": "identity", "note": "The named submarine was scrapped; its identification as an existing dive site or visitable landmark is materially inconsistent."}]
+  },
+  {
+    "id": "wd:Q37493",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"GB": {"score": 6.6, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.7, "confidence": 2},
+      "waterfalls": {"score": 6.5, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "GB": {
+        "landmarks": {"score": 6.1, "confidence": 2},
+        "waterfalls": {"score": 8, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q7516162",
+    "rps": {"score": 3.3, "confidence": 2},
+    "rps_country": {"US": {"score": 3.5, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.1, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.9, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q37804",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"NO": {"score": 6, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.2, "confidence": 2},
+      "waterfalls": {"score": 7.4, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "NO": {
+        "landmarks": {"score": 6.1, "confidence": 2},
+        "waterfalls": {"score": 6.8, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q1186439",
+    "rps": {"score": 5, "confidence": 2},
+    "rps_country": {"SK": {"score": 6.9, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 4.8, "confidence": 2},
+      "museums": {"score": 6, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "SK": {
+        "landmarks": {"score": 6.3, "confidence": 2},
+        "museums": {"score": 8.1, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q110289",
+    "rps": {"score": 8.7, "confidence": 3},
+    "rps_country": {"DK": {"score": 9.5, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.5, "confidence": 3},
+      "entertainmentParks": {"score": 9.4, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "DK": {
+        "landmarks": {"score": 9.3, "confidence": 3},
+        "entertainmentParks": {"score": 9.6, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q40516",
+    "rps": {"score": 7.2, "confidence": 3},
+    "rps_country": {"IT": {"score": 7.5, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 5.8, "confidence": 2},
+      "skiResorts": {"score": 8.2, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "IT": {
+        "landmarks": {"score": 6.2, "confidence": 2},
+        "skiResorts": {"score": 8.8, "confidence": 3}
+      }
+    },
+    "issues": [{"path": "", "kind": "group", "note": "The entity covers the municipality; the ski resort judgment concerns its local mountain skiing terrain."}]
+  },
+  {
+    "id": "wd:Q745883",
+    "rps": {"score": 7.3, "confidence": 3},
+    "rps_country": {"FR": {"score": 7.9, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.8, "confidence": 3},
+      "beaches": {"score": 5.9, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "FR": {
+        "landmarks": {"score": 8.2, "confidence": 3},
+        "beaches": {"score": 6.5, "confidence": 2}
+      }
+    },
+    "issues": [{"path": "", "kind": "geography", "note": "Gold Beach denotes a historic landing sector rather than one discrete recreational beach."}]
+  },
+  {
+    "id": "wd:Q1025953",
+    "rps": {"score": 8.1, "confidence": 3},
+    "rps_country": {"GB": {"score": 9, "confidence": 3}},
+    "rps_interest": {
+      "nationalParks": {"score": 8.4, "confidence": 3},
+      "filmLocations": {"score": null, "confidence": 0}
+    },
+    "rps_country_interest": {
+      "GB": {
+        "nationalParks": {"score": 9.4, "confidence": 3},
+        "filmLocations": {"score": null, "confidence": 0}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "The specific filming location within the park, its scene and recognisability are insufficiently established."},
+      {"path": "/rps_country_interest/GB/filmLocations", "kind": "evidence", "note": "Insufficient knowledge of the specific park locations used in the film."}
+    ]
+  },
+  {
+    "id": "wd:Q392365",
+    "rps": {"score": 6.7, "confidence": 3},
+    "rps_country": {"SK": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 7.6, "confidence": 3},
+      "unesco": {"score": 7.5, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "SK": {
+        "historicSites": {"score": 8.8, "confidence": 3},
+        "unesco": {"score": 8.8, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q108017566",
+    "rps": {"score": 6.5, "confidence": 2},
+    "rps_country": {
+      "AT": {"score": 7.6, "confidence": 2},
+      "DE": {"score": 6.4, "confidence": 2},
+      "SK": {"score": 6.8, "confidence": 2}
+    },
+    "rps_interest": {
+      "historicSites": {"score": 8.1, "confidence": 2},
+      "unesco": {"score": 7.9, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "AT": {
+        "historicSites": {"score": 8.6, "confidence": 2},
+        "unesco": {"score": 7.9, "confidence": 2}
+      },
+      "DE": {
+        "historicSites": {"score": 7.3, "confidence": 2},
+        "unesco": {"score": 6.9, "confidence": 2}
+      },
+      "SK": {
+        "historicSites": {"score": 8, "confidence": 2},
+        "unesco": {"score": 7.5, "confidence": 2}
+      }
+    },
+    "issues": [{"path": "", "kind": "series", "note": "Serial frontier property with dispersed components of varying visibility; each national judgment concerns components within that country."}]
+  },
+  {
+    "id": "wd:Q840886",
+    "rps": {"score": 7.3, "confidence": 3},
+    "rps_country": {"HU": {"score": 8.6, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.9, "confidence": 3},
+      "museums": {"score": 8.5, "confidence": 3},
+      "filmLocations": {"score": null, "confidence": 0}
+    },
+    "rps_country_interest": {
+      "HU": {
+        "landmarks": {"score": 8, "confidence": 3},
+        "museums": {"score": 9.4, "confidence": 3},
+        "filmLocations": {"score": null, "confidence": 0}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "Insufficient knowledge of the museum's filmed scene, narrative importance and recognisability."},
+      {"path": "/rps_country_interest/HU/filmLocations", "kind": "evidence", "note": "The film title alone does not establish the quality of the location visit."}
+    ]
+  },
+  {
+    "id": "wd:Q205558",
+    "rps": {"score": 8, "confidence": 3},
+    "rps_country": {"SK": {"score": 9.4, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 8.4, "confidence": 3},
+      "castles": {"score": 8.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "SK": {
+        "historicSites": {"score": 9.5, "confidence": 3},
+        "castles": {"score": 9.6, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q34261",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"HT": {"score": 8.2, "confidence": 2}},
+    "rps_interest": {"capitals": {"score": 6.6, "confidence": 2}},
+    "rps_country_interest": {"HT": {"capitals": {"score": 8.6, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "access", "note": "Severe security conditions and earthquake damage affect the feasibility and extent of civic and cultural visits."}]
+  },
+  {
+    "id": "wd:Q29247",
+    "rps": {"score": 8.3, "confidence": 3},
+    "rps_country": {"US": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.6, "confidence": 3},
+      "filmLocations": {"score": 6.8, "confidence": 1}
+    },
+    "rps_country_interest": {
+      "US": {
+        "landmarks": {"score": 8.9, "confidence": 3},
+        "filmLocations": {"score": 6.8, "confidence": 1}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "Futuristic Starfleet setting is distinctive, but the precise sequence and extent of recognisable surviving views are uncertain."},
+      {"path": "/rps_country_interest/US/filmLocations", "kind": "evidence", "note": "The film-specific visitor experience is only partially established."}
+    ]
+  },
+  {
+    "id": "wd:Q522862",
+    "rps": {"score": 9.7, "confidence": 3},
+    "rps_country": {"EG": {"score": 9.9, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 9.8, "confidence": 3},
+      "sacredPlaces": {"score": 9.5, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "EG": {
+        "historicSites": {"score": 9.9, "confidence": 3},
+        "sacredPlaces": {"score": 9.9, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q608090",
+    "rps": {"score": 7.9, "confidence": 3},
+    "rps_country": {
+      "HU": {"score": 8.6, "confidence": 3},
+      "SK": {"score": 8.4, "confidence": 3}
+    },
+    "rps_interest": {
+      "landmarks": {"score": 7.9, "confidence": 3},
+      "unesco": {"score": 8.7, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "HU": {
+        "landmarks": {"score": 8.6, "confidence": 3},
+        "unesco": {"score": 9, "confidence": 3}
+      },
+      "SK": {
+        "landmarks": {"score": 8.5, "confidence": 3},
+        "unesco": {"score": 8.9, "confidence": 3}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "series", "note": "Transboundary karst property includes different cave systems and visitor routes on each side."},
+      {"path": "", "kind": "access", "note": "Many protected cavities have restricted access; judgments concern established lawful visitor routes."}
+    ]
+  },
+  {
+    "id": "wd:Q2005526",
+    "rps": {"score": 6.2, "confidence": 2},
+    "rps_country": {"MT": {"score": 8.1, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 5.9, "confidence": 2}},
+    "rps_country_interest": {"MT": {"landmarks": {"score": 7.7, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q2563760",
+    "rps": {"score": 6.8, "confidence": 3},
+    "rps_country": {"GE": {"score": 8.2, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.6, "confidence": 3},
+      "museums": {"score": 7.5, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "GE": {
+        "landmarks": {"score": 8, "confidence": 3},
+        "museums": {"score": 8.8, "confidence": 3}
+      }
+    },
+    "issues": [{"path": "", "kind": "evidence", "note": "The museum's historically hagiographic presentation limits a balanced interpretation of Stalin's rule."}]
+  },
+  {
+    "id": "wd:Q2085015",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"FR": {"score": 5.7, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.1, "confidence": 2},
+      "lighthouses": {"score": 7.9, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "FR": {
+        "landmarks": {"score": 6.4, "confidence": 2},
+        "lighthouses": {"score": 7.7, "confidence": 2}
+      }
+    },
+    "issues": [{"path": "", "kind": "access", "note": "Exposed offshore tower normally experienced from coastal viewpoints; interior visitor access is not established."}]
+  },
+  {
+    "id": "wd:Q127469",
+    "rps": {"score": 8.6, "confidence": 3},
+    "rps_country": {"NZ": {"score": 9.1, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.4, "confidence": 3},
+      "lakes": {"score": 9, "confidence": 3},
+      "filmLocations": {"score": null, "confidence": 0}
+    },
+    "rps_country_interest": {
+      "NZ": {
+        "landmarks": {"score": 8.9, "confidence": 3},
+        "lakes": {"score": 9.2, "confidence": 3},
+        "filmLocations": {"score": null, "confidence": 0}
+      }
+    },
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "Nearby filming locations do not establish the lake itself as a recognisable setting of a specific scene."},
+      {"path": "/rps_country_interest/NZ/filmLocations", "kind": "evidence", "note": "Insufficient evidence of the lake's precise on-screen role among New Zealand filming locations."}
+    ]
+  },
+  {
+    "id": "wd:Q122832657",
+    "rps": {"score": 4.6, "confidence": 2},
+    "rps_country": {"US": {"score": 5.2, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 6, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 6.3, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "access", "note": "Remote island park requires boat access."}]
+  },
+  {
+    "id": "wd:Q147557",
+    "rps": {"score": 5.7, "confidence": 3},
+    "rps_country": {"IM": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6, "confidence": 3},
+      "mountains": {"score": 5.9, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "IM": {
+        "landmarks": {"score": 8.8, "confidence": 3},
+        "mountains": {"score": 9, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q7208054",
+    "rps": {"score": 3, "confidence": 2},
+    "rps_country": {"US": {"score": 3.1, "confidence": 2}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.8, "confidence": 2}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.6, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q144454",
+    "rps": {"score": 7, "confidence": 3},
+    "rps_country": {"SK": {"score": 8.9, "confidence": 3}},
+    "rps_interest": {"landmarks": {"score": 6.3, "confidence": 2}},
+    "rps_country_interest": {"SK": {"landmarks": {"score": 8.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q174645",
+    "rps": {"score": 6.5, "confidence": 2},
+    "rps_country": {"DE": {"score": 7.6, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.5, "confidence": 2},
+      "lakes": {"score": 7.8, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "DE": {
+        "landmarks": {"score": 7.4, "confidence": 2},
+        "lakes": {"score": 8.6, "confidence": 2}
+      }
+    }
+  },
+  {
+    "id": "wd:Q37472",
+    "rps": {"score": 7, "confidence": 3},
+    "rps_country": {"BA": {"score": 8.6, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.2, "confidence": 3},
+      "waterfalls": {"score": 8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "BA": {
+        "landmarks": {"score": 8.5, "confidence": 3},
+        "waterfalls": {"score": 9, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q1783680",
+    "rps": {"score": 6.9, "confidence": 2},
+    "rps_country": {"SK": {"score": 8.5, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.4, "confidence": 2}},
+    "rps_country_interest": {"SK": {"nationalParks": {"score": 8.5, "confidence": 2}}},
+    "issues": [{"path": "", "kind": "geography", "note": "Judgments concern the Slovak park and its Dunajec gorge experiences; the separate Polish park is excluded."}]
+  },
+  {
+    "id": "wd:Q117389705",
+    "rps": {"score": 7.7, "confidence": 2},
+    "rps_country": {"AL": {"score": 8.9, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 8.5, "confidence": 2}},
+    "rps_country_interest": {"AL": {"nationalParks": {"score": 9.1, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q7193314",
+    "rps": {"score": 5.9, "confidence": 3},
+    "rps_country": {"US": {"score": 6.4, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.5, "confidence": 3},
+      "lighthouses": {"score": 8.1, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "US": {
+        "landmarks": {"score": 6.8, "confidence": 3},
+        "lighthouses": {"score": 8.6, "confidence": 3}
+      }
+    },
+    "issues": [{"path": "", "kind": "access", "note": "Tower interior access has been limited by structural deterioration and restoration; exterior coastal experience remains the principal attraction."}]
+  },
+  {
+    "id": "wd:Q37446",
+    "rps": {"score": 7.3, "confidence": 3},
+    "rps_country": {"CR": {"score": 8.4, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.3, "confidence": 3},
+      "waterfalls": {"score": 8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "CR": {
+        "landmarks": {"score": 8.4, "confidence": 3},
+        "waterfalls": {"score": 8.9, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q64004",
+    "rps": {"score": 8.9, "confidence": 3},
+    "rps_country": {"CH": {"score": 9.2, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.3, "confidence": 3},
+      "skiResorts": {"score": 8.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "CH": {
+        "landmarks": {"score": 8.8, "confidence": 3},
+        "skiResorts": {"score": 8.8, "confidence": 3}
+      }
+    },
+    "issues": [{"path": "", "kind": "group", "note": "The municipality includes a scenic village; ski judgments concern terrain accessible from Grindelwald within the broader Jungfrau ski region."}]
+  },
+  {
+    "id": "wd:Q25226",
+    "rps": {"score": 1.6, "confidence": 1},
+    "rps_country": {"VN": {"score": 2, "confidence": 1}},
+    "rps_interest": {"airports": {"score": 3.9, "confidence": 1}},
+    "rps_country_interest": {"VN": {"airports": {"score": 4.6, "confidence": 1}}},
+    "issues": [{"path": "", "kind": "evidence", "note": "Former military airfield and current passenger gateway; knowledge of aviation interpretation and observation facilities is limited."}]
+  },
+  {
+    "id": "wd:Q747322",
+    "rps": {"score": 6.5, "confidence": 3},
+    "rps_country": {"NL": {"score": 7.7, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.4, "confidence": 3},
+      "entertainmentParks": {"score": 7.4, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "NL": {
+        "landmarks": {"score": 7.6, "confidence": 3},
+        "entertainmentParks": {"score": 8.3, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q34221",
+    "rps": {"score": 9.7, "confidence": 3},
+    "rps_country": {
+      "CA": {"score": 9.7, "confidence": 3},
+      "US": {"score": 9.1, "confidence": 3}
+    },
+    "rps_interest": {
+      "landmarks": {"score": 9.7, "confidence": 3},
+      "waterfalls": {"score": 9.9, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "CA": {
+        "landmarks": {"score": 9.8, "confidence": 3},
+        "waterfalls": {"score": 10, "confidence": 3}
+      },
+      "US": {
+        "landmarks": {"score": 9.3, "confidence": 3},
+        "waterfalls": {"score": 9.6, "confidence": 3}
+      }
+    },
+    "issues": [{"path": "", "kind": "geography", "note": "Canadian shore provides the principal frontal panoramas; American shore provides distinctive close, brink and island perspectives."}]
+  },
+  {
+    "id": "wd:Q958003",
+    "rps": {"score": 6.7, "confidence": 2},
+    "rps_country": {"SK": {"score": 8, "confidence": 2}},
+    "rps_interest": {"nationalParks": {"score": 7.3, "confidence": 2}},
+    "rps_country_interest": {"SK": {"nationalParks": {"score": 8.4, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q37318",
+    "rps": {"score": 7.3, "confidence": 2},
+    "rps_country": {"FR": {"score": 8.1, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 7.5, "confidence": 2},
+      "waterfalls": {"score": 8.6, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "FR": {
+        "landmarks": {"score": 8, "confidence": 2},
+        "waterfalls": {"score": 9.1, "confidence": 2}
+      }
+    },
+    "issues": [
+      {"path": "", "kind": "geography", "note": "Located on Nuku Hiva in French Polynesia; France comparison includes overseas destinations."},
+      {"path": "", "kind": "access", "note": "Remote Hakaui Valley approach and variable waterfall flow affect the practical visitor experience."}
+    ]
+  },
+  {
+    "id": "wd:Q1093925",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"SK": {"score": 7.9, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.4, "confidence": 2},
+      "museums": {"score": 7, "confidence": 2}
+    },
+    "rps_country_interest": {
+      "SK": {
+        "landmarks": {"score": 7.1, "confidence": 2},
+        "museums": {"score": 8.8, "confidence": 2}
+      }
+    },
+    "issues": [{"path": "", "kind": "series", "note": "National museum is a distributed institution; collection and landmark experiences vary by branch and building."}]
+  },
+  {
+    "id": "wd:Q3378140",
+    "rps": {"score": 6.2, "confidence": 3},
+    "rps_country": {"AR": {"score": 7.1, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.9, "confidence": 3},
+      "lighthouses": {"score": 7.6, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "AR": {
+        "landmarks": {"score": 7.6, "confidence": 3},
+        "lighthouses": {"score": 8.9, "confidence": 3}
+      }
+    },
+    "issues": [{"path": "", "kind": "access", "note": "Normally viewed during Beagle Channel boat excursions; tower access is unavailable on ordinary tours."}]
+  },
+  {
+    "id": "wd:Q6773595",
+    "rps": {"score": 6.4, "confidence": 3},
+    "rps_country": {"US": {"score": 7.7, "confidence": 3}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 7.7, "confidence": 3}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 8.4, "confidence": 3}}}
+  },
+  {
+    "id": "wd:Q4648515",
+    "rps": {"score": 2.8, "confidence": 1},
+    "rps_country": {"US": {"score": 3, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 3.8, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 3.6, "confidence": 1}}}
+  },
+  {
+    "id": "wd:Q41295",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"KN": {"score": 7.9, "confidence": 2}},
+    "rps_interest": {"capitals": {"score": 5.9, "confidence": 2}},
+    "rps_country_interest": {"KN": {"capitals": {"score": 8, "confidence": 2}}}
+  },
+  {
+    "id": "wd:Q15222668",
+    "rps": {"score": 3.3, "confidence": 1},
+    "rps_country": {"US": {"score": 3.7, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.5, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4.3, "confidence": 1}}}
+  },
+  {
+    "id": "wd:Q909059",
+    "rps": {"score": 6.4, "confidence": 3},
+    "rps_country": {"MT": {"score": 8.4, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.3, "confidence": 2},
+      "beaches": {"score": 7.5, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "MT": {
+        "landmarks": {"score": 8, "confidence": 2},
+        "beaches": {"score": 9, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q1552568",
+    "rps": {"score": 8.7, "confidence": 3},
+    "rps_country": {"LB": {"score": 9.5, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.6, "confidence": 3},
+      "caves": {"score": 9.3, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "LB": {
+        "landmarks": {"score": 9.5, "confidence": 3},
+        "caves": {"score": 9.8, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q38586",
+    "rps": {"score": 7.8, "confidence": 3},
+    "rps_country": {"US": {"score": 8.3, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.9, "confidence": 3},
+      "waterfalls": {"score": 8.7, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "US": {
+        "landmarks": {"score": 8.3, "confidence": 3},
+        "waterfalls": {"score": 9, "confidence": 3}
+      }
+    }
+  },
+  {
+    "id": "wd:Q31817330",
+    "rps": {"score": 3.3, "confidence": 1},
+    "rps_country": {"US": {"score": 3.5, "confidence": 1}},
+    "rps_interest": {"stateAndRegionalParks": {"score": 4.3, "confidence": 1}},
+    "rps_country_interest": {"US": {"stateAndRegionalParks": {"score": 4, "confidence": 1}}}
+  }
+]

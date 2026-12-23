@@ -22,7 +22,7 @@ struct CatalogLookup: Sendable {
     private let globalPositions: [Int32]
     private let allByKind: [PlaceKind: [Int32]]
     private let hasCountryOnly: Bool
-    /// Sorted positions by popularity descending, then name order (position order).
+    /// Sorted positions by final rating (`aiRating`) descending, unrated places last by popularity descending, then name order (position order).
     private let popOrder: [Int32]
     private let byKind: [PlaceKind: [Int32]]
     private let byCountry: [String: [Int32]]
@@ -173,8 +173,15 @@ struct CatalogLookup: Sendable {
         self.regionBytes = regionBytes
         self.regionStarts = regionStarts
         self.popOrder = sorted.indices.map { Int32($0) }.sorted {
-            let a = sorted[Int($0)].popularity, b = sorted[Int($1)].popularity
-            return a != b ? a > b : $0 < $1
+            // Final rating descending (ties: position = folded name, id); unrated places last, in popularity order.
+            let pa = sorted[Int($0)], pb = sorted[Int($1)]
+            switch (pa.aiRating, pb.aiRating) {
+            case let (ra?, rb?): if ra != rb { return ra > rb }
+            case (.some, nil): return true
+            case (nil, .some): return false
+            case (nil, nil): if pa.popularity != pb.popularity { return pa.popularity > pb.popularity }
+            }
+            return $0 < $1
         }
         let pops = Array(Set(sorted.map(\.popularity))).sorted(by: >)
         var rankOf: [Int: UInt32] = [:]
@@ -564,7 +571,7 @@ struct CatalogLookup: Sendable {
         return out
     }
 
-    /// Most popular places of the bucket's scope / kind, skipping `excluding`, up to `limit`.
+    /// Top-rated places (by `aiRating`) of the bucket's scope / kind, skipping `excluding`, up to `limit`.
     func popular(scope: Scope, home: String, kind: PlaceKind?, limit: Int, excluding: Set<String>,
                  interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place] {
         guard limit > 0 else { return [] }

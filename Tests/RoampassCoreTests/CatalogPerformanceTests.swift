@@ -68,7 +68,8 @@ struct CatalogPerformanceTests {
         }.map(\.0)
     }
 
-    /// Reference for `popular`: popularity desc, then folded name, then id.
+    /// Reference for `popular` (owner rule): `aiRating` descending; unrated places after all rated ones, in popularity descending order;
+    /// ties (equal rating, or equal popularity among the unrated) by folded name, then id.
     static func referencePopular(_ catalog: Catalog, scope: Scope, home: String, kind: PlaceKind?,
                                  limit: Int, excluding: Set<String>, interests: Set<Interest> = [],
                                  hiddenBase: Set<PlaceGroup> = [], visited: Set<String> = [],
@@ -84,11 +85,15 @@ struct CatalogPerformanceTests {
             if let kind, p.kind != kind { return nil }
             return (p, fold(p.name))
         }
-        let sorted = rows.sorted { a, b in
+        let rated = rows.filter { $0.0.aiRating != nil }.sorted { a, b in
+            if a.0.aiRating! != b.0.aiRating! { return a.0.aiRating! > b.0.aiRating! }
+            return a.1 != b.1 ? a.1 < b.1 : a.0.id < b.0.id
+        }
+        let unrated = rows.filter { $0.0.aiRating == nil }.sorted { a, b in
             if a.0.popularity != b.0.popularity { return a.0.popularity > b.0.popularity }
             return a.1 != b.1 ? a.1 < b.1 : a.0.id < b.0.id
         }
-        return Array(sorted.prefix(max(limit, 0))).map(\.0)
+        return Array((rated + unrated).prefix(max(limit, 0))).map(\.0)
     }
 
     static func referenceGroups(_ catalog: Catalog, scope: Scope, home: String, featuredOnly: Bool = false) -> [PlaceKind] {
@@ -324,10 +329,17 @@ struct CatalogPerformanceTests {
     @Test func referencePopularIsNotVacuous() throws {
         let catalog = try Self.shared()
         let r = Self.referencePopular(catalog, scope: .global, home: "US", kind: nil, limit: 300, excluding: [])
-        #expect(r.count == 300)
+        #expect(!r.isEmpty && r.count == 300)
+        let ratings = r.compactMap(\.aiRating)
+        #expect(!ratings.isEmpty, "the list really contains rated places")
         let first = try #require(r.first)
-        let last = try #require(r.last)
-        #expect(first.popularity > last.popularity)
+        #expect(first.aiRating == ratings.max(), "the first entry has the highest rating in the list")
+        // Rated places come first, and their ratings never rise down the list.
+        #expect(r.prefix(ratings.count).allSatisfy { $0.aiRating != nil }, "unrated places only after all rated ones")
+        #expect(zip(ratings, ratings.dropFirst()).allSatisfy { $0 >= $1 }, "rated part is non-increasing")
+        // The unrated tail (if any) keeps the old popularity order.
+        let tail = r.drop { $0.aiRating != nil }
+        #expect(zip(tail, tail.dropFirst()).allSatisfy { $0.popularity >= $1.popularity }, "unrated tail is popularity descending")
     }
 
     @Test func referenceQueriesAreNotAllEmpty() throws {

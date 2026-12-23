@@ -163,6 +163,8 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
     let interests: [Interest]
     /// What the two AI models think of the place (JSON `ai`); both nil when absent or malformed. Data only.
     let opinions: PlaceOpinions
+    /// Contextual ratings (RPS); nil when the place has none. Not a JSON key: storage moves to SQLite later.
+    let rps: PlaceRatings?
     /// The first interest, for callers that only need one.
     var interest: Interest? { interests.first }
 
@@ -172,7 +174,9 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
          regions: [String] = [], isFeatured: Bool = true, interest: Interest? = nil, interests: [Interest] = [],
          regionCountries: [String: String] = [:], opinions: PlaceOpinions = PlaceOpinions(),
          aiFeatured: Bool? = nil, aiRating: Double? = nil, aiConfidence: Double? = nil, needsReview: Bool = false,
-         countryOnly: Bool = false, umbrella: Bool = false, films: [String] = [], filmYears: [Int] = [], city: String? = nil) {
+         countryOnly: Bool = false, umbrella: Bool = false, films: [String] = [], filmYears: [Int] = [], city: String? = nil,
+         rps: PlaceRatings? = nil) {
+        self.rps = rps
         self.city = Place.cleanCity(city)
         self.countryOnly = countryOnly
         self.umbrella = umbrella
@@ -212,6 +216,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
+        rps = nil
         id = try c.decode(String.self, forKey: .id)
         name = try c.decode(String.self, forKey: .name)
         countryCodes = try c.decode([String].self, forKey: .countryCodes)

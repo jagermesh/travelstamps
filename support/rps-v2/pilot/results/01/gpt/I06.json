@@ -1,0 +1,657 @@
+[
+  {
+    "id": "wd:Q2868",
+    "rps": {"score": 8.2, "confidence": 3},
+    "rps_country": {"PE": {"score": 8.8, "confidence": 3}},
+    "rps_interest": {
+      "capitals": {"score": 8.3, "confidence": 3},
+      "cities": {"score": 8.5, "confidence": 3}
+    },
+    "rps_country_interest": {"PE": {
+      "capitals": {"score": 9.1, "confidence": 3},
+      "cities": {"score": 9.2, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q7902607",
+    "rps": {"score": 2.8, "confidence": 2},
+    "rps_country": {"US": {"score": 3.5, "confidence": 2}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 4.1, "confidence": 2}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 4.0, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q2471326",
+    "rps": {"score": 5.7, "confidence": 2},
+    "rps_country": {"AM": {"score": 7.3, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.3, "confidence": 2},
+      "lakes": {"score": 6.5, "confidence": 2}
+    },
+    "rps_country_interest": {"AM": {
+      "landmarks": {"score": 6.9, "confidence": 2},
+      "lakes": {"score": 8.1, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q292937",
+    "rps": {"score": 7.0, "confidence": 2},
+    "rps_country": {"IS": {"score": 7.2, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.6, "confidence": 2},
+      "waterfalls": {"score": 8.1, "confidence": 2}
+    },
+    "rps_country_interest": {"IS": {
+      "landmarks": {"score": 6.9, "confidence": 2},
+      "waterfalls": {"score": 7.8, "confidence": 2}
+    }},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Highland access is seasonal and depends on suitable road conditions."}
+    ]
+  },
+  {
+    "id": "wd:Q663558",
+    "rps": {"score": 0.5, "confidence": 3},
+    "rps_country": {"NO": {"score": 0.6, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 0.4, "confidence": 3},
+      "diveSites": {"score": 0.3, "confidence": 3}
+    },
+    "rps_country_interest": {"NO": {
+      "landmarks": {"score": 0.5, "confidence": 3},
+      "diveSites": {"score": 0.4, "confidence": 3}
+    }},
+    "issues": [
+      {"path": "", "kind": "access", "note": "The cruiser lies around 490 metres underwater, beyond ordinary and technical recreational diving depths."},
+      {"path": "/rps_interest/diveSites", "kind": "group", "note": "Historically significant deep wreck with negligible practical value as a visitor dive site."}
+    ]
+  },
+  {
+    "id": "wd:Q3378451",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"MG": {"score": null, "confidence": 0}},
+    "rps_interest": {
+      "landmarks": {"score": null, "confidence": 0},
+      "lighthouses": {"score": null, "confidence": 0}
+    },
+    "rps_country_interest": {"MG": {
+      "landmarks": {"score": null, "confidence": 0},
+      "lighthouses": {"score": null, "confidence": 0}
+    }},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Insufficient knowledge of the specific tower, coastal setting and visitor access."}
+    ]
+  },
+  {
+    "id": "wd:Q1075804",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"SK": {"score": 8.5, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.2, "confidence": 2}
+    },
+    "rps_country_interest": {"SK": {
+      "landmarks": {"score": 8.2, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q11739",
+    "rps": {"score": 8.5, "confidence": 3},
+    "rps_country": {"PK": {"score": 9.3, "confidence": 3}},
+    "rps_interest": {
+      "cities": {"score": 8.7, "confidence": 3}
+    },
+    "rps_country_interest": {"PK": {
+      "cities": {"score": 9.5, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q39671",
+    "rps": {"score": 8.9, "confidence": 3},
+    "rps_country": {"GB": {"score": 9.2, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 9.3, "confidence": 3}
+    },
+    "rps_country_interest": {"GB": {
+      "landmarks": {"score": 9.5, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q1538",
+    "rps": {"score": 5.8, "confidence": 3},
+    "rps_country": {"IN": {"score": 6.3, "confidence": 3}},
+    "rps_interest": {
+      "cities": {"score": 6.4, "confidence": 3}
+    },
+    "rps_country_interest": {"IN": {
+      "cities": {"score": 7.0, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q1186716",
+    "rps": {"score": 6.6, "confidence": 2},
+    "rps_country": {"SK": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.3, "confidence": 2},
+      "caves": {"score": 7.6, "confidence": 2}
+    },
+    "rps_country_interest": {"SK": {
+      "landmarks": {"score": 7.1, "confidence": 2},
+      "caves": {"score": 7.8, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q1089516",
+    "rps": {"score": 5.1, "confidence": 3},
+    "rps_country": {
+      "HU": {"score": 5.8, "confidence": 3},
+      "SK": {"score": 6.1, "confidence": 3}
+    },
+    "rps_interest": {
+      "landmarks": {"score": 5.8, "confidence": 3}
+    },
+    "rps_country_interest": {
+      "HU": {"landmarks": {"score": 6.1, "confidence": 3}},
+      "SK": {"landmarks": {"score": 6.8, "confidence": 3}}
+    }
+  },
+  {
+    "id": "wd:Q168372",
+    "rps": {"score": 7.6, "confidence": 2},
+    "rps_country": {"RO": {"score": 8.5, "confidence": 2}},
+    "rps_interest": {
+      "nationalParks": {"score": 7.9, "confidence": 2}
+    },
+    "rps_country_interest": {"RO": {
+      "nationalParks": {"score": 8.8, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q14708900",
+    "rps": {"score": 2.2, "confidence": 1},
+    "rps_country": {"US": {"score": 2.8, "confidence": 1}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 3.2, "confidence": 1}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 3.1, "confidence": 1}
+    }}
+  },
+  {
+    "id": "wd:Q712299",
+    "rps": {"score": 6.0, "confidence": 3},
+    "rps_country": {"SE": {"score": 7.3, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.5, "confidence": 3},
+      "lighthouses": {"score": 8.2, "confidence": 3}
+    },
+    "rps_country_interest": {"SE": {
+      "landmarks": {"score": 7.4, "confidence": 3},
+      "lighthouses": {"score": 9.0, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q385142",
+    "rps": {"score": 6.5, "confidence": 2},
+    "rps_country": {"NO": {"score": 7.1, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.8, "confidence": 2},
+      "lighthouses": {"score": 8.3, "confidence": 2}
+    },
+    "rps_country_interest": {"NO": {
+      "landmarks": {"score": 7.0, "confidence": 2},
+      "lighthouses": {"score": 8.9, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q3652636",
+    "rps": {"score": 6.5, "confidence": 2},
+    "rps_country": {"AU": {"score": 7.1, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.2, "confidence": 2},
+      "waterfalls": {"score": 7.7, "confidence": 2}
+    },
+    "rps_country_interest": {"AU": {
+      "landmarks": {"score": 6.8, "confidence": 2},
+      "waterfalls": {"score": 8.4, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q1345090",
+    "rps": {"score": 8.2, "confidence": 3},
+    "rps_country": {"US": {"score": 8.3, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.2, "confidence": 3},
+      "entertainmentParks": {"score": 9.3, "confidence": 3}
+    },
+    "rps_country_interest": {"US": {
+      "landmarks": {"score": 7.4, "confidence": 3},
+      "entertainmentParks": {"score": 9.4, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q1803230",
+    "rps": {"score": 8.4, "confidence": 3},
+    "rps_country": {"US": {"score": 8.6, "confidence": 3}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 9.2, "confidence": 3}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 9.3, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q282536",
+    "rps": {"score": 6.4, "confidence": 3},
+    "rps_country": {"SK": {"score": 8.1, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.1, "confidence": 2},
+      "skiResorts": {"score": 7.7, "confidence": 3}
+    },
+    "rps_country_interest": {"SK": {
+      "landmarks": {"score": 7.5, "confidence": 2},
+      "skiResorts": {"score": 9.3, "confidence": 3}
+    }},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The village description is narrower than the established Jasná ski area evaluated here."}
+    ]
+  },
+  {
+    "id": "wd:Q3515283",
+    "rps": {"score": 7.2, "confidence": 2},
+    "rps_country": {"MK": {"score": 8.5, "confidence": 2}},
+    "rps_interest": {
+      "nationalParks": {"score": 7.5, "confidence": 2}
+    },
+    "rps_country_interest": {"MK": {
+      "nationalParks": {"score": 8.8, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q10285",
+    "rps": {"score": 9.5, "confidence": 3},
+    "rps_country": {"IT": {"score": 9.6, "confidence": 3}},
+    "rps_interest": {
+      "historicSites": {"score": 9.6, "confidence": 3},
+      "filmLocations": {"score": 7.8, "confidence": 2}
+    },
+    "rps_country_interest": {"IT": {
+      "historicSites": {"score": 9.7, "confidence": 3},
+      "filmLocations": {"score": 8.2, "confidence": 2}
+    }},
+    "issues": [
+      {"path": "/rps_interest/filmLocations", "kind": "evidence", "note": "Way of the Dragon's climactic fight identifies the Colosseum, though reconstructed interiors limit exact scene matching."}
+    ]
+  },
+  {
+    "id": "wd:Q5072222",
+    "rps": {"score": 3.3, "confidence": 2},
+    "rps_country": {"US": {"score": 4.0, "confidence": 2}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 4.7, "confidence": 2}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 4.9, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q7131779",
+    "rps": {"score": 3.3, "confidence": 1},
+    "rps_country": {"US": {"score": 4.1, "confidence": 1}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 4.8, "confidence": 1}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 4.6, "confidence": 1}
+    }}
+  },
+  {
+    "id": "wd:Q5681711",
+    "rps": {"score": 5.4, "confidence": 2},
+    "rps_country": {"CW": {"score": 7.5, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.4, "confidence": 2},
+      "caves": {"score": 6.4, "confidence": 2}
+    },
+    "rps_country_interest": {"CW": {
+      "landmarks": {"score": 7.8, "confidence": 2},
+      "caves": {"score": 8.4, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q605959",
+    "rps": {"score": 7.4, "confidence": 3},
+    "rps_country": {"CN": {"score": 7.8, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.7, "confidence": 3},
+      "entertainmentParks": {"score": 8.6, "confidence": 3}
+    },
+    "rps_country_interest": {"CN": {
+      "landmarks": {"score": 6.9, "confidence": 3},
+      "entertainmentParks": {"score": 8.9, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q1670879",
+    "rps": {"score": 8.5, "confidence": 3},
+    "rps_country": {"PA": {"score": 9.3, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 8.0, "confidence": 3},
+      "beaches": {"score": 9.1, "confidence": 3}
+    },
+    "rps_country_interest": {"PA": {
+      "landmarks": {"score": 8.9, "confidence": 3},
+      "beaches": {"score": 9.5, "confidence": 3}
+    }},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Visitor routes and island access are governed by Guna communities and vary across the archipelago."}
+    ]
+  },
+  {
+    "id": "wd:Q25464417",
+    "rps": {"score": 5.5, "confidence": 1},
+    "rps_country": {"RS": {"score": 6.7, "confidence": 1}},
+    "rps_interest": {
+      "landmarks": {"score": 5.3, "confidence": 1},
+      "waterfalls": {"score": 6.9, "confidence": 1}
+    },
+    "rps_country_interest": {"RS": {
+      "landmarks": {"score": 6.5, "confidence": 1},
+      "waterfalls": {"score": 8.0, "confidence": 1}
+    }},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "The reported height alone provides limited evidence of sustained flow, viewing conditions and the quality of the approach."}
+    ]
+  },
+  {
+    "id": "wd:Q14693765",
+    "rps": {"score": 6.5, "confidence": 3},
+    "rps_country": {"US": {"score": 7.1, "confidence": 3}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 7.8, "confidence": 3}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 7.9, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q37820",
+    "rps": {"score": 6.4, "confidence": 2},
+    "rps_country": {"GB": {"score": 7.3, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 6.3, "confidence": 2},
+      "waterfalls": {"score": 7.7, "confidence": 2}
+    },
+    "rps_country_interest": {"GB": {
+      "landmarks": {"score": 6.9, "confidence": 2},
+      "waterfalls": {"score": 8.7, "confidence": 2}
+    }},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Remote setting requires a demanding walk or a suitable boat excursion to experience the falls."}
+    ]
+  },
+  {
+    "id": "wd:Q5402647",
+    "rps": {"score": 5.9, "confidence": 3},
+    "rps_country": {"US": {"score": 6.4, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.6, "confidence": 3},
+      "waterfalls": {"score": 7.4, "confidence": 3}
+    },
+    "rps_country_interest": {"US": {
+      "landmarks": {"score": 6.7, "confidence": 3},
+      "waterfalls": {"score": 7.6, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q37583",
+    "rps": {"score": 5.8, "confidence": 2},
+    "rps_country": {"US": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.7, "confidence": 2},
+      "waterfalls": {"score": 7.0, "confidence": 2}
+    },
+    "rps_country_interest": {"US": {
+      "landmarks": {"score": 6.0, "confidence": 2},
+      "waterfalls": {"score": 7.2, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q1031716",
+    "rps": {"score": 9.1, "confidence": 3},
+    "rps_country": {"US": {"score": 9.3, "confidence": 3}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 9.4, "confidence": 3}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 9.5, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q7637983",
+    "rps": {"score": 2.5, "confidence": 2},
+    "rps_country": {"US": {"score": 3.2, "confidence": 2}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 3.8, "confidence": 2}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 3.7, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q12876748",
+    "rps": {"score": 8.5, "confidence": 3},
+    "rps_country": {"GR": {"score": 8.7, "confidence": 3}},
+    "rps_interest": {
+      "nationalParks": {"score": 8.7, "confidence": 3}
+    },
+    "rps_country_interest": {"GR": {
+      "nationalParks": {"score": 9.3, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q24259875",
+    "rps": {"score": 2.0, "confidence": 1},
+    "rps_country": {"US": {"score": 2.6, "confidence": 1}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 3.1, "confidence": 1}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 3.1, "confidence": 1}
+    }}
+  },
+  {
+    "id": "wd:Q3089832",
+    "rps": {"score": 5.7, "confidence": 2},
+    "rps_country": {"AU": {"score": 6.3, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.6, "confidence": 2},
+      "waterfalls": {"score": 6.9, "confidence": 2}
+    },
+    "rps_country_interest": {"AU": {
+      "landmarks": {"score": 6.0, "confidence": 2},
+      "waterfalls": {"score": 7.3, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q928348",
+    "rps": {"score": 5.9, "confidence": 2},
+    "rps_country": {"SK": {"score": 7.0, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.8, "confidence": 2},
+      "waterfalls": {"score": 6.8, "confidence": 2}
+    },
+    "rps_country_interest": {"SK": {
+      "landmarks": {"score": 6.8, "confidence": 2},
+      "waterfalls": {"score": 8.1, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q12060088",
+    "rps": {"score": 6.2, "confidence": 2},
+    "rps_country": {"US": {"score": 6.8, "confidence": 2}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 7.4, "confidence": 2}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 7.6, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q28375893",
+    "rps": {"score": 5.5, "confidence": 2},
+    "rps_country": {"IS": {"score": 5.9, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 7.1, "confidence": 2},
+      "lighthouses": {"score": 8.0, "confidence": 2}
+    },
+    "rps_country_interest": {"IS": {
+      "landmarks": {"score": 6.9, "confidence": 2},
+      "lighthouses": {"score": 8.6, "confidence": 2}
+    }},
+    "issues": [
+      {"path": "", "kind": "access", "note": "The lighthouse occupies an isolated offshore rock pinnacle. Ordinary public landing and tower visits are impractical."}
+    ]
+  },
+  {
+    "id": "wd:Q49495251",
+    "rps": {"score": 4.8, "confidence": 2},
+    "rps_country": {"US": {"score": 5.6, "confidence": 2}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 6.2, "confidence": 2}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 6.4, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q7516161",
+    "rps": {"score": 2.7, "confidence": 2},
+    "rps_country": {"US": {"score": 3.4, "confidence": 2}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 3.9, "confidence": 2}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 3.8, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q7974749",
+    "rps": {"score": 4.9, "confidence": 2},
+    "rps_country": {"US": {"score": 5.6, "confidence": 2}},
+    "rps_interest": {
+      "stateAndRegionalParks": {"score": 6.5, "confidence": 2}
+    },
+    "rps_country_interest": {"US": {
+      "stateAndRegionalParks": {"score": 6.6, "confidence": 2}
+    }}
+  },
+  {
+    "id": "wd:Q44889",
+    "rps": {"score": 9.3, "confidence": 3},
+    "rps_country": {"VN": {"score": 9.5, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 9.2, "confidence": 3},
+      "caves": {"score": 9.9, "confidence": 3}
+    },
+    "rps_country_interest": {"VN": {
+      "landmarks": {"score": 9.5, "confidence": 3},
+      "caves": {"score": 9.9, "confidence": 3}
+    }},
+    "issues": [
+      {"path": "", "kind": "access", "note": "The cave requires a regulated, physically demanding guided expedition with limited visitor capacity."}
+    ]
+  },
+  {
+    "id": "wd:Q37799",
+    "rps": {"score": 3.5, "confidence": 2},
+    "rps_country": {"CA": {"score": 4.1, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 4.0, "confidence": 2},
+      "waterfalls": {"score": 4.4, "confidence": 2}
+    },
+    "rps_country_interest": {"CA": {
+      "landmarks": {"score": 4.4, "confidence": 2},
+      "waterfalls": {"score": 4.6, "confidence": 2}
+    }},
+    "issues": [
+      {"path": "", "kind": "evidence", "note": "Hydroelectric diversion substantially reduces ordinary waterfall flow. Historical descriptions of its spectacle overstate the usual present experience."}
+    ]
+  },
+  {
+    "id": "wd:Q19675",
+    "rps": {"score": 9.7, "confidence": 3},
+    "rps_country": {"FR": {"score": 9.8, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 9.4, "confidence": 3},
+      "museums": {"score": 9.9, "confidence": 3},
+      "filmLocations": {"score": 8.8, "confidence": 3}
+    },
+    "rps_country_interest": {"FR": {
+      "landmarks": {"score": 9.5, "confidence": 3},
+      "museums": {"score": 10, "confidence": 3},
+      "filmLocations": {"score": 9.2, "confidence": 3}
+    }}
+  },
+  {
+    "id": "wd:Q3737012",
+    "rps": {"score": 6.8, "confidence": 3},
+    "rps_country": {"FI": {"score": 7.9, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 7.0, "confidence": 3},
+      "lighthouses": {"score": 8.9, "confidence": 3}
+    },
+    "rps_country_interest": {"FI": {
+      "landmarks": {"score": 8.0, "confidence": 3},
+      "lighthouses": {"score": 9.4, "confidence": 3}
+    }},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Visits depend on seasonal boat services and suitable sea conditions."}
+    ]
+  },
+  {
+    "id": "wd:Q3646675",
+    "rps": {"score": null, "confidence": 0},
+    "rps_country": {"SK": {"score": null, "confidence": 0}},
+    "rps_interest": {
+      "natureReserves": {"score": null, "confidence": 0}
+    },
+    "rps_country_interest": {"SK": {
+      "natureReserves": {"score": null, "confidence": 0}
+    }},
+    "issues": [
+      {"path": "", "kind": "access", "note": "The primeval beech forest has conservation significance, but permissible visitor routes and observation opportunities are insufficiently known."}
+    ]
+  },
+  {
+    "id": "wd:Q37729",
+    "rps": {"score": 6.8, "confidence": 3},
+    "rps_country": {"IN": {"score": 7.7, "confidence": 3}},
+    "rps_interest": {
+      "landmarks": {"score": 6.6, "confidence": 3},
+      "waterfalls": {"score": 7.8, "confidence": 3}
+    },
+    "rps_country_interest": {"IN": {
+      "landmarks": {"score": 7.4, "confidence": 3},
+      "waterfalls": {"score": 8.6, "confidence": 3}
+    }},
+    "issues": [
+      {"path": "", "kind": "access", "note": "Seasonal river conditions affect both waterfall appearance and permitted coracle excursions."}
+    ]
+  },
+  {
+    "id": "wd:Q38046",
+    "rps": {"score": 5.0, "confidence": 2},
+    "rps_country": {"IN": {"score": 5.9, "confidence": 2}},
+    "rps_interest": {
+      "landmarks": {"score": 5.3, "confidence": 2},
+      "waterfalls": {"score": 6.1, "confidence": 2}
+    },
+    "rps_country_interest": {"IN": {
+      "landmarks": {"score": 5.9, "confidence": 2},
+      "waterfalls": {"score": 6.8, "confidence": 2}
+    }}
+  }
+]

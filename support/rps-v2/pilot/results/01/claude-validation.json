@@ -1,0 +1,144 @@
+{
+  "verified_utc": "2026-12-23T01:06:04.684610+00:00",
+  "pilot": "rps-v2-pilot-01",
+  "stage": "01",
+  "archive_sha256": "817bb3fe94fca6238c6e6cd0732d981bf7e3f9b13906362a8bde993681725bce",
+  "reported_model": "claude-sonnet-5-5",
+  "reported_settings": "default reasoning and temperature",
+  "independently_verified_model": false,
+  "reported_deviations": [
+    "Project instructions in agent contexts",
+    "Tools available, agents read input and saved output",
+    "Unverified reference to claude-opus-5-5 in logs"
+  ],
+  "scope": "Response structure and correspondence to local inputs checked. No log or runtime attestation.",
+  "places": 400,
+  "counts": {
+    "total": 2150,
+    "rps": 400,
+    "confidence_2": 1395,
+    "rps_country": 435,
+    "rps_interest": 626,
+    "rps_country_interest": 689,
+    "confidence_3": 345,
+    "confidence_1": 402,
+    "issues": 123,
+    "confidence_0": 8
+  },
+  "batches": {
+    "I01": {
+      "counts": {
+        "total": 263,
+        "rps": 50,
+        "confidence_2": 157,
+        "rps_country": 52,
+        "rps_interest": 79,
+        "rps_country_interest": 82,
+        "confidence_3": 76,
+        "confidence_1": 24,
+        "issues": 21,
+        "confidence_0": 6
+      },
+      "sha256": "6648102d8c117f6d379ea600cca92d42c7f270f41bb31556e56c4460358e9474"
+    },
+    "I02": {
+      "counts": {
+        "total": 252,
+        "rps": 50,
+        "confidence_3": 34,
+        "rps_country": 50,
+        "rps_interest": 76,
+        "confidence_2": 153,
+        "rps_country_interest": 76,
+        "confidence_1": 65,
+        "issues": 13
+      },
+      "sha256": "75225093db644c2217fe40da0a5590bfe3d8b0958c0ea5ab2200ab70a34c6f55"
+    },
+    "I03": {
+      "counts": {
+        "total": 304,
+        "rps": 50,
+        "confidence_2": 206,
+        "rps_country": 69,
+        "rps_interest": 74,
+        "rps_country_interest": 111,
+        "confidence_1": 72,
+        "issues": 15,
+        "confidence_3": 26
+      },
+      "sha256": "8dd4c18d1d7b3207ab8271d1f839afbb78798d4d085f8b95d67deb48a16750d6"
+    },
+    "I04": {
+      "counts": {
+        "total": 264,
+        "rps": 50,
+        "confidence_3": 52,
+        "rps_country": 53,
+        "rps_interest": 78,
+        "confidence_2": 189,
+        "rps_country_interest": 83,
+        "issues": 13,
+        "confidence_1": 21,
+        "confidence_0": 2
+      },
+      "sha256": "5fb9121b2266befc3fc00d9c163a9958573c16e128e61041777eb82f5723f05b"
+    },
+    "I05": {
+      "counts": {
+        "total": 280,
+        "rps": 50,
+        "confidence_2": 186,
+        "rps_country": 54,
+        "rps_interest": 84,
+        "rps_country_interest": 92,
+        "confidence_1": 69,
+        "issues": 13,
+        "confidence_3": 25
+      },
+      "sha256": "120be1852086c7108ddcfe7c619b8adc1e16f6b75412bdf31cfb4768cb0e7f06"
+    },
+    "I06": {
+      "counts": {
+        "total": 260,
+        "rps": 50,
+        "confidence_2": 175,
+        "rps_country": 51,
+        "confidence_3": 40,
+        "rps_interest": 79,
+        "rps_country_interest": 80,
+        "confidence_1": 45,
+        "issues": 12
+      },
+      "sha256": "26e75e712e9d671653ca766713d08bd7d943c246e5372a8a2e4199b9a95d1839"
+    },
+    "I07": {
+      "counts": {
+        "total": 266,
+        "rps": 50,
+        "confidence_2": 190,
+        "rps_country": 55,
+        "rps_interest": 77,
+        "rps_country_interest": 84,
+        "confidence_1": 30,
+        "confidence_3": 46,
+        "issues": 18
+      },
+      "sha256": "2598ee9a50069571999565b496cb63d4498c0ecc35f0351ef508a9db8e357e19"
+    },
+    "I08": {
+      "counts": {
+        "total": 261,
+        "rps": 50,
+        "confidence_2": 139,
+        "rps_country": 51,
+        "rps_interest": 79,
+        "confidence_1": 76,
+        "rps_country_interest": 81,
+        "issues": 18,
+        "confidence_3": 46
+      },
+      "sha256": "033d4e5ed896546f29d8d184891fbf121d70460ac7322db84ff159e1df001e37"
+    }
+  }
+}
