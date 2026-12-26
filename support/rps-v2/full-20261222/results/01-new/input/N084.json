@@ -1,0 +1,71 @@
+{
+  "packet": "N084",
+  "places": [
+    {
+      "id": "wd:Q813483",
+      "name": "Beaver Creek Resort",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "region": "Colorado",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        39.6314,
+        -106.522
+      ],
+      "facts": {
+        "inceptionYear": 1980,
+        "managedBy": "Vail Resorts",
+        "shortDescription": "ski resort in Colorado, USA"
+      },
+      "paths": [
+        "/rps_country_interest/US/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q6436402",
+      "name": "Kratka Ridge",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "region": "California",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        34.3516,
+        -117.897
+      ],
+      "facts": {
+        "shortDescription": "ski resort in San Gabriel Mountains, California"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/skiResorts",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

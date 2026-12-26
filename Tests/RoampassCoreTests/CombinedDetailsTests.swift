@@ -235,16 +235,16 @@ struct CombinedDetailsTests {
         return try DetailsCatalog(combinedDatabaseURL: combinedURL)
     }
 
-    @Test func theRealCombinedDatabaseHas22512DetailsRecords() throws {
+    @Test func theRealCombinedDatabaseHas22839DetailsRecords() throws {
         let c = try Self.realCombined()
         var n = 0
         c.forEachRecord { _, _ in n += 1 }
-        #expect(c.count == 22_512 && n == 22_512, "count \(c.count), iterated \(n)")
+        #expect(c.count == 22_839 && n == 22_839, "count \(c.count), iterated \(n)")
         // Retired places carry no record: the archived Stone Bridge (wd:Q12367079) has none, in the combined file as in details.sqlite.
         #expect(c.details(for: "wd:Q12367079") == nil)
         var ids = Set<String>()
         c.forEachRecord { id, _ in ids.insert(id) }
-        #expect(!ids.contains("wd:Q12367079") && ids.count == 22_512)
+        #expect(!ids.contains("wd:Q12367079") && ids.count == 22_839)
     }
 
     @Test func everyRecordDecodesToTheSameDetailsAsTheOldDetailsSQLite() throws {
@@ -263,8 +263,8 @@ struct CombinedDetailsTests {
             if new.details(for: id) != d { mismatched.append("\(id): lookup differs from iteration") }
         }
         let oldNonNil = oldRecords.values.filter { $0 != nil }.count
-        #expect(oldNonNil == 22_512 && oldRecords.count == 22_512, "old file: \(oldNonNil) decoded of \(oldRecords.count)")
-        #expect(newNonNil == 22_512 && newNil == 0, "combined file: \(newNonNil) decoded, \(newNil) malformed")
+        #expect(oldNonNil == 22_839 && oldRecords.count == 22_839, "old file: \(oldNonNil) decoded of \(oldRecords.count)")
+        #expect(newNonNil == 22_839 && newNil == 0, "combined file: \(newNonNil) decoded, \(newNil) malformed")
         #expect(newIDs == Set(oldRecords.keys), "id sets differ: \(newIDs.symmetricDifference(Set(oldRecords.keys)).prefix(5))")
         #expect(mismatched.isEmpty, "records differing (\(mismatched.count)): \(mismatched.prefix(5))")
         #expect(nilOnOneSide.isEmpty, "malformed on one side only: \(nilOnOneSide.prefix(5))")
@@ -309,7 +309,7 @@ struct CombinedDetailsTests {
         var n = 0
         c.forEachRecord { _, _ in n += 1 }
         _ = c.details(for: "wd:Q351")
-        #expect(n == 22_512)
+        #expect(n == 22_839)
         #expect(try Data(contentsOf: copy) == before, "file bytes unchanged")
         #expect(try FileManager.default.attributesOfItem(atPath: copy.path)[.modificationDate] as? Date == modified, "modification date unchanged")
         #expect(try FileManager.default.contentsOfDirectory(atPath: dir.path).sorted() == listing, "no -wal/-shm/-journal files appear")

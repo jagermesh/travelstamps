@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The place page's "Roampass rating" card: the place's known scores (worldwide, country, interest group, country + group), one row
+/// The place page's "Roampass rating" card: the place's known scores (worldwide, country, category, country + category), one row
 /// each. The rows come from `PlaceRatingRows` (Core); nothing is shown when there are none. Design: `support/rps-rows-design.md`.
 struct PlaceRatingCard: View {
     let rows: [PlaceRatingRow]
@@ -83,7 +83,7 @@ struct PlaceRatingRowView: View {
 /// The icon of a rating row: globe, flag, the group's own symbol, or flag + group symbol.
 struct RatingRowIcon: View {
     let kind: PlaceRatingRow.Kind
-    let group: PlaceGroup?
+    let group: Category?
     var slot: CGFloat = 28
 
     var body: some View {
@@ -111,7 +111,7 @@ struct RatingRowIcon: View {
         .frame(width: slot, height: slot)
     }
 
-    private func groupSymbol(_ group: PlaceGroup, size: CGFloat) -> some View {
+    private func groupSymbol(_ group: Category, size: CGFloat) -> some View {
         SymbolIcon(group.symbol).font(.system(size: size, weight: .semibold)).foregroundStyle(Theme.color(for: group))
     }
 }

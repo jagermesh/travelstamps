@@ -2,7 +2,7 @@ import Testing
 import Foundation
 @testable import RoampassCore
 
-/// Data-quality requirements for the bundled catalog (Roampass/Resources/catalog.json).
+/// Data-quality requirements for the bundled catalog (Scripts/data/catalog.json).
 /// Retired places are ignored (tombstones only keep old visits resolvable).
 struct CatalogQualityTests {
     static func active() throws -> [Place] {

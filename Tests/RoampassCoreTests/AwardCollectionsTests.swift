@@ -346,7 +346,7 @@ struct AwardCollectionsTests {
         let c = try catalog(regionPlaces(.us))
         let r = Awards.compute(visits: regionVisits(.us, count: 30), catalog: c, homeCountry: "US")
         #expect(r.map(\.series) == [.places, .checkIns, .countries, .continents, .firsts, .curiosity]
-                + Array(repeating: AwardSeries.interest, count: Interest.awardInterests.count))
+                + Array(repeating: AwardSeries.interest, count: CategorySets.award18.count))
         #expect(!r.contains { $0.series == .collection })
         #expect(AwardSeries.allCases == [.places, .checkIns, .countries, .continents, .firsts, .curiosity, .interest, .collection, .supporter])
         #expect(try A.series(r, .places).earned.map(\.id) == ["places.1", "places.5", "places.10", "places.25"])

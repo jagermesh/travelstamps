@@ -1,0 +1,418 @@
+{
+  "packet": "C054",
+  "places": [
+    {
+      "id": "wd:Q2982903",
+      "name": "Calgary Zoo",
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "Alberta",
+      "films": [],
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "coordinates": [
+        51.0458,
+        -114.0333
+      ],
+      "facts": {
+        "shortDescription": "zoo in Alberta, Canada",
+        "inceptionYear": 1929
+      },
+      "paths": [
+        "/rps_country_interest/CA/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q7060528",
+      "name": "North–South Ski Bowl",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "region": "Idaho",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        47.066,
+        -116.66
+      ],
+      "facts": {},
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps": "Бывшая горнолыжная зона, отдельно от центра беговых лыж.",
+        "/rps_country/US": "Бывшая горнолыжная зона, отдельно от центра беговых лыж.",
+        "/rps_country_interest/US/landmarks": "Бывшая горнолыжная зона, отдельно от центра беговых лыж.",
+        "/rps_interest/landmarks": "Бывшая горнолыжная зона, отдельно от центра беговых лыж."
+      }
+    },
+    {
+      "id": "wd:Q974478",
+      "name": "Les Deux Alpes",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "skiResorts"
+      ],
+      "region": "Auvergne-Rhône-Alpes",
+      "films": [],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        45.0072,
+        6.1217
+      ],
+      "facts": {
+        "shortDescription": "ski resort",
+        "elevationMeters": 1650.0,
+        "inceptionYear": 1954
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/FR"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q691813",
+      "name": "Vardzia",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Samtskhe–Javakheti",
+      "films": [],
+      "countries": [
+        {
+          "code": "GE",
+          "name": "Georgia"
+        }
+      ],
+      "coordinates": [
+        41.3808,
+        43.2838
+      ],
+      "facts": {
+        "shortDescription": "cave dwellings",
+        "elevationMeters": 1300.0,
+        "inceptionYear": 1200
+      },
+      "paths": [
+        "/rps_country_interest/GE/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q941276",
+      "name": "Warwick Castle",
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "region": "England",
+      "films": [],
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "coordinates": [
+        52.2796,
+        -1.5856
+      ],
+      "facts": {
+        "shortDescription": "medieval castle in Warwickshire, England, UK",
+        "architecturalStyle": "medieval architecture",
+        "inceptionYear": 1068
+      },
+      "paths": [
+        "/rps_country_interest/GB/castles",
+        "/rps_interest/castles"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q4154400",
+      "name": "Damjili Cave",
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "region": "Gazakh District",
+      "films": [],
+      "countries": [
+        {
+          "code": "AZ",
+          "name": "Azerbaijan"
+        }
+      ],
+      "coordinates": [
+        41.1422,
+        45.2323
+      ],
+      "facts": {
+        "shortDescription": "cave in Azerbaijan"
+      },
+      "paths": [
+        "/rps_country_interest/AZ/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q9187742",
+      "name": "St. Michael Archangel's Church, Brunary",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces",
+        "unesco"
+      ],
+      "region": "Lesser Poland Voivodeship",
+      "films": [],
+      "countries": [
+        {
+          "code": "PL",
+          "name": "Poland"
+        }
+      ],
+      "coordinates": [
+        49.5341,
+        21.0326
+      ],
+      "facts": {
+        "shortDescription": "church building in Brunary, Poland",
+        "inceptionYear": 1831
+      },
+      "paths": [
+        "/rps_country_interest/PL/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q451697",
+      "name": "Ama Dablam",
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "NP",
+          "name": "Nepal"
+        }
+      ],
+      "coordinates": [
+        27.8611,
+        86.8614
+      ],
+      "facts": {
+        "shortDescription": "mountain in Nepal",
+        "elevationMeters": 6814.0,
+        "prominenceMeters": 1027
+      },
+      "paths": [
+        "/rps_country_interest/NP/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q51177",
+      "name": "Basilica of Santa Croce",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Tuscany",
+      "films": [],
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "coordinates": [
+        43.7685,
+        11.2627
+      ],
+      "facts": {
+        "shortDescription": "Franciscan church in Florence, Italy",
+        "architecturalStyle": "Gothic architecture",
+        "openedYear": 1442,
+        "inceptionYear": 1294
+      },
+      "paths": [
+        "/rps_country_interest/IT/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q7475907",
+      "name": "Pantai Kuta",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Bali",
+      "films": [],
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "coordinates": [
+        -8.7208,
+        115.1692
+      ],
+      "facts": {
+        "shortDescription": "beach in Indonesia",
+        "elevationMeters": 1.0
+      },
+      "paths": [
+        "/rps_country_interest/ID/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q645628",
+      "name": "Hautacam",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "region": "Occitania",
+      "films": [],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        42.9722,
+        -0.0081
+      ],
+      "facts": {
+        "shortDescription": "ski resort",
+        "elevationMeters": 1650.0
+      },
+      "paths": [
+        "/rps_country_interest/FR/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1143887",
+      "name": "Somnath temple",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Gujarat",
+      "films": [],
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "coordinates": [
+        20.888,
+        70.4014
+      ],
+      "facts": {
+        "shortDescription": "Shiva temple in Gujarat, India",
+        "architecturalStyle": "Hindu temple architecture"
+      },
+      "paths": [
+        "/rps_country_interest/IN/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1132683",
+      "name": "Hever Castle",
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "filmLocations",
+        "historicSites"
+      ],
+      "region": "England",
+      "films": [
+        "Star Wars: Episode I – The Phantom Menace"
+      ],
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "coordinates": [
+        51.1869,
+        0.1139
+      ],
+      "facts": {
+        "shortDescription": "Grade I listed country house in Hever, Kent, England, UK",
+        "inceptionYear": 1271
+      },
+      "paths": [
+        "/rps_country_interest/GB/castles",
+        "/rps_interest/castles"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

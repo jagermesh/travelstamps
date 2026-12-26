@@ -15,9 +15,9 @@ import Foundation
 //
 // Core delta (one expression, no public signature change): `Catalog.places(...)` and its `group:` variant already receive `interests` and
 // `hiddenBase`; they pass both, unfiltered, to `CatalogLookup.select`, which gains
-//   func select(_ bucket: Bucket, needle: [UInt8], interests: Set<Interest> = [], hiddenBase: Set<PlaceGroup> = []) -> [Place]
+//   func select(_ bucket: Bucket, needle: [UInt8], interests: Set<Category> = [], hidden: Set<Category> = []) -> [Place]
 // and builds the ranking key's second element as
-//   place.isFeatured || place.isShown(enabled: interests, hiddenBase: hiddenBase)
+//   place.isFeatured || place.isShown(in: Enabled.of(interests, hidden: hidden))
 // instead of `place.isFeatured`, also when `featuredOnly` is false (the bucket and the result set stay as today). With the defaults (no
 // interests, no hidden groups) the key equals `isFeatured`. Empty query: order unchanged (folded name, then id). No result cache may ignore
 // the interests: toggling an interest changes the order at once.
@@ -43,9 +43,9 @@ struct SearchRankingInterestTests {
         })
     }
 
-    private func search(_ c: Catalog, _ q: String, scope: Scope = .global, home: String = "US", interests: Set<Interest> = [],
-                        hiddenBase: Set<PlaceGroup> = [], featuredOnly: Bool = false) -> [String] {
-        c.places(in: scope, homeCountry: home, kind: nil, query: q, featuredOnly: featuredOnly, interests: interests, hiddenBase: hiddenBase).map(\.id)
+    private func search(_ c: Catalog, _ q: String, scope: Scope = .global, home: String = "US", interests: Set<Category> = [],
+                        hidden: Set<Category> = [], featuredOnly: Bool = false) -> [String] {
+        c.places(in: scope, homeCountry: home, kind: nil, query: q, featuredOnly: featuredOnly, enabled: Enabled.of(interests, hidden: hidden)).map(\.id)
     }
 
     // MARK: Film locations disabled: as before (featured first)
@@ -128,9 +128,9 @@ struct SearchRankingInterestTests {
             Self.place("plain", "Delta Pond", feat: false, pop: 99, kind: "national"),
         ])
         #expect(search(c, "delta") == ["np", "plain", "lm"], "park, pond, tower")
-        #expect(search(c, "delta", hiddenBase: [.landmarks]) == ["np", "plain", "lm"])
-        #expect(search(c, "delta", hiddenBase: [.landmarks, .nationalParks]) == ["np", "plain", "lm"])
-        #expect(search(c, "delta", hiddenBase: [.landmarks], featuredOnly: true) == ["np"], "featuredOnly still filters as before")
+        #expect(search(c, "delta", hidden: [.landmarks]) == ["np", "plain", "lm"])
+        #expect(search(c, "delta", hidden: [.landmarks, .nationalParks]) == ["np", "plain", "lm"])
+        #expect(search(c, "delta", hidden: [.landmarks], featuredOnly: true) == ["np"], "featuredOnly still filters as before")
     }
 
     @Test func anInterestAndAHiddenBaseGroupDoNotChangeTheOrderOfANonFeaturedPlace() throws {
@@ -139,8 +139,8 @@ struct SearchRankingInterestTests {
             Self.place("lm", "Delta Tower", feat: true, pop: 10, kind: "landmark"),
             Self.place("plain", "Delta Pond", feat: false, pop: 99, kind: "landmark"),
         ])
-        #expect(search(c, "delta", interests: [.filmLocations], hiddenBase: [.landmarks]) == ["plain", "lmFilm", "lm"], "pond, set, tower")
-        #expect(search(c, "delta", hiddenBase: [.landmarks]) == ["plain", "lmFilm", "lm"], "interest off: the same")
+        #expect(search(c, "delta", interests: [.filmLocations], hidden: [.landmarks]) == ["plain", "lmFilm", "lm"], "pond, set, tower")
+        #expect(search(c, "delta", hidden: [.landmarks]) == ["plain", "lmFilm", "lm"], "interest off: the same")
     }
 
     @Test(arguments: ["city", "capital", "airport"])
@@ -175,7 +175,7 @@ struct SearchRankingInterestTests {
             Self.place("b", "Alpha Pond", feat: false, pop: 99, interests: ["filmLocations"]),
             Self.place("c", "Alpha Arch", feat: true, pop: 50, interests: ["filmLocations"]),
         ])
-        let on = c.places(in: .global, homeCountry: "US", group: .filmLocations, query: "alpha", interests: [.filmLocations]).map(\.id)
+        let on = c.places(in: .global, homeCountry: "US", group: .filmLocations, query: "alpha", enabled: Enabled.of([.filmLocations])).map(\.id)
         #expect(on == ["c", "b", "a"], "arch, pond, studio")
     }
 
@@ -184,7 +184,7 @@ struct SearchRankingInterestTests {
             Self.place("z", "Zulu", feat: true, pop: 99), Self.place("a", "Alpha", feat: false, pop: 1, interests: ["filmLocations"]),
             Self.place("m", "Mike", feat: false, pop: 50),
         ])
-        for interests: Set<Interest> in [[], [.filmLocations]] { #expect(search(c, "", interests: interests) == ["a", "m", "z"]) }
+        for interests: Set<Category> in [[], [.filmLocations]] { #expect(search(c, "", interests: interests) == ["a", "m", "z"]) }
     }
 
     @Test func togglingAnInterestChangesTheOrderAtOnceAndBackWithoutAStaleCache() throws {
@@ -196,7 +196,7 @@ struct SearchRankingInterestTests {
         for _ in 0..<3 {
             #expect(search(c, "alpha", interests: [.filmLocations]) == on)
             #expect(search(c, "alpha") == off)
-            #expect(search(c, "alpha", interests: [.filmLocations], featuredOnly: true) == ["film"])
+            #expect(search(c, "alpha", interests: [.filmLocations], featuredOnly: true).isEmpty, "film is not featured: featured-only drops it")
             #expect(search(c, "alpha", interests: [.lighthouses, .filmLocations]) == on)
         }
     }
@@ -206,7 +206,7 @@ struct SearchRankingInterestTests {
             Self.place("a", "Alpha One", feat: true, pop: 3), Self.place("b", "Alpha Two", feat: false, pop: 9, interests: ["filmLocations"]),
             Self.place("c", "Beta Alpha", feat: false, pop: 7), Self.place("d", "Gamma", feat: true, pop: 2, region: "Alphaland"),
         ])
-        let off = Set(search(c, "alpha")), on = Set(search(c, "alpha", interests: [.filmLocations])), hidden = Set(search(c, "alpha", hiddenBase: [.landmarks]))
+        let off = Set(search(c, "alpha")), on = Set(search(c, "alpha", interests: [.filmLocations])), hidden = Set(search(c, "alpha", hidden: [.landmarks]))
         #expect(off == ["a", "b", "c", "d"] && on == off && hidden == off)
     }
 
@@ -216,8 +216,8 @@ struct SearchRankingInterestTests {
         let c = try CatalogDataTests.load()
         let expected = Set(c.places.filter { !$0.retired && !$0.isCountryOnly && $0.films.contains { $0.localizedCaseInsensitiveCompare("Game of Thrones") == .orderedSame } }.map(\.id))
         #expect(expected.count == 23, "places listing Game of Thrones: \(expected.count)")
-        let on = c.places(in: .global, homeCountry: "US", kind: nil, query: "game of thrones", interests: [.filmLocations])
-        let off = c.places(in: .global, homeCountry: "US", kind: nil, query: "game of thrones")
+        let on = c.places(in: .global, homeCountry: "US", kind: nil, query: "game of thrones", enabled: Enabled.of([.filmLocations]))
+        let off = c.places(in: .global, homeCountry: "US", kind: nil, query: "game of thrones", enabled: Enabled.of())
         #expect(Set(on.map(\.id)) == expected && Set(off.map(\.id)).isSuperset(of: expected))
         // The 23 are matched by a film title alone (tier 5). No place of the JSON catalog has a rating, so inside the tier the order is the
         // folded name, then the id, whatever is enabled and whatever the featured flag or popularity says.
@@ -233,7 +233,7 @@ struct SearchRankingInterestTests {
         // (a featured-first order that differs from popularity), and the real catalog is compared with the brute-force reference for the
         // interest on and off in `theRealCatalogMatchesTheBruteForceReferenceForSeveralInterestSets`. Here the real-data facts that still bite:
         let onIDs = on.filter { expected.contains($0.id) }.map(\.id)
-        let wantOn = CatalogPerformanceTests.referencePlaces(c, scope: .global, home: "US", kind: nil, query: "game of thrones", rankInterests: [.filmLocations]).filter { expected.contains($0.id) }.map(\.id)
+        let wantOn = CatalogPerformanceTests.referencePlaces(c, scope: .global, home: "US", kind: nil, query: "game of thrones").filter { expected.contains($0.id) }.map(\.id)
         let wantOff = CatalogPerformanceTests.referencePlaces(c, scope: .global, home: "US", kind: nil, query: "game of thrones").filter { expected.contains($0.id) }.map(\.id)
         #expect(onIDs == wantOn && offFilm.map(\.id) == wantOff, "the 23 places in the reference order, interest on and off")
         #expect(onIDs.count == 23 && Set(onIDs) == expected)
@@ -243,8 +243,8 @@ struct SearchRankingInterestTests {
     func anExactPrefixStillComesFirstWhateverIsEnabled(_ query: String) throws {
         let c = try CatalogDataTests.load()
         let needle = CatalogPerformanceTests.fold(query)
-        for interests in [Set<Interest>(), [.filmLocations], [.filmLocations, .lighthouses, .castles, .unesco]] {
-            let hits = c.places(in: .global, homeCountry: "US", kind: nil, query: query, interests: interests)
+        for interests in [Set<Category>(), [.filmLocations], [.filmLocations, .lighthouses, .castles, .unesco]] {
+            let hits = c.places(in: .global, homeCountry: "US", kind: nil, query: query, enabled: Enabled.of(interests))
             try #require(!hits.isEmpty)
             let isPrefix = hits.map { CatalogPerformanceTests.fold($0.name).hasPrefix(needle) }
             let firstOther = isPrefix.firstIndex(of: false) ?? isPrefix.count
@@ -256,12 +256,11 @@ struct SearchRankingInterestTests {
     @Test(arguments: [Scope.global, .home])
     func theRealCatalogMatchesTheBruteForceReferenceForSeveralInterestSets(_ scope: Scope) throws {
         let c = try CatalogDataTests.load()
-        let sets: [(Set<Interest>, Set<PlaceGroup>)] = [([], []), ([.filmLocations], []), ([.lighthouses, .castles], [.landmarks]), ([], [.nationalParks, .landmarks])]
+        let sets: [(Set<Category>, Set<Category>)] = [([], []), ([.filmLocations], []), ([.lighthouses, .castles], [.landmarks]), ([], [.nationalParks, .landmarks])]
         for (interests, hidden) in sets {
             for q in ["", "park", "paris", "castle", "game of thrones", "ä", "mount"] {
-                let got = c.places(in: scope, homeCountry: "US", kind: nil, query: q, interests: interests, hiddenBase: hidden).map(\.id)
-                let want = CatalogPerformanceTests.referencePlaces(c, scope: scope, home: "US", kind: nil, query: q,
-                                                                   rankInterests: interests, rankHiddenBase: hidden).map(\.id)
+                let got = c.places(in: scope, homeCountry: "US", kind: nil, query: q, enabled: Enabled.of(interests, hidden: hidden)).map(\.id)
+                let want = CatalogPerformanceTests.referencePlaces(c, scope: scope, home: "US", kind: nil, query: q).map(\.id)
                 #expect(got == want, "\(scope) q='\(q)' interests \(interests.map(\.rawValue).sorted()) hidden \(hidden.map(\.rawValue).sorted())")
             }
         }

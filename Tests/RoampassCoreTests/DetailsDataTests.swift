@@ -2,15 +2,26 @@ import Testing
 import Foundation
 @testable import RoampassCore
 
-/// Validates the bundled details database as data. Expected path: Roampass/Resources/details.sqlite
+/// Validates the bundled details database as data. Expected path: Scripts/data/details.sqlite
 /// (schema 1, see DetailsSQLiteTests; built from Wikidata CC0 and English Wikipedia intros CC BY-SA 4.0;
 /// loaded by path relative to the package root, not via Bundle). details.sqlite is the single source: nothing here reads details.json.
-struct DetailsDataTests {
-    static let packageRoot: URL = URL(fileURLWithPath: #filePath)
+/// The one place that knows where repo files live. The catalog build sources (catalog.json, details.sqlite, geo.json, outlines.json,
+/// stories.json) are in Scripts/data/; only the bundled database roampass.sqlite ships in Roampass/Resources/.
+enum RepoPaths {
+    static let root: URL = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent()  // RoampassCoreTests
         .deletingLastPathComponent()  // Tests
         .deletingLastPathComponent()  // package root
-    static let sqliteURL: URL = packageRoot.appendingPathComponent("Roampass/Resources/details.sqlite")
+    /// A catalog build-source file under Scripts/data/.
+    static func scriptsData(_ name: String) -> URL { root.appendingPathComponent("Scripts/data/\(name)") }
+    /// The bundled app database (the only data file the app target ships).
+    static let bundledDatabase: URL = root.appendingPathComponent("Roampass/Resources/roampass.sqlite")
+    static let resourcesDirectory: URL = root.appendingPathComponent("Roampass/Resources", isDirectory: true)
+}
+
+struct DetailsDataTests {
+    static let packageRoot: URL = RepoPaths.root
+    static let sqliteURL: URL = RepoPaths.scriptsData("details.sqlite")
     static var fileURL: URL { sqliteURL }
 
     /// All records keyed by place ID, read from the SQLite file (a malformed row fails the test that asks for them).
@@ -56,18 +67,18 @@ struct DetailsDataTests {
 
     // MARK: coverage thresholds
 
-    /// 22,512 records after audit phase 3 and the retirement of Stone Bridge wd:Q12367079 (22,513 before; 22,468 after phase 2; 21,752 after phase 1);
+    /// 22,839 records (22,512 plus the 326 US ski resorts of 2026-12-23 that have a record, and the older Volcan Mombacho) after audit phase 3 and the retirement of Stone Bridge wd:Q12367079 (22,513 before; 22,468 after phase 2; 21,752 after phase 1);
     /// retired and aliased places carry no record.
     @Test func theDetailsDatabaseHasTheExpectedRecordCount() throws {
         let n = try Self.records().count
-        #expect(n == 22_512, "records = \(n)")
+        #expect(n == 22_839, "records = \(n)")
     }
 
-    /// The archived Stone Bridge has no details record; the 22,512 others are all still there (one record fewer than the 22,513 before).
+    /// The archived Stone Bridge has no details record; the 22,839 others are all still there (22,513 before the retirement, plus the 326 new US ski resorts with a record and the older Parque nacional Volcan Mombacho, minus the retired one).
     @Test func theRetiredStoneBridgeHasNoDetailsRecordAndNoOtherRecordIsLost() throws {
         let recs = try Self.records()
         #expect(recs["wd:Q12367079"] == nil)
-        #expect(recs.count == 22_513 - 1)
+        #expect(recs.count == 22_513 + 327 - 1)
         let catalog = try CatalogDataTests.load()
         #expect(catalog.place(id: "wd:Q12367079")?.retired == true)
         // Every record belongs to an active place, so exactly the retired card's record is gone.
@@ -112,14 +123,33 @@ struct DetailsDataTests {
 
     // MARK: attribution
 
+    /// The credit of a text we wrote ourselves (owner decision 2026-12-25, `details` in Scripts/owner_landmarks.json).
+    static let ownTextSource = Attribution(name: "Roampass", license: "Original text", url: "")
+    /// The only record with our own text.
+    static let ownTextID = "wd:Q1374774"
+
+    /// Every summary is from Wikipedia and says so; the one exception is our own text, credited to us alone.
     @Test func everySummaryCarriesAWikipediaAttribution() throws {
-        let bad = try Self.summaries().filter { item in
-            !item.d.sources.contains {
+        let summaries = try Self.summaries()
+        let ours = summaries.filter { $0.d.sources == [Self.ownTextSource] }.map(\.id)
+        #expect(ours == [Self.ownTextID], "records with our own text: \(ours.sorted().prefix(8))")
+        let bad = summaries.filter { item in
+            item.d.sources != [Self.ownTextSource] && !item.d.sources.contains {
                 $0.name.contains("Wikipedia") && $0.license == "CC BY-SA 4.0"
                     && $0.url.hasPrefix("https://en.wikipedia.org/wiki/")
             }
         }.map(\.id)
         #expect(bad.isEmpty, "summaries without Wikipedia attribution (\(bad.count)): \(bad.prefix(8))")
+    }
+
+    /// A record credited to Roampass alone holds nothing from Wikipedia, so it links to no article.
+    @Test func aRecordWhoseOnlySourceIsRoampassHasNoWikipediaURL() throws {
+        let ours = try Self.records().filter { _, d in !d.sources.isEmpty && d.sources.allSatisfy { $0.name == "Roampass" } }
+        #expect(ours.keys.sorted() == [Self.ownTextID])
+        let bad = ours.filter { _, d in
+            d.wikipediaURL != nil || d.sources.contains { $0.url.lowercased().contains("wikipedia.org") }
+        }.map(\.key)
+        #expect(bad.isEmpty, "our own records with a Wikipedia url: \(bad.sorted())")
     }
 
     @Test func everyWikidataDerivedFieldSetCarriesAWikidataAttribution() throws {

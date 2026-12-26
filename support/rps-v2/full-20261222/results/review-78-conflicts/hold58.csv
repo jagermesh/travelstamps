@@ -1,0 +1,59 @@
+﻿id,name,path,flag,action,source_filter,note
+wd:Q16602030,Masikryong Ski Resort,/rps,,hold,raw_only,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q16602030,Masikryong Ski Resort,/rps_country/KP,,hold,weak,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q16602030,Masikryong Ski Resort,/rps_country_interest/KP/landmarks,,hold,weak,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q16602030,Masikryong Ski Resort,/rps_country_interest/KP/skiResorts,ski78,hold,low,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q16602030,Masikryong Ski Resort,/rps_interest/landmarks,,hold,raw_only,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q16602030,Masikryong Ski Resort,/rps_interest/skiResorts,ski78,hold,low,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q5875140,Darbandsar Ski Resort,/rps,,hold,weak,"P625 отличается от точки из статьи. Darband Sar и Dizin имеют разные ID. Не переносить координаты, оценки или инфраструктуру соседнего курорта."
+wd:Q5875140,Darbandsar Ski Resort,/rps_country/IR,,hold,weak,"P625 отличается от точки из статьи. Darband Sar и Dizin имеют разные ID. Не переносить координаты, оценки или инфраструктуру соседнего курорта."
+wd:Q5875140,Darbandsar Ski Resort,/rps_country_interest/IR/skiResorts,ski78,hold,null,"P625 отличается от точки из статьи. Darband Sar и Dizin имеют разные ID. Не переносить координаты, оценки или инфраструктуру соседнего курорта."
+wd:Q5875140,Darbandsar Ski Resort,/rps_interest/skiResorts,ski78,hold,null,"P625 отличается от точки из статьи. Darband Sar и Dizin имеют разные ID. Не переносить координаты, оценки или инфраструктуру соседнего курорта."
+wd:Q185672,Grytviken,/rps_country/AR,identity,hold,null,"Оценивать сохранившуюся историческую станцию. Страновые пути AR отдельно удержать, сохранить AR и GB в каталоге."
+wd:Q185672,Grytviken,/rps_country_interest/AR/historicSites,identity,hold,null,"Оценивать сохранившуюся историческую станцию. Страновые пути AR отдельно удержать, сохранить AR и GB в каталоге."
+wd:Q2895643,Benagil,/rps,identity,hold,gap,"Один ID совмещает курорт и пляж, описание относится к посёлку. Не переносить впечатления от грота. Удержать до разграничения."
+wd:Q2895643,Benagil,/rps_country/PT,identity,hold,gap,"Один ID совмещает курорт и пляж, описание относится к посёлку. Не переносить впечатления от грота. Удержать до разграничения."
+wd:Q2895643,Benagil,/rps_country_interest/PT/landmarks,identity,hold,gap,"Один ID совмещает курорт и пляж, описание относится к посёлку. Не переносить впечатления от грота. Удержать до разграничения."
+wd:Q2895643,Benagil,/rps_interest/landmarks,identity,hold,gap,"Один ID совмещает курорт и пляж, описание относится к посёлку. Не переносить впечатления от грота. Удержать до разграничения."
+wd:Q957114,Majlis al Jinn,/rps,access,hold,gap,Из описанных спусков нельзя вывести текущий порядок допуска. Удержать.
+wd:Q957114,Majlis al Jinn,/rps_country/OM,access,hold,gap,Из описанных спусков нельзя вывести текущий порядок допуска. Удержать.
+wd:Q957114,Majlis al Jinn,/rps_country_interest/OM/landmarks,,hold,raw_only,Из описанных спусков нельзя вывести текущий порядок допуска. Удержать.
+wd:Q957114,Majlis al Jinn,/rps_interest/landmarks,,hold,raw_only,Из описанных спусков нельзя вывести текущий порядок допуска. Удержать.
+wd:Q6948957,Mystic Miner Ski Resort,/rps,access,hold,low,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q6948957,Mystic Miner Ski Resort,/rps_country/US,access,hold,low,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q6948957,Mystic Miner Ski Resort,/rps_country_interest/US/landmarks,access,hold,low,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q6948957,Mystic Miner Ski Resort,/rps_country_interest/US/skiResorts,access,hold,gap,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q6948957,Mystic Miner Ski Resort,/rps_interest/landmarks,access,hold,low,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q6948957,Mystic Miner Ski Resort,/rps_interest/skiResorts,access,hold,gap,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q14709259,Spout Springs Ski Area,/rps,,hold,below,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q14709259,Spout Springs Ski Area,/rps_country/US,,hold,below,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q14709259,Spout Springs Ski Area,/rps_country_interest/US/landmarks,access,hold,gap,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q14709259,Spout Springs Ski Area,/rps_country_interest/US/skiResorts,,hold,below,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q14709259,Spout Springs Ski Area,/rps_interest/landmarks,,hold,below,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q14709259,Spout Springs Ski Area,/rps_interest/skiResorts,,hold,below,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q8032488,Woodbury Ski Area,/rps,,hold,below,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q8032488,Woodbury Ski Area,/rps_country/US,,hold,below,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q8032488,Woodbury Ski Area,/rps_country_interest/US/landmarks,access,hold,low,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q8032488,Woodbury Ski Area,/rps_country_interest/US/skiResorts,access,hold,gap,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q8032488,Woodbury Ski Area,/rps_interest/landmarks,access,hold,low,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q8032488,Woodbury Ski Area,/rps_interest/skiResorts,,hold,below,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q309475,El-Obeid,/rps,,hold,raw_only,Свежего подтверждения обычного посещения нет. Не делать заявлений о безопасности.
+wd:Q309475,El-Obeid,/rps_country/SD,access,hold,low,Свежего подтверждения обычного посещения нет. Не делать заявлений о безопасности.
+wd:Q309475,El-Obeid,/rps_country_interest/SD/regionalCities,,hold,both,Свежего подтверждения обычного посещения нет. Не делать заявлений о безопасности.
+wd:Q309475,El-Obeid,/rps_interest/regionalCities,,hold,both,Свежего подтверждения обычного посещения нет. Не делать заявлений о безопасности.
+wd:Q5331365,Eaton Mountain,/rps,access,hold,low,Сообщения о повторных открытиях и закрытиях до 2020 года не определяют текущий режим.
+wd:Q5331365,Eaton Mountain,/rps_country/US,access,hold,low,Сообщения о повторных открытиях и закрытиях до 2020 года не определяют текущий режим.
+wd:Q5331365,Eaton Mountain,/rps_country_interest/US/skiResorts,access,hold,low,Сообщения о повторных открытиях и закрытиях до 2020 года не определяют текущий режим.
+wd:Q5331365,Eaton Mountain,/rps_interest/skiResorts,access,hold,low,Сообщения о повторных открытиях и закрытиях до 2020 года не определяют текущий режим.
+wd:Q5751991,National Winter Activity Center,/rps,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q5751991,National Winter Activity Center,/rps_country/US,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q5751991,National Winter Activity Center,/rps_country_interest/US/landmarks,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q5751991,National Winter Activity Center,/rps_country_interest/US/skiResorts,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q5751991,National Winter Activity Center,/rps_interest/landmarks,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q5751991,National Winter Activity Center,/rps_interest/skiResorts,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q6924518,Mount Waterman,/rps,access,hold,low,Старые перерывы из-за снега и неактивные объявления не подтверждают текущую работу.
+wd:Q6924518,Mount Waterman,/rps_country/US,access,hold,low,Старые перерывы из-за снега и неактивные объявления не подтверждают текущую работу.
+wd:Q6924518,Mount Waterman,/rps_country_interest/US/skiResorts,access,hold,low,Старые перерывы из-за снега и неактивные объявления не подтверждают текущую работу.
+wd:Q6924518,Mount Waterman,/rps_interest/skiResorts,access,hold,low,Старые перерывы из-за снега и неактивные объявления не подтверждают текущую работу.
+wd:Q7580543,Spring Gulch,/rps_country_interest/US/skiResorts,,hold,low,Беговые лыжи подтверждены. Общие пути оценивать как северную дисциплину. Удержать лыжные пути до решения о границах категории.
+wd:Q7580543,Spring Gulch,/rps_interest/skiResorts,,hold,low,Беговые лыжи подтверждены. Общие пути оценивать как северную дисциплину. Удержать лыжные пути до решения о границах категории.

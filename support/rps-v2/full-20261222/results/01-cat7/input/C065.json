@@ -1,0 +1,431 @@
+{
+  "packet": "C065",
+  "places": [
+    {
+      "id": "wd:Q216035",
+      "name": "Halti",
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "region": "Troms",
+      "regions": [
+        "Troms",
+        "Lapland"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        },
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "coordinates": [
+        69.3128,
+        21.2856
+      ],
+      "facts": {
+        "shortDescription": "fell at the Finnish–Norwegian border",
+        "elevationMeters": 1361.4,
+        "prominenceMeters": 510
+      },
+      "paths": [
+        "/rps_country_interest/FI/mountains",
+        "/rps_country_interest/NO/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1848855",
+      "name": "United States Botanic Garden",
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "District of Columbia",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        38.888,
+        -77.013
+      ],
+      "facts": {
+        "shortDescription": "botanical garden in Washington, DC",
+        "inceptionYear": 1820
+      },
+      "paths": [
+        "/rps_country_interest/US/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q646122",
+      "name": "Legoland Florida",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "region": "Florida",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        27.9892,
+        -81.6899
+      ],
+      "facts": {
+        "shortDescription": "vacation resort in Winter Haven, Florida",
+        "openedYear": 2011,
+        "inceptionYear": 2011
+      },
+      "paths": [
+        "/rps_country_interest/US/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q6729649",
+      "name": "Magaluf Beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Balearic Islands",
+      "films": [],
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "coordinates": [
+        39.5081,
+        2.5367
+      ],
+      "facts": {
+        "shortDescription": "beach in Spain"
+      },
+      "paths": [
+        "/rps_country_interest/ES/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2707216",
+      "name": "Sanctuary of Bom Jesus do Monte",
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites",
+        "sacredPlaces",
+        "unesco"
+      ],
+      "region": "Braga District",
+      "regions": [
+        "Braga District",
+        "Minho",
+        "continental Portugal"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "PT",
+          "name": "Portugal"
+        }
+      ],
+      "coordinates": [
+        41.5546,
+        -8.3775
+      ],
+      "facts": {
+        "shortDescription": "church building in Braga, Braga District, Portugal",
+        "areaSquareKm": 0.26,
+        "architecturalStyle": "Neoclassical architecture",
+        "inceptionYear": 1772
+      },
+      "paths": [
+        "/rps_country_interest/PT/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q3366505",
+      "name": "Rodsher",
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "groups": [
+        "landmarks",
+        "lighthouses"
+      ],
+      "region": "Leningrad Oblast",
+      "films": [],
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "coordinates": [
+        59.9686,
+        26.6797
+      ],
+      "facts": {
+        "shortDescription": "Russian islet and lighthouse"
+      },
+      "paths": [
+        "/rps_country_interest/RU/lighthouses",
+        "/rps_interest/lighthouses"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1045876",
+      "name": "Wat Phra Kaew",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Bangkok",
+      "films": [],
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      ],
+      "coordinates": [
+        13.7514,
+        100.4928
+      ],
+      "facts": {
+        "shortDescription": "Royal temple complex in Bangkok, Thailand",
+        "architecturalStyle": "Ayutthaya Kingdom",
+        "inceptionYear": 1785
+      },
+      "paths": [
+        "/rps_country_interest/TH/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q6730786",
+      "name": "Magic Mountain Resort",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "skiResorts"
+      ],
+      "region": "Idaho",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        42.1883,
+        -114.286
+      ],
+      "facts": {},
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {
+        "/rps": "Горнолыжная зона в Айдахо.",
+        "/rps_country/US": "Горнолыжная зона в Айдахо.",
+        "/rps_country_interest/US/skiResorts": "Горнолыжная зона в Айдахо.",
+        "/rps_interest/skiResorts": "Горнолыжная зона в Айдахо."
+      }
+    },
+    {
+      "id": "wd:Q823685",
+      "name": "Santa Maria sopra Minerva",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Lazio",
+      "films": [],
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "coordinates": [
+        41.8981,
+        12.4783
+      ],
+      "facts": {
+        "shortDescription": "church in Rome, Italy",
+        "architecturalStyle": "Gothic architecture",
+        "inceptionYear": 1370
+      },
+      "paths": [
+        "/rps_country_interest/IT/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1843206",
+      "name": "Siam Park",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "region": "Canary Islands",
+      "films": [],
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "coordinates": [
+        28.0718,
+        -16.7266
+      ],
+      "facts": {
+        "shortDescription": "water park in Tenerife",
+        "areaSquareKm": 0.158,
+        "openedYear": 2008
+      },
+      "paths": [
+        "/rps_country_interest/ES/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2670579",
+      "name": "Avshalom Cave",
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "region": "Jerusalem District",
+      "films": [],
+      "countries": [
+        {
+          "code": "IL",
+          "name": "Israel"
+        }
+      ],
+      "coordinates": [
+        31.7558,
+        35.0233
+      ],
+      "facts": {
+        "shortDescription": "cave in Israel"
+      },
+      "paths": [
+        "/rps_country_interest/IL/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q79217",
+      "name": "Predjama Castle",
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "region": "Municipality of Postojna",
+      "films": [],
+      "countries": [
+        {
+          "code": "SI",
+          "name": "Slovenia"
+        }
+      ],
+      "coordinates": [
+        45.8152,
+        14.1276
+      ],
+      "facts": {
+        "shortDescription": "castle",
+        "architecturalStyle": "Renaissance architecture"
+      },
+      "paths": [
+        "/rps_country_interest/SI/castles",
+        "/rps_interest/castles"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q3047891",
+      "name": "Legoland Windsor",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "region": "England",
+      "films": [],
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "coordinates": [
+        51.4635,
+        -0.6511
+      ],
+      "facts": {
+        "shortDescription": "Lego theme park in Windsor, Berkshire, England",
+        "areaSquareKm": 0.61,
+        "openedYear": 1996
+      },
+      "paths": [
+        "/rps_country_interest/GB/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

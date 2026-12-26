@@ -44,8 +44,8 @@ add('privacy', 'isa = PBXFileReference; lastKnownFileType = text.xml; path = Pri
 add('badge-art', 'isa = PBXFileReference; lastKnownFileType = folder; path = BadgeArt; sourceTree = "<group>";')
 add('rank-art', 'isa = PBXFileReference; lastKnownFileType = folder; path = RankArt; sourceTree = "<group>";')
 add('place-art', 'isa = PBXFileReference; lastKnownFileType = folder; path = PlaceArt; sourceTree = "<group>";')
-# roampass.sqlite (catalog, details, ratings; built by Scripts/build_app_db.py) is the one database the app reads. catalog.json and details.sqlite stay on disk for the scripts but are not bundled.
-# geo, outlines and stories are tables of roampass.sqlite too (stage 8); geo.json, outlines.json and stories.json stay on disk for the scripts but are not bundled.
+# roampass.sqlite (catalog, details, ratings; built by Scripts/build_app_db.py) is the one database the app reads. catalog.json and details.sqlite live in Scripts/data for the scripts and are not bundled.
+# geo, outlines and stories are tables of roampass.sqlite too (stage 8); geo.json, outlines.json and stories.json live in Scripts/data for the scripts and are not bundled.
 resource_keys = ['assets', 'privacy', 'app-db', 'place-art', 'badge-art', 'rank-art']
 for key in resource_keys:
     add('build-'+key, f'isa = PBXBuildFile; fileRef = {uid(key)};')

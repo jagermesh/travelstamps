@@ -7,11 +7,11 @@ import Foundation
 /// place id, so one visit counts for every film and for every other interest the place carries (landmark + filmLocations).
 ///
 /// Core API assumed (none exists yet, these tests are expected RED / not compiling until it does):
-///  - `Interest.filmLocations` and `PlaceGroup.filmLocations`, raw value "filmLocations", declared right after `unesco` and BEFORE
-///    `regionalCities` (so `Interest.allCases` 19, `awardInterests` 18, `PlaceGroup.allCases` 24, `curiosityGroups` 23, Curiosity
+///  - `Category.filmLocations` and `Category.filmLocations`, raw value "filmLocations", declared right after `unesco` and BEFORE
+///    `regionalCities` (so `CategorySets.stored` 19, `awardInterests` 18, `Category.allCases` 24, `curiosityGroups` 23, Curiosity
 ///    needs 23 groups). It is an award interest with the usual series `interest.filmLocations.1/.5/.10/.../.all`.
 ///  - Not featured-gated: like every interest it shows a place whenever the interest is enabled, featured or not; default OFF
-///    (not in `AppSettings.defaultGroups`, a Store type, so only `PlaceGroup.groups(enabling:)` is checked here).
+///    (not in `AppSettings.defaultGroups`, a Store type, so only `Category.ordered(Enabled.of())` is checked here).
 ///  - `Place.films: [String]`: optional catalog key `films` (plain titles, popularity order, up to 6). Absent, null or not an array
 ///    of strings = `[]`; blank titles are dropped. Encoded only when non-empty.
 ///  - Search (`Catalog.places(in:...query:...)`) also matches film titles: case/diacritic-insensitive, prefix of the title or prefix
@@ -45,44 +45,47 @@ struct FilmLocationsTests {
     }
 
     private func find(_ c: Catalog, _ q: String, _ scope: Scope = .global, _ home: String = "US",
-                      interests: Set<Interest> = [.filmLocations]) -> [String] {
-        c.places(in: scope, homeCountry: home, kind: nil, query: q, featuredOnly: true, interests: interests).map(\.id)
+                      interests: Set<Category> = [.filmLocations]) -> [String] {
+        c.places(in: scope, homeCountry: home, kind: nil, query: q, featuredOnly: true, enabled: Enabled.of(interests)).map(\.id)
     }
 
     // MARK: The group exists
 
     @Test func filmLocationsSitsAfterUnescoAndBeforeRegionalCities() {
-        #expect(Interest.filmLocations.rawValue == "filmLocations" && PlaceGroup.filmLocations.rawValue == "filmLocations")
-        #expect(PlaceGroup.filmLocations.interest == .filmLocations)
-        let all = Interest.allCases
+        #expect(Category.filmLocations.rawValue == "filmLocations" && Category.filmLocations.rawValue == "filmLocations")
+        #expect(!Category.filmLocations.isKindDerived)
+        let all = CategorySets.stored
         #expect(all.count == 19 && all[all.count - 3] == .unesco && all[all.count - 2] == .filmLocations && all.last == .regionalCities)
-        let groups = PlaceGroup.allCases
+        let groups = Category.allCases
         #expect(groups.count == 24 && groups[groups.count - 3] == .unesco && groups[groups.count - 2] == .filmLocations && groups.last == .regionalCities)
-        #expect(Interest.awardInterests.count == 18 && Interest.awardInterests.last == .filmLocations)
-        #expect(PlaceGroup.curiosityGroups.count == 23 && PlaceGroup.curiosityGroups.last == .filmLocations)
+        #expect(CategorySets.award18.count == 18 && CategorySets.award18.last == .filmLocations)
+        #expect(Category.awarded.count == 23 && Category.awarded.last == .filmLocations)
     }
 
     @Test func theGroupAppearsOnlyWhileTheInterestIsEnabled() {
-        #expect(!PlaceGroup.groups(enabling: []).contains(.filmLocations))
-        #expect(!PlaceGroup.groups(enabling: [.cities]).contains(.filmLocations), "off by default: the default set is only cities")
-        #expect(PlaceGroup.groups(enabling: [.filmLocations, .regionalCities]) == PlaceGroup.baseGroups + [.filmLocations, .regionalCities])
-        #expect(PlaceGroup.groups(enabling: [.unesco, .filmLocations]) == PlaceGroup.baseGroups + [.unesco, .filmLocations])
+        #expect(!Category.ordered(Enabled.of([])).contains(.filmLocations))
+        #expect(!Category.ordered(Enabled.of([.cities])).contains(.filmLocations), "off by default: the default set is only cities")
+        #expect(Category.ordered(Enabled.of([.filmLocations, .regionalCities])) == Category.kindDerived + [.filmLocations, .regionalCities])
+        #expect(Category.ordered(Enabled.of([.unesco, .filmLocations])) == Category.kindDerived + [.unesco, .filmLocations])
     }
 
     @Test func aTaggedPlaceIsHiddenWhenOffAndShownWhenOnWhateverItsFeaturedFlag() throws {
         let c = try catalog([Self.place("f1", feat: false), Self.place("f2", feat: true), Self.place("base", interests: [])])
         let f1 = try #require(c.place(id: "f1")), f2 = try #require(c.place(id: "f2"))
         #expect(f1.interests == [.filmLocations])
-        #expect(!f1.isShown(enabled: [], hiddenBase: []) && f1.groups(enabled: [], hiddenBase: []).isEmpty)
-        #expect(f1.isShown(enabled: [.filmLocations], hiddenBase: Set(PlaceGroup.baseGroups)))
-        #expect(f1.groups(enabled: [.filmLocations], hiddenBase: []) == [.filmLocations])
-        #expect(f2.groups(enabled: [], hiddenBase: []) == [.landmarks], "featured: keeps its base group while off")
-        #expect(f2.groups(enabled: [.filmLocations], hiddenBase: []) == [.landmarks, .filmLocations])
-        let group = c.places(in: .global, homeCountry: "US", group: .filmLocations, query: "", featuredOnly: true, interests: [.filmLocations])
-        #expect(Set(I.ids(group)) == ["f1", "f2"])
-        #expect(c.places(in: .global, homeCountry: "US", group: .filmLocations, query: "", featuredOnly: true, interests: []).isEmpty)
+        #expect(f1.categories(in: Enabled.of([], hidden: [])) == [.landmarks], "not featured: still in its kind category")
+        #expect(!f1.isShown(in: []) && !f1.isShown(in: [.nationalParks]))
+        #expect(f1.isShown(in: Enabled.of([.filmLocations], hidden: Set(Category.kindDerived))))
+        #expect(f1.categories(in: Enabled.of([.filmLocations], hidden: [])) == [.landmarks, .filmLocations])
+        #expect(f2.categories(in: Enabled.of([], hidden: [])) == [.landmarks], "featured: keeps its base group while off")
+        #expect(f2.categories(in: Enabled.of([.filmLocations], hidden: [])) == [.landmarks, .filmLocations])
+        let group = c.places(in: .global, homeCountry: "US", group: .filmLocations, query: "", featuredOnly: true, enabled: Enabled.of([.filmLocations]))
+        #expect(Set(I.ids(group)) == ["f2"], "featured-only: the not featured place stays out")
+        let all = c.places(in: .global, homeCountry: "US", group: .filmLocations, query: "", featuredOnly: false, enabled: Enabled.of([.filmLocations]))
+        #expect(Set(I.ids(all)) == ["f1", "f2"])
+        #expect(c.places(in: .global, homeCountry: "US", group: .filmLocations, query: "", featuredOnly: true, enabled: Enabled.of([])).isEmpty)
         #expect(c.groups(in: .global, homeCountry: "US").contains(.landmark))
-        #expect(c.featuredCount(in: .global, homeCountry: "US", group: .filmLocations, interests: [.filmLocations]) >= 1)
+        #expect(c.chipCount(in: .global, homeCountry: "US", group: .filmLocations, enabled: Enabled.of([.filmLocations])) >= 1)
     }
 
     // MARK: Place.films
@@ -174,7 +177,8 @@ struct FilmLocationsTests {
     @Test func filmSearchObeysTheInterestAndFeaturedRules() throws {
         let c = try catalog([Self.place("nf", films: ["Heat"], feat: false), Self.place("f", films: ["Heat"], feat: true)])
         #expect(find(c, "heat", interests: []) == ["f"], "off: only the featured place is listed")
-        #expect(Set(find(c, "heat", interests: [.filmLocations])) == ["nf", "f"])
+        #expect(Set(find(c, "heat", interests: [.filmLocations])) == ["f"], "featured-only needs the featured flag as well")
+        #expect(Set(c.places(in: .global, homeCountry: "US", kind: nil, query: "heat", featuredOnly: false, enabled: Enabled.of([])).map(\.id)) == ["nf", "f"])
     }
 
     @Test func filmSearchFollowsTheScopeRules() throws {
@@ -192,9 +196,9 @@ struct FilmLocationsTests {
 
     @Test func filmsAreSearchableInTheGroupListsToo() throws {
         let c = try catalog([Self.place("a", "Vauxhall Cross", films: ["Skyfall"]), Self.place("b", "Other", interests: [])])
-        let r = c.places(in: .global, homeCountry: "US", group: .filmLocations, query: "skyfall", interests: [.filmLocations])
+        let r = c.places(in: .global, homeCountry: "US", group: .filmLocations, query: "skyfall", enabled: Enabled.of([.filmLocations]))
         #expect(I.ids(r) == ["a"])
-        let landmarks = c.places(in: .global, homeCountry: "US", group: .landmarks, query: "skyfall", interests: [.filmLocations])
+        let landmarks = c.places(in: .global, homeCountry: "US", group: .landmarks, query: "skyfall", enabled: Enabled.of([.filmLocations]))
         #expect(I.ids(landmarks) == ["a"], "the landmark base group finds it by film title as well")
     }
 
@@ -222,7 +226,7 @@ struct FilmLocationsTests {
 
     @Test func theSeriesListContainsFilmLocationsInInterestOrder() throws {
         let r = Awards.compute(visits: visits(3), catalog: try films(6), homeCountry: "US")
-        #expect(r.filter { $0.series == .interest }.compactMap(\.interest) == Interest.awardInterests)
+        #expect(r.filter { $0.series == .interest }.compactMap(\.interest) == CategorySets.award18)
         #expect(r.filter { $0.series == .interest }.count == 18)
     }
 
@@ -248,12 +252,12 @@ struct FilmLocationsTests {
 
     @Test func progressCountsTheVisitInTheBaseGroupAndTheFilmRing() throws {
         let c = try catalog([Self.place("lm", "Landmark", films: ["Heat"], feat: true), Self.place("nf", "Other", feat: false)])
-        let s = Progress.summary(catalog: c, visits: [A.visit("lm", day: 1)], scope: .global, homeCountry: "US")
+        let s = Progress.summary(catalog: c, visits: [A.visit("lm", day: 1)], scope: .global, homeCountry: "US", enabled: Enabled.of())
         let film = try #require(s.groups.first { $0.group == .filmLocations })
         let base = try #require(s.groups.first { $0.group == .landmarks })
         #expect(film.visited == 1 && film.total == 1, "ring counted whatever is enabled; nf is not featured and unvisited")
         #expect(base.visited == 1 && base.total == 1)
-        let both = Progress.summary(catalog: c, visits: [A.visit("lm", day: 1), A.visit("nf", day: 2)], scope: .global, homeCountry: "US")
+        let both = Progress.summary(catalog: c, visits: [A.visit("lm", day: 1), A.visit("nf", day: 2)], scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(both.groups.first { $0.group == .filmLocations } == GroupProgress(group: .filmLocations, visited: 2, total: 2), "a visited non-featured film place joins both sides")
     }
 
@@ -262,7 +266,7 @@ struct FilmLocationsTests {
                      I.place("g_pro", ["US"], "protected", "x"),
                      I.place("g_his", ["US"], "landmark", "castle"), I.place("g_lm", ["US"], "landmark", "tower")]
         var ids = ["g_nat", "g_reg", "g_pro", "g_his", "g_lm"]
-        for i in Interest.awardInterests {
+        for i in CategorySets.award18 {
             specs.append(I.place("i_\(i.rawValue)", ["US"], "landmark", "x", feat: false, interests: [i.rawValue])); ids.append("i_\(i.rawValue)")
         }
         let c = try I.catalog(specs)
@@ -305,8 +309,8 @@ struct FilmLocationsTests {
         for p in places {
             for title in p.films {
                 let hits = p.isCountryOnly
-                    ? c.places(in: .home, homeCountry: p.countryCodes[0], kind: nil, query: title, interests: [.filmLocations])
-                    : c.places(in: .global, homeCountry: "US", kind: nil, query: title, interests: [.filmLocations])
+                    ? c.places(in: .home, homeCountry: p.countryCodes[0], kind: nil, query: title, enabled: Enabled.of([.filmLocations]))
+                    : c.places(in: .global, homeCountry: "US", kind: nil, query: title, enabled: Enabled.of([.filmLocations]))
                 if !hits.contains(where: { $0.id == p.id }) { missing.append("\(title) -> \(p.name)") }
                 if Set(hits.map(\.id)).count != hits.count { missing.append("duplicates for \(title)") }
             }
@@ -319,7 +323,7 @@ struct FilmLocationsTests {
         let p = try #require(c.places.first { $0.films.contains { $0.contains { !$0.isASCII } } && !$0.isCountryOnly })
         let title = try #require(p.films.first { $0.contains { !$0.isASCII } })
         let plain = title.folding(options: [.diacriticInsensitive], locale: nil).uppercased()
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: plain, interests: [.filmLocations]).contains { $0.id == p.id }, "\(plain) -> \(p.name)")
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: plain, enabled: Enabled.of([.filmLocations])).contains { $0.id == p.id }, "\(plain) -> \(p.name)")
     }
 
     /// IMDb ids in the details database, where present: `tt` plus 7 to 9 digits (FilmTitle.imdbURL is non-nil exactly then).

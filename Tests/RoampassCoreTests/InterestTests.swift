@@ -48,26 +48,26 @@ struct InterestTests {
     typealias I = InterestFixture
 
     @Test func interestCasesAndRawValuesAreStable() {
-        #expect(Interest.allCases.map(\.rawValue) == ["lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities",
+        #expect(CategorySets.stored.map(\.rawValue) == ["lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities",
                     "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "waterfalls", "unesco", "filmLocations", "regionalCities"])
-        #expect(Interest(rawValue: "diveSites") == .diveSites)
-        #expect(Interest(rawValue: "divesites") == nil)
+        #expect(Category(rawValue: "diveSites") == .diveSites)
+        #expect(Category(rawValue: "divesites") == nil)
     }
 
     // MARK: Decoding
 
     @Test func missingInterestKeyDecodesToNil() throws {
-        #expect(try I.single(I.place("a")).interest == nil)
+        #expect(try I.single(I.place("a")).interests.isEmpty)
     }
 
-    @Test(arguments: Interest.allCases)
-    func knownInterestDecodes(_ interest: Interest) throws {
-        #expect(try I.single(I.place("a", interest: interest.rawValue)).interest == interest)
+    @Test(arguments: CategorySets.stored)
+    func knownInterestDecodes(_ interest: Category) throws {
+        #expect(try I.single(I.place("a", interest: interest.rawValue)).interests == [interest])
     }
 
     @Test(arguments: ["", "Lighthouses", "volcanoes", "castle", "null", "5"])
     func unknownInterestValueDecodesToNilWithoutThrowing(_ raw: String) throws {
-        #expect(try I.single(I.place("a", interest: raw)).interest == nil, "'\(raw)'")
+        #expect(try I.single(I.place("a", interest: raw)).interests.isEmpty, "'\(raw)'")
         // The rest of the place survives.
         #expect(try I.single(I.place("a", interest: raw)).id == "a")
     }
@@ -75,20 +75,20 @@ struct InterestTests {
     @Test func nonStringInterestValueDoesNotBreakTheCatalog() throws {
         let json = "{\"id\":\"a\",\"name\":\"A\",\"countryCodes\":[\"US\"],\"kind\":\"national\",\"subtype\":\"x\","
             + "\"biome\":\"forest\",\"latitude\":1,\"longitude\":1,\"interest\":7}"
-        #expect(try I.single(json).interest == nil)
+        #expect(try I.single(json).interests.isEmpty)
     }
 
     @Test func interestRoundTripsThroughEncoding() throws {
         let p = try I.single(I.place("a", ["US"], "landmark", "castle", feat: false, interest: "castles"))
         let data = try JSONEncoder().encode(p)
         let back = try JSONDecoder().decode(Place.self, from: data)
-        #expect(back.interest == .castles)
+        #expect(back.interests == [.castles])
         #expect(back == p)
         let object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
         #expect(object["interests"] as? [String] == ["castles"])
         #expect(object["interest"] == nil)
         let plain = try JSONEncoder().encode(try I.single(I.place("b")))
-        #expect(try JSONDecoder().decode(Place.self, from: plain).interest == nil)
+        #expect(try JSONDecoder().decode(Place.self, from: plain).interests.isEmpty)
     }
 
     @Test func interestDoesNotChangeTheBaseFeaturedFlag() throws {
@@ -97,80 +97,83 @@ struct InterestTests {
         #expect(try I.single(I.place("a", interest: "caves")).isFeatured)
     }
 
-    // MARK: PlaceGroup
+    // MARK: Category
 
     @Test func placeGroupHasTwentyCasesWithTheInterestsAppended() {
-        #expect(PlaceGroup.allCases.map(\.rawValue) == ["nationalParks", "stateAndRegionalParks", "natureReserves",
+        #expect(Category.allCases.map(\.rawValue) == ["nationalParks", "stateAndRegionalParks", "natureReserves",
             "historicSites", "landmarks", "lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities",
             "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "waterfalls", "unesco", "filmLocations", "regionalCities"])
-        for i in Interest.allCases { #expect(PlaceGroup(rawValue: i.rawValue)?.interest == i) }
+        for i in CategorySets.stored { #expect(Category(rawValue: i.rawValue) == i) }
     }
 
-    @Test func baseGroupsHaveNoInterest() {
-        #expect(PlaceGroup.baseGroups == [.nationalParks, .stateAndRegionalParks, .natureReserves,
+    @Test func kindDerivedAreTheFirstFiveCases() {
+        #expect(Category.kindDerived == [.nationalParks, .stateAndRegionalParks, .natureReserves,
                                           .historicSites, .landmarks])
-        #expect(PlaceGroup.baseGroups.allSatisfy { $0.interest == nil })
-        #expect(PlaceGroup.allCases.prefix(5).elementsEqual(PlaceGroup.baseGroups))
+        #expect(Category.kindDerived.allSatisfy { $0.isKindDerived } && !CategorySets.stored.contains { $0.isKindDerived })
+        #expect(Category.allCases.prefix(5).elementsEqual(Category.kindDerived))
     }
 
     @Test func groupsEnablingKeepsBaseThenInterestsInInterestOrder() {
-        #expect(PlaceGroup.groups(enabling: []) == PlaceGroup.baseGroups)
-        #expect(PlaceGroup.groups(enabling: [.caves, .lighthouses]) == PlaceGroup.baseGroups + [.lighthouses, .caves])
-        #expect(PlaceGroup.groups(enabling: [.diveSites, .castles, .mountains])
-                == PlaceGroup.baseGroups + [.castles, .mountains, .diveSites])
-        #expect(PlaceGroup.groups(enabling: Set(Interest.allCases)) == PlaceGroup.allCases)
+        #expect(Category.ordered(Enabled.of([])) == Category.kindDerived)
+        #expect(Category.ordered(Enabled.of([.caves, .lighthouses])) == Category.kindDerived + [.lighthouses, .caves])
+        #expect(Category.ordered(Enabled.of([.diveSites, .castles, .mountains]))
+                == Category.kindDerived + [.castles, .mountains, .diveSites])
+        #expect(Category.ordered(Enabled.of(Set(CategorySets.stored))) == Category.allCases)
     }
 
-    // MARK: Place.group(enabled:) and isShown
+    // MARK: Place.primaryCategory(enabled: Enabled.of()) and isShown
 
     @Test func groupForALabelIsTheFirstEnabledInterestElseTheBaseGroup() throws {
         let castle = try I.single(I.place("a", ["US"], "landmark", "castle", feat: false, interest: "castles"))
-        #expect(castle.group == .historicSites)
-        #expect(castle.group(enabled: []) == .historicSites)
-        #expect(castle.group(enabled: [.lighthouses, .caves]) == .historicSites)
-        #expect(castle.group(enabled: [.castles]) == .castles)
-        #expect(castle.group(enabled: Set(Interest.allCases)) == .castles)
+        #expect(castle.kindCategory == .historicSites)
+        #expect(castle.primaryCategory(enabled: Enabled.of([])) == .historicSites)
+        #expect(castle.primaryCategory(enabled: Enabled.of([.lighthouses, .caves])) == .historicSites)
+        #expect(castle.primaryCategory(enabled: Enabled.of([.castles])) == .castles)
+        #expect(castle.primaryCategory(enabled: Enabled.of(Set(CategorySets.stored))) == .castles)
         let mountain = try I.single(I.place("m", ["US"], "protected", "x", interest: "mountains"))
-        #expect(mountain.group(enabled: [.mountains]) == .mountains)
-        #expect(mountain.group(enabled: []) == .natureReserves)
+        #expect(mountain.primaryCategory(enabled: Enabled.of([.mountains])) == .mountains)
+        #expect(mountain.primaryCategory(enabled: Enabled.of([])) == .natureReserves)
     }
 
     @Test func enabledInterestAddsAMembershipWithoutLeavingTheBaseGroup() throws {
         let featuredCastle = try I.single(I.place("a", ["US"], "landmark", "castle", feat: true, interest: "castles"))
-        #expect(featuredCastle.groups(enabled: [], hiddenBase: []) == [.historicSites])
-        #expect(featuredCastle.groups(enabled: [.castles], hiddenBase: []) == [.historicSites, .castles])
-        #expect(featuredCastle.groups(enabled: [.castles], hiddenBase: [.historicSites]) == [.castles])
-        #expect(featuredCastle.groups(enabled: [.lighthouses], hiddenBase: [.historicSites]).isEmpty)
-        // A place that is not featured has no base membership.
+        #expect(featuredCastle.categories(in: Enabled.of([], hidden: [])) == [.historicSites])
+        #expect(featuredCastle.categories(in: Enabled.of([.castles], hidden: [])) == [.historicSites, .castles])
+        #expect(featuredCastle.categories(in: Enabled.of([.castles], hidden: [.historicSites])) == [.castles])
+        #expect(featuredCastle.categories(in: Enabled.of([.lighthouses], hidden: [.historicSites])).isEmpty)
+        // The featured flag plays no part in membership: a place that is not featured is in its kind category all the same.
         let hiddenCastle = try I.single(I.place("b", ["US"], "landmark", "castle", feat: false, interest: "castles"))
-        #expect(hiddenCastle.groups(enabled: [], hiddenBase: []).isEmpty)
-        #expect(hiddenCastle.groups(enabled: [.castles], hiddenBase: []) == [.castles])
+        #expect(hiddenCastle.categories(in: Enabled.of([], hidden: [])) == [.historicSites])
+        #expect(hiddenCastle.categories(in: Enabled.of([.castles], hidden: [])) == [.historicSites, .castles])
     }
 
     @Test func placeWithoutInterestKeepsItsBaseGroupWhateverIsEnabled() throws {
         let p = try I.single(I.place("a", ["US"], "landmark", "castle"))
-        #expect(p.group(enabled: Set(Interest.allCases)) == .historicSites)
-        #expect(p.group(enabled: []) == p.group)
+        #expect(p.primaryCategory(enabled: Enabled.of(Set(CategorySets.stored))) == .historicSites)
+        #expect(p.primaryCategory(enabled: Enabled.of([])) == p.kindCategory)
     }
 
     @Test(arguments: [(true, true), (true, false), (false, true), (false, false)])
-    func isShownIsFeaturedOrInterestEnabled(_ pair: (Bool, Bool)) throws {
+    func isShownIsMembershipOfAnEnabledCategoryWhateverTheFeaturedFlag(_ pair: (Bool, Bool)) throws {
         let (featured, enabled) = pair
-        let p = try I.single(I.place("a", feat: featured, interest: "caves"))
-        #expect(p.isShown(enabled: enabled ? [.caves] : []) == (featured || enabled), "feat \(featured) enabled \(enabled)")
-        #expect(p.isShown(enabled: [.castles]) == featured)
+        let p = try I.single(I.place("a", feat: featured, interest: "caves"))   // kind national: kind category nationalParks
+        #expect(p.isShown(in: enabled ? [.caves] : []) == enabled, "feat \(featured) enabled \(enabled)")
+        #expect(p.isShown(in: [.nationalParks]), "feat \(featured): shown through its kind category")
+        #expect(!p.isShown(in: [.castles]), "feat \(featured): an unrelated category does not show it")
     }
 
-    @Test func placeWithoutInterestIsShownOnlyWhenFeatured() throws {
+    @Test func placeWithoutInterestIsShownThroughItsKindCategoryOnlyWhateverTheFeaturedFlag() throws {
         let feat = try I.single(I.place("a"))
         let hidden = try I.single(I.place("b", feat: false))
-        #expect(feat.isShown(enabled: Set(Interest.allCases)))
-        #expect(!hidden.isShown(enabled: Set(Interest.allCases)))
+        for p in [feat, hidden] {
+            #expect(!p.isShown(in: Set(CategorySets.stored)), "no interest of its own: only its kind category shows it")
+            #expect(p.isShown(in: Enabled.of(Set(CategorySets.stored))))
+        }
     }
 
     @Test func disabledFeaturedInterestPlaceStaysInItsBaseGroup() throws {
         let p = try I.single(I.place("a", ["US"], "landmark", "lighthouse", feat: true, interest: "lighthouses"))
-        #expect(p.group(enabled: []) == .landmarks)
-        #expect(p.isShown(enabled: []))
+        #expect(p.primaryCategory(enabled: Enabled.of([])) == .landmarks)
+        #expect(p.isShown(in: Enabled.of([])))
     }
 }

@@ -1,0 +1,525 @@
+{
+  "packet": "E051",
+  "places": [
+    {
+      "id": "wd:Q1209241",
+      "name": "Diawling National Park",
+      "countries": [
+        {
+          "code": "MR",
+          "name": "Mauritania"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "films": [],
+      "coordinates": [
+        16.4167,
+        -16.35
+      ],
+      "facts": {
+        "shortDescription": "national park",
+        "inceptionYear": 1990,
+        "areaSquareKm": 130.0,
+        "elevationMeters": 5.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В дождливый период на территории парка образуются обширные озёра, а среди его птиц представлены розовые и малые фламинго."
+      }
+    },
+    {
+      "id": "wd:Q2255375",
+      "name": "Musée Pasteur",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "region": "Île-de-France",
+      "films": [],
+      "coordinates": [
+        48.8403,
+        2.3114
+      ],
+      "facts": {
+        "shortDescription": "museum in France",
+        "inceptionYear": 1935,
+        "openedYear": 1935,
+        "namedAfter": "Louis Pasteur"
+      },
+      "paths": [
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/FR/landmarks": "В состав музея входит квартира, где Луи Пастер прожил последние семь лет жизни.",
+        "/rps_interest/landmarks": "Музей сохраняет последнюю квартиру Пастера и включает неовизантийскую часовню с его захоронением."
+      }
+    },
+    {
+      "id": "wd:Q1537753",
+      "name": "Gooseberry Falls State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Minnesota",
+      "films": [],
+      "coordinates": [
+        47.1469,
+        -91.4633
+      ],
+      "facts": {
+        "shortDescription": "state park in Minnesota, United States",
+        "inceptionYear": 1937
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/stateAndRegionalParks": "В границах парка находятся устье реки Гусберри и три водопада.",
+        "/rps_interest/stateAndRegionalParks": "Парк охватывает устье реки Гусберри и три водопада на ней."
+      }
+    },
+    {
+      "id": "wd:Q7230673",
+      "name": "Port Hercules",
+      "countries": [
+        {
+          "code": "MC",
+          "name": "Monaco"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "region": "Commune of Monaco",
+      "films": [],
+      "coordinates": [
+        43.7352,
+        7.4267
+      ],
+      "facts": {
+        "shortDescription": "main port of Monaco"
+      },
+      "paths": [
+        "/rps_country/MC",
+        "/rps_country_interest/MC/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country/MC": "Глубина акватории у внешних пирсов и причалов круизных судов достигает 40 метров.",
+        "/rps_country_interest/MC/landmarks": "В портовом комплексе предусмотрены круизные причалы и внешние пирсы на глубинах до 40 метров."
+      }
+    },
+    {
+      "id": "wd:Q5363986",
+      "name": "Elk City State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Kansas",
+      "films": [],
+      "coordinates": [
+        37.2556,
+        -95.7711
+      ],
+      "facts": {
+        "shortDescription": "state park in Kansas, USA",
+        "inceptionYear": 1967
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_interest/stateAndRegionalParks": "От кемпинга Timber Road проходит кольцевая природная тропа длиной около 1,6 километра с панорамой озера."
+      }
+    },
+    {
+      "id": "wd:Q44013",
+      "name": "Vaughan",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Ontario",
+      "films": [],
+      "coordinates": [
+        43.8333,
+        -79.5
+      ],
+      "facts": {
+        "shortDescription": "city in Ontario, Canada",
+        "inceptionYear": 1792,
+        "areaSquareKm": 273.6,
+        "elevationMeters": 180.0,
+        "namedAfter": "Benjamin Vaughan"
+      },
+      "paths": [
+        "/rps_country/CA"
+      ],
+      "additional_facts": {
+        "/rps_country/CA": "С Воном в каталоге связан расположенный поблизости тематический парк Canada's Wonderland."
+      }
+    },
+    {
+      "id": "wd:Q7855841",
+      "name": "Turnbull National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "region": "Washington",
+      "films": [],
+      "coordinates": [
+        47.4231,
+        -117.566
+      ],
+      "facts": {
+        "shortDescription": "Protected area in Washington state, US",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В заповеднике базальтовые обнажения и каньоны соседствуют с лесами из сосны пондероза и более чем 130 водоёмами и заболоченными участками."
+      }
+    },
+    {
+      "id": "wd:Q2963663",
+      "name": "Shymbulak",
+      "countries": [
+        {
+          "code": "KZ",
+          "name": "Kazakhstan"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "region": "Almaty",
+      "films": [],
+      "coordinates": [
+        43.1281,
+        77.0808
+      ],
+      "facts": {
+        "shortDescription": "Ski resort near Almaty, Kazakhstan"
+      },
+      "paths": [
+        "/rps_country/KZ"
+      ],
+      "additional_facts": {
+        "/rps_country/KZ": "Перепад высот горнолыжной зоны составляет около 920 метров при суммарной длине трасс около 12 километров."
+      }
+    },
+    {
+      "id": "wd:Q170715",
+      "name": "Kasane",
+      "countries": [
+        {
+          "code": "BW",
+          "name": "Botswana"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Chobe District",
+      "films": [],
+      "coordinates": [
+        -17.7983,
+        25.1536
+      ],
+      "facts": {
+        "shortDescription": "town in Botswana",
+        "elevationMeters": 970.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "additional_facts": {
+        "/rps_interest/regionalCities": "Городские причалы на реке Чобе обслуживают речные сафари и паромное сообщение с Намибией."
+      }
+    },
+    {
+      "id": "wd:Q46033",
+      "name": "Frankfurt Airport",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "region": "Hesse",
+      "films": [],
+      "coordinates": [
+        50.0333,
+        8.5705
+      ],
+      "facts": {
+        "shortDescription": "biggest airport of Germany, located in Frankfurt, Hesse",
+        "elevationMeters": 110.6,
+        "openedYear": 1936,
+        "managedBy": "Fraport",
+        "namedAfter": "Frankfurt"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/DE"
+      ],
+      "additional_facts": {
+        "/rps": "Пассажиры шенгенских и нешенгенских рейсов пользуются разными этажами терминала 1 с общими посадочными телетрапами.",
+        "/rps_country/DE": "В терминале 1 зоны A и Z расположены одна над другой и используют общие посадочные телетрапы."
+      }
+    },
+    {
+      "id": "wd:Q2985097",
+      "name": "Sultanpur National Park",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "Haryana",
+      "films": [],
+      "coordinates": [
+        28.4623,
+        76.8899
+      ],
+      "facts": {
+        "shortDescription": "wildlife national park in Haryana, India",
+        "inceptionYear": 1972
+      },
+      "paths": [
+        "/rps_country_interest/IN/nationalParks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/IN/nationalParks": "Озёрно-болотные угодья Султанпура служат местом зимовки более ста видов перелётных птиц, включая фламинго и пеликанов."
+      }
+    },
+    {
+      "id": "wd:Q5192895",
+      "name": "Culebra National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "region": "Puerto Rico",
+      "films": [],
+      "coordinates": [
+        18.3383,
+        -65.2579
+      ],
+      "facts": {
+        "shortDescription": "unit of the U.S. Fish and Wildlife Service in Culebra, Puerto Rico",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Прибрежная охраняемая зона включает места размножения зелёных морских черепах и бисс."
+      }
+    },
+    {
+      "id": "wd:Q992311",
+      "name": "Charlestown",
+      "countries": [
+        {
+          "code": "KN",
+          "name": "Saint Kitts and Nevis"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Nevis",
+      "films": [],
+      "coordinates": [
+        17.1431,
+        -62.6269
+      ],
+      "facts": {
+        "shortDescription": "human settlement, Saint Kitts and Nevis",
+        "elevationMeters": 15.0,
+        "namedAfter": "Charles I of England"
+      },
+      "paths": [
+        "/rps_country/KN"
+      ],
+      "additional_facts": {
+        "/rps_country/KN": "В Чарлстауне находится восстановленный каменный дом, в котором родился Александр Гамильтон."
+      }
+    },
+    {
+      "id": "wd:Q848912",
+      "name": "Leicester Square",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "region": "England",
+      "films": [],
+      "coordinates": [
+        51.5103,
+        -0.1303
+      ],
+      "facts": {
+        "shortDescription": "square in London, United Kingdom",
+        "inceptionYear": 1670,
+        "namedAfter": "Leicester House",
+        "architect": "Robert Sidney, 2nd Earl of Leicester"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ],
+      "additional_facts": {
+        "/rps": "Кинотеатры Odeon Luxe и Empire на площади регулярно принимают кинопремьеры.",
+        "/rps_country/GB": "При восстановлении центрального сквера площади установили четыре статуи и соорудили фонтан Шекспира."
+      }
+    },
+    {
+      "id": "wd:Q900",
+      "name": "Kazan",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Tatarstan",
+      "films": [],
+      "coordinates": [
+        55.7908,
+        49.1144
+      ],
+      "facts": {
+        "shortDescription": "city in the Republic of Tatarstan, Russia",
+        "inceptionYear": 1005,
+        "areaSquareKm": 425.3,
+        "elevationMeters": 60.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "С Казанью связаны кремль, мечеть Кул-Шариф и университетские астрономические обсерватории. В 1438–1552 годах город входил в Казанское ханство."
+      }
+    },
+    {
+      "id": "wd:Q433534",
+      "name": "Alta Badia",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "region": "Trentino-South Tyrol",
+      "films": [],
+      "coordinates": [
+        46.553,
+        11.874
+      ],
+      "facts": {
+        "shortDescription": "ski resort in Italy"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/IT"
+      ],
+      "additional_facts": {
+        "/rps": "Горнолыжная зона достигает отметки 2550 м на массиве Селла посредством подъёмников, общий перепад высот до Педрачес составляет 1226 м.",
+        "/rps_country/IT": "Общий перепад высот горнолыжной зоны между массивом Селла и Педрачес составляет 1226 м."
+      }
+    }
+  ]
+}

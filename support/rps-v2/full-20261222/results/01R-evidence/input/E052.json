@@ -1,0 +1,171 @@
+{
+  "packet": "E052",
+  "places": [
+    {
+      "id": "wd:Q2720654",
+      "name": "Kings Dominion",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "region": "Virginia",
+      "films": [],
+      "coordinates": [
+        37.84,
+        -77.4433
+      ],
+      "facts": {
+        "shortDescription": "amusement park in Doswell, Virginia, United States of America",
+        "managedBy": "Six Flags"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps": "В комплексе Pipeline Peak четыре закрытые водные горки, включая Night Slider со спуском свободного падения в темноте.",
+        "/rps_country/US": "В комплексе Pipeline Peak четыре закрытые водные горки, включая Night Slider со спуском свободного падения в темноте."
+      }
+    },
+    {
+      "id": "wd:Q794130",
+      "name": "Grassholm Island",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "films": [],
+      "coordinates": [
+        51.7309,
+        -5.4797
+      ],
+      "facts": {
+        "shortDescription": "island off Pembrokeshire",
+        "areaSquareKm": 0.089,
+        "elevationMeters": 42.0,
+        "managedBy": "Royal Society for the Protection of Birds"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/GB"
+      ],
+      "additional_facts": {
+        "/rps": "На острове находится птичья колония. Остров имеет статус территории особого научного интереса.",
+        "/rps_country/GB": "Остров является местом расположения птичьей колонии и имеет статус территории особого научного интереса."
+      }
+    },
+    {
+      "id": "wd:Q4750910",
+      "name": "Anaho Island National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "region": "Nevada",
+      "films": [],
+      "coordinates": [
+        39.9542,
+        -119.508
+      ],
+      "facts": {
+        "shortDescription": "national Wildlife Refuge in Nevada",
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps": "В резервате обитают американские белые пеликаны, чегравы, ушастые бакланы и снежные цапли.",
+        "/rps_country/US": "Остров на озере Пирамид служит местом колониального гнездования птиц; приближение судов к резервату на расстояние менее 1000 футов запрещено."
+      }
+    },
+    {
+      "id": "wd:Q52998",
+      "name": "Richmond Hill",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Ontario",
+      "films": [],
+      "coordinates": [
+        43.8714,
+        -79.4372
+      ],
+      "facts": {
+        "shortDescription": "city in Ontario, Canada",
+        "inceptionYear": 1873,
+        "areaSquareKm": 101.0,
+        "elevationMeters": 233.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/CA"
+      ],
+      "additional_facts": {
+        "/rps": "В городе находится астрономический телескоп обсерватории Дэвида Данлэпа.",
+        "/rps_country/CA": "В городе находится астрономический телескоп обсерватории Дэвида Данлэпа."
+      }
+    },
+    {
+      "id": "wd:Q3364017",
+      "name": "Banning State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Minnesota",
+      "films": [],
+      "coordinates": [
+        46.1647,
+        -92.8544
+      ],
+      "facts": {
+        "shortDescription": "state park in Minnesota, USA",
+        "inceptionYear": 1963
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_interest/stateAndRegionalParks": "Вдоль реки Кетл расположены песчаниковые скальные образования и промоины, сформированные речной эрозией, а отдельные пороги достигают четвёртого класса сложности."
+      }
+    }
+  ]
+}

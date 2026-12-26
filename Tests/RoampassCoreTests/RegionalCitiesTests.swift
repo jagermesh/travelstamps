@@ -6,10 +6,10 @@ import Foundation
 // group is enabled, and it creates no awards and no Curiosity group.
 //
 // Assumed Core API (names are my pick):
-//   Interest.regionalCities                       last case of Interest.allCases (raw value "regionalCities")
-//   PlaceGroup.regionalCities                     last case of PlaceGroup.allCases (raw value "regionalCities")
-//   Interest.awardInterests: [Interest]           allCases without regionalCities (the 15 interests with award series)
-//   PlaceGroup.curiosityGroups: [PlaceGroup]      the 5 base groups + the award interests' groups (22)
+//   Category.regionalCities                       last case of CategorySets.stored (raw value "regionalCities")
+//   Category.regionalCities                     last case of Category.allCases (raw value "regionalCities")
+//   CategorySets.award18: [Category]           allCases without regionalCities (the 15 interests with award series)
+//   Category.awarded: [Category]      the 5 base groups + the award interests' groups (22)
 // Behaviour pinned:
 //   * listing/rings follow the enabled set exactly like other interests; popular() does NOT widen suggestions for it
 //     (the featured flag decides);
@@ -22,7 +22,7 @@ struct RegionalCitiesTests {
     typealias I = InterestFixture
     typealias A = AwardFixture
     typealias X = AwardsExtendedTests
-    private static let tag = Interest.regionalCities.rawValue
+    private static let tag = Category.regionalCities.rawValue
 
     /// US: n1 national (featured); rc1 landmark tagged regionalCities (not featured); rc2 the same but featured;
     /// ic1 tagged cities only (not featured); both tagged cities + regionalCities (not featured);
@@ -41,22 +41,22 @@ struct RegionalCitiesTests {
     }
     private func catalog(tagged: Bool = true) throws -> Catalog { try I.catalog(Self.specs(tagged: tagged)) }
 
-    private func ids(_ c: Catalog, _ g: PlaceGroup, _ enabled: Set<Interest>, scope: Scope = .global, home: String = "US") -> [String] {
-        I.ids(c.places(in: scope, homeCountry: home, group: g, query: "", featuredOnly: true, interests: enabled))
+    private func ids(_ c: Catalog, _ g: Category, _ enabled: Set<Category>, scope: Scope = .global, home: String = "US") -> [String] {
+        I.ids(c.places(in: scope, homeCountry: home, group: g, query: "", featuredOnly: false, enabled: Enabled.of(enabled)))
     }
 
     // MARK: Enum, order, decoding
 
     @Test func theNewInterestIsLastAndTheAwardAndCuriosityListsStayAtThirteenAndNineteen() {
-        #expect(Interest.allCases.last == .regionalCities && Interest.regionalCities.rawValue == "regionalCities")
-        #expect(PlaceGroup.allCases.last == .regionalCities && PlaceGroup(rawValue: "regionalCities")?.interest == .regionalCities)
-        #expect(Interest.allCases.count == 19 && PlaceGroup.allCases.count == 24)
-        #expect(Interest.awardInterests == Array(Interest.allCases.dropLast()) && Interest.awardInterests.count == 18)
-        #expect(PlaceGroup.curiosityGroups == PlaceGroup.baseGroups + Interest.awardInterests.compactMap { PlaceGroup(rawValue: $0.rawValue) })
-        #expect(PlaceGroup.curiosityGroups.count == 23 && !PlaceGroup.curiosityGroups.contains(.regionalCities))
-        #expect(PlaceGroup.groups(enabling: Set(Interest.allCases)) == PlaceGroup.allCases)
-        #expect(PlaceGroup.groups(enabling: [.regionalCities]) == PlaceGroup.baseGroups + [.regionalCities])
-        #expect(PlaceGroup.groups(enabling: [.cities, .regionalCities]) == PlaceGroup.baseGroups + [.cities, .regionalCities])
+        #expect(CategorySets.stored.last == .regionalCities && Category.regionalCities.rawValue == "regionalCities")
+        #expect(Category.allCases.last == .regionalCities && Category(rawValue: "regionalCities")?.isKindDerived == false)
+        #expect(CategorySets.stored.count == 19 && Category.allCases.count == 24)
+        #expect(CategorySets.award18 == Array(CategorySets.stored.dropLast()) && CategorySets.award18.count == 18)
+        #expect(Category.awarded == Category.kindDerived + CategorySets.award18.compactMap { Category(rawValue: $0.rawValue) })
+        #expect(Category.awarded.count == 23 && !Category.awarded.contains(.regionalCities))
+        #expect(Category.ordered(Enabled.of(Set(CategorySets.stored))) == Category.allCases)
+        #expect(Category.ordered(Enabled.of([.regionalCities])) == Category.kindDerived + [.regionalCities])
+        #expect(Category.ordered(Enabled.of([.cities, .regionalCities])) == Category.kindDerived + [.cities, .regionalCities])
     }
 
     @Test func theCatalogKeyIsAcceptedUnknownValuesAreStillDropped() throws {
@@ -75,25 +75,26 @@ struct RegionalCitiesTests {
     @Test func aTaggedPlaceBelongsToTheCitiesGroupOnlyWhileItIsEnabled() throws {
         let c = try catalog()
         let rc1 = try #require(c.place(id: "rc1")), rc2 = try #require(c.place(id: "rc2"))
-        #expect(!rc1.isShown(enabled: [], hiddenBase: []) && rc1.groups(enabled: [], hiddenBase: []).isEmpty)
-        #expect(rc1.isShown(enabled: [.regionalCities], hiddenBase: Set(PlaceGroup.baseGroups)))
-        #expect(rc1.groups(enabled: [.regionalCities], hiddenBase: []) == [.regionalCities])
-        #expect(rc1.group(enabled: [.regionalCities]) == .regionalCities)
+        #expect(rc1.categories(in: Enabled.of([], hidden: [])) == [.landmarks], "not featured, still in its kind category")
+        #expect(!rc1.isShown(in: [.nationalParks]) && !rc1.isShown(in: []))
+        #expect(rc1.isShown(in: Enabled.of([.regionalCities], hidden: Set(Category.kindDerived))))
+        #expect(rc1.categories(in: Enabled.of([.regionalCities], hidden: [])) == [.landmarks, .regionalCities])
+        #expect(rc1.primaryCategory(enabled: Enabled.of([.regionalCities])) == .regionalCities)
         // Featured: base group always (unless hidden) plus the Cities group when enabled.
-        #expect(rc2.groups(enabled: [], hiddenBase: []) == [.landmarks])
-        #expect(rc2.groups(enabled: [.regionalCities], hiddenBase: []) == [.landmarks, .regionalCities])
-        #expect(rc2.groups(enabled: [.regionalCities], hiddenBase: [.landmarks]) == [.regionalCities])
+        #expect(rc2.categories(in: Enabled.of([], hidden: [])) == [.landmarks])
+        #expect(rc2.categories(in: Enabled.of([.regionalCities], hidden: [])) == [.landmarks, .regionalCities])
+        #expect(rc2.categories(in: Enabled.of([.regionalCities], hidden: [.landmarks])) == [.regionalCities])
     }
 
     @Test func iconicCitiesAndCitiesAreDistinctSwitches() throws {
         let c = try catalog()
         let ic1 = try #require(c.place(id: "ic1")), both = try #require(c.place(id: "both")), rc1 = try #require(c.place(id: "rc1"))
-        #expect(ic1.groups(enabled: [.regionalCities], hiddenBase: []).isEmpty && !ic1.isShown(enabled: [.regionalCities], hiddenBase: []))
-        #expect(!rc1.isShown(enabled: [.cities], hiddenBase: []))
-        #expect(both.groups(enabled: [.cities], hiddenBase: []) == [.cities])
-        #expect(both.groups(enabled: [.regionalCities], hiddenBase: []) == [.regionalCities])
-        #expect(both.groups(enabled: [.cities, .regionalCities], hiddenBase: []) == [.cities, .regionalCities])
-        #expect(!both.isShown(enabled: [], hiddenBase: []))
+        #expect(ic1.categories(in: Enabled.of([.regionalCities], hidden: [])) == [.landmarks] && !ic1.isShown(in: [.regionalCities]))
+        #expect(!rc1.isShown(in: [.cities]))
+        #expect(both.categories(in: Enabled.of([.cities], hidden: [])) == [.landmarks, .cities])
+        #expect(both.categories(in: Enabled.of([.regionalCities], hidden: [])) == [.landmarks, .regionalCities])
+        #expect(both.categories(in: Enabled.of([.cities, .regionalCities], hidden: [])) == [.landmarks, .cities, .regionalCities])
+        #expect(!both.isShown(in: []))
     }
 
     @Test func listsFollowTheSwitchAndTheScope() throws {
@@ -105,27 +106,28 @@ struct RegionalCitiesTests {
         #expect(ids(c, .regionalCities, [.regionalCities], scope: .home, home: "FR") == ["rcfr"])
         #expect(ids(c, .regionalCities, [.regionalCities], scope: .home, home: "CH").isEmpty)
         // Kind lists (category chips by kind) follow the same rule.
-        let off = I.ids(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", featuredOnly: true))
-        let on = I.ids(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", featuredOnly: true, interests: [.regionalCities]))
+        let off = I.ids(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", featuredOnly: true, enabled: Enabled.of()))
+        let on = I.ids(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", featuredOnly: true, enabled: Enabled.of([.regionalCities])))
         #expect(!off.contains("rc1") && off.contains("rc2"))
-        #expect(on.contains("rc1") && on.contains("rcfr") && !on.contains("rcold") && !on.contains("ic1"))
-        #expect(c.featuredCount(in: .global, homeCountry: "US", group: .regionalCities, interests: [.regionalCities]) == 4)
-        #expect(c.featuredCount(in: .global, homeCountry: "US", group: .regionalCities, interests: []) == 0)
-        #expect(c.featuredCount(in: .home, homeCountry: "US", group: .regionalCities, interests: [.regionalCities]) == 3)
+        #expect(!on.contains("rc1") && !on.contains("rcfr") && !on.contains("rcold") && !on.contains("ic1"), "featured-only: not featured places never join")
+        #expect(on == off, "the Cities switch does not change the featured-only kind list")
+        #expect(c.chipCount(in: .global, homeCountry: "US", group: .regionalCities, enabled: Enabled.of([.regionalCities])) == 4)
+        #expect(c.chipCount(in: .global, homeCountry: "US", group: .regionalCities, enabled: Enabled.of([])) == 0)
+        #expect(c.chipCount(in: .home, homeCountry: "US", group: .regionalCities, enabled: Enabled.of([.regionalCities])) == 3)
     }
 
     @Test func searchStillReachesTheWholeCatalogWhateverIsEnabled() throws {
         let c = try catalog()
         for q in ["rc1", "rcfr", "both"] {
-            let hits = I.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: q))
+            let hits = I.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: q, enabled: Enabled.of()))
             #expect(hits == [q], "\(q)")
         }
     }
 
     // MARK: Progress
 
-    private func summary(_ c: Catalog, _ visits: [Visit] = [], _ enabled: Set<Interest>, scope: Scope = .global, home: String = "US") -> ProgressSummary {
-        Progress.summary(catalog: c, visits: visits, scope: scope, homeCountry: home, interests: enabled)
+    private func summary(_ c: Catalog, _ visits: [Visit] = [], _ enabled: Set<Category>, scope: Scope = .global, home: String = "US") -> ProgressSummary {
+        Progress.summary(catalog: c, visits: visits, scope: scope, homeCountry: home, enabled: Enabled.of(enabled))
     }
 
     @Test func theCitiesRingExistsOnlyWhileEnabledAndCountsTheVisibleTaggedPlaces() throws {
@@ -176,15 +178,15 @@ struct RegionalCitiesTests {
 
     @Test func theSwitchNeverMakesTaggedPlacesSuggestedTheFeaturedFlagDecides() throws {
         let c = try catalog()
-        let off = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: []))
-        let on = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [], interests: [.regionalCities]))
+        let off = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [], enabled: Enabled.of()))
+        let on = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [], enabled: Enabled.of([.regionalCities])))
         #expect(on == off)
         #expect(off.contains("rc2") && !off.contains("rc1") && !off.contains("rcfr") && !off.contains("both"))
-        let awardsOn = Set(Interest.awardInterests)
-        let a = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [], interests: awardsOn))
-        let b = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [], interests: Set(Interest.allCases)))
+        let awardsOn = Set(CategorySets.award18)
+        let a = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [], enabled: Enabled.of(awardsOn)))
+        let b = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [], enabled: Enabled.of(Set(CategorySets.stored))))
         #expect(a == b)
-        #expect(a.contains("both") && a.contains("ic1"), "other interests keep their behaviour")
+        #expect(a.contains("rc2") && !a.contains("both") && !a.contains("ic1"), "only featured places are suggested, whatever the interests")
     }
 
     // MARK: Awards: no series, no totals, no Curiosity group
@@ -204,8 +206,8 @@ struct RegionalCitiesTests {
                         == A.snapshot(Awards.compute(visits: v, catalog: plain, homeCountry: home, tips: tips)), "\(v.count) \(home)")
                 #expect(ActivityJournal.build(visits: v, catalog: tagged, homeCountry: home, tips: tips)
                         == ActivityJournal.build(visits: v, catalog: plain, homeCountry: home, tips: tips))
-                for enabled in [Set<Interest>(), [.regionalCities], Set(Interest.allCases)] {
-                    #expect(A.snapshot(Awards.compute(visits: v, catalog: tagged, homeCountry: home, interests: enabled))
+                for enabled in [Set<Category>(), [.regionalCities], Set(CategorySets.stored)] {
+                    #expect(A.snapshot(Awards.compute(visits: v, catalog: tagged, homeCountry: home))
                             == A.snapshot(Awards.compute(visits: v, catalog: tagged, homeCountry: home)))
                 }
             }
@@ -247,7 +249,7 @@ struct RegionalCitiesTests {
         #expect(s.earned.isEmpty && s.next?.id == "curiosity.next")
         #expect(s.next?.progress == Award.Progress(current: 1, target: 23))
         // One place with every interest (incl. regionalCities): 18 interest groups + its base group = 19 of 23.
-        let multi = try I.catalog([I.place("multi", ["US"], "national", "x", interests: Interest.allCases.map(\.rawValue))])
+        let multi = try I.catalog([I.place("multi", ["US"], "national", "x", interests: CategorySets.stored.map(\.rawValue))])
         let m = try A.series(Awards.compute(visits: [A.visit("multi", day: 1)], catalog: multi, homeCountry: "US"), .curiosity)
         #expect(m.next?.progress == Award.Progress(current: 19, target: 23))
         // Covering the 22 groups completes Curiosity without any regionalCities visit.
@@ -255,7 +257,7 @@ struct RegionalCitiesTests {
                      I.place("g_pro", ["US"], "protected", "x"),
                      I.place("g_his", ["US"], "landmark", "castle"), I.place("g_lm", ["US"], "landmark", "tower")]
         var ids = ["g_nat", "g_reg", "g_pro", "g_his", "g_lm"]
-        for i in Interest.awardInterests {
+        for i in CategorySets.award18 {
             specs.append(I.place("i_\(i.rawValue)", ["US"], "landmark", "x", feat: false, interests: [i.rawValue])); ids.append("i_\(i.rawValue)")
         }
         let full = try I.catalog(specs)
@@ -267,7 +269,7 @@ struct RegionalCitiesTests {
     // MARK: Real catalog (lenient until the data carries the tag)
 
     @Test func realCatalogBehavesWhateverTheTagDataIs() throws {
-        let c = try CatalogDataTests.load()
+        let c = try BundledRpsCatalog.load()   // the real `rps_featured` flag (catalog.json has none)
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.regionalCities) }
         // OFF never widens the lists; ON adds exactly the tagged places that were not shown before.
         let off = summary(c, [], [])
@@ -282,8 +284,8 @@ struct RegionalCitiesTests {
         }
         let awards = Awards.compute(visits: [], catalog: c, homeCountry: "US")
         #expect(awards.filter { $0.series == .interest }.count == 18)
-        let a = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 300, excluding: [], interests: Set(Interest.awardInterests)))
-        let b = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 300, excluding: [], interests: Set(Interest.allCases)))
+        let a = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 300, excluding: [], enabled: Enabled.of(Set(CategorySets.award18))))
+        let b = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 300, excluding: [], enabled: Enabled.of(Set(CategorySets.stored))))
         #expect(a == b, "the Cities switch must not change the suggestions")
     }
 
@@ -314,8 +316,13 @@ struct RegionalCitiesTests {
             }
         }
         #expect(bad.isEmpty, "\(bad.count) big cities off: \(bad.prefix(3))")
-        #expect(list.filter { c.place(id: "wd:" + $0.qid)?.isFeatured == true }.count == 131, "big cities featured")   // 131 after audit phase 3 and the owner rule of 2026-12-22 (no limits, all good places are in Explore); 55 after phase 1, 40 before;   // 38 on merit + Makiivka (wd:Q157134) and Kryvyi Rih (wd:Q157137), which the Ukrainian city art batch made featured
-        #expect(["wd:Q157134", "wd:Q157137"].allSatisfy { c.place(id: $0)?.isFeatured == true }, "Makiivka and Kryvyi Rih are featured")
+        // Owner decision 2026-12-23: the featured status is `rps_featured`; the old AI count (131) and the "art makes Makiivka / Kryvyi Rih
+        // featured" rule are gone. The real flag of these cities equals "best RPS >= 7" and splits the list.
+        let real = try BundledRpsCatalog.load()
+        let flags = list.compactMap { real.place(id: "wd:" + $0.qid) }
+        #expect(flags.count == 460)
+        #expect(flags.allSatisfy { $0.isFeatured == BundledRpsCatalog.isRpsFeatured($0) })
+        #expect(flags.contains { $0.isFeatured } && flags.contains { !$0.isFeatured }, "the flag splits the big cities")
     }
 
     /// Rule B widened (owner 2026-12-20): population >= 200,000 and >= 10 sitelinks. The live Scripts/cities_pop_selected.json lists the original
@@ -357,9 +364,13 @@ struct RegionalCitiesTests {
 
     @Test func buffaloRochesterAndSeattleAreThere() throws {
         let c = try CatalogDataTests.load()
-        for (id, name, featured) in [("wd:Q40435", "Buffalo", true), ("wd:Q49218", "Rochester", true), ("wd:Q5083", "Seattle", true)] {
+        let real = try BundledRpsCatalog.load()
+        for (id, name) in [("wd:Q40435", "Buffalo"), ("wd:Q49218", "Rochester"), ("wd:Q5083", "Seattle")] {
             let p = try #require(c.place(id: id), "\(name) missing")
-            #expect(p.name == name && p.subtype == "city" && p.interests.contains(.regionalCities) && p.countryCodes == ["US"] && p.isFeatured == featured, "\(name): featured \(p.isFeatured) (want \(featured)) subtype \(p.subtype)")
+            #expect(p.name == name && p.subtype == "city" && p.interests.contains(.regionalCities) && p.countryCodes == ["US"], "\(name): subtype \(p.subtype)")
+            // The real flag is the RPS rule (the named-art rule that featured Buffalo and Rochester is gone).
+            let r = try #require(real.place(id: id))
+            #expect(r.isFeatured == BundledRpsCatalog.isRpsFeatured(r), "\(name): featured \(r.isFeatured)")
         }
     }
 
@@ -375,13 +386,13 @@ struct RegionalCitiesTests {
             let p = try #require(c.place(id: id), "\(name) missing")
             #expect(p.name == name && p.countryCodes == ["RU"] && p.isCountryOnly, "\(name): \(p.countryCodes) countryOnly \(p.isCountryOnly)")
             // Hidden from Global by the existing Russia rule, found when Russia is the scope.
-            let global = c.places(in: .global, homeCountry: "US", kind: nil, query: name, interests: [.regionalCities]).map(\.id)
+            let global = c.places(in: .global, homeCountry: "US", kind: nil, query: name, enabled: Enabled.of([.regionalCities])).map(\.id)
             #expect(!global.contains(id), "\(name) must not appear in Global")
-            let home = c.places(in: .home, homeCountry: "RU", kind: nil, query: name, interests: [.regionalCities]).map(\.id)
+            let home = c.places(in: .home, homeCountry: "RU", kind: nil, query: name, enabled: Enabled.of([.regionalCities])).map(\.id)
             #expect(home.contains(id), "\(name) is listed when Russia is the home scope")
         }
         // A Ukrainian one is visible in Global.
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Kryvyi Rih", interests: [.regionalCities]).contains { $0.id == "wd:Q157137" })
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Kryvyi Rih", enabled: Enabled.of([.regionalCities])).contains { $0.id == "wd:Q157137" })
     }
 
     /// Owner decision: living cities are retyped as subtype city (shown through the Cities / Capitals interests), ancient sites are

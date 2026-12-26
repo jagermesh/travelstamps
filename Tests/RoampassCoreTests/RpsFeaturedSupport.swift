@@ -29,9 +29,7 @@ extension Catalog {
 
 /// The bundled database (the source of `rps_featured` and of the ratings), opened once per process.
 enum BundledRpsCatalog {
-    static let url = URL(fileURLWithPath: #filePath)
-        .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        .appendingPathComponent("Roampass/Resources/roampass.sqlite")
+    static let url = RepoPaths.bundledDatabase
     private static let result = Result { try Catalog(databaseAt: url) }
     static func load() throws -> Catalog { try result.get() }
 

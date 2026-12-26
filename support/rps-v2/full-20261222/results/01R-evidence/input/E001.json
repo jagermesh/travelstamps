@@ -1,0 +1,521 @@
+{
+  "packet": "E001",
+  "places": [
+    {
+      "id": "wd:Q49488875",
+      "name": "Fernandina Plaza Historic State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Florida",
+      "films": [],
+      "coordinates": [
+        30.6886,
+        -81.4547
+      ],
+      "facts": {
+        "shortDescription": "park in Nassau County, Florida, United States of America"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_country/US": "Территория парка включает историческую площадь испанского форта Сан-Карлос с памятным знаком.",
+        "/rps_interest/stateAndRegionalParks": "На территории парка расположена историческая площадь испанского форта Сан-Карлос с памятным знаком."
+      }
+    },
+    {
+      "id": "wd:Q7538120",
+      "name": "Skyway Fishing Pier State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Florida",
+      "films": [],
+      "coordinates": [
+        27.6781,
+        -82.6781
+      ],
+      "facts": {
+        "shortDescription": "Florida State Park",
+        "inceptionYear": 1994
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/stateAndRegionalParks": "Рыболовный пирс создан путём переоборудования сохранившихся подъездных участков прежнего моста Sunshine Skyway."
+      }
+    },
+    {
+      "id": "wd:Q821984",
+      "name": "Tenerife South Airport",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "region": "Canary Islands",
+      "films": [],
+      "coordinates": [
+        28.0444,
+        -16.5725
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Tenerife, Canary Islands, Spain",
+        "elevationMeters": 63.7,
+        "openedYear": 1978,
+        "managedBy": "ENAIRE",
+        "namedAfter": "Tenerife, Queen Sofía of Spain"
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Потребность в создании южного аэропорта возникла в конце 1960-х из-за технических ограничений эксплуатации Лос-Родеос при неблагоприятных погодных условиях."
+      }
+    },
+    {
+      "id": "wd:Q6612760",
+      "name": "Mariana Trench Marine National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "region": "Guam",
+      "films": [],
+      "coordinates": [
+        15.175,
+        147.505
+      ],
+      "facts": {
+        "shortDescription": "US national monument in the Mariana Archipelago",
+        "inceptionYear": 2009
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_interest/natureReserves"
+      ],
+      "additional_facts": {
+        "/rps": "Охраняемая акватория охватывает часть Марианской впадины и подводные вулканы.",
+        "/rps_country/US": "В границы морского памятника входят подводные вулканы и участок Марианской впадины.",
+        "/rps_interest/natureReserves": "В затопленной кальдере Мауга соседствуют фотосинтетические и хемосинтетические сообщества в условиях гидротермальной активности."
+      }
+    },
+    {
+      "id": "wd:Q1938854",
+      "name": "Misol Há",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "waterfalls"
+      ],
+      "kind": "landmark",
+      "subtype": "waterfall",
+      "films": [],
+      "coordinates": [
+        17.3908,
+        -91.9985
+      ],
+      "facts": {
+        "shortDescription": "waterfall in Chiapas, Mexico"
+      },
+      "paths": [
+        "/rps_country/MX"
+      ],
+      "additional_facts": {
+        "/rps_country/MX": "Водопад образован одним каскадом высотой 35 метров."
+      }
+    },
+    {
+      "id": "wd:Q12061001",
+      "name": "Killarney Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "region": "Ontario",
+      "films": [],
+      "coordinates": [
+        46.0833,
+        -81.3333
+      ],
+      "facts": {
+        "shortDescription": "provincial park in Ontario",
+        "inceptionYear": 1964,
+        "areaSquareKm": 493.2,
+        "managedBy": "Ontario Parks"
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Ландшафт парка образуют белые кварцитовые возвышенности массива Ла-Клош, леса, заболоченные низины и озёра."
+      }
+    },
+    {
+      "id": "wd:Q2574469",
+      "name": "Kerameikos Archaeological Museum",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "region": "Decentralized Administration of Attica",
+      "films": [],
+      "coordinates": [
+        37.967,
+        23.717
+      ],
+      "facts": {
+        "shortDescription": "museum in Athens",
+        "inceptionYear": 1937,
+        "openedYear": 1937
+      },
+      "paths": [
+        "/rps_country_interest/GR/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/GR/landmarks": "В собрании музея представлены находки из приношений жертвам афинской чумы и надгробные рельефы."
+      }
+    },
+    {
+      "id": "wd:Q3106834",
+      "name": "Kyoto Botanical Garden",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "region": "Kyoto Prefecture",
+      "films": [],
+      "coordinates": [
+        35.0483,
+        135.7611
+      ],
+      "facts": {
+        "shortDescription": "botanical garden in Kyoto, Japan",
+        "inceptionYear": 1924,
+        "areaSquareKm": 0.24,
+        "openedYear": 1924,
+        "managedBy": "Kyoto Prefecture"
+      },
+      "paths": [
+        "/rps_country/JP"
+      ],
+      "additional_facts": {
+        "/rps_country/JP": "В состав ботанического сада входят розарий и святилище Накараги."
+      }
+    },
+    {
+      "id": "wd:Q2499504",
+      "name": "Berestye Archeological Museum",
+      "countries": [
+        {
+          "code": "BY",
+          "name": "Belarus"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "region": "Brest region",
+      "films": [],
+      "coordinates": [
+        52.08,
+        23.6547
+      ],
+      "facts": {
+        "shortDescription": "archaeological museum in Belarus",
+        "inceptionYear": 1982,
+        "openedYear": 1982,
+        "architect": "Viktar Kramarenka, Vladimir Shcherbina"
+      },
+      "paths": [
+        "/rps_country/BY"
+      ],
+      "additional_facts": {
+        "/rps_country/BY": "На месте раскопок музей экспонирует 28 сохранившихся деревянных срубов восточнославянского города XIII века."
+      }
+    },
+    {
+      "id": "wd:Q745861",
+      "name": "Guy W. Talbot State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Oregon",
+      "films": [],
+      "coordinates": [
+        45.5354,
+        -122.2254
+      ],
+      "facts": {
+        "shortDescription": "state park in Oregon, United States",
+        "managedBy": "Oregon Parks and Recreation Department"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_interest/stateAndRegionalParks": "На территории парка расположен водопад Латурелл."
+      }
+    },
+    {
+      "id": "wd:Q5349938",
+      "name": "Eisenhower State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Kansas",
+      "films": [],
+      "coordinates": [
+        38.5203,
+        -95.7489
+      ],
+      "facts": {
+        "shortDescription": "state park in Kansas"
+      },
+      "paths": [
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps_country/US": "Территория парка на берегу озера Мелверн объединяет прерии и лесные участки."
+      }
+    },
+    {
+      "id": "wd:Q65070822",
+      "name": "Statue of Liberty Museum",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "region": "New York",
+      "films": [],
+      "coordinates": [
+        40.6901,
+        -74.0462
+      ],
+      "facts": {
+        "shortDescription": "museum located on Liberty Island in New York City, USA",
+        "inceptionYear": 2019
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/landmarks": "В музее хранится подлинный факел Статуи Свободы, находившийся на монументе с 1886 по 1984 год."
+      }
+    },
+    {
+      "id": "wd:Q1348719",
+      "name": "Notre-Dame Cathedral",
+      "countries": [
+        {
+          "code": "LU",
+          "name": "Luxembourg"
+        }
+      ],
+      "groups": [
+        "historicSites"
+      ],
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "region": "Canton of Luxembourg",
+      "films": [],
+      "coordinates": [
+        49.6097,
+        6.1316
+      ],
+      "facts": {
+        "shortDescription": "Roman Catholic cathedral of Luxembourg",
+        "inceptionYear": 1938
+      },
+      "paths": [
+        "/rps_country/LU"
+      ],
+      "additional_facts": {
+        "/rps_country/LU": "Архитектура собора относится к готике, среди строительных материалов указан кирпич."
+      }
+    },
+    {
+      "id": "wd:Q17624527",
+      "name": "Sierra de Bahoruco National Park",
+      "countries": [
+        {
+          "code": "DO",
+          "name": "Dominican Republic"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "Pedernales Province",
+      "films": [],
+      "coordinates": [
+        18.16,
+        -71.5
+      ],
+      "facts": {
+        "shortDescription": "national park in the Dominican Republic"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/DO/nationalParks"
+      ],
+      "additional_facts": {
+        "/rps": "В парке находится треугольная впадина Эль-Ойо-дель-Пелемпито, возникшая вследствие обрушения подземных пещер.",
+        "/rps_country_interest/DO/nationalParks": "В парке представлены тропические и субтропические сухие широколиственные леса, влажные леса умеренного пояса и сосновые массивы."
+      }
+    },
+    {
+      "id": "wd:Q894563",
+      "name": "Boston Harbor Islands National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "region": "Massachusetts",
+      "films": [],
+      "coordinates": [
+        42.3186,
+        -70.9458
+      ],
+      "facts": {
+        "shortDescription": "protected area",
+        "managedBy": "National Park Service",
+        "namedAfter": "Boston Harbor"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/natureReserves": "На островах представлены солончаковые болота и приливно-отливные зоны, а прибрежные местообитания птиц послужили основанием для природоохранного признания территории."
+      }
+    },
+    {
+      "id": "wd:Q1574010",
+      "name": "Mljet Nacionalni Park",
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "Dubrovnik-Neretva County",
+      "films": [],
+      "coordinates": [
+        42.7817,
+        17.3852
+      ],
+      "facts": {
+        "shortDescription": "national park in Croatia",
+        "inceptionYear": 1960,
+        "areaSquareKm": 53.8
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Парк объединяет Велико-Езеро с островом Святой Марии, Мало-Езеро, залив Солине и прибрежную морскую акваторию."
+      }
+    }
+  ]
+}

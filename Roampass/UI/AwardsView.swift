@@ -50,7 +50,7 @@ struct AwardsContent: View {
     /// One flat grid: earned medals first (series order, date order within a series), the dashed next medals last.
     /// Only series with at least one earned badge appear.
     private func medalsCard(_ snap: AwardsSnapshot) -> some View {
-        // Interest medals live in the Progress segment's collapsible sections, never in the grid or the archive.
+        // Category medals live in the Progress segment's collapsible sections, never in the grid or the archive.
         let shown = snap.awards.filter { !$0.earned.isEmpty && $0.series != .interest }
         let medals = shown.flatMap(\.current) + shown.compactMap(\.next)
         let archived = Awards.archived(in: shown)
@@ -137,16 +137,16 @@ struct ProgressCollectionsContent: View {
         }
     }
 
-    /// The 16 award interests as collapsible sections: most visited first, then by title. Like the ladders, they ignore the
+    /// The 18 award categories as collapsible sections: most visited first, then by title. Like the ladders, they ignore the
     /// groups switched on in Settings; an interest without places in the catalog has no series and is not listed.
     private func interestsCard(_ snap: AwardsSnapshot) -> some View {
         let totals = snap.interestTotals
-        let rows: [(series: AwardSeriesResult, interest: Interest, visited: Int, total: Int)] = snap.awards.compactMap { r in
+        let rows: [(series: AwardSeriesResult, interest: Category, visited: Int, total: Int)] = snap.awards.compactMap { r in
             guard r.series == .interest, let i = r.interest, let total = totals[i], total > 0 else { return nil }
             let done = r.earned.contains { $0.isCompletion }
             return (r, i, done ? total : (r.next?.progress.current ?? 0), total)
         }.sorted { a, b in
-            a.visited != b.visited ? a.visited > b.visited : a.interest.group.title.localizedStandardCompare(b.interest.group.title) == .orderedAscending
+            a.visited != b.visited ? a.visited > b.visited : a.interest.title.localizedStandardCompare(b.interest.title) == .orderedAscending
         }
         return VStack(spacing: 0) {
             ForEach(Array(rows.enumerated()), id: \.element.interest) { index, row in
@@ -367,11 +367,16 @@ struct BadgeDetailContent<Art: View>: View {
     }
 }
 
-extension Interest {
+extension Category {
     /// Singular and plural noun for badge titles and explanations.
     var nouns: (single: String, plural: String) {
         let single: String, plural: String
         switch self {
+        case .nationalParks: (single, plural) = ("national park", "national parks")   // no interest badges: kept for completeness
+        case .stateAndRegionalParks: (single, plural) = ("state or regional park", "state and regional parks")
+        case .natureReserves: (single, plural) = ("nature reserve", "nature reserves")
+        case .historicSites: (single, plural) = ("historic site", "historic sites")
+        case .landmarks: (single, plural) = ("landmark", "landmarks")
         case .lighthouses: (single, plural) = ("lighthouse", "lighthouses")
         case .castles: (single, plural) = ("castle", "castles")
         case .mountains: (single, plural) = ("mountain", "mountains")
@@ -479,7 +484,7 @@ extension Award {
         case .firsts:
             // The medal id "firsts.worldHeritage" is kept: it is earned by a visit to a UNESCO-tagged place.
             if suffix == "worldHeritage" { return "First UNESCO site" }
-            switch PlaceGroup(rawValue: suffix) {
+            switch Category(rawValue: suffix) {
             case .nationalParks: return "First national park"
             case .stateAndRegionalParks: return "First state or regional park"
             case .natureReserves: return "First nature reserve"
@@ -497,8 +502,8 @@ extension Award {
         case .countries: return Theme.awardCountries
         case .continents: return Theme.awardContinents
         case .curiosity: return Theme.ocean
-        case .interest: return interestParts.map { Theme.color(for: $0.interest.group) } ?? Theme.accent
-        case .firsts: return (suffix == "worldHeritage" ? PlaceGroup.unesco : PlaceGroup(rawValue: suffix)).map(Theme.color(for:)) ?? Theme.accent
+        case .interest: return interestParts.map { Theme.color(for: $0.interest) } ?? Theme.accent
+        case .firsts: return (suffix == "worldHeritage" ? Category.unesco : Category(rawValue: suffix)).map(Theme.color(for:)) ?? Theme.accent
         case .collection: return collectionParts?.collection.tint ?? Theme.accent
         case .supporter: return Theme.violet
         }
@@ -513,8 +518,8 @@ extension Award {
         case .countries: return "flag.fill"
         case .continents: return "globe.europe.africa"
         case .curiosity: return "sparkle.magnifyingglass"
-        case .interest: return interestParts?.interest.group.symbol ?? "medal"
-        case .firsts: return (suffix == "worldHeritage" ? PlaceGroup.unesco : PlaceGroup(rawValue: suffix))?.symbol ?? "mappin.and.ellipse"
+        case .interest: return interestParts?.interest.symbol ?? "medal"
+        case .firsts: return (suffix == "worldHeritage" ? Category.unesco : Category(rawValue: suffix))?.symbol ?? "mappin.and.ellipse"
         case .collection: return collectionParts?.collection.regionCountry != nil ? "map.fill" : "globe.europe.africa"
         // The Trail Companion emblem: a filled heart in violet, drawn by the shared `MedalArt` like every badge.
         case .supporter: return "heart.fill"

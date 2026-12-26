@@ -87,7 +87,7 @@ struct PlaceCard: View {
     /// the card height) behind a small video-camera icon: "Title, Title, Title +N more". Absent without films. Each title carries
     /// its release year when known (`Place.filmLabels()`).
     private var filmTitles: some View {
-        Text("\(Image(systemName: PlaceGroup.filmLocations.symbol)) \(filmLine)")
+        Text("\(Image(systemName: Category.filmLocations.symbol)) \(filmLine)")
             .font(.caption2.weight(.semibold)).foregroundStyle(Theme.ink).lineLimit(1).truncationMode(.tail)
             .padding(.horizontal, 8).padding(.vertical, 4)
             .background(Theme.cardScrim.opacity(0.85), in: Capsule())

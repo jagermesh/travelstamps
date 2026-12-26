@@ -87,13 +87,6 @@ struct PlaceDetailsSection: View {
         return digits.isEmpty ? nil : URL(string: "tel:\(digits)")
     }
 
-    private var mapsURL: URL? {
-        var c = URLComponents(string: "https://maps.apple.com/")
-        c?.queryItems = [URLQueryItem(name: "ll", value: "\(place.latitude),\(place.longitude)"),
-                         URLQueryItem(name: "q", value: place.name)]
-        return c?.url
-    }
-
     // MARK: Cards
 
     private func card<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
@@ -279,10 +272,8 @@ struct PlaceDetailsSection: View {
                         Label(address, systemImage: "mappin.and.ellipse")
                             .font(Theme.rounded(.subheadline)).foregroundStyle(Theme.ink)
                             .accessibilityLabel("Address: \(address)")
-                        if let maps = mapsURL {
-                            Link(destination: maps) { Label("Open in Maps", systemImage: "map") }
-                                .font(Theme.rounded(.subheadline, weight: .semibold)).foregroundStyle(accent)
-                        }
+                        OpenInMapsMenu(place: place)
+                            .font(Theme.rounded(.subheadline, weight: .semibold)).tint(accent)
                     }
                 }
             }

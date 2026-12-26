@@ -5,7 +5,7 @@ import Foundation
 /// Series umbrellas: caches across visit sets, group branches, totals, and edge cases (review round 1).
 struct UmbrellaCacheTests {
     typealias U = UmbrellaFixture
-    private static let all = Set(Interest.allCases)
+    private static let all = Set(CategorySets.stored)
 
     private func cat() throws -> Catalog { try U.catalog(U.rows()) }
 
@@ -16,7 +16,7 @@ struct UmbrellaCacheTests {
     }
 
     private func shown(_ c: Catalog, _ seen: Set<String>) -> Set<String> {
-        Set(U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", visitedIDs: seen)))
+        Set(U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen)))
     }
 
     // MARK: 1. category list cache across visit sets
@@ -24,7 +24,7 @@ struct UmbrellaCacheTests {
     @Test func categoryListNeverServesAnotherVisitSet() throws {
         let c = try cat()
         func has(_ seen: Set<String>) -> Bool {
-            U.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks, visitedIDs: seen)).contains("wd:um")
+            U.ids(c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks, enabled: Enabled.of(), visitedIDs: seen)).contains("wd:um")
         }
         #expect(!has([]))
         #expect(has(["wd:um"]))
@@ -32,7 +32,7 @@ struct UmbrellaCacheTests {
         #expect(has(["wd:um"]))
         // The same list through the multi-group overload.
         func hasMulti(_ seen: Set<String>) -> Bool {
-            U.ids(c.categoryPlaces(in: .global, homeCountry: "US", groups: [.landmarks, .unesco], interests: Self.all,
+            U.ids(c.categoryPlaces(in: .global, homeCountry: "US", groups: [.landmarks, .unesco], enabled: Enabled.of(Self.all),
                                    visitedIDs: seen)).contains("wd:um")
         }
         #expect(!hasMulti([]))
@@ -40,27 +40,27 @@ struct UmbrellaCacheTests {
         #expect(!hasMulti([]))
     }
 
-    // MARK: 2. multi-group and interest-group branches
+    // MARK: 2. multi-category and single-category branches
 
-    @Test func unvisitedUmbrellaIsAbsentFromMultiGroupAndInterestGroupLists() throws {
+    @Test func unvisitedUmbrellaIsAbsentFromMultiCategoryAndSingleCategoryLists() throws {
         let c = try cat()
-        let multi = c.categoryPlaces(in: .global, homeCountry: "US", groups: [.landmarks, .unesco], interests: Self.all)
+        let multi = c.categoryPlaces(in: .global, homeCountry: "US", groups: [.landmarks, .unesco], enabled: Enabled.of(Self.all))
         #expect(!U.ids(multi).contains("wd:um"))
         #expect(Set(U.ids(multi)) == ["wd:part1", "wd:part2"])
-        let unesco = c.categoryPlaces(in: .global, homeCountry: "US", group: .unesco, interests: Self.all)
+        let unesco = c.categoryPlaces(in: .global, homeCountry: "US", group: .unesco, enabled: Enabled.of(Self.all))
         #expect(Set(U.ids(unesco)) == ["wd:part1", "wd:part2"])
-        #expect(c.categoryPlaces(in: .home, homeCountry: "IT", group: .unesco, interests: Self.all).isEmpty)
+        #expect(c.categoryPlaces(in: .home, homeCountry: "IT", group: .unesco, enabled: Enabled.of(Self.all)).isEmpty)
     }
 
     @Test func visitedUmbrellaIsInMultiGroupAndInterestGroupLists() throws {
         let c = try cat()
         let seen: Set<String> = ["wd:um"]
-        let multi = c.categoryPlaces(in: .global, homeCountry: "US", groups: [.landmarks, .unesco], interests: Self.all, visitedIDs: seen)
+        let multi = c.categoryPlaces(in: .global, homeCountry: "US", groups: [.landmarks, .unesco], enabled: Enabled.of(Self.all), visitedIDs: seen)
         #expect(Set(U.ids(multi)) == ["wd:um", "wd:part1", "wd:part2"])
         #expect(U.ids(multi).count == 3, "no duplicate from the two groups")
-        let unesco = c.categoryPlaces(in: .global, homeCountry: "US", group: .unesco, interests: Self.all, visitedIDs: seen)
+        let unesco = c.categoryPlaces(in: .global, homeCountry: "US", group: .unesco, enabled: Enabled.of(Self.all), visitedIDs: seen)
         #expect(Set(U.ids(unesco)) == ["wd:um", "wd:part1", "wd:part2"])
-        #expect(U.ids(c.categoryPlaces(in: .home, homeCountry: "IT", group: .unesco, interests: Self.all, visitedIDs: seen)) == ["wd:um"])
+        #expect(U.ids(c.categoryPlaces(in: .home, homeCountry: "IT", group: .unesco, enabled: Enabled.of(Self.all), visitedIDs: seen)) == ["wd:um"])
     }
 
     // MARK: 3. lookup cache with several umbrellas
@@ -89,7 +89,7 @@ struct UmbrellaCacheTests {
         let r = Awards.compute(visits: [U.visit("wd:m0005")], catalog: c, homeCountry: "DE")
         let unesco = try #require(r.first { $0.interest == .unesco })
         #expect(unesco.earned.map(\.id) == ["interest.unesco.all"], "only the visited umbrella is in the total (1)")
-        #expect(Progress.summary(catalog: c, visits: [U.visit("wd:m0005")], scope: .global, homeCountry: "DE").total == 4)
+        #expect(Progress.summary(catalog: c, visits: [U.visit("wd:m0005")], scope: .global, homeCountry: "DE", enabled: Enabled.of()).total == 4)
         #expect(ContinuousClock.now - start < .seconds(60), "generous sanity bound, not a timing pin")
     }
 
@@ -99,7 +99,7 @@ struct UmbrellaCacheTests {
         let results = await withTaskGroup(of: (Int, Set<String>).self) { group in
             for round in 0..<20 {
                 for (i, seen) in sets.enumerated() {
-                    group.addTask { (i, Set(c.places(in: .global, homeCountry: "US", kind: nil, query: "", visitedIDs: seen).map(\.id))) }
+                    group.addTask { (i, Set(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen).map(\.id))) }
                 }
                 _ = round
             }
@@ -163,20 +163,20 @@ struct UmbrellaCacheTests {
         let seen: Set<String> = ["wd:um"]
         #expect(shown(c, seen) == ["wd:n"])
         #expect(c.activeCount(in: .global, homeCountry: "US", kind: .landmark, visitedIDs: seen) == 1)
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Old Umbrella", visitedIDs: seen).isEmpty)
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Old Umbrella", enabled: Enabled.of(), visitedIDs: seen).isEmpty)
         #expect(c.place(id: "wd:um")?.retired == true, "lookup by id still resolves it")
-        let s = Progress.summary(catalog: c, visits: [U.visit("wd:um")], scope: .global, homeCountry: "US")
+        let s = Progress.summary(catalog: c, visits: [U.visit("wd:um")], scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(s.visited == 0 && s.total == 1)
         #expect(c.countryTotal(home: "US", visitedIDs: seen) == 1)
     }
 
     @Test func aVisitedUmbrellaOutsideTheScopeChangesNothing() throws {
         let c = try cat()
-        let base = Progress.summary(catalog: c, visits: [], scope: .home, homeCountry: "US")
-        let withVisit = Progress.summary(catalog: c, visits: [U.visit("wd:um")], scope: .home, homeCountry: "US")
+        let base = Progress.summary(catalog: c, visits: [], scope: .home, homeCountry: "US", enabled: Enabled.of())
+        let withVisit = Progress.summary(catalog: c, visits: [U.visit("wd:um")], scope: .home, homeCountry: "US", enabled: Enabled.of())
         #expect(withVisit.visited == 0 && withVisit.total == base.total && withVisit.extraVisited == 0)
         #expect(withVisit == base)
-        #expect(c.places(in: .home, homeCountry: "US", kind: nil, query: "", visitedIDs: ["wd:um"]).isEmpty)
+        #expect(c.places(in: .home, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: ["wd:um"]).isEmpty)
     }
 
     @Test func groupsFeaturedOnlyFollowsTheVisit() throws {
@@ -190,11 +190,11 @@ struct UmbrellaCacheTests {
         let c = try U.catalog([U.row("wd:um", "Alpha Quiet Umbrella", ["IT"], pop: 9, umbrella: "true", interests: [], featured: false),
                                U.row("wd:n", "Alpha Normal", ["DE"], pop: 5, interests: [])])
         let seen: Set<String> = ["wd:um"]
-        #expect(U.ids(c.places(in: .home, homeCountry: "IT", kind: nil, query: "", visitedIDs: seen)) == ["wd:um"])
-        #expect(c.places(in: .home, homeCountry: "IT", kind: nil, query: "", featuredOnly: true, visitedIDs: seen).isEmpty)
-        #expect(c.places(in: .home, homeCountry: "IT", kind: nil, query: "").isEmpty, "unvisited: hidden")
-        #expect(c.featuredCount(in: .home, homeCountry: "IT", kind: .landmark, visitedIDs: seen) == 0)
-        let s = Progress.summary(catalog: c, visits: [U.visit("wd:um")], scope: .home, homeCountry: "IT")
+        #expect(U.ids(c.places(in: .home, homeCountry: "IT", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen)) == ["wd:um"])
+        #expect(c.places(in: .home, homeCountry: "IT", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of(), visitedIDs: seen).isEmpty)
+        #expect(c.places(in: .home, homeCountry: "IT", kind: nil, query: "", enabled: Enabled.of()).isEmpty, "unvisited: hidden")
+        #expect(c.featuredCount(in: .home, homeCountry: "IT", kind: .landmark, enabled: Enabled.of(), visitedIDs: seen) == 0)
+        let s = Progress.summary(catalog: c, visits: [U.visit("wd:um")], scope: .home, homeCountry: "IT", enabled: Enabled.of())
         #expect(s.visited == 1 && s.total == 1 && s.extraVisited == 0, "a visited non-featured place counts on both sides")
     }
 
@@ -202,16 +202,16 @@ struct UmbrellaCacheTests {
         let c = try U.catalog([U.row("wd:um", "Alpha Holy Umbrella", ["DE"], pop: 9, umbrella: "true", countryOnly: true),
                                U.row("wd:n", "Alpha Normal", ["DE"], pop: 5, interests: [])])
         let seen: Set<String> = ["wd:um"]
-        #expect(U.ids(c.places(in: .home, homeCountry: "DE", kind: nil, query: "", visitedIDs: seen)).contains("wd:um"))
-        #expect(!U.ids(c.places(in: .home, homeCountry: "DE", kind: nil, query: "")).contains("wd:um"), "unvisited: hidden at home")
-        #expect(!U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", visitedIDs: seen)).contains("wd:um"),
+        #expect(U.ids(c.places(in: .home, homeCountry: "DE", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen)).contains("wd:um"))
+        #expect(!U.ids(c.places(in: .home, homeCountry: "DE", kind: nil, query: "", enabled: Enabled.of())).contains("wd:um"), "unvisited: hidden at home")
+        #expect(!U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen)).contains("wd:um"),
                 "country-only: still out of the Global browse lists")
-        let journey = c.places(in: .global, homeCountry: "US", kind: nil, query: "", includingCountryOnly: true, visitedIDs: seen)
+        let journey = c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), includingCountryOnly: true, visitedIDs: seen)
         #expect(U.ids(journey).contains("wd:um"), "the Journey path shows the visited one")
-        #expect(!U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", includingCountryOnly: true)).contains("wd:um"))
-        let g = Progress.summary(catalog: c, visits: [U.visit("wd:um")], scope: .global, homeCountry: "US")
+        #expect(!U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), includingCountryOnly: true)).contains("wd:um"))
+        let g = Progress.summary(catalog: c, visits: [U.visit("wd:um")], scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(g.kinds.first { $0.kind == .landmark }.map { [$0.visited, $0.total] } == [1, 2])
-        let none = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US")
+        let none = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(none.kinds.first { $0.kind == .landmark }.map { [$0.visited, $0.total] } == [0, 1])
     }
 }

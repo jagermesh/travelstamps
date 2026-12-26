@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Owner-chosen landmarks that no Wikidata class rule selects (famous squares, plazas, streets). Frozen list: Scripts/owner_landmarks.json.
 Builder job `ownerLandmarks`: rows for the listed QIDs (coordinates required); NEW places get kind landmark and the entry's optional `subtype` (default landmark) and optional `interests` (default none),
-existing places are untouched (pinning), so `subtype` and `interests` apply ONLY to places new to the catalog (an id already in the catalog keeps its own). Unknown subtype or interest values fail the build loudly. ai_featured comes from the opinion models; the featured include list is overrides.json (feat true)."""
+existing places are untouched (pinning), so `subtype` and `interests` apply ONLY to places new to the catalog (an id already in the catalog keeps its own). Unknown subtype or interest values fail the build loudly. ai_featured comes from the opinion models and is inert data; the app's featured flag is rps_featured, derived from the ratings at database build."""
 import json
 import os
 

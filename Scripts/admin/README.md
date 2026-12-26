@@ -28,7 +28,7 @@ Binds to 127.0.0.1 only. Port: `PORT=4790 node Scripts/admin/server.js`. Stop wi
 
 ## Files written
 
-Only `Scripts/overrides.json` and `Scripts/stories.json` (travel stories; the latter also makes `build_stories.py` write `Roampass/Resources/stories.json`) (atomic: temp file + rename; before each save the previous file is copied to `Scripts/admin/backups/`, last 20 kept) `Scripts/admin/out/` (art briefs, thumbnails) and `Scripts/admin/imports/` (import copies, `resolved.json`). It never writes `catalog.json`, `details.sqlite` or anything under `Roampass/`.
+Only `Scripts/overrides.json` and `Scripts/stories.json` (travel stories; the latter also makes `build_stories.py` write `Scripts/data/stories.json`) (atomic: temp file + rename; before each save the previous file is copied to `Scripts/admin/backups/`, last 20 kept) `Scripts/admin/out/` (art briefs, thumbnails) and `Scripts/admin/imports/` (import copies, `resolved.json`). It never writes `catalog.json`, `details.sqlite` or anything under `Roampass/`.
 
 ## overrides.json format
 

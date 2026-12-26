@@ -15,7 +15,7 @@ Use a frozen copy of the inputs so a concurrent catalog rebuild cannot change th
     python3 Scripts/rating/selfcheck.py       --catalog $S/catalog.json --details $S/details.json
     python3 Scripts/rating/report.py          --catalog $S/catalog.json --details $S/details.json
 
-Without `--catalog/--details` the scripts read `Roampass/Resources/*.json`; `signals.json` must have been collected for the same
+Without `--catalog/--details` the scripts read `Scripts/data/*.json`; `signals.json` must have been collected for the same
 catalog (sha256 is checked).
 
 ## Pieces

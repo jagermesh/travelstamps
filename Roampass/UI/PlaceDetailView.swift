@@ -441,10 +441,8 @@ struct PlaceDetailView: View {
     private var locationCard: some View {
         card("Location") {
             Text(coordinateText).font(Theme.rounded(.subheadline)).foregroundStyle(Theme.slate)
-            if let url = mapsURL {
-                Link(destination: url) { Label("Open in Maps", systemImage: "map") }
-                    .font(Theme.rounded(.subheadline, weight: .semibold))
-            }
+            OpenInMapsMenu(place: place)
+                .font(Theme.rounded(.subheadline, weight: .semibold))
         }
     }
 
@@ -464,13 +462,6 @@ struct PlaceDetailView: View {
     private var coordinateText: String {
         let lat = place.latitude, lon = place.longitude
         return String(format: "%.4f° %@, %.4f° %@", abs(lat), lat >= 0 ? "N" : "S", abs(lon), lon >= 0 ? "E" : "W")
-    }
-
-    private var mapsURL: URL? {
-        var c = URLComponents(string: "https://maps.apple.com/")
-        c?.queryItems = [URLQueryItem(name: "ll", value: "\(place.latitude),\(place.longitude)"),
-                         URLQueryItem(name: "q", value: place.name)]
-        return c?.url
     }
 }
 

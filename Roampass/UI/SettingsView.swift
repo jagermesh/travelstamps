@@ -51,9 +51,9 @@ struct SettingsView: View {
 
     private var iCloudSignedIn: Bool { FileManager.default.ubiquityIdentityToken != nil }
 
-    /// All groups, alphabetical by display title (the stored and enum order are unchanged).
-    private var sortedGroups: [PlaceGroup] {
-        PlaceGroup.allCases.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+    /// All categories, alphabetical by display title (the stored and enum order are unchanged).
+    private var sortedGroups: [Category] {
+        Category.allCases.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
     }
 
     /// The storage state: an icon and one headline, a divider, then one quiet paragraph.
@@ -129,21 +129,21 @@ struct SettingsView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .accessibilityLabel("Home country")
                         }
-                        SectionCard(title: "Interests") {
+                        SectionCard(title: "Categories") {
                             HStack {
-                                Button("Select all") { settings.setGroups(Set(PlaceGroup.allCases)) }
-                                    .disabled(settings.enabledGroups == Set(PlaceGroup.allCases))
-                                    .accessibilityLabel("Select all interests")
+                                Button("Select all") { settings.setCategories(Set(Category.allCases)) }
+                                    .disabled(settings.enabledCategories == Set(Category.allCases))
+                                    .accessibilityLabel("Select all categories")
                                 Spacer()
-                                Button("Reset to defaults") { settings.setGroups(AppSettings.defaultGroups) }
-                                    .disabled(settings.enabledGroups == AppSettings.defaultGroups)
-                                    .accessibilityLabel("Reset interests to defaults")
+                                Button("Reset to defaults") { settings.setCategories(AppSettings.defaultCategories) }
+                                    .disabled(settings.enabledCategories == AppSettings.defaultCategories)
+                                    .accessibilityLabel("Reset categories to defaults")
                             }
                             .buttonStyle(.borderless)
                             ForEach(sortedGroups, id: \.self) { group in
                                 Toggle(isOn: Binding(
-                                    get: { settings.enabledGroups.contains(group) },
-                                    set: { settings.setGroup(group, enabled: $0) })) {
+                                    get: { settings.enabledCategories.contains(group) },
+                                    set: { settings.setCategory(group, enabled: $0) })) {
                                     HStack(spacing: 12) {
                                         SymbolIcon(group.symbol).foregroundStyle(Theme.color(for: group))
                                             .frame(width: 28).accessibilityHidden(true)
@@ -157,10 +157,10 @@ struct SettingsView: View {
                                 }
                                 .accessibilityLabel(group.title)
                             }
-                            Text("Choose which places appear in your lists and on the map. Badges and progress always count everything you visit.")
+                            Text("Choose which categories appear in your lists and on the map. Badges and progress always count everything you visit.")
                                 .font(Theme.rounded(.footnote)).foregroundStyle(Theme.slate)
                         }
-                        .id("interests")
+                        .id("categories")
                         SectionCard(title: "iCloud") { iCloudRows }
                         SectionCard(title: "Roampass Pro") {
                             CardLinkRow { ProPreviewView() } label: { Text("About Roampass Pro") }
@@ -196,14 +196,14 @@ struct SettingsView: View {
                 // The same in-content title block as Explore, Visited places and Awards & Progress (the navigation bar is hidden on root tabs).
                 .screenHeader("Settings")
                 .toolbar(.hidden, for: .navigationBar)
-                // Explore's empty state "Open Settings" switches to this tab and asks for the Interests section.
-                .onChange(of: router.settingsScrollsToInterests, initial: true) { _, wanted in
+                // Explore's empty state "Open Settings" switches to this tab and asks for the Categories section.
+                .onChange(of: router.settingsScrollsToCategories, initial: true) { _, wanted in
                     guard wanted else { return }
-                    router.settingsScrollsToInterests = false
+                    router.settingsScrollsToCategories = false
                     // Wait one layout pass so the card position is known.
                     Task { @MainActor in
                         try? await Task.sleep(for: .milliseconds(250))
-                        withAnimation { proxy.scrollTo("interests", anchor: .top) }
+                        withAnimation { proxy.scrollTo("categories", anchor: .top) }
                     }
                 }
             }

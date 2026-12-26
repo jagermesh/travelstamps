@@ -1,0 +1,410 @@
+{
+  "packet": "C026",
+  "places": [
+    {
+      "id": "wd:Q884556",
+      "name": "Disney's Blizzard Beach",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "region": "Florida",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        28.3518,
+        -81.5754
+      ],
+      "facts": {
+        "shortDescription": "one of two water park in Walt Disney World Resort",
+        "openedYear": 1995
+      },
+      "paths": [
+        "/rps_country_interest/US/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q961917",
+      "name": "Särkänniemi",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "region": "Pirkanmaa",
+      "films": [],
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        }
+      ],
+      "coordinates": [
+        61.5053,
+        23.7439
+      ],
+      "facts": {
+        "shortDescription": "amusement park in Tampere, Finland",
+        "inceptionYear": 1975
+      },
+      "paths": [
+        "/rps_country_interest/FI/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2521644",
+      "name": "Six Flags Fiesta Texas",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "region": "Texas",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        29.5995,
+        -98.6094
+      ],
+      "facts": {
+        "shortDescription": "amusement park"
+      },
+      "paths": [
+        "/rps_country_interest/US/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2115661",
+      "name": "University of Oxford Botanic Garden",
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "England",
+      "films": [],
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "coordinates": [
+        51.7506,
+        -1.2483
+      ],
+      "facts": {
+        "shortDescription": "botanical garden in Oxford, UK",
+        "inceptionYear": 1621
+      },
+      "paths": [
+        "/rps_country_interest/GB/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q96401169",
+      "name": "Ram Mandir",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Uttar Pradesh",
+      "films": [],
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "coordinates": [
+        26.7956,
+        82.1943
+      ],
+      "facts": {
+        "shortDescription": "temple of the Hindu deity Rama in Ayodhya, India",
+        "openedYear": 2024,
+        "inceptionYear": 2020
+      },
+      "paths": [
+        "/rps_country_interest/IN/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1453927",
+      "name": "Ninety Mile Beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Victoria",
+      "films": [],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "coordinates": [
+        -38.2167,
+        147.3833
+      ],
+      "facts": {
+        "shortDescription": "peninsula in Victoria, Australia",
+        "elevationMeters": 3.0
+      },
+      "paths": [
+        "/rps_country_interest/AU/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q5702508",
+      "name": "Northern Arboretum",
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "Västerbotten County",
+      "films": [],
+      "countries": [
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "coordinates": [
+        63.84,
+        20.1161
+      ],
+      "facts": {
+        "shortDescription": "arboretum in Swedish city of Umeå",
+        "inceptionYear": 1975
+      },
+      "paths": [
+        "/rps_country_interest/SE/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1456395",
+      "name": "Sellaronda",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "coordinates": [
+        46.5093,
+        11.7592
+      ],
+      "facts": {},
+      "paths": [
+        "/rps",
+        "/rps_country/IT",
+        "/rps_country_interest/IT/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps": "Лыжный маршрут вокруг массива Селла, отдельно от автомобильной дороги.",
+        "/rps_country/IT": "Лыжный маршрут вокруг массива Селла, отдельно от автомобильной дороги.",
+        "/rps_country_interest/IT/landmarks": "Лыжный маршрут вокруг массива Селла, отдельно от автомобильной дороги.",
+        "/rps_interest/landmarks": "Лыжный маршрут вокруг массива Селла, отдельно от автомобильной дороги."
+      }
+    },
+    {
+      "id": "wd:Q1472325",
+      "name": "Ftelia",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Decentralized Administration of the Aegean",
+      "films": [],
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "coordinates": [
+        37.461,
+        25.3754
+      ],
+      "facts": {
+        "shortDescription": "beach in Mykonos, Greece"
+      },
+      "paths": [
+        "/rps_country_interest/GR/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2921152",
+      "name": "Lighthouse Hoek van 't IJ",
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "groups": [
+        "landmarks",
+        "lighthouses",
+        "unesco"
+      ],
+      "region": "North Holland",
+      "films": [],
+      "countries": [
+        {
+          "code": "NL",
+          "name": "Kingdom of the Netherlands"
+        }
+      ],
+      "coordinates": [
+        52.3718,
+        5.0141
+      ],
+      "facts": {
+        "shortDescription": "lighthouse in the Netherlands",
+        "heightMeters": 19.5,
+        "inceptionYear": 1893
+      },
+      "paths": [
+        "/rps_country_interest/NL/lighthouses",
+        "/rps_interest/lighthouses"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2877673",
+      "name": "Dumas Beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Gujarat",
+      "films": [],
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "coordinates": [
+        21.0792,
+        72.7153
+      ],
+      "facts": {
+        "shortDescription": "village in Gujarat state, India"
+      },
+      "paths": [
+        "/rps_country_interest/IN/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q28119743",
+      "name": "Lérez Beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Galicia",
+      "films": [],
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "coordinates": [
+        42.4447,
+        -8.6333
+      ],
+      "facts": {
+        "shortDescription": "Beach in Pontevedra, Spain",
+        "inceptionYear": 2009
+      },
+      "paths": [
+        "/rps_country_interest/ES/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q15726428",
+      "name": "Churches and convents of Goa",
+      "kind": "landmark",
+      "subtype": "temple",
+      "groups": [
+        "historicSites",
+        "sacredPlaces",
+        "unesco"
+      ],
+      "region": "Goa",
+      "films": [],
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "coordinates": [
+        15.5024,
+        73.9117
+      ],
+      "facts": {
+        "shortDescription": "Indian World Heritage site"
+      },
+      "paths": [
+        "/rps_country_interest/IN/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

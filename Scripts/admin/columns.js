@@ -322,7 +322,7 @@ function loadStatic() {
     if (v.priorsUsed && Object.keys(v.priorsUsed).length) put(r, 'v2Priors', Object.keys(v.priorsUsed).join(', '));
   }
   // geo boundaries
-  j = readJson(path.join(ROOT, 'Roampass', 'Resources', 'geo.json'), 'Resources/geo.json');
+  j = readJson(path.join(ROOT, 'Scripts', 'data', 'geo.json'), 'Scripts/data/geo.json');
   if (j && j.features) for (const f of j.features) if (f.id) GEO.set(f.id, (f.properties && f.properties.src) || 'yes');
   // builder flags from python constants (text only)
   const flag = (ids, key) => { for (const id of ids) row(id)[key] = true; };

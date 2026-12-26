@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog_io
 
 ROOT = Path(__file__).resolve().parent.parent
-CAT = ROOT / "Roampass/Resources/catalog.json"
+CAT = ROOT / "Scripts/data/catalog.json"
 REC = ROOT / "support/analyze/recheck/recommendations.csv"
 LOW_STATES = {"Iowa", "Kansas", "Mississippi", "Connecticut", "Nebraska", "North Dakota", "Oklahoma", "Rhode Island"}
 PROTECTED = {"nature_reserve", "wildlife_refuge", "wilderness", "national_monument", "national_park", "marine_protected_area", "national_forest",

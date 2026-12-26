@@ -1,0 +1,413 @@
+{
+  "packet": "C057",
+  "places": [
+    {
+      "id": "wd:Q3553510",
+      "name": "Valdezcaray",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "skiResorts"
+      ],
+      "region": "La Rioja",
+      "films": [],
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "coordinates": [
+        42.2546,
+        -2.9689
+      ],
+      "facts": {
+        "shortDescription": "ski resort in La Rioja, Spain",
+        "elevationMeters": 2125.0,
+        "areaSquareKm": 3.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/ES"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q24189757",
+      "name": "Wharariki Beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Tasman District",
+      "films": [],
+      "countries": [
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        }
+      ],
+      "coordinates": [
+        -40.5039,
+        172.6739
+      ],
+      "facts": {
+        "shortDescription": "beach in New Zealand"
+      },
+      "paths": [
+        "/rps_country_interest/NZ/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q7423010",
+      "name": "Sarakiniko Beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "coordinates": [
+        36.7427,
+        24.4583
+      ],
+      "facts": {
+        "shortDescription": "beach in Milos, Greece"
+      },
+      "paths": [
+        "/rps_country_interest/GR/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1589963",
+      "name": "Abbey-Church of Saint-Ouen, Rouen",
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "filmLocations",
+        "historicSites",
+        "sacredPlaces"
+      ],
+      "region": "Normandy",
+      "films": [
+        "The Messenger: The Story of Joan of Arc"
+      ],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        49.4425,
+        1.0997
+      ],
+      "facts": {
+        "shortDescription": "Gothic church and former Benedictine abbey, Seine-Maritime, France",
+        "heightMeters": 86.0,
+        "architecturalStyle": "Gothic architecture",
+        "inceptionYear": 553
+      },
+      "paths": [
+        "/rps_country_interest/FR/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1026407",
+      "name": "Kebun Raya Cibodas",
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "West Java",
+      "films": [],
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "coordinates": [
+        -6.7422,
+        107.0056
+      ],
+      "facts": {
+        "shortDescription": "botanical garden"
+      },
+      "paths": [
+        "/rps_country_interest/ID/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q638519",
+      "name": "Wawel Cathedral",
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites",
+        "sacredPlaces"
+      ],
+      "region": "Lesser Poland Voivodeship",
+      "films": [],
+      "countries": [
+        {
+          "code": "PL",
+          "name": "Poland"
+        }
+      ],
+      "coordinates": [
+        50.0546,
+        19.9354
+      ],
+      "facts": {
+        "shortDescription": "cathedral in Kraków, Poland",
+        "architecturalStyle": "Gothic architecture, Romanesque art",
+        "inceptionYear": 1020
+      },
+      "paths": [
+        "/rps_country_interest/PL/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1142817",
+      "name": "Mount Narodnaya",
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "region": "Tyumen Oblast",
+      "films": [],
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "coordinates": [
+        65.0333,
+        60.1167
+      ],
+      "facts": {
+        "shortDescription": "mountain in Russia",
+        "elevationMeters": 1894.5,
+        "prominenceMeters": 1772
+      },
+      "paths": [
+        "/rps_country_interest/RU/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q404728",
+      "name": "Aiguille du Midi",
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "region": "Auvergne-Rhône-Alpes",
+      "films": [],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        45.8789,
+        6.8875
+      ],
+      "facts": {
+        "shortDescription": "mountain",
+        "elevationMeters": 3842.0,
+        "prominenceMeters": 310
+      },
+      "paths": [
+        "/rps_country_interest/FR/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q5325023",
+      "name": "Eagle Beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "AW",
+          "name": "Aruba"
+        }
+      ],
+      "coordinates": [
+        12.5492,
+        -70.0579
+      ],
+      "facts": {
+        "shortDescription": "human settlement in Aruba"
+      },
+      "paths": [
+        "/rps_country_interest/AW/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q3178547",
+      "name": "Legoland Deutschland",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "region": "Bavaria",
+      "films": [],
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "coordinates": [
+        48.4244,
+        10.2997
+      ],
+      "facts": {
+        "shortDescription": "Lego theme park",
+        "openedYear": 2002,
+        "inceptionYear": 2002
+      },
+      "paths": [
+        "/rps_country_interest/DE/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q894660",
+      "name": "National Botanical Garden of Georgia",
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "Tbilisi",
+      "films": [],
+      "countries": [
+        {
+          "code": "GE",
+          "name": "Georgia"
+        }
+      ],
+      "coordinates": [
+        41.6861,
+        44.8075
+      ],
+      "facts": {
+        "shortDescription": "botanical garden in Tbilisi, Georgia",
+        "areaSquareKm": 1.28,
+        "inceptionYear": 1700
+      },
+      "paths": [
+        "/rps_country_interest/GE/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q5117179",
+      "name": "Church of Santo Domingo, Puebla",
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites",
+        "sacredPlaces",
+        "unesco"
+      ],
+      "region": "Puebla",
+      "films": [],
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "coordinates": [
+        19.0469,
+        -98.1981
+      ],
+      "facts": {
+        "shortDescription": "church in Puebla, Mexico",
+        "architecturalStyle": "baroque architecture",
+        "inceptionYear": 1611
+      },
+      "paths": [
+        "/rps_country_interest/MX/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q6418340",
+      "name": "Kitsilano Beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "British Columbia",
+      "films": [],
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "coordinates": [
+        49.2739,
+        -123.155
+      ],
+      "facts": {
+        "shortDescription": "beach in British Columbia, Canada"
+      },
+      "paths": [
+        "/rps_country_interest/CA/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

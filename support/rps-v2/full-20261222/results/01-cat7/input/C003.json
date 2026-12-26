@@ -1,0 +1,404 @@
+{
+  "packet": "C003",
+  "places": [
+    {
+      "id": "wd:Q356665",
+      "name": "La Mongie",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        42.91,
+        0.1792
+      ],
+      "facts": {
+        "shortDescription": "ski resort in the Pyrenees Mountains, France",
+        "elevationMeters": 1785.0
+      },
+      "paths": [
+        "/rps_country_interest/FR/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q3302169",
+      "name": "Beach of Durrës",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Durrës County",
+      "films": [],
+      "countries": [
+        {
+          "code": "AL",
+          "name": "Albania"
+        }
+      ],
+      "coordinates": [
+        41.3058,
+        19.4867
+      ],
+      "facts": {
+        "shortDescription": "popular beach in Albania"
+      },
+      "paths": [
+        "/rps_country_interest/AL/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q3776436",
+      "name": "Cueva de La Pasiega",
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "region": "Cantabria",
+      "films": [],
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "coordinates": [
+        43.2889,
+        -3.9658
+      ],
+      "facts": {
+        "shortDescription": "cultural property in Puente Viesgo, Spain",
+        "areaSquareKm": 0.6893
+      },
+      "paths": [
+        "/rps_country_interest/ES/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q476313",
+      "name": "Dykh-Tau",
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "region": "Kabardino-Balkaria",
+      "films": [],
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "coordinates": [
+        43.0525,
+        43.1317
+      ],
+      "facts": {
+        "shortDescription": "mountain in Greater Caucasus",
+        "elevationMeters": 5204.0,
+        "prominenceMeters": 2002
+      },
+      "paths": [
+        "/rps_country_interest/RU/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q295844",
+      "name": "Church of Saint-Sulpice",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Île-de-France",
+      "films": [],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        48.851,
+        2.3349
+      ],
+      "facts": {
+        "shortDescription": "building in Paris, France (1646-)",
+        "heightMeters": 73.0,
+        "architecturalStyle": "baroque architecture",
+        "inceptionYear": 1646
+      },
+      "paths": [
+        "/rps_country_interest/FR/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q5532980",
+      "name": "Geneva Basin Ski Area",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "region": "Colorado",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        39.568,
+        -105.7303
+      ],
+      "facts": {},
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps": "Бывшая зона катания, подъёмники распроданы.",
+        "/rps_country/US": "Бывшая зона катания, подъёмники распроданы.",
+        "/rps_country_interest/US/landmarks": "Бывшая зона катания, подъёмники распроданы.",
+        "/rps_interest/landmarks": "Бывшая зона катания, подъёмники распроданы."
+      }
+    },
+    {
+      "id": "wd:Q2209873",
+      "name": "Paro Taktsang",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Paro District",
+      "films": [],
+      "countries": [
+        {
+          "code": "BT",
+          "name": "Bhutan"
+        }
+      ],
+      "coordinates": [
+        27.4917,
+        89.3633
+      ],
+      "facts": {
+        "shortDescription": "temple complex in Bhutan",
+        "inceptionYear": 1692
+      },
+      "paths": [
+        "/rps_country_interest/BT/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q9060716",
+      "name": "Playa de Poniente, Gijón",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Asturias",
+      "films": [],
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "coordinates": [
+        43.5416,
+        -5.6739
+      ],
+      "facts": {},
+      "paths": [
+        "/rps_country_interest/ES/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2017307",
+      "name": "Okladnikov Cave",
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "region": "Altai Krai",
+      "films": [],
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "coordinates": [
+        51.7321,
+        84.0371
+      ],
+      "facts": {
+        "shortDescription": "cave in Soloneshensky District, Altai Krai, Russia"
+      },
+      "paths": [
+        "/rps_country_interest/RU/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q7227275",
+      "name": "Pomerelle",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "skiResorts"
+      ],
+      "region": "Idaho",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        42.318,
+        -113.608
+      ],
+      "facts": {},
+      "paths": [
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps_country/US": "Горнолыжная зона в Айдахо."
+      }
+    },
+    {
+      "id": "wd:Q1918916",
+      "name": "Massabielle Grotto",
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "region": "Occitania",
+      "films": [],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        43.0975,
+        -0.0585
+      ],
+      "facts": {
+        "shortDescription": "Catholic pilgrimage cave in Lourdes, France"
+      },
+      "paths": [
+        "/rps_country_interest/FR/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q17198628",
+      "name": "Munsu Water Park",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "region": "Pyongyang",
+      "films": [],
+      "countries": [
+        {
+          "code": "KP",
+          "name": "North Korea"
+        }
+      ],
+      "coordinates": [
+        39.0396,
+        125.7812
+      ],
+      "facts": {
+        "shortDescription": "water park in Pyongyang, North Korea",
+        "inceptionYear": 2013
+      },
+      "paths": [
+        "/rps_country_interest/KP/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2984677",
+      "name": "Riga Zoo",
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "Riga",
+      "films": [],
+      "countries": [
+        {
+          "code": "LV",
+          "name": "Latvia"
+        }
+      ],
+      "coordinates": [
+        57.0067,
+        24.16
+      ],
+      "facts": {
+        "shortDescription": "zoo in Riga, Latvia",
+        "inceptionYear": 1912
+      },
+      "paths": [
+        "/rps_country_interest/LV/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

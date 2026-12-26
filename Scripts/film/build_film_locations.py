@@ -22,7 +22,7 @@ SEED = [tuple(e) if len(e) == 5 else tuple(e) + (None,) for e in RAW_SEED]
 Q = bc.qid
 IMDB = re.compile(r"^tt\d{7,9}$")
 WORK_CLASSES = {"Q11424": 4, "Q5398426": 4, "Q24856": 5, "Q196600": 3, "Q1259759": 4, "Q15416": 3, "Q506240": 4, "Q21191270": 3, "Q63952888": 2, "Q13593818": 5}
-CAT_PATH = os.path.join(HERE, "..", "..", "Roampass", "Resources", "catalog.json")
+CAT_PATH = os.path.join(HERE, "..", "..", "Scripts", "data", "catalog.json")
 
 
 def batches(seq, n):

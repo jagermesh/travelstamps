@@ -121,9 +121,11 @@ final class CatalogDatabaseReader {
         let regionCountries: [String: String]
         let films: [String?]
         let filmYears: [Int]?
+        let formerNames: [String]
+        let noLandmarks: Bool
         let opinions: PlaceOpinions
 
-        private enum Keys: String, CodingKey { case regions, regionCountries, films, filmYears, ai }
+        private enum Keys: String, CodingKey { case regions, regionCountries, films, filmYears, formerNames, noLandmarks, ai }
 
         init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: Keys.self)
@@ -131,6 +133,8 @@ final class CatalogDatabaseReader {
             regionCountries = ((try? c.decodeIfPresent([String: String].self, forKey: .regionCountries)) ?? nil) ?? [:]
             films = ((try? c.decode([Lenient<String>].self, forKey: .films)) ?? []).map(\.value)
             filmYears = (try? c.decode([Lenient<Int>].self, forKey: .filmYears))?.map { max(0, $0.value ?? 0) }
+            formerNames = ((try? c.decode([Lenient<String>].self, forKey: .formerNames)) ?? []).compactMap(\.value)
+            noLandmarks = ((try? c.decodeIfPresent(Bool.self, forKey: .noLandmarks)) ?? nil) ?? false
             opinions = c.contains(.ai) ? ((try? c.decode(PlaceOpinions.self, forKey: .ai)) ?? PlaceOpinions()) : PlaceOpinions()
         }
     }
@@ -179,10 +183,10 @@ final class CatalogDatabaseReader {
             case 0: r.global = score
             case 1: r.country[country] = score
             case 2:
-                guard let g = PlaceGroup(rawValue: group) else { return }
+                guard let g = Category(rawValue: group) else { return }
                 r.interest[g] = score
             case 3:
-                guard let g = PlaceGroup(rawValue: group) else { return }
+                guard let g = Category(rawValue: group) else { return }
                 r.countryInterest[country, default: [:]][g] = score
             default: return
             }
@@ -226,12 +230,13 @@ final class CatalogDatabaseReader {
                 retired: Self.bool(s, 15) ?? false, region: Self.text(s, 8),
                 popularity: Self.isNull(s, 7) ? 0 : Int(sqlite3_column_int64(s, 7)),
                 regions: extra?.regions ?? [], isFeatured: Self.bool(s, 10) ?? true,
-                interests: (interests[id] ?? []).compactMap(Interest.init(rawValue:)),
+                interests: (interests[id] ?? []).compactMap(Category.init(rawValue:)),
                 regionCountries: extra?.regionCountries ?? [:], opinions: extra?.opinions ?? PlaceOpinions(),
                 aiFeatured: Self.bool(s, 11), aiRating: Self.double(s, 12), aiConfidence: Self.double(s, 13),
                 needsReview: Self.bool(s, 14) ?? false, countryOnly: Self.bool(s, 17) ?? false,
                 umbrella: Self.bool(s, 16) ?? false, films: films, filmYears: years, city: Self.text(s, 9),
-                rps: ratings[id]))
+                rps: ratings[id], formerNames: extra?.formerNames ?? [],
+                noLandmarks: extra?.noLandmarks ?? false))
         }
         return places
     }

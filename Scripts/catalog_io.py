@@ -1,7 +1,7 @@
 """One access layer for the catalog in the pipeline scripts (stage 5 of support/sqlite-migration-plan.md). Stdlib only, no network.
 
 The single database `Roampass/Resources/roampass.sqlite` is what the app reads, and what READ-only scripts read through here.
-`Roampass/Resources/catalog.json` stays on disk as the build input of the database (`python3 Scripts/build_app_db.py` is the one
+`Scripts/data/catalog.json` stays on disk as the build input of the database (`python3 Scripts/build_app_db.py` is the one
 command that makes the database), so scripts that WRITE the catalog keep their read-modify-write on that file and finish through
 `save_catalog`, which writes it in the exact byte format the builder always used and then refreshes the database. Nothing is
 rewritten when the bytes do not change, so a script run twice gives byte-identical files and the same database.
@@ -23,8 +23,9 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-RES = os.path.join(ROOT, "Roampass", "Resources")
-DEFAULT_JSON = os.path.join(RES, "catalog.json")
+DATA = os.path.join(ROOT, "Scripts", "data")   # build inputs (catalog.json, details.sqlite, geo/outlines/stories.json)
+RES = os.path.join(ROOT, "Roampass", "Resources")   # only roampass.sqlite lives here
+DEFAULT_JSON = os.path.join(DATA, "catalog.json")
 DEFAULT_DB = os.path.join(RES, "roampass.sqlite")
 
 if HERE not in sys.path:
@@ -51,10 +52,10 @@ def _db_catalog(db_path):
 
 
 _INPUTS = (("catalog.json", DEFAULT_JSON, "catalog_sha256"),
-           ("geo.json", os.path.join(RES, "geo.json"), "geo_sha256"),
-           ("stories.json", os.path.join(RES, "stories.json"), "stories_sha256"),
-           ("outlines.json", os.path.join(RES, "outlines.json"), "outlines_sha256"),
-           ("details.sqlite", os.path.join(RES, "details.sqlite"), "details_sha256"))
+           ("geo.json", os.path.join(DATA, "geo.json"), "geo_sha256"),
+           ("stories.json", os.path.join(DATA, "stories.json"), "stories_sha256"),
+           ("outlines.json", os.path.join(DATA, "outlines.json"), "outlines_sha256"),
+           ("details.sqlite", os.path.join(DATA, "details.sqlite"), "details_sha256"))
 _stale_warned = False
 
 
@@ -100,9 +101,8 @@ def load_catalog(path=None):
 
 def load_catalog_in(root):
     """Catalog of a project tree `root` (a --root override): its roampass.sqlite when present, else its catalog.json."""
-    res = os.path.join(root, "Roampass", "Resources")
-    db = os.path.join(res, "roampass.sqlite")
-    return load_catalog(db if os.path.exists(db) else os.path.join(res, "catalog.json"))
+    db = os.path.join(root, "Roampass", "Resources", "roampass.sqlite")
+    return load_catalog(db if os.path.exists(db) else os.path.join(root, "Scripts", "data", "catalog.json"))
 
 
 def load_places(path=None):

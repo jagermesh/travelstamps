@@ -18,7 +18,7 @@ struct CatalogTests {
     @Test func emptyCatalogDecodesAndReturnsNothing() throws {
         let c = try F.catalog(places: [], profiles: [])
         #expect(c.place(id: "wd:1") == nil)
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "").isEmpty)
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of()).isEmpty)
         #expect(c.groups(in: .global, homeCountry: "US").isEmpty)
     }
 
@@ -110,61 +110,61 @@ struct ScopeFilterTests {
 
     @Test func homeScopeKeepsOnlyHomeCountryPlaces() throws {
         let c = try F.standard()
-        let r = c.places(in: .home, homeCountry: "US", kind: nil, query: "")
+        let r = c.places(in: .home, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of())
         #expect(Set(ids(r)) == ["wd:1", "wd:2", "wd:3", "wd:4"])
     }
 
     @Test func homeScopeMatchesPlaceSpanningTwoCountriesFromEitherSide() throws {
         let c = try F.standard()
-        #expect(ids(c.places(in: .home, homeCountry: "FR", kind: nil, query: "")) == ["wd:6"])
-        #expect(Set(ids(c.places(in: .home, homeCountry: "CH", kind: nil, query: ""))) == ["wd:6", "wd:7"])
+        #expect(ids(c.places(in: .home, homeCountry: "FR", kind: nil, query: "", enabled: Enabled.of())) == ["wd:6"])
+        #expect(Set(ids(c.places(in: .home, homeCountry: "CH", kind: nil, query: "", enabled: Enabled.of()))) == ["wd:6", "wd:7"])
     }
 
     @Test func globalScopeKeepsAllNonRetired() throws {
         let c = try F.standard()
-        let r = c.places(in: .global, homeCountry: "US", kind: nil, query: "")
+        let r = c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of())
         #expect(r.count == 7)
         #expect(!ids(r).contains("wd:5"))
     }
 
     @Test func retiredNeverReturnedEvenWhenQueriedByName() throws {
         let c = try F.standard()
-        #expect(c.places(in: .global, homeCountry: "US", kind: .national, query: "Old Gone").isEmpty)
-        #expect(!ids(c.places(in: .home, homeCountry: "US", kind: .national, query: "")).contains("wd:5"))
+        #expect(c.places(in: .global, homeCountry: "US", kind: .national, query: "Old Gone", enabled: Enabled.of()).isEmpty)
+        #expect(!ids(c.places(in: .home, homeCountry: "US", kind: .national, query: "", enabled: Enabled.of())).contains("wd:5"))
     }
 
     @Test func kindFilterRestrictsResults() throws {
         let c = try F.standard()
-        let r = c.places(in: .global, homeCountry: "US", kind: .landmark, query: "")
+        let r = c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", enabled: Enabled.of())
         #expect(Set(ids(r)) == ["wd:6", "wd:7"])
     }
 
     @Test func kindAndScopeCombine() throws {
         let c = try F.standard()
-        #expect(ids(c.places(in: .home, homeCountry: "US", kind: .regional, query: "")) == ["wd:3"])
-        #expect(c.places(in: .home, homeCountry: "US", kind: .landmark, query: "").isEmpty)
+        #expect(ids(c.places(in: .home, homeCountry: "US", kind: .regional, query: "", enabled: Enabled.of())) == ["wd:3"])
+        #expect(c.places(in: .home, homeCountry: "US", kind: .landmark, query: "", enabled: Enabled.of()).isEmpty)
     }
 
     @Test func queryIsDiacriticInsensitive() throws {
         let c = try F.standard()
-        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "zurich")) == ["wd:7"])
-        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "ZÜRICH")) == ["wd:7"])
+        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "zurich", enabled: Enabled.of())) == ["wd:7"])
+        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "ZÜRICH", enabled: Enabled.of())) == ["wd:7"])
     }
 
     @Test func queryIsCaseInsensitiveSubstring() throws {
         let c = try F.standard()
-        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "osemi")) == ["wd:1"])
-        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "ARCHES")) == ["wd:2"])
+        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "osemi", enabled: Enabled.of())) == ["wd:1"])
+        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "ARCHES", enabled: Enabled.of())) == ["wd:2"])
     }
 
     @Test func queryWithNoMatchReturnsEmpty() throws {
         let c = try F.standard()
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "qqqq").isEmpty)
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "qqqq", enabled: Enabled.of()).isEmpty)
     }
 
     @Test func emptyQueryDoesNotFilterText() throws {
         let c = try F.standard()
-        #expect(c.places(in: .home, homeCountry: "US", kind: .national, query: "").count == 2)
+        #expect(c.places(in: .home, homeCountry: "US", kind: .national, query: "", enabled: Enabled.of()).count == 2)
     }
 
     @Test func resultsAreSortedByNameIgnoringCaseAndDiacritics() throws {
@@ -174,7 +174,7 @@ struct ScopeFilterTests {
             F.place("c", "apple Grove", ["US"], "national"),
             F.place("d", "Banff", ["US"], "national"),
         ])
-        let names = c.places(in: .global, homeCountry: "US", kind: nil, query: "").map(\.name)
+        let names = c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of()).map(\.name)
         #expect(names == ["Ålesund", "apple Grove", "Banff", "zebra Reef"])
     }
 
@@ -206,19 +206,19 @@ struct ScopeFilterTests {
     @Test func sameNamePlacesSortById() throws {
         let c = try F.catalog(places: [F.place("wd:9", "Twin", ["US"], "national"), F.place("wd:2", "Twin", ["US"], "national"),
                                        F.place("wd:5", "Twin", ["US"], "national")])
-        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "")) == ["wd:2", "wd:5", "wd:9"])
+        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of())) == ["wd:2", "wd:5", "wd:9"])
     }
 
     @Test func homeScopeResultsAreSortedByName() throws {
         let c = try F.standard()
-        #expect(c.places(in: .home, homeCountry: "US", kind: nil, query: "").map(\.name)
+        #expect(c.places(in: .home, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of()).map(\.name)
                 == ["Arches", "Big Sur State Park", "Tongass Forest", "Yosemite"])
     }
 
     @Test(arguments: ["   ", "\n\t "])
     func whitespaceOnlyQueryBehavesLikeEmpty(q: String) throws {
         let c = try F.standard()
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: q).count == 7)
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: q, enabled: Enabled.of()).count == 7)
     }
 }
 

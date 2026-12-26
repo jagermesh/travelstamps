@@ -10,20 +10,20 @@ import Foundation
 //       enum Kind: Hashable, Sendable { case worldwide, country, interest, countryInterest }
 //       let kind: Kind
 //       let country: String?          // the row's country code (nil for .worldwide and .interest)
-//       let group: PlaceGroup?        // the row's group (nil for .worldwide and .country)
+//       let group: Category?        // the row's group (nil for .worldwide and .country)
 //       let score: Double             // as stored (two decimals)
 //       let display: String           // ONE decimal, half away from zero on the stored two-decimal value, "0.0", "10.0", dot always
 //       let title: String             // "Worldwide" | countryName(cc) | groupName(g) | "\(countryName(cc)) · \(groupName(g))"
 //       let accessibilityLabel: String // "\(title) rating \(display) of 10"
 //   }
 //   enum PlaceRatingRows {
-//       static func make(for place: Place, homeCountry: String?, groupName: (PlaceGroup) -> String,
+//       static func make(for place: Place, homeCountry: String?, groupName: (Category) -> String,
 //                        countryName: (String) -> String) -> [PlaceRatingRow]
 //   }
 //
 // Rules: order is worldwide, country, interest, countryInterest. An unknown axis (nil) hides its row (never 0, never another
 // axis); a stored 0 is shown as "0.0". Country: homeCountry when it is one of place.countryCodes, else the FIRST of
-// countryCodes (none: no country rows). Group: place.group when place.hasBaseGroup, else the group of the FIRST interest
+// countryCodes (none: no country rows). Group: place.group when place.hasKindCategory, else the group of the FIRST interest
 // (canonical order, `Place.interests`); none: no group rows. No ratings (rps nil) -> []. Retired place -> [].
 // Axis values come exactly from PlaceRatings.score(for: RatingContext(country:group:)).
 struct PlaceRatingRowsTests {
@@ -31,7 +31,7 @@ struct PlaceRatingRowsTests {
                                            interest: [.landmarks: 6.4, .waterfalls: 9.9],
                                            countryInterest: ["US": [.landmarks: 5.5, .waterfalls: 9.8], "CA": [.landmarks: 4.4]])
 
-    private static func names() -> ((PlaceGroup) -> String, (String) -> String) {
+    private static func names() -> ((Category) -> String, (String) -> String) {
         ({ "G-\($0.rawValue)" }, { "C-\($0)" })
     }
 
@@ -41,7 +41,7 @@ struct PlaceRatingRowsTests {
     }
 
     private static func make(_ countries: [String] = ["US"], kind: PlaceKind = .landmark, subtype: String = "tower",
-                             interests: [Interest] = [], retired: Bool = false, rps: PlaceRatings?) -> Place {
+                             interests: [Category] = [], retired: Bool = false, rps: PlaceRatings?) -> Place {
         Place(id: "tsp:t", name: "T", countryCodes: countries, kind: kind, subtype: subtype, biome: .forest,
               latitude: 1, longitude: 2, retired: retired, interests: interests, rps: rps)
     }
@@ -128,7 +128,7 @@ struct PlaceRatingRowsTests {
 
     @Test func aPlaceWithABaseGroupUsesItEvenWhenItHasInterests() {
         let p = Self.make(interests: [.waterfalls], rps: Self.full)
-        #expect(p.hasBaseGroup && p.group == .landmarks)
+        #expect(p.hasKindCategory && p.kindCategory == .landmarks)
         let r = Self.rows(p)
         #expect(r.map(\.group) == [nil, nil, .landmarks, .landmarks])
         #expect(r.map(\.display) == ["8.6", "9.1", "6.4", "5.5"], "the waterfalls scores are not used")
@@ -141,11 +141,23 @@ struct PlaceRatingRowsTests {
         #expect(r.map(\.display) == ["8.8"])
     }
 
+    @Test func theRatingGroupIsTheFirstCategoryOfThePlace() {
+        // Pins "kind category, else the first interest" as `Place.categories.first`, case by case with literals.
+        let castle = Self.make(kind: .landmark, subtype: "castle", interests: [.castles],
+                               rps: PlaceRatings(interest: [.historicSites: 7, .castles: 3]))
+        #expect(castle.categories == [.historicSites, .castles] && Self.rows(castle).compactMap(\.group).first == .historicSites)
+        let capital = Self.make(kind: .landmark, subtype: "city", interests: [.capitals, .cities],
+                               rps: PlaceRatings(interest: [.capitals: 6, .cities: 2]))
+        #expect(capital.categories == [.capitals, .cities] && Self.rows(capital).compactMap(\.group).first == .capitals)
+        let bare = Self.make(kind: .landmark, subtype: "city", rps: PlaceRatings(global: 5))
+        #expect(bare.categories.isEmpty && Self.rows(bare).compactMap(\.group).isEmpty)
+    }
+
     @Test func aPlaceWithoutABaseGroupUsesItsFirstInterestInCanonicalOrder() {
         // city: kind landmark, subtype city -> no base group. Canonical order puts castles before waterfalls whatever the input order.
         let p = Self.make(kind: .landmark, subtype: "city", interests: [.waterfalls, .castles], rps: PlaceRatings(
             global: 5, interest: [.castles: 6.6, .waterfalls: 7.7], countryInterest: ["US": [.castles: 4.4, .waterfalls: 3.3]]))
-        #expect(!p.hasBaseGroup && p.interests == [.castles, .waterfalls])
+        #expect(!p.hasKindCategory && p.interests == [.castles, .waterfalls])
         let r = Self.rows(p)
         #expect(r.map(\.kind) == [.worldwide, .interest, .countryInterest])
         #expect(r.map(\.group) == [nil, .castles, .castles])
@@ -156,7 +168,7 @@ struct PlaceRatingRowsTests {
     @Test(arguments: ["city", "capital", "airport"])
     func aPlaceWithoutBaseGroupAndWithoutInterestsHasNoGroupRows(subtype: String) {
         let p = Self.make(subtype: subtype, rps: Self.full)
-        #expect(!p.hasBaseGroup && p.interests.isEmpty)
+        #expect(!p.hasKindCategory && p.interests.isEmpty)
         #expect(Self.rows(p).map(\.kind) == [.worldwide, .country])
     }
 
@@ -225,8 +237,7 @@ struct PlaceRatingRowsTests {
         for p in sample {
             // Independent choice of country and group.
             let country = p.countryCodes.first
-            var group: PlaceGroup? = p.hasBaseGroup ? p.group : nil
-            if group == nil { group = p.interests.first.flatMap { PlaceGroup(rawValue: $0.rawValue) } }
+            let group: Category? = p.categories.first   // the kind category, else the first interest
             var expected: [(PlaceRatingRow.Kind, Double)] = []
             if !p.retired, let rps = p.rps {
                 if let s = rps.score(for: RatingContext()) { expected.append((.worldwide, s)) }

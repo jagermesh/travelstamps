@@ -1,0 +1,500 @@
+{
+  "packet": "E014",
+  "places": [
+    {
+      "id": "wd:Q15262467",
+      "name": "Norias of Hama",
+      "countries": [
+        {
+          "code": "SY",
+          "name": "Syria"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "region": "Hama Governorate",
+      "films": [],
+      "coordinates": [
+        35.1353,
+        36.7531
+      ],
+      "facts": {
+        "shortDescription": "group of norias in Syria"
+      },
+      "paths": [
+        "/rps_country/SY"
+      ],
+      "additional_facts": {
+        "/rps_country/SY": "Вращаемые течением Оронта колёса поднимали воду в ёмкостях на ободах до акведуков, обеспечивая водоснабжение при высоких речных берегах."
+      }
+    },
+    {
+      "id": "wd:Q10345031",
+      "name": "Pedra Branca State Park",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Rio de Janeiro",
+      "films": [],
+      "coordinates": [
+        -22.9507,
+        -43.4858
+      ],
+      "facts": {
+        "shortDescription": "nature reserve in Brazil",
+        "inceptionYear": 1974,
+        "areaSquareKm": 125.2,
+        "elevationMeters": 191.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/BR"
+      ],
+      "additional_facts": {
+        "/rps": "В состав парка входит участок Атлантического леса площадью около 125 км².",
+        "/rps_country/BR": "Атлантический лес в составе парка занимает около 125 км²."
+      }
+    },
+    {
+      "id": "wd:Q3216452",
+      "name": "Lake Chelan National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "region": "Washington",
+      "films": [],
+      "coordinates": [
+        48.3219,
+        -120.678
+      ],
+      "facts": {
+        "shortDescription": "national recreation area in Chelan County, Washington, United States of America",
+        "inceptionYear": 1968,
+        "areaSquareKm": 250.7,
+        "managedBy": "National Park Service",
+        "namedAfter": "Lake Chelan"
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Охраняемая территория включает северную оконечность озера Шелан и долину реки Стехекин."
+      }
+    },
+    {
+      "id": "wd:Q4813175",
+      "name": "Athabasca Sand Dunes Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "region": "Saskatchewan",
+      "films": [],
+      "coordinates": [
+        59.0631,
+        -108.962
+      ],
+      "facts": {
+        "shortDescription": "provincial park in Saskatchewan",
+        "inceptionYear": 1992,
+        "areaSquareKm": 1925.0
+      },
+      "paths": [
+        "/rps_country/CA"
+      ],
+      "additional_facts": {
+        "/rps_country/CA": "В парке находятся активные песчаные дюны длиной до 1500 метров и высотой около 30 метров."
+      }
+    },
+    {
+      "id": "wd:Q1074949",
+      "name": "Chitral Gol National Park",
+      "countries": [
+        {
+          "code": "PK",
+          "name": "Pakistan"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "Khyber Pakhtunkhwa",
+      "films": [],
+      "coordinates": [
+        35.9333,
+        71.6667
+      ],
+      "facts": {
+        "shortDescription": "national park in Khyber Pakhtunkhwa, Pakistan"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/PK",
+        "/rps_country_interest/PK/nationalParks",
+        "/rps_interest/nationalParks"
+      ],
+      "additional_facts": {
+        "/rps": "Ледники парка питают источники, воды которых объединяются в водоток протяжённостью 18 километров.",
+        "/rps_country/PK": "Три долины парка образуют горный ландшафт с ледниками и питаемыми ими водотоками.",
+        "/rps_country_interest/PK/nationalParks": "В горном природном комплексе парка представлены кедровые насаждения и ледники.",
+        "/rps_interest/nationalParks": "Среди млекопитающих парка представлены кашмирский мархур, сибирский горный козёл и снежный барс."
+      }
+    },
+    {
+      "id": "wd:Q5598364",
+      "name": "Grays Lake National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "region": "Idaho",
+      "films": [],
+      "coordinates": [
+        43.063,
+        -111.427
+      ],
+      "facts": {
+        "inceptionYear": 1965,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/natureReserves": "В заповеднике гнездятся канадские журавли и встречаются редкие лебеди-трубачи."
+      }
+    },
+    {
+      "id": "wd:Q726781",
+      "name": "Musée de l'Orangerie",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "region": "Île-de-France",
+      "films": [],
+      "coordinates": [
+        48.8638,
+        2.3225
+      ],
+      "facts": {
+        "shortDescription": "art museum in Paris, France",
+        "inceptionYear": 1852,
+        "openedYear": 1927,
+        "managedBy": "Service of the Museums of France"
+      },
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/FR/landmarks": "Постоянная экспозиция включает восемь крупноформатных панно Клода Моне из цикла «Кувшинки»."
+      }
+    },
+    {
+      "id": "wd:Q2180727",
+      "name": "La Breña and Marismas del Barbate Natural Park",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "films": [],
+      "coordinates": [
+        36.1789,
+        -5.9728
+      ],
+      "facts": {
+        "shortDescription": "natural park in Spain",
+        "inceptionYear": 1989,
+        "areaSquareKm": 50.8
+      },
+      "paths": [
+        "/rps_country/ES"
+      ],
+      "additional_facts": {
+        "/rps_country/ES": "Включение томболо Трафальгар в состав природного парка датировано 2025 годом."
+      }
+    },
+    {
+      "id": "wd:Q330643",
+      "name": "Moradabad",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Uttar Pradesh",
+      "films": [],
+      "coordinates": [
+        28.8389,
+        78.7769
+      ],
+      "facts": {
+        "shortDescription": "city in the Indian state of Uttar Pradesh",
+        "inceptionYear": 1625,
+        "areaSquareKm": 349.0,
+        "elevationMeters": 198.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "На берегу Рамганги сохранилась мечеть Джама-Масджид с надписью, датированной 1632 годом."
+      }
+    },
+    {
+      "id": "wd:Q25589",
+      "name": "Izmailovo Kremlin",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "region": "Moscow",
+      "films": [],
+      "coordinates": [
+        55.7947,
+        37.7503
+      ],
+      "facts": {
+        "shortDescription": "park in Moscow",
+        "inceptionYear": 2001,
+        "openedYear": 2003
+      },
+      "paths": [
+        "/rps_country_interest/RU/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/RU/landmarks": "Измайловский кремль представляет собой архитектурный ансамбль в русском стиле."
+      }
+    },
+    {
+      "id": "wd:Q171771",
+      "name": "Bhubaneswar",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Odisha",
+      "films": [],
+      "coordinates": [
+        20.295,
+        85.825
+      ],
+      "facts": {
+        "shortDescription": "capital city of Odisha, India",
+        "inceptionYear": 1948,
+        "areaSquareKm": 1035.0,
+        "elevationMeters": 45.0,
+        "namedAfter": "Earth"
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В городе сохранились храмы калингской архитектурной традиции, многие из которых относятся к VI–XIII векам."
+      }
+    },
+    {
+      "id": "wd:Q6234569",
+      "name": "John G. Neihardt State Historic Site",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Nebraska",
+      "films": [],
+      "coordinates": [
+        42.0114,
+        -96.577
+      ],
+      "facts": {
+        "inceptionYear": 1890,
+        "managedBy": "History Nebraska"
+      },
+      "paths": [
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps_country/US": "На территории сохранился однокомнатный рабочий кабинет поэта Джона Нейхардта, которым он пользовался в 1911–1920 годах."
+      }
+    },
+    {
+      "id": "wd:Q3364115",
+      "name": "Mount Washington State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "New Hampshire",
+      "films": [],
+      "coordinates": [
+        44.2694,
+        -71.3017
+      ],
+      "facts": {
+        "shortDescription": "State park in Coös County, New Hampshire"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps": "Рядом с вершинным зданием парка расположен исторический дом Tip Top House.",
+        "/rps_country/US": "Парк занимает часть вершины горы Вашингтон.",
+        "/rps_country_interest/US/stateAndRegionalParks": "Охраняемая территория расположена непосредственно на вершине горы Вашингтон.",
+        "/rps_interest/stateAndRegionalParks": "Парк занимает вершинный участок горы Вашингтон, куда ведут Аппалачская тропа и зубчатая железная дорога."
+      }
+    },
+    {
+      "id": "wd:Q5471756",
+      "name": "Fort Niagara State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "New York",
+      "films": [],
+      "coordinates": [
+        43.262,
+        -79.055
+      ],
+      "facts": {
+        "shortDescription": "State park in Porter, New York",
+        "managedBy": "New York State Office of Parks, Recreation and Historic Preservation"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps": "В границах парка расположен исторический форт Ниагара.",
+        "/rps_country/US": "В состав парка входит исторический форт Ниагара.",
+        "/rps_country_interest/US/stateAndRegionalParks": "В парке оборудованы два лодочных спуска в нижнем течении Ниагары."
+      }
+    },
+    {
+      "id": "wd:Q466562",
+      "name": "Parc naturel de l'Our / Naturpark Our",
+      "countries": [
+        {
+          "code": "LU",
+          "name": "Luxembourg"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "films": [],
+      "coordinates": [
+        49.9934,
+        6.1003
+      ],
+      "facts": {
+        "shortDescription": "protected area",
+        "inceptionYear": 1965,
+        "areaSquareKm": 453.9
+      },
+      "paths": [
+        "/rps_country/LU"
+      ],
+      "additional_facts": {
+        "/rps_country/LU": "Сланцевое плато парка рассечено долинами рек Our и Clerve с крутыми лесистыми склонами."
+      }
+    }
+  ]
+}

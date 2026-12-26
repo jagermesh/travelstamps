@@ -1,0 +1,519 @@
+{
+  "packet": "E048",
+  "places": [
+    {
+      "id": "wd:Q5250784",
+      "name": "Deer Lake State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Florida",
+      "films": [],
+      "coordinates": [
+        30.3039,
+        -86.0789
+      ],
+      "facts": {
+        "shortDescription": "State park in Florida, United States"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps": "На территории парка расположено дюнное озеро, давшее ему название.",
+        "/rps_country/US": "В границах парка находится озеро прибрежных дюн.",
+        "/rps_country_interest/US/stateAndRegionalParks": "Парк включает озеро среди прибрежных дюн и 11 природных сообществ, в том числе дюны с кустарниковыми дубами.",
+        "/rps_interest/stateAndRegionalParks": "В парке представлены прибрежное дюнное озеро и дюны с кустарниковыми дубами."
+      }
+    },
+    {
+      "id": "wd:Q7922361",
+      "name": "Verona Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "region": "New Jersey",
+      "films": [],
+      "coordinates": [
+        40.8279,
+        -74.2453
+      ],
+      "facts": {
+        "shortDescription": "park in Verona, New Jersey, United States",
+        "managedBy": "Essex County"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/stateAndRegionalParks": "Озеро парка возникло после сооружения мельничной плотины на реке Пекман. Через озеро проходит арочный пешеходный мост."
+      }
+    },
+    {
+      "id": "wd:Q130775",
+      "name": "Gibraltar Museum",
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "region": "Gibraltar",
+      "films": [],
+      "coordinates": [
+        36.139,
+        -5.3544
+      ],
+      "facts": {
+        "shortDescription": "national museum",
+        "inceptionYear": 1930,
+        "openedYear": 1930
+      },
+      "paths": [
+        "/rps_country_interest/GB/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/GB/landmarks": "В музейный комплекс включены сохранившиеся части мавританской бани XIV века."
+      }
+    },
+    {
+      "id": "wd:Q2037477",
+      "name": "Plages du Prado",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "films": [],
+      "coordinates": [
+        43.2628,
+        5.3714
+      ],
+      "facts": {
+        "shortDescription": "beaches in the south neighborhood of Marseille, France"
+      },
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/FR/landmarks": "Искусственные пляжи сформированы с использованием грунта, извлечённого при сооружении двух линий марсельского метро."
+      }
+    },
+    {
+      "id": "wd:Q2502803",
+      "name": "Mikhail Bulgakov Museum",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "region": "Kyiv",
+      "films": [],
+      "coordinates": [
+        50.4608,
+        30.5147
+      ],
+      "facts": {
+        "shortDescription": "museum in Kyiv, Ukraine",
+        "inceptionYear": 1991,
+        "openedYear": 1991,
+        "namedAfter": "Mikhail Bulgakov"
+      },
+      "paths": [
+        "/rps_country/UA"
+      ],
+      "additional_facts": {
+        "/rps_country/UA": "В экспозиции дома-музея представлены личные вещи Булгакова."
+      }
+    },
+    {
+      "id": "wd:Q3549",
+      "name": "Šibenik",
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Adriatic Croatia",
+      "films": [],
+      "coordinates": [
+        43.7339,
+        15.8956
+      ],
+      "facts": {
+        "shortDescription": "city and settlement in Šibenik-Knin County, Croatia",
+        "inceptionYear": 860,
+        "areaSquareKm": 399.5,
+        "elevationMeters": 0.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Шибеник расположен у Адриатики, ранее входил в Австрийскую империю и Югославию. С городом связаны кафедральный собор и крепость Святого Николая."
+      }
+    },
+    {
+      "id": "wd:Q5254697",
+      "name": "Delta National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "region": "Louisiana",
+      "films": [],
+      "coordinates": [
+        29.25,
+        -89.2
+      ],
+      "facts": {
+        "shortDescription": "national Wildlife Refuge in Louisiana",
+        "inceptionYear": 1935,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/natureReserves": "Резерват охраняет местообитания бурого пеликана и американского аллигатора, а также служит местом зимовки и миграционных остановок береговых птиц."
+      }
+    },
+    {
+      "id": "wd:Q182984",
+      "name": "Kano",
+      "countries": [
+        {
+          "code": "NG",
+          "name": "Nigeria"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Kano State",
+      "films": [],
+      "coordinates": [
+        12.0022,
+        8.592
+      ],
+      "facts": {
+        "shortDescription": "city in Nigeria",
+        "areaSquareKm": 499.0,
+        "elevationMeters": 488.0
+      },
+      "paths": [
+        "/rps_country/NG"
+      ],
+      "additional_facts": {
+        "/rps_country/NG": "Возле рынка Курми сохранились действующие традиционные красильные ямы."
+      }
+    },
+    {
+      "id": "wd:Q14706379",
+      "name": "Hither Hills State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "New York",
+      "films": [],
+      "coordinates": [
+        41.01,
+        -72.01
+      ],
+      "facts": {
+        "shortDescription": "state park in Suffolk County, New York, United States",
+        "managedBy": "New York State Office of Parks, Recreation and Historic Preservation"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/stateAndRegionalParks": "Тропа Walking Dunes позволяет увидеть подвижные песчаные дюны параболической формы."
+      }
+    },
+    {
+      "id": "wd:Q709319",
+      "name": "Bathinda",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Punjab",
+      "films": [],
+      "coordinates": [
+        30.2133,
+        74.9519
+      ],
+      "facts": {
+        "shortDescription": "headquarter and city in Bathinda District, Punjab, India",
+        "elevationMeters": 210.0
+      },
+      "paths": [
+        "/rps_country/IN"
+      ],
+      "additional_facts": {
+        "/rps_country/IN": "В городе находится историческая крепость Кила-Мубарак."
+      }
+    },
+    {
+      "id": "wd:Q1692316",
+      "name": "John Wayne Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "region": "California",
+      "films": [],
+      "coordinates": [
+        33.6756,
+        -117.8683
+      ],
+      "facts": {
+        "shortDescription": "airport in Orange County, California, United States",
+        "elevationMeters": 17.1,
+        "managedBy": "County of Orange",
+        "namedAfter": "John Wayne, Orange County"
+      },
+      "paths": [
+        "/rps_interest/airports"
+      ],
+      "additional_facts": {
+        "/rps_interest/airports": "Регулярные международные рейсы обслуживает полоса длиной около 1700 метров, для авиации общего назначения предусмотрена отдельная полоса длиной 880 метров."
+      }
+    },
+    {
+      "id": "wd:Q8024243",
+      "name": "Winding Stair Mountain National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "region": "Oklahoma",
+      "films": [],
+      "coordinates": [
+        34.7479,
+        -94.7863
+      ],
+      "facts": {
+        "shortDescription": "located in Oklahoma",
+        "inceptionYear": 1988,
+        "namedAfter": "Winding Stair Mountain"
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "На территории находятся горный массив и озеро, а через рекреационную зону проходит 72-километровый участок тропы Уошито."
+      }
+    },
+    {
+      "id": "wd:Q42094",
+      "name": "Mokpo",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Jeonnam-Gwangju",
+      "films": [],
+      "coordinates": [
+        34.7936,
+        126.3886
+      ],
+      "facts": {
+        "shortDescription": "city in South Jeolla Province, South Korea",
+        "areaSquareKm": 50.1,
+        "elevationMeters": 2.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В Мокпхо сохранилось здание японского консульства 1900 года, после освобождения Кореи использовавшееся как мэрия, а затем библиотека."
+      }
+    },
+    {
+      "id": "wd:Q5050280",
+      "name": "Castle Rock State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Illinois",
+      "films": [],
+      "coordinates": [
+        41.9689,
+        -89.3819
+      ],
+      "facts": {
+        "shortDescription": "state park in Ogle County, Illinois, United States",
+        "inceptionYear": 1921
+      },
+      "paths": [
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps_country/US": "Скальный обрыв сложен песчаником среднего ордовика с белыми кварцевыми участками и более старыми участками, окрашенными лимонитом."
+      }
+    },
+    {
+      "id": "wd:Q844809",
+      "name": "Superbagnères",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "region": "Occitania",
+      "films": [],
+      "coordinates": [
+        42.768,
+        0.577
+      ],
+      "facts": {
+        "shortDescription": "Ski resort in Haute-Garonne, France"
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Курорт также обозначен как место для занятий свободными полётами."
+      }
+    },
+    {
+      "id": "wd:Q61320",
+      "name": "Colima",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Colima",
+      "films": [],
+      "coordinates": [
+        19.2429,
+        -103.7281
+      ],
+      "facts": {
+        "shortDescription": "capital of the State of Colima, Mexico",
+        "inceptionYear": 1527,
+        "areaSquareKm": 45.0,
+        "elevationMeters": 495.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Бывший правительственный дворец Колимы имеет арочный внутренний двор и парадную лестницу с росписью местного художника Хорхе Чавеса Каррильо."
+      }
+    }
+  ]
+}

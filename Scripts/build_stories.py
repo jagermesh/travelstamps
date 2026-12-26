@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Travel stories: validates Scripts/stories.json and writes Roampass/Resources/stories.json (offline, standard library only).
+"""Travel stories: validates Scripts/stories.json and writes Scripts/data/stories.json (offline, standard library only).
 
 Source (edited by hand or in the admin tool): {"version": 1, "stories": {"wd:Q123": [{"title", "author", "url", "lang"}]}}.
-Rules: the place id exists in Roampass/Resources/catalog.json and is not retired; an alias id (a dropped duplicate) is mapped to its
+Rules: the place id exists in Scripts/data/catalog.json and is not retired; an alias id (a dropped duplicate) is mapped to its
 canonical id and reported as a warning; https URLs only; non-empty title and author; lang is a short language code (default "en");
 no duplicate URL per place; at most 5 stories per place (ordered lists keep their order). Errors list every problem and exit 1 without
 writing anything. The output has the same shape, ids sorted, stories in the given order. We only link out: no text or image of the
@@ -21,8 +21,8 @@ from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(ROOT, "Scripts", "stories.json")
-CATALOG = os.path.join(ROOT, "Roampass", "Resources", "catalog.json")
-OUT = os.path.join(ROOT, "Roampass", "Resources", "stories.json")
+CATALOG = os.path.join(ROOT, "Scripts", "data", "catalog.json")
+OUT = os.path.join(ROOT, "Scripts", "data", "stories.json")
 MAX_PER_PLACE = 5
 ID_RE = re.compile(r"^wd:Q\d+$")
 LANG_RE = re.compile(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$")
@@ -109,7 +109,7 @@ def main():
             f.write(data)
         os.replace(tmp, OUT)
     n = sum(len(v) for v in result["stories"].values())
-    print(f"stories: {n} stories on {len(result['stories'])} places -> Roampass/Resources/stories.json")
+    print(f"stories: {n} stories on {len(result['stories'])} places -> Scripts/data/stories.json")
     catalog_io.refresh_after("stories.json", changed)
     return 0
 

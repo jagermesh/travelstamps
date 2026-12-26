@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""READ-ONLY duplicate probe over Roampass/Resources/catalog.json (nothing is changed).
+"""READ-ONLY duplicate probe over Scripts/data/catalog.json (nothing is changed).
 Rule A: same normalised name + same primary country + < 3 km.
 Rule B: a world_heritage inscription item and another place within 2 km whose names overlap.
 Rule C (not merged): parent / child pairs such as a national park and its mountain.

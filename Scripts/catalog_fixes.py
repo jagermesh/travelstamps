@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Final-state catalog corrections by stable id (owner packages of 2026-12-23). Stdlib only, no network.
+"""Final-state catalog corrections by stable id (owner packages of 2026-12-23 and 2026-12-25). Stdlib only, no network.
 
 The reviewable table is Scripts/catalog_fixes_20261223.json: per id and field `{"before": old, "after": new}`; null means the
 key is absent. `apply(places)` is called as the LAST step of build_catalog.build() (after pin_from_previous, dedupe, tags,
@@ -20,11 +20,11 @@ ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "Scripts" / "catalog_fixes_20261223.json"
 DESIGNATIONS = ROOT / "Scripts" / "designations_us.json"
 
-FIELDS = {"name", "kind", "subtype", "biome", "countryCodes", "region", "regions", "interests", "latitude", "longitude", "retired"}
+FIELDS = {"name", "formerNames", "kind", "subtype", "biome", "countryCodes", "region", "regions", "interests", "latitude", "longitude", "retired"}
 INTEREST_ORDER = ["lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities", "beaches", "skiResorts",
                   "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "waterfalls", "unesco",
                   "regionalCities", "filmLocations"]   # same order as build_catalog.INTEREST_ORDER (checked by the tests of the scripts)
-KEY_ORDER = ["id", "name", "countryCodes", "kind", "subtype", "biome", "latitude", "longitude", "region", "regions", "interests",
+KEY_ORDER = ["id", "name", "formerNames", "countryCodes", "kind", "subtype", "biome", "latitude", "longitude", "region", "regions", "interests",
              "pop", "city", "retired", "regionCountries", "ai", "ai_featured", "ai_rating", "ai_confidence", "ai_review"]
 
 

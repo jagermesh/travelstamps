@@ -50,8 +50,8 @@ struct InterestMultiTests {
     }
 
     @Test func interestConvenienceIsTheFirstCanonicalInterest() throws {
-        #expect(try decode("[\"cities\",\"capitals\"]").interest == .capitals)
-        #expect(try decode("[]").interest == nil)
+        #expect(try decode("[\"cities\",\"capitals\"]").interests.first == .capitals)
+        #expect(try decode("[]").interests.first == nil)
     }
 
     @Test func encodingWritesTheInterestsArrayAndRoundTrips() throws {
@@ -68,12 +68,12 @@ struct InterestMultiTests {
     // MARK: Cities interest / group
 
     @Test func citiesIsTheSeventhInterestAndThirteenthGroup() {
-        #expect(Interest.allCases.count >= 7 && Interest.allCases[6] == .cities)
-        #expect(Interest.cities.rawValue == "cities")
-        #expect(PlaceGroup.allCases.count >= 12 && PlaceGroup.allCases[11] == .cities)
-        #expect(PlaceGroup.cities.rawValue == "cities")
-        #expect(PlaceGroup.cities.interest == .cities)
-        #expect(PlaceGroup.groups(enabling: Set(Interest.allCases)) == PlaceGroup.allCases)
+        #expect(CategorySets.stored.count >= 7 && CategorySets.stored[6] == .cities)
+        #expect(Category.cities.rawValue == "cities")
+        #expect(Category.allCases.count >= 12 && Category.allCases[11] == .cities)
+        #expect(Category.cities.rawValue == "cities")
+        #expect(!Category.cities.isKindDerived)
+        #expect(Category.ordered(Enabled.of(Set(CategorySets.stored))) == Category.allCases)
     }
 
     // MARK: Memberships
@@ -93,54 +93,57 @@ struct InterestMultiTests {
         ])
     }
 
-    private func ids(_ c: Catalog, _ g: PlaceGroup, _ enabled: Set<Interest> = [], hidden: Set<PlaceGroup> = [],
+    private func ids(_ c: Catalog, _ g: Category, _ enabled: Set<Category> = [], hidden: Set<Category> = [],
                      featuredOnly: Bool = true) -> [String] {
         I.ids(c.places(in: .global, homeCountry: "US", group: g, query: "", featuredOnly: featuredOnly,
-                       interests: enabled, hiddenBase: hidden))
+                       enabled: Enabled.of(enabled, hidden: hidden)))
     }
 
     @Test func isShownWhenAnyCarriedInterestIsEnabled() throws {
         let c = try catalog()
         let hid = try #require(c.place(id: "hid"))
-        #expect(!hid.isShown(enabled: [], hiddenBase: []))
-        #expect(hid.isShown(enabled: [.capitals], hiddenBase: []))
-        #expect(hid.isShown(enabled: [.cities], hiddenBase: []))
-        #expect(!hid.isShown(enabled: [.castles, .caves], hiddenBase: []))
+        #expect(hid.isShown(in: Enabled.of([], hidden: [])), "a landmark: its kind category shows it, featured or not")
+        #expect(!hid.isShown(in: []))
+        #expect(hid.isShown(in: Enabled.of([.capitals], hidden: [])))
+        #expect(hid.isShown(in: Enabled.of([.cities], hidden: [])))
+        #expect(!hid.isShown(in: [.castles, .caves]))
         let lon = try #require(c.place(id: "lon"))
-        #expect(lon.isShown(enabled: [], hiddenBase: []))
-        #expect(!lon.isShown(enabled: [], hiddenBase: [.landmarks]))
-        #expect(lon.isShown(enabled: [.cities], hiddenBase: [.landmarks]))
+        #expect(lon.isShown(in: Enabled.of([], hidden: [])))
+        #expect(!lon.isShown(in: Enabled.of([], hidden: [.landmarks])))
+        #expect(lon.isShown(in: Enabled.of([.cities], hidden: [.landmarks])))
     }
 
     @Test func groupsListsEveryMembershipBaseFirstThenInterestsInOrder() throws {
         let c = try catalog()
         let lon = try #require(c.place(id: "lon"))
-        #expect(lon.groups(enabled: [], hiddenBase: []) == [.landmarks])
-        #expect(lon.groups(enabled: [.cities, .capitals], hiddenBase: []) == [.landmarks, .capitals, .cities])
-        #expect(lon.groups(enabled: [.cities], hiddenBase: []) == [.landmarks, .cities])
-        #expect(lon.groups(enabled: [.capitals, .cities], hiddenBase: [.landmarks]) == [.capitals, .cities])
-        #expect(lon.groups(enabled: [], hiddenBase: [.landmarks]).isEmpty)
+        #expect(lon.categories(in: Enabled.of([], hidden: [])) == [.landmarks])
+        #expect(lon.categories(in: Enabled.of([.cities, .capitals], hidden: [])) == [.landmarks, .capitals, .cities])
+        #expect(lon.categories(in: Enabled.of([.cities], hidden: [])) == [.landmarks, .cities])
+        #expect(lon.categories(in: Enabled.of([.capitals, .cities], hidden: [.landmarks])) == [.capitals, .cities])
+        #expect(lon.categories(in: Enabled.of([], hidden: [.landmarks])).isEmpty)
         let hid = try #require(c.place(id: "hid"))
-        #expect(hid.groups(enabled: [], hiddenBase: []).isEmpty)
-        #expect(hid.groups(enabled: [.cities], hiddenBase: []) == [.cities])
+        #expect(hid.categories(in: Enabled.of([], hidden: [])) == [.landmarks])
+        #expect(hid.categories(in: Enabled.of([.cities], hidden: [])) == [.landmarks, .cities])
     }
 
     @Test func singleValuedGroupIsTheFirstEnabledInterestElseBase() throws {
         let c = try catalog()
         let lon = try #require(c.place(id: "lon"))
-        #expect(lon.group(enabled: [.capitals, .cities]) == .capitals)
-        #expect(lon.group(enabled: [.cities]) == .cities)
-        #expect(lon.group(enabled: [.castles]) == .landmarks)
-        #expect(lon.group == .landmarks && lon.group(enabled: []) == .landmarks)
+        #expect(lon.primaryCategory(enabled: Enabled.of([.capitals, .cities])) == .capitals)
+        #expect(lon.primaryCategory(enabled: Enabled.of([.cities])) == .cities)
+        #expect(lon.primaryCategory(enabled: Enabled.of([.castles])) == .landmarks)
+        #expect(lon.kindCategory == .landmarks && lon.primaryCategory(enabled: Enabled.of([])) == .landmarks)
     }
 
     @Test func londonLikePlaceIsListedInBaseAndBothInterestGroups() throws {
         let c = try catalog()
-        let on: Set<Interest> = [.capitals, .cities]
+        let on: Set<Category> = [.capitals, .cities]
         #expect(ids(c, .capitals, on).contains("lon") && ids(c, .cities, on).contains("lon"))
         #expect(ids(c, .landmarks, on).contains("lon"))
-        #expect(Set(ids(c, .capitals, on)) == ["lon", "par", "bras", "hid"])
-        #expect(Set(ids(c, .cities, on)) == ["lon", "nyc", "hid"])
+        #expect(Set(ids(c, .capitals, on)) == ["lon", "par", "bras"], "featured-only: hid is not featured")
+        #expect(Set(ids(c, .cities, on)) == ["lon"], "featured-only: nyc and hid are not featured")
+        #expect(Set(ids(c, .capitals, on, featuredOnly: false)) == ["lon", "par", "bras", "hid"])
+        #expect(Set(ids(c, .cities, on, featuredOnly: false)) == ["lon", "nyc", "hid"])
         #expect(ids(c, .cities, [.capitals]).isEmpty)
         #expect(Set(ids(c, .capitals, [.cities])).isEmpty)
         #expect(!ids(c, .cities, []).contains("nyc"))
@@ -166,22 +169,22 @@ struct InterestMultiTests {
 
     // MARK: Progress
 
-    private func summary(_ c: Catalog, _ visits: [String], _ interests: Set<Interest>, hidden: Set<PlaceGroup> = []) -> ProgressSummary {
+    private func summary(_ c: Catalog, _ visits: [String], _ interests: Set<Category>, hidden: Set<Category> = []) -> ProgressSummary {
         Progress.summary(catalog: c, visits: visits.map { A.visit($0, day: 1) }, scope: .global, homeCountry: "US",
-                         interests: interests, hiddenBase: hidden)
+                         enabled: Enabled.of(interests, hidden: hidden))
     }
 
     @Test func londonCountsInEveryGroupButOnceOverall() throws {
         let c = try catalog()
         let s = summary(c, ["lon"], [.capitals, .cities])
-        func g(_ g: PlaceGroup) -> GroupProgress? { s.groups.first { $0.group == g } }
+        func g(_ g: Category) -> GroupProgress? { s.groups.first { $0.group == g } }
         #expect(g(.landmarks)?.visited == 1)
         #expect(g(.capitals)?.visited == 1 && g(.capitals)?.total == 3)    // lon, par, bras (hid is not featured and unvisited)
         #expect(g(.cities)?.visited == 1 && g(.cities)?.total == 1)        // lon (nyc and hid are not featured and unvisited)
         #expect(s.visited == 1)
         // Overall: 6 distinct featured places count once each, however many groups they sit in (nyc and hid are not featured).
         #expect(s.total == 6)
-        let uniqueShown = c.places.filter { $0.isFeatured && $0.isShown(enabled: Set(Interest.allCases), hiddenBase: []) }.count
+        let uniqueShown = c.places.filter { $0.isFeatured && $0.isShown(in: Enabled.of(Set(CategorySets.stored), hidden: [])) }.count
         #expect(s.total == uniqueShown)
         #expect(s.groups.reduce(0) { $0 + $1.total } > s.total)
         #expect(s.groups.reduce(0) { $0 + $1.visited } > s.visited)
@@ -190,8 +193,8 @@ struct InterestMultiTests {
 
     @Test func groupSumsCoverOverallTotalsAndEqualWhenNothingOverlaps() throws {
         let c = try catalog()
-        for interests in [Set<Interest>(), [.capitals], [.cities], [.capitals, .cities], [.castles], Set(Interest.allCases)] {
-            for hidden in [Set<PlaceGroup>(), [.landmarks], [.historicSites, .landmarks], Set(PlaceGroup.baseGroups)] {
+        for interests in [Set<Category>(), [.capitals], [.cities], [.capitals, .cities], [.castles], Set(CategorySets.stored)] {
+            for hidden in [Set<Category>(), [.landmarks], [.historicSites, .landmarks], Set(Category.kindDerived)] {
                 for visits in [[], ["lon"], ["lon", "par", "bras", "hid", "nyc", "other", "n1", "castle"]] {
                     let s = summary(c, visits, interests, hidden: hidden)
                     let gt = s.groups.reduce(0) { $0 + $1.total }, gv = s.groups.reduce(0) { $0 + $1.visited }
@@ -199,14 +202,14 @@ struct InterestMultiTests {
                     #expect(s.kinds.reduce(0) { $0 + $1.total } == s.total, "\(interests) \(hidden)")
                     #expect(s.kinds.reduce(0) { $0 + $1.visited } == s.visited, "\(interests) \(hidden)")
                     // Rings always cover every group: the result does not depend on the enabled ones.
-                    let everything = Set(Interest.allCases)
+                    let everything = Set(CategorySets.stored)
                     #expect(s == summary(c, visits, everything), "\(interests) \(hidden)")
                     // Counted: in a category, and featured or visited (a visited non-featured place still counts).
-                    let shown = c.places.filter { $0.isShown(enabled: everything, hiddenBase: []) && ($0.isFeatured || visits.contains($0.id)) }
+                    let shown = c.places.filter { $0.isShown(in: Enabled.of(everything, hidden: [])) && ($0.isFeatured || visits.contains($0.id)) }
                     #expect(s.total == shown.count, "\(interests) \(hidden)")
-                    let overlap = shown.contains { $0.groups(enabled: everything, hiddenBase: []).count > 1 }
+                    let overlap = shown.contains { $0.categories(in: Enabled.of(everything, hidden: [])).count > 1 }
                     if !overlap { #expect(gt == s.total && gv == s.visited, "\(interests) \(hidden)") }
-                    #expect(shown.allSatisfy { !$0.groups(enabled: everything, hiddenBase: []).isEmpty })
+                    #expect(shown.allSatisfy { !$0.categories(in: Enabled.of(everything, hidden: [])).isEmpty })
                     #expect(s.groups.allSatisfy { $0.total > 0 })
                 }
             }
@@ -224,14 +227,14 @@ struct InterestMultiTests {
 
     @Test func aVisitCountsInEveryInterestSeriesThePlaceCarries() throws {
         let c = try manyCapitalCities(6)
-        let r = Awards.compute(visits: visits(5), catalog: c, homeCountry: "US", interests: [.capitals, .cities])
+        let r = Awards.compute(visits: visits(5), catalog: c, homeCountry: "US")
         let capitals = try #require(r.interest(.capitals)), cities = try #require(r.interest(.cities))
         #expect(capitals.earned.map(\.id) == ["interest.capitals.1", "interest.capitals.5"])
         #expect(cities.earned.map(\.id) == ["interest.cities.1", "interest.cities.5"])
         #expect(capitals.earned.map(\.earnedAt) == cities.earned.map(\.earnedAt))
         // Whatever is enabled, both series are there and identical.
-        for enabled in [Set<Interest>(), [.cities], [.castles]] {
-            let other = Awards.compute(visits: visits(5), catalog: c, homeCountry: "US", interests: enabled)
+        for enabled in [Set<Category>(), [.cities], [.castles]] {
+            let other = Awards.compute(visits: visits(5), catalog: c, homeCountry: "US")
             #expect(A.snapshot(other) == A.snapshot(r))
         }
         // Places counted once in the base series.
@@ -240,23 +243,23 @@ struct InterestMultiTests {
 
     @Test func visitedMultiInterestPlacesCountRegardlessOfFeatured() throws {
         let c = try manyCapitalCities(2)
-        let r = Awards.compute(visits: [A.visit("cc001", day: 1)], catalog: c, homeCountry: "US", interests: [.capitals, .cities])
+        let r = Awards.compute(visits: [A.visit("cc001", day: 1)], catalog: c, homeCountry: "US")
         #expect(r.interest(.capitals)?.earned.count == 1 && r.interest(.cities)?.earned.count == 1)   // cc001 is not featured
     }
 
     @Test func firstsStayBaseGroupBasedWhateverInterestsAreEnabled() throws {
         let c = try catalog()
-        let r = Awards.compute(visits: [A.visit("lon", day: 1)], catalog: c, homeCountry: "US", interests: Set(Interest.allCases))
+        let r = Awards.compute(visits: [A.visit("lon", day: 1)], catalog: c, homeCountry: "US")
         #expect(try A.series(r, .firsts).earned.map(\.id) == ["firsts.landmarks"])
     }
 
     @Test func journalHasAwardEventsForEveryInterestSeriesOfAVisit() throws {
         let c = try manyCapitalCities(5)
-        let events = ActivityJournal.build(visits: visits(5), catalog: c, homeCountry: "US", interests: [.capitals, .cities])
+        let events = ActivityJournal.build(visits: visits(5), catalog: c, homeCountry: "US")
         let labels = Set(events.compactMap { e -> String? in if case .award(let id) = e.kind { return id } else { return nil } })
         // Five places carry both tags: 5 is the completion medal of each interest.
         #expect(labels.isSuperset(of: ["interest.capitals.1", "interest.capitals.all", "interest.cities.1", "interest.cities.all"]))
-        let off = ActivityJournal.build(visits: visits(5), catalog: c, homeCountry: "US", interests: [])
+        let off = ActivityJournal.build(visits: visits(5), catalog: c, homeCountry: "US")
         #expect(off.map(\.id) == events.map(\.id), "the journal does not depend on the enabled interests")
     }
 

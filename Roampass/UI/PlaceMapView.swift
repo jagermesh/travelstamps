@@ -31,10 +31,10 @@ final class PlaceAnnotation: NSObject, MKAnnotation {
     let coordinate: CLLocationCoordinate2D
     var isVisited: Bool
     /// The category glyph of the unvisited marker; nil without one (the plain pin). Set by the coordinator: the chosen category chip
-    /// when there is one, else the first of the place's interests in `Interest` order.
-    var markerGroup: PlaceGroup?
+    /// when there is one, else the first of the place's stored categories in `Category` order.
+    var markerGroup: Category?
 
-    init(place: Place, visited: Bool, markerGroup: PlaceGroup?) {
+    init(place: Place, visited: Bool, markerGroup: Category?) {
         self.markerGroup = markerGroup
         placeID = place.id
         name = place.name
@@ -74,7 +74,7 @@ enum MarkerImages {
     }
 
     /// The unvisited category marker (`MapMarkerArt`), at most about 17 groups x selected x scheme bitmaps, each drawn once.
-    static func category(group: PlaceGroup, selected: Bool, scheme: ColorScheme) -> UIImage {
+    static func category(group: Category, selected: Bool, scheme: ColorScheme) -> UIImage {
         let key = "cat-\(group.rawValue)-\(selected)-\(scheme == .dark)"
         if let hit = cache[key] { return hit }
         let result = MapMarkerArt.image(symbol: group.symbol, visited: false, selected: selected, scheme: scheme, tint: Theme.color(for: group))
@@ -217,17 +217,26 @@ final class PlaceClusterView: MKAnnotationView {
     }
 }
 
+/// Set from a task cancellation handler, read by the background query.
+final class StopFlag: @unchecked Sendable {
+    private let lock = NSLock()
+    private var stopped = false
+    func stop() { lock.lock(); stopped = true; lock.unlock() }
+    var isStopped: Bool { lock.lock(); defer { lock.unlock() }; return stopped }
+}
+
 // MARK: representable
 
 struct PlaceMapView: UIViewRepresentable {
     let catalog: Catalog
     let visitedIDs: Set<String>
-    /// Enabled interests: their places are shown next to the featured ones.
-    var interests: Set<Interest> = []
-    /// Base groups switched off in Settings: their places are not shown (visited ones always are).
-    var hiddenBase: Set<PlaceGroup> = []
+    /// The categories turned on in Settings: the map shows the rated places of the visible rectangle that belong to one of them, plus the visited ones.
+    var enabled: Set<Category> = []
     /// The category chosen with the Explore chips: only its places (visited ones styled as visited) are on the map.
-    var groups: Set<PlaceGroup> = []
+    var groups: Set<Category> = []
+    /// The Home / Global scope and the home country; `Catalog.mapPlaces` applies them (a visited place ignores the scope).
+    var scope: Scope = .global
+    var homeCountry: String = ""
     @Binding var selectedID: String?
     let handle: MapHandle
     let initialRegion: MKCoordinateRegion?
@@ -277,25 +286,56 @@ struct PlaceMapView: UIViewRepresentable {
         private var visited: Set<String> = []
         private var loaded = false
         private var appliedInitial = false
-        private var appliedInterests: Set<Interest> = []
-        private var appliedHidden: Set<PlaceGroup> = []
-        private var appliedGroups: Set<PlaceGroup> = []
+        private var appliedEnabled: Set<Category> = []
+        private var appliedGroups: Set<Category> = []
+        private var appliedScope: Scope = .global
+        private var appliedHome = ""
         private var lastCamera: UUID?
         private var syncingSelection = false
 
         init(_ parent: PlaceMapView) { self.parent = parent }
 
         /// The glyph of an unvisited marker: with a category chip chosen, that category (the first chosen group the place belongs to,
-        /// whatever its other interests are); without one, the first of its interests; nil = the plain pin.
-        private func markerGroup(for p: Place) -> PlaceGroup? {
+        /// whatever its other categories are); without one, the first of its stored categories, else the kind-derived one; nil = the plain pin.
+        private func markerGroup(for p: Place) -> Category? {
             let chosen = parent.groups
             if !chosen.isEmpty {
-                let mine = p.groups(enabled: parent.interests, hiddenBase: parent.hiddenBase)
-                return PlaceGroup.allCases.first { chosen.contains($0) && mine.contains($0) }
+                let mine = p.categories(in: parent.enabled)
+                return Category.allCases.first { chosen.contains($0) && mine.contains($0) }
             }
-            // Without an interest the place still shows its base category (national park, landmark, ...), so a plain dot only
-            // remains for places that belong to no category at all (a city or an airport without an interest).
-            return Interest.allCases.first(where: p.interests.contains)?.group ?? (p.hasBaseGroup ? p.group : nil)
+            // Without a stored category the place still shows its kind-derived one (national park, landmark, ...), so a plain dot only
+            // remains for places that belong to no category at all (a city or an airport without a stored category).
+            return p.interests.first ?? p.kindCategory
+        }
+
+        /// The most places the map shows from the visible rectangle (visited places come on top and do not count).
+        static let rectLimit = Catalog.mapDefaultLimit
+        /// How long the camera must rest before the visible rectangle is queried again.
+        private static let debounce = Duration.milliseconds(350)
+
+        /// A visited place is on the map whatever its rating and scope: it only needs an enabled category (with a chip chosen, the chip)
+        /// and not to be retired.
+        private func visitedBelongs(_ p: Place) -> Bool {
+            guard !p.retired, p.isShown(in: parent.enabled) else { return false }
+            let chosen = parent.groups
+            return chosen.isEmpty || !chosen.isDisjoint(with: p.categories(in: parent.enabled))
+        }
+
+        /// The map's visible region as a `MapRect` (longitude wraps through +-180; a span of 360 or more is the whole world).
+        /// nil while the map has no valid camera yet (not laid out: empty bounds, or a non-finite / empty region).
+        private static func mapRect(of map: MKMapView) -> MapRect? {
+            let r = map.region
+            guard !map.bounds.isEmpty, r.center.latitude.isFinite, r.center.longitude.isFinite,
+                  r.span.latitudeDelta.isFinite, r.span.longitudeDelta.isFinite,
+                  r.span.latitudeDelta > 0, r.span.longitudeDelta > 0 else { return nil }
+            let lat = (min(90, max(-90, r.center.latitude - r.span.latitudeDelta / 2)), min(90, max(-90, r.center.latitude + r.span.latitudeDelta / 2)))
+            guard r.span.longitudeDelta < 360 else { return MapRect(minLat: lat.0, maxLat: lat.1, minLon: -180, maxLon: 180) }
+            func wrap(_ lon: Double) -> Double {
+                let w = (lon + 180).truncatingRemainder(dividingBy: 360)
+                return (w < 0 ? w + 360 : w) - 180
+            }
+            let half = r.span.longitudeDelta / 2
+            return MapRect(minLat: lat.0, maxLat: lat.1, minLon: wrap(r.center.longitude - half), maxLon: wrap(r.center.longitude + half))
         }
 
         private func makeAnnotation(_ p: Place, visited: Bool) -> PlaceAnnotation {
@@ -307,16 +347,17 @@ struct PlaceMapView: UIViewRepresentable {
                 appliedInitial = true
                 map.setRegion(map.regionThatFits(region), animated: false)
             }
-            if loaded && (parent.interests != appliedInterests || parent.hiddenBase != appliedHidden || parent.groups != appliedGroups) {
+            if loaded && (parent.enabled != appliedEnabled || parent.groups != appliedGroups
+                          || parent.scope != appliedScope || parent.homeCountry != appliedHome) {
                 // The set of shown places changed (an interest or a category chip): bring the annotation set in line by a
                 // diff. Removing every annotation and adding them again in one pass leaves MapKit's clustering stuck off.
                 rebuild(map)
             }
             if !loaded {
                 loaded = true
-                appliedInterests = parent.interests
-                appliedHidden = parent.hiddenBase
+                appliedEnabled = parent.enabled
                 appliedGroups = parent.groups
+                appliedScope = parent.scope; appliedHome = parent.homeCountry
                 visited = parent.visitedIDs
                 load(map)
             } else if parent.visitedIDs != visited {
@@ -331,29 +372,63 @@ struct PlaceMapView: UIViewRepresentable {
             syncSelection(map)
         }
 
-        // MARK: tiers
+        // MARK: visible rectangle
 
-        /// Main-list ids by popularity (desc), ties by id; tier i shows the first `tierSizes[i]` of them (the last tier shows all).
-        private var ranked: [String] = []
-        private let tierSizes = [350, 1500, 3500, Int.max]
-        /// Visible latitude span boundaries between tiers A|B, B|C, C|D.
-        private let tierSpans: [Double] = [60, 20, 6]
-        private var tier = 3
+        /// Ids of the last `Catalog.mapPlaces` answer (best rated first); the places themselves live in `byID`.
+        private var rectIDs: [String] = []
         /// Ids whose annotation is on the map right now.
         private var present: Set<String> = []
+        private var refreshTask: Task<Void, Never>?
+        private var refreshVersion = 0
 
-        private static func rawTier(span: Double) -> Int { span > 60 ? 0 : span > 20 ? 1 : span > 6 ? 2 : 3 }
-
-        /// Moves one boundary only after crossing it by 10%, so small span changes do not flip tiers.
-        private func steadyTier(span: Double) -> Int {
-            var t = tier
-            while t < 3, span < tierSpans[t] * 0.9 { t += 1 }
-            while t > 0, span > tierSpans[t - 1] * 1.1 { t -= 1 }
-            return t
+        /// Queries the places of the visible rectangle after `delay` (the camera must stay put), off the main thread. A newer request
+        /// replaces this one (version token); the answer then goes through the annotation diff in `syncAnnotations`.
+        private func requestRefresh(_ map: MKMapView, after delay: Duration, attempt: Int = 0) {
+            refreshTask?.cancel()
+            refreshVersion += 1
+            let version = refreshVersion
+            refreshTask = Task { @MainActor [weak self, weak map] in
+                if delay > .zero { try? await Task.sleep(for: delay) }
+                guard !Task.isCancelled, let self, let map, version == self.refreshVersion, attempt < 40 else { return }
+                guard let rect = Self.mapRect(of: map) else {
+                    // Not laid out yet: ask again shortly (a camera event may also come first and replace this request).
+                    self.requestRefresh(map, after: .milliseconds(200), attempt: attempt + 1)
+                    return
+                }
+                let (catalog, scope, home) = (self.parent.catalog, self.parent.scope, self.parent.homeCountry)
+                let (enabled, chips, visited) = (self.parent.enabled, self.parent.groups, self.visited)
+                let limit = Self.rectLimit
+                let stop = StopFlag()
+                let places = await withTaskCancellationHandler {
+                    await Task.detached(priority: .userInitiated) { () -> [Place] in
+                        func query(_ chip: Category?) -> [Place] {
+                            catalog.mapPlaces(in: rect, scope: scope, homeCountry: home, enabled: enabled, selected: chip,
+                                              limit: limit, visitedIDs: visited, isCancelled: { stop.isStopped })
+                        }
+                        guard !chips.isEmpty else { return query(nil) }
+                        var seen = Set<String>()
+                        return Category.allCases.filter { chips.contains($0) }.flatMap { query($0) }.filter { seen.insert($0.id).inserted }
+                    }.value
+                } onCancel: { stop.stop() }
+                guard !Task.isCancelled, version == self.refreshVersion else { return }
+                self.install(places, in: map)
+            }
         }
 
-        private func ids(forTier t: Int) -> Set<String> {
-            Set(ranked.prefix(tierSizes[t])).union(visited)
+        /// Takes the answer: annotations are made only for the places not seen before, the rest is the diff of `syncAnnotations`.
+        private func install(_ places: [Place], in map: MKMapView) {
+            rectIDs = places.map(\.id)
+            for p in places where byID[p.id] == nil { byID[p.id] = makeAnnotation(p, visited: visited.contains(p.id)) }
+            // The annotation table keeps only what can still be shown (the map's own set is `present`).
+            let keep = Set(rectIDs).union(present).union(visited).union(parent.selectedID.map { [$0] } ?? [])
+            for id in byID.keys where !keep.contains(id) { byID[id] = nil }
+            syncAnnotations(map)
+        }
+
+        private func ensureVisitedAnnotations() {
+            for id in visited where byID[id] == nil {
+                if let p = parent.catalog.place(id: id), visitedBelongs(p) { byID[id] = makeAnnotation(p, visited: true) }
+            }
         }
 
         private var appliedInset: CGFloat = .nan
@@ -373,58 +448,39 @@ struct PlaceMapView: UIViewRepresentable {
             }
         }
 
-        /// The shown set changed while the map is live (an interest or a category chip). The annotations are replaced as a whole, in two
-        /// steps in different run loop turns: MapKit's clustering can stay off after a large incremental removal, and re-adding in the
-        /// same pass as the removal was already known to leave it off. The marker glyphs follow the new filter.
+        /// The shown set changed while the map is live (an interest, a category chip, the scope). The annotations are replaced as a whole,
+        /// in two steps in different run loop turns: MapKit's clustering can stay off after a large incremental removal, and re-adding in
+        /// the same pass as the removal was already known to leave it off. The marker glyphs follow the new filter.
         private func rebuild(_ map: MKMapView) {
-            let (enabled, hidden, groups) = (parent.interests, parent.hiddenBase, parent.groups)
-            appliedInterests = enabled; appliedHidden = hidden; appliedGroups = groups
-            var main: [Place] = []
-            for p in parent.catalog.places where !p.retired && !p.umbrella && p.isShown(enabled: enabled, hiddenBase: hidden) {
-                if !groups.isEmpty, groups.isDisjoint(with: p.groups(enabled: enabled, hiddenBase: hidden)) { continue }
-                main.append(p)
-            }
-            main.sort { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
+            appliedEnabled = parent.enabled; appliedGroups = parent.groups
+            appliedScope = parent.scope; appliedHome = parent.homeCountry
             // Step 1: take every place annotation off the map (the selected one stays, it is re-added by the sync).
             syncTask?.cancel(); syncVersion += 1
-            let onMap = map.annotations.filter { $0 is PlaceAnnotation }
+            // The selected annotation stays on the map (removing it would make MapKit report a deselect and clear the selection).
+            let selected = parent.selectedID
+            let onMap = map.annotations.filter { ($0 as? PlaceAnnotation).map { $0.placeID != selected } ?? false }
             if !onMap.isEmpty { map.removeAnnotations(onMap) }
-            present = []
-            // A fresh table: new annotations carry the glyph of the new filter.
-            byID = [:]
-            for p in main { byID[p.id] = makeAnnotation(p, visited: visited.contains(p.id)) }
-            if groups.isEmpty {
-                for id in visited where byID[id] == nil {
-                    if let p = parent.catalog.place(id: id), !p.retired { byID[id] = makeAnnotation(p, visited: true) }
-                }
-            }
-            ranked = main.map(\.id)
-            // Step 2: add the new set on a later turn.
-            syncAnnotations(map, after: .milliseconds(80))
+            let kept = selected.flatMap { id in present.contains(id) ? byID[id] : nil }
+            present = kept.map { [$0.placeID] } ?? []
+            rectIDs = []
+            // A fresh table: new annotations carry the glyph of the new filter (the kept selected one keeps its own).
+            byID = kept.map { [$0.placeID: $0] } ?? [:]
+            ensureVisitedAnnotations()
+            // Step 2: query and add the new set on a later turn.
+            requestRefresh(map, after: .milliseconds(80))
         }
 
         private func load(_ map: MKMapView) {
-            var main: [Place] = []
-            let (enabled, hidden, groups) = (parent.interests, parent.hiddenBase, parent.groups)
-            for p in parent.catalog.places where !p.retired && !p.umbrella && p.isShown(enabled: enabled, hiddenBase: hidden) {
-                if !groups.isEmpty, groups.isDisjoint(with: p.groups(enabled: enabled, hiddenBase: hidden)) { continue }
-                main.append(p)
-            }
-            main.sort { $0.popularity != $1.popularity ? $0.popularity > $1.popularity : $0.id < $1.id }
-            ranked = main.map(\.id)
-            for p in main { byID[p.id] = makeAnnotation(p, visited: visited.contains(p.id)) }
-            // With a category chosen, visited places of other categories stay off the map.
-            for id in visited where byID[id] == nil && parent.groups.isEmpty {
-                if let p = parent.catalog.place(id: id), !p.retired { byID[id] = makeAnnotation(p, visited: true) }
-            }
-            tier = Self.rawTier(span: map.region.span.latitudeDelta)
-            present = ids(forTier: tier).filter { byID[$0] != nil }
-            map.addAnnotations(present.compactMap { byID[$0] })
+            ensureVisitedAnnotations()
+            // The visited places are on the map at once; the rectangle's places follow as soon as the query answers.
+            present = Set(byID.keys)
+            map.addAnnotations(byID.values.map { $0 })
+            requestRefresh(map, after: .zero)
         }
 
         /// Everything that must be on the map right now, from current state only.
         private func desiredIDs() -> Set<String> {
-            var wanted = Set(ranked.prefix(tierSizes[tier])).union(visited)
+            var wanted = Set(rectIDs).union(visited.filter { byID[$0] != nil })
             if let sel = parent.selectedID { wanted.insert(sel) }
             return wanted
         }
@@ -448,9 +504,11 @@ struct PlaceMapView: UIViewRepresentable {
         private var quietTask: Task<Void, Never>?
         private var syncVersion = 0
 
-        /// A camera change started: nothing touches annotations until it ended and 150 ms passed quietly.
+        /// A camera change started: nothing touches annotations until it ended and the camera rested (`debounce`).
         func cameraWillChange() {
+
             quietTask?.cancel(); quietTask = nil
+            refreshTask?.cancel(); refreshVersion += 1
             syncTask?.cancel(); syncVersion += 1
         }
 
@@ -459,17 +517,12 @@ struct PlaceMapView: UIViewRepresentable {
             quietTask = Task { @MainActor [weak self, weak map] in
                 try? await Task.sleep(for: .milliseconds(150))
                 guard !Task.isCancelled, let self, let map else { return }
-                self.retier(map)
+                self.requestRefresh(map, after: Self.debounce - .milliseconds(150))
             }
         }
 
-        /// One serialized path: pick the tier, then bring `present` in line with `desiredIDs()`. A newer request replaces
-        /// the running one (version token); every step re-reads the current state on the main actor.
-        private func retier(_ map: MKMapView) {
-            tier = steadyTier(span: map.region.span.latitudeDelta)
-            syncAnnotations(map)  // also finishes additions a cancelled run left behind
-        }
-
+        /// One serialized path: bring `present` in line with `desiredIDs()`. A newer request replaces the running one (version token);
+        /// every step re-reads the current state on the main actor.
         private func syncAnnotations(_ map: MKMapView, after delay: Duration? = nil) {
             syncTask?.cancel()
             syncVersion += 1
@@ -506,7 +559,7 @@ struct PlaceMapView: UIViewRepresentable {
             visited = new
             for id in changed {
                 let on = new.contains(id)
-                if byID[id] == nil, on, parent.groups.isEmpty, let p = parent.catalog.place(id: id), !p.retired { byID[id] = makeAnnotation(p, visited: true) }
+                if byID[id] == nil, on, let p = parent.catalog.place(id: id), visitedBelongs(p) { byID[id] = makeAnnotation(p, visited: true) }
                 guard let a = byID[id] else { continue }
                 a.isVisited = on
                 if !present.contains(id) {

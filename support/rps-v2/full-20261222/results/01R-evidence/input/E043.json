@@ -1,0 +1,537 @@
+{
+  "packet": "E043",
+  "places": [
+    {
+      "id": "wd:Q24879",
+      "name": "Bremen",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Bremen",
+      "films": [],
+      "coordinates": [
+        53.0758,
+        8.8072
+      ],
+      "facts": {
+        "shortDescription": "city in the Bremen federated state, Germany",
+        "areaSquareKm": 317.9,
+        "elevationMeters": 8.5
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Бремен имеет ганзейскую историю с 1260 года, с ним связаны ратуша и статуя Роланда на рыночной площади."
+      }
+    },
+    {
+      "id": "wd:Q7425735",
+      "name": "Sasquatch Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "region": "British Columbia",
+      "films": [],
+      "coordinates": [
+        49.35,
+        -121.7
+      ],
+      "facts": {
+        "shortDescription": "provincial park in British Columbia",
+        "inceptionYear": 1968
+      },
+      "paths": [
+        "/rps_country/CA",
+        "/rps_country_interest/CA/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_country/CA": "В парке есть группа небольших озёр, а рекреационный профиль включает плавание и греблю на каноэ и каяках.",
+        "/rps_country_interest/CA/stateAndRegionalParks": "Ландшафт парка сочетает небольшие озёра, вторичные и берёзовые леса, горные гряды.",
+        "/rps_interest/stateAndRegionalParks": "На территории парка расположена группа небольших озёр среди ландшафта с лесами и горными грядами."
+      }
+    },
+    {
+      "id": "wd:Q3351830",
+      "name": "Wadden Sea National Park",
+      "countries": [
+        {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "Southern Denmark",
+      "films": [],
+      "coordinates": [
+        55.25,
+        8.4833
+      ],
+      "facts": {
+        "shortDescription": "national park in Denmark",
+        "inceptionYear": 2008,
+        "areaSquareKm": 1.466
+      },
+      "paths": [
+        "/rps_country/DK"
+      ],
+      "additional_facts": {
+        "/rps_country/DK": "В датском парке охраняются приливно-отливные отмели, приливные протоки, приморские луга и песчаные дюны."
+      }
+    },
+    {
+      "id": "wd:Q388224",
+      "name": "Shamakhi",
+      "countries": [
+        {
+          "code": "AZ",
+          "name": "Azerbaijan"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Shamakhi District",
+      "films": [],
+      "coordinates": [
+        40.6339,
+        48.6392
+      ],
+      "facts": {
+        "shortDescription": "city in Azerbaijan",
+        "areaSquareKm": 6.0,
+        "elevationMeters": 709.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Городская мечеть Джума, построенная в VIII веке, пережила восемь землетрясений."
+      }
+    },
+    {
+      "id": "wd:Q1902867",
+      "name": "Sainte Marie de La Tourette",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "region": "Auvergne-Rhône-Alpes",
+      "regions": [
+        "Auvergne-Rhône-Alpes",
+        "departmental district of the Rhône"
+      ],
+      "films": [],
+      "coordinates": [
+        45.8194,
+        4.6225
+      ],
+      "facts": {
+        "shortDescription": "convent located in Rhône, in France",
+        "inceptionYear": 1960,
+        "areaSquareKm": 0.1792
+      },
+      "paths": [
+        "/rps_country/FR"
+      ],
+      "additional_facts": {
+        "/rps_country/FR": "Монастырь построен из бетона в стиле брутализма и входит в состав объекта архитектурного наследия Ле Корбюзье."
+      }
+    },
+    {
+      "id": "wd:Q4694847",
+      "name": "Ah-shi-sle-pah Wilderness",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "region": "New Mexico",
+      "films": [],
+      "coordinates": [
+        36.1667,
+        -107.917
+      ],
+      "facts": {
+        "shortDescription": "protected wilderness area in New Mexico, United States",
+        "inceptionYear": 2019,
+        "areaSquareKm": 29.3,
+        "managedBy": "United States Bureau of Land Management"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps": "На территории встречаются песчаниковые останцы, несколько из которых обрушились во время штормов осенью 2026 года.",
+        "/rps_country/US": "Разноцветные бедленды территории содержат окаменевшую древесину и остатки скелетов динозавров."
+      }
+    },
+    {
+      "id": "wd:Q15926",
+      "name": "Trebnje",
+      "countries": [
+        {
+          "code": "SI",
+          "name": "Slovenia"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Trebnje Municipality",
+      "films": [],
+      "coordinates": [
+        45.9104,
+        15.0086
+      ],
+      "facts": {
+        "shortDescription": "city in Slovenia",
+        "areaSquareKm": 163.3,
+        "elevationMeters": 280.5
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/SI"
+      ],
+      "additional_facts": {
+        "/rps": "Историческое ядро Требне с приходской церковью занимает небольшое возвышение на левобережье Теменицы.",
+        "/rps_country/SI": "Вход в приходскую церковь украшен каменным рельефом римской эпохи с изображением трёх бюстов."
+      }
+    },
+    {
+      "id": "wd:Q10127",
+      "name": "Tangerang",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Banten",
+      "films": [],
+      "coordinates": [
+        -6.1703,
+        106.6403
+      ],
+      "facts": {
+        "shortDescription": "city in Banten Province, Indonesia",
+        "inceptionYear": 1993,
+        "areaSquareKm": 164.5,
+        "elevationMeters": 18.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/ID"
+      ],
+      "additional_facts": {
+        "/rps": "В Тангеранге живёт община китайцев-перанакан Бентенг, исторически связанная с городом на протяжении нескольких столетий.",
+        "/rps_country/ID": "В мечети Кали-Пасир присутствуют элементы китайской архитектуры."
+      }
+    },
+    {
+      "id": "wd:Q5038784",
+      "name": "Cardrona Alpine Resort",
+      "countries": [
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "region": "Otago Region",
+      "films": [],
+      "coordinates": [
+        -44.8739,
+        168.95
+      ],
+      "facts": {
+        "shortDescription": "ski resort in New Zealand"
+      },
+      "paths": [
+        "/rps_country_interest/NZ/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/NZ/landmarks": "Горнолыжный рельеф курорта включает две хафпайп-трассы и четыре сноупарка.",
+        "/rps_interest/landmarks": "При строительстве курорта базовую зону разместили в средней части горнолыжной территории на высоте 1670 метров."
+      }
+    },
+    {
+      "id": "wd:Q3675",
+      "name": "Kashi Vishwanath Temple",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "region": "Uttar Pradesh",
+      "films": [],
+      "coordinates": [
+        25.3108,
+        83.0106
+      ],
+      "facts": {
+        "shortDescription": "Hindu temple in Varanasi, Uttar Pradesh, India",
+        "architecturalStyle": "Hindu temple"
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_interest/landmarks": "Одной из частей храма указан объект «Бык Нанди»."
+      }
+    },
+    {
+      "id": "wd:Q7493888",
+      "name": "Shelly Beach",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "region": "New South Wales",
+      "films": [],
+      "coordinates": [
+        -33.8005,
+        151.298
+      ],
+      "facts": {
+        "shortDescription": "beach in Manly, New South Wales, Australia",
+        "elevationMeters": 12.0
+      },
+      "paths": [
+        "/rps_country_interest/AU/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/AU/landmarks": "Пляж обращён на запад, хотя расположен на восточном побережье Австралии."
+      }
+    },
+    {
+      "id": "wd:Q7261208",
+      "name": "Purgatory Chasm State Reservation",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Massachusetts",
+      "films": [],
+      "coordinates": [
+        42.1283,
+        -71.7144
+      ],
+      "facts": {
+        "shortDescription": "park in Sutton, Massachusetts"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_interest/stateAndRegionalParks": "В гранитном массиве парка находится ущелье глубиной около 21 метра с отвесными скалами и пещерами."
+      }
+    },
+    {
+      "id": "wd:Q1132918",
+      "name": "National Museum of Art, Architecture and Design",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "region": "Oslo Municipality",
+      "films": [],
+      "coordinates": [
+        59.9117,
+        10.7292
+      ],
+      "facts": {
+        "shortDescription": "National Museum in Oslo",
+        "inceptionYear": 2003,
+        "openedYear": 2003
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Музей включает Национальную галерею Норвегии, Национальный музей архитектуры и Норвежский музей современного искусства."
+      }
+    },
+    {
+      "id": "wd:Q49220",
+      "name": "Fremont",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "California",
+      "films": [],
+      "coordinates": [
+        37.5486,
+        -121.9883
+      ],
+      "facts": {
+        "shortDescription": "city in Alameda County, California, United States",
+        "inceptionYear": 1956,
+        "areaSquareKm": 226.9,
+        "elevationMeters": 17.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps": "Во Фримонте сохранилась одна сторона первоначального четырёхугольного комплекса миссии Сан-Хосе.",
+        "/rps_country/US": "Часть первоначального архитектурного комплекса испанской миссии Сан-Хосе сохранилась во Фримонте."
+      }
+    },
+    {
+      "id": "wd:Q4856487",
+      "name": "Banks Lake National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "region": "Georgia",
+      "films": [],
+      "coordinates": [
+        31.0197,
+        -83.1275
+      ],
+      "facts": {
+        "shortDescription": "wildlife refuge in Georgia, USA",
+        "inceptionYear": 1985,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps": "Озеро Бэнкс связано с природным геологическим образованием древнего происхождения.",
+        "/rps_country/US": "Заказник создан для сохранения природного образования древнего геологического происхождения, описанного как покозин или впадина."
+      }
+    },
+    {
+      "id": "wd:Q168618",
+      "name": "Molle Islands National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "Queensland",
+      "films": [],
+      "coordinates": [
+        -20.3767,
+        148.8575
+      ],
+      "facts": {
+        "shortDescription": "national park in Australia",
+        "inceptionYear": 1937,
+        "areaSquareKm": 17.7,
+        "elevationMeters": 173.0,
+        "managedBy": "Queensland Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country/AU"
+      ],
+      "additional_facts": {
+        "/rps_country/AU": "На островах парка представлены эвкалиптовые редколесья, травянистые пространства, овраги с тропическим лесом и пляжи с белым песком."
+      }
+    }
+  ]
+}

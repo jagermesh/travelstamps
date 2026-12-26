@@ -21,7 +21,7 @@ struct SuggestionsOrderByRatingTests {
 
     private func ids(_ c: Catalog, scope: Scope = .global, home: String = "US", kind: PlaceKind? = nil, limit: Int = 100,
                      excluding: Set<String> = []) -> [String] {
-        c.popular(in: scope, homeCountry: home, kind: kind, limit: limit, excluding: excluding).map(\.id)
+        c.popular(in: scope, homeCountry: home, kind: kind, limit: limit, excluding: excluding, enabled: Enabled.of()).map(\.id)
     }
 
     // MARK: Order
@@ -128,7 +128,7 @@ struct SuggestionsOrderByRatingTests {
     /// Fame is the rating: the head of the real suggestions list holds the best worldwide scores of the whole list.
     @Test func theTopTenOfTheRealSuggestionsAreAmongTheTwentyFiveBestRated() throws {
         let c = try BundledRpsCatalog.load()
-        let ranked = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 1_500, excluding: [])
+        let ranked = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 1_500, excluding: [], enabled: Enabled.of())
         try #require(ranked.count == 1_500)
         let scores = ranked.map { $0.rps?.global ?? -1 }.sorted(by: >)
         let cut = scores[24]
@@ -138,7 +138,7 @@ struct SuggestionsOrderByRatingTests {
 
     @Test func theRealSuggestionsListNeverRisesInWorldwideScore() throws {
         let c = try BundledRpsCatalog.load()
-        let ranked = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 1_500, excluding: [])
+        let ranked = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 1_500, excluding: [], enabled: Enabled.of())
         let scores = ranked.map { $0.rps?.global ?? -1 }
         let rises = zip(ranked, ranked.dropFirst()).filter { ($0.rps?.global ?? -1) < ($1.rps?.global ?? -1) }.map { "\($0.name) < \($1.name)" }
         #expect(rises.isEmpty, "score order violated \(rises.count) times, e.g. \(rises.prefix(3))")

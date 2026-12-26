@@ -8,7 +8,7 @@ import Testing
 /// every earlier call site); `locked` means an unvisited collection item. Only a non-completion `.collection` award changes: `collectionBaseLocked`.
 /// A style whose inventory lacks `collectionBaseLocked` falls back to `collectionBase`, then to classic (nil).
 /// Core API these tests assume (internal, Roampass/Core):
-/// - `extension Award { var level: Int; var interestParts: (interest: Interest, count: Int?)? }` MOVED from Roampass/UI/AwardsView.swift into Core
+/// - `extension Award { var level: Int; var interestParts: (interest: Category, count: Int?)? }` MOVED from Roampass/UI/AwardsView.swift into Core
 ///   (same behaviour; the UI keeps using them). The UI's private `suffix` may stay private.
 /// - `enum BadgeRim: Equatable, Sendable { case single, double, strongDouble, accentedDouble, goldSeal }` (the styles.json rim names).
 /// - `enum BadgeArt` with
@@ -36,7 +36,7 @@ import Testing
         out += ["nationalParks", "stateAndRegionalParks", "natureReserves", "worldHeritage", "historicSites", "landmarks"].map { award("firsts.\($0)", .firsts) }
         out.append(award("curiosity.all", .curiosity, target: 21, completion: true))
         out.append(award("curiosity.next", .curiosity, target: 21, completion: true))
-        for i in Interest.awardInterests {
+        for i in CategorySets.award18 {
             out += Awards.interestThresholds.map { award("interest.\(i.rawValue).\($0)", .interest, target: $0) }
             out.append(award("interest.\(i.rawValue).all", .interest, target: 40, completion: true))
         }
@@ -146,7 +146,7 @@ import Testing
 
     @Test func theRealCatalogCoversAllInterestsAndFirstsAndCollections() {
         let all = Self.realAwards()
-        #expect(all.filter { $0.series == .interest }.count == Interest.awardInterests.count * (Awards.interestThresholds.count + 1))
+        #expect(all.filter { $0.series == .interest }.count == CategorySets.award18.count * (Awards.interestThresholds.count + 1))
         #expect(all.filter { $0.series == .collection }.count > 100)
         #expect(Set(all.map(\.id)).count == all.count, "award ids are unique")
     }

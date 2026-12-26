@@ -38,15 +38,12 @@ final class AppSettings {
     /// The look of the badges (Enamel by default). Same pattern as the Home country: iCloud key-value storage with a local
     /// fallback; a plain string, not part of the SwiftData / CloudKit schema. An unknown stored value means the default.
     private(set) var badgeStyle: BadgeStyle = .default
-    /// Groups the user wants in lists, rings and awards (any of the 22 groups; first launch: national parks, landmarks and iconic cities only).
+    /// Categories the user wants in lists, rings and awards (any of the 24; first launch: national parks, landmarks and iconic cities only).
     /// Kept like the home country in iCloud key-value storage with a local fallback, as a comma-separated
     /// string (an empty string means all off): not part of the SwiftData / CloudKit schema.
-    private(set) var enabledGroups: Set<PlaceGroup> = AppSettings.defaultGroups
-    static let defaultGroups: Set<PlaceGroup> = [.nationalParks, .landmarks, .cities]
-    /// The enabled interest groups, as the Core queries take them.
-    var interests: Set<Interest> { Set(enabledGroups.compactMap(\.interest)) }
-    /// The base groups switched off, as the Core queries take them.
-    var hiddenBase: Set<PlaceGroup> { Set(PlaceGroup.baseGroups).subtracting(enabledGroups) }
+    /// The stored key keeps its old name ("enabledGroups"); the format is unchanged (`CategorySelection`).
+    private(set) var enabledCategories: Set<Category> = AppSettings.defaultCategories
+    static let defaultCategories: Set<Category> = CategorySelection.defaultSet
     /// The shared place scope of Journey, Explore, Awards and the map. Device-local (UserDefaults); a stored legacy
     /// "scope" value (home / global) is migrated on first read.
     private(set) var scopeChoice: ScopeChoice = .home
@@ -63,7 +60,7 @@ final class AppSettings {
 
     init() {
         storedHome = KeyValueMirror.string(forKey: Self.homeKey) ?? UserDefaults.standard.string(forKey: Self.homeKey)
-        if let raw = KeyValueMirror.string(forKey: Self.groupsKey) ?? UserDefaults.standard.string(forKey: Self.groupsKey) { enabledGroups = Self.parse(raw) }
+        if let raw = KeyValueMirror.string(forKey: Self.groupsKey) ?? UserDefaults.standard.string(forKey: Self.groupsKey) { enabledCategories = Self.parse(raw) }
         badgeStyle = BadgeStyle(stored: KeyValueMirror.string(forKey: BadgeStyle.storageKey) ?? UserDefaults.standard.string(forKey: BadgeStyle.storageKey))
         let defaults = UserDefaults.standard
         scopeChoice = ScopeChoice(stored: defaults.string(forKey: Self.scopeChoiceKey) ?? defaults.string(forKey: "scope"))
@@ -80,10 +77,10 @@ final class AppSettings {
                     self.storedHome = value
                 }
                 if let value = KeyValueMirror.string(forKey: Self.groupsKey) {
-                    let groups = Self.parse(value)
-                    if groups != self.enabledGroups {
+                    let categories = Self.parse(value)
+                    if categories != self.enabledCategories {
                         self.externalChangeLog?("groups")
-                        self.enabledGroups = groups
+                        self.enabledCategories = categories
                     }
                 }
                 if let value = KeyValueMirror.string(forKey: BadgeStyle.storageKey) {
@@ -94,10 +91,7 @@ final class AppSettings {
         }
     }
 
-    private static func parse(_ raw: String) -> Set<PlaceGroup> {
-        // The retired "worldHeritage" base group became the `unesco` interest: an old stored value keeps it switched on.
-        Set(raw.split(separator: ",").compactMap { PlaceGroup(rawValue: $0 == "worldHeritage" ? "unesco" : String($0)) })
-    }
+    private static func parse(_ raw: String) -> Set<Category> { CategorySelection.parse(raw) }
 
     /// Picks the badge look; it applies at once everywhere. Nothing else is touched (award ids, visits and iCloud data stay).
     func setBadgeStyle(_ style: BadgeStyle) {
@@ -106,18 +100,18 @@ final class AppSettings {
         KeyValueMirror.set(style.rawValue, forKey: BadgeStyle.storageKey)
     }
 
-    /// Switches one group on or off. Visits are never touched; only what the lists and awards show changes.
-    func setGroup(_ group: PlaceGroup, enabled: Bool) {
-        if enabled { enabledGroups.insert(group) } else { enabledGroups.remove(group) }
-        let raw = PlaceGroup.allCases.filter { enabledGroups.contains($0) }.map(\.rawValue).joined(separator: ",")
+    /// Switches one category on or off. Visits are never touched; only what the lists and awards show changes.
+    func setCategory(_ category: Category, enabled: Bool) {
+        if enabled { enabledCategories.insert(category) } else { enabledCategories.remove(category) }
+        let raw = CategorySelection.serialize(enabledCategories)
         UserDefaults.standard.set(raw, forKey: Self.groupsKey)
         KeyValueMirror.set(raw, forKey: Self.groupsKey)
     }
 
-    /// Sets every group at once (Select all, Reset to defaults). Visits are never touched.
-    func setGroups(_ groups: Set<PlaceGroup>) {
-        enabledGroups = groups
-        let raw = PlaceGroup.allCases.filter { groups.contains($0) }.map(\.rawValue).joined(separator: ",")
+    /// Sets every category at once (Select all, Reset to defaults). Visits are never touched.
+    func setCategories(_ categories: Set<Category>) {
+        enabledCategories = categories
+        let raw = CategorySelection.serialize(categories)
         UserDefaults.standard.set(raw, forKey: Self.groupsKey)
         KeyValueMirror.set(raw, forKey: Self.groupsKey)
     }

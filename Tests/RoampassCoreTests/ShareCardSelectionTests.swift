@@ -27,11 +27,11 @@ import Foundation
 ///  - `struct ShareCaptionCounts: Equatable { places, countries, badges, interests, regionVisited, regionTotal: Int }` (all default 0).
 ///  - `enum ShareCaption { static func text(kind: ShareCardKind, counts: ShareCaptionCounts, appStoreURL: URL?) -> String }`:
 ///      countries: "My travels so far: 10 places in 5 countries. Roampass: Travel Passport"
-///      interests: "My travels so far: 10 places across 4 interests. Roampass: Travel Passport"
+///      interests: "My travels so far: 10 places across 4 categories. Roampass: Travel Passport"
 ///      medals:    "My travels so far: 12 badges earned. Roampass: Travel Passport"
 ///      regions:   "My travels so far: 12 of 50 US states. Roampass: Travel Passport" (Canada: "provinces and territories",
 ///                 Australia: "states and territories"; regionVisited of regionTotal)
-///      singular for 1 ("1 place in 1 country", "1 badge earned", "across 1 interest"); negative counts read as 0.
+///      singular for 1 ("1 place in 1 country", "1 badge earned", "across 1 category"); negative counts read as 0.
 ///      With a URL the text is followed by "\n" and the absolute string; nil adds nothing. English only, always under 200 characters
 ///      for URLs up to 100 characters, and only counts as variable parts (no names, e-mail, dates, coordinates).
 struct ShareCardSelectionTests {
@@ -226,7 +226,7 @@ struct ShareCardSelectionTests {
     }
 
     @Test func eachKindHasItsOwnSentence() {
-        #expect(ShareCaption.text(kind: .interests, counts: Self.en, appStoreURL: nil) == "My travels so far: 10 places across 4 interests. Roampass: Travel Passport")
+        #expect(ShareCaption.text(kind: .interests, counts: Self.en, appStoreURL: nil) == "My travels so far: 10 places across 4 categories. Roampass: Travel Passport")
         #expect(ShareCaption.text(kind: .medals, counts: Self.en, appStoreURL: nil) == "My travels so far: 12 badges earned. Roampass: Travel Passport")
         #expect(ShareCaption.text(kind: .regions(.usStates), counts: Self.en, appStoreURL: nil) == "My travels so far: 12 of 50 US states. Roampass: Travel Passport")
         let ca = ShareCaptionCounts(regionVisited: 3, regionTotal: 13), au = ShareCaptionCounts(regionVisited: 2, regionTotal: 8)
@@ -238,7 +238,7 @@ struct ShareCardSelectionTests {
         let one = ShareCaptionCounts(places: 1, countries: 1, badges: 1, interests: 1, regionVisited: 1, regionTotal: 50)
         #expect(ShareCaption.text(kind: .countries, counts: one, appStoreURL: nil) == "My travels so far: 1 place in 1 country. Roampass: Travel Passport")
         #expect(ShareCaption.text(kind: .medals, counts: one, appStoreURL: nil) == "My travels so far: 1 badge earned. Roampass: Travel Passport")
-        #expect(ShareCaption.text(kind: .interests, counts: one, appStoreURL: nil) == "My travels so far: 1 place across 1 interest. Roampass: Travel Passport")
+        #expect(ShareCaption.text(kind: .interests, counts: one, appStoreURL: nil) == "My travels so far: 1 place across 1 category. Roampass: Travel Passport")
         #expect(ShareCaption.text(kind: .regions(.usStates), counts: one, appStoreURL: nil) == "My travels so far: 1 of 50 US states. Roampass: Travel Passport")
     }
 
@@ -275,8 +275,8 @@ struct ShareCardSelectionTests {
     @Test func theCaptionCarriesNothingButCountsAndFixedWords() throws {
         let url = try #require(URL(string: "https://apps.apple.com/app/id1234567890"))
         let counts = ShareCaptionCounts(places: 314, countries: 27, badges: 41, interests: 6, regionVisited: 12, regionTotal: 50)
-        let allowedWords: Set<String> = ["My", "travels", "so", "far:", "places", "place", "in", "across", "countries", "country", "interests",
-                                         "interest", "badges", "badge", "earned", "of", "US", "states", "Canadian", "provinces", "and",
+        let allowedWords: Set<String> = ["My", "travels", "so", "far:", "places", "place", "in", "across", "countries", "country", "categories",
+                                         "category", "badges", "badge", "earned", "of", "US", "states", "Canadian", "provinces", "and",
                                          "territories", "Australian", "European", "Roampass:", "Travel", "Passport"]
         for kind in Self.allKinds {
             let text = ShareCaption.text(kind: kind, counts: counts, appStoreURL: url)

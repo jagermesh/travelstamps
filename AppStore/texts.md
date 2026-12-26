@@ -43,7 +43,7 @@ Search a catalog of over 20,000 places in more than 200 countries and territorie
 
 Explore and search.
 
-Search places, states, and countries, browse by category, or open the popular places. Explore also opens a map: places you have visited stand out, and tapping one shows its card. In Settings, under Interests, choose what you care about: national parks, state and regional parks, nature reserves, historic sites and landmarks, plus lighthouses, castles, mountains, dive sites, caves, capitals, iconic cities, beaches, ski resorts, sacred places, airports, entertainment parks, zoos and gardens, museums, lakes, waterfalls, film locations, UNESCO World Heritage and Cities.
+Search places, states, and countries, or browse by category. The Places list is ordered by rating. Explore also opens a map: places you have visited stand out, and tapping one shows its card. In Settings, under Categories, choose which categories appear in your lists and on the map: national parks, state and regional parks, nature reserves, historic sites and landmarks, plus lighthouses, castles, mountains, dive sites, caves, capitals, iconic cities, beaches, ski resorts, sacred places, airports, entertainment parks, zoos and gardens, museums, lakes, waterfalls, film locations, UNESCO World Heritage and Cities.
 
 See your journey.
 

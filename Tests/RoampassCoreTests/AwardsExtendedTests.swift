@@ -5,10 +5,10 @@ import Foundation
 // Assumed Core API (Roampass/Core/Awards.swift):
 //   AwardSeries.allCases == [.places, .checkIns, .countries, .continents, .firsts, .curiosity, .interest, .collection, .supporter]
 //   (raw values "checkIns" and "curiosity"). Awards.compute returns the series in that order: the series that always exist
-//   (places, checkIns, countries, continents, firsts, curiosity, one .interest series per Interest) and, only with a tip, .supporter.
+//   (places, checkIns, countries, continents, firsts, curiosity, one .interest series per Category) and, only with a tip, .supporter.
 //   Award gets `var isCompletion: Bool = false` (last memberwise parameter, defaulted).
 //   DatedVisit gets `checkedInAt: Date?` (earliest check-in of the place over duplicate visits); compute(dated:...) therefore
-//   also needs the catalog for the completion totals: compute(dated:catalog:interests:hiddenBase:tips:). Tests only use
+//   also needs the catalog for the completion totals: compute(dated:catalog:tips:). Tests only use
 //   compute(visits:catalog:homeCountry:...).
 //   Ids: "checkins.N", "countries.all", "continents.all", "curiosity.all" (locked: "curiosity.next"), "interest.<raw>.all".
 struct AwardsExtendedTests {
@@ -34,7 +34,7 @@ struct AwardsExtendedTests {
 
     static func series(_ r: [AwardSeriesResult], _ s: AwardSeries) throws -> AwardSeriesResult { try A.series(r, s) }
 
-    static func interest(_ r: [AwardSeriesResult], _ i: Interest) throws -> AwardSeriesResult {
+    static func interest(_ r: [AwardSeriesResult], _ i: Category) throws -> AwardSeriesResult {
         try #require(r.first { $0.series == .interest && $0.interest == i }, "no series for \(i)")
     }
 
@@ -66,8 +66,8 @@ struct AwardsExtendedTests {
         let c = try Self.places(3)
         let r = Self.compute([], c)
         #expect(r.map(\.series) == [.places, .checkIns, .countries, .continents, .firsts, .curiosity]
-                + Array(repeating: AwardSeries.interest, count: Interest.awardInterests.count))
-        #expect(r.compactMap(\.interest) == Interest.awardInterests, "regionalCities is a browsing layer: no award series")
+                + Array(repeating: AwardSeries.interest, count: CategorySets.award18.count))
+        #expect(r.compactMap(\.interest) == CategorySets.award18, "regionalCities is a browsing layer: no award series")
         let tipped = Awards.compute(visits: [], catalog: c, homeCountry: "ZZ", tips: [TipRecord(id: "t", date: A.date(1), tierID: "x")])
         #expect(tipped.last?.series == .supporter && tipped.count == r.count + 1)
         #expect(A.snapshot(Array(tipped.dropLast())) == A.snapshot(r), "supporter series is unchanged and does not touch the others")
@@ -256,7 +256,7 @@ struct AwardsExtendedTests {
                      I.place("g_pro", ["US"], "protected", "x"),
                      I.place("g_his", ["US"], "landmark", "castle"), I.place("g_lm", ["US"], "landmark", "tower")]
         var ids = ["g_nat", "g_reg", "g_pro", "g_his", "g_lm"]
-        for i in Interest.awardInterests {
+        for i in CategorySets.award18 {
             specs.append(I.place("i_\(i.rawValue)", ["US"], "landmark", "x", feat: false, interests: [i.rawValue]))
             ids.append("i_\(i.rawValue)")
         }
@@ -266,9 +266,9 @@ struct AwardsExtendedTests {
     @Test func curiosityNeedsAVisitInEachOfTheTwentyOneGroups() throws {
         // Curiosity asks for the 5 base groups + the 17 award interests (incl. museums, lakes and unesco); the browsing-only `regionalCities`
         // group is not counted.
-        #expect(PlaceGroup.curiosityGroups.count == 23 && PlaceGroup.allCases.count == 24)
-        #expect(PlaceGroup.curiosityGroups == PlaceGroup.baseGroups + Interest.awardInterests.compactMap { PlaceGroup(rawValue: $0.rawValue) })
-        #expect(!PlaceGroup.curiosityGroups.contains(.regionalCities))
+        #expect(Category.awarded.count == 23 && Category.allCases.count == 24)
+        #expect(Category.awarded == Category.kindDerived + CategorySets.award18.compactMap { Category(rawValue: $0.rawValue) })
+        #expect(!Category.awarded.contains(.regionalCities))
         let (c, ids) = try curiosityCatalog()
         #expect(ids.count == 23)
         let partial = (0..<18).map { Self.visit(ids[$0], day: Double($0 + 1)) }       // 5 base places + 13 interest places = 18 groups
@@ -300,7 +300,7 @@ struct AwardsExtendedTests {
     @Test func aPlaceCountsForEveryGroupItBelongsTo() throws {
         // One place carrying every interest (including the browsing-only regionalCities, which does not count for Curiosity)
         // covers 18 interest groups plus its base group; the other four base groups remain.
-        let all = Interest.allCases.map(\.rawValue)
+        let all = CategorySets.stored.map(\.rawValue)
         let c = try I.catalog([I.place("multi", ["US"], "national", "x", interests: all)])
         let s = try Self.series(Self.compute([Self.visit("multi", day: 1)], c), .curiosity)
         #expect(s.next?.progress == Award.Progress(current: 19, target: 23))
@@ -320,7 +320,7 @@ struct AwardsExtendedTests {
 
     // MARK: Interests
 
-    private func interestCatalog(_ i: Interest, tagged n: Int, extra: [String] = []) throws -> Catalog {
+    private func interestCatalog(_ i: Category, tagged n: Int, extra: [String] = []) throws -> Catalog {
         try I.catalog((1...max(n, 1)).prefix(n).map { I.place(String(format: "t%03d", $0), ["US"], "landmark", "x", feat: true,
                                                               interests: [i.rawValue]) } + extra + [I.place("n1")])
     }
@@ -375,7 +375,7 @@ struct AwardsExtendedTests {
     @Test func aTagWithoutPlacesGivesNoMedalAndNoCrash() throws {
         let c = try I.catalog([I.place("n1")])
         for v in [[], [Self.visit("n1", day: 1)]] {
-            for i in Interest.awardInterests {
+            for i in CategorySets.award18 {
                 let s = try Self.interest(Self.compute(v, c), i)
                 #expect(s.earned.isEmpty && s.next == nil, "\(i)")
             }
@@ -461,9 +461,9 @@ struct AwardsExtendedTests {
         let c = try Self.countryCatalog(12)
         let v = Self.countryVisits(12)
         let reference = A.snapshot(Self.compute(v, c))
-        for interests in [Set<Interest>(), [.castles], Set(Interest.allCases)] {
-            for hidden in [Set<PlaceGroup>(), Set(PlaceGroup.baseGroups)] {
-                #expect(A.snapshot(Awards.compute(visits: v, catalog: c, homeCountry: "ZZ", interests: interests, hiddenBase: hidden)) == reference)
+        for interests in [Set<Category>(), [.castles], Set(CategorySets.stored)] {
+            for hidden in [Set<Category>(), Set(Category.kindDerived)] {
+                #expect(A.snapshot(Awards.compute(visits: v, catalog: c, homeCountry: "ZZ")) == reference)
             }
         }
     }
@@ -495,7 +495,7 @@ struct AwardsExtendedTests {
     private static func big(_ n: Int) throws -> (Catalog, [Visit]) {
         let specs = (0..<n).map { i in
             I.place(String(format: "L%05d", i), [Self.code(i % 200)], "landmark", "x", feat: i % 2 == 0,
-                    interests: i % 3 == 0 ? [Interest.allCases[i % Interest.allCases.count].rawValue] : nil)
+                    interests: i % 3 == 0 ? [CategorySets.stored[i % CategorySets.stored.count].rawValue] : nil)
         }
         let v = (0..<n).map { Self.visit(String(format: "L%05d", $0), day: Double($0 % 900), checkedIn: $0 % 4 == 0 ? Double($0) : nil) }
         return (try I.catalog(specs), v)

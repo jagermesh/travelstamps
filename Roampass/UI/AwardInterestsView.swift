@@ -4,7 +4,7 @@ import SwiftUI
 /// "interest.<name>.all" is earned, the small gold seal. Expanded: the earned medals and the locked next one, in ladder order.
 struct InterestSection: View {
     let series: AwardSeriesResult
-    let interest: Interest
+    let interest: Category
     let visited: Int
     let total: Int
     let columns: [GridItem]
@@ -12,7 +12,7 @@ struct InterestSection: View {
     let setExpanded: (Bool) -> Void
 
     var body: some View {
-        let group = interest.group
+        let group = interest
         let tint = Theme.color(for: group)
         let progress = total == 0 ? 0 : min(1, Double(visited) / Double(total))
         let done = series.earned.contains { $0.isCompletion }

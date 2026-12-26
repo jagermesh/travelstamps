@@ -44,8 +44,9 @@ HISTORIC_SUBTYPES = {"historic_town", "archaeological_site", "historical_park", 
 SCOPE_NAMES = {0: "global", 1: "country", 2: "group", 3: "country+group"}
 
 
-def base_group(kind, subtype):
-    """Mirror of Place.baseGroup / hasBaseGroup in Place.swift; None when the place has no base group."""
+def base_group(kind, subtype, no_landmarks=False):
+    """Mirror of Place.kindCategory in Place.swift; None when the place has no base group. `no_landmarks` is the catalog key
+    `noLandmarks` (Scripts/landmarks_exclusions.json): it removes the computed category only when that is landmarks."""
     if kind == "landmark" and subtype in ("city", "capital", "airport"):
         return None
     if kind == "national":
@@ -54,7 +55,9 @@ def base_group(kind, subtype):
         return "stateAndRegionalParks"
     if kind == "protected":
         return "natureReserves"
-    return "historicSites" if subtype in HISTORIC_SUBTYPES else "landmarks"
+    if subtype in HISTORIC_SUBTYPES:
+        return "historicSites"
+    return None if no_landmarks else "landmarks"
 
 
 def file_version(path):
@@ -122,9 +125,9 @@ class Findings:
 def load_db_facts(conn):
     """Everything validation needs from the database."""
     places = {}
-    for pid, kind, subtype, retired in conn.execute("SELECT id, kind, subtype, retired FROM places"):
+    for pid, kind, subtype, retired, extra in conn.execute("SELECT id, kind, subtype, retired, extra FROM places"):
         places[pid] = {"kind": kind, "subtype": subtype, "retired": bool(retired), "countries": set(), "groups": set()}
-        bg = base_group(kind, subtype)
+        bg = base_group(kind, subtype, bool(extra) and json.loads(extra).get("noLandmarks", False))
         if bg:
             places[pid]["groups"].add(bg)
     for pid, c in conn.execute("SELECT place_id, country FROM place_country"):

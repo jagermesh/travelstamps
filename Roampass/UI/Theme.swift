@@ -143,7 +143,7 @@ enum Theme {
     private static let fillNature = Color(light: 0x3E86A6, dark: 0x8EC3DB)
     private static let fillRegional = Color(light: 0x6E6296, dark: 0xB8AED8)
     private static let fillLandmark = Color(light: 0x8C7B65, dark: 0xD2C3A8)
-    // Interest groups (UI only): blue, violet, cyan and slate families; no green, amber or red.
+    // Stored categories (UI only): blue, violet, cyan and slate families; no green, amber or red.
     static let groupLighthouses = Color(light: 0x2C5F9E, dark: 0x8FB6E8)
     static let groupCastles = Color(light: 0x6B4F9A, dark: 0xC1A9E6)
     static let groupMountains = Color(light: 0x3A6E86, dark: 0x9CCADF)
@@ -186,8 +186,8 @@ enum Theme {
         }
     }
 
-    /// Tint of a `PlaceGroup` (the six group colours).
-    static func color(for group: PlaceGroup) -> Color {
+    /// Tint of a `Category` (the six group colours).
+    static func color(for group: Category) -> Color {
         switch group {
         case .nationalParks: return groupNational
         case .stateAndRegionalParks: return groupRegional
@@ -264,7 +264,7 @@ extension GroupProgress {
     var isListed: Bool { total > 1 }
 }
 
-extension PlaceGroup {
+extension Category {
     /// Short title (rings, chips, rows).
     var title: String {
         switch self {
@@ -355,33 +355,6 @@ extension PlaceGroup {
         case .regionalCities: return "building.fill"
         }
     }
-}
-
-extension Interest {
-    var title: String {
-        switch self {
-        case .lighthouses: return "Lighthouses"
-        case .castles: return "Castles"
-        case .mountains: return "Mountains"
-        case .diveSites: return "Dive sites"
-        case .caves: return "Caves"
-        case .capitals: return "Capitals"
-        case .cities: return "Iconic cities"
-        case .beaches: return "Beaches"
-        case .skiResorts: return "Ski resorts"
-        case .sacredPlaces: return "Sacred places"
-        case .airports: return "Airports"
-        case .entertainmentParks: return "Entertainment parks"
-        case .zoosAndGardens: return "Zoos and gardens"
-        case .museums: return "Museums"
-        case .lakes: return "Lakes"
-        case .waterfalls: return "Waterfalls"
-        case .unesco: return "UNESCO World Heritage"
-        case .filmLocations: return "Film locations"
-        case .regionalCities: return "Cities"
-        }
-    }
-    var group: PlaceGroup { PlaceGroup(rawValue: rawValue) ?? .landmarks }
 }
 
 extension PlaceKind {

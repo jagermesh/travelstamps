@@ -1,0 +1,418 @@
+{
+  "packet": "C078",
+  "places": [
+    {
+      "id": "wd:Q880988",
+      "name": "Black's Beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "California",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        32.8925,
+        -117.2536
+      ],
+      "facts": {
+        "shortDescription": "beach in San Diego County, California, United States"
+      },
+      "paths": [
+        "/rps_country_interest/US/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q3253024",
+      "name": "Aalborg Zoo",
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "North Denmark Region",
+      "films": [],
+      "countries": [
+        {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      ],
+      "coordinates": [
+        57.0368,
+        9.8982
+      ],
+      "facts": {
+        "shortDescription": "zoo in Aalborg, Denmark",
+        "inceptionYear": 1935
+      },
+      "paths": [
+        "/rps_country_interest/DK/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q16669013",
+      "name": "Parque España-Shima Spain Village",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "region": "Mie Prefecture",
+      "films": [],
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "coordinates": [
+        34.3618,
+        136.8443
+      ],
+      "facts": {
+        "shortDescription": "theme park in Shima, Japan",
+        "openedYear": 1994
+      },
+      "paths": [
+        "/rps_country_interest/JP/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q16994980",
+      "name": "Haystack Mountain Ski Area",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "skiResorts"
+      ],
+      "region": "Vermont",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        42.9226,
+        -72.8946
+      ],
+      "facts": {},
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {
+        "/rps": "Частный клубный формат посещения.",
+        "/rps_country/US": "Частный клубный формат посещения.",
+        "/rps_country_interest/US/skiResorts": "Частный клубный формат посещения.",
+        "/rps_interest/skiResorts": "Частный клубный формат посещения."
+      }
+    },
+    {
+      "id": "wd:Q2330338",
+      "name": "Ponta Negra",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Rio Grande do Norte",
+      "films": [],
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "coordinates": [
+        -5.8811,
+        -35.1711
+      ],
+      "facts": {
+        "shortDescription": "beach in Natal, Brazil",
+        "elevationMeters": 0.0
+      },
+      "paths": [
+        "/rps_country_interest/BR/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q542070",
+      "name": "San Pietro in Vincoli",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Lazio",
+      "films": [],
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "coordinates": [
+        41.8939,
+        12.4931
+      ],
+      "facts": {
+        "shortDescription": "church in Rome",
+        "architecturalStyle": "Renaissance architecture",
+        "inceptionYear": 401
+      },
+      "paths": [
+        "/rps_country_interest/IT/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q4566905",
+      "name": "La Covatilla",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "region": "Castile and León",
+      "films": [],
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "coordinates": [
+        40.3541,
+        -5.69
+      ],
+      "facts": {
+        "shortDescription": "ski resort in Spain",
+        "elevationMeters": 2368.0
+      },
+      "paths": [
+        "/rps_country_interest/ES/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q892017",
+      "name": "BonBon-Land",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "region": "Region Zealand",
+      "regions": [
+        "Region Zealand",
+        "Eastern Denmark"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      ],
+      "coordinates": [
+        55.2606,
+        11.8633
+      ],
+      "facts": {
+        "shortDescription": "amusement park in Danemark",
+        "openedYear": 1992
+      },
+      "paths": [
+        "/rps_country_interest/DK/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1165470",
+      "name": "Luna Park",
+      "kind": "landmark",
+      "subtype": "theme_park",
+      "groups": [
+        "entertainmentParks",
+        "landmarks"
+      ],
+      "region": "New South Wales",
+      "films": [],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "coordinates": [
+        -33.8476,
+        151.2101
+      ],
+      "facts": {
+        "shortDescription": "amusement park in Sydney",
+        "elevationMeters": 7.0
+      },
+      "paths": [
+        "/rps_country_interest/AU/entertainmentParks",
+        "/rps_interest/entertainmentParks"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1409017",
+      "name": "Belgrade Fortress",
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "region": "City of Belgrade",
+      "films": [],
+      "countries": [
+        {
+          "code": "RS",
+          "name": "Serbia"
+        }
+      ],
+      "coordinates": [
+        44.8236,
+        20.4503
+      ],
+      "facts": {
+        "shortDescription": "fortress in Serbia",
+        "inceptionYear": 100
+      },
+      "paths": [
+        "/rps_country_interest/RS/castles",
+        "/rps_interest/castles"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q732115",
+      "name": "Montserrat",
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "region": "Catalonia",
+      "films": [],
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "coordinates": [
+        41.6054,
+        1.8115
+      ],
+      "facts": {
+        "shortDescription": "multi-peaked mountain in Catalonia, Spain",
+        "elevationMeters": 1236.0
+      },
+      "paths": [
+        "/rps_country_interest/ES/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q679218",
+      "name": "Bibi-Khanym Mosque",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Samarqand Region",
+      "films": [],
+      "countries": [
+        {
+          "code": "UZ",
+          "name": "Uzbekistan"
+        }
+      ],
+      "coordinates": [
+        39.6606,
+        66.9797
+      ],
+      "facts": {
+        "shortDescription": "historical mosque in Samarkand, Uzbekistan",
+        "architecturalStyle": "Azari style",
+        "openedYear": 1404,
+        "inceptionYear": 1404
+      },
+      "paths": [
+        "/rps_country_interest/UZ/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q850051",
+      "name": "Taranaki Maunga",
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "region": "Taranaki Region",
+      "films": [],
+      "countries": [
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        }
+      ],
+      "coordinates": [
+        -39.2964,
+        174.0647
+      ],
+      "facts": {
+        "shortDescription": "stratovolcano in New Zealand",
+        "elevationMeters": 2518.0,
+        "prominenceMeters": 2308
+      },
+      "paths": [
+        "/rps_country_interest/NZ/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

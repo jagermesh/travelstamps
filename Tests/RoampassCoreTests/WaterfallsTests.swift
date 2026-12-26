@@ -5,8 +5,8 @@ import Foundation
 // New interest `waterfalls` (UI title "Waterfalls", footnote "Waterfalls and cascades. Off by default."), a full award interest built
 // like museums and lakes: after lakes and BEFORE unesco and regionalCities. Same award series (interest.waterfalls.N / .all), one
 // Curiosity group (22 groups: 5 base + 17 award interests). A waterfall-subtype place keeps its base group (kind landmark: Landmarks
-// when featured) and also belongs to the waterfalls group when the interest is enabled. Assumed API: `Interest.waterfalls`,
-// `PlaceGroup.waterfalls`; nothing else new. The check-in radius for subtype waterfall is the existing 1,000 m row (CheckInMatchTests).
+// when featured) and also belongs to the waterfalls group when the interest is enabled. Assumed API: `Category.waterfalls`,
+// `Category.waterfalls`; nothing else new. The check-in radius for subtype waterfall is the existing 1,000 m row (CheckInMatchTests).
 struct WaterfallsTests {
     typealias I = InterestFixture
     typealias A = AwardFixture
@@ -15,15 +15,15 @@ struct WaterfallsTests {
     // MARK: Order and decoding
 
     @Test func waterfallsSitsAfterLakesAndBeforeUnescoAndRegionalCities() {
-        #expect(Interest.waterfalls.rawValue == "waterfalls" && PlaceGroup.waterfalls.rawValue == "waterfalls")
-        #expect(PlaceGroup.waterfalls.interest == .waterfalls)
-        let all = Interest.allCases
+        #expect(Category.waterfalls.rawValue == "waterfalls" && Category.waterfalls.rawValue == "waterfalls")
+        #expect(!Category.waterfalls.isKindDerived)
+        let all = CategorySets.stored
         #expect(all.count == 19 && all[all.count - 5] == .lakes && all[all.count - 4] == .waterfalls && all[all.count - 3] == .unesco && all[all.count - 2] == .filmLocations && all.last == .regionalCities)
-        let groups = PlaceGroup.allCases
+        let groups = Category.allCases
         #expect(groups.count == 24 && groups[groups.count - 5] == .lakes && groups[groups.count - 4] == .waterfalls && groups[groups.count - 3] == .unesco && groups[groups.count - 2] == .filmLocations && groups.last == .regionalCities)
-        #expect(Interest.awardInterests.count == 18 && Interest.awardInterests.contains(.waterfalls))
-        #expect(PlaceGroup.curiosityGroups.count == 23 && PlaceGroup.curiosityGroups.contains(.waterfalls))
-        #expect(PlaceGroup.groups(enabling: [.waterfalls, .regionalCities]) == PlaceGroup.baseGroups + [.waterfalls, .regionalCities])
+        #expect(CategorySets.award18.count == 18 && CategorySets.award18.contains(.waterfalls))
+        #expect(Category.awarded.count == 23 && Category.awarded.contains(.waterfalls))
+        #expect(Category.ordered(Enabled.of([.waterfalls, .regionalCities])) == Category.kindDerived + [.waterfalls, .regionalCities])
     }
 
     @Test func aPlaceMayCarryWaterfallsPlusOtherInterests() throws {
@@ -34,11 +34,11 @@ struct WaterfallsTests {
         ])
         let tahoe = try #require(c.place(id: "tahoe"))
         #expect(tahoe.interests == [.castles, .waterfalls], "canonical order, unknown dropped")
-        #expect(tahoe.groups(enabled: [], hiddenBase: []) == [.historicSites])
-        #expect(tahoe.groups(enabled: [.waterfalls], hiddenBase: []) == [.historicSites, .waterfalls])
-        #expect(tahoe.groups(enabled: [.castles, .waterfalls], hiddenBase: []) == [.historicSites, .castles, .waterfalls])
-        #expect(tahoe.groups(enabled: [.castles, .waterfalls], hiddenBase: [.historicSites]) == [.castles, .waterfalls])
-        #expect(tahoe.group(enabled: [.waterfalls]) == .waterfalls && tahoe.group(enabled: [.castles, .waterfalls]) == .castles)
+        #expect(tahoe.categories(in: Enabled.of([], hidden: [])) == [.historicSites])
+        #expect(tahoe.categories(in: Enabled.of([.waterfalls], hidden: [])) == [.historicSites, .waterfalls])
+        #expect(tahoe.categories(in: Enabled.of([.castles, .waterfalls], hidden: [])) == [.historicSites, .castles, .waterfalls])
+        #expect(tahoe.categories(in: Enabled.of([.castles, .waterfalls], hidden: [.historicSites])) == [.castles, .waterfalls])
+        #expect(tahoe.primaryCategory(enabled: Enabled.of([.waterfalls])) == .waterfalls && tahoe.primaryCategory(enabled: Enabled.of([.castles, .waterfalls])) == .castles)
     }
 
     @Test func aWaterfallThatIsAlsoAParkOrHeritageSiteKeepsItsBaseGroupAndGetsTheTag() throws {
@@ -48,33 +48,36 @@ struct WaterfallsTests {
             I.place("plain", ["US"], "landmark", "waterfall", feat: true, interests: ["waterfalls"]),
             I.place("untagged", ["US"], "landmark", "waterfall", feat: true),
         ])
-        #expect(try #require(c.place(id: "np")).groups(enabled: [.waterfalls], hiddenBase: []) == [.nationalParks, .waterfalls])
-        #expect(try #require(c.place(id: "wh")).groups(enabled: [.waterfalls], hiddenBase: []) == [.historicSites, .waterfalls])
+        #expect(try #require(c.place(id: "np")).categories(in: Enabled.of([.waterfalls], hidden: [])) == [.nationalParks, .waterfalls])
+        #expect(try #require(c.place(id: "wh")).categories(in: Enabled.of([.waterfalls], hidden: [])) == [.historicSites, .waterfalls])
         // Subtype "waterfall" is not in the no-base-group set: a featured waterfall is a Landmark (only city, capital, airport are not).
         let plain = try #require(c.place(id: "plain"))
-        #expect(plain.hasBaseGroup && plain.groups(enabled: [], hiddenBase: []) == [.landmarks] && plain.isShown(enabled: [], hiddenBase: []))
-        #expect(try #require(c.place(id: "untagged")).groups(enabled: [], hiddenBase: []) == [.landmarks])
+        #expect(plain.hasKindCategory && plain.categories(in: Enabled.of([], hidden: [])) == [.landmarks] && plain.isShown(in: Enabled.of([], hidden: [])))
+        #expect(try #require(c.place(id: "untagged")).categories(in: Enabled.of([], hidden: [])) == [.landmarks])
     }
 
     // MARK: Default off
 
-    @Test func aWaterfallPlaceIsInvisibleUntilTheInterestIsOn() throws {
+    @Test func aWaterfallPlaceJoinsItsListOnlyWhenTheInterestIsOn() throws {
         let c = try I.catalog([I.place("l1", ["FR"], "landmark", "waterfall", feat: false, interests: ["waterfalls"]),
                                I.place("l2", ["FR"], "landmark", "waterfall", feat: true, interests: ["waterfalls"]),
                                I.place("base", ["FR"], "landmark", "tower")])
         let l1 = try #require(c.place(id: "l1")), l2 = try #require(c.place(id: "l2"))
-        #expect(!l1.isShown(enabled: [], hiddenBase: []) && l1.groups(enabled: [], hiddenBase: []).isEmpty)
-        #expect(l1.isShown(enabled: [.waterfalls], hiddenBase: Set(PlaceGroup.baseGroups)) && l1.groups(enabled: [.waterfalls], hiddenBase: []) == [.waterfalls])
-        #expect(l2.groups(enabled: [], hiddenBase: []) == [.landmarks], "a featured waterfall keeps its base group")
-        func list(_ enabled: Set<Interest>, _ scope: Scope = .global, _ home: String = "FR") -> [String] {
-            I.ids(c.places(in: scope, homeCountry: home, group: .waterfalls, query: "", featuredOnly: true, interests: enabled))
+        #expect(l1.categories(in: Enabled.of([], hidden: [])) == [.landmarks], "not featured: still in its kind category")
+        #expect(!l1.isShown(in: []))
+        #expect(l1.isShown(in: Enabled.of([.waterfalls], hidden: Set(Category.kindDerived))) && l1.categories(in: Enabled.of([.waterfalls], hidden: [])) == [.landmarks, .waterfalls])
+        #expect(l2.categories(in: Enabled.of([], hidden: [])) == [.landmarks], "a featured waterfall keeps its base group")
+        func list(_ enabled: Set<Category>, _ scope: Scope = .global, _ home: String = "FR") -> [String] {
+            I.ids(c.places(in: scope, homeCountry: home, group: .waterfalls, query: "", featuredOnly: true, enabled: Enabled.of(enabled)))
         }
         #expect(list([]).isEmpty && list([.cities]).isEmpty)
-        #expect(Set(list([.waterfalls])) == ["l1", "l2"] && Set(list([.waterfalls], .home, "FR")) == ["l1", "l2"] && list([.waterfalls], .home, "US").isEmpty)
-        let off = I.ids(c.places(in: .global, homeCountry: "FR", kind: .landmark, query: "", featuredOnly: true))
+        #expect(Set(list([.waterfalls])) == ["l2"] && Set(list([.waterfalls], .home, "FR")) == ["l2"] && list([.waterfalls], .home, "US").isEmpty, "featured-only: l1 is not featured")
+        let every = c.places(in: .global, homeCountry: "FR", group: .waterfalls, query: "", featuredOnly: false, enabled: Enabled.of([.waterfalls]))
+        #expect(Set(I.ids(every)) == ["l1", "l2"])
+        let off = I.ids(c.places(in: .global, homeCountry: "FR", kind: .landmark, query: "", featuredOnly: true, enabled: Enabled.of()))
         #expect(!off.contains("l1") && off.contains("l2"))
         // Search still reaches both.
-        #expect(I.ids(c.places(in: .global, homeCountry: "FR", kind: nil, query: "l1")) == ["l1"])
+        #expect(I.ids(c.places(in: .global, homeCountry: "FR", kind: nil, query: "l1", enabled: Enabled.of())) == ["l1"])
     }
 
     // MARK: Awards
@@ -101,7 +104,7 @@ struct WaterfallsTests {
         let c = try waterfalls(6)
         let r = Awards.compute(visits: visits(5), catalog: c, homeCountry: "US")
         let order = r.filter { $0.series == .interest }.compactMap(\.interest)
-        #expect(order == Interest.awardInterests)
+        #expect(order == CategorySets.award18)
         let events = ActivityJournal.build(visits: visits(5), catalog: c, homeCountry: "US")
         #expect(events.contains { $0.id == "award:interest.waterfalls.5" && $0.date == A.date(5) })
     }
@@ -126,7 +129,7 @@ struct WaterfallsTests {
                      I.place("g_pro", ["US"], "protected", "x"),
                      I.place("g_his", ["US"], "landmark", "castle"), I.place("g_lm", ["US"], "landmark", "tower")]
         var ids = ["g_nat", "g_reg", "g_pro", "g_his", "g_lm"]
-        for i in Interest.awardInterests {
+        for i in CategorySets.award18 {
             specs.append(I.place("i_\(i.rawValue)", ["US"], "landmark", "x", feat: false, interests: [i.rawValue])); ids.append("i_\(i.rawValue)")
         }
         let c = try I.catalog(specs)
@@ -140,7 +143,7 @@ struct WaterfallsTests {
 
     @Test func theWaterfallsRingFollowsTheGenericInterestRules() throws {
         let c = try waterfalls(3, extra: [I.place("base")])
-        let s = Progress.summary(catalog: c, visits: [A.visit("wf001", day: 1)], scope: .global, homeCountry: "US")
+        let s = Progress.summary(catalog: c, visits: [A.visit("wf001", day: 1)], scope: .global, homeCountry: "US", enabled: Enabled.of())
         let ring = try #require(s.groups.first { $0.group == .waterfalls })
         #expect(ring.total == 3 && ring.visited == 1, "counted whatever is enabled, like the other award interests")
         #expect(s.total == 4)
@@ -154,7 +157,7 @@ struct WaterfallsTests {
         #expect(r.filter { $0.series == .interest }.count == 18)
         // Whatever the data, a place that carries the tag and a base group behaves as a normal place.
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.waterfalls) }
-        #expect(tagged.allSatisfy { $0.hasBaseGroup })
+        #expect(tagged.allSatisfy { $0.hasKindCategory })
     }
 
     /// DATA-BOUND (red until the catalog agent adds the tag): every waterfall-subtype place carries the tag, and every tagged
@@ -180,6 +183,6 @@ struct WaterfallsTests {
         let p = try #require(try CatalogDataTests.load().place(id: row.0), "\(row.1) \(row.0) not found")
         #expect(p.name == row.1 && p.subtype == "waterfall", "\(row.1): \(p.name) \(p.subtype)")
         #expect(p.interests.contains(.waterfalls), "\(row.1) lacks the waterfalls tag")
-        #expect(p.isFeatured && p.groups(enabled: [], hiddenBase: []) == [.landmarks], "\(row.1) keeps its Landmarks base group")
+        #expect(p.isFeatured && p.categories(in: Enabled.of([], hidden: [])) == [.landmarks], "\(row.1) keeps its Landmarks base group")
     }
 }

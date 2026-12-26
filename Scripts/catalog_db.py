@@ -2,7 +2,7 @@
 """Roampass catalog database (schema 2): build, verify, export.
 
 Stage 1 of support/sqlite-migration-plan.md. Builds ONE SQLite file from
-Roampass/Resources/catalog.json + Roampass/Resources/details.sqlite (+ geo.json, outlines.json, stories.json, stage 8) and proves that
+Scripts/data/catalog.json + Scripts/data/details.sqlite (+ geo.json, outlines.json, stories.json, stage 8) and proves that
 reading it back gives exactly the same data. Stdlib only. Nothing here touches the
 bundled files; the default output is Scripts/build/roampass.sqlite.
 
@@ -23,7 +23,7 @@ import unicodedata
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(ROOT, "Roampass", "Resources")
+RES = os.path.join(ROOT, "Scripts", "data")   # build inputs (catalog.json, details.sqlite, geo/outlines/stories.json); the app bundles only Roampass/Resources/roampass.sqlite
 DEFAULT_CATALOG = os.path.join(RES, "catalog.json")
 DEFAULT_DETAILS = os.path.join(RES, "details.sqlite")
 DEFAULT_GEO = os.path.join(RES, "geo.json")
@@ -70,7 +70,7 @@ CREATE TABLE places(
   rps_featured INTEGER NOT NULL DEFAULT 0,  -- 1 = best `rps` score >= RPS_PROGRESS_THRESHOLD (refresh_rps_featured); NOT a catalog.json key
   ai_featured INTEGER, ai_rating REAL, ai_confidence REAL, ai_review INTEGER,
   retired INTEGER, umbrella INTEGER, country_only INTEGER,
-  extra TEXT                       -- JSON object with the rare keys (regions, regionCountries, films, filmYears, ai)
+  extra TEXT                       -- JSON object with the rare keys (regions, regionCountries, films, filmYears, noLandmarks, ai)
 ) WITHOUT ROWID;
 CREATE INDEX places_flags ON places(retired, umbrella);
 CREATE INDEX places_country ON places(country);

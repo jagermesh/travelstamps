@@ -86,8 +86,8 @@ struct CheckInVisitTests {
         let otherSeries: ([AwardSeriesResult]) -> [AwardSeriesResult] = { $0.filter { $0.series != .checkIns } }
         #expect(A.snapshot(otherSeries(Awards.compute(visits: plain, catalog: c, homeCountry: "US")))
                 == A.snapshot(otherSeries(Awards.compute(visits: checked, catalog: c, homeCountry: "US"))))
-        #expect(Progress.summary(catalog: c, visits: plain, scope: .global, homeCountry: "US")
-                == Progress.summary(catalog: c, visits: checked, scope: .global, homeCountry: "US"))
+        #expect(Progress.summary(catalog: c, visits: plain, scope: .global, homeCountry: "US", enabled: Enabled.of())
+                == Progress.summary(catalog: c, visits: checked, scope: .global, homeCountry: "US", enabled: Enabled.of()))
         // The journal only gains the checkin:* events; everything else is identical.
         let jp = ActivityJournal.build(visits: plain, catalog: c, homeCountry: "US")
         let jc = ActivityJournal.build(visits: checked, catalog: c, homeCountry: "US")
@@ -216,10 +216,10 @@ struct CheckInVisitTests {
         let c = try catalog()
         var v = (1...4).map { A.visit("p\($0)", day: Double($0)) }
         v[0].checkedInAt = A.date(9); v[2].checkedInAt = A.date(2)
-        let reference = ActivityJournal.build(visits: v, catalog: c, homeCountry: "US", interests: Set(Interest.allCases))
-        for enabled in [Set<Interest>(), [.castles]] {
-            for hidden in [Set<PlaceGroup>(), Set(PlaceGroup.baseGroups)] {
-                #expect(ActivityJournal.build(visits: v, catalog: c, homeCountry: "US", interests: enabled, hiddenBase: hidden).map(\.id)
+        let reference = ActivityJournal.build(visits: v, catalog: c, homeCountry: "US")
+        for enabled in [Set<Category>(), [.castles]] {
+            for hidden in [Set<Category>(), Set(Category.kindDerived)] {
+                #expect(ActivityJournal.build(visits: v, catalog: c, homeCountry: "US").map(\.id)
                         == reference.map(\.id))
             }
         }

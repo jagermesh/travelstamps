@@ -8,13 +8,13 @@ struct InterestCapitalsTests {
     typealias A = AwardFixture
 
     @Test func capitalsFollowsCavesAndPrecedesCities() {
-        #expect(Interest.allCases[4...6] == [.caves, .capitals, .cities])
-        #expect(Interest.capitals.rawValue == "capitals")
-        #expect(PlaceGroup.allCases[9...11] == [.caves, .capitals, .cities])
-        #expect(PlaceGroup.capitals.rawValue == "capitals")
-        #expect(PlaceGroup.capitals.interest == .capitals)
-        #expect(PlaceGroup.groups(enabling: [.capitals, .caves]) == PlaceGroup.baseGroups + [.caves, .capitals])
-        #expect(PlaceGroup.groups(enabling: Set(Interest.allCases)) == PlaceGroup.allCases)
+        #expect(CategorySets.stored[4...6] == [.caves, .capitals, .cities])
+        #expect(Category.capitals.rawValue == "capitals")
+        #expect(Category.allCases[9...11] == [.caves, .capitals, .cities])
+        #expect(Category.capitals.rawValue == "capitals")
+        #expect(!Category.capitals.isKindDerived)
+        #expect(Category.ordered(Enabled.of([.capitals, .caves])) == Category.kindDerived + [.caves, .capitals])
+        #expect(Category.ordered(Enabled.of(Set(CategorySets.stored))) == Category.allCases)
     }
 
     @Test func capitalPlaceDecodesItsInterest() throws {
@@ -32,19 +32,20 @@ struct InterestCapitalsTests {
         ])
     }
 
-    private func ids(_ c: Catalog, _ g: PlaceGroup, interests: Set<Interest>, hidden: Set<PlaceGroup> = []) -> [String] {
-        I.ids(c.places(in: .global, homeCountry: "US", group: g, query: "", featuredOnly: true, interests: interests, hiddenBase: hidden))
+    private func ids(_ c: Catalog, _ g: Category, interests: Set<Category>, hidden: Set<Category> = [], featuredOnly: Bool = true) -> [String] {
+        I.ids(c.places(in: .global, homeCountry: "US", group: g, query: "", featuredOnly: featuredOnly, enabled: Enabled.of(interests, hidden: hidden)))
     }
 
     @Test func enabledCapitalsAddAMembershipAndKeepTheBaseGroup() throws {
         let c = try catalog()
-        #expect(ids(c, .capitals, interests: [.capitals]) == ["kp", "pop", "wh"])
+        #expect(ids(c, .capitals, interests: [.capitals]) == ["pop", "wh"], "featured-only: kp is not featured")
+        #expect(ids(c, .capitals, interests: [.capitals], featuredOnly: false) == ["kp", "pop", "wh"])
         #expect(ids(c, .historicSites, interests: [.capitals]) == ["wh"])          // Brasilia: in BOTH lists
         #expect(Set(ids(c, .landmarks, interests: [.capitals])) == ["other"], "a capital has no base group")
         let wh = try #require(c.place(id: "wh"))
-        #expect(wh.group == .historicSites)
-        #expect(wh.group(enabled: [.capitals]) == .capitals)
-        #expect(wh.groups(enabled: [.capitals], hiddenBase: []) == [.historicSites, .capitals])
+        #expect(wh.kindCategory == .historicSites)
+        #expect(wh.primaryCategory(enabled: Enabled.of([.capitals])) == .capitals)
+        #expect(wh.categories(in: Enabled.of([.capitals], hidden: [])) == [.historicSites, .capitals])
     }
 
     @Test func brasiliaLikeCapitalFollowsWhichGroupsAreShown() throws {
@@ -67,14 +68,14 @@ struct InterestCapitalsTests {
         let hiddenWH = ids(c, .historicSites, interests: [], hidden: [.historicSites])
         #expect(hiddenWH.isEmpty)
         // Enabled capitals show even if the base group is hidden.
-        #expect(ids(c, .capitals, interests: [.capitals], hidden: [.historicSites, .landmarks]) == ["kp", "pop", "wh"])
+        #expect(ids(c, .capitals, interests: [.capitals], hidden: [.historicSites, .landmarks], featuredOnly: false) == ["kp", "pop", "wh"])
     }
 
     @Test func progressCountsCapitalsWhetherOrNotEnabled() throws {
         let c = try catalog()
         let visits = ["kp", "wh"].map { A.visit($0, day: 1) }
-        let off = Progress.summary(catalog: c, visits: visits, scope: .global, homeCountry: "US", interests: [])
-        let on = Progress.summary(catalog: c, visits: visits, scope: .global, homeCountry: "US", interests: [.capitals])
+        let off = Progress.summary(catalog: c, visits: visits, scope: .global, homeCountry: "US", enabled: Enabled.of([]))
+        let on = Progress.summary(catalog: c, visits: visits, scope: .global, homeCountry: "US", enabled: Enabled.of([.capitals]))
         #expect(off == on)
         let cap = try #require(on.groups.first { $0.group == .capitals })
         #expect(cap.visited == 2 && cap.total == 3)
@@ -97,7 +98,7 @@ struct InterestCapitalsTests {
 
     @Test func capitalsSeriesFollowsTheSameThresholds() throws {
         let c = try capitalsCatalog(30)
-        let r = Awards.compute(visits: visits(7), catalog: c, homeCountry: "US", interests: [.capitals])
+        let r = Awards.compute(visits: visits(7), catalog: c, homeCountry: "US")
         let s = try #require(r.interest(.capitals))
         #expect(s.interest == .capitals)
         #expect(s.earned.map(\.id) == ["interest.capitals.1", "interest.capitals.5"])
@@ -108,27 +109,27 @@ struct InterestCapitalsTests {
 
     @Test func firstCapitalEarnsTheFirstMedalAndEmptyVisitsPointAtIt() throws {
         let c = try capitalsCatalog(3)
-        let empty = try #require(Awards.compute(visits: [], catalog: c, homeCountry: "US", interests: [.capitals]).interest(.capitals))
+        let empty = try #require(Awards.compute(visits: [], catalog: c, homeCountry: "US").interest(.capitals))
         #expect(empty.earned.isEmpty && empty.next?.id == "interest.capitals.1" && empty.next?.progress.current == 0)
-        let one = try #require(Awards.compute(visits: visits(1), catalog: c, homeCountry: "US", interests: [.capitals]).interest(.capitals))
+        let one = try #require(Awards.compute(visits: visits(1), catalog: c, homeCountry: "US").interest(.capitals))
         #expect(one.earned.map(\.id) == ["interest.capitals.1"])
     }
 
     @Test func capitalsSeriesIsAlwaysThereAfterTheEarlierInterests() throws {
         let c = try capitalsCatalog(3)
-        let off = Awards.compute(visits: visits(2), catalog: c, homeCountry: "US", interests: [])
-        let on = Awards.compute(visits: visits(2), catalog: c, homeCountry: "US", interests: [.capitals, .lighthouses])
+        let off = Awards.compute(visits: visits(2), catalog: c, homeCountry: "US")
+        let on = Awards.compute(visits: visits(2), catalog: c, homeCountry: "US")
         #expect(A.snapshot(off) == A.snapshot(on))
         let order = off.filter { $0.series == .interest }.compactMap(\.interest)
-        #expect(order == Interest.awardInterests)
+        #expect(order == CategorySets.award18)
         #expect(try #require(order.firstIndex(of: .capitals)) > (try #require(order.firstIndex(of: .lighthouses))))
         #expect(off.interest(.capitals)?.earned.map(\.id) == ["interest.capitals.1"])
     }
 
     @Test func journalHasCapitalsAwardEventsWhetherOrNotEnabled() throws {
         let c = try capitalsCatalog(6)
-        func labels(_ i: Set<Interest>) -> Set<String> {
-            Set(ActivityJournal.build(visits: visits(6), catalog: c, homeCountry: "US", interests: i).map { e -> String in
+        func labels(_ i: Set<Category>) -> Set<String> {
+            Set(ActivityJournal.build(visits: visits(6), catalog: c, homeCountry: "US").map { e -> String in
                 switch e.kind {
                 case .visited(let id): return "visited:\(id)"
                 case .newCountry(let code): return "country:\(code)"

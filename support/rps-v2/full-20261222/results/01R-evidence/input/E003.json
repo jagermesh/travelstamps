@@ -1,0 +1,530 @@
+{
+  "packet": "E003",
+  "places": [
+    {
+      "id": "wd:Q9067090",
+      "name": "Hlane Royal National Park",
+      "countries": [
+        {
+          "code": "SZ",
+          "name": "Eswatini"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "Manzini Region",
+      "films": [],
+      "coordinates": [
+        -26.25,
+        31.88
+      ],
+      "facts": {
+        "shortDescription": "nature preserve in Eswatini",
+        "inceptionYear": 1967,
+        "areaSquareKm": 300.0
+      },
+      "paths": [
+        "/rps_country/SZ"
+      ],
+      "additional_facts": {
+        "/rps_country/SZ": "На территории парка с древними деревьями твёрдых пород и травянистыми участками обитают львы, слоны, жирафы и белые носороги."
+      }
+    },
+    {
+      "id": "wd:Q45604",
+      "name": "Kandahar",
+      "countries": [
+        {
+          "code": "AF",
+          "name": "Afghanistan"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Kandahar Province",
+      "films": [],
+      "coordinates": [
+        31.6207,
+        65.7159
+      ],
+      "facts": {
+        "shortDescription": "city in Kandahar Province, Afghanistan",
+        "areaSquareKm": 800.0,
+        "elevationMeters": 1010.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/AF"
+      ],
+      "additional_facts": {
+        "/rps": "В центре Кандагара рядом с мавзолеем Ахмад-шаха Дуррани расположена мечеть Плаща.",
+        "/rps_country/AF": "В центре Кандагара рядом с мавзолеем Ахмад-шаха Дуррани расположена мечеть Плаща."
+      }
+    },
+    {
+      "id": "wd:Q28303",
+      "name": "Campo de' Fiori",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "region": "Lazio",
+      "films": [],
+      "coordinates": [
+        41.8957,
+        12.472
+      ],
+      "facts": {
+        "shortDescription": "square in Rome, Italy"
+      },
+      "paths": [
+        "/rps_country/IT",
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country/IT": "Монумент Джордано Бруно отмечает место его казни за ересь в 1600 году.",
+        "/rps_country_interest/IT/landmarks": "Монумент Джордано Бруно работы Этторе Феррари на площади обращён в сторону Ватикана."
+      }
+    },
+    {
+      "id": "wd:Q1165526",
+      "name": "Musée Jacquemart-André",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "region": "Île-de-France",
+      "films": [],
+      "coordinates": [
+        48.8754,
+        2.3105
+      ],
+      "facts": {
+        "shortDescription": "museum in Paris, France",
+        "inceptionYear": 1913,
+        "managedBy": "Institut de France"
+      },
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/FR/landmarks": "Венецианская галерея музея оформлена кессонным потолком, авторство которого приписывают Мочетто."
+      }
+    },
+    {
+      "id": "wd:Q28198",
+      "name": "Jackson",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Mississippi",
+      "films": [],
+      "coordinates": [
+        32.2989,
+        -90.1847
+      ],
+      "facts": {
+        "shortDescription": "capital city of the U.S. state of Mississippi and seat of Hinds County, also located in Madison and Rankin counties",
+        "inceptionYear": 1822,
+        "areaSquareKm": 293.3,
+        "elevationMeters": 85.0,
+        "namedAfter": "Andrew Jackson"
+      },
+      "paths": [
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps_country/US": "Вблизи Джексона находится национальный памятник, посвящённый дому Медгара и Мирли Эверс."
+      }
+    },
+    {
+      "id": "wd:Q14512",
+      "name": "Lake Sils",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "groups": [
+        "lakes",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lake",
+      "region": "Canton of the Grisons",
+      "films": [],
+      "coordinates": [
+        46.4167,
+        9.7333
+      ],
+      "facts": {
+        "shortDescription": "lake in Grisons, Switzerland",
+        "areaSquareKm": 4.1,
+        "elevationMeters": 1795.0
+      },
+      "paths": [
+        "/rps_country/CH"
+      ],
+      "additional_facts": {
+        "/rps_country/CH": "Береговой ландшафт озера включает лесистый полуостров Шасте, остров Шавиолас и горы высотой свыше 3000 метров."
+      }
+    },
+    {
+      "id": "wd:Q1000333",
+      "name": "Huancavelica",
+      "countries": [
+        {
+          "code": "PE",
+          "name": "Peru"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Huancavelica Department",
+      "films": [],
+      "coordinates": [
+        -12.785,
+        -74.9714
+      ],
+      "facts": {
+        "shortDescription": "city in Peru",
+        "inceptionYear": 1571,
+        "areaSquareKm": 514.1,
+        "elevationMeters": 3676.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В городе сохранились восемь колониальных церквей, включая кафедральный собор на главной площади."
+      }
+    },
+    {
+      "id": "wd:Q49473591",
+      "name": "Bannack State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Montana",
+      "films": [],
+      "coordinates": [
+        45.1591,
+        -112.9986
+      ],
+      "facts": {
+        "shortDescription": "state park in Beaverhead County, Montana, United States"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/stateAndRegionalParks": "В состав парка входит заброшенный город Баннак."
+      }
+    },
+    {
+      "id": "wd:Q466786",
+      "name": "Newark Liberty International Airport",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "region": "New Jersey",
+      "films": [],
+      "coordinates": [
+        40.6925,
+        -74.1686
+      ],
+      "facts": {
+        "shortDescription": "international airport in Newark, New Jersey",
+        "areaSquareKm": 8.2,
+        "elevationMeters": 5.5,
+        "openedYear": 1928,
+        "managedBy": "Port Authority of New York and New Jersey",
+        "namedAfter": "Newark"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps": "Аэропорт признан историческим памятником гражданского строительства.",
+        "/rps_country/US": "Аэропорт имеет статус исторического памятника гражданского строительства."
+      }
+    },
+    {
+      "id": "wd:Q16739",
+      "name": "Long Beach",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "California",
+      "films": [],
+      "coordinates": [
+        33.7681,
+        -118.1956
+      ],
+      "facts": {
+        "shortDescription": "city in Los Angeles County, California, United States",
+        "inceptionYear": 1888,
+        "areaSquareKm": 133.3,
+        "elevationMeters": 9.1
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps": "RMS Queen Mary находится на постоянной стоянке у побережья Лонг-Бич.",
+        "/rps_country/US": "RMS Queen Mary находится на постоянной стоянке у побережья Лонг-Бич."
+      }
+    },
+    {
+      "id": "wd:Q919184",
+      "name": "Krubera Cave",
+      "countries": [
+        {
+          "code": "GE",
+          "name": "Georgia"
+        }
+      ],
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "region": "Autonomous Republic of Abkhazia",
+      "films": [],
+      "coordinates": [
+        43.4097,
+        40.3622
+      ],
+      "facts": {
+        "shortDescription": "cave in Georgia",
+        "elevationMeters": 2320.0
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/GE/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps": "Разность высот между верхним входом и исследованной нижней точкой системы Крубера составляет около 2,2 км.",
+        "/rps_country_interest/GE/landmarks": "Разность высот между верхним входом и исследованной нижней точкой системы Крубера составляет около 2,2 км.",
+        "/rps_interest/landmarks": "Разность высот между верхним входом и исследованной нижней точкой системы Крубера составляет около 2,2 км."
+      }
+    },
+    {
+      "id": "wd:Q3423292",
+      "name": "Koyukuk National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "region": "Alaska",
+      "films": [],
+      "coordinates": [
+        65.5833,
+        -156.501
+      ],
+      "facts": {
+        "shortDescription": "conservation area in Alaska",
+        "inceptionYear": 1980,
+        "areaSquareKm": 14.4,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Пойменные угодья реки Коюкук служат местом размножения водоплавающих птиц и средой обитания аляскинского лося."
+      }
+    },
+    {
+      "id": "wd:Q6909045",
+      "name": "Moraine State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Pennsylvania",
+      "films": [],
+      "coordinates": [
+        40.9536,
+        -80.1275
+      ],
+      "facts": {
+        "shortDescription": "State park in Butler County, Pennsylvania, United States",
+        "inceptionYear": 1970
+      },
+      "paths": [
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps_country/US": "Озеро Артур представляет собой рекреационное водохранилище, созданное перекрытием ручья Мадди-Крик."
+      }
+    },
+    {
+      "id": "wd:Q1789271",
+      "name": "Kristiansand Zoo and Amusement Park",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "region": "Agder",
+      "films": [],
+      "coordinates": [
+        58.1851,
+        8.1414
+      ],
+      "facts": {
+        "shortDescription": "zoo in Kristiansand, Norway"
+      },
+      "paths": [
+        "/rps_country_interest/NO/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/NO/landmarks": "В состав комплекса входят городок Кардамом и «Мир капитана Сабельтанна».",
+        "/rps_interest/landmarks": "В состав комплекса входят городок Кардамом и «Мир капитана Сабельтанна»."
+      }
+    },
+    {
+      "id": "wd:Q1501051",
+      "name": "Neptune's Grotto",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "region": "Sardinia",
+      "films": [],
+      "coordinates": [
+        40.5648,
+        8.1601
+      ],
+      "facts": {
+        "shortDescription": "cave near Alghero"
+      },
+      "paths": [
+        "/rps_country_interest/IT/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/IT/landmarks": "Пещера характеризуется наличием минеральных натёчных образований."
+      }
+    },
+    {
+      "id": "wd:Q4929898",
+      "name": "Blue Spring State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Florida",
+      "films": [],
+      "coordinates": [
+        28.9481,
+        -81.34
+      ],
+      "facts": {
+        "shortDescription": "State park in Florida"
+      },
+      "paths": [
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_interest/stateAndRegionalParks": "Источник Волусия-Блу-Спринг с температурой воды около 23 °C привлекает флоридских ламантинов зимой."
+      }
+    }
+  ]
+}

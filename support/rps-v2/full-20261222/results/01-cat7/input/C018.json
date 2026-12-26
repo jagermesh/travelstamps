@@ -1,0 +1,423 @@
+{
+  "packet": "C018",
+  "places": [
+    {
+      "id": "wd:Q6310943",
+      "name": "Jumeirah Beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Emirate of Dubai",
+      "films": [],
+      "countries": [
+        {
+          "code": "AE",
+          "name": "United Arab Emirates"
+        }
+      ],
+      "coordinates": [
+        25.1647,
+        55.2072
+      ],
+      "facts": {
+        "shortDescription": "a white sand beach in Dubai",
+        "elevationMeters": 8.0
+      },
+      "paths": [
+        "/rps_country_interest/AE/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q890802",
+      "name": "Voidokilia beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "filmLocations",
+        "landmarks"
+      ],
+      "films": [
+        "The Odyssey"
+      ],
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "coordinates": [
+        36.9639,
+        21.6628
+      ],
+      "facts": {
+        "shortDescription": "beach in Messenia, Greece"
+      },
+      "paths": [
+        "/rps_country_interest/GR/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q3445520",
+      "name": "Štrand",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "RS",
+          "name": "Serbia"
+        }
+      ],
+      "coordinates": [
+        45.2361,
+        19.8481
+      ],
+      "facts": {
+        "shortDescription": "beach on the Danube in Novi Sad, Serbia"
+      },
+      "paths": [
+        "/rps_country_interest/RS/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q850042",
+      "name": "Uppsala Cathedral",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Uppsala County",
+      "films": [],
+      "countries": [
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "coordinates": [
+        59.8581,
+        17.6333
+      ],
+      "facts": {
+        "shortDescription": "Swedish cathedral",
+        "heightMeters": 119,
+        "architecturalStyle": "Brick Gothic",
+        "inceptionYear": 1287
+      },
+      "paths": [
+        "/rps_country_interest/SE/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q747992",
+      "name": "Cosquer Cave",
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "region": "Provence-Alpes-Côte d'Azur",
+      "films": [],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        43.2028,
+        5.4492
+      ],
+      "facts": {},
+      "paths": [
+        "/rps",
+        "/rps_country/FR",
+        "/rps_country_interest/FR/caves",
+        "/rps_country_interest/FR/landmarks",
+        "/rps_interest/caves",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps": "Оригинальная пещера с подводным входом. Музейная реконструкция в Марселе имеет другое местоположение.",
+        "/rps_country/FR": "Оригинальная пещера с подводным входом. Музейная реконструкция в Марселе имеет другое местоположение.",
+        "/rps_country_interest/FR/caves": "Оригинальная пещера с подводным входом. Музейная реконструкция в Марселе имеет другое местоположение.",
+        "/rps_country_interest/FR/landmarks": "Оригинальная пещера с подводным входом. Музейная реконструкция в Марселе имеет другое местоположение.",
+        "/rps_interest/caves": "Оригинальная пещера с подводным входом. Музейная реконструкция в Марселе имеет другое местоположение.",
+        "/rps_interest/landmarks": "Оригинальная пещера с подводным входом. Музейная реконструкция в Марселе имеет другое местоположение."
+      }
+    },
+    {
+      "id": "wd:Q1333799",
+      "name": "Buddhist Monuments in the Hōryū-ji Area",
+      "kind": "landmark",
+      "subtype": "temple",
+      "groups": [
+        "historicSites",
+        "sacredPlaces",
+        "unesco"
+      ],
+      "region": "Kansai region",
+      "films": [],
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "coordinates": [
+        34.6143,
+        135.7342
+      ],
+      "facts": {
+        "shortDescription": "World Heritage Site in Nara Prefecture, Japan",
+        "areaSquareKm": 0.1503
+      },
+      "paths": [
+        "/rps_country_interest/JP/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q738015",
+      "name": "Helsinki Cathedral",
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites",
+        "sacredPlaces"
+      ],
+      "region": "Uusimaa",
+      "films": [],
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        }
+      ],
+      "coordinates": [
+        60.1704,
+        24.9522
+      ],
+      "facts": {
+        "shortDescription": "cathedral in Helsinki, Church of Finland",
+        "elevationMeters": 12.0,
+        "architecturalStyle": "Neoclassical architecture",
+        "openedYear": 1852,
+        "inceptionYear": 1818
+      },
+      "paths": [
+        "/rps_country_interest/FI/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q7596835",
+      "name": "Stagecoach",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "region": "Colorado",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        40.2528,
+        -106.857
+      ],
+      "facts": {},
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps": "Бывший горнолыжный курорт, возобновление работы не подтверждено.",
+        "/rps_country/US": "Бывший горнолыжный курорт, возобновление работы не подтверждено.",
+        "/rps_country_interest/US/landmarks": "Бывший горнолыжный курорт, возобновление работы не подтверждено.",
+        "/rps_interest/landmarks": "Бывший горнолыжный курорт, возобновление работы не подтверждено."
+      }
+    },
+    {
+      "id": "wd:Q13537132",
+      "name": "Holy Trinity Church, Zhovkva",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces",
+        "unesco"
+      ],
+      "region": "Lviv Oblast",
+      "films": [],
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "coordinates": [
+        50.0553,
+        23.9819
+      ],
+      "facts": {
+        "shortDescription": "church building in Zhovkva, Ukraine",
+        "inceptionYear": 1720
+      },
+      "paths": [
+        "/rps_country_interest/UA/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q914743",
+      "name": "Font-de-Gaume cave",
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "region": "Nouvelle-Aquitaine",
+      "films": [],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        44.9347,
+        1.0289
+      ],
+      "facts": {
+        "shortDescription": "show cave with prehistoric art"
+      },
+      "paths": [
+        "/rps_country_interest/FR/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q373187",
+      "name": "Whipsnade Zoo",
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "England",
+      "films": [],
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "coordinates": [
+        51.8497,
+        -0.5442
+      ],
+      "facts": {
+        "shortDescription": "zoo near Dunstable in Bedfordshire, England",
+        "inceptionYear": 1931
+      },
+      "paths": [
+        "/rps_country_interest/GB/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q6372431",
+      "name": "Karla Caves",
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "region": "Maharashtra",
+      "films": [],
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "coordinates": [
+        18.7833,
+        73.4706
+      ],
+      "facts": {
+        "shortDescription": "cave complex in Karla, India"
+      },
+      "paths": [
+        "/rps_country_interest/IN/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2026185",
+      "name": "Bamburgh Castle",
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "historicSites"
+      ],
+      "region": "England",
+      "films": [],
+      "countries": [
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "coordinates": [
+        55.6094,
+        -1.711
+      ],
+      "facts": {
+        "shortDescription": "Grade I listed historic house museum in Bamburgh, United Kingdom",
+        "architecturalStyle": "Norman architecture"
+      },
+      "paths": [
+        "/rps_country_interest/GB/castles",
+        "/rps_interest/castles"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

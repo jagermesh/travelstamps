@@ -7,7 +7,7 @@ struct PlaceRatingRow: Hashable, Sendable {
     /// The row's country code; nil for `.worldwide` and `.interest`.
     let country: String?
     /// The row's group; nil for `.worldwide` and `.country`.
-    let group: PlaceGroup?
+    let group: Category?
     /// The stored score (0...10, two decimals).
     let score: Double
     /// One decimal, half away from zero on the stored two-decimal value ("0.0", "8.7", "10.0"); the dot is always a dot.
@@ -18,20 +18,20 @@ struct PlaceRatingRow: Hashable, Sendable {
 }
 
 enum PlaceRatingRows {
-    /// The place's known scores in the order worldwide, country, interest group, country + group. An unknown axis hides its row
+    /// The place's known scores in the order worldwide, country, category, country + category. An unknown axis hides its row
     /// (no fallback to another axis); a stored 0 is shown. Country: `homeCountry` when the place lists it, else the first of its
-    /// countries. Group: the base group when the place has one, else the group of its first interest. A retired place has no rows.
-    static func make(for place: Place, homeCountry: String?, groupName: (PlaceGroup) -> String,
+    /// countries. Group: the first of the place's categories (the kind-derived one when it has one). A retired place has no rows.
+    static func make(for place: Place, homeCountry: String?, groupName: (Category) -> String,
                      countryName: (String) -> String) -> [PlaceRatingRow] {
         guard !place.retired, let rps = place.rps else { return [] }
         let country: String? = {
             if let home = homeCountry, place.countryCodes.contains(home) { return home }
             return place.countryCodes.first
         }()
-        let group: PlaceGroup? = place.hasBaseGroup ? place.group : place.interests.first.flatMap { PlaceGroup(rawValue: $0.rawValue) }
+        let group: Category? = place.categories.first
 
         var rows: [PlaceRatingRow] = []
-        func add(_ kind: Kind, country: String?, group: PlaceGroup?, title: String) {
+        func add(_ kind: Kind, country: String?, group: Category?, title: String) {
             guard let score = rps.score(for: RatingContext(country: country, group: group)) else { return }
             let display = format(score)
             rows.append(PlaceRatingRow(kind: kind, country: country, group: group, score: score, display: display, title: title,

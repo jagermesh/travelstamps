@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Roampass/Resources/catalog.json from Wikidata (CC0) via SPARQL.
+"""Build Scripts/data/catalog.json from Wikidata (CC0) via SPARQL.
 
 Python 3 standard library only. Raw responses are cached under Scripts/.cache/
 (gitignored); delete that folder or pass --refresh to re-download.
@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = Path(__file__).resolve().parent / ".cache"
-OUT = ROOT / "Roampass" / "Resources" / "catalog.json"
+OUT = ROOT / "Scripts" / "data" / "catalog.json"
 ENDPOINT = "https://query.wikidata.org/sparql"
 USER_AGENT = "Roampass-catalog-builder/1.0 (offline iOS catalog build; Wikidata CC0 data only)"
 PACE_SECONDS = 2.0
@@ -158,9 +158,10 @@ CAPITALS = set()
 INTEREST_ORDER = ["lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities", "beaches", "skiResorts",
                   "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "waterfalls", "unesco", "regionalCities", "filmLocations"]  # Core Interest order (+ the new Cities layer tag last)
 CAPITAL_REPORT = {}  # country qid -> [capital qids] (for the build report)
-MAX_CAPITALS = 3
+MAX_CAPITALS = 3   # limits only the search for new places; every current capital of an accepted place is tagged (ALL_CAPITALS)
+ALL_CAPITALS = set()
 
-# Iconic cities: cities (class Q515 and subclasses, not dissolved, English label, not an agglomeration / region item)
+# Search for new city places only (the Iconic cities tag is the editorial set Scripts/iconic_cities.json): cities (class Q515 and subclasses, not dissolved, English label, not an agglomeration / region item)
 # with (sitelinks >= CITY_MIN_SL and population >= CITY_MIN_POP) or (population >= CITY_BIG_POP and sitelinks >= CITY_BIG_SL).
 # Capitals are allowed (they carry both tags); no per-country caps. See Scripts/probe_cities.py.
 CITIES = set()
@@ -171,15 +172,6 @@ CITY_MIN_SL, CITY_MIN_POP = 200, 200_000
 CITY_BIG_POP, CITY_BIG_SL = 5_000_000, 120
 CITY_NAME_EXCLUDE = re.compile(r"^(Greater|Metropolitan)|metropolitan|agglomeration|Region|Province|County|District|"
                                r"Municipality|Prefecture|Metro |New Area", re.I)
-
-# Interest tag by candidate membership (landmark-kind places only): peaks, volcanoes and caves found by class.
-INTEREST_BY_CANDIDATE = {"mountain": "mountains", "cave": "caves"}
-
-# The catalog holds all popular places; only the super-popular tops carry the `interest` tag: a place is tagged when it
-# has at least this many sitelinks (global threshold, no per-country caps). The 14 eight-thousanders and the Seven
-# Summits are always tagged as mountains.
-TAG_MIN_SITELINKS = {"lighthouses": 13, "castles": 38, "mountains": 55, "caves": 30}
-FORCED_TOP = set()  # qids found by the "mountain_sets" job
 
 # Small override table (each QID verified by English label with --verify). These items exist on Wikidata
 # but are not reachable through the class rules above (wrong class, or no coordinates on the "national park" item).
@@ -193,8 +185,6 @@ OVERRIDES = {
     # Stonehenge as its own entry next to the World Heritage inscription Q587584 (owner decision 2026-12-14; no merge, no alias)
     "Q39671": dict(kind="landmark", subtype="monument", name="Stonehenge"),
 }
-# Optional interests (catalog key `interest`): tagged from the final subtype. mountains / diveSites / caves later.
-INTEREST_BY_SUBTYPE = {"lighthouse": "lighthouses", "castle": "castles"}
 KIND_PRIORITY = {"national": 0, "regional": 1, "protected": 2, "landmark": 3}
 
 # Direct P31 classes that imply a biome (verified with --verify).
@@ -339,7 +329,6 @@ def run_job(job, refresh):
     """Return {item_qid: (sitelinks, coord_wkt, set(country_qids))} for the top `limit` items by sitelinks."""
     if job.get("special") == "mountain_sets":
         rows = sparql(MOUNTAIN_SET_QUERY, refresh)["results"]["bindings"]
-        FORCED_TOP.update(qid(b["item"]["value"]) for b in rows)
     elif job.get("special") == "new_interests":
         import interest_sets
         rows, tags, subs = interest_sets.build_sets(refresh, frozenset(CAPITALS))
@@ -449,6 +438,7 @@ def capital_rows(refresh):
     for c, items in sorted(per.items()):
         top = sorted(items, key=lambda i: (-int(items[i]["sl"]["value"]), int(i[1:])))[:MAX_CAPITALS]
         CAPITAL_REPORT[c] = top
+        ALL_CAPITALS.update(items)
         for i in top:
             out.append(items[i])
             CAPITALS.add(i)
@@ -532,7 +522,6 @@ def country_high_rows(refresh):
             if "s" in b:
                 HIGH_POINT_CLAIM.setdefault(i, qid(b["s"]["value"]))
             out.append(b | {"sl": b["sl"]})
-    FORCED_TOP.update(good)
     print(f"  country/state high points: {len(good)} of {len(ids)} kept", file=sys.stderr)
     return out
 
@@ -781,7 +770,7 @@ def dedupe_national(places):
 
 def pin_from_previous(places):
     """Stability: a place already in the current catalog.json keeps its name, kind, subtype, biome, region and regions. Live Wikidata
-    labels and P131 statements drift between runs (renames, vandalism); rebuilds must only add places."""
+    labels and P131 statements drift between runs (renames, vandalism); rebuilds must only add places. Categories are kept too."""
     if not OUT.exists():
         return
     old = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))["places"]}
@@ -797,6 +786,9 @@ def pin_from_previous(places):
                 p[key] = o[key]
             else:
                 p.pop(key, None)
+        kept = set(p.get("interests", [])) | set(o.get("interests", []))   # rebuilds never lose a category (fixes run later)
+        if kept:
+            p["interests"] = [i for i in INTEREST_ORDER if i in kept]
         if o.get("city"):
             p["city"] = o["city"]  # filled by city_for_places.py; kept so rebuilds only add
         pinned += before != (p["name"], p.get("region"), p.get("regions"), p["kind"], p["subtype"], p["biome"])
@@ -862,6 +854,9 @@ def build(refresh, pin_existing=True):
     if lost:
         print(f"  {len(lost)} items without an English label: asking for en/mul labels: {lost[:12]}", file=sys.stderr)
         info.update(details_mul(lost, refresh))
+    import category_rules   # facts by id for every accepted place, whatever search found it
+    facts = category_rules.facts_with({"wd:" + q: d["types"] for q, d in info.items()}, refresh)
+    iconic = category_rules.iconic_ids()
     places = []
     for q, it in found.items():
         d = info.get(q)
@@ -886,6 +881,8 @@ def build(refresh, pin_existing=True):
             subtype = "city"
         elif kind == "landmark" and q in NEW_SUBTYPE and "wd:" + q not in OLD_IDS:
             subtype = NEW_SUBTYPE[q]  # only for new places; existing ones keep their subtype (pinning)
+        if kind == "landmark" and subtype in category_rules.GENERIC_SUBTYPES and "wd:" + q not in OLD_IDS:
+            subtype = category_rules.profile_subtype(d["types"]) or subtype   # the type must not depend on which search found it
         # deterministic order: alphabetical (Wikidata gives no ranked "primary" country)
         codes = sorted({ccmap[c][0] for c in it["cs"]})
         places.append({
@@ -926,22 +923,10 @@ def build(refresh, pin_existing=True):
         elif ("RU" in p["countryCodes"] and 44.3 <= p["latitude"] <= 46.3 and 32.4 <= p["longitude"] <= 36.7
               and p["id"][3:] not in COUNTRY_OVERRIDES and p["id"][3:] != "Q2011735"):
             p["countryCodes"] = ["UA"]  # Crimea box fallback when the P131 walk found no Crimean ancestor (e.g. Uchan-su waterfall)
-        tags = set()
-        # lighthouses / castles: by the final subtype only; mountains / caves: by job candidate (landmark kind only)
-        cand_tags = {INTEREST_BY_CANDIDATE[c] for c in p["_cands"] if c in INTEREST_BY_CANDIDATE}
-        if p["subtype"] in INTEREST_BY_SUBTYPE:
-            cand_tags.add(INTEREST_BY_SUBTYPE[p["subtype"]])
-        if p["kind"] != "landmark":
-            cand_tags = set()
-        if "mountains" in cand_tags and p["biome"] not in ("mountain", "volcano", "glacier") and p["subtype"] != "mountain":
-            cand_tags.discard("mountains")  # Temple Mount, Mount Nemrut tomb ... are not peaks to climb
-        for interest in cand_tags:
-            if (p["_sl"] >= TAG_MIN_SITELINKS[interest]
-                    or (interest == "mountains" and p["id"][3:] in FORCED_TOP)):
-                tags.add(interest)
-        if p["id"][3:] in CAPITALS:
+        tags = set()   # categories by type and class are added by category_rules below; here only roles and editorial sets
+        if p["id"][3:] in ALL_CAPITALS:
             tags.add("capitals")
-        if p["id"][3:] in CITIES or p["id"][3:] in OWNER_CITY_TAGGED:
+        if p["id"] in iconic or p["id"][3:] in OWNER_CITY_TAGGED:
             tags.add("cities")
         if p["id"][3:] in __import__("regional_cities").REGIONAL and not tags & {"capitals", "cities"}:
             tags.add("regionalCities")  # the switchable "Cities" layer (admin centres, million cities, tourism cities)
@@ -964,6 +949,8 @@ def build(refresh, pin_existing=True):
     RECLASSIFIED.update(reclass_subtypes.apply(places, refresh))
     import region_choice  # deterministic region for places spanning several divisions (geoshape point-in-polygon)
     REGION_CHANGES.update(region_choice.apply(places, refresh)[0])
+    import us_ski_regions  # US ski resorts that Wikidata places in no division: state by Natural Earth point-in-polygon
+    us_ski_regions.apply(places)
     import classification_fixes
     classification_fixes.apply(places)
     import unesco_layout  # UNESCO = tag `unesco` + a normal type (owner variant C); reviewed layout in Scripts/unesco_layout.csv
@@ -1004,6 +991,9 @@ def build(refresh, pin_existing=True):
     region_countries.apply(places, refresh)
     import catalog_fixes  # owner corrections of 2026-12-23 by stable id: final values, LAST so nothing restores an older value
     catalog_fixes.apply(places, strict=False)
+    category_rules.apply(places, facts)   # categories by type, class and reviewed decisions, never by popularity; only adds
+    import landmarks_exclusions  # `noLandmarks` by stable id; after the fixes, which decide the stored categories
+    landmarks_exclusions.apply(places)
 
     present = sorted({c for p in places for c in p["countryCodes"]})
     national = {c for p in places if p["kind"] == "national" for c in p["countryCodes"]}

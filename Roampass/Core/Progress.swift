@@ -7,7 +7,7 @@ struct KindProgress: Hashable, Sendable {
 }
 
 struct GroupProgress: Hashable, Sendable {
-    let group: PlaceGroup
+    let group: Category
     let visited: Int
     let total: Int
 }
@@ -16,7 +16,7 @@ struct ProgressSummary: Hashable, Sendable {
     let visited: Int
     let total: Int
     let kinds: [KindProgress]
-    /// The same counts split by `PlaceGroup` (groups with no counted place in scope are omitted).
+    /// The same counts split by `Category` (groups with no counted place in scope are omitted).
     let groups: [GroupProgress]
     /// Distinct visited in-scope places that belong to no category at all (e.g. a city with no award interest, or a Cities-layer-only place
     /// while the layer is off); not part of `visited` / `total`.
@@ -32,28 +32,33 @@ struct ProgressSummary: Hashable, Sendable {
 }
 
 enum Progress {
-    /// Visited / total in scope, one rule for every category (base groups and interests alike). An UNVISITED place counts only when it
-    /// is featured (`Place.isFeatured`, best RPS >= 7) and belongs to a category: its base group (when it has one) or an award
+    /// Visited / total in scope, one rule for every category (kind-derived and stored categories alike). An UNVISITED place counts only when it
+    /// is featured (`Place.isFeatured`, best RPS >= 7) and belongs to a category: its kind-derived category (when it has one) or an award
     /// interest (the Cities layer only while the caller enables it). A VISITED place counts in all its categories on both sides,
     /// featured or not (like a visited country-only place), so a visit never drops out and a ratio never exceeds 100%.
     /// `extraVisited` is a visited in-scope place that belongs to no category at all (not part of `visited` / `total`).
     /// Retired, unknown and out-of-scope places are not counted; each place once (aliases resolved).
+    ///
+    /// Independent of `enabled` except the Cities layer (`regionalCities`): the award categories always count, the Cities layer only
+    /// while `enabled` contains it. A call without `enabled` leaves the layer off.
     static func summary(catalog: Catalog, visits: [Visit], scope: Scope, homeCountry: String,
-                        interests enabledInterests: Set<Interest> = [], hiddenBase _: Set<PlaceGroup> = []) -> ProgressSummary {
-        // Independent of the enabled groups (the `hiddenBase` parameter is ignored): the award interests always count; the Cities
-        // layer (`regionalCities`) only while the caller enables it.
-        let layer = enabledInterests.contains(.regionalCities)
+                        enabled: Set<Category> = []) -> ProgressSummary {
+        summary(catalog: catalog, visits: visits, scope: scope, homeCountry: homeCountry, citiesLayer: enabled.contains(.regionalCities))
+    }
+
+    private static func summary(catalog: Catalog, visits: [Visit], scope: Scope, homeCountry: String, citiesLayer layer: Bool) -> ProgressSummary {
+        // Independent of the enabled groups: the award categories always count; the Cities layer (`regionalCities`) only while on.
         var visitedByKind: [PlaceKind: Int] = [:]
-        var visitedByGroup: [PlaceGroup: Int] = [:]
+        var visitedByGroup: [Category: Int] = [:]
         var extra = 0
         // Visited places the cached featured totals do not hold (non-featured, umbrella, country-only in Global) join the denominators.
         var addedByKind: [PlaceKind: Int] = [:]
-        var addedByGroup: [PlaceGroup: Int] = [:]
+        var addedByGroup: [Category: Int] = [:]
         var seen = Set<String>()
         for v in visits where seen.insert(catalog.canonicalID(v.placeID)).inserted {
             guard let kind = catalog.activeKind(ofID: v.placeID, in: scope, homeCountry: homeCountry),
                   let place = catalog.place(id: v.placeID) else { continue }
-            let groups = place.progressGroups(citiesLayer: layer)
+            let groups = place.progressCategories(citiesLayer: layer)
             if groups.isEmpty { extra += 1; continue }
             visitedByKind[kind, default: 0] += 1
             for g in groups { visitedByGroup[g, default: 0] += 1 }
@@ -68,7 +73,7 @@ enum Progress {
             guard total > 0 else { return nil }
             return KindProgress(kind: kind, visited: visitedByKind[kind] ?? 0, total: total)
         }
-        let groupList = PlaceGroup.groups(enabling: Set(Interest.awardInterests).union(layer ? [.regionalCities] : []), hiddenBase: [])
+        let groupList = Category.ordered(layer ? Set(Category.awarded).union([.regionalCities]) : Set(Category.awarded))
         let groups = groupList.compactMap { group -> GroupProgress? in
             let total = (base.groups[group] ?? 0) + (addedByGroup[group] ?? 0)
             guard total > 0 else { return nil }
@@ -80,14 +85,9 @@ enum Progress {
 }
 
 extension Place {
-    /// The categories of the place for progress: its base group (when it has one) and each of its award interests, plus the Cities
-    /// layer interest when `citiesLayer`; canonical order is not needed (callers key by group). The featured flag is not consulted.
-    func progressGroups(citiesLayer: Bool) -> [PlaceGroup] {
-        var out: [PlaceGroup] = []
-        if hasBaseGroup { out.append(group) }
-        for i in interests where i != .regionalCities || citiesLayer {
-            if let g = PlaceGroup(rawValue: i.rawValue) { out.append(g) }
-        }
-        return out
+    /// The categories of the place for progress: its kind-derived one (when it has one) and each of its stored categories, the Cities
+    /// layer (`regionalCities`) only when `citiesLayer`; canonical order is not needed (callers key by category). The featured flag is not consulted.
+    func progressCategories(citiesLayer: Bool) -> [Category] {
+        categories.filter { $0 != .regionalCities || citiesLayer }
     }
 }

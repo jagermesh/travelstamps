@@ -1,0 +1,14 @@
+# RPS v2.1 • Individual judgments
+
+Read RUBRIC.md and exactly one assigned packet. Judge each requested path independently using the rubric and your own knowledge. Ignore packet composition, ordering and the number of paths. Compare against real alternatives beyond this packet and catalog. A path names the audience, with country code and/or group where applicable.
+
+The short editorial facts in additional_facts (in Russian) apply only to their matching paths. Use them as partial evidence alongside the catalog fields. No fact implies a direction, score, confidence level or permission to visit. Assess what ordinary visitors can lawfully experience. Distinguish features of the wider area from what this exact site offers. Do not assume access or invent details. If knowledge is insufficient or identity materially conflicts, give null with confidence 0. Otherwise give an independent score from 0 to 10 with at most one decimal and integer confidence 1 to 3.
+
+Return only a UTF-8 JSON array in places order. Each object must contain exactly id (unchanged) and ratings (array). Include exactly one object per requested path in paths order with exactly these fields:
+
+- path — unchanged string
+- score — JSON number or null as above
+- confidence — integer 0 to 3 as above
+- note — one line of 1 to 24 English words separated by spaces explaining the judgment or the specific gap, including material concerns. No links.
+
+No duplicate fields, extra keys, surrounding prose or markdown.

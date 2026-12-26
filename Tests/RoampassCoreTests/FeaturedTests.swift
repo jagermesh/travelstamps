@@ -116,42 +116,42 @@ struct FeaturedPlaceCodingTests {
 struct FeaturedPlacesTests {
     @Test func defaultCallStillReturnsNonFeaturedPlaces() throws {
         let c = try FeatFixture.mixed()
-        let r = c.places(in: .home, homeCountry: "US", kind: nil, query: "")
+        let r = c.places(in: .home, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of())
         #expect(FeatFixture.ids(r) == ["wd:1", "wd:2", "wd:4", "wd:5", "wd:6", "wd:7"])
     }
 
     @Test func featuredOnlyFalseEqualsDefault() throws {
         let c = try FeatFixture.mixed()
-        let a = c.places(in: .global, homeCountry: "US", kind: nil, query: "")
-        let b = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: false)
+        let a = c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of())
+        let b = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: false, enabled: Enabled.of())
         #expect(a == b)
     }
 
     @Test func featuredOnlyKeepsOnlyFeaturedHome() throws {
         let c = try FeatFixture.mixed()
-        let r = c.places(in: .home, homeCountry: "US", kind: nil, query: "", featuredOnly: true)
+        let r = c.places(in: .home, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of())
         #expect(FeatFixture.ids(r) == ["wd:1", "wd:5", "wd:7"])
     }
 
     @Test func featuredOnlyKeepsOnlyFeaturedGlobalInNameOrder() throws {
         let c = try FeatFixture.mixed()
-        let r = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true)
+        let r = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of())
         #expect(FeatFixture.ids(r) == ["wd:1", "wd:5", "wd:7", "wd:9"])
     }
 
     @Test func featuredOnlyOrderIsSubsequenceOfFullOrder() throws {
         let c = try FeatFixture.mixed()
-        let all = FeatFixture.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: ""))
-        let feat = FeatFixture.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true))
+        let all = FeatFixture.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of()))
+        let feat = FeatFixture.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of()))
         #expect(feat == all.filter { feat.contains($0) })
         #expect(feat.count < all.count)
     }
 
     @Test func featuredOnlyWithKindFilter() throws {
         let c = try FeatFixture.mixed()
-        let nat = c.places(in: .home, homeCountry: "US", kind: .national, query: "", featuredOnly: true)
+        let nat = c.places(in: .home, homeCountry: "US", kind: .national, query: "", featuredOnly: true, enabled: Enabled.of())
         #expect(FeatFixture.ids(nat) == ["wd:1"])
-        let prot = c.places(in: .home, homeCountry: "US", kind: .protected, query: "", featuredOnly: true)
+        let prot = c.places(in: .home, homeCountry: "US", kind: .protected, query: "", featuredOnly: true, enabled: Enabled.of())
         #expect(prot.isEmpty)
     }
 
@@ -159,66 +159,66 @@ struct FeaturedPlacesTests {
         let c = try FeatFixture.mixed()
         #expect(c.place(id: "wd:3")?.isFeatured == true)
         for f in [true, false] {
-            let r = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: f)
+            let r = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: f, enabled: Enabled.of())
             #expect(!FeatFixture.ids(r).contains("wd:3"))
         }
     }
 
     @Test func searchFindsNonFeaturedWhenNotFeaturedOnly() throws {
         let c = try FeatFixture.mixed()
-        let r = c.places(in: .home, homeCountry: "US", kind: nil, query: "beta")
+        let r = c.places(in: .home, homeCountry: "US", kind: nil, query: "beta", enabled: Enabled.of())
         #expect(FeatFixture.ids(r) == ["wd:2"])
-        let r2 = c.places(in: .home, homeCountry: "US", kind: nil, query: "beta", featuredOnly: false)
+        let r2 = c.places(in: .home, homeCountry: "US", kind: nil, query: "beta", featuredOnly: false, enabled: Enabled.of())
         #expect(FeatFixture.ids(r2) == ["wd:2"])
     }
 
     @Test func searchDoesNotFindNonFeaturedWhenFeaturedOnly() throws {
         let c = try FeatFixture.mixed()
-        let r = c.places(in: .home, homeCountry: "US", kind: nil, query: "beta", featuredOnly: true)
+        let r = c.places(in: .home, homeCountry: "US", kind: nil, query: "beta", featuredOnly: true, enabled: Enabled.of())
         #expect(r.isEmpty)
     }
 
     @Test func searchMixedResultsFilterOnlyNonFeatured() throws {
         let c = try FeatFixture.mixed()
-        let all = c.places(in: .home, homeCountry: "US", kind: nil, query: "national")
+        let all = c.places(in: .home, homeCountry: "US", kind: nil, query: "national", enabled: Enabled.of())
         #expect(FeatFixture.ids(all) == ["wd:1", "wd:2"], "both are word-start matches: by folded name (Alpha, Beta); the featured flag and popularity do not rank")
-        let feat = c.places(in: .home, homeCountry: "US", kind: nil, query: "national", featuredOnly: true)
+        let feat = c.places(in: .home, homeCountry: "US", kind: nil, query: "national", featuredOnly: true, enabled: Enabled.of())
         #expect(FeatFixture.ids(feat) == ["wd:1"])
     }
 
     @Test func regionSearchFindsNonFeaturedOnlyWithoutFeaturedOnly() throws {
         let c = try FeatFixture.mixed()
-        #expect(FeatFixture.ids(c.places(in: .home, homeCountry: "US", kind: nil, query: "alaska")) == ["wd:6"])
-        #expect(c.places(in: .home, homeCountry: "US", kind: nil, query: "alaska", featuredOnly: true).isEmpty)
+        #expect(FeatFixture.ids(c.places(in: .home, homeCountry: "US", kind: nil, query: "alaska", enabled: Enabled.of())) == ["wd:6"])
+        #expect(c.places(in: .home, homeCountry: "US", kind: nil, query: "alaska", featuredOnly: true, enabled: Enabled.of()).isEmpty)
     }
 
     @Test func featuredOnlyQueryWithDiacriticsStillWorks() throws {
         let c = try FeatFixture.mixed()
-        let r = c.places(in: .global, homeCountry: "US", kind: nil, query: "zurich", featuredOnly: true)
+        let r = c.places(in: .global, homeCountry: "US", kind: nil, query: "zurich", featuredOnly: true, enabled: Enabled.of())
         #expect(FeatFixture.ids(r) == ["wd:9"])
     }
 
     @Test func nonFeaturedMultiCountryPlaceFollowsScope() throws {
         let c = try FeatFixture.mixed()
         // Mont Blanc (wd:8) is non-featured and lists CH and FR: both homes see it, other homes do not.
-        let fr = c.places(in: .home, homeCountry: "FR", kind: nil, query: "")
+        let fr = c.places(in: .home, homeCountry: "FR", kind: nil, query: "", enabled: Enabled.of())
         #expect(FeatFixture.ids(fr) == ["wd:8"])
-        #expect(c.places(in: .home, homeCountry: "FR", kind: nil, query: "", featuredOnly: true).isEmpty)
-        let ch = c.places(in: .home, homeCountry: "CH", kind: nil, query: "")
+        #expect(c.places(in: .home, homeCountry: "FR", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of()).isEmpty)
+        let ch = c.places(in: .home, homeCountry: "CH", kind: nil, query: "", enabled: Enabled.of())
         #expect(Set(FeatFixture.ids(ch)) == ["wd:8", "wd:9"])
-        #expect(FeatFixture.ids(c.places(in: .home, homeCountry: "CH", kind: nil, query: "", featuredOnly: true)) == ["wd:9"])
-        #expect(!FeatFixture.ids(c.places(in: .home, homeCountry: "US", kind: nil, query: "")).contains("wd:8"))
+        #expect(FeatFixture.ids(c.places(in: .home, homeCountry: "CH", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of())) == ["wd:9"])
+        #expect(!FeatFixture.ids(c.places(in: .home, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of())).contains("wd:8"))
     }
 
     @Test func emptyCatalogGivesEmptyPlacesGroupsPopularAndSummary() throws {
         let c = try TestFixtures.catalog(places: [])
         for scope in [Scope.home, .global] {
-            #expect(c.places(in: scope, homeCountry: "US", kind: nil, query: "").isEmpty)
-            #expect(c.places(in: scope, homeCountry: "US", kind: nil, query: "park", featuredOnly: true).isEmpty)
+            #expect(c.places(in: scope, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of()).isEmpty)
+            #expect(c.places(in: scope, homeCountry: "US", kind: nil, query: "park", featuredOnly: true, enabled: Enabled.of()).isEmpty)
             #expect(c.groups(in: scope, homeCountry: "US").isEmpty)
             #expect(c.groups(in: scope, homeCountry: "US", featuredOnly: true).isEmpty)
-            #expect(c.popular(in: scope, homeCountry: "US", kind: nil, limit: 10, excluding: []).isEmpty)
-            let s = Progress.summary(catalog: c, visits: [FeatFixture.visit("wd:1")], scope: scope, homeCountry: "US")
+            #expect(c.popular(in: scope, homeCountry: "US", kind: nil, limit: 10, excluding: [], enabled: Enabled.of()).isEmpty)
+            let s = Progress.summary(catalog: c, visits: [FeatFixture.visit("wd:1")], scope: scope, homeCountry: "US", enabled: Enabled.of())
             #expect(s == ProgressSummary(visited: 0, total: 0, kinds: [], extraVisited: 0))
         }
     }
@@ -259,39 +259,39 @@ struct FeaturedGroupsTests {
 struct FeaturedPopularTests {
     @Test func popularReturnsOnlyFeatured() throws {
         let c = try FeatFixture.mixed()
-        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: [])
+        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: [], enabled: Enabled.of())
         // Nothing is rated, so the order is the folded name (Alpha, Echo, Golf, Zurich); popularity does not rank any more (2026-12-23).
         #expect(FeatFixture.ids(r) == ["wd:1", "wd:5", "wd:7", "wd:9"])
     }
 
     @Test func popularSkipsHigherPopularityNonFeatured() throws {
         let c = try FeatFixture.mixed()
-        let r = c.popular(in: .home, homeCountry: "US", kind: .national, limit: 5, excluding: [])
+        let r = c.popular(in: .home, homeCountry: "US", kind: .national, limit: 5, excluding: [], enabled: Enabled.of())
         #expect(FeatFixture.ids(r) == ["wd:1"])
     }
 
     @Test func popularLimitCountsOnlyFeatured() throws {
         let c = try FeatFixture.mixed()
-        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 2, excluding: [])
+        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 2, excluding: [], enabled: Enabled.of())
         #expect(FeatFixture.ids(r) == ["wd:1", "wd:5"])
     }
 
     @Test func popularExcludingStillWorksWithFeatured() throws {
         let c = try FeatFixture.mixed()
-        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: ["wd:9"])
+        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: ["wd:9"], enabled: Enabled.of())
         #expect(FeatFixture.ids(r) == ["wd:1", "wd:5", "wd:7"])
     }
 
     @Test func popularEmptyWhenOnlyNonFeaturedInScope() throws {
         let c = try FeatFixture.mixed()
-        #expect(c.popular(in: .home, homeCountry: "AQ", kind: nil, limit: 5, excluding: []).isEmpty)
+        #expect(c.popular(in: .home, homeCountry: "AQ", kind: nil, limit: 5, excluding: [], enabled: Enabled.of()).isEmpty)
     }
 
     @Test func popularWithZeroOrNegativeLimitIsEmpty() throws {
         let c = try FeatFixture.mixed()
-        #expect(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 0, excluding: []).isEmpty)
-        #expect(c.popular(in: .global, homeCountry: "US", kind: nil, limit: -3, excluding: []).isEmpty)
-        #expect(c.popular(in: .home, homeCountry: "US", kind: .national, limit: -1, excluding: []).isEmpty)
+        #expect(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 0, excluding: [], enabled: Enabled.of()).isEmpty)
+        #expect(c.popular(in: .global, homeCountry: "US", kind: nil, limit: -3, excluding: [], enabled: Enabled.of()).isEmpty)
+        #expect(c.popular(in: .home, homeCountry: "US", kind: .national, limit: -1, excluding: [], enabled: Enabled.of()).isEmpty)
     }
 
     @Test func popularUnratedPlacesFollowFoldedNameThenIdNotPopularity() throws {
@@ -302,21 +302,21 @@ struct FeaturedPopularTests {
             FeatFixture.place("wd:4", "Äardvark", ["US"], "national", pop: 50),
             FeatFixture.place("wd:5", "Top", ["US"], "national", pop: 60),
         ])
-        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [])
+        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [], enabled: Enabled.of())
         // No ratings: folded name (aardvark, same, same by id, top, zulu); the higher popularity of wd:5 no longer puts it first.
         #expect(FeatFixture.ids(r) == ["wd:4", "wd:2", "wd:3", "wd:5", "wd:1"])
     }
 
     @Test func popularStillExcludesRetiredFeatured() throws {
         let c = try FeatFixture.mixed()
-        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: [])
+        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: [], enabled: Enabled.of())
         #expect(!FeatFixture.ids(r).contains("wd:3"))
     }
 }
 
 struct FeaturedProgressTests {
     private func summary(_ c: Catalog, _ ids: [String], _ scope: Scope, _ home: String = "US") -> ProgressSummary {
-        Progress.summary(catalog: c, visits: ids.map(FeatFixture.visit), scope: scope, homeCountry: home)
+        Progress.summary(catalog: c, visits: ids.map(FeatFixture.visit), scope: scope, homeCountry: home, enabled: Enabled.of())
     }
 
     @Test func totalsCountOnlyFeaturedInScope() throws {
@@ -430,7 +430,7 @@ struct FeaturedProgressTests {
     @Test func allFeaturedCatalogHasZeroExtraAndOldMeaning() throws {
         let c = try TestFixtures.standard()
         let s = Progress.summary(catalog: c, visits: ["wd:1", "wd:5", "wd:6"].map(FeatFixture.visit),
-                                 scope: .home, homeCountry: "US")
+                                 scope: .home, homeCountry: "US", enabled: Enabled.of())
         #expect(s.visited == 1)
         #expect(s.total == 4)
         #expect(s.extraVisited == 0)

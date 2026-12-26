@@ -50,9 +50,9 @@ final class AppRouter {
     enum Tab: Hashable { case journey, explore, awards, settings }
     var tab: Tab = .explore
     /// Set by a Journey ring; Explore consumes it (resets to its root, then pushes the group's list).
-    var pendingGroup: (group: PlaceGroup, scope: Scope, home: String)?
-    /// Set by the "No categories selected" empty state of Explore: Settings scrolls to the Interests section when it opens.
-    var settingsScrollsToInterests = false
+    var pendingGroup: (group: Category, scope: Scope, home: String)?
+    /// Set by the "No categories selected" empty state of Explore: Settings scrolls to the Categories section when it opens.
+    var settingsScrollsToCategories = false
     /// Set by a tap on a "Badge earned" notice; Awards expands the matching collection or scrolls to the badge, then clears it.
     var focusedAward: Award?
     /// Set by Journey's "Badges" page: the Progress tab shows its Badges segment, then clears it.
@@ -82,7 +82,7 @@ final class AppRouter {
     }
     #endif
 
-    func openInExplore(_ group: PlaceGroup, scope: Scope, home: String) {
+    func openInExplore(_ group: Category, scope: Scope, home: String) {
         pendingGroup = (group, scope, home)
         tab = .explore
     }

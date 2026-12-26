@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Phase 2 of the facts job (2026-12-18): merges the fun facts cached by collect_facts.py (Wikidata CC0, Scripts/.cache/facts) into the details records
-(Roampass/Resources/details.sqlite). Offline, deterministic, idempotent. Only optional keys are added; existing fields are never rewritten except two owner rules:
+(Scripts/data/details.sqlite). Offline, deterministic, idempotent. Only optional keys are added; existing fields are never rewritten except two owner rules:
 areaSquareKm below 0.05 km2 is dropped; inceptionYear is filled when missing and replaced only by an EARLIER year (the older store accepted 1000..2100 only; BCE is negative); inceptionPrecision is added when the year agrees with Wikidata.
 Keys written (all optional, only when clean and fitting the subtype): population + populationYear (cities; dated 1900..2027, preferred rank else latest, statements scoped
 to a part or a metropolitan/urban area are skipped), inceptionPrecision ("century" | "millennium"; the year follows Wikidata's convention: a century is ceil(year / 100)),

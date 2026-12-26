@@ -31,7 +31,7 @@ enum ShareCardFormat: Sendable, CaseIterable {
 struct ShareCardInterestRing: Identifiable {
     var id: String
     var title: String
-    var symbol: String          // SF Symbol, `PlaceGroup.symbol`
+    var symbol: String          // SF Symbol, `Category.symbol`
     var tint: Color             // `Theme.color(for: group)`
     var visited: Int
     var total: Int
@@ -587,7 +587,7 @@ enum ShareCardSamples {
     static func geometry() -> OutlineGeometry? { OutlineGeometry.shared }
 
     static var interests: ShareCardInterests {
-        func ring(_ g: PlaceGroup, _ v: Int, _ t: Int) -> ShareCardInterestRing {
+        func ring(_ g: Category, _ v: Int, _ t: Int) -> ShareCardInterestRing {
             ShareCardInterestRing(id: g.rawValue, title: g.title, symbol: g.symbol, tint: Theme.color(for: g), visited: v, total: t)
         }
         return ShareCardInterests(places: 128, countries: 23, rings: [

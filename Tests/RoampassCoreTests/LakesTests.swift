@@ -5,8 +5,8 @@ import Foundation
 // New interest `lakes` (UI title "Lakes", default OFF), built exactly like museums: inserted after museums and BEFORE
 // regionalCities (which stays last). Same award series (interest.lakes.N / .all), one Curiosity group, so Curiosity needs 21 groups
 // (5 base + 16 award interests). A lake that is also a national park / historic site keeps its base group and gets the tag.
-// The subtype "lake" is NOT in the no-base-group set (only city / capital / airport are). Assumed API: `Interest.lakes`,
-// `PlaceGroup.lakes`; nothing else new.
+// The subtype "lake" is NOT in the no-base-group set (only city / capital / airport are). Assumed API: `Category.lakes`,
+// `Category.lakes`; nothing else new.
 struct LakesTests {
     typealias I = InterestFixture
     typealias A = AwardFixture
@@ -15,15 +15,15 @@ struct LakesTests {
     // MARK: Order and decoding
 
     @Test func lakesSitsAfterMuseumsAndBeforeRegionalCities() {
-        #expect(Interest.lakes.rawValue == "lakes" && PlaceGroup.lakes.rawValue == "lakes")
-        #expect(PlaceGroup.lakes.interest == .lakes)
-        let all = Interest.allCases
+        #expect(Category.lakes.rawValue == "lakes" && Category.lakes.rawValue == "lakes")
+        #expect(!Category.lakes.isKindDerived)
+        let all = CategorySets.stored
         #expect(all.count == 19 && all[all.count - 7] == .zoosAndGardens && all[all.count - 6] == .museums && all[all.count - 5] == .lakes && all[all.count - 4] == .waterfalls && all[all.count - 3] == .unesco && all[all.count - 2] == .filmLocations && all.last == .regionalCities)
-        let groups = PlaceGroup.allCases
+        let groups = Category.allCases
         #expect(groups.count == 24 && groups[groups.count - 7] == .zoosAndGardens && groups[groups.count - 6] == .museums && groups[groups.count - 5] == .lakes && groups[groups.count - 4] == .waterfalls && groups[groups.count - 3] == .unesco && groups[groups.count - 2] == .filmLocations && groups.last == .regionalCities)
-        #expect(Interest.awardInterests.count == 18 && Interest.awardInterests.contains(.lakes))
-        #expect(PlaceGroup.curiosityGroups.count == 23 && PlaceGroup.curiosityGroups.contains(.lakes))
-        #expect(PlaceGroup.groups(enabling: [.lakes, .regionalCities]) == PlaceGroup.baseGroups + [.lakes, .regionalCities])
+        #expect(CategorySets.award18.count == 18 && CategorySets.award18.contains(.lakes))
+        #expect(Category.awarded.count == 23 && Category.awarded.contains(.lakes))
+        #expect(Category.ordered(Enabled.of([.lakes, .regionalCities])) == Category.kindDerived + [.lakes, .regionalCities])
     }
 
     @Test func aPlaceMayCarryLakesPlusOtherInterests() throws {
@@ -34,11 +34,11 @@ struct LakesTests {
         ])
         let tahoe = try #require(c.place(id: "tahoe"))
         #expect(tahoe.interests == [.castles, .lakes], "canonical order, unknown dropped")
-        #expect(tahoe.groups(enabled: [], hiddenBase: []) == [.historicSites])
-        #expect(tahoe.groups(enabled: [.lakes], hiddenBase: []) == [.historicSites, .lakes])
-        #expect(tahoe.groups(enabled: [.castles, .lakes], hiddenBase: []) == [.historicSites, .castles, .lakes])
-        #expect(tahoe.groups(enabled: [.castles, .lakes], hiddenBase: [.historicSites]) == [.castles, .lakes])
-        #expect(tahoe.group(enabled: [.lakes]) == .lakes && tahoe.group(enabled: [.castles, .lakes]) == .castles)
+        #expect(tahoe.categories(in: Enabled.of([], hidden: [])) == [.historicSites])
+        #expect(tahoe.categories(in: Enabled.of([.lakes], hidden: [])) == [.historicSites, .lakes])
+        #expect(tahoe.categories(in: Enabled.of([.castles, .lakes], hidden: [])) == [.historicSites, .castles, .lakes])
+        #expect(tahoe.categories(in: Enabled.of([.castles, .lakes], hidden: [.historicSites])) == [.castles, .lakes])
+        #expect(tahoe.primaryCategory(enabled: Enabled.of([.lakes])) == .lakes && tahoe.primaryCategory(enabled: Enabled.of([.castles, .lakes])) == .castles)
     }
 
     @Test func aLakeThatIsAlsoAParkOrHeritageSiteKeepsItsBaseGroupAndGetsTheTag() throws {
@@ -48,33 +48,36 @@ struct LakesTests {
             I.place("plain", ["US"], "landmark", "lake", feat: true, interests: ["lakes"]),
             I.place("untagged", ["US"], "landmark", "lake", feat: true),
         ])
-        #expect(try #require(c.place(id: "np")).groups(enabled: [.lakes], hiddenBase: []) == [.nationalParks, .lakes])
-        #expect(try #require(c.place(id: "wh")).groups(enabled: [.lakes], hiddenBase: []) == [.historicSites, .lakes])
+        #expect(try #require(c.place(id: "np")).categories(in: Enabled.of([.lakes], hidden: [])) == [.nationalParks, .lakes])
+        #expect(try #require(c.place(id: "wh")).categories(in: Enabled.of([.lakes], hidden: [])) == [.historicSites, .lakes])
         // Subtype "lake" is not in the no-base-group set: a featured lake is a Landmark (only city, capital, airport are not).
         let plain = try #require(c.place(id: "plain"))
-        #expect(plain.hasBaseGroup && plain.groups(enabled: [], hiddenBase: []) == [.landmarks] && plain.isShown(enabled: [], hiddenBase: []))
-        #expect(try #require(c.place(id: "untagged")).groups(enabled: [], hiddenBase: []) == [.landmarks])
+        #expect(plain.hasKindCategory && plain.categories(in: Enabled.of([], hidden: [])) == [.landmarks] && plain.isShown(in: Enabled.of([], hidden: [])))
+        #expect(try #require(c.place(id: "untagged")).categories(in: Enabled.of([], hidden: [])) == [.landmarks])
     }
 
     // MARK: Default off
 
-    @Test func aLakePlaceIsInvisibleUntilTheInterestIsOn() throws {
+    @Test func aLakePlaceJoinsItsListOnlyWhenTheInterestIsOn() throws {
         let c = try I.catalog([I.place("l1", ["FR"], "landmark", "lake", feat: false, interests: ["lakes"]),
                                I.place("l2", ["FR"], "landmark", "lake", feat: true, interests: ["lakes"]),
                                I.place("base", ["FR"], "landmark", "tower")])
         let l1 = try #require(c.place(id: "l1")), l2 = try #require(c.place(id: "l2"))
-        #expect(!l1.isShown(enabled: [], hiddenBase: []) && l1.groups(enabled: [], hiddenBase: []).isEmpty)
-        #expect(l1.isShown(enabled: [.lakes], hiddenBase: Set(PlaceGroup.baseGroups)) && l1.groups(enabled: [.lakes], hiddenBase: []) == [.lakes])
-        #expect(l2.groups(enabled: [], hiddenBase: []) == [.landmarks], "a featured lake keeps its base group")
-        func list(_ enabled: Set<Interest>, _ scope: Scope = .global, _ home: String = "FR") -> [String] {
-            I.ids(c.places(in: scope, homeCountry: home, group: .lakes, query: "", featuredOnly: true, interests: enabled))
+        #expect(l1.categories(in: Enabled.of([], hidden: [])) == [.landmarks], "not featured: still in its kind category")
+        #expect(!l1.isShown(in: []))
+        #expect(l1.isShown(in: Enabled.of([.lakes], hidden: Set(Category.kindDerived))) && l1.categories(in: Enabled.of([.lakes], hidden: [])) == [.landmarks, .lakes])
+        #expect(l2.categories(in: Enabled.of([], hidden: [])) == [.landmarks], "a featured lake keeps its base group")
+        func list(_ enabled: Set<Category>, _ scope: Scope = .global, _ home: String = "FR") -> [String] {
+            I.ids(c.places(in: scope, homeCountry: home, group: .lakes, query: "", featuredOnly: true, enabled: Enabled.of(enabled)))
         }
         #expect(list([]).isEmpty && list([.cities]).isEmpty)
-        #expect(Set(list([.lakes])) == ["l1", "l2"] && Set(list([.lakes], .home, "FR")) == ["l1", "l2"] && list([.lakes], .home, "US").isEmpty)
-        let off = I.ids(c.places(in: .global, homeCountry: "FR", kind: .landmark, query: "", featuredOnly: true))
+        #expect(Set(list([.lakes])) == ["l2"] && Set(list([.lakes], .home, "FR")) == ["l2"] && list([.lakes], .home, "US").isEmpty, "featured-only: l1 is not featured")
+        let every = c.places(in: .global, homeCountry: "FR", group: .lakes, query: "", featuredOnly: false, enabled: Enabled.of([.lakes]))
+        #expect(Set(I.ids(every)) == ["l1", "l2"])
+        let off = I.ids(c.places(in: .global, homeCountry: "FR", kind: .landmark, query: "", featuredOnly: true, enabled: Enabled.of()))
         #expect(!off.contains("l1") && off.contains("l2"))
         // Search still reaches both.
-        #expect(I.ids(c.places(in: .global, homeCountry: "FR", kind: nil, query: "l1")) == ["l1"])
+        #expect(I.ids(c.places(in: .global, homeCountry: "FR", kind: nil, query: "l1", enabled: Enabled.of())) == ["l1"])
     }
 
     // MARK: Awards
@@ -101,7 +104,7 @@ struct LakesTests {
         let c = try lakes(6)
         let r = Awards.compute(visits: visits(5), catalog: c, homeCountry: "US")
         let order = r.filter { $0.series == .interest }.compactMap(\.interest)
-        #expect(order == Interest.awardInterests)
+        #expect(order == CategorySets.award18)
         let events = ActivityJournal.build(visits: visits(5), catalog: c, homeCountry: "US")
         #expect(events.contains { $0.id == "award:interest.lakes.5" && $0.date == A.date(5) })
     }
@@ -126,7 +129,7 @@ struct LakesTests {
                      I.place("g_pro", ["US"], "protected", "x"),
                      I.place("g_his", ["US"], "landmark", "castle"), I.place("g_lm", ["US"], "landmark", "tower")]
         var ids = ["g_nat", "g_reg", "g_pro", "g_his", "g_lm"]
-        for i in Interest.awardInterests {
+        for i in CategorySets.award18 {
             specs.append(I.place("i_\(i.rawValue)", ["US"], "landmark", "x", feat: false, interests: [i.rawValue])); ids.append("i_\(i.rawValue)")
         }
         let c = try I.catalog(specs)
@@ -140,7 +143,7 @@ struct LakesTests {
 
     @Test func theLakesRingFollowsTheGenericInterestRules() throws {
         let c = try lakes(3, extra: [I.place("base")])
-        let s = Progress.summary(catalog: c, visits: [A.visit("lk001", day: 1)], scope: .global, homeCountry: "US")
+        let s = Progress.summary(catalog: c, visits: [A.visit("lk001", day: 1)], scope: .global, homeCountry: "US", enabled: Enabled.of())
         let ring = try #require(s.groups.first { $0.group == .lakes })
         #expect(ring.total == 3 && ring.visited == 1, "counted whatever is enabled, like the other award interests")
         #expect(s.total == 4)

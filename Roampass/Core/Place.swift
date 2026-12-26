@@ -5,94 +5,92 @@ enum PlaceKind: String, Codable, CaseIterable, Sendable {
     case national, regional, protected, landmark
 }
 
-/// Presentation group of a place: a finer split than `PlaceKind` (landmarks are divided) used for the Journey rings and
-/// Explore. Declaration order is the display order. Derived from kind and subtype only; see `Place.group`.
-enum PlaceGroup: String, CaseIterable, Codable, Sendable {
+/// One attribute of a place: a category. Declaration order is the display order and the canonical order of `Place.categories`.
+/// The first five are derived from `kind` / `subtype` (`Place.kindCategory`); the others are stored per place (JSON `interests`) and
+/// are off by default except Iconic cities (`AppSettings.defaultCategories`). A place may belong to several categories. The raw values
+/// are keys of the ratings, `enabledGroups`, `firsts.*`, `interest.*` ids, art and theme: never rename or reorder.
+/// See docs/architecture.md, "Categories".
+enum Category: String, CaseIterable, Codable, Sendable {
     case nationalParks, stateAndRegionalParks, natureReserves, historicSites, landmarks
-    // Interest groups: only present while the matching `Interest` is enabled.
+    // Stored categories (the former interests).
     case lighthouses, castles, mountains, diveSites, caves, capitals, cities,
          beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens, museums, lakes, waterfalls, unesco, filmLocations
     /// Regional capitals and large cities: a browsing layer only (off by default, no awards, not part of Curiosity).
     case regionalCities
 
-    /// The interest behind an interest group; nil for the five base groups.
-    var interest: Interest? { Interest(rawValue: rawValue) }
+    /// The five categories derived from kind and subtype.
+    static let kindDerived: [Category] = [.nationalParks, .stateAndRegionalParks, .natureReserves, .historicSites, .landmarks]
 
-    /// The 23 groups Curiosity asks for: the five base groups and the groups of the 18 award interests (not `regionalCities`).
-    static let curiosityGroups: [PlaceGroup] = baseGroups + Interest.awardInterests.compactMap { PlaceGroup(rawValue: $0.rawValue) }
+    /// The 23 categories with awards and Curiosity: every case but `regionalCities`.
+    static let awarded: [Category] = allCases.filter { $0 != .regionalCities }
 
-    static let baseGroups: [PlaceGroup] = [.nationalParks, .stateAndRegionalParks, .natureReserves,
-                                           .historicSites, .landmarks]
+    /// The six fixed `firsts.*` medals in display order (`unesco` is the `firsts.worldHeritage` id).
+    static let firstsOrder: [Category] = [.nationalParks, .stateAndRegionalParks, .natureReserves, .unesco, .historicSites, .landmarks]
 
-    /// The base groups, then the enabled interests' groups in `Interest` order.
-    static func groups(enabling interests: Set<Interest>) -> [PlaceGroup] {
-        groups(enabling: interests, hiddenBase: [])
-    }
+    /// The enabled categories in canonical (`allCases`) order.
+    static func ordered(_ enabled: Set<Category>) -> [Category] { allCases.filter(enabled.contains) }
 
-    /// Same, without the base groups in `hiddenBase` (interest groups listed there are ignored).
-    static func groups(enabling interests: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> [PlaceGroup] {
-        baseGroups.filter { !hiddenBase.contains($0) }
-            + Interest.allCases.filter { interests.contains($0) }.compactMap { PlaceGroup(rawValue: $0.rawValue) }
-    }
-}
+    /// True for the five categories derived from kind and subtype.
+    var isKindDerived: Bool { Category.kindDerived.contains(self) }
 
-/// An optional topic (JSON `interest`) whose places are shown only when the user turns it on. Every interest is off by
-/// default except Iconic cities (`AppSettings.defaultGroups`). A place with an interest is still listed in its base group while the interest is off, if it is featured.
-enum Interest: String, CaseIterable, Codable, Sendable {
-    case lighthouses, castles, mountains, diveSites, caves, capitals, cities,
-         beaches, skiResorts, sacredPlaces, airports, entertainmentParks, zoosAndGardens, museums, lakes, waterfalls, unesco, filmLocations
-    /// UI title "Cities": regional capitals and large cities. Default off; no award series.
-    case regionalCities
+    /// The 18 categories with an award series (`interest.<raw>.N` / `.all`): the awarded ones that are stored per place.
+    static let awardInterestCategories: [Category] = awarded.filter { !$0.isKindDerived }
 
-    /// The 18 interests with award series (every case but `regionalCities`).
-    static let awardInterests: [Interest] = allCases.filter { $0 != .regionalCities }
+    /// The stored categories (everything but the five kind-derived ones), in order.
+    static let storedCategories: [Category] = allCases.filter { !$0.isKindDerived }
 }
 
 extension Place {
-    /// national -> nationalParks, regional -> stateAndRegionalParks, protected -> natureReserves. Landmarks by exact
-    /// (case-sensitive) subtype: historic_town, archaeological_site, historical_park, historical_monument, castle, temple, mosque,
-    /// cathedral, basilica, gate -> historicSites; anything else (incl. a leftover world_heritage, cultural_landscape,
-    /// industrial_heritage) -> landmarks. UNESCO World Heritage is the `unesco` interest, not a base group.
-    var group: PlaceGroup {
-        baseGroup
+    /// The one former-name matching rule of every search: the folded former name starts with the folded query, so an old
+    /// name typed from its beginning finds the place while its other words add nothing to unrelated searches.
+    static func formerName(_ folded: [UInt8], startsWith needle: [UInt8]) -> Bool { folded.starts(with: needle) }
+
+    /// Whether `needle` (already folded with `Catalog.fold`) finds this place by one of its former names.
+    func matchesFormerName(_ needle: String) -> Bool {
+        let bytes = Array(needle.utf8)
+        return formerNames.contains { Place.formerName(Array(Catalog.fold($0).utf8), startsWith: bytes) }
     }
 
-    /// Single-valued group for labels: the group of the first enabled interest the place carries, else the base group.
-    func group(enabled: Set<Interest>) -> PlaceGroup {
-        if let i = interests.first(where: enabled.contains), let g = PlaceGroup(rawValue: i.rawValue) { return g }
-        return baseGroup
+    /// The kind-derived category used for art and tint (a city or an airport has no kind-derived category in `categories`, but its
+    /// tint and picture still follow its kind: landmarks). Never a label: a place without a category shows none.
+    var group: Category { baseGroup }
+
+    /// The stored categories of `list` in canonical order, without duplicates; the five kind-derived ones are never stored.
+    static func canonical(_ list: [Category]) -> [Category] {
+        Category.storedCategories.filter(list.contains)
     }
 
-    /// False for a city, a capital or an airport (kind landmark, subtype exactly "city", "capital" or "airport"): such a place belongs to no base
-    /// group (it is not a Landmark) and is shown only through an enabled interest.
-    var hasBaseGroup: Bool { !(kind == .landmark && (subtype == "city" || subtype == "capital" || subtype == "airport")) }
-
-    /// Every group the place belongs to: its base group when featured and not hidden, then the group of each enabled
-    /// interest it carries (canonical order).
-    func groups(enabled: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> [PlaceGroup] {
-        var out: [PlaceGroup] = []
-        if isFeatured && hasBaseGroup && !hiddenBase.contains(baseGroup) { out.append(baseGroup) }
-        for i in interests where enabled.contains(i) { if let g = PlaceGroup(rawValue: i.rawValue) { out.append(g) } }
-        return out
+    /// The category derived from kind and subtype: national -> nationalParks, regional -> stateAndRegionalParks, protected ->
+    /// natureReserves; landmarks by exact (case-sensitive) subtype: historic_town, archaeological_site, historical_park,
+    /// historical_monument, castle, temple, mosque, cathedral, basilica, gate -> historicSites, anything else -> landmarks. Nil for a
+    /// landmark with subtype exactly city, capital or airport (such a place is shown only through a stored category). UNESCO World
+    /// Heritage is the stored `unesco` category. Nil too when the computed category is landmarks and the catalog excludes the
+    /// place from it (`noLandmarks`); `group` (art and tint) does not change.
+    var kindCategory: Category? {
+        if kind == .landmark && (subtype == "city" || subtype == "capital" || subtype == "airport") { return nil }
+        let computed = baseGroup
+        return noLandmarks && computed == .landmarks ? nil : computed
     }
 
-    static func canonical(_ list: [Interest]) -> [Interest] {
-        Interest.allCases.filter(list.contains)
+    /// Every category the place belongs to, in canonical order: the kind-derived one (if any), then the stored ones. No flags,
+    /// no settings: whether the place is rated or shown is decided elsewhere.
+    var categories: [Category] { (kindCategory.map { [$0] } ?? []) + interests }
+
+    /// The categories of the place that are in `enabled`, canonical order.
+    func categories(in enabled: Set<Category>) -> [Category] { categories.filter(enabled.contains) }
+
+    /// The one visibility rule: the place belongs to at least one enabled category (the featured flag plays no part).
+    func isShown(in enabled: Set<Category>) -> Bool {
+        if let k = kindCategory, enabled.contains(k) { return true }
+        return interests.contains(where: enabled.contains)
     }
 
-    /// Featured, or belonging to an enabled interest.
-    func isShown(enabled: Set<Interest>) -> Bool {
-        (isFeatured && hasBaseGroup) || interests.contains(where: enabled.contains)
+    /// Single-valued category for labels: the first enabled stored category, else the kind-derived one, else nil.
+    func primaryCategory(enabled: Set<Category>) -> Category? {
+        interests.first(where: enabled.contains) ?? kindCategory
     }
 
-    /// Shown when its interest is enabled (whatever happens to its base group), else when featured and its base group is
-    /// not in `hiddenBase`. Interest groups listed in `hiddenBase` have no effect.
-    func isShown(enabled: Set<Interest>, hiddenBase: Set<PlaceGroup>) -> Bool {
-        if interests.contains(where: enabled.contains) { return true }
-        return isFeatured && hasBaseGroup && !hiddenBase.contains(baseGroup)
-    }
-
-    private var baseGroup: PlaceGroup {
+    private var baseGroup: Category {
         switch kind {
         case .national: return .nationalParks
         case .regional: return .stateAndRegionalParks
@@ -153,28 +151,33 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
     /// Optional catalog flag `umbrella` (absent or malformed = false): the one item of a UNESCO serial nomination whose parts are
     /// their own places. Hidden everywhere unless the user has a visit on it (see `Catalog.visibleUmbrellas`).
     let umbrella: Bool
+    /// Optional catalog flag `noLandmarks` (absent or malformed = false): the place does not belong to the computed Landmarks
+    /// category (owner decision 2026-12-25, Scripts/landmarks_exclusions.json).
+    let noLandmarks: Bool
     /// Titles of well-known films and series shot here (JSON `films`, popularity order, up to 6); blank titles are dropped.
     let films: [String]
     /// Release years aligned with `films` (same length; 0 = unknown). Display data only: search and ranking never see them.
     let filmYears: [Int]
+    /// Earlier names of the place (JSON `formerNames`): search only, never shown; the id does not change with a rename.
+    let formerNames: [String]
     /// Optional topics of the place (JSON `interests` array; the legacy single `interest` key is accepted when `interests`
-    /// is missing): canonical `Interest` order, no duplicates, unknown or malformed values dropped.
-    let interests: [Interest]
+    /// is missing): canonical `Category` order, no duplicates, unknown or malformed values dropped.
+    let interests: [Category]
     /// What the two AI models think of the place (JSON `ai`); both nil when absent or malformed. Data only.
     let opinions: PlaceOpinions
     /// Contextual ratings (RPS); nil when the place has none. Not a JSON key: storage moves to SQLite later.
     let rps: PlaceRatings?
-    /// The first interest, for callers that only need one.
-    var interest: Interest? { interests.first }
 
     init(id: String, name: String, countryCodes: [String], kind: PlaceKind, subtype: String,
          biome: Biome, latitude: Double, longitude: Double, retired: Bool = false,
          region: String? = nil, popularity: Int = 0,
-         regions: [String] = [], isFeatured: Bool = true, interest: Interest? = nil, interests: [Interest] = [],
+         regions: [String] = [], isFeatured: Bool = true, interests: [Category] = [],
          regionCountries: [String: String] = [:], opinions: PlaceOpinions = PlaceOpinions(),
          aiFeatured: Bool? = nil, aiRating: Double? = nil, aiConfidence: Double? = nil, needsReview: Bool = false,
          countryOnly: Bool = false, umbrella: Bool = false, films: [String] = [], filmYears: [Int] = [], city: String? = nil,
-         rps: PlaceRatings? = nil) {
+         rps: PlaceRatings? = nil, formerNames: [String] = [], noLandmarks: Bool = false) {
+        self.noLandmarks = noLandmarks
+        self.formerNames = formerNames
         self.rps = rps
         self.city = Place.cleanCity(city)
         self.countryOnly = countryOnly
@@ -201,14 +204,14 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         self.regionCountries = regionCountries.mapValues { $0.uppercased() }
         self.isFeatured = isFeatured
         self.popularity = popularity
-        self.interests = Place.canonical(interests + (interest.map { [$0] } ?? []))
+        self.interests = Place.canonical(interests)
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, name, countryCodes, kind, subtype, biome, latitude, longitude, retired, region, regions, regionCountries, city
         case isFeatured = "rps_featured"
         case aiFeatured = "ai_featured", aiRating = "ai_rating", aiConfidence = "ai_confidence", needsReview = "ai_review"
-        case interest, interests, countryOnly, umbrella, films, filmYears
+        case interest, interests, countryOnly, umbrella, films, filmYears, formerNames, noLandmarks
         case opinions = "ai"
         case popularity = "pop"
     }
@@ -238,18 +241,20 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         popularity = try c.decodeIfPresent(Int.self, forKey: .popularity) ?? 0
         countryOnly = ((try? c.decodeIfPresent(Bool.self, forKey: .countryOnly)) ?? nil) ?? false
         umbrella = ((try? c.decodeIfPresent(Bool.self, forKey: .umbrella)) ?? nil) ?? false
+        noLandmarks = ((try? c.decodeIfPresent(Bool.self, forKey: .noLandmarks)) ?? nil) ?? false
         let rawFilms = ((try? c.decode([LenientString].self, forKey: .films)) ?? []).map(\.value)
         let rawYears = (try? c.decode([LenientInt].self, forKey: .filmYears)) ?? []
         let cleaned = Place.cleanFilms(rawFilms, years: rawYears.count == rawFilms.count ? rawYears.map(\.value) : [])
         films = cleaned.titles
         filmYears = cleaned.years
+        formerNames = ((try? c.decode([LenientString].self, forKey: .formerNames)) ?? []).compactMap(\.value)
         opinions = c.contains(.opinions) ? ((try? c.decode(PlaceOpinions.self, forKey: .opinions)) ?? PlaceOpinions()) : PlaceOpinions()
         if c.contains(.interests) {
             let raw = (try? c.decode([String].self, forKey: .interests)) ?? []
-            interests = Place.canonical(raw.compactMap(Interest.init(rawValue:)))
+            interests = Place.canonical(raw.compactMap(Category.init(rawValue:)))
         } else {
-            let legacy = ((try? c.decodeIfPresent(String.self, forKey: .interest)) ?? nil).flatMap(Interest.init(rawValue:))
-            interests = legacy.map { [$0] } ?? []
+            let legacy = ((try? c.decodeIfPresent(String.self, forKey: .interest)) ?? nil).flatMap(Category.init(rawValue:))
+            interests = Place.canonical(legacy.map { [$0] } ?? [])
         }
     }
 
@@ -295,6 +300,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(id, forKey: .id)
         try c.encode(name, forKey: .name)
+        if !formerNames.isEmpty { try c.encode(formerNames, forKey: .formerNames) }
         try c.encode(countryCodes, forKey: .countryCodes)
         try c.encode(kind, forKey: .kind)
         try c.encode(subtype, forKey: .subtype)
@@ -316,6 +322,7 @@ struct Place: Codable, Hashable, Sendable, Identifiable {
         if !opinions.isEmpty { try c.encode(opinions, forKey: .opinions) }
         if countryOnly { try c.encode(true, forKey: .countryOnly) }
         if umbrella { try c.encode(true, forKey: .umbrella) }
+        if noLandmarks { try c.encode(true, forKey: .noLandmarks) }
         if !films.isEmpty { try c.encode(films, forKey: .films) }
         if filmYears.contains(where: { $0 > 0 }) { try c.encode(filmYears, forKey: .filmYears) }
     }

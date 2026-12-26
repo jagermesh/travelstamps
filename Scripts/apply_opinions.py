@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adds the AI opinion ratings to Roampass/Resources/catalog.json (data only; the app does not use them for behaviour).
+"""Adds the AI opinion ratings to Scripts/data/catalog.json (data only; the app does not use them for behaviour).
 
 Reads ONLY Scripts/opinions/claude-sonnet.json and Scripts/opinions/gpt-6.2.json (each: "places": id -> {f, rg, rgc, rc, rcc, conf, n}).
 Every place found in a file gets  "ai": {"claude": [f, rg, rgc, rc, rcc], "gpt": [f, rg, rgc, rc, rcc]}  in exactly that order, f as 0/1,
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalog_io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CATALOG = os.path.join(os.path.dirname(HERE), 'Roampass', 'Resources', 'catalog.json')
+CATALOG = os.path.join(os.path.dirname(HERE), 'Scripts', 'data', 'catalog.json')
 SOURCES = (('claude', os.path.join(HERE, 'opinions', 'claude-sonnet.json')), ('gpt', os.path.join(HERE, 'opinions', 'gpt-6.2.json')))
 FIELDS = ('f', 'rg', 'rgc', 'rc', 'rcc')
 

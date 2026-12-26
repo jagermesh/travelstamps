@@ -139,9 +139,9 @@ extension Award {
     }
 
     /// For "interest.<name>.<n>" and "interest.<name>.all": the interest and the threshold (nil for "all").
-    var interestParts: (interest: Interest, count: Int?)? {
+    var interestParts: (interest: Category, count: Int?)? {
         let parts = id.split(separator: ".")
-        guard series == .interest, parts.count == 3, let i = Interest(rawValue: String(parts[1])) else { return nil }
+        guard series == .interest, parts.count == 3, let i = Category(rawValue: String(parts[1])) else { return nil }
         if parts[2] == "all" { return (i, nil) }
         return Int(parts[2]).map { (i, $0) }
     }

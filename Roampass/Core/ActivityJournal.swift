@@ -39,7 +39,6 @@ enum ActivityJournal {
     /// awards (by id), then new country, then visited, then checked in, then by id. A place with a check-in also gets a
     /// `checkin:<place>` event dated by its earliest `checkedInAt` (known, non-retired places only).
     static func build(visits: [Visit], catalog: Catalog, homeCountry: String,
-                      interests _: Set<Interest> = [], hiddenBase _: Set<PlaceGroup> = [],
                       tips: [TipRecord] = [], remembered: [RememberedCompletion] = []) -> [ActivityEvent] {
         let dated = Awards.datedVisits(visits, catalog: catalog, homeCountry: homeCountry)
         var events: [ActivityEvent] = []

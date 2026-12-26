@@ -1,0 +1,413 @@
+{
+  "packet": "C050",
+  "places": [
+    {
+      "id": "wd:Q7680872",
+      "name": "Tamarack Ski Area",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks"
+      ],
+      "region": "Idaho",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        46.8029,
+        -116.829
+      ],
+      "facts": {},
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps": "Бывшая зона катания, подъёмное оборудование распродано.",
+        "/rps_country/US": "Бывшая зона катания, подъёмное оборудование распродано.",
+        "/rps_country_interest/US/landmarks": "Бывшая зона катания, подъёмное оборудование распродано.",
+        "/rps_interest/landmarks": "Бывшая зона катания, подъёмное оборудование распродано."
+      }
+    },
+    {
+      "id": "wd:Q3380656",
+      "name": "Ramappa Temple",
+      "kind": "landmark",
+      "subtype": "temple",
+      "groups": [
+        "historicSites",
+        "sacredPlaces",
+        "unesco"
+      ],
+      "region": "Telangana",
+      "films": [],
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "coordinates": [
+        18.2594,
+        79.9425
+      ],
+      "facts": {
+        "shortDescription": "13th century Kakatiya temple in Telangana",
+        "areaSquareKm": 0.0593
+      },
+      "paths": [
+        "/rps_country_interest/IN/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q13424404",
+      "name": "Karon Beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Phuket",
+      "films": [],
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      ],
+      "coordinates": [
+        7.8426,
+        98.2938
+      ],
+      "facts": {
+        "shortDescription": "beach on Phuket/Thailand"
+      },
+      "paths": [
+        "/rps_country_interest/TH/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q4318583",
+      "name": "Nida Lighthouse",
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "groups": [
+        "landmarks",
+        "lighthouses"
+      ],
+      "region": "Neringa Municipality",
+      "films": [],
+      "countries": [
+        {
+          "code": "LT",
+          "name": "Lithuania"
+        }
+      ],
+      "coordinates": [
+        55.3051,
+        20.9949
+      ],
+      "facts": {
+        "shortDescription": "lighthouse in Lithuania",
+        "heightMeters": 27.0,
+        "inceptionYear": 1945
+      },
+      "paths": [
+        "/rps_country_interest/LT/lighthouses",
+        "/rps_interest/lighthouses"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q870063",
+      "name": "Hkakabo Razi",
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "region": "Kachin State",
+      "films": [],
+      "countries": [
+        {
+          "code": "MM",
+          "name": "Myanmar"
+        }
+      ],
+      "coordinates": [
+        28.3331,
+        97.4667
+      ],
+      "facts": {
+        "shortDescription": "mountain in Myanmar",
+        "elevationMeters": 5881.0,
+        "prominenceMeters": 904
+      },
+      "paths": [
+        "/rps_country_interest/MM/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2047700",
+      "name": "Lala Mustafa Pasha Mosque",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "CY",
+          "name": "Cyprus"
+        }
+      ],
+      "coordinates": [
+        35.1249,
+        33.9427
+      ],
+      "facts": {
+        "shortDescription": "mosque in Northern Cyprus, former catholic cathedral",
+        "architecturalStyle": "Gothic architecture"
+      },
+      "paths": [
+        "/rps_country_interest/CY/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q740076",
+      "name": "Nea Moni of Chios",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Decentralized Administration of the Aegean",
+      "films": [],
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "coordinates": [
+        38.3739,
+        26.0556
+      ],
+      "facts": {
+        "shortDescription": "11th-century monastery on the island of Chios, Greece",
+        "architecturalStyle": "Byzantine architecture",
+        "inceptionYear": 1001
+      },
+      "paths": [
+        "/rps_country_interest/GR/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2552354",
+      "name": "Wat Phra Mahathat",
+      "kind": "landmark",
+      "subtype": "temple",
+      "groups": [
+        "historicSites",
+        "sacredPlaces",
+        "unesco"
+      ],
+      "region": "Nakhon Si Thammarat",
+      "films": [],
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand"
+        }
+      ],
+      "coordinates": [
+        8.4114,
+        99.9667
+      ],
+      "facts": {
+        "shortDescription": "Buddhist temple in Nakhon Si Thammarat, Thailand"
+      },
+      "paths": [
+        "/rps_country_interest/TH/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q215662",
+      "name": "Monte Perdido",
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "region": "Aragon",
+      "films": [],
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "coordinates": [
+        42.6739,
+        0.0333
+      ],
+      "facts": {
+        "shortDescription": "mountain in Huesca, next to the border with France",
+        "elevationMeters": 3355.0,
+        "prominenceMeters": 973
+      },
+      "paths": [
+        "/rps_country_interest/ES/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q7041122",
+      "name": "Nissi beach",
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "region": "Famagusta District",
+      "films": [],
+      "countries": [
+        {
+          "code": "CY",
+          "name": "Cyprus"
+        }
+      ],
+      "coordinates": [
+        34.988,
+        33.969
+      ],
+      "facts": {
+        "shortDescription": "beach, Agia Napa, Cyprus"
+      },
+      "paths": [
+        "/rps_country_interest/CY/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1487492",
+      "name": "Les Combarelles",
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "region": "Nouvelle-Aquitaine",
+      "films": [],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        44.9436,
+        1.0422
+      ],
+      "facts": {
+        "shortDescription": "cave with prehistoric art in southwestern France"
+      },
+      "paths": [
+        "/rps_country_interest/FR/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2164885",
+      "name": "Litomyšl Castle",
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "castles",
+        "historicSites",
+        "unesco"
+      ],
+      "region": "Pardubice Region",
+      "films": [],
+      "countries": [
+        {
+          "code": "CZ",
+          "name": "Czech Republic"
+        }
+      ],
+      "coordinates": [
+        49.8734,
+        16.3126
+      ],
+      "facts": {
+        "shortDescription": "Renaissance chateau in Litomyšl",
+        "architecturalStyle": "Renaissance architecture"
+      },
+      "paths": [
+        "/rps_country_interest/CZ/castles",
+        "/rps_interest/castles"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1262226",
+      "name": "Jvari",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Mtskheta-Mtianeti",
+      "films": [],
+      "countries": [
+        {
+          "code": "GE",
+          "name": "Georgia"
+        }
+      ],
+      "coordinates": [
+        41.8384,
+        44.7333
+      ],
+      "facts": {
+        "shortDescription": "monastery in Georgia (country)",
+        "inceptionYear": 501
+      },
+      "paths": [
+        "/rps_country_interest/GE/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

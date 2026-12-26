@@ -1,7 +1,7 @@
 # Place details builder
 
-`Scripts/build_details.py` builds `Roampass/Resources/details.sqlite` (via `Scripts/details_store.py`; each row is one record in the format of Core `PlaceDetails`:
-`{"details": {"wd:Q…": {…PlaceDetails…}}}`) for the places in `Roampass/Resources/catalog.json`.
+`Scripts/build_details.py` builds `Scripts/data/details.sqlite` (via `Scripts/details_store.py`; each row is one record in the format of Core `PlaceDetails`:
+`{"details": {"wd:Q…": {…PlaceDetails…}}}`) for the places in `Scripts/data/catalog.json`.
 Python 3 standard library only.
 
 ## Rerun
@@ -24,6 +24,10 @@ A full cold run is ~850 requests (about 15 minutes). The script prints a coverag
 | NPS Data API (optional) | hours, fees, phone, email, address for US national places | US public domain | `National Park Service / Public domain (US Government) / https://www.nps.gov/<parkCode>/` |
 
 Nothing else (no OpenStreetMap, Google, Protected Planet). The app must show the sources next to the data.
+
+Own text (owner decision 2026-12-25): an entry of `owner_landmarks.json` may carry `details` (our own text with the source `Roampass / Original text`, empty url), which `details_store.save` puts in place of the fetched record, so no rebuild brings the Wikipedia / Wikidata fields back (today only Massanutten, whose Wikipedia article is the census-designated place).
+
+Owner corrections (2026-12-25): `details_blocklist.json` lists fields to `drop` and values to `set` per place, and `details_store.save` applies both, so every writer (`apply_facts.py` too) keeps them. `dropValue` removes a field only while it has the listed wrong value. `dropArticle` (2026-12-26) removes `wikipediaURL`, `summary` and the Wikipedia credit together while a record links an article about a different object.
 
 ## NPS data (optional)
 

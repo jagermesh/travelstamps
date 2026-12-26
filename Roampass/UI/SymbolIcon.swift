@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Category glyphs that have no SF Symbol. `PlaceGroup.symbol` returns an SF Symbol name for every group except waterfalls and caves,
+/// Category glyphs that have no SF Symbol. `Category.symbol` returns an SF Symbol name for every group except waterfalls and caves,
 /// which return `SymbolIcon.waterfall` / `SymbolIcon.cave`; draw any symbol string through `SymbolIcon` and both cases work.
 ///
 /// `SymbolIcon` behaves like `Image(systemName:)`: it is sized by the surrounding `.font(...)` (so `.font(.system(size: 22, weight: .semibold))`

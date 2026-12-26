@@ -88,7 +88,7 @@ struct CatalogAliasTests {
         let c = try Self.make(aliases: "{\"wd:oldret\":\"wd:ret\"}")
         #expect(c.place(id: "wd:oldret")?.retired == true)
         #expect(c.activeKind(ofID: "wd:oldret", in: .global, homeCountry: "US") == nil)
-        let s = Progress.summary(catalog: c, visits: [visit("wd:oldret")], scope: .global, homeCountry: "US")
+        let s = Progress.summary(catalog: c, visits: [visit("wd:oldret")], scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(s.visited == 0)
         #expect(Awards.datedVisits([visit("wd:oldret")], catalog: c, homeCountry: "US").isEmpty)
     }
@@ -100,7 +100,7 @@ struct CatalogAliasTests {
         #expect(c.place(id: "wd:gone") == nil)
         #expect(c.place(id: "wd:missing") == nil)
         let vs = [visit("wd:gone", day: 1)]
-        #expect(Progress.summary(catalog: c, visits: vs, scope: .global, homeCountry: "US").visited == 0)
+        #expect(Progress.summary(catalog: c, visits: vs, scope: .global, homeCountry: "US", enabled: Enabled.of()).visited == 0)
         #expect(Awards.datedVisits(vs, catalog: c, homeCountry: "US").isEmpty)
         #expect(ActivityJournal.build(visits: vs, catalog: c, homeCountry: "US").allSatisfy { $0.id != "visited:wd:gone" })
         #expect(PassportPages.build(visits: vs, catalog: c, homeCountry: "US").visitedCount == 0)
@@ -117,7 +117,7 @@ struct CatalogAliasTests {
         #expect(c.place(id: "wd:b") == nil)
         #expect(c.place(id: "wd:s") == nil)
         let vs = [visit("wd:a"), visit("wd:b"), visit("wd:s"), visit("wd:kept")]
-        _ = Progress.summary(catalog: c, visits: vs, scope: .global, homeCountry: "US")
+        _ = Progress.summary(catalog: c, visits: vs, scope: .global, homeCountry: "US", enabled: Enabled.of())
         _ = Awards.compute(visits: vs, catalog: c, homeCountry: "US")
         _ = ActivityJournal.build(visits: vs, catalog: c, homeCountry: "US")
         #expect(c.place(id: "wd:kept")?.id == "wd:kept")
@@ -134,22 +134,22 @@ struct CatalogAliasTests {
     @Test func progressCountsAnAliasedVisitForTheKeptPlace() throws {
         let c = try cat()
         for scope in [Scope.global, .home] {
-            let old = Progress.summary(catalog: c, visits: [visit("wd:old")], scope: scope, homeCountry: "US")
-            let kept = Progress.summary(catalog: c, visits: [visit("wd:kept")], scope: scope, homeCountry: "US")
+            let old = Progress.summary(catalog: c, visits: [visit("wd:old")], scope: scope, homeCountry: "US", enabled: Enabled.of())
+            let kept = Progress.summary(catalog: c, visits: [visit("wd:kept")], scope: scope, homeCountry: "US", enabled: Enabled.of())
             #expect(old == kept)
             #expect(old.visited == 1)
         }
         // Scope follows the kept place: FR alias is outside a US home scope, inside a FR one.
-        #expect(Progress.summary(catalog: c, visits: [visit("wd:oldfr")], scope: .home, homeCountry: "US").visited == 0)
-        #expect(Progress.summary(catalog: c, visits: [visit("wd:oldfr")], scope: .home, homeCountry: "FR").visited == 1)
+        #expect(Progress.summary(catalog: c, visits: [visit("wd:oldfr")], scope: .home, homeCountry: "US", enabled: Enabled.of()).visited == 0)
+        #expect(Progress.summary(catalog: c, visits: [visit("wd:oldfr")], scope: .home, homeCountry: "FR", enabled: Enabled.of()).visited == 1)
     }
 
     @Test func progressCountsDroppedAndKeptVisitsOnce() throws {
         let c = try cat()
         let s = Progress.summary(catalog: c, visits: [visit("wd:old"), visit("wd:kept"), visit("wd:old")],
-                                 scope: .global, homeCountry: "US")
+                                 scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(s.visited == 1)
-        #expect(s == Progress.summary(catalog: c, visits: [visit("wd:kept")], scope: .global, homeCountry: "US"))
+        #expect(s == Progress.summary(catalog: c, visits: [visit("wd:kept")], scope: .global, homeCountry: "US", enabled: Enabled.of()))
     }
 
     @Test func datedVisitsUseTheKeptPlaceTheEarliestDateAndTheEarliestCheckIn() throws {
@@ -235,9 +235,9 @@ struct CatalogAliasTests {
 
     @Test func suggestionsSkipAVisitedPlaceStoredUnderADroppedID() throws {
         let c = try Self.make(aliases: Self.table, extra: [])
-        let all = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: []).map(\.id)
+        let all = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [], enabled: Enabled.of()).map(\.id)
         #expect(all.contains("wd:kept"))
-        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: ["wd:old"]).map(\.id)
+        let r = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: ["wd:old"], enabled: Enabled.of()).map(\.id)
         #expect(!r.contains("wd:kept"))
         #expect(r.contains("wd:other"))
         #expect(r.count == all.count - 1)
@@ -283,7 +283,7 @@ struct CatalogAliasTests {
         let vs = [visit("wd:old", day: 3, created: 1, checkedIn: 9, note: "n"), visit("wd:kept", day: 8, created: 5)]
         let copy = vs
         _ = VisitResolver.resolve(vs, catalog: c)
-        _ = Progress.summary(catalog: c, visits: vs, scope: .global, homeCountry: "US")
+        _ = Progress.summary(catalog: c, visits: vs, scope: .global, homeCountry: "US", enabled: Enabled.of())
         _ = Awards.compute(visits: vs, catalog: c, homeCountry: "US")
         _ = ActivityJournal.build(visits: vs, catalog: c, homeCountry: "US")
         #expect(vs == copy)

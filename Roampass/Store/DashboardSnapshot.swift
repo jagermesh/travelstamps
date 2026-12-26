@@ -27,8 +27,6 @@ struct DashboardSnapshot: Sendable {
         var scope: Scope
         var home: String
         var keys: Set<VisitKey>
-        var interests: Set<Interest> = []
-        var hiddenBase: Set<PlaceGroup> = []
     }
 
     /// What this snapshot was computed for.
@@ -43,7 +41,7 @@ struct DashboardSnapshot: Sendable {
     /// The "N of M places explored" figures behind the single bar (visited / total listed places of the scope).
     var summary: ProgressSummary
     /// Groups in which at least one visited place of the scope lies, all groups counted (Settings' switches ignored).
-    var groupsPresent: [PlaceGroup]
+    var groupsPresent: [Category]
     /// Newest month first, then "Date unknown". Months come from `visitedAt` only, never from the creation date.
     var months: [JourneyMonth]
     /// The four most recently earned medals (series and collection medals, worldwide), newest first; behind the summary card's third page.
@@ -51,7 +49,7 @@ struct DashboardSnapshot: Sendable {
 
     static func compute(_ input: Input, visits visitList: [Visit], catalog: Catalog, calendar: Calendar = .current) -> DashboardSnapshot {
         let visits = Dictionary(visitList.map { ($0.placeID, $0) }, uniquingKeysWith: { a, _ in a })
-        let collected = catalog.places(in: input.scope, homeCountry: input.home, kind: nil, query: "", includingCountryOnly: true,
+        let collected = catalog.places(in: input.scope, homeCountry: input.home, kind: nil, query: "", enabled: [], includingCountryOnly: true,
                                     visitedIDs: Set(visitList.map(\.placeID)))
             .filter { visits[$0.id] != nil }
         let continents = Set(collected.compactMap { p in
@@ -84,9 +82,11 @@ struct DashboardSnapshot: Sendable {
         }
         if !undated.isEmpty { months.append(JourneyMonth(id: "unknown", title: "Date unknown", places: undated)) }
 
-        let allInterests = Set(Interest.allCases)
-        var present = Set<PlaceGroup>()
-        for p in collected { present.formUnion(p.groups(enabled: allInterests, hiddenBase: [])) }
+        // A visited place shows every category it belongs to, rated or not.
+        var present = Set<Category>()
+        for p in collected { present.formUnion(p.categories) }
+        // The "N of M places explored" figures never include the Cities layer (the summary is computed without the enabled set), so no
+        // Settings toggle is part of the input and none recomputes the Journey.
         let summary = Progress.summary(catalog: catalog, visits: visitList, scope: input.scope, homeCountry: input.home)
         return DashboardSnapshot(
             input: input,
@@ -95,7 +95,7 @@ struct DashboardSnapshot: Sendable {
             countries: Set(collected.compactMap { $0.primaryCountry(home: input.home) }).count,
             continents: continents,
             summary: summary,
-            groupsPresent: PlaceGroup.allCases.filter(present.contains),
+            groupsPresent: Category.allCases.filter(present.contains),
             months: months,
             latestAwards: latestAwards(visits: visitList, catalog: catalog, home: input.home))
     }
@@ -112,9 +112,9 @@ struct DashboardSnapshot: Sendable {
 struct PlaceQuery: Hashable, Sendable {
     var scope: Scope
     var home: String
-    var group: PlaceGroup?
-    var interests: Set<Interest> = []
-    var hiddenBase: Set<PlaceGroup> = []
+    var group: Category?
+    /// The categories the user turned on: the one visibility rule of every list.
+    var enabled: Set<Category> = []
     var text: String
     /// Ids of the series umbrellas the user has visited (`Catalog.visitedUmbrellaIDs`): they are listed like any place.
     var visitedUmbrellas: Set<String> = []
@@ -131,12 +131,12 @@ struct PlaceQuery: Hashable, Sendable {
         let result = await Task.detached(priority: .userInitiated) {
             if let group = query.group {
                 return catalog.places(in: query.scope, homeCountry: query.home, group: group, query: query.text,
-                                      featuredOnly: query.featuredOnly, interests: query.interests,
-                                      hiddenBase: query.hiddenBase, visitedIDs: query.visitedUmbrellas)
+                                      featuredOnly: query.featuredOnly, enabled: query.enabled,
+                                      visitedIDs: query.visitedUmbrellas)
             }
             return catalog.places(in: query.scope, homeCountry: query.home, kind: nil, query: query.text,
-                                  featuredOnly: query.featuredOnly, interests: query.interests,
-                                  hiddenBase: query.hiddenBase, visitedIDs: query.visitedUmbrellas)
+                                  featuredOnly: query.featuredOnly, enabled: query.enabled,
+                                  visitedIDs: query.visitedUmbrellas)
         }.value
         return Task.isCancelled ? nil : result
     }

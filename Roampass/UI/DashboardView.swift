@@ -26,15 +26,14 @@ struct DashboardView: View {
     @State private var visitedMatches: Set<String>?
     @AppStorage("journey.visitedCompact") private var compact = false
     /// Category filter over the visits (union); only groups with a visited place in the scope are offered.
-    @State private var selectedGroups: Set<PlaceGroup> = []
+    @State private var selectedGroups: Set<Category> = []
 
     var body: some View {
         let home = settings.homeCountry(in: catalog)
         let visits = resolvedVisits(entities, catalog: catalog)
         let target = settings.scopeTarget(in: catalog)
         let scope = target.scope
-        let input = DashboardSnapshot.Input(scope: scope, home: target.home, keys: Set(visits.values.map(\.key)),
-                                            interests: settings.interests, hiddenBase: settings.hiddenBase)
+        let input = DashboardSnapshot.Input(scope: scope, home: target.home, keys: Set(visits.values.map(\.key)))
 
         NavigationStack {
             ScrollView {
@@ -85,7 +84,7 @@ struct DashboardView: View {
                 var out = Set<String>()
                 for p in months.flatMap(\.places) {
                     let hay = [p.name] + p.countryCodes.map { catalog.profile(for: $0)?.name ?? $0 } + p.allRegions
-                    if hay.contains(where: { Catalog.fold($0).contains(needle) }) { out.insert(p.id) }
+                    if hay.contains(where: { Catalog.fold($0).contains(needle) }) || p.matchesFormerName(needle) { out.insert(p.id) }
                 }
                 return out
             }.value
@@ -117,12 +116,11 @@ struct DashboardView: View {
                 CategoryChipRow(groups: snap.groupsPresent, selection: $selectedGroups)
             }
             let query = visitedQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-            let all = Set(Interest.allCases)
             let wanted = selectedGroups
             let sections: [JourneyMonth] = (query.isEmpty && wanted.isEmpty) ? snap.months : snap.months.compactMap { m in
                 let kept = m.places.filter { p in
                     (query.isEmpty || (visitedMatches?.contains(p.id) ?? false))
-                        && (wanted.isEmpty || !wanted.isDisjoint(with: p.groups(enabled: all, hiddenBase: [])))
+                        && (wanted.isEmpty || !wanted.isDisjoint(with: p.categories))
                 }
                 return kept.isEmpty ? nil : JourneyMonth(id: m.id, title: m.title, places: kept)
             }
@@ -161,18 +159,18 @@ struct DashboardView: View {
             : selectedGroups.count > 1 ? "Search selected categories" : "Search visited places"
     }
 
-    /// The summary card: a small pager (Rank, Summary, Top interests, Latest badges), always starting on the first page, remembering nothing.
+    /// The summary card: a small pager (Rank, Summary, Top categories, Latest badges), always starting on the first page, remembering nothing.
     /// A tap opens Progress; a horizontal swipe (or, for VoiceOver, an adjustable swipe) changes the page.
     private func summaryStrip(_ snap: DashboardSnapshot) -> some View {
-        let pageTitles = ["Rank", "Summary", "Top interests", "Latest badges"]
-        let tops = topInterests(snap)
+        let pageTitles = ["Rank", "Summary", "Top categories", "Latest badges"]
+        let tops = topCategories(snap)
         return VStack(spacing: 6) {
             // Native paging: the pages follow the finger and snap; a tap anywhere opens Awards & Progress.
             ScrollView(.horizontal) {
                 HStack(spacing: 0) {
                     rankPage.id(0).containerRelativeFrame(.horizontal)
                     summaryPageContent(snap).id(1).containerRelativeFrame(.horizontal)
-                    interestsPage(tops).id(2).containerRelativeFrame(.horizontal)
+                    categoriesPage(tops).id(2).containerRelativeFrame(.horizontal)
                     awardsPage(snap.latestAwards).id(3).containerRelativeFrame(.horizontal)
                 }
                 .scrollTargetLayout()
@@ -218,7 +216,7 @@ struct DashboardView: View {
 
     private var summaryPage: Int { pageID ?? 0 }
 
-    /// The tallest page at the default text size: Top interests (ring 60 + title 16 + count 13 + gaps 8 = about 97 pt) and Latest badges (about 100 pt) are the tallest, none is shrunk; the
+    /// The tallest page at the default text size: Top categories (ring 60 + title 16 + count 13 + gaps 8 = about 97 pt) and Latest badges (about 100 pt) are the tallest, none is shrunk; the
     /// other pages measure 76 to 84 pt and sit centred in the same height. One value for every page, so the card never changes height. Scales with Dynamic Type (up to 1.6x), a fixed 330 pt for the accessibility sizes.
     private var pagerHeight: CGFloat { dynamicTypeSize >= .accessibility1 ? 330 : 108 * min(1.6, max(1, pagerScale)) }
 
@@ -233,8 +231,8 @@ struct DashboardView: View {
         router.tab = .awards
     }
 
-    private func topInterests(_ snap: DashboardSnapshot) -> [GroupProgress] {
-        Array(snap.summary.groups.filter { $0.group.interest != nil && $0.visited > 0 }
+    private func topCategories(_ snap: DashboardSnapshot) -> [GroupProgress] {
+        Array(snap.summary.groups.filter { !$0.group.isKindDerived && $0.visited > 0 }
             .sorted { $0.visited != $1.visited ? $0.visited > $1.visited : $0.group.title < $1.group.title }.prefix(3))
     }
 
@@ -251,7 +249,7 @@ struct DashboardView: View {
         case 1:
             return "\(snap.places) \(snap.places == 1 ? "place" : "places"), \(snap.countries) \(snap.countries == 1 ? "country" : "countries"), \(snap.continents) \(snap.continents == 1 ? "continent" : "continents"). \(explored(snap).visited) of \(explored(snap).total) places explored."
         case 2:
-            return tops.isEmpty ? "Visit a place to see your interests here"
+            return tops.isEmpty ? "Visit a place to see your categories here"
                 : tops.map { "\($0.group.title), \($0.visited) of \($0.total) \($0.total == 1 ? "place" : "places") visited" }.joined(separator: ". ")
         default:
             return snap.latestAwards.isEmpty ? "No badges yet"
@@ -263,10 +261,10 @@ struct DashboardView: View {
         a.earnedAt.map { $0.formatted(date: .abbreviated, time: .omitted) } ?? ""
     }
 
-    private func interestsPage(_ tops: [GroupProgress]) -> some View {
+    private func categoriesPage(_ tops: [GroupProgress]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             if tops.isEmpty {
-                Text("Visit a place to see your interests here").font(.subheadline).foregroundStyle(Theme.slate)
+                Text("Visit a place to see your categories here").font(.subheadline).foregroundStyle(Theme.slate)
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 HStack(alignment: .top, spacing: 8) {

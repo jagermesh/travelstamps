@@ -7,8 +7,8 @@ import Foundation
 //
 // Assumed Core API:
 //   struct RememberedCompletion: Hashable, Sendable { let id: String; let date: Date }   (memberwise init(id:date:))
-//   Awards.compute(visits:catalog:homeCountry:interests:hiddenBase:tips:remembered: [RememberedCompletion] = [])
-//   ActivityJournal.build(visits:catalog:homeCountry:interests:hiddenBase:tips:remembered: [RememberedCompletion] = [])
+//   Awards.compute(visits:catalog:homeCountry:tips:remembered: [RememberedCompletion] = [])
+//   ActivityJournal.build(visits:catalog:homeCountry:tips:remembered: [RememberedCompletion] = [])
 //   Awards.newlyCompleted(visits:catalog:homeCountry:remembered:) -> [RememberedCompletion]
 //       completion medals earned by computation whose id is NOT in `remembered`, with the computed date, sorted by id
 //       (what the Store should persist).
@@ -22,8 +22,8 @@ struct RememberedCompletionTests {
     private func rc(_ id: String, _ day: Double) -> RememberedCompletion { RememberedCompletion(id: id, date: A.date(day)) }
 
     private func compute(_ v: [Visit], _ c: Catalog, _ remembered: [RememberedCompletion] = [], home: String = "ZZ",
-                         interests: Set<Interest> = [], hidden: Set<PlaceGroup> = [], tips: [TipRecord] = []) -> [AwardSeriesResult] {
-        Awards.compute(visits: v, catalog: c, homeCountry: home, interests: interests, hiddenBase: hidden, tips: tips, remembered: remembered)
+                         interests: Set<Category> = [], hidden: Set<Category> = [], tips: [TipRecord] = []) -> [AwardSeriesResult] {
+        Awards.compute(visits: v, catalog: c, homeCountry: home, tips: tips, remembered: remembered)
     }
 
     // MARK: Fixtures
@@ -31,7 +31,7 @@ struct RememberedCompletionTests {
     /// `total` tagged castles (t001...).
     private func castles(_ total: Int) throws -> Catalog {
         try I.catalog((1...total).map { I.place(String(format: "t%03d", $0), ["US"], "landmark", "x", feat: $0 % 2 == 0,
-                                                 interests: [Interest.castles.rawValue]) } + [I.place("n1")])
+                                                 interests: [Category.castles.rawValue]) } + [I.place("n1")])
     }
 
     private func castleVisits(_ n: Int, startDay: Double = 1) -> [Visit] {
@@ -48,7 +48,7 @@ struct RememberedCompletionTests {
                      I.place("g_pro", ["US"], "protected", "x"),
                      I.place("g_his", ["US"], "landmark", "castle"), I.place("g_lm", ["US"], "landmark", "tower")]
         var ids = ["g_nat", "g_reg", "g_pro", "g_his", "g_lm"]
-        for i in Interest.awardInterests {
+        for i in CategorySets.award18 {
             specs.append(I.place("i_\(i.rawValue)", ["US"], "landmark", "x", feat: false, interests: [i.rawValue]))
             ids.append("i_\(i.rawValue)")
         }
@@ -121,7 +121,7 @@ struct RememberedCompletionTests {
         let (c, ids) = try curiosityCatalog()
         let v = ids.enumerated().map { X.visit($0.element, day: Double($0.offset + 1)) }
         let all = Awards.newlyCompleted(visits: v, catalog: c, homeCountry: "ZZ", remembered: [])
-        let expected = ["countries.all", "curiosity.all"] + Interest.awardInterests.map { "interest.\($0.rawValue).all" }
+        let expected = ["countries.all", "curiosity.all"] + CategorySets.award18.map { "interest.\($0.rawValue).all" }
         #expect(all.map(\.id) == expected.sorted())
         let curiosity = try #require(all.first { $0.id == "curiosity.all" })
         #expect(curiosity.date == A.date(Double(ids.count)))
@@ -169,7 +169,7 @@ struct RememberedCompletionTests {
         let base = A.snapshot(compute(v, c))
         let junk = ["foo.all", "", "interest.nope.all", "places.5", "countries.5", "continents.europe", "continents.next",
                     "curiosity.next", "interest.castles.5", "interest.castles.10", "checkins.100", "firsts.nationalParks",
-                    "supporter.trailCompanion", "interest.castles.all.extra", "Interest.castles.all", "interest.castles.ALL"]
+                    "supporter.trailCompanion", "interest.castles.all.extra", "Category.castles.all", "interest.castles.ALL"]
         #expect(A.snapshot(compute(v, c, junk.map { rc($0, 1) })) == base)
         #expect(Awards.newlyCompleted(visits: v, catalog: c, homeCountry: "ZZ", remembered: junk.map { rc($0, 1) })
                 == Awards.newlyCompleted(visits: v, catalog: c, homeCountry: "ZZ", remembered: []), "junk ids remember nothing")
@@ -203,7 +203,7 @@ struct RememberedCompletionTests {
     @Test func aRememberedCompletionNeverHidesTheOtherLockedMedalsOfOtherSeries() throws {
         let c = try castles(12)
         let r = compute(castleVisits(10), c, [rc("interest.castles.all", 100)])
-        for i in Interest.awardInterests where i != .castles {
+        for i in CategorySets.award18 where i != .castles {
             let s = try X.interest(r, i)
             #expect(s.earned.isEmpty)
         }
@@ -271,8 +271,8 @@ struct RememberedCompletionTests {
         let list = [rc("interest.castles.all", 100)]
         let reference = A.snapshot(compute(v, c, list))
         for home in ["US", "FR", "ZZ", ""] {
-            for interests in [Set<Interest>(), [.castles], Set(Interest.allCases)] {
-                for hidden in [Set<PlaceGroup>(), Set(PlaceGroup.baseGroups)] {
+            for interests in [Set<Category>(), [.castles], Set(CategorySets.stored)] {
+                for hidden in [Set<Category>(), Set(Category.kindDerived)] {
                     #expect(A.snapshot(compute(v, c, list, home: home, interests: interests, hidden: hidden)) == reference,
                             "\(home) \(interests) \(hidden)")
                 }
@@ -280,7 +280,7 @@ struct RememberedCompletionTests {
         }
         let j = ActivityJournal.build(visits: v, catalog: c, homeCountry: "ZZ", remembered: list)
         for home in ["US", ""] {
-            #expect(ActivityJournal.build(visits: v, catalog: c, homeCountry: home, interests: [.castles], remembered: list)
+            #expect(ActivityJournal.build(visits: v, catalog: c, homeCountry: home, remembered: list)
                         .filter { $0.id == "award:interest.castles.all" } == j.filter { $0.id == "award:interest.castles.all" })
         }
     }

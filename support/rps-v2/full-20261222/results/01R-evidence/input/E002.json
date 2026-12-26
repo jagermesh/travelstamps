@@ -1,0 +1,515 @@
+{
+  "packet": "E002",
+  "places": [
+    {
+      "id": "wd:Q686539",
+      "name": "Hamburg Wadden Sea National Park",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "Hamburg",
+      "films": [],
+      "coordinates": [
+        53.9211,
+        8.5006
+      ],
+      "facts": {
+        "shortDescription": "national park in Germany",
+        "inceptionYear": 1990,
+        "areaSquareKm": 137.5,
+        "namedAfter": "Hamburg, Wadden Sea"
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В природный комплекс парка входят песчаные и смешанные приливно-отливные отмели, мелководные протоки и острова с дюнами."
+      }
+    },
+    {
+      "id": "wd:Q3364736",
+      "name": "French River Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "region": "Ontario",
+      "films": [],
+      "coordinates": [
+        45.9656,
+        -80.8708
+      ],
+      "facts": {
+        "shortDescription": "provincial park of Ontario, Canada",
+        "inceptionYear": 1989,
+        "areaSquareKm": 735.3
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/CA"
+      ],
+      "additional_facts": {
+        "/rps": "Парк охватывает реку Френч-Ривер на всём её протяжении от озера Ниписсинг до залива Джорджиан-Бей.",
+        "/rps_country/CA": "Охраняемая территория включает весь речной коридор Френч-Ривер между озером Ниписсинг и заливом Джорджиан-Бей."
+      }
+    },
+    {
+      "id": "wd:Q6755203",
+      "name": "Marble Mountain Wilderness",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wilderness",
+      "region": "California",
+      "films": [],
+      "coordinates": [
+        41.4901,
+        -123.225
+      ],
+      "facts": {
+        "shortDescription": "protected wilderness area in California, United States"
+      },
+      "paths": [
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps_country/US": "Сочетание светлого известняка и тёмных метаморфических пород придаёт некоторым вершинам мраморную окраску."
+      }
+    },
+    {
+      "id": "wd:Q3849858",
+      "name": "Cabo Rojo National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "region": "Puerto Rico",
+      "films": [],
+      "coordinates": [
+        17.9792,
+        -67.1683
+      ],
+      "facts": {
+        "shortDescription": "unit of the U.S. Fish and Wildlife Service in Cabo Rojo, Puerto Rico",
+        "inceptionYear": 1974,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/natureReserves": "Заказник служит местообитанием желтоплечего трупиала, находящегося под угрозой исчезновения."
+      }
+    },
+    {
+      "id": "wd:Q2174",
+      "name": "Naryan-Mar",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Arkhangelsk Oblast",
+      "films": [],
+      "coordinates": [
+        67.6378,
+        53.0067
+      ],
+      "facts": {
+        "shortDescription": "city in the north of Russia",
+        "inceptionYear": 1931,
+        "areaSquareKm": 24.0,
+        "elevationMeters": 64.0
+      },
+      "paths": [
+        "/rps_country/RU"
+      ],
+      "additional_facts": {
+        "/rps_country/RU": "Торговый порт Нарьян-Мара на Печоре совмещает функции морского и речного порта."
+      }
+    },
+    {
+      "id": "wd:Q47916",
+      "name": "Lucknow",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Uttar Pradesh",
+      "films": [],
+      "coordinates": [
+        26.847,
+        80.947
+      ],
+      "facts": {
+        "shortDescription": "capital of Uttar Pradesh, India",
+        "areaSquareKm": 631.0,
+        "elevationMeters": 123.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В Лакхнау находятся комплексы Бара-Имамбара и Чхота-Имамбара, а также ворота Руми-Дарваза."
+      }
+    },
+    {
+      "id": "wd:Q3181816",
+      "name": "Leal Senado Building",
+      "countries": [
+        {
+          "code": "CN",
+          "name": "People's Republic of China"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "world_heritage",
+      "region": "Macau",
+      "films": [],
+      "coordinates": [
+        22.1933,
+        113.5394
+      ],
+      "facts": {
+        "shortDescription": "building in Macau, China",
+        "openedYear": 1784
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Здание выполнено в стиле неоклассицизма и отнесено к наследию португальского влияния."
+      }
+    },
+    {
+      "id": "wd:Q1048704",
+      "name": "Mactan–Cebu International Airport",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "region": "Central Visayas",
+      "films": [],
+      "coordinates": [
+        10.3167,
+        123.9833
+      ],
+      "facts": {
+        "shortDescription": "airport located on Mactan Island, Philippines",
+        "elevationMeters": 22.9
+      },
+      "paths": [
+        "/rps_country_interest/PH/airports",
+        "/rps_interest/airports"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/PH/airports": "Модульная конструкция второго терминала предусматривает поэтапное расширение здания, включая увеличение числа телетрапов и стоек регистрации.",
+        "/rps_interest/airports": "Второй терминал оформлен деревянными арками в форме перевёрнутого корпуса лодки и волнообразной кровлей."
+      }
+    },
+    {
+      "id": "wd:Q116943542",
+      "name": "Landmarks of the Ancient Kingdom of Saba",
+      "countries": [
+        {
+          "code": "YE",
+          "name": "Yemen"
+        }
+      ],
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "films": [],
+      "coordinates": [
+        15.4268,
+        45.3352
+      ],
+      "facts": {
+        "shortDescription": "World Heritage Site in Yemen",
+        "areaSquareKm": 3.753,
+        "unescoYear": 2023
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В состав комплекса входят Сирвах, древний город и плотина Мариба, храмы Барран и Аввам."
+      }
+    },
+    {
+      "id": "wd:Q157055",
+      "name": "Cherkasy",
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Cherkasy Oblast",
+      "films": [],
+      "coordinates": [
+        49.4444,
+        32.0597
+      ],
+      "facts": {
+        "shortDescription": "city in Ukraine",
+        "areaSquareKm": 78.0,
+        "elevationMeters": 110.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Береговая полоса Черкасс на Кременчугском водохранилище преимущественно представлена песчаными пляжами."
+      }
+    },
+    {
+      "id": "wd:Q993926",
+      "name": "Asahiyama Zoo",
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "films": [],
+      "coordinates": [
+        43.7681,
+        142.4798
+      ],
+      "facts": {
+        "shortDescription": "zoo in Asahikawa, Japan",
+        "inceptionYear": 1967,
+        "openedYear": 1967
+      },
+      "paths": [
+        "/rps_country_interest/JP/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/JP/landmarks": "Для экспозиций зоопарка создали проходной аквариум с пингвинами и вертикальную плавательную трубу для тюленей."
+      }
+    },
+    {
+      "id": "wd:Q2504719",
+      "name": "Khewra Salt Mine",
+      "countries": [
+        {
+          "code": "PK",
+          "name": "Pakistan"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "industrial_heritage",
+      "region": "Punjab",
+      "films": [],
+      "coordinates": [
+        32.6531,
+        73.01
+      ],
+      "facts": {
+        "shortDescription": "salt mine in Punjab, Pakistan"
+      },
+      "paths": [
+        "/rps_country_interest/PK/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/PK/landmarks": "В шахте оставляют соляные опорные столбы, а добытую соль вывозят по узкоколейной железной дороге британского периода."
+      }
+    },
+    {
+      "id": "wd:Q47192508",
+      "name": "Monviso Natural Park",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "region": "Piedmont",
+      "films": [],
+      "coordinates": [
+        44.6656,
+        7.1097
+      ],
+      "facts": {
+        "shortDescription": "nature reserve in Piedmont, Italy",
+        "inceptionYear": 1990,
+        "areaSquareKm": 77.8
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В границах парка находятся исток реки По и вершина Монвизо высотой 3841 метр."
+      }
+    },
+    {
+      "id": "wd:Q1368242",
+      "name": "San Diego Zoo Safari Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "region": "California",
+      "films": [],
+      "coordinates": [
+        33.1,
+        -117.0025
+      ],
+      "facts": {
+        "shortDescription": "zoo in San Pasqual Valley area of San Diego County, California, United States",
+        "inceptionYear": 1972
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/landmarks": "В сафари-парке особое внимание уделяется животным засушливых природных зон."
+      }
+    },
+    {
+      "id": "wd:Q610514",
+      "name": "Ferlach",
+      "countries": [
+        {
+          "code": "AT",
+          "name": "Austria"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Carinthia",
+      "films": [],
+      "coordinates": [
+        46.5269,
+        14.3019
+      ],
+      "facts": {
+        "shortDescription": "municipality in Klagenfurt-Land District, Carinthia, Austria",
+        "areaSquareKm": 117.2,
+        "elevationMeters": 466.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Многовековое оружейное ремесло Ферлаха включено в нематериальное культурное наследие Австрии в 2010 году."
+      }
+    },
+    {
+      "id": "wd:Q883831",
+      "name": "Blenheim",
+      "countries": [
+        {
+          "code": "NZ",
+          "name": "New Zealand"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Marlborough District",
+      "films": [],
+      "coordinates": [
+        -41.5167,
+        173.95
+      ],
+      "facts": {
+        "shortDescription": "town in New Zealand",
+        "areaSquareKm": 103.9
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "additional_facts": {
+        "/rps_interest/regionalCities": "На Рыночной площади Бленема находится историческая ротонда Клегхорна, а на площади Сеймур — военный мемориал и часовая башня."
+      }
+    }
+  ]
+}

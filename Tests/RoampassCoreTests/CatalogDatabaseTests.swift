@@ -326,7 +326,7 @@ struct CatalogDatabaseFixtureTests {
         defer { fixture.remove() }
         let c = try Catalog(databaseAt: fixture.url)
         #expect(c.place(id: "wd:1")?.name == "Zürich O'Brien 東京 🏔")
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "zurich").map(\.id) == ["wd:1"])
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "zurich", enabled: Enabled.of()).map(\.id) == ["wd:1"])
     }
 
     @Test func databaseWithoutDetailsAndRpsTablesStillLoads() throws {
@@ -354,8 +354,8 @@ struct CatalogDatabaseFixtureTests {
         defer { fixture.remove() }
         let c = try Catalog(databaseAt: fixture.url)
         #expect(c.hasUmbrellas)
-        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "")) == ["wd:1"])
-        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", visitedIDs: ["wd:u"])).sorted() == ["wd:1", "wd:u"])
+        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of())) == ["wd:1"])
+        #expect(ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: ["wd:u"])).sorted() == ["wd:1", "wd:u"])
     }
 }
 
@@ -619,7 +619,7 @@ struct CatalogDatabaseReadOnlyTests {
         let listingBefore = try snapshot(fixture.directory)
 
         let c = try Catalog(databaseAt: fixture.url)
-        _ = c.places(in: .global, homeCountry: "US", kind: nil, query: "two")
+        _ = c.places(in: .global, homeCountry: "US", kind: nil, query: "two", enabled: Enabled.of())
         #expect(c.places.count == 2)
 
         #expect(try Data(contentsOf: fixture.url) == bytesBefore)
@@ -684,7 +684,7 @@ struct CatalogDatabaseRealDataTests {
 
     @Test func countsMatchTheKnownCatalog() throws {
         let (json, db) = try Self.both()
-        #expect(db.places.count == 22_634 && json.places.count == 22_634)
+        #expect(db.places.count == 22_961 && json.places.count == 22_961)
         #expect(db.countries.count == 216 && json.countries.count == 216)
         #expect(db.aliases.count == 59 && json.aliases.count == 59)
     }
@@ -737,29 +737,29 @@ struct CatalogDatabaseRealDataTests {
 
     @Test func listsByScopeKindAndCountryAreTheSame() throws {
         let (json, db) = try Self.both()
-        #expect(ids(db.places(in: .global, homeCountry: "US", kind: nil, query: "")) == ids(json.places(in: .global, homeCountry: "US", kind: nil, query: "")))
+        #expect(ids(db.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of())) == ids(json.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of())))
         for kind in PlaceKind.allCases {
-            #expect(ids(db.places(in: .global, homeCountry: "US", kind: kind, query: "")) == ids(json.places(in: .global, homeCountry: "US", kind: kind, query: "")), "global \(kind)")
+            #expect(ids(db.places(in: .global, homeCountry: "US", kind: kind, query: "", enabled: Enabled.of())) == ids(json.places(in: .global, homeCountry: "US", kind: kind, query: "", enabled: Enabled.of())), "global \(kind)")
         }
         for home in ["US", "GB", "DE", "FR", "RU", "CH", "JP", "UA"] {
             for kind in [nil, PlaceKind.national, .landmark] {
-                let a = ids(db.places(in: .home, homeCountry: home, kind: kind, query: ""))
-                let b = ids(json.places(in: .home, homeCountry: home, kind: kind, query: ""))
+                let a = ids(db.places(in: .home, homeCountry: home, kind: kind, query: "", enabled: Enabled.of()))
+                let b = ids(json.places(in: .home, homeCountry: home, kind: kind, query: "", enabled: Enabled.of()))
                 #expect(a == b, "home \(home) \(String(describing: kind))")
             }
             #expect(db.groups(in: .home, homeCountry: home) == json.groups(in: .home, homeCountry: home), "groups \(home)")
         }
-        #expect(ids(db.places(in: .global, homeCountry: "US", kind: nil, query: "", includingCountryOnly: true))
-                == ids(json.places(in: .global, homeCountry: "US", kind: nil, query: "", includingCountryOnly: true)))
-        #expect(ids(db.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, interests: [.lighthouses, .castles]))
-                == ids(json.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, interests: [.lighthouses, .castles])))
+        #expect(ids(db.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), includingCountryOnly: true))
+                == ids(json.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), includingCountryOnly: true)))
+        #expect(ids(db.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of([.lighthouses, .castles])))
+                == ids(json.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of([.lighthouses, .castles]))))
     }
 
     @Test func popularIsTheSame() throws {
         let (json, db) = try Self.both()
         for (scope, home) in [(Scope.global, "US"), (.home, "US"), (.home, "FR"), (.home, "JP")] {
-            let a = ids(db.popular(in: scope, homeCountry: home, kind: nil, limit: 50, excluding: []))
-            let b = ids(json.popular(in: scope, homeCountry: home, kind: nil, limit: 50, excluding: []))
+            let a = ids(db.popular(in: scope, homeCountry: home, kind: nil, limit: 50, excluding: [], enabled: Enabled.of()))
+            let b = ids(json.popular(in: scope, homeCountry: home, kind: nil, limit: 50, excluding: [], enabled: Enabled.of()))
             #expect(!b.isEmpty)
             #expect(a == b, "popular \(scope) \(home)")
         }
@@ -768,10 +768,10 @@ struct CatalogDatabaseRealDataTests {
     @Test(arguments: ["yosemite", "park", "zurich", "tower", "Å", "san", "grand canyon", "東京", "zzzz-nothing"])
     func searchResultsAreTheSame(query: String) throws {
         let (json, db) = try Self.both()
-        #expect(ids(db.places(in: .global, homeCountry: "US", kind: nil, query: query))
-                == ids(json.places(in: .global, homeCountry: "US", kind: nil, query: query)))
-        #expect(ids(db.places(in: .home, homeCountry: "US", kind: nil, query: query))
-                == ids(json.places(in: .home, homeCountry: "US", kind: nil, query: query)))
+        #expect(ids(db.places(in: .global, homeCountry: "US", kind: nil, query: query, enabled: Enabled.of()))
+                == ids(json.places(in: .global, homeCountry: "US", kind: nil, query: query, enabled: Enabled.of())))
+        #expect(ids(db.places(in: .home, homeCountry: "US", kind: nil, query: query, enabled: Enabled.of()))
+                == ids(json.places(in: .home, homeCountry: "US", kind: nil, query: query, enabled: Enabled.of())))
     }
 
     @Test func totalsAndUmbrellasAreTheSame() throws {
@@ -781,8 +781,8 @@ struct CatalogDatabaseRealDataTests {
         #expect(db.hasUmbrellas == json.hasUmbrellas)
         let umbrellaIDs = Set(json.places.filter { $0.umbrella && !$0.retired }.prefix(3).map(\.id))
         #expect(ids(db.visibleUmbrellas(visitedIDs: umbrellaIDs)) == ids(json.visibleUmbrellas(visitedIDs: umbrellaIDs)))
-        #expect(ids(db.places(in: .global, homeCountry: "US", kind: nil, query: "", visitedIDs: umbrellaIDs))
-                == ids(json.places(in: .global, homeCountry: "US", kind: nil, query: "", visitedIDs: umbrellaIDs)))
+        #expect(ids(db.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: umbrellaIDs))
+                == ids(json.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: umbrellaIDs)))
     }
 
     @Test func realDatabaseIsNotModifiedByLoading() throws {
@@ -826,15 +826,15 @@ struct CatalogDatabaseRealRatingsTests {
 
     private static let loaded: Result<Catalog, any Error> = Result { try Catalog(databaseAt: databaseURL) }
 
-    /// Nulls dropped; nil when nothing is left. Group names that are not a PlaceGroup are dropped as well.
+    /// Nulls dropped; nil when nothing is left. Group names that are not a Category are dropped as well.
     private static func expected(_ e: Entry) -> PlaceRatings? {
         var r = PlaceRatings()
         r.global = e.rps
         for (c, v) in e.rps_country ?? [:] { if let v { r.country[c] = v } }
-        for (g, v) in e.rps_interest ?? [:] { if let v, let g = PlaceGroup(rawValue: g) { r.interest[g] = v } }
+        for (g, v) in e.rps_interest ?? [:] { if let v, let g = Category(rawValue: g) { r.interest[g] = v } }
         for (c, m) in e.rps_country_interest ?? [:] {
             for (g, v) in m ?? [:] {
-                if let v, let g = PlaceGroup(rawValue: g) { r.countryInterest[c, default: [:]][g] = v }
+                if let v, let g = Category(rawValue: g) { r.countryInterest[c, default: [:]][g] = v }
             }
         }
         return r == PlaceRatings() ? nil : r

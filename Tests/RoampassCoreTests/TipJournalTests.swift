@@ -5,7 +5,7 @@ import Foundation
 // Assumed Core API:
 //   struct TipRecord: Hashable, Sendable { let id: String; let date: Date; let tierID: String
 //                                          init(id: String, date: Date, tierID: String) }
-//   ActivityJournal.build(visits:catalog:homeCountry:interests:hiddenBase:tips: [TipRecord] = []) -> [ActivityEvent]
+//   ActivityJournal.build(visits:catalog:homeCountry:tips: [TipRecord] = []) -> [ActivityEvent]
 //   ActivityEvent.Kind gains `case tip(id: String)`; event id is "tip:<id>"; `ActivityEvent.tierID: String?` (tip events only, nil otherwise)
 //   ActivityJournal.isSupporter(_ tips: [TipRecord]) -> Bool
 struct TipJournalTests {
@@ -31,9 +31,9 @@ struct TipJournalTests {
 
     private func catalog() throws -> Catalog { try InterestFixture.catalog((1...4).map { InterestFixture.place("p\($0)") }) }
 
-    private func build(_ visits: [Visit], tips: [TipRecord], home: String = "US", interests: Set<Interest> = [],
-                       hidden: Set<PlaceGroup> = []) throws -> [ActivityEvent] {
-        ActivityJournal.build(visits: visits, catalog: try catalog(), homeCountry: home, interests: interests, hiddenBase: hidden, tips: tips)
+    private func build(_ visits: [Visit], tips: [TipRecord], home: String = "US", interests: Set<Category> = [],
+                       hidden: Set<Category> = []) throws -> [ActivityEvent] {
+        ActivityJournal.build(visits: visits, catalog: try catalog(), homeCountry: home, tips: tips)
     }
 
     // MARK: Basics
@@ -76,8 +76,8 @@ struct TipJournalTests {
         let reference = tipEvents(try build(v, tips: tips))
         #expect(reference.count == 2)
         for home in ["US", "FR", "ZZ", ""] {
-            for interests in [Set<Interest>(), [.castles], Set(Interest.allCases)] {
-                for hidden in [Set<PlaceGroup>(), Set(PlaceGroup.baseGroups)] {
+            for interests in [Set<Category>(), [.castles], Set(CategorySets.stored)] {
+                for hidden in [Set<Category>(), Set(Category.kindDerived)] {
                     let tipEvents = try build(v, tips: tips, home: home, interests: interests, hidden: hidden)
                         .filter { label($0).hasPrefix("tip:") }
                     #expect(tipEvents == reference, "\(home) \(interests) \(hidden)")

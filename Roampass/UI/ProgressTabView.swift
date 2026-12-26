@@ -30,7 +30,7 @@ struct ProgressTabView: View {
         let home = settings.homeCountry(in: catalog)
         let visits = resolvedVisits(entities, catalog: catalog)
         let target = settings.scopeTarget(in: catalog)
-        let input = AwardsSnapshot.Input(scope: target.scope, home: home, progressHome: target.home, keys: Set(visits.values.map(\.key)), interests: settings.interests, tips: tipLedger.tips, remembered: completionLedger.items)
+        let input = AwardsSnapshot.Input(scope: target.scope, home: home, progressHome: target.home, keys: Set(visits.values.map(\.key)), citiesLayer: settings.enabledCategories.contains(.regionalCities), tips: tipLedger.tips, remembered: completionLedger.items)
         let onPaper = segment == .stamps
         NavigationStack {
             ScrollViewReader { proxy in

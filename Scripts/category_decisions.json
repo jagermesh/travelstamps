@@ -1,0 +1,2891 @@
+{
+ "version": 1,
+ "description": "Reviewed editorial category decisions by stable id (owner, 2026-12-26; log: support/rps-v2/full-20261222/deliver/catalog-seventh-final/decisions479.csv). `add`: the place has the category whatever the rule says. `keep`: the rule must not assign it. They do not remove a category already stored.",
+ "places": {
+  "wd:Q4168": {
+   "name": "Loreley",
+   "keep": [
+    "mountains"
+   ]
+  },
+  "wd:Q4243": {
+   "name": "Sheikh Safi al-Din Khānegāh and Shrine Ensemble",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q25589": {
+   "name": "Izmailovo Kremlin",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q27964": {
+   "name": "Churches of Chiloé",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q29070": {
+   "name": "Borobudur Temple Compounds",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q32276": {
+   "name": "SS Thistlegorm",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q32796": {
+   "name": "U-701",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q32804": {
+   "name": "U-352",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q33934": {
+   "name": "Jesuit Missions of Chiquitos",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q35188": {
+   "name": "La Thuile",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q43277": {
+   "name": "Bam Citadel",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q44391": {
+   "name": "Blåvandshuk",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q58337": {
+   "name": "Banff",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q84055": {
+   "name": "La Tania",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q93643": {
+   "name": "Hidden Christian Sites in the Nagasaki Region",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q115358": {
+   "name": "Guardalavaca",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q120314": {
+   "name": "Mount Wutai",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q127037": {
+   "name": "Avoriaz",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q128841": {
+   "name": "Sakurajima",
+   "add": [
+    "mountains"
+   ]
+  },
+  "wd:Q142082": {
+   "name": "Mont-Tremblant",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q144454": {
+   "name": "Tatranská Lomnica",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q152872": {
+   "name": "Ball's Pyramid",
+   "keep": [
+    "mountains"
+   ]
+  },
+  "wd:Q155159": {
+   "name": "SMS Cöln",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q155727": {
+   "name": "Fort and Shalamar Gardens in Lahore",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q156292": {
+   "name": "Augustusburg and Falkenlust Palaces",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q156439": {
+   "name": "Reichenau Island",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q167298": {
+   "name": "Khajuraho Group of Monuments",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q181016": {
+   "name": "Jungfrau Park",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q181123": {
+   "name": "Sanchi Stupa",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q189616": {
+   "name": "Ellora Caves",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q190060": {
+   "name": "Citadel of the Hồ Dynasty",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q198963": {
+   "name": "Zieleniec",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q201428": {
+   "name": "Palace of Fontainebleau",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q203122": {
+   "name": "Whistler",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q205842": {
+   "name": "Aspen",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q206161": {
+   "name": "Mount Herzl",
+   "keep": [
+    "mountains"
+   ]
+  },
+  "wd:Q206236": {
+   "name": "Citadel of Erbil",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q208181": {
+   "name": "Blenheim Palace",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q212049": {
+   "name": "USS Hackleback",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q215897": {
+   "name": "Castel del Monte",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q220221": {
+   "name": "Stazione Zoologica Anton Dohrn",
+   "keep": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q248801": {
+   "name": "Zürs",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q261618": {
+   "name": "Mid America Adventure",
+   "add": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q272153": {
+   "name": "Sigiriya",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q273834": {
+   "name": "Longmen Grottoes",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q279968": {
+   "name": "Roman Monuments, Cathedral of St Peter and Church of Our Lady in Trier",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q280262": {
+   "name": "Baby Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q289161": {
+   "name": "Assateague Island",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q291233": {
+   "name": "Churchill River",
+   "keep": [
+    "waterfalls"
+   ]
+  },
+  "wd:Q303504": {
+   "name": "La Garde",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q308805": {
+   "name": "Yungang Grottoes",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q314045": {
+   "name": "Spreepark",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q317998": {
+   "name": "SMS Wiesbaden",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q321154": {
+   "name": "U-1105",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q324638": {
+   "name": "Sacred Island of Okinoshima and Associated Sites in the Munakata Region",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q336318": {
+   "name": "Alang Ship Breaking Yard",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q339032": {
+   "name": "HMS Graph",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q356665": {
+   "name": "La Mongie",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q364061": {
+   "name": "Axamer Lizum",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q366962": {
+   "name": "Cauterets",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q387687": {
+   "name": "Churches of Moldavia",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q389269": {
+   "name": "Cité de Carcassonne",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q389882": {
+   "name": "Le Grand-Bornand",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q392483": {
+   "name": "Štrbské Pleso",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q397919": {
+   "name": "Malam Jabba",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q404571": {
+   "name": "Kazan Cathedral",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q420810": {
+   "name": "Acrocorinth",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q447807": {
+   "name": "HMS Pathfinder",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q461272": {
+   "name": "Residences of the Royal House of Savoy",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q464535": {
+   "name": "Shwedagon Pagoda",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q465960": {
+   "name": "Jesuit missions among the Guaraní",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q471249": {
+   "name": "Grand Strand",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q471717": {
+   "name": "Wooden churches of the Slovak Carpathians",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q476465": {
+   "name": "Saint-Véran",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q482993": {
+   "name": "Park City",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q490798": {
+   "name": "Janggyeon Panjeon of Haeinsa",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q499365": {
+   "name": "HMS Defender",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q499517": {
+   "name": "Qasr Amra",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q503398": {
+   "name": "HMS Greyhound",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q530324": {
+   "name": "Flaine",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q530721": {
+   "name": "La Clusaz",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q533156": {
+   "name": "Villa Carlotta",
+   "add": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q534206": {
+   "name": "Saint-Gervais-les-Bains",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q540243": {
+   "name": "German submarine U-64",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q543593": {
+   "name": "SMS Dresden",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q545972": {
+   "name": "Cofete",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q546015": {
+   "name": "Ordino-Arcalís",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q549368": {
+   "name": "U-40",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q555360": {
+   "name": "Mazagan",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q555400": {
+   "name": "SMS Möwe",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q564554": {
+   "name": "Tokyo Dome City",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q567783": {
+   "name": "Aussois",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q571310": {
+   "name": "U-85",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q574099": {
+   "name": "SMS König Albert",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q574879": {
+   "name": "Medici villas",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q575960": {
+   "name": "U-8",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q581641": {
+   "name": "Divriği Great Mosque and Hospital",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q589634": {
+   "name": "Churches of Peace",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q592910": {
+   "name": "Kitzbühel Alps",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q595439": {
+   "name": "Santa Monica Pier",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q607494": {
+   "name": "Ilha de Luanda",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q608090": {
+   "name": "Caves of Aggtelek Karst and Slovak Karst",
+   "add": [
+    "caves"
+   ]
+  },
+  "wd:Q611345": {
+   "name": "Sacred Sites and Pilgrimage Routes in the Kii Mountain Range",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q623612": {
+   "name": "Ara Pacis",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q624323": {
+   "name": "La Grave",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q624423": {
+   "name": "Playa de la Arena",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q635107": {
+   "name": "Grace Dieu",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q642979": {
+   "name": "Monolithic churches in Lalibela",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q645628": {
+   "name": "Hautacam",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q646122": {
+   "name": "Legoland Florida",
+   "add": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q648226": {
+   "name": "Kalmar Castle",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q649384": {
+   "name": "Elephanta Caves",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q650176": {
+   "name": "Laye",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q664877": {
+   "name": "Railay Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q679770": {
+   "name": "HMS M1",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q686055": {
+   "name": "Reiteralm",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q689484": {
+   "name": "Sedrun",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q691813": {
+   "name": "Vardzia",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q695229": {
+   "name": "Great Living Chola Temples",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q696634": {
+   "name": "Chamrousse",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q700908": {
+   "name": "Yubu Island",
+   "keep": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q717734": {
+   "name": "Normafa",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q728230": {
+   "name": "Geilo",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q729327": {
+   "name": "Dacian Fortresses of the Orăștie Mountains",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q732708": {
+   "name": "Paleochristian and Byzantine monuments of Thessaloniki",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q736910": {
+   "name": "Beitostølen",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q747987": {
+   "name": "Vail",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q747992": {
+   "name": "Cosquer Cave",
+   "add": [
+    "caves"
+   ]
+  },
+  "wd:Q749170": {
+   "name": "Pushkar",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q750245": {
+   "name": "Piazza dei Miracoli",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q751146": {
+   "name": "Franciscan Missions in the Sierra Gorda of Querétaro",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q752910": {
+   "name": "Orelle",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q762242": {
+   "name": "Trinity Cathedral",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q766490": {
+   "name": "Mount Bachelor",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q768759": {
+   "name": "Sixt-Fer-à-Cheval",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q776585": {
+   "name": "Auron",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q790938": {
+   "name": "Aviemore",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q791836": {
+   "name": "Ax 3 Domaines",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q805498": {
+   "name": "Balos Lagoon",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q806451": {
+   "name": "Bang Saen",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q808563": {
+   "name": "Baroque Churches of the Philippines",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q813950": {
+   "name": "Bedruthan Steps",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q818418": {
+   "name": "Saint-Jean-de-Sixt",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q819065": {
+   "name": "Notre-Dame-de-Bellecombe",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q819331": {
+   "name": "Bussang",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q819811": {
+   "name": "Bergian botanic garden",
+   "add": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q828412": {
+   "name": "Wooden churches of Maramureș",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q829385": {
+   "name": "Combloux",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q833781": {
+   "name": "Fortifications of Vauban",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q837627": {
+   "name": "Castles and Town Walls of King Edward in Gwynedd",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q837642": {
+   "name": "Jesuit Block and Estancias of Córdoba",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q838264": {
+   "name": "White Monuments of Vladimir and Suzdal",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q838691": {
+   "name": "Muséum national d'histoire naturelle",
+   "keep": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q840817": {
+   "name": "Cordon",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q841896": {
+   "name": "Armenian Monastic Ensembles of Iran",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q841926": {
+   "name": "Grouse Mountain",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q844641": {
+   "name": "Manigod",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q845847": {
+   "name": "Morillon",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q848136": {
+   "name": "Gedser Odde",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q852427": {
+   "name": "Palaces and Parks of Potsdam and Berlin",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q854267": {
+   "name": "Wooden churches of Southern Lesser Poland",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q857209": {
+   "name": "Roubion",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q864499": {
+   "name": "Shin-Yokohama Raumen Museum",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q865733": {
+   "name": "Saint-Martin-d'Entraunes",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q869275": {
+   "name": "Miho no Matsubara",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q872240": {
+   "name": "Niederalpl Pass",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q873702": {
+   "name": "Stuben",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q874027": {
+   "name": "Historic Monuments of Ancient Kyoto",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q877518": {
+   "name": "Risoul",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q879508": {
+   "name": "Björkliden",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q904354": {
+   "name": "Breckenridge",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q910282": {
+   "name": "Palmitos Park",
+   "add": [
+    "zoosAndGardens"
+   ],
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q911049": {
+   "name": "Bretton Woods",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q911885": {
+   "name": "Taba Heights",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q913201": {
+   "name": "HDMS Niels Juel",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q914225": {
+   "name": "Inaccessible Island",
+   "keep": [
+    "mountains"
+   ]
+  },
+  "wd:Q918282": {
+   "name": "Valfréjus",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q919685": {
+   "name": "Le Valtin",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q929287": {
+   "name": "Saint-Jean-d'Aulps",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q933254": {
+   "name": "Montgenèvre",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q949750": {
+   "name": "Kuthodaw Pagoda",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q950651": {
+   "name": "Crévoux",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q954639": {
+   "name": "Hafjell",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q957114": {
+   "name": "Majlis al Jinn",
+   "add": [
+    "caves"
+   ]
+  },
+  "wd:Q957702": {
+   "name": "Bønnerup Strand",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q970717": {
+   "name": "Kathmandu Valley",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q983604": {
+   "name": "Mammoth Lakes",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q988298": {
+   "name": "Charlotte Pass",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q988400": {
+   "name": "Mangup",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q996212": {
+   "name": "Kujūkuri Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q1001887": {
+   "name": "Ifrane",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1006457": {
+   "name": "Ustaoset",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1011157": {
+   "name": "Hakuba",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1021029": {
+   "name": "Bürgeralpe",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1022292": {
+   "name": "Dombay",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1026167": {
+   "name": "Cala Vadella",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q1038473": {
+   "name": "Temple and Cemetery of Confucius and the Kong Family Mansion in Qufu",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q1055749": {
+   "name": "Historic Monuments of Ancient Nara",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q1060785": {
+   "name": "HMS Hampshire",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1063133": {
+   "name": "Shrines and Temples of Nikkō",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q1064760": {
+   "name": "Six Flags Great Adventure",
+   "add": [
+    "entertainmentParks"
+   ],
+   "keep": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q1070604": {
+   "name": "Chesil Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q1085709": {
+   "name": "Saint-Michel-de-Chaillol",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1085971": {
+   "name": "Saint-Léger-les-Mélèzes",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1086218": {
+   "name": "Puy-Saint-Vincent",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1086638": {
+   "name": "Réallon",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1086670": {
+   "name": "Les Orres",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1087781": {
+   "name": "Molines-en-Queyras",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1090795": {
+   "name": "French protected cruiser Châteaurenault",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1091515": {
+   "name": "Catalan Romanesque Churches of the Vall de Boí",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q1112934": {
+   "name": "Selonnet",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1130266": {
+   "name": "Lambeth Palace",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q1132269": {
+   "name": "Porto Katsiki",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q1141009": {
+   "name": "Monasteries on the slopes of Popocatépetl",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q1160154": {
+   "name": "Cathedral of the Annunciation",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q1164471": {
+   "name": "Le Freney-d'Oisans",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1165641": {
+   "name": "HMS Ocean",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1181185": {
+   "name": "Dean's Blue Hole",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1191418": {
+   "name": "Hot Water Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q1207908": {
+   "name": "Ocean Park Hong Kong",
+   "add": [
+    "entertainmentParks",
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q1219251": {
+   "name": "Albiez-Montrond",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1222398": {
+   "name": "Brides-les-Bains",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1242281": {
+   "name": "Champagny-en-Vanoise",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1258822": {
+   "name": "HMS Goliath",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1259677": {
+   "name": "Myrtos Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q1261451": {
+   "name": "Seiser Alm",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1267646": {
+   "name": "Dusit Zoo",
+   "keep": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q1277657": {
+   "name": "Hovden",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1278115": {
+   "name": "Fort Ross",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q1280433": {
+   "name": "Kalwaria Zebrzydowska Park",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q1333330": {
+   "name": "Gusuku Sites and Related Properties of the Kingdom of Ryukyu",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q1333799": {
+   "name": "Buddhist Monuments in the Hōryū-ji Area",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q1388437": {
+   "name": "Vaujany",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1450764": {
+   "name": "Luz Ardiden",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1453927": {
+   "name": "Ninety Mile Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q1456395": {
+   "name": "Sellaronda",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1456648": {
+   "name": "HMS Triumph",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1466257": {
+   "name": "HMS Exmouth",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1466686": {
+   "name": "HMS Duchess",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1468235": {
+   "name": "HMS Daring",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1469140": {
+   "name": "HMS Basilisk",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1472830": {
+   "name": "HMS Imogen",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1500367": {
+   "name": "Gemeindealpe",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1514366": {
+   "name": "HMS Thetis",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1514907": {
+   "name": "Hicacos Peninsula",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q1538037": {
+   "name": "HMS Defence",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1546321": {
+   "name": "North Stradbroke Island",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q1548191": {
+   "name": "Hallstabacken",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1552963": {
+   "name": "HMS Lutine",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1553013": {
+   "name": "Gudauri",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1564643": {
+   "name": "HMS Electra",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1564805": {
+   "name": "HMS Hereward",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1564835": {
+   "name": "HMS Hostile",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1564854": {
+   "name": "HMS Hyperion",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1565048": {
+   "name": "HMS Majestic",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1565170": {
+   "name": "HMS Pandora",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1565641": {
+   "name": "HMS Vanguard",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1585312": {
+   "name": "Harewood House",
+   "keep": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q1625335": {
+   "name": "Holy Land Experience",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q1626998": {
+   "name": "Playa Baracoa",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q1636756": {
+   "name": "Chesme Church",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q1641728": {
+   "name": "Telluride",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1649696": {
+   "name": "HMS Curlew",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1650914": {
+   "name": "EsselWorld",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q1749186": {
+   "name": "Six Flags America",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q1752037": {
+   "name": "Praia da Rocha",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q1789966": {
+   "name": "Kronplatz",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1795487": {
+   "name": "Drew University",
+   "keep": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q1815153": {
+   "name": "Torre Mileto",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q1818515": {
+   "name": "Ik Kil",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q1869598": {
+   "name": "Pantai Senggigi",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q1884722": {
+   "name": "Magura Cave",
+   "add": [
+    "caves"
+   ]
+  },
+  "wd:Q1898465": {
+   "name": "Marineland",
+   "keep": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q1946237": {
+   "name": "SeaWorld San Diego",
+   "add": [
+    "entertainmentParks",
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q1950718": {
+   "name": "Mount Seymour",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q1982106": {
+   "name": "Medieval Monuments in Kosovo",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q1984555": {
+   "name": "Dolgaya Spit",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q2037477": {
+   "name": "Plages du Prado",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q2041018": {
+   "name": "Hietaniemi beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q2048357": {
+   "name": "Palolem Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q2050515": {
+   "name": "Papagayo Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q2095464": {
+   "name": "Vizcaya Museum and Gardens",
+   "add": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q2104652": {
+   "name": "Canasvieiras",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q2131086": {
+   "name": "Jurerê",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q2149036": {
+   "name": "Bahá'í World Centre buildings",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q2164885": {
+   "name": "Litomyšl Castle",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q2189435": {
+   "name": "Dueodde",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q2219090": {
+   "name": "HMAS AE2",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q2251899": {
+   "name": "Malbun",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q2321997": {
+   "name": "Naval Cathedral in Kronstadt",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q2345828": {
+   "name": "Pra Loup",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q2370029": {
+   "name": "Tuzla Spit",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q2468771": {
+   "name": "Saint Catherine Area",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q2494128": {
+   "name": "HMAS Adelaide",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q2566561": {
+   "name": "Whatipu Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q2580424": {
+   "name": "Creswell Crags",
+   "keep": [
+    "caves"
+   ]
+  },
+  "wd:Q2619811": {
+   "name": "Lazurnaya Bay",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q2657165": {
+   "name": "Church of St. Michael in Synkavičy",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q2666120": {
+   "name": "Diepkloof Rock Shelter",
+   "keep": [
+    "caves"
+   ]
+  },
+  "wd:Q2717352": {
+   "name": "Port Ainé",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q2729626": {
+   "name": "HMS Abdiel",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q2745160": {
+   "name": "Brighton Pier",
+   "add": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q2845495": {
+   "name": "Anastasia Island",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q2867112": {
+   "name": "Melville Beach",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q2877673": {
+   "name": "Dumas Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q2896261": {
+   "name": "Hiraizumi – Temples, Gardens and Archaeological Sites Representing the Buddhist Pure Land",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q2909263": {
+   "name": "Bokwang Phoenix Park",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q2915959": {
+   "name": "Disney's River Country",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q2933610": {
+   "name": "Calanque de Port-Miou",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q3022185": {
+   "name": "HMS Inglefield",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q3088422": {
+   "name": "Kartalkaya",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q3090623": {
+   "name": "Oukaïmeden",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q3112563": {
+   "name": "Popova Šapka",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q3113018": {
+   "name": "Miami Seaquarium",
+   "keep": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q3118720": {
+   "name": "Guanabo",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q3178225": {
+   "name": "Pipa Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q3179913": {
+   "name": "Masella",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q3190014": {
+   "name": "Jeongseon Alpine Centre",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q3232074": {
+   "name": "Les Diablerets",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q3314902": {
+   "name": "Minerve",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q3320082": {
+   "name": "Fortifications on the Caribbean Side of Panama: Portobelo-San Lorenzo",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q3366505": {
+   "name": "Rodsher",
+   "add": [
+    "lighthouses"
+   ]
+  },
+  "wd:Q3368232": {
+   "name": "Branäs",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q3381131": {
+   "name": "HNoMS Svenner",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q3393181": {
+   "name": "Poetto",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q3426178": {
+   "name": "Playa de Las Canteras",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q3462692": {
+   "name": "Pla d'Adet",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q3472549": {
+   "name": "Sant Joan de l'Erm",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q3492947": {
+   "name": "HMS A1",
+   "add": [
+    "diveSites"
+   ]
+  },
+  "wd:Q3522747": {
+   "name": "Group of monuments at Mahabalipuram",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q3528392": {
+   "name": "Tikjda",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q3544439": {
+   "name": "Chak Chak",
+   "keep": [
+    "caves"
+   ]
+  },
+  "wd:Q3560574": {
+   "name": "Paralia Skotinas",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q3565376": {
+   "name": "Paralia Panteleimonos",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q3656317": {
+   "name": "Olympiaki Akti",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q3657228": {
+   "name": "Capocotta",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q3906252": {
+   "name": "Planica Nordic Center",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q3947467": {
+   "name": "San Leone",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4075966": {
+   "name": "Baklan",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4078778": {
+   "name": "Well of Barhout",
+   "add": [
+    "caves"
+   ]
+  },
+  "wd:Q4082791": {
+   "name": "Bilosarayska Kosa",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4084156": {
+   "name": "Berdiansk spit",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4167946": {
+   "name": "Eighty Mile Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q4174239": {
+   "name": "Yeysk Spit",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4329256": {
+   "name": "Obytichna Spit",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4346531": {
+   "name": "HMS Dasher",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q4351939": {
+   "name": "HMS King Edward VII",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q4362259": {
+   "name": "Orda Cave",
+   "add": [
+    "caves"
+   ]
+  },
+  "wd:Q4387456": {
+   "name": "Kunta Kinteh Island and Related Sites",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q4452833": {
+   "name": "Tahkovuori",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q4482233": {
+   "name": "Fedotova Spit",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4536220": {
+   "name": "Yagry",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4539234": {
+   "name": "Yasenskaya Spit",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4566905": {
+   "name": "La Covatilla",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q4692667": {
+   "name": "Agios Stefanos",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4735507": {
+   "name": "Alpine Mountain Ski & Ride Center",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q4767301": {
+   "name": "Anna Maria Island",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4845403": {
+   "name": "Pura Goa Lawah",
+   "add": [
+    "sacredPlaces"
+   ],
+   "keep": [
+    "caves"
+   ]
+  },
+  "wd:Q4905734": {
+   "name": "Big Four Ski Area",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q4920250": {
+   "name": "Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q4928425": {
+   "name": "Blosseville Coast",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q4929408": {
+   "name": "Blue Marsh Ski Resort",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q4938959": {
+   "name": "Bolata",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q5133180": {
+   "name": "Clifton Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q5302436": {
+   "name": "Jigokudani Monkey Park",
+   "keep": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q5325023": {
+   "name": "Eagle Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q5524023": {
+   "name": "Garrison Border Town of Elvas and its Fortifications",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q5532980": {
+   "name": "Geneva Basin Ski Area",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q5739606": {
+   "name": "Cala Salada",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q5821857": {
+   "name": "Monastery and Site of the Escurial, Madrid",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q5928571": {
+   "name": "Hudson Bay Mountain",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q5934942": {
+   "name": "Historic Monuments of Dengfeng in “The Centre of Heaven and Earth”",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q5968885": {
+   "name": "Lago Martiánez",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q6091925": {
+   "name": "Port, Fortresses and Group of Monuments, Cartagena",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q6119176": {
+   "name": "Jacob Riis Park",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q6426671": {
+   "name": "Kokkino Nero",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q6434546": {
+   "name": "Koukounaries",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q6436402": {
+   "name": "Kratka Ridge",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q6464300": {
+   "name": "La Parva",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q6466698": {
+   "name": "Labadi Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q6478726": {
+   "name": "World Heritage Sites in Tibet",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q6535830": {
+   "name": "Levoča, Spiš Castle and the associated cultural monuments",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q6815902": {
+   "name": "Memphis Zoo",
+   "add": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q6924576": {
+   "name": "Mount Whittier Ski Area",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q6976737": {
+   "name": "Palm Beach",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q7036906": {
+   "name": "Nilaveli",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q7060528": {
+   "name": "North–South Ski Bowl",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q7134338": {
+   "name": "Paradise Point",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q7203150": {
+   "name": "Playa Magagna",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q7237754": {
+   "name": "Praia Grande",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q7237777": {
+   "name": "Praia de Iracema",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q7440096": {
+   "name": "Sea of Galilee Boat",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q7457330": {
+   "name": "Seven Mile Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q7496115": {
+   "name": "Shichirigahama",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q7534868": {
+   "name": "Ski Idlewild",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q7596835": {
+   "name": "Stagecoach",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q7641858": {
+   "name": "Suomu",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q7675610": {
+   "name": "Tahoe Donner",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q7680872": {
+   "name": "Tamarack Ski Area",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q7865260": {
+   "name": "St George and Related Fortifications",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q8031892": {
+   "name": "Wonderland Amusement Park",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q8032604": {
+   "name": "Wooden Tserkvas of the Carpathian Region in Poland and Ukraine",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q8060490": {
+   "name": "Yuigahama",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q9187742": {
+   "name": "St. Michael Archangel's Church, Brunary",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q9187803": {
+   "name": "St. Michael Archangel's Church, Smolnik",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q9603543": {
+   "name": "Alhambra, Generalife and Albayzín, Granada",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q9710075": {
+   "name": "St Mary's Cathedral and St Michael's Church at Hildesheim",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q10428494": {
+   "name": "Hill Forts of Rajasthan",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q10498483": {
+   "name": "San Antonio Missions",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q10588848": {
+   "name": "Monuments of Oviedo and the Kingdom of the Asturias",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q10913999": {
+   "name": "Stari Ras and Sopoćani",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q11124244": {
+   "name": "Ancient Building Complex in the Wudang Mountains",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q11645050": {
+   "name": "Notsuke Peninsula",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q12011402": {
+   "name": "U-711",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q12062240": {
+   "name": "Muzhappilangad Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q12237378": {
+   "name": "Laqlouq",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q12497714": {
+   "name": "Medewi",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q14889394": {
+   "name": "Shemshak",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q14906518": {
+   "name": "Cala Llombards",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q15221022": {
+   "name": "Cathedral, Torre Civica and Piazza Grande, Modena",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q15229898": {
+   "name": "Monastery of the Hieronymites and Tower of Belém in Lisbon",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q15272928": {
+   "name": "Rodgers Beach, Aruba",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q15278712": {
+   "name": "Architectural, Residential and Cultural Complex of the Radziwill Family at Nesvizh",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q15604681": {
+   "name": "Crac des Chevaliers and Qal’at Salah El-Din",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q15726428": {
+   "name": "Churches and convents of Goa",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q15727363": {
+   "name": "Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangüé",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q15732525": {
+   "name": "Durham Castle and Cathedral",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q15813904": {
+   "name": "La Fortaleza and San Juan National Historic Site",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q15924897": {
+   "name": "Canterbury Cathedral, St Augustine's Abbey, and St Martin's Church",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q15980181": {
+   "name": "Cultural and Historic Ensemble of the Solovetsky Islands",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q16363480": {
+   "name": "Studley Royal Park including the Ruins of Fountains Abbey",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q16363487": {
+   "name": "Kyiv: Saint-Sophia Cathedral and Related Monastic Buildings, Kyiv-Pechersk Lavra",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q16482294": {
+   "name": "Fujisan, sacred place and source of artistic inspiration",
+   "keep": [
+    "mountains"
+   ]
+  },
+  "wd:Q16886821": {
+   "name": "Early Christian Monuments of Ravenna",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q16910825": {
+   "name": "Monasteries of Haghpat and Sanahin",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q16912637": {
+   "name": "Cathedral of Notre-Dame, Former Abbey of Saint-Rémi and Palace of Tau, Reims",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q16913154": {
+   "name": "Assisi, the Basilica of San Francesco and Other Franciscan Sites",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q16960629": {
+   "name": "Diamond Hill",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q16961872": {
+   "name": "Kremlin and Red Square",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q16962666": {
+   "name": "18th-Century Royal Palace at Caserta with the Park, the Aqueduct of Vanvitelli, and the San Leucio Complex",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q17117964": {
+   "name": "Mont-Saint-Michel and its Bay",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q17155656": {
+   "name": "Monastery of Geghard and the Upper Azat Valley",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q18775796": {
+   "name": "Diergaarde Blijdorp",
+   "add": [
+    "zoosAndGardens"
+   ]
+  },
+  "wd:Q19842286": {
+   "name": "Semmering",
+   "keep": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q20025373": {
+   "name": "Hoằng Phúc pagoda",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q20963672": {
+   "name": "Arab-Norman Palermo and the Cathedral Churches of Cefalú and Monreale",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q20963673": {
+   "name": "Diyarbakır Fortress and Hevsel Gardens Cultural Landscape",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q22026170": {
+   "name": "Cathedral and Churches of Echmiatsin and the Archaeological Site of Zvartnots",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q23887552": {
+   "name": "Sõrve Spit",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q26674641": {
+   "name": "Amsterdam",
+   "keep": [
+    "diveSites"
+   ]
+  },
+  "wd:Q26822192": {
+   "name": "Kühtai",
+   "add": [
+    "skiResorts"
+   ]
+  },
+  "wd:Q27846702": {
+   "name": "Playa de Chachalacas",
+   "keep": [
+    "beaches"
+   ]
+  },
+  "wd:Q28180462": {
+   "name": "Dandi Beach",
+   "add": [
+    "beaches"
+   ]
+  },
+  "wd:Q28246887": {
+   "name": "Royal Domain of Drottningholm",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q30325064": {
+   "name": "Naumburg Cathedral and the High Medieval Cultural Landscape of the Rivers Saale and Unstrut",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q32797097": {
+   "name": "Venetian Works of Defence between the 16th and 17th centuries: Stato da Terra – Western Stato da Mar",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q47037432": {
+   "name": "Residence Ensemble Schwerin",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q54872003": {
+   "name": "Qiddiya",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q54948065": {
+   "name": "Royal Building of Mafra",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q54954056": {
+   "name": "Avengers Campus",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q55306582": {
+   "name": "Sansa, Buddhist Mountain Monasteries in Korea",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q64401449": {
+   "name": "Vézelay, Church and Hill",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q64590253": {
+   "name": "Dutch Water Defence Lines",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q64596229": {
+   "name": "Palace and gardens of Schönbrunn",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q64642132": {
+   "name": "Gardens and Castle at Kroměříž",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q64735123": {
+   "name": "Wooden Hypostyle Mosques of Medieval Anatolia",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q64822967": {
+   "name": "Würzburg Residence with the Court Gardens and Residence Square",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q64825541": {
+   "name": "The Palaces of King Ludwig II of Bavaria: Neuschwanstein, Linderhof, Schachen and Herrenchiemsee",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q64861487": {
+   "name": "Mudejar Architecture of Aragon",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q65064627": {
+   "name": "Universal Beijing Resort",
+   "keep": [
+    "entertainmentParks"
+   ]
+  },
+  "wd:Q65725484": {
+   "name": "Sudanese style mosques in northern Côte d'Ivoire",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q65961372": {
+   "name": "The Great Wall",
+   "keep": [
+    "castles"
+   ]
+  },
+  "wd:Q66023123": {
+   "name": "Sacred Ensembles of the Hoysalas",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q66053233": {
+   "name": "Churches of the Pskov School of Architecture",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q79395074": {
+   "name": "Birthplace of Jesus: Church of the Nativity and the Pilgrimage Route, Bethlehem",
+   "add": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q107674350": {
+   "name": "Padua's fourteenth-century fresco cycles",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q109706388": {
+   "name": "ShUM Sites of Speyer, Worms and Mainz",
+   "keep": [
+    "sacredPlaces"
+   ]
+  },
+  "wd:Q134720951": {
+   "name": "Maratha Military Landscapes of India",
+   "add": [
+    "castles"
+   ]
+  },
+  "wd:Q141008408": {
+   "name": "Ruweiha Roman Temple Tomb",
+   "keep": [
+    "sacredPlaces"
+   ]
+  }
+ }
+}

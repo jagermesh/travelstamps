@@ -1,0 +1,173 @@
+{
+  "packet": "N085",
+  "places": [
+    {
+      "id": "wd:Q7590832",
+      "name": "St. Nicholas Fortress",
+      "kind": "landmark",
+      "subtype": "castle",
+      "groups": [
+        "historicSites",
+        "unesco"
+      ],
+      "region": "Adriatic Croatia",
+      "films": [],
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "coordinates": [
+        43.7216,
+        15.8545
+      ],
+      "facts": {
+        "inceptionYear": 1540,
+        "shortDescription": "fortress near the town of Šibenik, Croatia"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/HR",
+        "/rps_country_interest/HR/historicSites",
+        "/rps_country_interest/HR/unesco",
+        "/rps_interest/historicSites",
+        "/rps_interest/unesco"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q216993",
+      "name": "Ios",
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "region": "Decentralized Administration of the Aegean",
+      "films": [],
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "coordinates": [
+        36.7167,
+        25.3167
+      ],
+      "facts": {
+        "areaSquareKm": 108.7,
+        "elevationMeters": 713.0,
+        "shortDescription": "Greek island"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/GR",
+        "/rps_country_interest/GR/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q700606",
+      "name": "Museum of Sarajevo",
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "region": "Federation of Bosnia and Herzegovina",
+      "films": [],
+      "countries": [
+        {
+          "code": "BA",
+          "name": "Bosnia and Herzegovina"
+        }
+      ],
+      "coordinates": [
+        43.8609,
+        18.4276
+      ],
+      "facts": {
+        "inceptionYear": 1949,
+        "openedYear": 1984,
+        "shortDescription": "Museum in Sarajevo, Bosnia and Herzegovina"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/BA",
+        "/rps_country_interest/BA/landmarks",
+        "/rps_country_interest/BA/museums",
+        "/rps_interest/landmarks",
+        "/rps_interest/museums"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q5944942",
+      "name": "Tule Lake National Monument",
+      "kind": "landmark",
+      "subtype": "historical_monument",
+      "groups": [
+        "historicSites"
+      ],
+      "region": "California",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        41.8894,
+        -121.3747
+      ],
+      "facts": {
+        "managedBy": "National Park Service",
+        "shortDescription": "national monument in California"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/historicSites",
+        "/rps_interest/historicSites"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q42171362",
+      "name": "Gallipoli Peninsula Historic Site",
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites"
+      ],
+      "region": "Çanakkale Province",
+      "films": [],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey"
+        }
+      ],
+      "coordinates": [
+        40.1703,
+        26.3677
+      ],
+      "facts": {
+        "namedAfter": "Gallipoli Campaign",
+        "shortDescription": "historic site in Turkey"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/TR",
+        "/rps_country_interest/TR/historicSites",
+        "/rps_interest/historicSites"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

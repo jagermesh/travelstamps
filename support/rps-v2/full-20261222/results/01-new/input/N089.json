@@ -1,0 +1,141 @@
+{
+  "packet": "N089",
+  "places": [
+    {
+      "id": "wd:Q3545006",
+      "name": "USS Cairo",
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "region": "Mississippi",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        32.3758,
+        -90.8667
+      ],
+      "facts": {
+        "managedBy": "United States Navy",
+        "shortDescription": "1861 City-class ironclad"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/museums",
+        "/rps_interest/landmarks",
+        "/rps_interest/museums"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q6978237",
+      "name": "National Reserve \"Sophia of Kyiv\"",
+      "kind": "landmark",
+      "subtype": "museum",
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "region": "Kyiv",
+      "films": [],
+      "countries": [
+        {
+          "code": "UA",
+          "name": "Ukraine"
+        }
+      ],
+      "coordinates": [
+        50.45,
+        30.5167
+      ],
+      "facts": {
+        "inceptionYear": 1934,
+        "shortDescription": "Ukrainian historic sites"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/UA",
+        "/rps_country_interest/UA/landmarks",
+        "/rps_country_interest/UA/museums",
+        "/rps_interest/landmarks",
+        "/rps_interest/museums"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q1340624",
+      "name": "Rano Kau",
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "region": "Valparaíso Region",
+      "films": [],
+      "countries": [
+        {
+          "code": "CL",
+          "name": "Chile"
+        }
+      ],
+      "coordinates": [
+        -27.1864,
+        -109.4353
+      ],
+      "facts": {
+        "elevationMeters": 187.0,
+        "shortDescription": "dormant volcano on Easter Island"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/CL",
+        "/rps_country_interest/CL/landmarks",
+        "/rps_country_interest/CL/mountains",
+        "/rps_interest/landmarks",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q225060",
+      "name": "Alter do Chão",
+      "kind": "landmark",
+      "subtype": "landmark",
+      "groups": [
+        "landmarks"
+      ],
+      "region": "Pará",
+      "films": [],
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "coordinates": [
+        -2.5167,
+        -54.95
+      ],
+      "facts": {
+        "shortDescription": "beach in Santarém, Pará, Brazil"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/BR",
+        "/rps_country_interest/BR/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

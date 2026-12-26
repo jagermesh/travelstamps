@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds Roampass/Resources/outlines.json: simplified outline geometry for award medals (our own derived data).
+"""Builds Scripts/data/outlines.json: simplified outline geometry for award medals (our own derived data).
 
 Source: Natural Earth 1:10m cultural vectors (public domain; credit "Natural Earth"), ONLY these two files, downloaded once into
 Scripts/.cache-outlines/ (never bundled): ne_10m_admin_0_countries.zip and ne_10m_admin_1_states_provinces.zip
@@ -26,7 +26,7 @@ import outlines_shp as shp
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CACHE = os.path.join(HERE, '.cache-outlines')
-OUT = os.path.join(ROOT, 'Roampass', 'Resources', 'outlines.json')
+OUT = os.path.join(ROOT, 'Scripts', 'data', 'outlines.json')
 BASE = 'https://naciscdn.org/naturalearth/10m/cultural/'
 FILES = ('ne_10m_admin_0_countries', 'ne_10m_admin_1_states_provinces')
 

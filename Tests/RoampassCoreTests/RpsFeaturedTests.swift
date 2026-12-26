@@ -116,8 +116,8 @@ struct RpsFeaturedAIIndependenceTests {
     @Test func popularOrderAndContentIgnoreTheAIFields() {
         let (a, b) = Self.twins()
         for scope in Scope.allCases {
-            let x = a.popular(in: scope, homeCountry: "US", kind: nil, limit: 10, excluding: []).map(\.id)
-            let y = b.popular(in: scope, homeCountry: "US", kind: nil, limit: 10, excluding: []).map(\.id)
+            let x = a.popular(in: scope, homeCountry: "US", kind: nil, limit: 10, excluding: [], enabled: Enabled.of()).map(\.id)
+            let y = b.popular(in: scope, homeCountry: "US", kind: nil, limit: 10, excluding: [], enabled: Enabled.of()).map(\.id)
             #expect(x == y, "\(scope)")
             #expect(x == ["a", "b", "c", "d"], "\(scope): worldwide RPS order, not-featured places never suggested")
         }
@@ -126,12 +126,12 @@ struct RpsFeaturedAIIndependenceTests {
     @Test func progressAndCountsIgnoreTheAIFields() {
         let (a, b) = Self.twins()
         let visits = [Self.visit("a"), Self.visit("e")]
-        let sa = Progress.summary(catalog: a, visits: visits, scope: .global, homeCountry: "US")
-        let sb = Progress.summary(catalog: b, visits: visits, scope: .global, homeCountry: "US")
+        let sa = Progress.summary(catalog: a, visits: visits, scope: .global, homeCountry: "US", enabled: Enabled.of())
+        let sb = Progress.summary(catalog: b, visits: visits, scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(sa == sb)
         #expect(sa.total == 5 && sa.visited == 2 && sa.extraVisited == 0, "a, b, c, d featured plus the visited non-featured e")
-        let fa = a.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true).map(\.id)
-        let fb = b.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true).map(\.id)
+        let fa = a.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of()).map(\.id)
+        let fb = b.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of()).map(\.id)
         #expect(fa == fb)
         #expect(Set(fa) == ["a", "b", "c", "d"])
     }
@@ -143,9 +143,9 @@ struct RpsFeaturedAIIndependenceTests {
             Self.place("b", name: "B", featured: false, aiFeatured: true, aiRating: 10),
             Self.place("c", name: "C", featured: true, aiFeatured: true, aiRating: 10),
         ]
-        let none = Progress.summary(catalog: Self.catalog(places), visits: [], scope: .global, homeCountry: "US")
+        let none = Progress.summary(catalog: Self.catalog(places), visits: [], scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(none.total == 2 && none.visited == 0, "only the featured a and c")
-        let s = Progress.summary(catalog: Self.catalog(places), visits: [Self.visit("b")], scope: .global, homeCountry: "US")
+        let s = Progress.summary(catalog: Self.catalog(places), visits: [Self.visit("b")], scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(s.total == 3 && s.visited == 1 && s.extraVisited == 0, "the visited non-featured b joins both sides")
     }
 }
@@ -162,7 +162,7 @@ struct RpsFeaturedPopularTests {
     }
     private static func ids(_ c: Catalog, scope: Scope = .global, home: String = "US", kind: PlaceKind? = nil, limit: Int = 100,
                             excluding: Set<String> = []) -> [String] {
-        c.popular(in: scope, homeCountry: home, kind: kind, limit: limit, excluding: excluding).map(\.id)
+        c.popular(in: scope, homeCountry: home, kind: kind, limit: limit, excluding: excluding, enabled: Enabled.of()).map(\.id)
     }
     private static func catalog(_ ps: [Place]) -> Catalog { Catalog(places: ps, countries: []) }
 

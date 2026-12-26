@@ -1,0 +1,164 @@
+{
+  "packet": "V011",
+  "places": [
+    {
+      "id": "wd:Q3541511",
+      "name": "Tsey",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "facts": {},
+      "paths": [
+        "/rps_country_interest/RU/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/RU/skiResorts": "В Цейском ущелье описаны две кресельные дороги, включая двухместную. Это данные о горнолыжной зоне, не о маршрутах всего ущелья. Актуальная работа не подтверждена.",
+        "/rps_interest/skiResorts": "В Цейском ущелье описаны две кресельные дороги, включая двухместную. Это данные о горнолыжной зоне, не о маршрутах всего ущелья. Актуальная работа не подтверждена."
+      },
+      "coordinates": [
+        42.7667,
+        43.8833
+      ],
+      "region": "North Ossetia–Alania"
+    },
+    {
+      "id": "wd:Q1254270",
+      "name": "Drachenhauchloch",
+      "countries": [
+        {
+          "code": "NA",
+          "name": "Namibia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "facts": {
+        "elevationMeters": 1540.0
+      },
+      "paths": [
+        "/rps_country_interest/NA/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/NA/caves": "Подземное озеро находится в пещере на частной земле в Намибии. Обычного публичного доступа к пещере нет.",
+        "/rps_interest/caves": "Подземное озеро находится в пещере на частной земле в Намибии. Обычного публичного доступа к пещере нет."
+      },
+      "coordinates": [
+        -19.4681,
+        17.7856
+      ],
+      "region": "Otjozondjupa Region"
+    },
+    {
+      "id": "wd:Q67794917",
+      "name": "Templo y exconvento de San Francisco",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "temple",
+      "groups": [
+        "historicSites",
+        "sacredPlaces",
+        "unesco"
+      ],
+      "facts": {},
+      "paths": [
+        "/rps_country_interest/MX/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/MX/sacredPlaces": "Этот храм и бывший францисканский монастырь находятся в Тепехи-дель-Рио, штат Идальго. Речь о конкретном ансамбле, не о других храмах Сан-Франсиско.",
+        "/rps_interest/sacredPlaces": "Этот храм и бывший францисканский монастырь находятся в Тепехи-дель-Рио, штат Идальго. Речь о конкретном ансамбле, не о других храмах Сан-Франсиско."
+      },
+      "coordinates": [
+        19.9046,
+        -99.3419
+      ],
+      "region": "Hidalgo"
+    },
+    {
+      "id": "wd:Q185672",
+      "name": "Grytviken",
+      "countries": [
+        {
+          "code": "AR",
+          "name": "Argentina"
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "historic_town",
+      "groups": [
+        "historicSites"
+      ],
+      "facts": {
+        "elevationMeters": 4.0
+      },
+      "paths": [
+        "/rps_country/AR",
+        "/rps_country_interest/AR/historicSites"
+      ],
+      "additional_facts": {
+        "/rps_country/AR": "Это бывшая китобойная станция на Южной Георгии, остановка круизных экспедиций. AR здесь обозначает каталоговый контекст территориального притязания, не материковый маршрут из Аргентины.",
+        "/rps_country_interest/AR/historicSites": "Это бывшая китобойная станция на Южной Георгии, остановка круизных экспедиций. AR здесь обозначает каталоговый контекст территориального притязания, не материковый маршрут из Аргентины."
+      },
+      "coordinates": [
+        -54.2815,
+        -36.508
+      ]
+    },
+    {
+      "id": "wd:Q3143318",
+      "name": "Hunga Tonga–Hunga Haʻapai",
+      "countries": [
+        {
+          "code": "TO",
+          "name": "Tonga"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "facts": {
+        "elevationMeters": 149.0
+      },
+      "paths": [
+        "/rps_country_interest/TO/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/TO/mountains": "Хунга-Тонга — подводный вулкан. После извержения 2022 года конфигурация надводных участков изменилась. Прежний островной рельеф не описывает нынешний объект.",
+        "/rps_interest/mountains": "Хунга-Тонга — подводный вулкан. После извержения 2022 года конфигурация надводных участков изменилась. Прежний островной рельеф не описывает нынешний объект."
+      },
+      "coordinates": [
+        -20.545,
+        -175.3925
+      ],
+      "region": "Haʻapai district"
+    }
+  ]
+}

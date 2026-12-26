@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remove the details records of retired places from Roampass/Resources/details.sqlite (offline, stdlib only).
+"""Remove the details records of retired places from Scripts/data/details.sqlite (offline, stdlib only).
 Before the first deletion of a run a copy details.sqlite.bak-YYYYMMDD is written next to it (an existing copy is never overwritten).
 
     python3 Scripts/prune_retired_details.py [--dry-run]
@@ -19,7 +19,7 @@ import sys
 import details_store as ds
 import catalog_io
 
-CATALOG = ds.ROOT + "/Roampass/Resources/catalog.json"
+CATALOG = ds.ROOT + "/Scripts/data/catalog.json"
 
 
 def backup_details():

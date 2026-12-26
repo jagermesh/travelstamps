@@ -11,13 +11,13 @@ import Foundation
 // the values are built through plain Swift initializers. An unknown key is nil, NEVER 0 and NEVER replaced by another axis.
 //
 // Planned Core API (names are mine):
-//   struct RatingContext: Hashable, Sendable { var country: String?; var group: PlaceGroup?
-//       init(country: String? = nil, group: PlaceGroup? = nil) }
+//   struct RatingContext: Hashable, Sendable { var country: String?; var group: Category?
+//       init(country: String? = nil, group: Category? = nil) }
 //   struct PlaceRatings: Hashable, Sendable {
-//       var global: Double?; var country: [String: Double]; var interest: [PlaceGroup: Double]
-//       var countryInterest: [String: [PlaceGroup: Double]]
-//       init(global: Double? = nil, country: [String: Double] = [:], interest: [PlaceGroup: Double] = [:],
-//            countryInterest: [String: [PlaceGroup: Double]] = [:])
+//       var global: Double?; var country: [String: Double]; var interest: [Category: Double]
+//       var countryInterest: [String: [Category: Double]]
+//       init(global: Double? = nil, country: [String: Double] = [:], interest: [Category: Double] = [:],
+//            countryInterest: [String: [Category: Double]] = [:])
 //       func score(for context: RatingContext) -> Double? }          // nil when unknown
 //   Place.rps: PlaceRatings?                                         // nil when the place has no ratings
 //   Place.init(..., rps: PlaceRatings? = nil)                        // new defaulted parameter
@@ -162,8 +162,8 @@ struct PlaceRatingsCatalogInvariantTests {
         let rated = try CatalogDataTests.load().places.filter { $0.rps != nil }
         for p in rated {
             let r = try #require(p.rps)
-            var groups = Set(p.interests.compactMap { PlaceGroup(rawValue: $0.rawValue) })
-            if p.hasBaseGroup { groups.insert(p.group) }
+            var groups = Set(p.interests.compactMap { Category(rawValue: $0.rawValue) })
+            if p.hasKindCategory { groups.insert(p.kindCategory!) }
             let countries = Set(p.countryCodes)
             #expect(Set(r.country.keys).isSubset(of: countries), "\(p.id) c keys \(r.country.keys.sorted()) vs \(p.countryCodes)")
             #expect(Set(r.interest.keys).isSubset(of: groups), "\(p.id) i keys \(r.interest.keys.map(\.rawValue).sorted()) vs \(groups.map(\.rawValue).sorted())")

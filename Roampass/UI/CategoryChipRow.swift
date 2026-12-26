@@ -4,8 +4,8 @@ import SwiftUI
 /// group (symbol in the group colour and the title). Single-select: choosing a chip replaces the previous one and tapping the selected chip clears it; nothing selected means
 /// no filter. A selection of several groups (from an older version or a caller) is still shown and simply replaced by the next tap.
 struct CategoryChipRow: View {
-    let groups: [PlaceGroup]
-    @Binding var selection: Set<PlaceGroup>
+    let groups: [Category]
+    @Binding var selection: Set<Category>
     var onMap = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -44,7 +44,7 @@ struct CategoryChipRow: View {
                     withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { proxy.scrollTo(g, anchor: .center) }
                 }
             }
-            .onAppear { if let g = PlaceGroup.allCases.first(where: selection.contains) { proxy.scrollTo(g, anchor: .center) } }
+            .onAppear { if let g = Category.allCases.first(where: selection.contains) { proxy.scrollTo(g, anchor: .center) } }
         }
     }
 

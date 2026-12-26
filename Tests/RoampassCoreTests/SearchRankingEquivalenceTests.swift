@@ -17,24 +17,24 @@ struct SearchRankingEquivalenceTests {
         return prefixes + ["a", "ba", "pari", "tokyo", "star wars", "lord of", "game of thrones", "skyfall", "zürich", "île", "york", "saint", "st", "", " "]
     }()
 
-    /// Note: `hiddenBase` does not change the ranking (the shown rule's hidden-base term never demotes a featured place and an interest-shown
-    /// place stays counted), so the hidden-base case is kept as a guard that passing it changes nothing.
-    /// Interest sets: none (the default), one that shows film places, one that shows the unesco collection, everything; the last with a
-    /// base group hidden (hiddenBase is an input of the shown rule).
-    private static let interestCases: [(name: String, interests: Set<Interest>, hidden: Set<PlaceGroup>)] = [
+    /// The enabled set does not change the ranking of a typed search (the order is the folded name), so every set below must give the
+    /// reference order. Sets: none (the default), one that shows film places, one that shows the unesco collection, everything, and
+    /// everything with the Landmarks category off.
+    private static let interestCases: [(name: String, interests: Set<Category>, hidden: Set<Category>)] = [
         ("default", [], []), ("film", [.filmLocations], []), ("unesco", [.unesco], []),
-        ("all", Set(Interest.allCases), []), ("all, landmarks hidden", Set(Interest.allCases), [.landmarks])]
+        ("all", Set(CategorySets.stored), []), ("all, landmarks hidden", Set(CategorySets.stored), [.landmarks])]
 
     /// The full list runs for the default interest set; the other sets (ranking only changes the order of non-featured places) use a short one.
     private static let shortQueries = ["a", "pari", "game of thrones"]
     private static func queries(for name: String) -> [String] { name == "default" ? queries : shortQueries }
 
-    private func ids(_ c: Catalog, _ scope: Scope, _ home: String, _ q: String, _ i: Set<Interest>, _ h: Set<PlaceGroup>) -> [String] {
-        c.places(in: scope, homeCountry: home, kind: nil, query: q, interests: i, hiddenBase: h).map(\.id)
+    private func ids(_ c: Catalog, _ scope: Scope, _ home: String, _ q: String, _ i: Set<Category>, _ h: Set<Category>) -> [String] {
+        c.places(in: scope, homeCountry: home, kind: nil, query: q, enabled: Enabled.of(i, hidden: h)).map(\.id)
     }
 
-    private func reference(_ c: Catalog, _ scope: Scope, _ home: String, _ q: String, _ i: Set<Interest>, _ h: Set<PlaceGroup>) -> [String] {
-        CatalogPerformanceTests.referencePlaces(c, scope: scope, home: home, kind: nil, query: q, rankInterests: i, rankHiddenBase: h).map(\.id)
+    /// The enabled categories play no part in the order of a typed search, so the reference does not take them.
+    private func reference(_ c: Catalog, _ scope: Scope, _ home: String, _ q: String, _ i: Set<Category>, _ h: Set<Category>) -> [String] {
+        CatalogPerformanceTests.referencePlaces(c, scope: scope, home: home, kind: nil, query: q).map(\.id)
     }
 
     @Test func globalScopeMatchesTheReferenceInEveryInterestSet() throws {
@@ -79,7 +79,7 @@ struct SearchRankingEquivalenceTests {
     /// neighbours in the same tier, and the actual order keeps the reference's.
     @Test func equalPopularityTiesAreOrderedByNameThenID() throws {
         let c = try CatalogPerformanceTests.shared()
-        let got = c.places(in: .global, homeCountry: "US", kind: nil, query: "a")
+        let got = c.places(in: .global, homeCountry: "US", kind: nil, query: "a", enabled: Enabled.of())
         try #require(got.count >= 256)
         var ties = 0
         for (x, y) in zip(got, got.dropFirst()) where x.popularity == y.popularity && x.isFeatured == y.isFeatured {
@@ -102,7 +102,7 @@ struct SearchRankingEquivalenceTests {
         }
         // A film-only place (no name or region hit) sits after every place that hits by name or region.
         let needle = Catalog.fold("star")
-        let star = c.places(in: .global, homeCountry: "US", kind: nil, query: "star", interests: [.filmLocations])
+        let star = c.places(in: .global, homeCountry: "US", kind: nil, query: "star", enabled: Enabled.of([.filmLocations]))
         func nameOrRegion(_ p: Place) -> Bool { Catalog.fold(p.name).contains(needle) || p.allRegions.contains { Catalog.fold($0).contains(needle) } }
         let hits = star.indices.filter { nameOrRegion(star[$0]) }, filmOnly = star.indices.filter { !nameOrRegion(star[$0]) }
         #expect(!hits.isEmpty && !filmOnly.isEmpty, "'star' has both name hits (\(hits.count)) and film-only places (\(filmOnly.count))")
@@ -115,7 +115,7 @@ struct SearchRankingEquivalenceTests {
     @Test func featuredOnlyKeepsTheReferenceOrder() throws {
         let c = try CatalogPerformanceTests.shared()
         for q in ["a", "pari", "national park", "tokyo"] {
-            let got = c.places(in: .global, homeCountry: "US", kind: nil, query: q, featuredOnly: true).map(\.id)
+            let got = c.places(in: .global, homeCountry: "US", kind: nil, query: q, featuredOnly: true, enabled: Enabled.of()).map(\.id)
             let want = CatalogPerformanceTests.referencePlaces(c, scope: .global, home: "US", kind: nil, query: q, featuredOnly: true).map(\.id)
             #expect(got == want, "featuredOnly '\(q)'")
         }
@@ -150,7 +150,7 @@ struct SearchRankingEquivalenceTests {
 
     /// Every (scope, interest set) combination compared with the reference, for each query.
     private func expectEquivalent(_ c: Catalog, queries: [String], label: String,
-                                  sets: [(Set<Interest>, Set<PlaceGroup>)] = [([], []), ([.castles], []), ([.filmLocations, .lighthouses], [.landmarks])],
+                                  sets: [(Set<Category>, Set<Category>)] = [([], []), ([.castles], []), ([.filmLocations, .lighthouses], [.landmarks])],
                                   homes: [String] = ["US", "FR"], sourceLocation: SourceLocation = #_sourceLocation) {
         for (i, h) in sets {
             for q in queries {

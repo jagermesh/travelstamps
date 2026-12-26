@@ -2,14 +2,10 @@ import Testing
 import Foundation
 @testable import RoampassCore
 
-/// Validates the bundled catalog file as data. Expected path: Roampass/Resources/catalog.json
+/// Validates the bundled catalog file as data. Expected path: Scripts/data/catalog.json
 /// (loaded by path relative to the package root, not via Bundle).
 struct CatalogDataTests {
-    static let fileURL: URL = URL(fileURLWithPath: #filePath)
-        .deletingLastPathComponent()  // RoampassCoreTests
-        .deletingLastPathComponent()  // Tests
-        .deletingLastPathComponent()  // package root
-        .appendingPathComponent("Roampass/Resources/catalog.json")
+    static let fileURL: URL = RepoPaths.scriptsData("catalog.json")
 
     /// catalog.json decoded as is: it has no `rps_featured`, so every place counts as featured (JSON default).
     static func loadRaw() throws -> Catalog {

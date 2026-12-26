@@ -1,0 +1,429 @@
+{
+  "packet": "C045",
+  "places": [
+    {
+      "id": "wd:Q233576",
+      "name": "Epidaurus",
+      "kind": "landmark",
+      "subtype": "archaeological_site",
+      "groups": [
+        "historicSites"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "coordinates": [
+        37.6333,
+        23.1601
+      ],
+      "facts": {},
+      "paths": [
+        "/rps",
+        "/rps_country/GR",
+        "/rps_country_interest/GR/historicSites",
+        "/rps_interest/historicSites"
+      ],
+      "additional_facts": {
+        "/rps": "Древний город. Театр и святилище Асклепия имеют отдельные ID.",
+        "/rps_country/GR": "Древний город. Театр и святилище Асклепия имеют отдельные ID.",
+        "/rps_country_interest/GR/historicSites": "Древний город. Театр и святилище Асклепия имеют отдельные ID.",
+        "/rps_interest/historicSites": "Древний город. Театр и святилище Асклепия имеют отдельные ID."
+      }
+    },
+    {
+      "id": "wd:Q3090623",
+      "name": "Oukaïmeden",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "region": "Marrakesh-Safi",
+      "films": [],
+      "countries": [
+        {
+          "code": "MA",
+          "name": "Morocco"
+        }
+      ],
+      "coordinates": [
+        31.2052,
+        -7.8623
+      ],
+      "facts": {
+        "shortDescription": "skiing station in Marocco"
+      },
+      "paths": [
+        "/rps_country_interest/MA/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q781321",
+      "name": "Australia Zoo",
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "Queensland",
+      "films": [],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "coordinates": [
+        -26.8366,
+        152.9595
+      ],
+      "facts": {
+        "shortDescription": "zoo in Queensland, Australia",
+        "areaSquareKm": 0.4,
+        "inceptionYear": 1970
+      },
+      "paths": [
+        "/rps_country_interest/AU/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q392564",
+      "name": "Grand Mosque of Paris",
+      "kind": "landmark",
+      "subtype": "mosque",
+      "groups": [
+        "historicSites",
+        "sacredPlaces"
+      ],
+      "region": "Île-de-France",
+      "films": [],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        48.8419,
+        2.355
+      ],
+      "facts": {
+        "shortDescription": "mosque in Paris, France",
+        "architecturalStyle": "Moorish architecture",
+        "inceptionYear": 1922
+      },
+      "paths": [
+        "/rps_country_interest/FR/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q220009",
+      "name": "Basel Zoo",
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "Canton of Basel-Stadt",
+      "films": [],
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "coordinates": [
+        47.5473,
+        7.5788
+      ],
+      "facts": {
+        "shortDescription": "zoo in Basel, Switzerland",
+        "areaSquareKm": 0.11,
+        "inceptionYear": 1874
+      },
+      "paths": [
+        "/rps_country_interest/CH/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q209705",
+      "name": "Roskilde Cathedral",
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites",
+        "sacredPlaces",
+        "unesco"
+      ],
+      "region": "Region Zealand",
+      "regions": [
+        "Region Zealand",
+        "Eastern Denmark"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "DK",
+          "name": "Denmark"
+        }
+      ],
+      "coordinates": [
+        55.6427,
+        12.0803
+      ],
+      "facts": {
+        "shortDescription": "cathedral in Denmark (Church of Denmark)",
+        "architecturalStyle": "Brick Gothic",
+        "inceptionYear": 1201
+      },
+      "paths": [
+        "/rps_country_interest/DK/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q530324",
+      "name": "Flaine",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "region": "Auvergne-Rhône-Alpes",
+      "films": [],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "coordinates": [
+        46.0069,
+        6.6919
+      ],
+      "facts": {
+        "shortDescription": "human settlement",
+        "elevationMeters": 1600.0,
+        "inceptionYear": 1968
+      },
+      "paths": [
+        "/rps_country_interest/FR/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q810139",
+      "name": "Basilica of Saint Anthony of Padua",
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "region": "Veneto",
+      "films": [],
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "coordinates": [
+        45.4014,
+        11.8805
+      ],
+      "facts": {
+        "shortDescription": "church in Padua, Italy",
+        "architecturalStyle": "Romanesque art, Renaissance",
+        "inceptionYear": 1238
+      },
+      "paths": [
+        "/rps_country_interest/IT/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q680161",
+      "name": "Mount Nebo",
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "region": "Madaba Governorate",
+      "films": [],
+      "countries": [
+        {
+          "code": "JO",
+          "name": "Jordan"
+        }
+      ],
+      "coordinates": [
+        31.7678,
+        35.7256
+      ],
+      "facts": {
+        "shortDescription": "mountain in Jordan",
+        "elevationMeters": 808.0
+      },
+      "paths": [
+        "/rps_country_interest/JO/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q579893",
+      "name": "Trsteno Arboretum",
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "filmLocations",
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "Dubrovnik-Neretva County",
+      "films": [
+        "Game of Thrones"
+      ],
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "coordinates": [
+        42.7123,
+        17.9765
+      ],
+      "facts": {
+        "shortDescription": "arboretum",
+        "areaSquareKm": 0.28,
+        "inceptionYear": 1948
+      },
+      "paths": [
+        "/rps_country_interest/HR/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q631356",
+      "name": "Baradla cave",
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "region": "Borsod-Abaúj-Zemplén County",
+      "films": [],
+      "countries": [
+        {
+          "code": "HU",
+          "name": "Hungary"
+        },
+        {
+          "code": "SK",
+          "name": "Slovakia"
+        }
+      ],
+      "coordinates": [
+        48.4718,
+        20.4953
+      ],
+      "facts": {
+        "shortDescription": "Hungarian cave"
+      },
+      "paths": [
+        "/rps_country_interest/HU/caves",
+        "/rps_country_interest/SK/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q841896",
+      "name": "Armenian Monastic Ensembles of Iran",
+      "kind": "landmark",
+      "subtype": "cathedral",
+      "groups": [
+        "historicSites",
+        "sacredPlaces",
+        "unesco"
+      ],
+      "films": [],
+      "countries": [
+        {
+          "code": "IR",
+          "name": "Iran"
+        }
+      ],
+      "coordinates": [
+        38.9789,
+        45.4733
+      ],
+      "facts": {
+        "shortDescription": "Armenian churches",
+        "areaSquareKm": 1.293,
+        "inceptionYear": 601
+      },
+      "paths": [
+        "/rps_country_interest/IR/sacredPlaces",
+        "/rps_interest/sacredPlaces"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q6815902",
+      "name": "Memphis Zoo",
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "region": "Tennessee",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        35.15,
+        -89.9943
+      ],
+      "facts": {
+        "shortDescription": "non-profit organization in the US",
+        "inceptionYear": 1906
+      },
+      "paths": [
+        "/rps_country_interest/US/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {}
+    }
+  ]
+}

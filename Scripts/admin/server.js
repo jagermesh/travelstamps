@@ -1,7 +1,7 @@
 'use strict';
 // Roampass catalog admin: LOCAL dev tool. Binds to 127.0.0.1 only. Never part of the app target.
-// Reads Roampass/Resources/catalog.json and details.sqlite (read-only). The ONLY thing it writes
-// besides its own out/ and backups/ folders is Scripts/overrides.json and Scripts/stories.json (travel stories; build_stories.py then writes Roampass/Resources/stories.json).
+// Reads Scripts/data/catalog.json and details.sqlite (read-only). The ONLY thing it writes
+// besides its own out/ and backups/ folders is Scripts/overrides.json and Scripts/stories.json (travel stories; build_stories.py then writes Scripts/data/stories.json).
 
 const express = require('express');
 const fs = require('fs');
@@ -9,8 +9,8 @@ const path = require('path');
 const { execFile } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const CATALOG_PATH = path.join(ROOT, 'Roampass', 'Resources', 'catalog.json');
-const DETAILS_PATH = path.join(ROOT, 'Roampass', 'Resources', 'details.sqlite');
+const CATALOG_PATH = path.join(ROOT, 'Scripts', 'data', 'catalog.json');
+const DETAILS_PATH = path.join(ROOT, 'Scripts', 'data', 'details.sqlite');
 const OVERRIDES_PATH = process.env.OVERRIDES_FILE ? path.resolve(process.env.OVERRIDES_FILE) : path.join(ROOT, 'Scripts', 'overrides.json'); // env override is for tests only
 const STORIES_PATH = process.env.STORIES_FILE ? path.resolve(process.env.STORIES_FILE) : path.join(ROOT, 'Scripts', 'stories.json'); // env override is for tests only
 const STORIES_BUILD = path.join(ROOT, 'Scripts', 'build_stories.py');
@@ -170,7 +170,7 @@ function storyProblems(list) {
   return errs;
 }
 function runStoriesBuild(cb) {
-  if (process.env.STORIES_FILE) return cb(null, '', ''); // tests: do not touch the real Resources file
+  if (process.env.STORIES_FILE) return cb(null, '', ''); // tests: do not touch the real stories file
   execFile('python3', [STORIES_BUILD], { cwd: ROOT, timeout: 60000 }, (err, stdout, stderr) => cb(err, stdout, stderr));
 }
 

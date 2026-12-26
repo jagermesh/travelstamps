@@ -1,10 +1,10 @@
 import Foundation
 
-/// Which rating axis applies: worldwide or one country, with or without one group (interest or base group).
+/// Which rating axis applies: worldwide or one country, with or without one group (any category).
 struct RatingContext: Hashable, Sendable {
     var country: String?
-    var group: PlaceGroup?
-    init(country: String? = nil, group: PlaceGroup? = nil) {
+    var group: Category?
+    init(country: String? = nil, group: Category? = nil) {
         self.country = country
         self.group = group
     }
@@ -14,11 +14,11 @@ struct RatingContext: Hashable, Sendable {
 struct PlaceRatings: Hashable, Sendable {
     var global: Double?
     var country: [String: Double]
-    var interest: [PlaceGroup: Double]
-    var countryInterest: [String: [PlaceGroup: Double]]
+    var interest: [Category: Double]
+    var countryInterest: [String: [Category: Double]]
 
-    init(global: Double? = nil, country: [String: Double] = [:], interest: [PlaceGroup: Double] = [:],
-         countryInterest: [String: [PlaceGroup: Double]] = [:]) {
+    init(global: Double? = nil, country: [String: Double] = [:], interest: [Category: Double] = [:],
+         countryInterest: [String: [Category: Double]] = [:]) {
         self.global = global
         self.country = country
         self.interest = interest
@@ -26,6 +26,17 @@ struct PlaceRatings: Hashable, Sendable {
     }
 
     /// The score for exactly this context; nil when unknown (no fallback to another axis). A stored 0 is a score.
+    /// The highest score over ALL the rows (global, every country, every category, every country + category); a stored 0 is a score;
+    /// nil when there is no row at all.
+    var best: Double? {
+        var top = global
+        func take(_ v: Double) { top = top.map { max($0, v) } ?? v }
+        country.values.forEach(take)
+        interest.values.forEach(take)
+        for byGroup in countryInterest.values { byGroup.values.forEach(take) }
+        return top
+    }
+
     func score(for context: RatingContext) -> Double? {
         switch (context.country, context.group) {
         case (nil, nil): return global

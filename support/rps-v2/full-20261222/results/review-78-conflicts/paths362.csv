@@ -1,0 +1,363 @@
+﻿id,name,path,flag,action,source_filter,note
+wd:Q1073123,Chimgan,/rps,,check_input,raw_only,"Оценивать комплекс Чимган, а не горную цепь. Сезонность учитывать без гарантии снега."
+wd:Q1073123,Chimgan,/rps_country/UZ,,check_input,raw_only,"Оценивать комплекс Чимган, а не горную цепь. Сезонность учитывать без гарантии снега."
+wd:Q1073123,Chimgan,/rps_country_interest/UZ/skiResorts,ski78,rescore,low,"Оценивать комплекс Чимган, а не горную цепь. Сезонность учитывать без гарантии снега."
+wd:Q1073123,Chimgan,/rps_interest/skiResorts,ski78,rescore,low,"Оценивать комплекс Чимган, а не горную цепь. Сезонность учитывать без гарантии снега."
+wd:Q1137200,Cypress Mountain Ski Area,/rps,,unchanged,raw_only,Сравнить в Канаде по сочетанию двух гор и разнообразию трасс. Олимпийский статус не заменяет качество катания.
+wd:Q1137200,Cypress Mountain Ski Area,/rps_country/CA,,unchanged,raw_only,Сравнить в Канаде по сочетанию двух гор и разнообразию трасс. Олимпийский статус не заменяет качество катания.
+wd:Q1137200,Cypress Mountain Ski Area,/rps_country_interest/CA/skiResorts,ski78,compare,gap,Сравнить в Канаде по сочетанию двух гор и разнообразию трасс. Олимпийский статус не заменяет качество катания.
+wd:Q1137200,Cypress Mountain Ski Area,/rps_interest/skiResorts,,compare,below,Сравнить в Канаде по сочетанию двух гор и разнообразию трасс. Олимпийский статус не заменяет качество катания.
+wd:Q1411685,Fiescheralp,/rps,,unchanged,raw_only,Оценивать сектор Фишеральп. Учитывать связь с Aletsch Arena без присвоения ему всей зоны.
+wd:Q1411685,Fiescheralp,/rps_country/CH,,unchanged,raw_only,Оценивать сектор Фишеральп. Учитывать связь с Aletsch Arena без присвоения ему всей зоны.
+wd:Q1411685,Fiescheralp,/rps_country_interest/CH/landmarks,,unchanged,raw_only,Оценивать сектор Фишеральп. Учитывать связь с Aletsch Arena без присвоения ему всей зоны.
+wd:Q1411685,Fiescheralp,/rps_country_interest/CH/skiResorts,,compare,below,Оценивать сектор Фишеральп. Учитывать связь с Aletsch Arena без присвоения ему всей зоны.
+wd:Q1411685,Fiescheralp,/rps_interest/landmarks,,unchanged,raw_only,Оценивать сектор Фишеральп. Учитывать связь с Aletsch Arena без присвоения ему всей зоны.
+wd:Q1411685,Fiescheralp,/rps_interest/skiResorts,,compare,below,Оценивать сектор Фишеральп. Учитывать связь с Aletsch Arena без присвоения ему всей зоны.
+wd:Q16602030,Masikryong Ski Resort,/rps,,hold,raw_only,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q16602030,Masikryong Ski Resort,/rps_country/KP,,hold,weak,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q16602030,Masikryong Ski Resort,/rps_country_interest/KP/landmarks,,hold,weak,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q16602030,Masikryong Ski Resort,/rps_country_interest/KP/skiResorts,ski78,hold,low,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q16602030,Masikryong Ski Resort,/rps_interest/landmarks,,hold,raw_only,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q16602030,Masikryong Ski Resort,/rps_interest/skiResorts,ski78,hold,low,Известны параметры трасс. Обычный туристический доступ сейчас не подтверждён. Не подменять рейтингом известности.
+wd:Q2509456,Valmorel,/rps,,unchanged,raw_only,"Оценивать катание из Вальмореля с учётом связей, без переноса всей инфраструктуры Grand Domaine."
+wd:Q2509456,Valmorel,/rps_country/FR,,unchanged,raw_only,"Оценивать катание из Вальмореля с учётом связей, без переноса всей инфраструктуры Grand Domaine."
+wd:Q2509456,Valmorel,/rps_country_interest/FR/skiResorts,ski78,compare,gap,"Оценивать катание из Вальмореля с учётом связей, без переноса всей инфраструктуры Grand Domaine."
+wd:Q2509456,Valmorel,/rps_interest/skiResorts,,compare,below,"Оценивать катание из Вальмореля с учётом связей, без переноса всей инфраструктуры Grand Domaine."
+wd:Q3107623,Formigal,/rps,,check_input,raw_only,"Вход содержит ошибочные регионы Пиренеев. Оценить сектор Formigal, отделив от всей системы Formigal-Panticosa."
+wd:Q3107623,Formigal,/rps_country/ES,,check_input,raw_only,"Вход содержит ошибочные регионы Пиренеев. Оценить сектор Formigal, отделив от всей системы Formigal-Panticosa."
+wd:Q3107623,Formigal,/rps_country_interest/ES/skiResorts,,rescore,below,"Вход содержит ошибочные регионы Пиренеев. Оценить сектор Formigal, отделив от всей системы Formigal-Panticosa."
+wd:Q3107623,Formigal,/rps_interest/skiResorts,,rescore,below,"Вход содержит ошибочные регионы Пиренеев. Оценить сектор Formigal, отделив от всей системы Formigal-Panticosa."
+wd:Q3320514,Bosques de Monterreal,/rps,,unchanged,raw_only,"Для Мексики отдельно учитывать редкость, для мира — небольшой масштаб и учебный формат."
+wd:Q3320514,Bosques de Monterreal,/rps_country/MX,,unchanged,below,"Для Мексики отдельно учитывать редкость, для мира — небольшой масштаб и учебный формат."
+wd:Q3320514,Bosques de Monterreal,/rps_country_interest/MX/skiResorts,ski78,rescore,low,"Для Мексики отдельно учитывать редкость, для мира — небольшой масштаб и учебный формат."
+wd:Q3320514,Bosques de Monterreal,/rps_interest/skiResorts,ski78,rescore,low,"Для Мексики отдельно учитывать редкость, для мира — небольшой масштаб и учебный формат."
+wd:Q3397857,Pooladkaf,/rps,,unchanged,weak,Уточнить разнообразие спусков. Протяжённость канатной дороги не равна протяжённости трасс.
+wd:Q3397857,Pooladkaf,/rps_country/IR,,unchanged,low,Уточнить разнообразие спусков. Протяжённость канатной дороги не равна протяжённости трасс.
+wd:Q3397857,Pooladkaf,/rps_country_interest/IR/skiResorts,ski78,rescore,low,Уточнить разнообразие спусков. Протяжённость канатной дороги не равна протяжённости трасс.
+wd:Q3397857,Pooladkaf,/rps_interest/skiResorts,ski78,rescore,low,Уточнить разнообразие спусков. Протяжённость канатной дороги не равна протяжённости трасс.
+wd:Q3398641,Port del Comte,/rps,,unchanged,weak,Сопоставить курорт в Каталонии с испанскими зонами катания. Не оценивать одноимённую гору.
+wd:Q3398641,Port del Comte,/rps_country/ES,,unchanged,weak,Сопоставить курорт в Каталонии с испанскими зонами катания. Не оценивать одноимённую гору.
+wd:Q3398641,Port del Comte,/rps_country_interest/ES/landmarks,,unchanged,weak,Сопоставить курорт в Каталонии с испанскими зонами катания. Не оценивать одноимённую гору.
+wd:Q3398641,Port del Comte,/rps_country_interest/ES/skiResorts,ski78,compare,gap,Сопоставить курорт в Каталонии с испанскими зонами катания. Не оценивать одноимённую гору.
+wd:Q3398641,Port del Comte,/rps_interest/landmarks,,unchanged,weak,Сопоставить курорт в Каталонии с испанскими зонами катания. Не оценивать одноимённую гору.
+wd:Q3398641,Port del Comte,/rps_interest/skiResorts,,compare,below,Сопоставить курорт в Каталонии с испанскими зонами катания. Не оценивать одноимённую гору.
+wd:Q3541511,Tsey,/rps,,unchanged,weak,Оценивать катание в Цее отдельно от ценности ущелья. Сохранить действующий режим видимости страны.
+wd:Q3541511,Tsey,/rps_country/RU,,unchanged,weak,Оценивать катание в Цее отдельно от ценности ущелья. Сохранить действующий режим видимости страны.
+wd:Q3541511,Tsey,/rps_country_interest/RU/landmarks,,unchanged,weak,Оценивать катание в Цее отдельно от ценности ущелья. Сохранить действующий режим видимости страны.
+wd:Q3541511,Tsey,/rps_country_interest/RU/skiResorts,ski78,rescore,low,Оценивать катание в Цее отдельно от ценности ущелья. Сохранить действующий режим видимости страны.
+wd:Q3541511,Tsey,/rps_interest/landmarks,,unchanged,weak,Оценивать катание в Цее отдельно от ценности ущелья. Сохранить действующий режим видимости страны.
+wd:Q3541511,Tsey,/rps_interest/skiResorts,ski78,rescore,low,Оценивать катание в Цее отдельно от ценности ущелья. Сохранить действующий режим видимости страны.
+wd:Q3553510,Valdezcaray,/rps,,check_input,raw_only,"Опорная точка и привязка к Эскараю указывают на Ла-Риоху. Сравнить трассы этой зоны, а не весь массив."
+wd:Q3553510,Valdezcaray,/rps_country/ES,,check_input,raw_only,"Опорная точка и привязка к Эскараю указывают на Ла-Риоху. Сравнить трассы этой зоны, а не весь массив."
+wd:Q3553510,Valdezcaray,/rps_country_interest/ES/skiResorts,,compare,below,"Опорная точка и привязка к Эскараю указывают на Ла-Риоху. Сравнить трассы этой зоны, а не весь массив."
+wd:Q3553510,Valdezcaray,/rps_interest/skiResorts,,compare,below,"Опорная точка и привязка к Эскараю указывают на Ла-Риоху. Сравнить трассы этой зоны, а не весь массив."
+wd:Q3750961,Valdesquí,/rps,,check_input,raw_only,Проверить в группе Испании. Учитывать размеры зоны и разнообразие спусков без автоматической премии за близость к Мадриду.
+wd:Q3750961,Valdesquí,/rps_country/ES,,check_input,raw_only,Проверить в группе Испании. Учитывать размеры зоны и разнообразие спусков без автоматической премии за близость к Мадриду.
+wd:Q3750961,Valdesquí,/rps_country_interest/ES/skiResorts,ski78,compare,gap,Проверить в группе Испании. Учитывать размеры зоны и разнообразие спусков без автоматической премии за близость к Мадриду.
+wd:Q3750961,Valdesquí,/rps_interest/skiResorts,,compare,below,Проверить в группе Испании. Учитывать размеры зоны и разнообразие спусков без автоматической премии за близость к Мадриду.
+wd:Q485409,Yongpyong Resort,/rps,,unchanged,raw_only,Проверить в Корее рядом с Alpensia. Различать разнообразие трасс и престиж соревнований.
+wd:Q485409,Yongpyong Resort,/rps_country/KR,,unchanged,raw_only,Проверить в Корее рядом с Alpensia. Различать разнообразие трасс и престиж соревнований.
+wd:Q485409,Yongpyong Resort,/rps_country_interest/KR/skiResorts,ski78,compare,gap,Проверить в Корее рядом с Alpensia. Различать разнообразие трасс и престиж соревнований.
+wd:Q485409,Yongpyong Resort,/rps_interest/skiResorts,,compare,below,Проверить в Корее рядом с Alpensia. Различать разнообразие трасс и престиж соревнований.
+wd:Q4929499,Blue Mountain,/rps,,unchanged,raw_only,"Сравнить в Канаде с учётом вечернего катания и перепада высот, не смешивать с одноимёнными курортами."
+wd:Q4929499,Blue Mountain,/rps_country/CA,,unchanged,raw_only,"Сравнить в Канаде с учётом вечернего катания и перепада высот, не смешивать с одноимёнными курортами."
+wd:Q4929499,Blue Mountain,/rps_country_interest/CA/skiResorts,ski78,compare,gap,"Сравнить в Канаде с учётом вечернего катания и перепада высот, не смешивать с одноимёнными курортами."
+wd:Q4929499,Blue Mountain,/rps_interest/skiResorts,,compare,below,"Сравнить в Канаде с учётом вечернего катания и перепада высот, не смешивать с одноимёнными курортами."
+wd:Q498303,Pyeongchang Alpensia Resort,/rps,,unchanged,raw_only,Ограничить оценку шестью собственными склонами. Соседний Yongpyong имеет другой ID.
+wd:Q498303,Pyeongchang Alpensia Resort,/rps_country/KR,,unchanged,raw_only,Ограничить оценку шестью собственными склонами. Соседний Yongpyong имеет другой ID.
+wd:Q498303,Pyeongchang Alpensia Resort,/rps_country_interest/KR/skiResorts,ski78,compare,gap,Ограничить оценку шестью собственными склонами. Соседний Yongpyong имеет другой ID.
+wd:Q498303,Pyeongchang Alpensia Resort,/rps_interest/skiResorts,ski78,compare,gap,Ограничить оценку шестью собственными склонами. Соседний Yongpyong имеет другой ID.
+wd:Q55639779,Genting Snow Park,/rps,,unchanged,weak,Сравнивать доступную лыжную зону. Не обещать посетителям доступ на все олимпийские трассы.
+wd:Q55639779,Genting Snow Park,/rps_country/CN,,unchanged,weak,Сравнивать доступную лыжную зону. Не обещать посетителям доступ на все олимпийские трассы.
+wd:Q55639779,Genting Snow Park,/rps_country_interest/CN/skiResorts,,compare,below,Сравнивать доступную лыжную зону. Не обещать посетителям доступ на все олимпийские трассы.
+wd:Q55639779,Genting Snow Park,/rps_interest/skiResorts,ski78,compare,gap,Сравнивать доступную лыжную зону. Не обещать посетителям доступ на все олимпийские трассы.
+wd:Q5875140,Darbandsar Ski Resort,/rps,,hold,weak,"P625 отличается от точки из статьи. Darband Sar и Dizin имеют разные ID. Не переносить координаты, оценки или инфраструктуру соседнего курорта."
+wd:Q5875140,Darbandsar Ski Resort,/rps_country/IR,,hold,weak,"P625 отличается от точки из статьи. Darband Sar и Dizin имеют разные ID. Не переносить координаты, оценки или инфраструктуру соседнего курорта."
+wd:Q5875140,Darbandsar Ski Resort,/rps_country_interest/IR/skiResorts,ski78,hold,null,"P625 отличается от точки из статьи. Darband Sar и Dizin имеют разные ID. Не переносить координаты, оценки или инфраструктуру соседнего курорта."
+wd:Q5875140,Darbandsar Ski Resort,/rps_interest/skiResorts,ski78,hold,null,"P625 отличается от точки из статьи. Darband Sar и Dizin имеют разные ID. Не переносить координаты, оценки или инфраструктуру соседнего курорта."
+wd:Q752368,Astún,/rps,,check_input,raw_only,"Обе модели заметили конфликт региона. Переоценить Астун как курорт Арагона, отдельно от других центров Пиренеев."
+wd:Q752368,Astún,/rps_country/ES,,check_input,raw_only,"Обе модели заметили конфликт региона. Переоценить Астун как курорт Арагона, отдельно от других центров Пиренеев."
+wd:Q752368,Astún,/rps_country_interest/ES/skiResorts,,rescore,below,"Обе модели заметили конфликт региона. Переоценить Астун как курорт Арагона, отдельно от других центров Пиренеев."
+wd:Q752368,Astún,/rps_interest/skiResorts,,rescore,below,"Обе модели заметили конфликт региона. Переоценить Астун как курорт Арагона, отдельно от других центров Пиренеев."
+wd:Q787069,Mzaar Kfardebian,/rps,,check_input,raw_only,Бейрут не является местом катания. Оценивать комплекс у Фарайи и Кфар-Дибиана.
+wd:Q787069,Mzaar Kfardebian,/rps_country/LB,,check_input,raw_only,Бейрут не является местом катания. Оценивать комплекс у Фарайи и Кфар-Дибиана.
+wd:Q787069,Mzaar Kfardebian,/rps_country_interest/LB/skiResorts,,rescore,below,Бейрут не является местом катания. Оценивать комплекс у Фарайи и Кфар-Дибиана.
+wd:Q787069,Mzaar Kfardebian,/rps_interest/skiResorts,,rescore,below,Бейрут не является местом катания. Оценивать комплекс у Фарайи и Кфар-Дибиана.
+wd:Q974478,Les Deux Alpes,/rps,,check_input,raw_only,"Обе коммуны ведут к Изеру. Сопоставлять зону Les Deux Alpes, без переноса соседних курортов."
+wd:Q974478,Les Deux Alpes,/rps_country/FR,,check_input,raw_only,"Обе коммуны ведут к Изеру. Сопоставлять зону Les Deux Alpes, без переноса соседних курортов."
+wd:Q974478,Les Deux Alpes,/rps_country_interest/FR/skiResorts,,compare,below,"Обе коммуны ведут к Изеру. Сопоставлять зону Les Deux Alpes, без переноса соседних курортов."
+wd:Q974478,Les Deux Alpes,/rps_interest/skiResorts,,compare,below,"Обе коммуны ведут к Изеру. Сопоставлять зону Les Deux Alpes, без переноса соседних курортов."
+wd:Q1405154,Tsingy de Bemaraha Strict Nature Reserve,/rps,identity,rescore,gap,Оценивать строгий резерват отдельно от национального парка Q1969107. Маршрут южного парка не подтверждает доступ к северному участку.
+wd:Q1405154,Tsingy de Bemaraha Strict Nature Reserve,/rps_country/MG,identity,rescore,gap,Оценивать строгий резерват отдельно от национального парка Q1969107. Маршрут южного парка не подтверждает доступ к северному участку.
+wd:Q1405154,Tsingy de Bemaraha Strict Nature Reserve,/rps_country_interest/MG/natureReserves,,rescore,both,Оценивать строгий резерват отдельно от национального парка Q1969107. Маршрут южного парка не подтверждает доступ к северному участку.
+wd:Q1405154,Tsingy de Bemaraha Strict Nature Reserve,/rps_interest/natureReserves,,rescore,both,Оценивать строгий резерват отдельно от национального парка Q1969107. Маршрут южного парка не подтверждает доступ к северному участку.
+wd:Q1456395,Sellaronda,/rps,,rescore,raw_only,"Оценивать единый лыжный маршрут вокруг Селлы. Не засчитывать автомобильный объезд, не возвращать skiResorts."
+wd:Q1456395,Sellaronda,/rps_country/IT,,rescore,neither,"Оценивать единый лыжный маршрут вокруг Селлы. Не засчитывать автомобильный объезд, не возвращать skiResorts."
+wd:Q1456395,Sellaronda,/rps_country_interest/IT/landmarks,identity,rescore,gap,"Оценивать единый лыжный маршрут вокруг Селлы. Не засчитывать автомобильный объезд, не возвращать skiResorts."
+wd:Q1456395,Sellaronda,/rps_interest/landmarks,,rescore,raw_only,"Оценивать единый лыжный маршрут вокруг Селлы. Не засчитывать автомобильный объезд, не возвращать skiResorts."
+wd:Q16960629,Diamond Hill,/rps,access,rescore,null,Оценивать холм с муниципальным парком. Действующий лыжный тег уже снят.
+wd:Q16960629,Diamond Hill,/rps_country/US,identity,rescore,null,Оценивать холм с муниципальным парком. Действующий лыжный тег уже снят.
+wd:Q16960629,Diamond Hill,/rps_country_interest/US/landmarks,identity,rescore,null,Оценивать холм с муниципальным парком. Действующий лыжный тег уже снят.
+wd:Q16960629,Diamond Hill,/rps_interest/landmarks,identity,rescore,null,Оценивать холм с муниципальным парком. Действующий лыжный тег уже снят.
+wd:Q185672,Grytviken,/rps,,compare,below,"Оценивать сохранившуюся историческую станцию. Страновые пути AR отдельно удержать, сохранить AR и GB в каталоге."
+wd:Q185672,Grytviken,/rps_country/AR,identity,hold,null,"Оценивать сохранившуюся историческую станцию. Страновые пути AR отдельно удержать, сохранить AR и GB в каталоге."
+wd:Q185672,Grytviken,/rps_country/GB,,compare,below,"Оценивать сохранившуюся историческую станцию. Страновые пути AR отдельно удержать, сохранить AR и GB в каталоге."
+wd:Q185672,Grytviken,/rps_country_interest/AR/historicSites,identity,hold,null,"Оценивать сохранившуюся историческую станцию. Страновые пути AR отдельно удержать, сохранить AR и GB в каталоге."
+wd:Q185672,Grytviken,/rps_country_interest/GB/historicSites,,compare,below,"Оценивать сохранившуюся историческую станцию. Страновые пути AR отдельно удержать, сохранить AR и GB в каталоге."
+wd:Q185672,Grytviken,/rps_interest/historicSites,,compare,below,"Оценивать сохранившуюся историческую станцию. Страновые пути AR отдельно удержать, сохранить AR и GB в каталоге."
+wd:Q233576,Epidaurus,/rps,identity,rescore,gap,Оценивать древний город. Театр Q608198 и святилище Q7698713 пространственно отделены. Не присваивать городу их баллы.
+wd:Q233576,Epidaurus,/rps_country/GR,identity,rescore,gap,Оценивать древний город. Театр Q608198 и святилище Q7698713 пространственно отделены. Не присваивать городу их баллы.
+wd:Q233576,Epidaurus,/rps_country_interest/GR/historicSites,,rescore,both,Оценивать древний город. Театр Q608198 и святилище Q7698713 пространственно отделены. Не присваивать городу их баллы.
+wd:Q233576,Epidaurus,/rps_interest/historicSites,,rescore,both,Оценивать древний город. Театр Q608198 и святилище Q7698713 пространственно отделены. Не присваивать городу их баллы.
+wd:Q2895643,Benagil,/rps,identity,hold,gap,"Один ID совмещает курорт и пляж, описание относится к посёлку. Не переносить впечатления от грота. Удержать до разграничения."
+wd:Q2895643,Benagil,/rps_country/PT,identity,hold,gap,"Один ID совмещает курорт и пляж, описание относится к посёлку. Не переносить впечатления от грота. Удержать до разграничения."
+wd:Q2895643,Benagil,/rps_country_interest/PT/landmarks,identity,hold,gap,"Один ID совмещает курорт и пляж, описание относится к посёлку. Не переносить впечатления от грота. Удержать до разграничения."
+wd:Q2895643,Benagil,/rps_interest/landmarks,identity,hold,gap,"Один ID совмещает курорт и пляж, описание относится к посёлку. Не переносить впечатления от грота. Удержать до разграничения."
+wd:Q5034264,Canyons Resort,/rps,identity,rescore,gap,Оценивать сектор Canyons и его базу. Сравнить с Park City Mountain Resort Q3821979 без повторного зачёта всей сети. Не объединять ID.
+wd:Q5034264,Canyons Resort,/rps_country/US,identity,rescore,gap,Оценивать сектор Canyons и его базу. Сравнить с Park City Mountain Resort Q3821979 без повторного зачёта всей сети. Не объединять ID.
+wd:Q5034264,Canyons Resort,/rps_country_interest/US/landmarks,,rescore,below,Оценивать сектор Canyons и его базу. Сравнить с Park City Mountain Resort Q3821979 без повторного зачёта всей сети. Не объединять ID.
+wd:Q5034264,Canyons Resort,/rps_country_interest/US/skiResorts,identity,rescore,gap,Оценивать сектор Canyons и его базу. Сравнить с Park City Mountain Resort Q3821979 без повторного зачёта всей сети. Не объединять ID.
+wd:Q5034264,Canyons Resort,/rps_interest/landmarks,,rescore,below,Оценивать сектор Canyons и его базу. Сравнить с Park City Mountain Resort Q3821979 без повторного зачёта всей сети. Не объединять ID.
+wd:Q5034264,Canyons Resort,/rps_interest/skiResorts,identity,rescore,gap,Оценивать сектор Canyons и его базу. Сравнить с Park City Mountain Resort Q3821979 без повторного зачёта всей сети. Не объединять ID.
+wd:Q5175791,Cottonwood Butte,/rps,identity,rescore,null,Colorado удалено из details. Claude ранее вернул null для четырёх путей из-за противоречия. Повторить для Айдахо.
+wd:Q5175791,Cottonwood Butte,/rps_country/US,identity,rescore,null,Colorado удалено из details. Claude ранее вернул null для четырёх путей из-за противоречия. Повторить для Айдахо.
+wd:Q5175791,Cottonwood Butte,/rps_country_interest/US/skiResorts,identity,rescore,null,Colorado удалено из details. Claude ранее вернул null для четырёх путей из-за противоречия. Повторить для Айдахо.
+wd:Q5175791,Cottonwood Butte,/rps_interest/skiResorts,identity,rescore,null,Colorado удалено из details. Claude ранее вернул null для четырёх путей из-за противоречия. Повторить для Айдахо.
+wd:Q6385971,Kelly Canyon,/rps,identity,compare,gap,"Обе модели определили Айдахо. Сравнить общую привлекательность, не учитывать прежние дополнительные штаты."
+wd:Q6385971,Kelly Canyon,/rps_country/US,,compare,below,"Обе модели определили Айдахо. Сравнить общую привлекательность, не учитывать прежние дополнительные штаты."
+wd:Q6385971,Kelly Canyon,/rps_country_interest/US/skiResorts,,compare,below,"Обе модели определили Айдахо. Сравнить общую привлекательность, не учитывать прежние дополнительные штаты."
+wd:Q6385971,Kelly Canyon,/rps_interest/skiResorts,,compare,below,"Обе модели определили Айдахо. Сравнить общую привлекательность, не учитывать прежние дополнительные штаты."
+wd:Q6730786,Magic Mountain Resort,/rps,identity,rescore,low,Четыре слабые пары. Вход ранее включал Юту. Использовать только Айдахо.
+wd:Q6730786,Magic Mountain Resort,/rps_country/US,identity,rescore,low,Четыре слабые пары. Вход ранее включал Юту. Использовать только Айдахо.
+wd:Q6730786,Magic Mountain Resort,/rps_country_interest/US/skiResorts,identity,rescore,low,Четыре слабые пары. Вход ранее включал Юту. Использовать только Айдахо.
+wd:Q6730786,Magic Mountain Resort,/rps_interest/skiResorts,identity,rescore,low,Четыре слабые пары. Вход ранее включал Юту. Использовать только Айдахо.
+wd:Q7158509,Pebble Creek,/rps,,compare,below,Обе модели оценивали район Покателло. Сравнить перепад и сложность склонов с другими курортами.
+wd:Q7158509,Pebble Creek,/rps_country/US,identity,compare,gap,Обе модели оценивали район Покателло. Сравнить перепад и сложность склонов с другими курортами.
+wd:Q7158509,Pebble Creek,/rps_country_interest/US/skiResorts,identity,compare,gap,Обе модели оценивали район Покателло. Сравнить перепад и сложность склонов с другими курортами.
+wd:Q7158509,Pebble Creek,/rps_interest/skiResorts,identity,compare,gap,Обе модели оценивали район Покателло. Сравнить перепад и сложность склонов с другими курортами.
+wd:Q7227275,Pomerelle,/rps,,compare,below,"Оставить Айдахо. Переоценить страновой путь, в котором отмечена лишняя Юта."
+wd:Q7227275,Pomerelle,/rps_country/US,identity,rescore,gap,"Оставить Айдахо. Переоценить страновой путь, в котором отмечена лишняя Юта."
+wd:Q7227275,Pomerelle,/rps_country_interest/US/skiResorts,,compare,below,"Оставить Айдахо. Переоценить страновой путь, в котором отмечена лишняя Юта."
+wd:Q7227275,Pomerelle,/rps_interest/skiResorts,,compare,below,"Оставить Айдахо. Переоценить страновой путь, в котором отмечена лишняя Юта."
+wd:Q7804716,Timberline Lodge ski area,/rps,identity,compare,gap,Модели определили Маунт-Худ. Отделить лыжный сезон от самостоятельной привлекательности здания лоджа.
+wd:Q7804716,Timberline Lodge ski area,/rps_country/US,,compare,below,Модели определили Маунт-Худ. Отделить лыжный сезон от самостоятельной привлекательности здания лоджа.
+wd:Q7804716,Timberline Lodge ski area,/rps_country_interest/US/skiResorts,,compare,below,Модели определили Маунт-Худ. Отделить лыжный сезон от самостоятельной привлекательности здания лоджа.
+wd:Q7804716,Timberline Lodge ski area,/rps_interest/skiResorts,,compare,below,Модели определили Маунт-Худ. Отделить лыжный сезон от самостоятельной привлекательности здания лоджа.
+wd:Q1190524,Cave of the Crystals,/rps,access,rescore,gap,Не подтверждён посещаемый оригинал после затопления. Не переносить опыт исследователей.
+wd:Q1190524,Cave of the Crystals,/rps_country/MX,access,rescore,gap,Не подтверждён посещаемый оригинал после затопления. Не переносить опыт исследователей.
+wd:Q1190524,Cave of the Crystals,/rps_country_interest/MX/caves,access,rescore,gap,Не подтверждён посещаемый оригинал после затопления. Не переносить опыт исследователей.
+wd:Q1190524,Cave of the Crystals,/rps_country_interest/MX/landmarks,access,rescore,gap,Не подтверждён посещаемый оригинал после затопления. Не переносить опыт исследователей.
+wd:Q1190524,Cave of the Crystals,/rps_interest/caves,access,rescore,gap,Не подтверждён посещаемый оригинал после затопления. Не переносить опыт исследователей.
+wd:Q1190524,Cave of the Crystals,/rps_interest/landmarks,access,rescore,gap,Не подтверждён посещаемый оригинал после затопления. Не переносить опыт исследователей.
+wd:Q374096,Chauvet Cave,/rps,access,rescore,gap,Оценивать закрытый оригинал. Посещение копии не даёт посещения оригинала.
+wd:Q374096,Chauvet Cave,/rps_country/FR,access,rescore,gap,Оценивать закрытый оригинал. Посещение копии не даёт посещения оригинала.
+wd:Q374096,Chauvet Cave,/rps_country_interest/FR/caves,,rescore,both,Оценивать закрытый оригинал. Посещение копии не даёт посещения оригинала.
+wd:Q374096,Chauvet Cave,/rps_country_interest/FR/historicSites,access,rescore,gap,Оценивать закрытый оригинал. Посещение копии не даёт посещения оригинала.
+wd:Q374096,Chauvet Cave,/rps_country_interest/FR/unesco,,rescore,both,Оценивать закрытый оригинал. Посещение копии не даёт посещения оригинала.
+wd:Q374096,Chauvet Cave,/rps_interest/caves,,rescore,both,Оценивать закрытый оригинал. Посещение копии не даёт посещения оригинала.
+wd:Q374096,Chauvet Cave,/rps_interest/historicSites,access,rescore,gap,Оценивать закрытый оригинал. Посещение копии не даёт посещения оригинала.
+wd:Q374096,Chauvet Cave,/rps_interest/unesco,,rescore,both,Оценивать закрытый оригинал. Посещение копии не даёт посещения оригинала.
+wd:Q747992,Cosquer Cave,/rps,access,rescore,gap,Не включать музейную реконструкцию в Марселе. Подводный вход не доказывает туристический доступ.
+wd:Q747992,Cosquer Cave,/rps_country/FR,access,rescore,gap,Не включать музейную реконструкцию в Марселе. Подводный вход не доказывает туристический доступ.
+wd:Q747992,Cosquer Cave,/rps_country_interest/FR/landmarks,access,rescore,gap,Не включать музейную реконструкцию в Марселе. Подводный вход не доказывает туристический доступ.
+wd:Q747992,Cosquer Cave,/rps_interest/landmarks,access,rescore,gap,Не включать музейную реконструкцию в Марселе. Подводный вход не доказывает туристический доступ.
+wd:Q4362259,Orda Cave,/rps,access,compare,gap,Учитывать подводную специфику. Не подавать большую часть системы как пеший маршрут.
+wd:Q4362259,Orda Cave,/rps_country/RU,,compare,neither,Учитывать подводную специфику. Не подавать большую часть системы как пеший маршрут.
+wd:Q4362259,Orda Cave,/rps_country_interest/RU/landmarks,,compare,raw_only,Учитывать подводную специфику. Не подавать большую часть системы как пеший маршрут.
+wd:Q4362259,Orda Cave,/rps_interest/landmarks,,compare,raw_only,Учитывать подводную специфику. Не подавать большую часть системы как пеший маршрут.
+wd:Q6900485,Monitor National Marine Sanctuary,/rps,access,compare,gap,"Учитывать морской контекст и специализированное погружение, не переносить музейные экспонаты."
+wd:Q6900485,Monitor National Marine Sanctuary,/rps_country/US,,compare,neither,"Учитывать морской контекст и специализированное погружение, не переносить музейные экспонаты."
+wd:Q6900485,Monitor National Marine Sanctuary,/rps_country_interest/US/natureReserves,,compare,raw_only,"Учитывать морской контекст и специализированное погружение, не переносить музейные экспонаты."
+wd:Q6900485,Monitor National Marine Sanctuary,/rps_interest/natureReserves,,compare,raw_only,"Учитывать морской контекст и специализированное погружение, не переносить музейные экспонаты."
+wd:Q623540,Ar Men,/rps,access,rescore,gap,Рассматривать внешний вид с воды без предположения о высадке и входе.
+wd:Q623540,Ar Men,/rps_country/FR,access,rescore,gap,Рассматривать внешний вид с воды без предположения о высадке и входе.
+wd:Q623540,Ar Men,/rps_country_interest/FR/landmarks,,rescore,adjusted_only,Рассматривать внешний вид с воды без предположения о высадке и входе.
+wd:Q623540,Ar Men,/rps_country_interest/FR/lighthouses,,rescore,neither,Рассматривать внешний вид с воды без предположения о высадке и входе.
+wd:Q623540,Ar Men,/rps_interest/landmarks,,rescore,adjusted_only,Рассматривать внешний вид с воды без предположения о высадке и входе.
+wd:Q623540,Ar Men,/rps_interest/lighthouses,,rescore,neither,Рассматривать внешний вид с воды без предположения о высадке и входе.
+wd:Q957114,Majlis al Jinn,/rps,access,hold,gap,Из описанных спусков нельзя вывести текущий порядок допуска. Удержать.
+wd:Q957114,Majlis al Jinn,/rps_country/OM,access,hold,gap,Из описанных спусков нельзя вывести текущий порядок допуска. Удержать.
+wd:Q957114,Majlis al Jinn,/rps_country_interest/OM/landmarks,,hold,raw_only,Из описанных спусков нельзя вывести текущий порядок допуска. Удержать.
+wd:Q957114,Majlis al Jinn,/rps_interest/landmarks,,hold,raw_only,Из описанных спусков нельзя вывести текущий порядок допуска. Удержать.
+wd:Q616238,FC Barcelona Museum,/rps,access,compare,gap,"Оценивать посещение музея. Проверить актуальный формат билета, не считать билетный контроль закрытием."
+wd:Q616238,FC Barcelona Museum,/rps_country/ES,,compare,neither,"Оценивать посещение музея. Проверить актуальный формат билета, не считать билетный контроль закрытием."
+wd:Q616238,FC Barcelona Museum,/rps_country_interest/ES/museums,,compare,raw_only,"Оценивать посещение музея. Проверить актуальный формат билета, не считать билетный контроль закрытием."
+wd:Q616238,FC Barcelona Museum,/rps_interest/museums,,compare,raw_only,"Оценивать посещение музея. Проверить актуальный формат билета, не считать билетный контроль закрытием."
+wd:Q5532980,Geneva Basin Ski Area,/rps,access,rescore,gap,Подъёмники распроданы. Самостоятельные выходы на склоны не делают место действующим курортом.
+wd:Q5532980,Geneva Basin Ski Area,/rps_country/US,access,rescore,gap,Подъёмники распроданы. Самостоятельные выходы на склоны не делают место действующим курортом.
+wd:Q5532980,Geneva Basin Ski Area,/rps_country_interest/US/landmarks,,rescore,below,Подъёмники распроданы. Самостоятельные выходы на склоны не делают место действующим курортом.
+wd:Q5532980,Geneva Basin Ski Area,/rps_country_interest/US/skiResorts,access,omit_if_applied,gap,Подъёмники распроданы. Самостоятельные выходы на склоны не делают место действующим курортом.
+wd:Q5532980,Geneva Basin Ski Area,/rps_interest/landmarks,,rescore,below,Подъёмники распроданы. Самостоятельные выходы на склоны не делают место действующим курортом.
+wd:Q5532980,Geneva Basin Ski Area,/rps_interest/skiResorts,access,omit_if_applied,gap,Подъёмники распроданы. Самостоятельные выходы на склоны не делают место действующим курортом.
+wd:Q6948957,Mystic Miner Ski Resort,/rps,access,hold,low,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q6948957,Mystic Miner Ski Resort,/rps_country/US,access,hold,low,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q6948957,Mystic Miner Ski Resort,/rps_country_interest/US/landmarks,access,hold,low,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q6948957,Mystic Miner Ski Resort,/rps_country_interest/US/skiResorts,access,hold,gap,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q6948957,Mystic Miner Ski Resort,/rps_interest/landmarks,access,hold,low,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q6948957,Mystic Miner Ski Resort,/rps_interest/skiResorts,access,hold,gap,История Mystic Miner и новый жилой проект не подтверждают обычное катание. Не смешивать версии.
+wd:Q1884722,Magura Cave,/rps,,compare,raw_only,Разделять доступ к пещере и осмотр росписей с гидом.
+wd:Q1884722,Magura Cave,/rps_country/BG,,compare,raw_only,Разделять доступ к пещере и осмотр росписей с гидом.
+wd:Q1884722,Magura Cave,/rps_country_interest/BG/landmarks,,compare,raw_only,Разделять доступ к пещере и осмотр росписей с гидом.
+wd:Q1884722,Magura Cave,/rps_interest/landmarks,access,compare,gap,Разделять доступ к пещере и осмотр росписей с гидом.
+wd:Q7516849,Silverton Mountain,/rps,access,compare,gap,Оценивать сложное катание для подготовленной аудитории с ограничениями по снаряжению и сопровождению.
+wd:Q7516849,Silverton Mountain,/rps_country/US,access,compare,gap,Оценивать сложное катание для подготовленной аудитории с ограничениями по снаряжению и сопровождению.
+wd:Q7516849,Silverton Mountain,/rps_country_interest/US/skiResorts,,compare,below,Оценивать сложное катание для подготовленной аудитории с ограничениями по снаряжению и сопровождению.
+wd:Q7516849,Silverton Mountain,/rps_interest/skiResorts,,compare,below,Оценивать сложное катание для подготовленной аудитории с ограничениями по снаряжению и сопровождению.
+wd:Q1573293,Hamelin Pool Marine Nature Reserve,/rps,access,compare,gap,"Учитывать наблюдение с оборудованного настила, не заявлять о его сегодняшнем состоянии."
+wd:Q1573293,Hamelin Pool Marine Nature Reserve,/rps_country/AU,,compare,neither,"Учитывать наблюдение с оборудованного настила, не заявлять о его сегодняшнем состоянии."
+wd:Q1573293,Hamelin Pool Marine Nature Reserve,/rps_country_interest/AU/natureReserves,,compare,neither,"Учитывать наблюдение с оборудованного настила, не заявлять о его сегодняшнем состоянии."
+wd:Q1573293,Hamelin Pool Marine Nature Reserve,/rps_interest/natureReserves,,compare,neither,"Учитывать наблюдение с оборудованного настила, не заявлять о его сегодняшнем состоянии."
+wd:Q2360976,Little Skellig,/rps,access,rescore,gap,Оценивать вид острова с воды. Не засчитывать высадку.
+wd:Q2360976,Little Skellig,/rps_country/IE,,rescore,raw_only,Оценивать вид острова с воды. Не засчитывать высадку.
+wd:Q2360976,Little Skellig,/rps_country_interest/IE/natureReserves,,rescore,raw_only,Оценивать вид острова с воды. Не засчитывать высадку.
+wd:Q2360976,Little Skellig,/rps_interest/natureReserves,,rescore,raw_only,Оценивать вид острова с воды. Не засчитывать высадку.
+wd:Q3423290,Crocodile Lake National Wildlife Refuge,/rps,access,rescore,gap,Учитывать только доступную посетителям часть. Не приравнивать соседний сад к посещению закрытого ядра.
+wd:Q3423290,Crocodile Lake National Wildlife Refuge,/rps_country/US,,rescore,below,Учитывать только доступную посетителям часть. Не приравнивать соседний сад к посещению закрытого ядра.
+wd:Q3423290,Crocodile Lake National Wildlife Refuge,/rps_country_interest/US/natureReserves,access,rescore,gap,Учитывать только доступную посетителям часть. Не приравнивать соседний сад к посещению закрытого ядра.
+wd:Q3423290,Crocodile Lake National Wildlife Refuge,/rps_interest/natureReserves,access,rescore,gap,Учитывать только доступную посетителям часть. Не приравнивать соседний сад к посещению закрытого ядра.
+wd:Q4735507,Alpine Mountain Ski & Ride Center,/rps,,rescore,below,Бывшая зона. После прекращения работы в 2015 году смена владельца не подтверждает возобновления.
+wd:Q4735507,Alpine Mountain Ski & Ride Center,/rps_country/US,,rescore,below,Бывшая зона. После прекращения работы в 2015 году смена владельца не подтверждает возобновления.
+wd:Q4735507,Alpine Mountain Ski & Ride Center,/rps_country_interest/US/landmarks,access,rescore,low,Бывшая зона. После прекращения работы в 2015 году смена владельца не подтверждает возобновления.
+wd:Q4735507,Alpine Mountain Ski & Ride Center,/rps_country_interest/US/skiResorts,access,omit_if_applied,gap,Бывшая зона. После прекращения работы в 2015 году смена владельца не подтверждает возобновления.
+wd:Q4735507,Alpine Mountain Ski & Ride Center,/rps_interest/landmarks,access,rescore,low,Бывшая зона. После прекращения работы в 2015 году смена владельца не подтверждает возобновления.
+wd:Q4735507,Alpine Mountain Ski & Ride Center,/rps_interest/skiResorts,access,omit_if_applied,gap,Бывшая зона. После прекращения работы в 2015 году смена владельца не подтверждает возобновления.
+wd:Q7405930,Salt River Canyon Wilderness,/rps,access,compare,gap,Разрешительный режим и необустроенные маршруты ограничивают аудиторию. Не считать закрытием.
+wd:Q7405930,Salt River Canyon Wilderness,/rps_country/US,,compare,raw_only,Разрешительный режим и необустроенные маршруты ограничивают аудиторию. Не считать закрытием.
+wd:Q7405930,Salt River Canyon Wilderness,/rps_country_interest/US/natureReserves,,compare,raw_only,Разрешительный режим и необустроенные маршруты ограничивают аудиторию. Не считать закрытием.
+wd:Q7405930,Salt River Canyon Wilderness,/rps_interest/natureReserves,,compare,raw_only,Разрешительный режим и необустроенные маршруты ограничивают аудиторию. Не считать закрытием.
+wd:Q14709259,Spout Springs Ski Area,/rps,,hold,below,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q14709259,Spout Springs Ski Area,/rps_country/US,,hold,below,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q14709259,Spout Springs Ski Area,/rps_country_interest/US/landmarks,access,hold,gap,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q14709259,Spout Springs Ski Area,/rps_country_interest/US/skiResorts,,hold,below,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q14709259,Spout Springs Ski Area,/rps_interest/landmarks,,hold,below,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q14709259,Spout Springs Ski Area,/rps_interest/skiResorts,,hold,below,Сведения на конец 2024 года недостаточны для текущего статуса оператора.
+wd:Q14713688,Hurricane Ridge Ski and Snowboard Area,/rps,,compare,below,Сезонные перекрытия дороги не означают прекращения работы курорта.
+wd:Q14713688,Hurricane Ridge Ski and Snowboard Area,/rps_country/US,,compare,below,Сезонные перекрытия дороги не означают прекращения работы курорта.
+wd:Q14713688,Hurricane Ridge Ski and Snowboard Area,/rps_country_interest/US/skiResorts,access,compare,gap,Сезонные перекрытия дороги не означают прекращения работы курорта.
+wd:Q14713688,Hurricane Ridge Ski and Snowboard Area,/rps_interest/skiResorts,access,compare,gap,Сезонные перекрытия дороги не означают прекращения работы курорта.
+wd:Q894563,Boston Harbor Islands National Recreation Area,/rps,,compare,raw_only,Учитывать посещаемые острова и сезонную связь. Ограничения части островов не распространять на весь парк.
+wd:Q894563,Boston Harbor Islands National Recreation Area,/rps_country/US,,compare,raw_only,Учитывать посещаемые острова и сезонную связь. Ограничения части островов не распространять на весь парк.
+wd:Q894563,Boston Harbor Islands National Recreation Area,/rps_country_interest/US/natureReserves,access,compare,gap,Учитывать посещаемые острова и сезонную связь. Ограничения части островов не распространять на весь парк.
+wd:Q894563,Boston Harbor Islands National Recreation Area,/rps_interest/natureReserves,,compare,raw_only,Учитывать посещаемые острова и сезонную связь. Ограничения части островов не распространять на весь парк.
+wd:Q6804123,Meany Lodge,/rps,,compare,below,Учитывать бронирование и особенности доступа. Не считать базу свободно доступной без подготовки.
+wd:Q6804123,Meany Lodge,/rps_country/US,,compare,below,Учитывать бронирование и особенности доступа. Не считать базу свободно доступной без подготовки.
+wd:Q6804123,Meany Lodge,/rps_country_interest/US/skiResorts,access,compare,gap,Учитывать бронирование и особенности доступа. Не считать базу свободно доступной без подготовки.
+wd:Q6804123,Meany Lodge,/rps_interest/skiResorts,,compare,below,Учитывать бронирование и особенности доступа. Не считать базу свободно доступной без подготовки.
+wd:Q14704796,Yellowstone Club,/rps,,rescore,below,Частный клуб. Подъёмники соседнего Big Sky не подтверждают право входа.
+wd:Q14704796,Yellowstone Club,/rps_country/US,,rescore,below,Частный клуб. Подъёмники соседнего Big Sky не подтверждают право входа.
+wd:Q14704796,Yellowstone Club,/rps_country_interest/US/skiResorts,access,rescore,gap,Частный клуб. Подъёмники соседнего Big Sky не подтверждают право входа.
+wd:Q14704796,Yellowstone Club,/rps_interest/skiResorts,access,rescore,gap,Частный клуб. Подъёмники соседнего Big Sky не подтверждают право входа.
+wd:Q6726042,Mad River Glen,/rps,,compare,gap,Ограничение для сноубордов не исключает горные лыжи.
+wd:Q6726042,Mad River Glen,/rps_country/US,,compare,below,Ограничение для сноубордов не исключает горные лыжи.
+wd:Q6726042,Mad River Glen,/rps_country_interest/US/skiResorts,access,compare,gap,Ограничение для сноубордов не исключает горные лыжи.
+wd:Q6726042,Mad River Glen,/rps_interest/skiResorts,access,compare,gap,Ограничение для сноубордов не исключает горные лыжи.
+wd:Q8032488,Woodbury Ski Area,/rps,,hold,below,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q8032488,Woodbury Ski Area,/rps_country/US,,hold,below,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q8032488,Woodbury Ski Area,/rps_country_interest/US/landmarks,access,hold,low,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q8032488,Woodbury Ski Area,/rps_country_interest/US/skiResorts,access,hold,gap,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q8032488,Woodbury Ski Area,/rps_interest/landmarks,access,hold,low,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q8032488,Woodbury Ski Area,/rps_interest/skiResorts,,hold,below,Закрытие с 2016 года и сообщения о восстановлении недостаточны для подтверждения работы.
+wd:Q26898114,Northeast Canyons and Seamounts Marine National Monument,/rps,access,compare,gap,Оценивать морскую доступность. Рекреационная деятельность на поверхности не означает осмотр глубоководного дна.
+wd:Q26898114,Northeast Canyons and Seamounts Marine National Monument,/rps_country/US,,compare,neither,Оценивать морскую доступность. Рекреационная деятельность на поверхности не означает осмотр глубоководного дна.
+wd:Q26898114,Northeast Canyons and Seamounts Marine National Monument,/rps_country_interest/US/natureReserves,,compare,neither,Оценивать морскую доступность. Рекреационная деятельность на поверхности не означает осмотр глубоководного дна.
+wd:Q26898114,Northeast Canyons and Seamounts Marine National Monument,/rps_interest/natureReserves,,compare,adjusted_only,Оценивать морскую доступность. Рекреационная деятельность на поверхности не означает осмотр глубоководного дна.
+wd:Q106178840,Ski Cloudcroft,/rps,access,compare,low,Учитывать перерывы при недостатке снега. Не делать вывод о постоянном закрытии.
+wd:Q106178840,Ski Cloudcroft,/rps_country/US,access,compare,low,Учитывать перерывы при недостатке снега. Не делать вывод о постоянном закрытии.
+wd:Q106178840,Ski Cloudcroft,/rps_country_interest/US/skiResorts,access,compare,low,Учитывать перерывы при недостатке снега. Не делать вывод о постоянном закрытии.
+wd:Q106178840,Ski Cloudcroft,/rps_interest/skiResorts,access,compare,low,Учитывать перерывы при недостатке снега. Не делать вывод о постоянном закрытии.
+wd:Q14704782,Teton Pass Ski Area,/rps,access,compare,low,Короткий сезон 2023–2024 не определяет будущие сезоны.
+wd:Q14704782,Teton Pass Ski Area,/rps_country/US,access,compare,low,Короткий сезон 2023–2024 не определяет будущие сезоны.
+wd:Q14704782,Teton Pass Ski Area,/rps_country_interest/US/skiResorts,access,compare,low,Короткий сезон 2023–2024 не определяет будущие сезоны.
+wd:Q14704782,Teton Pass Ski Area,/rps_interest/skiResorts,access,compare,low,Короткий сезон 2023–2024 не определяет будущие сезоны.
+wd:Q1592370,Heard Island and McDonald Islands Marine Reserve,/rps,access,rescore,low,Отделить режим островов и ядра от расширенной морской зоны. Единичная экспедиция не подтверждает обычный доступ.
+wd:Q1592370,Heard Island and McDonald Islands Marine Reserve,/rps_country/AU,,rescore,below,Отделить режим островов и ядра от расширенной морской зоны. Единичная экспедиция не подтверждает обычный доступ.
+wd:Q1592370,Heard Island and McDonald Islands Marine Reserve,/rps_country_interest/AU/natureReserves,access,rescore,low,Отделить режим островов и ядра от расширенной морской зоны. Единичная экспедиция не подтверждает обычный доступ.
+wd:Q1592370,Heard Island and McDonald Islands Marine Reserve,/rps_interest/natureReserves,access,rescore,low,Отделить режим островов и ядра от расширенной морской зоны. Единичная экспедиция не подтверждает обычный доступ.
+wd:Q16994980,Haystack Mountain Ski Area,/rps,access,rescore,low,"Оценивать закрытый клубный формат, не предполагать обычную продажу билетов."
+wd:Q16994980,Haystack Mountain Ski Area,/rps_country/US,access,rescore,low,"Оценивать закрытый клубный формат, не предполагать обычную продажу билетов."
+wd:Q16994980,Haystack Mountain Ski Area,/rps_country_interest/US/skiResorts,access,rescore,low,"Оценивать закрытый клубный формат, не предполагать обычную продажу билетов."
+wd:Q16994980,Haystack Mountain Ski Area,/rps_interest/skiResorts,access,rescore,low,"Оценивать закрытый клубный формат, не предполагать обычную продажу билетов."
+wd:Q309475,El-Obeid,/rps,,hold,raw_only,Свежего подтверждения обычного посещения нет. Не делать заявлений о безопасности.
+wd:Q309475,El-Obeid,/rps_country/SD,access,hold,low,Свежего подтверждения обычного посещения нет. Не делать заявлений о безопасности.
+wd:Q309475,El-Obeid,/rps_country_interest/SD/regionalCities,,hold,both,Свежего подтверждения обычного посещения нет. Не делать заявлений о безопасности.
+wd:Q309475,El-Obeid,/rps_interest/regionalCities,,hold,both,Свежего подтверждения обычного посещения нет. Не делать заявлений о безопасности.
+wd:Q4905734,Big Four Ski Area,/rps,access,rescore,low,Историческая лыжная зона при гостинице. Работа прекратилась до 1949 года.
+wd:Q4905734,Big Four Ski Area,/rps_country/US,access,rescore,low,Историческая лыжная зона при гостинице. Работа прекратилась до 1949 года.
+wd:Q4905734,Big Four Ski Area,/rps_country_interest/US/landmarks,access,rescore,low,Историческая лыжная зона при гостинице. Работа прекратилась до 1949 года.
+wd:Q4905734,Big Four Ski Area,/rps_country_interest/US/skiResorts,access,omit_if_applied,low,Историческая лыжная зона при гостинице. Работа прекратилась до 1949 года.
+wd:Q4905734,Big Four Ski Area,/rps_interest/landmarks,access,rescore,low,Историческая лыжная зона при гостинице. Работа прекратилась до 1949 года.
+wd:Q4905734,Big Four Ski Area,/rps_interest/skiResorts,access,omit_if_applied,low,Историческая лыжная зона при гостинице. Работа прекратилась до 1949 года.
+wd:Q4927020,Blizzard Mountain Ski Area,/rps,access,compare,low,"Редкий график и зависимость от снега ограничивают посещение, не исключают его."
+wd:Q4927020,Blizzard Mountain Ski Area,/rps_country/US,access,compare,low,"Редкий график и зависимость от снега ограничивают посещение, не исключают его."
+wd:Q4927020,Blizzard Mountain Ski Area,/rps_country_interest/US/skiResorts,access,compare,low,"Редкий график и зависимость от снега ограничивают посещение, не исключают его."
+wd:Q4927020,Blizzard Mountain Ski Area,/rps_interest/skiResorts,access,compare,low,"Редкий график и зависимость от снега ограничивают посещение, не исключают его."
+wd:Q4929408,Blue Marsh Ski Resort,/rps,access,rescore,null,Подъёмники демонтированы после закрытия. Не учитывать их как действующие.
+wd:Q4929408,Blue Marsh Ski Resort,/rps_country/US,access,rescore,null,Подъёмники демонтированы после закрытия. Не учитывать их как действующие.
+wd:Q4929408,Blue Marsh Ski Resort,/rps_country_interest/US/landmarks,access,rescore,null,Подъёмники демонтированы после закрытия. Не учитывать их как действующие.
+wd:Q4929408,Blue Marsh Ski Resort,/rps_country_interest/US/skiResorts,access,omit_if_applied,null,Подъёмники демонтированы после закрытия. Не учитывать их как действующие.
+wd:Q4929408,Blue Marsh Ski Resort,/rps_interest/landmarks,access,rescore,null,Подъёмники демонтированы после закрытия. Не учитывать их как действующие.
+wd:Q4929408,Blue Marsh Ski Resort,/rps_interest/skiResorts,access,omit_if_applied,null,Подъёмники демонтированы после закрытия. Не учитывать их как действующие.
+wd:Q5331365,Eaton Mountain,/rps,access,hold,low,Сообщения о повторных открытиях и закрытиях до 2020 года не определяют текущий режим.
+wd:Q5331365,Eaton Mountain,/rps_country/US,access,hold,low,Сообщения о повторных открытиях и закрытиях до 2020 года не определяют текущий режим.
+wd:Q5331365,Eaton Mountain,/rps_country_interest/US/skiResorts,access,hold,low,Сообщения о повторных открытиях и закрытиях до 2020 года не определяют текущий режим.
+wd:Q5331365,Eaton Mountain,/rps_interest/skiResorts,access,hold,low,Сообщения о повторных открытиях и закрытиях до 2020 года не определяют текущий режим.
+wd:Q5617576,Gulf of Mannar Marine National Park,/rps,access,compare,low,Оценивать доступный морской опыт. Площадь островов не считать площадью всей акватории.
+wd:Q5617576,Gulf of Mannar Marine National Park,/rps_country/IN,,compare,raw_only,Оценивать доступный морской опыт. Площадь островов не считать площадью всей акватории.
+wd:Q5617576,Gulf of Mannar Marine National Park,/rps_country_interest/IN/nationalParks,,compare,raw_only,Оценивать доступный морской опыт. Площадь островов не считать площадью всей акватории.
+wd:Q5617576,Gulf of Mannar Marine National Park,/rps_interest/nationalParks,,compare,raw_only,Оценивать доступный морской опыт. Площадь островов не считать площадью всей акватории.
+wd:Q5751991,National Winter Activity Center,/rps,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q5751991,National Winter Activity Center,/rps_country/US,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q5751991,National Winter Activity Center,/rps_country_interest/US/landmarks,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q5751991,National Winter Activity Center,/rps_country_interest/US/skiResorts,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q5751991,National Winter Activity Center,/rps_interest/landmarks,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q5751991,National Winter Activity Center,/rps_interest/skiResorts,access,hold,low,Групповое обучение подтверждено. Самостоятельная продажа доступа на склоны не установлена.
+wd:Q6436402,Kratka Ridge,/rps,,rescore,below,"Пожар уничтожил нижнюю станцию, разрешение отозвано. Не путать с Mount Waterman."
+wd:Q6436402,Kratka Ridge,/rps_country/US,,rescore,below,"Пожар уничтожил нижнюю станцию, разрешение отозвано. Не путать с Mount Waterman."
+wd:Q6436402,Kratka Ridge,/rps_country_interest/US/landmarks,access,rescore,low,"Пожар уничтожил нижнюю станцию, разрешение отозвано. Не путать с Mount Waterman."
+wd:Q6436402,Kratka Ridge,/rps_country_interest/US/skiResorts,,omit_if_applied,below,"Пожар уничтожил нижнюю станцию, разрешение отозвано. Не путать с Mount Waterman."
+wd:Q6436402,Kratka Ridge,/rps_interest/landmarks,access,rescore,low,"Пожар уничтожил нижнюю станцию, разрешение отозвано. Не путать с Mount Waterman."
+wd:Q6436402,Kratka Ridge,/rps_interest/skiResorts,,omit_if_applied,below,"Пожар уничтожил нижнюю станцию, разрешение отозвано. Не путать с Mount Waterman."
+wd:Q6689691,Loup Loup Ski Bowl,/rps,access,compare,low,Учитывать сезонный график без обещания конкретных дней работы.
+wd:Q6689691,Loup Loup Ski Bowl,/rps_country/US,access,compare,low,Учитывать сезонный график без обещания конкретных дней работы.
+wd:Q6689691,Loup Loup Ski Bowl,/rps_country_interest/US/skiResorts,access,compare,low,Учитывать сезонный график без обещания конкретных дней работы.
+wd:Q6689691,Loup Loup Ski Bowl,/rps_interest/skiResorts,access,compare,low,Учитывать сезонный график без обещания конкретных дней работы.
+wd:Q6924518,Mount Waterman,/rps,access,hold,low,Старые перерывы из-за снега и неактивные объявления не подтверждают текущую работу.
+wd:Q6924518,Mount Waterman,/rps_country/US,access,hold,low,Старые перерывы из-за снега и неактивные объявления не подтверждают текущую работу.
+wd:Q6924518,Mount Waterman,/rps_country_interest/US/skiResorts,access,hold,low,Старые перерывы из-за снега и неактивные объявления не подтверждают текущую работу.
+wd:Q6924518,Mount Waterman,/rps_interest/skiResorts,access,hold,low,Старые перерывы из-за снега и неактивные объявления не подтверждают текущую работу.
+wd:Q6924576,Mount Whittier Ski Area,/rps,access,rescore,low,Сохранившиеся опоры и просеки не означают действующие подъёмники.
+wd:Q6924576,Mount Whittier Ski Area,/rps_country/US,access,rescore,low,Сохранившиеся опоры и просеки не означают действующие подъёмники.
+wd:Q6924576,Mount Whittier Ski Area,/rps_country_interest/US/landmarks,access,rescore,low,Сохранившиеся опоры и просеки не означают действующие подъёмники.
+wd:Q6924576,Mount Whittier Ski Area,/rps_country_interest/US/skiResorts,access,omit_if_applied,low,Сохранившиеся опоры и просеки не означают действующие подъёмники.
+wd:Q6924576,Mount Whittier Ski Area,/rps_interest/landmarks,access,rescore,low,Сохранившиеся опоры и просеки не означают действующие подъёмники.
+wd:Q6924576,Mount Whittier Ski Area,/rps_interest/skiResorts,access,omit_if_applied,low,Сохранившиеся опоры и просеки не означают действующие подъёмники.
+wd:Q7060528,North–South Ski Bowl,/rps,access,rescore,low,Отделить бывшие горнолыжные трассы от бегового катания и частного центра.
+wd:Q7060528,North–South Ski Bowl,/rps_country/US,access,rescore,low,Отделить бывшие горнолыжные трассы от бегового катания и частного центра.
+wd:Q7060528,North–South Ski Bowl,/rps_country_interest/US/landmarks,access,rescore,low,Отделить бывшие горнолыжные трассы от бегового катания и частного центра.
+wd:Q7060528,North–South Ski Bowl,/rps_country_interest/US/skiResorts,access,omit_if_applied,low,Отделить бывшие горнолыжные трассы от бегового катания и частного центра.
+wd:Q7060528,North–South Ski Bowl,/rps_interest/landmarks,access,rescore,low,Отделить бывшие горнолыжные трассы от бегового катания и частного центра.
+wd:Q7060528,North–South Ski Bowl,/rps_interest/skiResorts,access,omit_if_applied,low,Отделить бывшие горнолыжные трассы от бегового катания и частного центра.
+wd:Q7534868,Ski Idlewild,/rps,access,rescore,low,Повторное использование здания не означает возобновление катания.
+wd:Q7534868,Ski Idlewild,/rps_country/US,access,rescore,low,Повторное использование здания не означает возобновление катания.
+wd:Q7534868,Ski Idlewild,/rps_country_interest/US/landmarks,access,rescore,low,Повторное использование здания не означает возобновление катания.
+wd:Q7534868,Ski Idlewild,/rps_country_interest/US/skiResorts,access,omit_if_applied,low,Повторное использование здания не означает возобновление катания.
+wd:Q7534868,Ski Idlewild,/rps_interest/landmarks,access,rescore,low,Повторное использование здания не означает возобновление катания.
+wd:Q7534868,Ski Idlewild,/rps_interest/skiResorts,access,omit_if_applied,low,Повторное использование здания не означает возобновление катания.
+wd:Q7580543,Spring Gulch,/rps,access,compare,low,Беговые лыжи подтверждены. Общие пути оценивать как северную дисциплину. Удержать лыжные пути до решения о границах категории.
+wd:Q7580543,Spring Gulch,/rps_country/US,access,compare,low,Беговые лыжи подтверждены. Общие пути оценивать как северную дисциплину. Удержать лыжные пути до решения о границах категории.
+wd:Q7580543,Spring Gulch,/rps_country_interest/US/landmarks,access,compare,low,Беговые лыжи подтверждены. Общие пути оценивать как северную дисциплину. Удержать лыжные пути до решения о границах категории.
+wd:Q7580543,Spring Gulch,/rps_country_interest/US/skiResorts,,hold,low,Беговые лыжи подтверждены. Общие пути оценивать как северную дисциплину. Удержать лыжные пути до решения о границах категории.
+wd:Q7580543,Spring Gulch,/rps_interest/landmarks,access,compare,low,Беговые лыжи подтверждены. Общие пути оценивать как северную дисциплину. Удержать лыжные пути до решения о границах категории.
+wd:Q7580543,Spring Gulch,/rps_interest/skiResorts,,hold,low,Беговые лыжи подтверждены. Общие пути оценивать как северную дисциплину. Удержать лыжные пути до решения о границах категории.
+wd:Q7596835,Stagecoach,/rps,access,rescore,null,Бывший курорт. Планы возобновления сами по себе не подтверждают катание.
+wd:Q7596835,Stagecoach,/rps_country/US,access,rescore,null,Бывший курорт. Планы возобновления сами по себе не подтверждают катание.
+wd:Q7596835,Stagecoach,/rps_country_interest/US/landmarks,access,rescore,null,Бывший курорт. Планы возобновления сами по себе не подтверждают катание.
+wd:Q7596835,Stagecoach,/rps_country_interest/US/skiResorts,access,omit_if_applied,null,Бывший курорт. Планы возобновления сами по себе не подтверждают катание.
+wd:Q7596835,Stagecoach,/rps_interest/landmarks,access,rescore,null,Бывший курорт. Планы возобновления сами по себе не подтверждают катание.
+wd:Q7596835,Stagecoach,/rps_interest/skiResorts,access,omit_if_applied,null,Бывший курорт. Планы возобновления сами по себе не подтверждают катание.
+wd:Q7680872,Tamarack Ski Area,/rps,access,rescore,null,Распродажа оборудования и демонтаж здания. Отличать от одноимённого курорта в другом месте.
+wd:Q7680872,Tamarack Ski Area,/rps_country/US,access,rescore,null,Распродажа оборудования и демонтаж здания. Отличать от одноимённого курорта в другом месте.
+wd:Q7680872,Tamarack Ski Area,/rps_country_interest/US/landmarks,access,rescore,null,Распродажа оборудования и демонтаж здания. Отличать от одноимённого курорта в другом месте.
+wd:Q7680872,Tamarack Ski Area,/rps_country_interest/US/skiResorts,access,omit_if_applied,null,Распродажа оборудования и демонтаж здания. Отличать от одноимённого курорта в другом месте.
+wd:Q7680872,Tamarack Ski Area,/rps_interest/landmarks,access,rescore,null,Распродажа оборудования и демонтаж здания. Отличать от одноимённого курорта в другом месте.
+wd:Q7680872,Tamarack Ski Area,/rps_interest/skiResorts,access,omit_if_applied,null,Распродажа оборудования и демонтаж здания. Отличать от одноимённого курорта в другом месте.

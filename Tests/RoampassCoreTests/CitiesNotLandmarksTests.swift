@@ -34,9 +34,9 @@ struct CitiesNotLandmarksTests {
 
     private let cityLike = ["city1", "city2", "cap1", "rcity", "cnf"]
 
-    private func group(_ c: Catalog, _ g: PlaceGroup, _ enabled: Set<Interest> = [], hidden: Set<PlaceGroup> = [],
+    private func group(_ c: Catalog, _ g: Category, _ enabled: Set<Category> = [], hidden: Set<Category> = [],
                        featuredOnly: Bool = true, scope: Scope = .global, home: String = "US") -> [String] {
-        I.ids(c.places(in: scope, homeCountry: home, group: g, query: "", featuredOnly: featuredOnly, interests: enabled, hiddenBase: hidden))
+        I.ids(c.places(in: scope, homeCountry: home, group: g, query: "", featuredOnly: featuredOnly, enabled: Enabled.of(enabled, hidden: hidden)))
     }
 
     // MARK: Membership
@@ -45,38 +45,38 @@ struct CitiesNotLandmarksTests {
         let c = try catalog()
         for id in cityLike {
             let p = try #require(c.place(id: id))
-            for enabled in [Set<Interest>(), [.cities], [.capitals], [.regionalCities], Set(Interest.allCases)] {
-                #expect(p.groups(enabled: enabled, hiddenBase: []).allSatisfy { PlaceGroup.baseGroups.contains($0) == false }, "\(id) \(enabled)")
+            for enabled in [Set<Category>(), [.cities], [.capitals], [.regionalCities], Set(CategorySets.stored)] {
+                #expect(p.categories(in: Enabled.of(enabled, hidden: [])).allSatisfy { Category.kindDerived.contains($0) == false }, "\(id) \(enabled)")
             }
         }
-        #expect(try #require(c.place(id: "city1")).groups(enabled: [.cities], hiddenBase: []) == [.cities])
-        #expect(try #require(c.place(id: "cap1")).groups(enabled: [.capitals], hiddenBase: []) == [.capitals])
-        #expect(try #require(c.place(id: "rcity")).groups(enabled: [.regionalCities], hiddenBase: []) == [.regionalCities])
-        #expect(try #require(c.place(id: "city1")).groups(enabled: [], hiddenBase: []).isEmpty)
-        #expect(try #require(c.place(id: "city2")).groups(enabled: Set(Interest.allCases), hiddenBase: []).isEmpty, "untagged: nowhere")
+        #expect(try #require(c.place(id: "city1")).categories(in: Enabled.of([.cities], hidden: [])) == [.cities])
+        #expect(try #require(c.place(id: "cap1")).categories(in: Enabled.of([.capitals], hidden: [])) == [.capitals])
+        #expect(try #require(c.place(id: "rcity")).categories(in: Enabled.of([.regionalCities], hidden: [])) == [.regionalCities])
+        #expect(try #require(c.place(id: "city1")).categories(in: Enabled.of([], hidden: [])).isEmpty)
+        #expect(try #require(c.place(id: "city2")).categories(in: Enabled.of(Set(CategorySets.stored), hidden: [])).isEmpty, "untagged: nowhere")
     }
 
     @Test func aCityOrCapitalIsShownOnlyThroughAnEnabledInterest() throws {
         let c = try catalog()
         for id in cityLike {
             let p = try #require(c.place(id: id))
-            #expect(!p.isShown(enabled: [], hiddenBase: []), "\(id): featured but no base group")
-            #expect(!p.isShown(enabled: []), "\(id): same rule for isShown(enabled:)")
+            #expect(!p.isShown(in: Enabled.of([], hidden: [])), "\(id): featured but no base group")
+            #expect(!p.isShown(in: Enabled.of([])), "\(id): same rule for isShown(enabled:)")
             for i in p.interests {
-                #expect(p.isShown(enabled: [i], hiddenBase: Set(PlaceGroup.baseGroups)) && p.isShown(enabled: [i]), "\(id) \(i)")
+                #expect(p.isShown(in: Enabled.of([i], hidden: Set(Category.kindDerived))) && p.isShown(in: Enabled.of([i])), "\(id) \(i)")
             }
         }
         let city1 = try #require(c.place(id: "city1"))
-        #expect(!city1.isShown(enabled: [.capitals, .regionalCities], hiddenBase: []), "another interest does not show it")
-        #expect(!(try #require(c.place(id: "city2"))).isShown(enabled: Set(Interest.allCases), hiddenBase: []))
+        #expect(!city1.isShown(in: Enabled.of([.capitals, .regionalCities], hidden: [])), "another interest does not show it")
+        #expect(!(try #require(c.place(id: "city2"))).isShown(in: Enabled.of(Set(CategorySets.stored), hidden: [])))
     }
 
-    @Test func theLabelGroupFallsBackToLandmarksForDisplayTextOnlyNeverForMembership() throws {
+    @Test func aCityHasNoPrimaryCategoryUntilAnInterestIsEnabledAndNeverFallsBackToLandmarks() throws {
         let c = try catalog()
         let city1 = try #require(c.place(id: "city1")), city2 = try #require(c.place(id: "city2"))
-        #expect(city1.group(enabled: []) == .landmarks, "label fallback only")
-        #expect(city2.group(enabled: Set(Interest.allCases)) == .landmarks)
-        #expect(city1.group(enabled: [.cities]) == .cities)
+        #expect(city1.primaryCategory(enabled: Enabled.of([])) == nil, "no kind category and no enabled interest: no category")
+        #expect(city2.primaryCategory(enabled: Enabled.of(Set(CategorySets.stored))) == nil, "untagged: nothing at all")
+        #expect(city1.primaryCategory(enabled: Enabled.of([.cities])) == .cities)
         // Membership never includes it.
         #expect(!group(c, .landmarks).contains("city1") && !group(c, .landmarks, [.cities]).contains("city1"))
     }
@@ -86,46 +86,47 @@ struct CitiesNotLandmarksTests {
     @Test func noGroupOrKindListShowsACityUnderLandmarks() throws {
         let c = try catalog()
         for featuredOnly in [true, false] {
-            for enabled in [Set<Interest>(), [.cities, .capitals, .regionalCities]] {
+            for enabled in [Set<Category>(), [.cities, .capitals, .regionalCities]] {
                 let landmarks = group(c, .landmarks, enabled, featuredOnly: featuredOnly)
                 #expect(Set(landmarks).isDisjoint(with: cityLike), "featuredOnly \(featuredOnly) \(enabled)")
                 #expect(Set(landmarks).isSuperset(of: ["lm", "Upper", "UpperCap"]), "case-different subtypes stay landmarks")
             }
         }
         // Kind variant: the landmark kind list (featured) only has them through an enabled interest.
-        let kindOff = I.ids(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", featuredOnly: true))
+        let kindOff = I.ids(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", featuredOnly: true, enabled: Enabled.of()))
         #expect(Set(kindOff).isDisjoint(with: cityLike))
-        let kindOn = I.ids(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", featuredOnly: true, interests: [.cities]))
-        #expect(Set(kindOn).isSuperset(of: ["city1", "cnf"]) && !kindOn.contains("city2") && !kindOn.contains("cap1"))
-        #expect(c.featuredCount(in: .global, homeCountry: "US", kind: .landmark) == 3, "lm, Upper, UpperCap")
-        #expect(c.featuredCount(in: .global, homeCountry: "US", group: .landmarks) == 3)
-        #expect(c.featuredCount(in: .global, homeCountry: "US", group: .cities, interests: [.cities]) == 2, "city1, cnf")
-        #expect(group(c, .cities, [.cities]).sorted() == ["city1", "cnf"])
+        let kindOn = I.ids(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", featuredOnly: true, enabled: Enabled.of([.cities])))
+        #expect(Set(kindOn).contains("city1") && !kindOn.contains("cnf") && !kindOn.contains("city2") && !kindOn.contains("cap1"), "featured-only: cnf is not featured")
+        #expect(c.featuredCount(in: .global, homeCountry: "US", kind: .landmark, enabled: Enabled.of()) == 3, "lm, Upper, UpperCap")
+        #expect(c.chipCount(in: .global, homeCountry: "US", group: .landmarks, enabled: Enabled.of()) == 3)
+        #expect(c.chipCount(in: .global, homeCountry: "US", group: .cities, enabled: Enabled.of([.cities])) == 2, "city1, cnf")
+        #expect(group(c, .cities, [.cities]).sorted() == ["city1"], "featured-only")
+        #expect(group(c, .cities, [.cities], featuredOnly: false).sorted() == ["city1", "cnf"])
         #expect(group(c, .capitals, [.capitals], scope: .home, home: "FR") == ["cap1"])
     }
 
     @Test func citiesOfOtherKindsBehaveAsTheirKindSays() throws {
         let c = try catalog()
-        #expect(try #require(c.place(id: "natcity")).groups(enabled: [], hiddenBase: []) == [.nationalParks])
-        #expect(try #require(c.place(id: "regcap")).groups(enabled: [], hiddenBase: []) == [.stateAndRegionalParks])
-        #expect(try #require(c.place(id: "Upper")).groups(enabled: [], hiddenBase: []) == [.landmarks], "City != city")
-        #expect(try #require(c.place(id: "UpperCap")).groups(enabled: [], hiddenBase: []) == [.landmarks], "Capital != capital")
+        #expect(try #require(c.place(id: "natcity")).categories(in: Enabled.of([], hidden: [])) == [.nationalParks])
+        #expect(try #require(c.place(id: "regcap")).categories(in: Enabled.of([], hidden: [])) == [.stateAndRegionalParks])
+        #expect(try #require(c.place(id: "Upper")).categories(in: Enabled.of([], hidden: [])) == [.landmarks], "City != city")
+        #expect(try #require(c.place(id: "UpperCap")).categories(in: Enabled.of([], hidden: [])) == [.landmarks], "Capital != capital")
         #expect(group(c, .nationalParks).contains("natcity"))
     }
 
     @Test func suggestionsNeverIncludeACityWithoutItsInterest() throws {
         let c = try catalog()
-        let off = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: []))
+        let off = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [], enabled: Enabled.of()))
         #expect(Set(off).isDisjoint(with: cityLike) && off.contains("lm"))
-        let on = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [], interests: [.cities]))
+        let on = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 50, excluding: [], enabled: Enabled.of([.cities])))
         #expect(on.contains("city1") && !on.contains("city2") && !on.contains("cap1"))
     }
 
     @Test func searchStillFindsEveryCityAndCapital() throws {
         let c = try catalog()
         for id in cityLike {
-            #expect(I.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: id)) == [id], "\(id)")
-            #expect(I.ids(c.places(in: .global, homeCountry: "US", kind: .landmark, query: id)) == [id], "\(id)")
+            #expect(I.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: id, enabled: Enabled.of())) == [id], "\(id)")
+            #expect(I.ids(c.places(in: .global, homeCountry: "US", kind: .landmark, query: id, enabled: Enabled.of())) == [id], "\(id)")
         }
     }
 
@@ -133,18 +134,18 @@ struct CitiesNotLandmarksTests {
 
     @Test func progressNeverCountsACityUnderLandmarks() throws {
         let c = try catalog()
-        let s = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US")
+        let s = Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", enabled: Enabled.of())
         let landmarks = try #require(s.groups.first { $0.group == .landmarks })
         #expect(landmarks.total == 3, "lm, Upper, UpperCap")
         // Cities ring: city1 (cnf is tagged but not featured and unvisited); capitals ring: cap1; the untagged city2 is in no ring and not in the total.
         #expect(s.groups.first { $0.group == .cities }?.total == 1)
         #expect(s.groups.first { $0.group == .capitals }?.total == 1)
-        let withVisit = Progress.summary(catalog: c, visits: [A.visit("city1", day: 1), A.visit("city2", day: 2)], scope: .global, homeCountry: "US")
+        let withVisit = Progress.summary(catalog: c, visits: [A.visit("city1", day: 1), A.visit("city2", day: 2)], scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(withVisit.groups.first { $0.group == .landmarks }?.visited == 0)
         #expect(withVisit.groups.first { $0.group == .cities }?.visited == 1)
         #expect(withVisit.visited == 1 && withVisit.extraVisited == 1, "the untagged city is outside every list: an extra visit")
-        #expect(s.total == Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", interests: [.cities]).total)
-        let nonFeaturedVisit = Progress.summary(catalog: c, visits: [A.visit("cnf", day: 1)], scope: .global, homeCountry: "US")
+        #expect(s.total == Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", enabled: Enabled.of([.cities])).total)
+        let nonFeaturedVisit = Progress.summary(catalog: c, visits: [A.visit("cnf", day: 1)], scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(nonFeaturedVisit.groups.first { $0.group == .cities } == GroupProgress(group: .cities, visited: 1, total: 2))
         #expect(nonFeaturedVisit.groups.first { $0.group == .landmarks }?.visited == 0 && nonFeaturedVisit.extraVisited == 0)
     }
@@ -188,7 +189,7 @@ struct CitiesNotLandmarksTests {
         let c = try smallCatalog(), t = try twin()
         let one = [A.visit("city1", day: 1)]
         let cur = try A.series(Awards.compute(visits: one, catalog: c, homeCountry: "US"), .curiosity)
-        #expect(cur.next?.progress == Award.Progress(current: 1, target: PlaceGroup.curiosityGroups.count), "cities only; not landmarks")
+        #expect(cur.next?.progress == Award.Progress(current: 1, target: Category.awarded.count), "cities only; not landmarks")
         let ordinary = try A.series(Awards.compute(visits: one, catalog: t, homeCountry: "US"), .curiosity)
         #expect(ordinary.next?.progress.current == 2, "an ordinary place covers landmarks + cities")
         #expect(try A.series(Awards.compute(visits: one, catalog: c, homeCountry: "US"), .firsts).earned.isEmpty,
@@ -196,7 +197,7 @@ struct CitiesNotLandmarksTests {
         // An untagged city covers nothing for Curiosity.
         let none = try A.series(Awards.compute(visits: [A.visit("city2", day: 1)], catalog: c, homeCountry: "US"), .curiosity)
         #expect(none.next?.progress.current == 0)
-        // Interest groups count whatever is enabled (as today); a plain landmark still covers landmarks.
+        // Category groups count whatever is enabled (as today); a plain landmark still covers landmarks.
         let lm = try A.series(Awards.compute(visits: [A.visit("lm", day: 1)], catalog: c, homeCountry: "US"), .curiosity)
         #expect(lm.next?.progress.current == 1)
     }

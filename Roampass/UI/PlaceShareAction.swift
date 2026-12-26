@@ -122,7 +122,7 @@ enum PlaceShareRenderer {
         }.value.map { focus = $0.1; return $0.0 }
 
         let text = PlaceShareText.summaryWithCredit(summary: details?.summary, sources: details?.sources ?? [])
-        let groups = place.groups(enabled: Set(Interest.allCases), hiddenBase: [])
+        let groups = place.categories
         var facts = [place.typeLabel]
         if details?.unescoYear != nil || place.interests.contains(.unesco) { facts.append("UNESCO World Heritage") }
         let card = PlaceShareCard(name: place.name, location: location, summary: text?.summary, textCredit: text?.credit,

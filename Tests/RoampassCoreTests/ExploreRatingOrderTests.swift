@@ -21,8 +21,8 @@ import Foundation
 // by folded name (`Catalog.fold`), then id.
 //
 // API ASSUMED: NO new symbols. The existing entry points change behavior:
-//   Catalog.restOfPlaces(in:homeCountry:kind:interests:hiddenBase:excluding:offset:limit:visitedIDs:)   all listed places, rating order
-//   Catalog.categoryPlaces(in:homeCountry:group:...) / categoryPlaces(in:homeCountry:groups:...)         one chip: rating order of G
+//   Catalog.restOfPlaces(in:homeCountry:kind:interests:hiddenBase:excluding:offset:limit:visitedIDs:, enabled: Enabled.of())   all listed places, rating order
+//   Catalog.categoryPlaces(in:homeCountry:group:..., enabled: Enabled.of()) / categoryPlaces(in:homeCountry:groups:...)         one chip: rating order of G
 //   Catalog.places(in:homeCountry:kind:query:...) / places(in:homeCountry:group:query:...)               with a NON-EMPTY query and
 //        featuredOnly == false: tier first (unchanged), inside a tier the rating order. An EMPTY query (name order) and every
 //        `featuredOnly: true` call keep today's behavior (the map and the counts use them).
@@ -32,25 +32,25 @@ import Foundation
 struct ExploreRatingOrderTests {
     // MARK: Fixtures
 
-    private func rest(_ c: Catalog, _ scope: Scope = .global, home: String = "US", kind: PlaceKind? = nil, interests: Set<Interest> = [],
-                      hidden: Set<PlaceGroup> = [], excluding: Set<String> = [], offset: Int = 0, limit: Int = 10_000,
+    private func rest(_ c: Catalog, _ scope: Scope = .global, home: String = "US", kind: PlaceKind? = nil, interests: Set<Category> = [],
+                      hidden: Set<Category> = [], excluding: Set<String> = [], offset: Int = 0, limit: Int = 10_000,
                       visited: Set<String> = []) -> [String] {
-        c.restOfPlaces(in: scope, homeCountry: home, kind: kind, interests: interests, hiddenBase: hidden, excluding: excluding,
+        c.restOfPlaces(in: scope, homeCountry: home, kind: kind, enabled: Enabled.of(interests, hidden: hidden), excluding: excluding,
                        offset: offset, limit: limit, visitedIDs: visited).map(\.id)
     }
 
-    private func chip(_ c: Catalog, _ group: PlaceGroup, _ scope: Scope = .global, home: String = "US", interests: Set<Interest> = [],
-                      hidden: Set<PlaceGroup> = [], offset: Int = 0, limit: Int = Int.max) -> [String] {
-        c.categoryPlaces(in: scope, homeCountry: home, group: group, interests: interests, hiddenBase: hidden,
+    private func chip(_ c: Catalog, _ group: Category, _ scope: Scope = .global, home: String = "US", interests: Set<Category> = [],
+                      hidden: Set<Category> = [], offset: Int = 0, limit: Int = Int.max) -> [String] {
+        c.categoryPlaces(in: scope, homeCountry: home, group: group, enabled: Enabled.of(interests, hidden: hidden),
                          offset: offset, limit: limit).map(\.id)
     }
 
     private func search(_ c: Catalog, _ q: String, _ scope: Scope = .global, home: String = "US", kind: PlaceKind? = nil,
-                        group: PlaceGroup? = nil, interests: Set<Interest> = [], featuredOnly: Bool = false) -> [String] {
+                        group: Category? = nil, interests: Set<Category> = [], featuredOnly: Bool = false) -> [String] {
         if let group {
-            return c.places(in: scope, homeCountry: home, group: group, query: q, featuredOnly: featuredOnly, interests: interests).map(\.id)
+            return c.places(in: scope, homeCountry: home, group: group, query: q, featuredOnly: featuredOnly, enabled: Enabled.of(interests)).map(\.id)
         }
-        return c.places(in: scope, homeCountry: home, kind: kind, query: q, featuredOnly: featuredOnly, interests: interests).map(\.id)
+        return c.places(in: scope, homeCountry: home, kind: kind, query: q, featuredOnly: featuredOnly, enabled: Enabled.of(interests)).map(\.id)
     }
 
     // MARK: More places: Global, no chip
@@ -98,7 +98,7 @@ struct ExploreRatingOrderTests {
 
     @Test func theListIsLargerThanTheFeaturedPlaces() {
         let c = Self.globalCatalog()
-        let featured = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true).count
+        let featured = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of()).count
         #expect(featured == 5 && rest(c).count == 9)
     }
 
@@ -171,13 +171,13 @@ struct ExploreRatingOrderTests {
         let c = Self.listingCatalog()
         #expect(rest(c, interests: [.cities]) == ["base-nonfeat", "base-feat", "np-nonfeat", "np-feat", "city-feat", "city-nonfeat",
                                                   "castle-nonfeat", "np-castle"])
-        #expect(!rest(c, interests: Set(Interest.allCases)).contains("untagged-city"), "a city with no interest tag is nowhere")
+        #expect(!rest(c, interests: Set(CategorySets.stored)).contains("untagged-city"), "a city with no interest tag is nowhere")
         #expect(rest(c, interests: [.airports]).contains("airport") && !rest(c).contains("airport"))
     }
 
     @Test func retiredUmbrellaAndCountryOnlyPlacesStayOutOfGlobalButRussiaIsShownAtHome() {
         let c = Self.listingCatalog()
-        let all = rest(c, interests: Set(Interest.allCases))
+        let all = rest(c, interests: Set(CategorySets.stored))
         for hidden in ["retired", "umbrella", "ru", "only"] { #expect(!all.contains(hidden), "\(hidden) in Global") }
         // Home Russia lists the Russian place (it has no RU score: it is the only place there).
         #expect(rest(c, .home, home: "RU") == ["ru"])
@@ -268,7 +268,7 @@ struct ExploreRatingOrderTests {
     @Test func aSingleGroupUnionEqualsTheSingleGroupChip() {
         let c = Self.chipCatalog()
         for (scope, home) in [(Scope.global, "US"), (.home, "GB")] {
-            let union = c.categoryPlaces(in: scope, homeCountry: home, groups: [.castles], interests: [.castles]).map(\.id)
+            let union = c.categoryPlaces(in: scope, homeCountry: home, groups: [.castles], enabled: Enabled.of([.castles])).map(\.id)
             #expect(union == chip(c, .castles, scope, home: home, interests: [.castles]))
             #expect(union == (scope == .global ? ["c2", "c1", "c3"] : ["c1", "c2", "c3"]), "interest[castles] 6, 3 / countryInterest[GB][castles] 8, 1, then unscored")
         }
@@ -354,26 +354,26 @@ struct ExploreRatingOrderTests {
     @Test func chipsAndSearchExcludeRetiredUnvisitedUmbrellaAndCountryOnlyPlaces() {
         let c = Self.listingCatalog()
         let hidden: Set<String> = ["retired", "umbrella", "ru", "only"]
-        for g in [PlaceGroup.landmarks, .nationalParks] {
-            let ids = chip(c, g, interests: Set(Interest.allCases))
+        for g in [Category.landmarks, .nationalParks] {
+            let ids = chip(c, g, interests: Set(CategorySets.stored))
             #expect(!ids.isEmpty && Set(ids).isDisjoint(with: hidden), "\(g): \(ids)")
         }
-        #expect(chip(c, .landmarks, interests: Set(Interest.allCases)).contains("base-nonfeat"), "premise: ordinary places are listed")
+        #expect(chip(c, .landmarks, interests: Set(CategorySets.stored)).contains("base-nonfeat"), "premise: ordinary places are listed")
         for (q, id) in [("Gone K", "retired"), ("Series L", "umbrella"), ("Russia M", "ru"), ("Only N", "only")] {
             #expect(search(c, q).isEmpty, "\(id) found by search in Global")
-            #expect(search(c, q, group: .landmarks, interests: Set(Interest.allCases)).isEmpty, "\(id) found by search with a chip")
+            #expect(search(c, q, group: .landmarks, interests: Set(CategorySets.stored)).isEmpty, "\(id) found by search with a chip")
             #expect(search(c, q, .home, home: "EE").isEmpty)
         }
         // Retired places are out everywhere, also at home and with a visit.
         #expect(search(c, "Gone K", .home, home: "US").isEmpty)
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Gone K", visitedIDs: ["retired"]).isEmpty)
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Gone K", enabled: Enabled.of(), visitedIDs: ["retired"]).isEmpty)
         // Country-only and Russian places are shown at home, in search and in the chip.
         #expect(search(c, "Only N", .home, home: "US") == ["only"])
         #expect(search(c, "Russia M", .home, home: "RU") == ["ru"])
         #expect(chip(c, .landmarks, .home, home: "RU") == ["ru"])
         // A visited umbrella is listed like any place, in search and in the chip.
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Series L", visitedIDs: ["umbrella"]).map(\.id) == ["umbrella"])
-        #expect(c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks, visitedIDs: ["umbrella"]).map(\.id).contains("umbrella"))
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Series L", enabled: Enabled.of(), visitedIDs: ["umbrella"]).map(\.id) == ["umbrella"])
+        #expect(c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks, enabled: Enabled.of(), visitedIDs: ["umbrella"]).map(\.id).contains("umbrella"))
     }
 
     // MARK: What does not change
@@ -392,8 +392,8 @@ struct ExploreRatingOrderTests {
 
     @Test func featuredCountsAndTheFeaturedOnlyListAreUnchanged() {
         let c = Self.chipCatalog()
-        #expect(c.featuredCount(in: .global, homeCountry: "US", group: .landmarks) == 4, "l-feat, l-global-only, l-fr, c2")
-        let featured = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true).map(\.id)
+        #expect(c.chipCount(in: .global, homeCountry: "US", group: .landmarks, enabled: Enabled.of()) == 9, "the chip counts every member it lists, featured or not")
+        let featured = c.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of()).map(\.id)
         #expect(featured == ["c2", "l-feat", "l-global-only", "l-fr", "np"], "name order of the featured places")
     }
 
@@ -402,7 +402,7 @@ struct ExploreRatingOrderTests {
             place("a", "Alpha", featured: true, aiRating: 5, rps: g(10)), place("b", "Bravo", featured: true, aiRating: 9, rps: g(1)),
             place("c", "Charlie", featured: false, aiRating: 10, rps: g(10)),
         ])
-        #expect(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: []).map(\.id) == ["a", "b"],
+        #expect(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [], enabled: Enabled.of()).map(\.id) == ["a", "b"],
                 "a: worldwide 10 (ai_rating 5) before b: worldwide 1 (ai_rating 9); c is not featured")
     }
 }
@@ -410,7 +410,7 @@ struct ExploreRatingOrderTests {
 // MARK: Fixture helpers
 
 private func place(_ id: String, _ name: String, codes: [String] = ["US"], kind: PlaceKind = .landmark, subtype: String = "tower",
-                          featured: Bool = true, pop: Int = 0, interests: [Interest] = [], retired: Bool = false,
+                          featured: Bool = true, pop: Int = 0, interests: [Category] = [], retired: Bool = false,
                           umbrella: Bool = false, countryOnly: Bool = false, aiRating: Double? = nil,
                           rps: PlaceRatings? = nil) -> Place {
     Place(id: id, name: name, countryCodes: codes, kind: kind, subtype: subtype, biome: .forest, latitude: 10, longitude: 20,

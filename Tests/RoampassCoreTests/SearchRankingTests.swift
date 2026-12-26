@@ -21,7 +21,7 @@ struct SearchRankingTests {
     private func names(_ ps: [Place]) -> [String] { ps.map(\.name) }
 
     private func search(_ c: Catalog, _ q: String, scope: Scope = .global, home: String = "US", kind: PlaceKind? = nil) -> [Place] {
-        c.places(in: scope, homeCountry: home, kind: kind, query: q)
+        c.places(in: scope, homeCountry: home, kind: kind, query: q, enabled: Enabled.of())
     }
 
     /// Synthetic catalog: for the query "yo" every tier has two places with different popularity.
@@ -118,9 +118,9 @@ struct SearchRankingTests {
 
     @Test func theSameRankingHoldsWithAGroupFilterAndFeaturedOnly() throws {
         let c = try yoCatalog()
-        let r = c.places(in: .global, homeCountry: "US", group: .nationalParks, query: "yo", featuredOnly: true)
+        let r = c.places(in: .global, homeCountry: "US", group: .nationalParks, query: "yo", featuredOnly: true, enabled: Enabled.of())
         #expect(names(r) == ["Yosemite Valley", "Yoho National Park", "Black Canyon of the Gunnison"])
-        let landmarks = c.places(in: .global, homeCountry: "US", group: .landmarks, query: "yo")
+        let landmarks = c.places(in: .global, homeCountry: "US", group: .landmarks, query: "yo", enabled: Enabled.of())
         #expect(names(landmarks) == ["Old Yorkshire Abbey", "Bayonne Cathedral"])
     }
 
@@ -228,8 +228,8 @@ struct SearchRankingTests {
         #expect(search(c, "zeta").map(\.id) == ["fr", "nf", "rn", "frn"])
         #expect(search(c, "zeta", scope: .home, home: "FR").map(\.id) == ["fr", "frn"])
         #expect(search(c, "zeta", kind: .landmark).map(\.id) == ["fr", "frn"])
-        #expect(c.places(in: .global, homeCountry: "US", group: .landmarks, query: "zeta").map(\.id) == ["fr", "frn"])
-        #expect(c.places(in: .global, homeCountry: "US", group: .stateAndRegionalParks, query: "zeta").map(\.id) == ["rn"])
+        #expect(c.places(in: .global, homeCountry: "US", group: .landmarks, query: "zeta", enabled: Enabled.of()).map(\.id) == ["fr", "frn"])
+        #expect(c.places(in: .global, homeCountry: "US", group: .stateAndRegionalParks, query: "zeta", enabled: Enabled.of()).map(\.id) == ["rn"])
     }
 
     @Test func anEmptyQueryKeepsTheNameOrderRegardlessOfFeatured() throws {
@@ -299,8 +299,8 @@ struct SearchRankingTests {
         let variants: [[Place]] = [
             search(c, "yo", scope: .home, home: "US"),
             search(c, "yo", kind: .national),
-            c.places(in: .global, homeCountry: "US", group: .nationalParks, query: "yo"),
-            c.places(in: .home, homeCountry: "US", group: .nationalParks, query: "yo", featuredOnly: true),
+            c.places(in: .global, homeCountry: "US", group: .nationalParks, query: "yo", enabled: Enabled.of()),
+            c.places(in: .home, homeCountry: "US", group: .nationalParks, query: "yo", featuredOnly: true, enabled: Enabled.of()),
         ]
         for r in variants {
             let tiers = r.compactMap { Self.tier($0, "yo") }

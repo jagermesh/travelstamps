@@ -1,0 +1,1 @@
+Снимок 65fa7e79f831baad387597408a806e0357c167bb0c02bd69a4673461dce3f39b. CAT-060, только новые пути. Основание — запись wd:Q6602806 из results/review-cat7-257/sources.csv и каталог. Архив 01-cat8-input.zip, SHA-256 0f831feed84789c67658ddb8fb184779c1a3b5b473ff51a48f80403028c37301. Результаты в gpt/ и claude/.

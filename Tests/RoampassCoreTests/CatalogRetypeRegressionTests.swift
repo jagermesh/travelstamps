@@ -48,7 +48,7 @@ struct CatalogRetypeRegressionTests {
     @Test func stonehengeIsAFeaturedMonumentInLandmarks() throws {
         let p = try place("wd:Q39671")
         #expect(p.subtype == "monument" && p.isFeatured, "Stonehenge: \(p.subtype), featured \(p.isFeatured)")
-        #expect(p.groups(enabled: [], hiddenBase: []) == [.landmarks])
+        #expect(p.categories(in: Enabled.of([], hidden: [])) == [.landmarks])
     }
 
     /// Final catalog: subtype and unesco tag of well-known UNESCO places (the tag is carried whatever the subtype is).

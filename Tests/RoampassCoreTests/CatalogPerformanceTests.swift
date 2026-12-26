@@ -18,7 +18,6 @@ struct CatalogPerformanceTests {
     /// Reference: filter, then sort by folded name, then id.
     static func referencePlaces(_ catalog: Catalog, scope: Scope, home: String, kind: PlaceKind?, query: String,
                                 featuredOnly: Bool = false, includingCountryOnly: Bool = false,
-                                rankInterests: Set<Interest> = [], rankHiddenBase: Set<PlaceGroup> = [],
                                 visited: Set<String> = [], hideUmbrellas: Bool = true) -> [Place] {
         let needle = fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
         // Rank of a text match: 1 whole-name prefix, 2 prefix of a later word, 3 inside a word, 4 region only, 5 film title only
@@ -62,8 +61,8 @@ struct CatalogPerformanceTests {
         // tier, then the place's rating in the active context (country when Home, none for the group axis since this reference has no
         // group), score descending, a place without a score after every scored one (a stored 0 is a score), folded name, id. A non-empty
         // query with `featuredOnly == true` (the map) keeps the old order: tier, counted before not counted (SearchRankingInterestTests:
-        // counted = featured, or shown by an enabled interest), popularity descending, folded name, id.
-        func shown(_ p: Place) -> Bool { p.isFeatured || p.isShown(enabled: rankInterests, hiddenBase: rankHiddenBase) }
+        // counted = featured), popularity descending, folded name, id.
+        func shown(_ p: Place) -> Bool { p.isFeatured }   // since 2026-12-23 only the featured flag ranks; enabled categories play no part
         let context = RatingContext(country: scope == .home ? home : nil)
         let byRating = !featuredOnly
         return rows.sorted { a, b in
@@ -83,14 +82,14 @@ struct CatalogPerformanceTests {
     /// Reference for `popular` (owner rule 2026-12-23): the WORLDWIDE RPS descending (a stored 0 is a score); unscored places after all
     /// scored ones; ties (and the whole unscored tail) by folded name, then id. `aiRating` and popularity play no part.
     static func referencePopular(_ catalog: Catalog, scope: Scope, home: String, kind: PlaceKind?,
-                                 limit: Int, excluding: Set<String>, interests: Set<Interest> = [],
-                                 hiddenBase: Set<PlaceGroup> = [], visited: Set<String> = [],
+                                 limit: Int, excluding: Set<String>, enabled: Set<Category> = Enabled.of(),
+                                 visited: Set<String> = [],
                                  hideUmbrellas: Bool = true) -> [Place] {
         let rows: [(Place, String)] = catalog.places.compactMap { p in
             if hideUmbrellas && p.umbrella && !visited.contains(p.id) { return nil }
-            // Documented rule: the Cities layer never widens suggestions (only the featured flag decides for it).
-            let shownBy = interests.subtracting([.regionalCities])
-            if p.retired || !p.isShown(enabled: shownBy, hiddenBase: hiddenBase) || excluding.contains(p.id) { return nil }
+            // Owner rule 2026-12-23: featured AND a member of an enabled category; the Cities layer never widens suggestions.
+            let shownBy = enabled.subtracting([.regionalCities])
+            if p.retired || !p.isFeatured || !p.isShown(in: shownBy) || excluding.contains(p.id) { return nil }
             // Country-only places are hidden in Global and listed in `.home` of their own countries (owner decision).
             if scope == .global && p.isCountryOnly { return nil }
             if scope == .home && !p.countryCodes.contains(home) { return nil }
@@ -123,9 +122,9 @@ struct CatalogPerformanceTests {
         // Owner decision 2026-12-23: base groups and interests are categories alike. A place is in a category when it has a base group
         // or carries an award interest (the Cities layer counts only when the caller enables it, which none of these comparisons does),
         // and it counts when it is featured or visited (a visited non-featured place counts on both sides).
-        let everything = Set(Interest.awardInterests)
-        func categories(_ p: Place) -> [PlaceGroup] {
-            (p.hasBaseGroup ? [p.group] : []) + p.interests.filter(everything.contains).compactMap { PlaceGroup(rawValue: $0.rawValue) }
+        let everything = Set(CategorySets.award18)
+        func categories(_ p: Place) -> [Category] {
+            (p.hasKindCategory ? [p.kindCategory!] : []) + p.interests.filter(everything.contains).compactMap { Category(rawValue: $0.rawValue) }
         }
         let inScope = all.filter { !categories($0).isEmpty && ($0.isFeatured || visited.contains($0.id)) }
         var kinds: [KindProgress] = []
@@ -135,7 +134,7 @@ struct CatalogPerformanceTests {
             kinds.append(KindProgress(kind: kind, visited: ofKind.filter { visited.contains($0.id) }.count, total: ofKind.count))
         }
         var groups: [GroupProgress] = []
-        for group in PlaceGroup.allCases {
+        for group in Category.allCases {
             let ofGroup = inScope.filter { categories($0).contains(group) }
             if ofGroup.isEmpty { continue }
             groups.append(GroupProgress(group: group, visited: ofGroup.filter { visited.contains($0.id) }.count, total: ofGroup.count))
@@ -224,7 +223,7 @@ struct CatalogPerformanceTests {
     func placesMatchReferenceForHomeScope(_ c: HomeKind) throws {
         let catalog = try Self.shared()
         for q in Self.queries {
-            let got = catalog.places(in: .home, homeCountry: c.home, kind: c.kind, query: q).map(\.id)
+            let got = catalog.places(in: .home, homeCountry: c.home, kind: c.kind, query: q, enabled: Enabled.of()).map(\.id)
             let want = Self.referencePlaces(catalog, scope: .home, home: c.home, kind: c.kind, query: q).map(\.id)
             #expect(got == want, "\(c) q='\(q)'")
         }
@@ -234,7 +233,7 @@ struct CatalogPerformanceTests {
     func placesMatchReferenceForGlobalScope(_ c: KindCase) throws {
         let catalog = try Self.shared()
         for q in Self.queries {
-            let got = catalog.places(in: .global, homeCountry: "US", kind: c.kind, query: q).map(\.id)
+            let got = catalog.places(in: .global, homeCountry: "US", kind: c.kind, query: q, enabled: Enabled.of()).map(\.id)
             let want = Self.referencePlaces(catalog, scope: .global, home: "US", kind: c.kind, query: q).map(\.id)
             #expect(got == want, "global \(c) q='\(q)'")
         }
@@ -244,7 +243,7 @@ struct CatalogPerformanceTests {
     func featuredOnlyPlacesMatchReferenceForHomeScope(_ c: HomeKind) throws {
         let catalog = try Self.shared()
         for q in Self.queries {
-            let got = catalog.places(in: .home, homeCountry: c.home, kind: c.kind, query: q, featuredOnly: true).map(\.id)
+            let got = catalog.places(in: .home, homeCountry: c.home, kind: c.kind, query: q, featuredOnly: true, enabled: Enabled.of()).map(\.id)
             let want = Self.referencePlaces(catalog, scope: .home, home: c.home, kind: c.kind, query: q, featuredOnly: true).map(\.id)
             #expect(got == want, "featured \(c) q='\(q)'")
         }
@@ -254,7 +253,7 @@ struct CatalogPerformanceTests {
     func featuredOnlyPlacesMatchReferenceForGlobalScope(_ c: KindCase) throws {
         let catalog = try Self.shared()
         for q in Self.queries {
-            let got = catalog.places(in: .global, homeCountry: "US", kind: c.kind, query: q, featuredOnly: true).map(\.id)
+            let got = catalog.places(in: .global, homeCountry: "US", kind: c.kind, query: q, featuredOnly: true, enabled: Enabled.of()).map(\.id)
             let want = Self.referencePlaces(catalog, scope: .global, home: "US", kind: c.kind, query: q, featuredOnly: true).map(\.id)
             #expect(got == want, "featured global \(c) q='\(q)'")
         }
@@ -276,8 +275,8 @@ struct CatalogPerformanceTests {
     @Test func featuredOnlyIsAStrictSubsetOfAllPlacesInTheRealCatalog() throws {
         // Guards the featured differential tests against being vacuous.
         let catalog = try Self.shared()
-        let all = catalog.places(in: .global, homeCountry: "US", kind: nil, query: "")
-        let featured = catalog.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true)
+        let all = catalog.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of())
+        let featured = catalog.places(in: .global, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of())
         try #require(!featured.isEmpty)
         #expect(featured.count < all.count)
         #expect(featured.allSatisfy { $0.isFeatured })
@@ -287,9 +286,9 @@ struct CatalogPerformanceTests {
     func popularMatchesReference(_ c: PopularCase) throws {
         let catalog = try Self.shared()
         let excluded = Set(catalog.places.filter { !$0.retired }.prefix(20).map(\.id))
-            .union(catalog.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: []).map(\.id))
+            .union(catalog.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [], enabled: Enabled.of()).map(\.id))
         for ex in [Set<String>(), excluded] {
-            let got = catalog.popular(in: c.scope, homeCountry: c.home, kind: c.kind, limit: c.limit, excluding: ex).map(\.id)
+            let got = catalog.popular(in: c.scope, homeCountry: c.home, kind: c.kind, limit: c.limit, excluding: ex, enabled: Enabled.of()).map(\.id)
             let want = Self.referencePopular(catalog, scope: c.scope, home: c.home, kind: c.kind, limit: c.limit, excluding: ex).map(\.id)
             #expect(got == want, "\(c) ex=\(ex.count)")
         }
@@ -297,16 +296,14 @@ struct CatalogPerformanceTests {
 
     struct GroupCase: Sendable, CustomStringConvertible {
         let name: String
-        let interests: Set<Interest>
-        let hiddenBase: Set<PlaceGroup>
+        let enabled: Set<Category>
         var description: String { name }
     }
     static let groupCases = [
-        GroupCase(name: "all interests", interests: Set(Interest.allCases), hiddenBase: []),
-        GroupCase(name: "one interest", interests: [.castles], hiddenBase: []),
-        GroupCase(name: "landmarks hidden", interests: [], hiddenBase: [.landmarks]),
-        GroupCase(name: "national and historic hidden + all interests", interests: Set(Interest.allCases),
-                  hiddenBase: [.nationalParks, .historicSites]),
+        GroupCase(name: "all categories", enabled: Set(Category.allCases)),
+        GroupCase(name: "one interest and the kind categories", enabled: Enabled.of([.castles])),
+        GroupCase(name: "landmarks off", enabled: Enabled.of([], hidden: [.landmarks])),
+        GroupCase(name: "national and historic off + all interests", enabled: Enabled.of(Set(CategorySets.stored), hidden: [.nationalParks, .historicSites])),
     ]
 
     @Test(arguments: groupCases, [Scope.global, .home])
@@ -314,9 +311,9 @@ struct CatalogPerformanceTests {
         let catalog = try Self.shared()
         for kind in [nil, PlaceKind.landmark, .national] {
             let got = catalog.popular(in: scope, homeCountry: "US", kind: kind, limit: 300, excluding: [],
-                                      interests: g.interests, hiddenBase: g.hiddenBase).map(\.id)
+                                      enabled: g.enabled).map(\.id)
             let want = Self.referencePopular(catalog, scope: scope, home: "US", kind: kind, limit: 300, excluding: [],
-                                             interests: g.interests, hiddenBase: g.hiddenBase).map(\.id)
+                                             enabled: g.enabled).map(\.id)
             // A hidden base group can legitimately empty its own kind; the unfiltered list never is.
             if kind == nil { #expect(!want.isEmpty, "\(g) \(scope)") }
             #expect(got == want, "\(g) \(scope) \(kind?.rawValue ?? "all")")
@@ -327,16 +324,16 @@ struct CatalogPerformanceTests {
         let catalog = try Self.shared()
         for (scope, home) in [(Scope.global, "US"), (.global, "RU"), (.home, "US")] {
             let r = Self.referencePopular(catalog, scope: scope, home: home, kind: nil, limit: 2_000, excluding: [],
-                                          interests: Set(Interest.allCases))
+                                          enabled: Enabled.of(Set(CategorySets.stored)))
             #expect(r.allSatisfy { !$0.isCountryOnly }, "\(scope) \(home)")
         }
         // The rule is not vacuous: the catalog has RU places, Moscow is hidden in Global and listed with Russia as the scope.
         #expect(catalog.places.contains { $0.countryCodes.contains("RU") })
         let global = Self.referencePopular(catalog, scope: .global, home: "US", kind: nil, limit: 2_000, excluding: [],
-                                           interests: Set(Interest.allCases))
+                                           enabled: Enabled.of(Set(CategorySets.stored)))
         #expect(!global.contains { $0.id == "wd:Q649" })
         let ru = Self.referencePopular(catalog, scope: .home, home: "RU", kind: nil, limit: 2_000, excluding: [],
-                                       interests: Set(Interest.allCases))
+                                       enabled: Enabled.of(Set(CategorySets.stored)))
         #expect(!ru.isEmpty && ru.allSatisfy { $0.countryCodes.contains("RU") } && ru.contains { $0.id == "wd:Q649" })
     }
 
@@ -399,13 +396,13 @@ struct CatalogPerformanceTests {
     @Test(arguments: homes)
     func progressSummaryMatchesReferenceWithNoVisitsForHome(_ home: String) throws {
         let catalog = try Self.shared()
-        #expect(Progress.summary(catalog: catalog, visits: [], scope: .home, homeCountry: home)
+        #expect(Progress.summary(catalog: catalog, visits: [], scope: .home, homeCountry: home, enabled: Enabled.of())
                 == Self.referenceSummary(catalog, visits: [], scope: .home, home: home), "home=\(home)")
     }
 
     @Test func progressSummaryMatchesReferenceWithNoVisitsGlobally() throws {
         let catalog = try Self.shared()
-        #expect(Progress.summary(catalog: catalog, visits: [], scope: .global, homeCountry: "US")
+        #expect(Progress.summary(catalog: catalog, visits: [], scope: .global, homeCountry: "US", enabled: Enabled.of())
                 == Self.referenceSummary(catalog, visits: [], scope: .global, home: "US"))
     }
 
@@ -413,20 +410,20 @@ struct CatalogPerformanceTests {
     func progressSummaryMatchesReferenceWithRandomVisitsForHome(_ home: String) throws {
         let catalog = try Self.shared()
         let visits = Self.randomVisits(catalog, count: 200, seed: 42)
-        #expect(Progress.summary(catalog: catalog, visits: visits, scope: .home, homeCountry: home)
+        #expect(Progress.summary(catalog: catalog, visits: visits, scope: .home, homeCountry: home, enabled: Enabled.of())
                 == Self.referenceSummary(catalog, visits: visits, scope: .home, home: home), "home=\(home)")
     }
 
     @Test func progressSummaryMatchesReferenceWithRandomVisitsGlobally() throws {
         let catalog = try Self.shared()
         let visits = Self.randomVisits(catalog, count: 200, seed: 42)
-        let global = Progress.summary(catalog: catalog, visits: visits, scope: .global, homeCountry: "US")
+        let global = Progress.summary(catalog: catalog, visits: visits, scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(global == Self.referenceSummary(catalog, visits: visits, scope: .global, home: "US"))
         // Non-vacuous: visits happened in several kinds. Rings cover every category, so a visit is "extra" only when the place is in
         // no category at all: no base group (city, capital, airport) and no award interest (cities of the browsing layer only).
-        let everything = Set(Interest.awardInterests)
+        let everything = Set(CategorySets.award18)
         let visited = Set(visits.map(\.placeID))
-        let expectedExtra = catalog.places.filter { visited.contains($0.id) && !($0.hasBaseGroup || $0.interests.contains(where: everything.contains)) }.count
+        let expectedExtra = catalog.places.filter { visited.contains($0.id) && !($0.hasKindCategory || $0.interests.contains(where: everything.contains)) }.count
         #expect(global.visited > 0)
         #expect(global.extraVisited > 0)
         #expect(global.extraVisited == expectedExtra)
@@ -439,10 +436,10 @@ struct CatalogPerformanceTests {
     @Test func repeatedPlacesCallsReturnIdenticalArrays() throws {
         let catalog = try Self.shared()
         for q in ["", "national", "ä"] {
-            let first = catalog.places(in: .global, homeCountry: "US", kind: nil, query: q)
-            let second = catalog.places(in: .global, homeCountry: "US", kind: nil, query: q)
-            let third = catalog.places(in: .home, homeCountry: "US", kind: .national, query: q)
-            let fourth = catalog.places(in: .home, homeCountry: "US", kind: .national, query: q)
+            let first = catalog.places(in: .global, homeCountry: "US", kind: nil, query: q, enabled: Enabled.of())
+            let second = catalog.places(in: .global, homeCountry: "US", kind: nil, query: q, enabled: Enabled.of())
+            let third = catalog.places(in: .home, homeCountry: "US", kind: .national, query: q, enabled: Enabled.of())
+            let fourth = catalog.places(in: .home, homeCountry: "US", kind: .national, query: q, enabled: Enabled.of())
             #expect(first == second)
             #expect(third == fourth)
             #expect(first.map(\.id) == second.map(\.id))
@@ -460,7 +457,7 @@ struct CatalogPerformanceTests {
         let full = Array("national park")
         let prefixes = (0..<full.count).map { String(full.prefix($0 + 1)) }
         let fast = Self.bestMilliseconds(iterations: 100) { i in
-            _ = catalog.places(in: .global, homeCountry: "US", kind: nil, query: prefixes[i % prefixes.count])
+            _ = catalog.places(in: .global, homeCountry: "US", kind: nil, query: prefixes[i % prefixes.count], enabled: Enabled.of())
         }
         let reference = Self.bestMilliseconds(batches: 3, iterations: 4) { i in
             _ = Self.referencePlaces(catalog, scope: .global, home: "US", kind: nil, query: prefixes[i % prefixes.count])
@@ -472,7 +469,7 @@ struct CatalogPerformanceTests {
     @Test func homeScopePlacesIsMuchFasterThanTheReference() throws {
         let catalog = try Self.shared()
         let fast = Self.bestMilliseconds(iterations: 50) { i in
-            _ = catalog.places(in: .home, homeCountry: Self.homes[i % Self.homes.count], kind: nil, query: "")
+            _ = catalog.places(in: .home, homeCountry: Self.homes[i % Self.homes.count], kind: nil, query: "", enabled: Enabled.of())
         }
         let reference = Self.bestMilliseconds(batches: 3, iterations: 5) { i in
             _ = Self.referencePlaces(catalog, scope: .home, home: Self.homes[i % Self.homes.count], kind: nil, query: "")
@@ -485,7 +482,7 @@ struct CatalogPerformanceTests {
         let catalog = try Self.shared()
         let visits = Self.randomVisits(catalog, count: 200, seed: 7)
         let fast = Self.bestMilliseconds(iterations: 20) { i in
-            _ = Progress.summary(catalog: catalog, visits: visits, scope: i % 2 == 0 ? .global : .home, homeCountry: "US")
+            _ = Progress.summary(catalog: catalog, visits: visits, scope: i % 2 == 0 ? .global : .home, homeCountry: "US", enabled: Enabled.of())
         }
         let reference = Self.bestMilliseconds(batches: 3, iterations: 4) { i in
             _ = Self.referenceSummary(catalog, visits: visits, scope: i % 2 == 0 ? .global : .home, home: "US")
@@ -500,7 +497,7 @@ struct CatalogPerformanceTests {
         for _ in 0..<3 {
             let catalog = try Self.load()
             let t0 = Self.cpuNanoseconds()
-            _ = catalog.places(in: .global, homeCountry: "US", kind: nil, query: "park")
+            _ = catalog.places(in: .global, homeCountry: "US", kind: nil, query: "park", enabled: Enabled.of())
             best = min(best, Double(Self.cpuNanoseconds() - t0) / 1e6)
         }
         let catalog = try Self.shared()

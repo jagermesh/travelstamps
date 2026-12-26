@@ -6,7 +6,7 @@ An iPhone app (SwiftUI, iOS 17 and later) for keeping a personal record of the p
 
 - Xcode project: `Roampass.xcodeproj` (scheme `Roampass`). It is generated: run `python3 Scripts/generate_project.py` after adding or removing files; do not edit it by hand.
 - Tests and checks: `./Scripts/check.sh` runs the Core tests, a syntax parse and the plist lint. Add `--build` to also build the app for the iOS Simulator. `--skip <Suite>` skips a test suite.
-- Catalog data (`Roampass/Resources/catalog.json`) is built by the scripts in `Scripts/` (see `Scripts/README-catalog.md`). Network access is only used there, never by the app.
+- Catalog data (`Scripts/data/catalog.json`) is built by the scripts in `Scripts/` (see `Scripts/README-catalog.md`). Network access is only used there, never by the app.
 
 ## Layout
 

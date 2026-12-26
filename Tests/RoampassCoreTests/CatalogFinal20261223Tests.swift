@@ -4,6 +4,7 @@ import Foundation
 
 // Owner task 2026-12-23 (catalog package catalog-final-20261223): 18 cards get their final classification exactly as deltas.json
 // says, Rockefeller Museum wd:Q1430185 stays unchanged, nothing else moves, ids / visits / settings are kept, RPS is not recomputed.
+// NOTE: `isFeatured` here is read through `Catalog.aiFeaturedView` (RpsFeaturedSupport.swift): these assertions pin the AI opinion flag `ai_featured`, which the package must not change; they say nothing about what the user sees (that is `rps_featured`, see Rps*Tests).
 // Data-bound: red until catalog.json AND roampass.sqlite carry the new cards. Both shipped forms are tested and must agree.
 
 struct CatalogFinal20261223FixtureTests {
@@ -57,7 +58,7 @@ struct CatalogFinal20261223FieldTests {
             let want = FinalExpect.value(of: f, in: card.proposed)
             #expect(FinalExpect.same(got, want), "\(id) \(source) \(f): expected \(FinalExpect.describe(want)), got \(FinalExpect.describe(got))")
         }
-        #expect(p.interest == p.interests.first, "no stale single interest")
+        #expect(p.interests.first == p.interests.min { Category.allCases.firstIndex(of: $0)! < Category.allCases.firstIndex(of: $1)! }, "interests are in canonical order")
     }
 
     /// Fields the package does not change keep their old (impact `current`) value.
@@ -82,8 +83,8 @@ struct CatalogFinal20261223FieldTests {
         #expect(p.regionCountries == ["Jerusalem District": "IL"])
         #expect(p.city == "Jerusalem")
         #expect(p.isFeatured)
-        #expect(p.group == .landmarks && p.hasBaseGroup)
-        #expect(p.groups(enabled: Set(Interest.allCases), hiddenBase: []) == [.landmarks, .museums])
+        #expect(p.kindCategory == .landmarks && p.hasKindCategory)
+        #expect(p.categories(in: Enabled.of(Set(CategorySets.stored), hidden: [])) == [.landmarks, .museums])
         #expect(!p.isCountryOnly)
         // And it equals the package's `current` in every compared field.
         let card = FinalExpect.card(FinalExpect.rockefeller)
@@ -99,8 +100,8 @@ struct CatalogFinal20261223FieldTests {
         #expect(p.kind == .landmark && p.subtype == "historic_town")
         #expect(!p.interests.contains(.regionalCities) && p.interests.isEmpty)
         #expect(p.countryCodes == ["AR", "GB"])
-        #expect(p.group == .historicSites && p.hasBaseGroup)
-        #expect(!p.isFeatured, "the featured flag is not changed")
+        #expect(p.kindCategory == .historicSites && p.hasKindCategory)
+        #expect(!p.isFeatured, "ai_featured is not changed (AI view: the package never touched the opinion flag)")
     }
 
     @Test(arguments: FinalCatalogSource.allCases) func mountKazbekIsGeorgianOnlyWithItsRegion(_ source: FinalCatalogSource) throws {
@@ -112,17 +113,17 @@ struct CatalogFinal20261223FieldTests {
         #expect(p.isFeatured)
     }
 
-    @Test(arguments: FinalCatalogSource.allCases) func islandsAreLandmarksWithoutRegionalCitiesAndNotFeatured(_ source: FinalCatalogSource) throws {
+    @Test(arguments: FinalCatalogSource.allCases) func islandsAreLandmarksWithoutRegionalCitiesAndNotAIFeatured(_ source: FinalCatalogSource) throws {
         for (id, code) in [("wd:Q527809", "GR"), ("wd:Q658437", "TR")] {   // Kalymnos, Imbros
             let p = try FinalCatalog.place(id, source)
             #expect(p.kind == .landmark && p.subtype == "landmark", "\(id): \(p.subtype)")
             #expect(p.interests.isEmpty, "\(id) lost regionalCities: \(p.interests)")
-            #expect(!p.isFeatured, "\(id) is not featured")
+            #expect(!p.isFeatured, "\(id) is not ai_featured")
             #expect(p.countryCodes == [code])
-            #expect(p.group == .landmarks)
+            #expect(p.kindCategory == .landmarks)
         }
         let ios = try FinalCatalog.place("wd:Q216993", source)
-        #expect(ios.subtype == "landmark" && ios.interests.isEmpty && ios.isFeatured && ios.group == .landmarks)
+        #expect(ios.subtype == "landmark" && ios.interests.isEmpty && ios.isFeatured && ios.kindCategory == .landmarks)
     }
 
     @Test(arguments: FinalCatalogSource.allCases) func ussCairoIsAMuseumLandmarkWithTheMuseumsInterest(_ source: FinalCatalogSource) throws {
@@ -130,9 +131,10 @@ struct CatalogFinal20261223FieldTests {
         #expect(p.kind == .landmark && p.subtype == "museum" && p.biome == .historic)
         #expect(p.interests == [.museums])
         #expect(!p.isFeatured)
-        #expect(p.group == .landmarks)
-        #expect(p.groups(enabled: [], hiddenBase: []).isEmpty)
-        #expect(p.groups(enabled: [.museums], hiddenBase: []) == [.museums])
+        #expect(p.kindCategory == .landmarks)
+        #expect(p.categories(in: []).isEmpty)
+        #expect(p.categories(in: [.museums]) == [.museums])
+        #expect(p.categories == [.landmarks, .museums])
     }
 
     // MARK: The five US places
@@ -144,11 +146,11 @@ struct CatalogFinal20261223FieldTests {
         #expect(p.kind == .landmark && p.subtype == row[1], "\(row[0]): \(p.kind) / \(p.subtype)")
         #expect(p.countryCodes == ["US"], "the old biome is kept for the five; Tule Lake gets historic (second package tests)")
         #expect(p.interests.isEmpty, "\(row[0]) must not get interests: \(p.interests)")
-        #expect(p.group == .historicSites && p.hasBaseGroup)
-        let groups = p.groups(enabled: Set(Interest.allCases), hiddenBase: [])
-        #expect(groups == (p.isFeatured ? [.historicSites] : []), "\(row[0]) groups \(groups)")
+        #expect(p.kindCategory == .historicSites && p.hasKindCategory)
+        let groups = p.categories(in: Set(CategorySets.stored).union(Category.kindDerived))
+        #expect(groups == [.historicSites], "\(row[0]) groups \(groups) (the featured flag plays no part)")
         #expect(!groups.contains(.natureReserves))
-        #expect(PlaceGroup.baseGroups.filter(groups.contains).count <= 1)
+        #expect(Category.kindDerived.filter(groups.contains).count <= 1)
     }
 
     /// A national_monument outside the five ids keeps its old classification (kind protected, nature reserves).
@@ -157,7 +159,7 @@ struct CatalogFinal20261223FieldTests {
         let rest = c.places.filter { $0.subtype == "national_monument" }
         let five = Set(FinalExpect.usHistoric.map(\.id))
         #expect(rest.count == 124, "130 national_monument cards before, minus the five and Tule Lake wd:Q5944942: \(rest.count)")
-        #expect(rest.allSatisfy { $0.kind == .protected && $0.group == .natureReserves }, "a national_monument moved")
+        #expect(rest.allSatisfy { $0.kind == .protected && $0.kindCategory == .natureReserves }, "a national_monument moved")
         #expect(rest.allSatisfy { !five.contains($0.id) })
     }
 
@@ -172,15 +174,26 @@ struct CatalogFinal20261223FieldTests {
 
 struct CatalogFinal20261223NothingElseMovedTests {
     // Counts and fingerprints of the catalog before the change (git HEAD, catalog.json sha256 98b29da6...ea57c).
-    static let placeCount = 22_634
-    static let featuredCount = 9_303
+    static let placeCount = 22_961
+    /// The `ai_featured` count (the AI opinion flag, not the app's featured status, which is `rps_featured`).
+    static let aiFeaturedCount = 9_303
     static let aliasCount = 59
     static let countryCount = 216
-    /// Classification fields of the 22,604 places outside the 30 ids of both packages (see `FinalFingerprint.classification`).
-    static let classificationOutsideNineteen = "d3fad21e906a9cb5"
-    /// The featured id set (all 22,634 places; the package changes no featured flag).
-    static let featuredSet = "2f17293b4edb9b97"
-    /// Popularity and the model opinions of all places (the package changes no rating-like field).
+    /// Classification fields of the 22,604 pre-existing places outside the 30 ids of both packages (see `FinalFingerprint.classification`);
+    /// the 327 US ski resorts added later and the 11 older US places that only gained the `skiResorts` tag are excluded (`NewUSSkiPlaces`), so this digest is the value from before they existed.
+    /// Third package (2026-12-25): its two changed cards (`ThirdPackage.catalogChanged`) are excluded too; the value was captured from
+    /// the data before that change, over the same remaining places.
+    /// Fourth package (2026-12-25): its six region cards and the 78 new ski resorts are excluded the same way, value captured before.
+    static let classificationOutsideNineteen = "e93c29f5766a1a45"
+    /// History: the pre-ski value over the 22,604 places outside the 30 ids was "d3fad21e906a9cb5". The 11 older US places that gained the
+    /// `skiResorts` tag changed their line, so they are left out now (22,593 places: Boyce Park wd:Q4952256 is back in, it is untouched; the
+    /// earlier value "d8374e90a516227a" over 22,592 places also left Boyce out). This value is the baseline catalog (22,634 places, before the
+    /// US ski work) digested without the 30 ids and those 11: the digest of the baseline and of the current data are equal (2026-12-24),
+    /// and a Python comparison of the two catalog.json files found exactly 11 changed places, each with only `interests` added.
+    /// The featured id set (all places; neither the package nor the 327 new ski resorts, which are not ai_featured, change a flag).
+    static let aiFeaturedSet = "2f17293b4edb9b97"
+    /// Popularity and the model opinions of all 22,634 pre-existing places (the package changes no rating-like field); the 327 new ski
+    /// resorts are excluded and pinned separately in `NewUSSkiPlacesTests`.
     static let opinionsAll = "ca19c1953f6ebaf9"
 
     @Test(arguments: FinalCatalogSource.allCases) func countsAndIDsAreUnchanged(_ source: FinalCatalogSource) throws {
@@ -189,7 +202,7 @@ struct CatalogFinal20261223NothingElseMovedTests {
         #expect(Set(c.places.map(\.id)).count == Self.placeCount, "ids are unique")
         #expect(c.countries.count == Self.countryCount)
         #expect(c.aliases.count == Self.aliasCount)
-        #expect(c.places.filter(\.isFeatured).count == Self.featuredCount, "the featured count moved")
+        #expect(c.places.filter(\.isFeatured).count == Self.aiFeaturedCount, "the ai_featured count moved (AI view)")
         #expect(c.places.allSatisfy { $0.id.hasPrefix("wd:Q") || $0.id.hasPrefix("tsp:") })
         let profiles = Set(c.countries.map(\.countryCode))
         #expect(Set(c.places.flatMap(\.countryCodes)).isSubset(of: profiles), "every country code is valid")
@@ -202,13 +215,16 @@ struct CatalogFinal20261223NothingElseMovedTests {
     /// Everything outside the 30 ids (19 + 11 of both packages) is byte-for-byte the old classification.
     @Test(arguments: FinalCatalogSource.allCases) func classificationOfAllOtherPlacesIsUnchanged(_ source: FinalCatalogSource) throws {
         let places = try FinalCatalog.catalog(source).places
-        let got = FinalFingerprint.classification(places, excluding: AllPackageIDs.set)
-        #expect(got == Self.classificationOutsideNineteen, "digest \(got) of \(places.count - 30) places")
+        let newSki = NewUSSkiPlaces.ids(places)
+        #expect(newSki.count == NewUSSkiPlaces.count)
+        let got = FinalFingerprint.classification(places, excluding: AllPackageIDs.set.union(newSki).union(NewUSSkiPlaces.retaggedOlder).union(ThirdPackage.catalogChanged)
+            .union(FourthPackage.catalogChanged).union(SkiAddition.idSet))
+        #expect(got == Self.classificationOutsideNineteen, "digest \(got) of \(places.count - 30 - newSki.count - NewUSSkiPlaces.retaggedOlder.count - ThirdPackage.catalogChanged.count - FourthPackage.catalogChanged.count - SkiAddition.ids.count) places")
     }
 
-    @Test(arguments: FinalCatalogSource.allCases) func theFeaturedSetIsUnchanged(_ source: FinalCatalogSource) throws {
+    @Test(arguments: FinalCatalogSource.allCases) func theAIFeaturedSetIsUnchanged(_ source: FinalCatalogSource) throws {
         let got = FinalFingerprint.featuredSet(try FinalCatalog.catalog(source).places)
-        #expect(got == Self.featuredSet, "digest \(got)")
+        #expect(got == Self.aiFeaturedSet, "digest \(got)")
     }
 
     /// The 19 cards keep their featured flags (the package changes none), also id by id.
@@ -221,7 +237,8 @@ struct CatalogFinal20261223NothingElseMovedTests {
 
     /// Popularity and model opinions are not touched (RPS is not recomputed, the old ratings are not either).
     @Test(arguments: FinalCatalogSource.allCases) func popularityAndOpinionsAreUnchanged(_ source: FinalCatalogSource) throws {
-        let got = FinalFingerprint.opinions(try FinalCatalog.catalog(source).places)
+        let places = try FinalCatalog.catalog(source).places
+        let got = FinalFingerprint.opinions(places, excluding: NewUSSkiPlaces.ids(places))
         #expect(got == Self.opinionsAll, "digest \(got)")
     }
 
@@ -242,10 +259,12 @@ struct CatalogFinal20261223NothingElseMovedTests {
     /// RPS rows of every place outside the 30 ids are as before. NOTE: this digest was CAPTURED from the rebuilt database (it pins the
     /// current rows, it is not derived from an independent source); the independent check against the preview JSON is
     /// `ratingsOutsideBothPackagesEqualThePreviewJSONRowForRow` below.
-    static let rpsOutsideNineteen = "1453cc8edcde7a5"
+    /// Third package: San Basilio de Palenque is excluded (it loses its two unesco rows; `CatalogThird20261225Tests` pins the rest).
+    static let rpsOutsideNineteen = "8270e0fb94d23399"
 
     @Test func storedRPSRatingsOutsideBothPackagesAreUnchanged() throws {
-        let got = FinalFingerprint.rps(try FinalCatalog.catalog(.sqlite).places, excluding: AllPackageIDs.set)
+        let places = try FinalCatalog.catalog(.sqlite).places
+        let got = FinalFingerprint.rps(places, excluding: AllPackageIDs.set.union(NewUSSkiPlaces.ids(places)).union([ThirdPackage.palenque]))
         #expect(got == Self.rpsOutsideNineteen, "digest \(got)")
     }
 
@@ -255,7 +274,7 @@ struct CatalogFinal20261223NothingElseMovedTests {
         let preview = try PreviewRPS.load()
         let c = try FinalCatalog.catalog(.sqlite)
         var wrong: [String] = [], checked = 0
-        for p in c.places where !AllPackageIDs.set.contains(p.id) {
+        for p in c.places where !AllPackageIDs.set.contains(p.id) && p.id != ThirdPackage.palenque {   // checked in the third package
             checked += 1
             let want = preview[p.id].map(PreviewRPS.rows) ?? [:]
             if PreviewRPS.rows(p.rps) != want { wrong.append(p.id) }

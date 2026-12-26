@@ -1,0 +1,499 @@
+{
+  "packet": "E011",
+  "places": [
+    {
+      "id": "wd:Q5180065",
+      "name": "Coyote Hills Regional Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "regional_park",
+      "region": "California",
+      "films": [],
+      "coordinates": [
+        37.5541,
+        -122.08
+      ],
+      "facts": {
+        "shortDescription": "park in Fremont, California, US",
+        "inceptionYear": 1967,
+        "managedBy": "East Bay Regional Park District"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps": "С холмов парка открываются виды на залив Сан-Франциско и три пересекающих его моста.",
+        "/rps_country_interest/US/stateAndRegionalParks": "Парк объединяет прибрежную гряду невысоких холмов и обширные водно-болотные участки.",
+        "/rps_interest/stateAndRegionalParks": "Маршрутная сеть парка охватывает холмы и болота, включая дорогу вдоль гребня холмов."
+      }
+    },
+    {
+      "id": "wd:Q2180837",
+      "name": "Peyragudes",
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "region": "Occitania",
+      "films": [],
+      "coordinates": [
+        42.7846,
+        0.4596
+      ],
+      "facts": {
+        "shortDescription": "ski station in the Pyrenees, France"
+      },
+      "paths": [
+        "/rps_country_interest/FR/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/FR/landmarks": "Зоны катания занимают две стороны одной горы, а гондольная дорога Skyvall соединяет курорт с долиной Лурон."
+      }
+    },
+    {
+      "id": "wd:Q65227154",
+      "name": "Ancient Forest/Chun T'oh Whudujut Provincial Park and Protected Area",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "provincial_park",
+      "region": "British Columbia",
+      "films": [],
+      "coordinates": [
+        53.7622,
+        -121.2192
+      ],
+      "facts": {
+        "shortDescription": "Canadian provincial park"
+      },
+      "paths": [
+        "/rps_country/CA",
+        "/rps_country_interest/CA/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_country/CA": "На территории парка охраняется участок внутриконтинентального дождевого леса умеренного пояса.",
+        "/rps_country_interest/CA/stateAndRegionalParks": "Парк охраняет дождевой лес умеренного пояса, расположенный в глубине континента."
+      }
+    },
+    {
+      "id": "wd:Q17581",
+      "name": "Sydney Airport",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "region": "New South Wales",
+      "films": [],
+      "coordinates": [
+        -33.9483,
+        151.1761
+      ],
+      "facts": {
+        "shortDescription": "international airport serving Sydney, Australia",
+        "elevationMeters": 6.4,
+        "openedYear": 1933,
+        "managedBy": "Sydney Airports Corporation Limited",
+        "namedAfter": "Sydney, Charles Kingsford Smith"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/AU"
+      ],
+      "additional_facts": {
+        "/rps": "При расширении терминала в 1999 году над залом регистрации без внутренних колонн устроили кровлю с пролётом 60 метров.",
+        "/rps_country/AU": "По состоянию на 2024 год здание аэровокзала 1940 года входило в комплекс терминала 3 возле выходов 17–19."
+      }
+    },
+    {
+      "id": "wd:Q2154684",
+      "name": "Area marina protetta Isola di Ustica",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "films": [],
+      "coordinates": [
+        38.7167,
+        13.1833
+      ],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP0170)",
+        "inceptionYear": 1986,
+        "areaSquareKm": 159.5
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "На морском дне и в подводных пещерах заповедника обитают разнообразные водоросли, включая эндемичные виды."
+      }
+    },
+    {
+      "id": "wd:Q6246996",
+      "name": "John Martin Reservoir State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Colorado",
+      "films": [],
+      "coordinates": [
+        38.0747,
+        -102.931
+      ],
+      "facts": {
+        "shortDescription": "State park in Bent County, Colorado",
+        "inceptionYear": 2001
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/stateAndRegionalParks": "Водный ландшафт парка сформирован водохранилищем с плотиной длиной 4,2 км и высотой 36 м.",
+        "/rps_interest/stateAndRegionalParks": "Водный ландшафт парка сформирован водохранилищем с плотиной длиной 4,2 км и высотой 36 м."
+      }
+    },
+    {
+      "id": "wd:Q1143684",
+      "name": "Cumberland Falls State Resort Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Kentucky",
+      "films": [],
+      "coordinates": [
+        36.8409,
+        -84.3327
+      ],
+      "facts": {
+        "shortDescription": "park located in the Daniel Boone National Forest, Kentucky, United States",
+        "inceptionYear": 1931
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "На территории парка находится водопад Камберленд высотой 21 метр, возле которого при полнолунии возникает лунная радуга."
+      }
+    },
+    {
+      "id": "wd:Q2214",
+      "name": "Pskov",
+      "countries": [
+        {
+          "code": "RU",
+          "name": "Russia"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Pskov Oblast",
+      "films": [],
+      "coordinates": [
+        57.8167,
+        28.3333
+      ],
+      "facts": {
+        "shortDescription": "city and administrative center of Pskov Oblast in northwestern Russia",
+        "inceptionYear": 903,
+        "areaSquareKm": 96.0,
+        "elevationMeters": 45.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "С Псковом связаны церкви псковской архитектурной школы."
+      }
+    },
+    {
+      "id": "wd:Q11025",
+      "name": "Semarang",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Central Java",
+      "films": [],
+      "coordinates": [
+        -6.99,
+        110.4225
+      ],
+      "facts": {
+        "shortDescription": "city in Central Java Province, Indonesia",
+        "inceptionYear": 1547,
+        "areaSquareKm": 373.8,
+        "elevationMeters": 4.0
+      },
+      "paths": [
+        "/rps_country/ID"
+      ],
+      "additional_facts": {
+        "/rps_country/ID": "Семаранг отмечает начало Рамадана ежегодным праздником Дугдеран, символом которого служит драконоподобная кукла Варак Нгендог."
+      }
+    },
+    {
+      "id": "wd:Q7581417",
+      "name": "Spruce Knob–Seneca Rocks National Recreation Area",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "national_recreation_area",
+      "region": "West Virginia",
+      "films": [],
+      "coordinates": [
+        38.8006,
+        -79.4889
+      ],
+      "facts": {
+        "shortDescription": "protected area in West Virginia, US",
+        "elevationMeters": 1021.0,
+        "namedAfter": "Spruce Knob, Seneca Rocks"
+      },
+      "paths": [
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps_country/US": "Охраняемая территория включает кварцитовую скалу Сенека-Рокс высотой около 270 метров и каньон Смок-Хол."
+      }
+    },
+    {
+      "id": "wd:Q756561",
+      "name": "Atlantic Ocean Road",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "region": "Møre og Romsdal",
+      "films": [],
+      "coordinates": [
+        63.0167,
+        7.3545
+      ],
+      "facts": {
+        "shortDescription": "road in Møre og Romsdal, Norway",
+        "inceptionYear": 1989
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/NO",
+        "/rps_country_interest/NO/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps": "Дорожное полотно проходит по небольшим островам и шхерам, соединённым насыпями, виадуками и восемью мостами.",
+        "/rps_country/NO": "Трасса проходит через архипелаг вдоль открытого участка Норвежского моря.",
+        "/rps_country_interest/NO/landmarks": "Система мостов, виадуков и насыпей обеспечивает дорожное сообщение через архипелаг между Аверёй и материком.",
+        "/rps_interest/landmarks": "Для соединения островных участков дороги использованы восемь мостов, виадуки и насыпи."
+      }
+    },
+    {
+      "id": "wd:Q334331",
+      "name": "Tihany Abbey",
+      "countries": [
+        {
+          "code": "HU",
+          "name": "Hungary"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "sacredPlaces"
+      ],
+      "kind": "landmark",
+      "subtype": "sacred_site",
+      "region": "Veszprém County",
+      "films": [],
+      "coordinates": [
+        46.9139,
+        17.8894
+      ],
+      "facts": {
+        "shortDescription": "monastery"
+      },
+      "paths": [
+        "/rps_country/HU",
+        "/rps_country_interest/HU/sacredPlaces"
+      ],
+      "additional_facts": {
+        "/rps_country/HU": "Аббатство Тихань отличается архитектурой в стиле барокко.",
+        "/rps_country_interest/HU/sacredPlaces": "Аббатство Тихань относится к католическим религиозным сооружениям с архитектурой в стиле барокко."
+      }
+    },
+    {
+      "id": "wd:Q1420178",
+      "name": "Tocumen International Airport",
+      "countries": [
+        {
+          "code": "PA",
+          "name": "Panama"
+        }
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "region": "Panamá Province",
+      "films": [],
+      "coordinates": [
+        9.0714,
+        -79.3836
+      ],
+      "facts": {
+        "shortDescription": "international airport in Panama City, Panama",
+        "elevationMeters": 41.1,
+        "openedYear": 1947
+      },
+      "paths": [
+        "/rps_country/PA"
+      ],
+      "additional_facts": {
+        "/rps_country/PA": "Проект строительства южного терминала предусматривал изменение русла реки Токумен."
+      }
+    },
+    {
+      "id": "wd:Q3735534",
+      "name": "Ähtäri Zoo",
+      "countries": [
+        {
+          "code": "FI",
+          "name": "Finland"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "region": "South Ostrobothnia",
+      "films": [],
+      "coordinates": [
+        62.5389,
+        24.1761
+      ],
+      "facts": {
+        "shortDescription": "zoo in Ähtäri, Finland",
+        "inceptionYear": 1973,
+        "openedYear": 1973
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В коллекции возобновившего работу в 2026 году зоопарка представлены снежные барсы, росомахи, волки и европейские зубры."
+      }
+    },
+    {
+      "id": "wd:Q1968325",
+      "name": "National History Museum",
+      "countries": [
+        {
+          "code": "BG",
+          "name": "Bulgaria"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "region": "Sofia City Province",
+      "films": [],
+      "coordinates": [
+        42.6553,
+        23.2708
+      ],
+      "facts": {
+        "shortDescription": "museum in Sofia, Bulgaria",
+        "inceptionYear": 1973,
+        "openedYear": 1973
+      },
+      "paths": [
+        "/rps_country_interest/BG/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/BG/landmarks": "Среди археологических экспонатов представлены клад из Дабене и часть Рогозенского клада."
+      }
+    }
+  ]
+}

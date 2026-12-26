@@ -112,13 +112,13 @@ struct SearchView: View {
     @State private var query = ""
     /// The category filter chosen with a plate (nil = none). It survives scope changes and tab switches; it is cleared when
     /// the category stops being listed.
-    @State private var selectedGroups: Set<PlaceGroup> = []
+    @State private var selectedGroups: Set<Category> = []
     /// What the places list was computed for; the list stays pinned while the user marks places (see `refreshToken`).
-    private struct FilterKey: Hashable { let groups: Set<PlaceGroup>; let scope: Scope; let home: String; let interests: Set<Interest>
-        let hiddenBase: Set<PlaceGroup>; let refresh: Int; let umbrellas: Set<String> }
+    private struct FilterKey: Hashable { let groups: Set<Category>; let scope: Scope; let home: String; let enabled: Set<Category>
+        let refresh: Int; let umbrellas: Set<String> }
     @State private var filtered: (key: FilterKey, suggestions: [Place])?
     /// Group filter over the results of a non-empty query (nil = all groups).
-    @State private var queryKind: PlaceGroup?
+    @State private var queryKind: Category?
     @State private var path = NavigationPath()
     /// Explore's map mode. The map is created the first time it is opened and then kept (camera included).
     @State private var mapMode = false
@@ -127,20 +127,20 @@ struct SearchView: View {
     @State private var mapLoaded = false
     @Environment(AppRouter.self) private var router
     @Environment(\.openSettings) private var openSettings
-    @State private var summary: (id: SummaryID, value: ProgressSummary)?
+    /// The list chips for `id` (computed once per change of the inputs, not per render).
+    @State private var summary: (id: SummaryID, chips: [Category])?
     /// Compact rows (several places on the first screen) by default; the toggle switches to the large cards.
     @AppStorage("explore.listCompact.v2") private var listCompact = false
     /// The map's chip groups (worldwide, see `worldwideGroups`), refreshed when the enabled groups change.
-    @State private var mapGroups: [PlaceGroup] = []
+    @State private var mapGroups: [Category] = []
     @State private var refreshToken = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var showingCheckIn = false
 
-    /// What the category rows were computed for (country selection and visit fingerprint).
-    private struct SummaryID: Hashable { let scope: Scope; let home: String; let keys: Set<VisitKey>; let interests: Set<Interest>
-        let hiddenBase: Set<PlaceGroup> }
-    @State private var found: (request: PlaceQuery, groups: Set<PlaceGroup>, places: [Place])?
+    /// What the category rows were computed for (scope, enabled categories and the visited series umbrellas; a plain mark or unmark changes none of them).
+    private struct SummaryID: Hashable { let scope: Scope; let home: String; let umbrellas: Set<String>; let enabled: Set<Category> }
+    @State private var found: (request: PlaceQuery, groups: Set<Category>, places: [Place])?
 
     private func target(home: String) -> (scope: Scope, home: String) { settings.scopeTarget(in: catalog) }
 
@@ -148,14 +148,13 @@ struct SearchView: View {
         let home = settings.homeCountry(in: catalog)
         let visits = resolvedVisits(entities, catalog: catalog)
         let t = target(home: home)
-        let summaryID = SummaryID(scope: t.scope, home: t.home, keys: Set(visits.values.map(\.key)), interests: settings.interests,
-                              hiddenBase: settings.hiddenBase)
+        let summaryID = SummaryID(scope: t.scope, home: t.home, umbrellas: seenUmbrellas, enabled: settings.enabledCategories)
         let visitList = Array(visits.values)
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
         // A non-empty query searches every group of the selected country; the chips then filter those results by group.
         // A typed query searches inside the selected category (every place of it, the same set the category list shows), or everything when none is selected.
-        let request = PlaceQuery(scope: t.scope, home: t.home, group: selectedGroups.count == 1 ? selectedGroups.first : nil, interests: settings.interests,
-                                hiddenBase: settings.hiddenBase, text: text, visitedUmbrellas: seenUmbrellas, featuredOnly: false)
+        let request = PlaceQuery(scope: t.scope, home: t.home, group: selectedGroups.count == 1 ? selectedGroups.first : nil, enabled: settings.enabledCategories,
+                                text: text, visitedUmbrellas: seenUmbrellas, featuredOnly: false)
         ZStack {
         NavigationStack(path: $path) {
             Group {
@@ -165,7 +164,7 @@ struct SearchView: View {
                         searchField
                         ScopeSwitcher(catalog: catalog, compact: true)
                     }
-                    if text.isEmpty && settings.enabledGroups.isEmpty { noCategories } else if text.isEmpty { categories(t: t, id: summaryID, visits: visits) .transition(.opacity) }
+                    if text.isEmpty && settings.enabledCategories.isEmpty { noCategories } else if text.isEmpty { categories(t: t, id: summaryID, visits: visits) .transition(.opacity) }
                     if !text.isEmpty, selectedGroups.isEmpty, let found, found.request.text == text, !found.places.isEmpty {
                         queryChips(found.places).transition(.opacity)
                     }
@@ -210,8 +209,7 @@ struct SearchView: View {
                         var seen = Set<String>(), all: [Place] = []
                         for g in groups {
                             for p in catalog.places(in: q.scope, homeCountry: q.home, group: g, query: q.text, featuredOnly: false,
-                                                    interests: q.interests, hiddenBase: q.hiddenBase,
-                                                    visitedIDs: q.visitedUmbrellas) where seen.insert(p.id).inserted { all.append(p) }
+                                                    enabled: q.enabled, visitedIDs: q.visitedUmbrellas) where seen.insert(p.id).inserted { all.append(p) }
                         }
                         let sorted = RatingOrder.ordered(all, context: RatingContext(country: q.scope == .home ? q.home : nil))
                         return (sorted, BundledPlaceArt.computeListPicks(sorted))
@@ -237,25 +235,24 @@ struct SearchView: View {
             .onAppear { openPendingGroup() }
             // Tapping the Explore tab item again while the map is shown goes back to the list (the same change as the list button).
             .onChange(of: router.exploreRetapTick) { _, _ in if mapMode { mapMode = false } }
-            .task(id: settings.enabledGroups.map(\.rawValue).sorted().joined(separator: ",")) { mapGroups = worldwideGroups() }
+            .task(id: CategorySelection.serialize(settings.enabledCategories)) { mapGroups = worldwideGroups() }
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: text.isEmpty)
             // The lists are a snapshot: visited places stay in their rows (the mark updates in place) and nothing is rebuilt when a place
             // page is opened and closed or the tab is left and re-entered. The snapshot is rebuilt by pull-to-refresh, a change of
-            // category / country / interests, or the search (which replaces the lists while it is used).
+            // category / country / enabled categories, or the search (which replaces the lists while it is used).
             .refreshable {
                 refreshToken += 1
                 try? await Task.sleep(for: .milliseconds(700))
             }
             .task(id: "\(summaryID.hashValue)|\(refreshToken)") {
                 ExploreLog.note("summary task fired (visits \(visitList.count), refresh \(refreshToken))")
-                let catalog = catalog
-                let value = await Task.detached(priority: .userInitiated) {
-                    Progress.summary(catalog: catalog, visits: visitList, scope: summaryID.scope, homeCountry: summaryID.home,
-                                     interests: summaryID.interests, hiddenBase: summaryID.hiddenBase)
+                let (catalog, umbrellas) = (catalog, summaryID.umbrellas)
+                let chips = await Task.detached(priority: .userInitiated) {
+                    Self.listedCategories(catalog: catalog, id: summaryID, umbrellas: umbrellas)
                 }.value
                 if !Task.isCancelled {
-                    summary = (summaryID, value)
-                    let listed = Set(value.groups.filter { $0.isListed && settings.enabledGroups.contains($0.group) }.map(\.group))
+                    summary = (summaryID, chips)
+                    let listed = Set(chips)
                     if !selectedGroups.isSubset(of: listed) { selectedGroups.formIntersection(listed) }
                 }
             }
@@ -270,8 +267,7 @@ struct SearchView: View {
                     if old.groups != key.groups { why.append("groups") }
                     if old.scope != key.scope { why.append("scope") }
                     if old.home != key.home { why.append("home") }
-                    if old.interests != key.interests { why.append("interests") }
-                    if old.hiddenBase != key.hiddenBase { why.append("hiddenBase") }
+                    if old.enabled != key.enabled { why.append("enabled") }
                     if old.refresh != key.refresh { why.append("refresh") }
                     let reasons = why.joined(separator: ",")
                     ExploreLog.note("category list rebuilt: \(reasons)")
@@ -283,8 +279,8 @@ struct SearchView: View {
                 // at once. Same-looking generic pictures are spread locally (`ArtSpread`), deterministic by the order.
                 let (result, resultPicks) = await Task.detached(priority: .userInitiated) { () -> ([Place], [String: GenericArtChoice]) in
                     // The union overload also serves one group: the rating order of the chip's context.
-                    let all = catalog.categoryPlaces(in: key.scope, homeCountry: key.home, groups: key.groups, interests: key.interests,
-                                                     hiddenBase: key.hiddenBase, visitedIDs: key.umbrellas)
+                    let all = catalog.categoryPlaces(in: key.scope, homeCountry: key.home, groups: key.groups, enabled: key.enabled,
+                                                     visitedIDs: key.umbrellas)
                     let spread = ArtSpread.spread(all.filter { !owned.contains($0.id) }, key: BundledPlaceArt.genericGroup(for:))
                     return (spread, BundledPlaceArt.computeListPicks(spread))
                 }.value
@@ -308,7 +304,7 @@ struct SearchView: View {
                     .padding(.horizontal, ScreenTitle.horizontalPadding)
                     // The same chips and selection as the list, over the map under the header buttons.
                     // The map is not filtered by country: its chips come from every place it can show, worldwide.
-                    if !settings.enabledGroups.isEmpty, !mapGroups.isEmpty {
+                    if !settings.enabledCategories.isEmpty, !mapGroups.isEmpty {
                         chipRow(mapGroups, onMap: true).padding(.horizontal, ScreenTitle.horizontalPadding)
                     }
                 }
@@ -349,51 +345,53 @@ struct SearchView: View {
 
     /// The same category list apart from the refresh token: the old list stays on screen until the new one arrives (no collapse).
     private static func sameList(_ a: FilterKey, _ b: FilterKey) -> Bool {
-        a.groups == b.groups && a.scope == b.scope && a.home == b.home && a.interests == b.interests && a.hiddenBase == b.hiddenBase && a.umbrellas == b.umbrellas
+        a.groups == b.groups && a.scope == b.scope && a.home == b.home && a.enabled == b.enabled && a.umbrellas == b.umbrellas
     }
 
     /// The series umbrellas the user has a visit on: only those are listed (Core hides every other umbrella).
     private var seenUmbrellas: Set<String> { catalog.hasUmbrellas ? catalog.visitedUmbrellaIDs(entities.map(\.placeID)) : [] }
 
     private func filterKey(_ t: (scope: Scope, home: String)) -> FilterKey? {
-        selectedGroups.isEmpty ? nil : FilterKey(groups: selectedGroups, scope: t.scope, home: t.home, interests: settings.interests,
-                                                 hiddenBase: settings.hiddenBase, refresh: refreshToken, umbrellas: seenUmbrellas)
+        selectedGroups.isEmpty ? nil : FilterKey(groups: selectedGroups, scope: t.scope, home: t.home, enabled: settings.enabledCategories, refresh: refreshToken, umbrellas: seenUmbrellas)
     }
 
     /// Category chips (single-select filters) and the list below them.
     @ViewBuilder
     private func categories(t: (scope: Scope, home: String), id: SummaryID, visits: [String: Visit]) -> some View {
         if let summary, summary.id.scope == id.scope, summary.id.home == id.home {
-            chipRow(listedGroups ?? [], onMap: false)
+            chipRow(summary.chips, onMap: false)
             placesSection(summary: summary, visits: visits, t: t)
                 .opacity(summary.id == id ? 1 : 0.5)
         }
     }
 
-    /// The chips of the map: every enabled group with more than one place anywhere (the map shows places worldwide), in group order.
-    /// Computed once per change of the enabled groups, not per render.
-    private func worldwideGroups() -> [PlaceGroup] {
-        let (enabled, hidden) = (settings.interests, settings.hiddenBase)
-        var counts: [PlaceGroup: Int] = [:]
-        for p in catalog.places where !p.retired && !p.umbrella {
-            for g in p.groups(enabled: enabled, hiddenBase: hidden) { counts[g, default: 0] += 1 }
+    /// The chips of the map: every enabled category with more than one place on the map (the featured places, worldwide), in
+    /// category order. Computed once per change of the enabled categories, not per render.
+    private func worldwideGroups() -> [Category] {
+        let enabled = settings.enabledCategories
+        var counts: [Category: Int] = [:]
+        for p in catalog.places where !p.retired && !p.umbrella && p.isFeatured {
+            for g in p.categories(in: enabled) { counts[g, default: 0] += 1 }
         }
-        return PlaceGroup.allCases.filter { settings.enabledGroups.contains($0) && (counts[$0] ?? 0) > 1 }
+        return Category.ordered(enabled).filter { (counts[$0] ?? 0) > 1 }
     }
 
-    /// One scrolling row: a chip per listed group. Tapping a chip selects it; tapping it again clears it.
-    private var listedGroups: [PlaceGroup]? {
-        summary.map { $0.value.groups.filter { $0.isListed && settings.enabledGroups.contains($0.group) }.map(\.group) }
+    /// The chips of the list: every enabled category whose chip lists more than one place in the scope (the count is the length of
+    /// the list the chip opens), in category order.
+    private nonisolated static func listedCategories(catalog: Catalog, id: SummaryID, umbrellas: Set<String>) -> [Category] {
+        Category.ordered(id.enabled).filter {
+            catalog.chipCount(in: id.scope, homeCountry: id.home, group: $0, enabled: id.enabled, visitedIDs: umbrellas) > 1
+        }
     }
 
-    private func chipRow(_ groups: [PlaceGroup], onMap: Bool) -> some View {
+    private func chipRow(_ groups: [Category], onMap: Bool) -> some View {
         CategoryChipRow(groups: groups, selection: $selectedGroups, onMap: onMap)
     }
 
     /// The places list with the compact / large toggle: one endless list by the rating of the current context
     /// (a selected category lists all its unvisited places by rating).
     @ViewBuilder
-    private func placesSection(summary: (id: SummaryID, value: ProgressSummary),
+    private func placesSection(summary: (id: SummaryID, chips: [Category]),
                                visits: [String: Visit], t: (scope: Scope, home: String)) -> some View {
         let group: Bool? = selectedGroups.isEmpty ? nil : true
         let ready = filtered.flatMap { f in filterKey(t).map { Self.sameList($0, f.key) } == true ? f : nil }
@@ -419,8 +417,8 @@ struct SearchView: View {
                 } else { PagedPlaceGrid(places: places, visits: visits, catalog: catalog, compact: listCompact) }
             }
             if group == nil {
-                MorePlacesSection(catalog: catalog, scope: t.scope, home: t.home, interests: summary.id.interests,
-                                  hiddenBase: summary.id.hiddenBase, refresh: refreshToken,
+                MorePlacesSection(catalog: catalog, scope: t.scope, home: t.home, enabled: summary.id.enabled,
+                                  refresh: refreshToken,
                                   visits: visits, compact: listCompact)
             }
         }
@@ -432,7 +430,7 @@ struct SearchView: View {
     private var noCategories: some View {
         EmptyStateView(title: "No categories selected", message: "Choose what to explore in Settings.",
                        systemImage: "slider.horizontal.3", actionTitle: "Open Settings") {
-            router.settingsScrollsToInterests = true; openSettings()
+            router.settingsScrollsToCategories = true; openSettings()
         }
     }
 
@@ -441,24 +439,26 @@ struct SearchView: View {
     }
 
     /// The found places narrowed to the chosen group (only for a non-empty query).
-    private func shown(_ found: (request: PlaceQuery, groups: Set<PlaceGroup>, places: [Place]), text: String) -> [Place] {
+    private func shown(_ found: (request: PlaceQuery, groups: Set<Category>, places: [Place]), text: String) -> [Place] {
         guard !text.isEmpty, let queryKind, found.request.text == text else { return found.places }
-        return found.places.filter {
-            let gs = $0.groups(enabled: settings.interests, hiddenBase: settings.hiddenBase)
-            return (gs.isEmpty ? [$0.group] : gs).contains(queryKind)
-        }
+        return found.places.filter { searchCategories(of: $0).contains(queryKind) }
+    }
+
+    /// The categories a found place counts in: those it has among the enabled ones; a place outside all of them (found by search) keeps
+    /// its kind-derived one; a place with no category at all counts in none (the "All" chip only).
+    private func searchCategories(of p: Place) -> [Category] {
+        let mine = p.categories(in: settings.enabledCategories)
+        return mine.isEmpty ? p.kindCategory.map { [$0] } ?? [] : mine
     }
 
     /// Group chips for a non-empty query: "All" first, then each group present in the results with its count.
     private func queryChips(_ places: [Place]) -> some View {
-        var perKind: [PlaceGroup: Int] = [:]
-        let (enabled, hidden) = (settings.interests, settings.hiddenBase)
-        // A place counts in every group it belongs to; one outside all shown groups (found by search) keeps its own group.
+        var perKind: [Category: Int] = [:]
+        // A place counts in every category it belongs to; one outside all enabled ones (found by search) keeps its own.
         for p in places {
-            let gs = p.groups(enabled: enabled, hiddenBase: hidden)
-            for g in gs.isEmpty ? [p.group] : gs { perKind[g, default: 0] += 1 }
+            for g in searchCategories(of: p) { perKind[g, default: 0] += 1 }
         }
-        let present = PlaceGroup.allCases.filter { perKind[$0] != nil }
+        let present = Category.allCases.filter { perKind[$0] != nil }
         let active = queryKind.flatMap { perKind[$0] != nil ? $0 : nil }
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack {
@@ -485,20 +485,19 @@ struct SearchView: View {
 
 /// The Explore list without a category: every unvisited place of the current scope by rating, loaded in pages of 40 as the user
 /// scrolls. The excluded set (visited places) is fixed when the list starts, so marking a place from the list does not move
-/// the rows under the finger; the place leaves the list the next time it is rebuilt (scope, interests or refresh token change,
+/// the rows under the finger; the place leaves the list the next time it is rebuilt (scope, enabled categories or refresh token change,
 /// or the screen coming back).
 private struct MorePlacesSection: View {
     let catalog: Catalog
     let scope: Scope
     let home: String
-    let interests: Set<Interest>
-    let hiddenBase: Set<PlaceGroup>
+    let enabled: Set<Category>
     let refresh: Int
     let visits: [String: Visit]
     let compact: Bool
 
     private struct Key: Hashable {
-        let scope: Scope; let home: String; let interests: Set<Interest>; let hiddenBase: Set<PlaceGroup>
+        let scope: Scope; let home: String; let enabled: Set<Category>
         let refresh: Int; let umbrellas: Set<String>
     }
     @State private var places: [Place] = []
@@ -511,13 +510,20 @@ private struct MorePlacesSection: View {
     @State private var replacing = false
     private static let pageSize = 40
 
+    /// Nothing to show yet and a load has not finished: the first page of the list is on its way.
+    private var awaitingFirstPage: Bool { places.isEmpty && !done }
+    /// The spinner appears only when the first page takes noticeable time, so an already cached list never flashes it.
+    @State private var showsSpinner = false
+    private static let spinnerDelay = Duration.milliseconds(250)
+
     private var key: Key {
-        Key(scope: scope, home: home, interests: interests, hiddenBase: hiddenBase, refresh: refresh,
+        Key(scope: scope, home: home, enabled: enabled, refresh: refresh,
             umbrellas: catalog.hasUmbrellas ? catalog.visitedUmbrellaIDs(visits.keys) : [])
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
+            if awaitingFirstPage && showsSpinner { LoadingRow() }
             if places.isEmpty && done && !loading && !replacing {
                 Text("Nothing to show here yet. Switch to Worldwide or search for a place.").font(.subheadline).foregroundStyle(Theme.slate)
             }
@@ -541,6 +547,11 @@ private struct MorePlacesSection: View {
             if started == key, !replacing { ExploreLog.note("more places task skipped: unchanged"); return }
             await restart()
         }
+        .task(id: awaitingFirstPage) {
+            guard awaitingFirstPage else { showsSpinner = false; return }
+            try? await Task.sleep(for: Self.spinnerDelay)
+            if !Task.isCancelled { showsSpinner = true }
+        }
         .onChange(of: places.count, initial: true) { _, n in ExploreLog.rows["more"] = n }
         .onAppear { ExploreLog.note("more places appeared") }
         .onDisappear { ExploreLog.note("more places disappeared") }
@@ -553,8 +564,7 @@ private struct MorePlacesSection: View {
             var why: [String] = []
             if old.scope != k.scope { why.append("scope") }
             if old.home != k.home { why.append("home") }
-            if old.interests != k.interests { why.append("interests") }
-            if old.hiddenBase != k.hiddenBase { why.append("hiddenBase") }
+            if old.enabled != k.enabled { why.append("enabled") }
             if old.refresh != k.refresh { why.append("refresh") }
             let reasons = why.joined(separator: ",")
             ExploreLog.note("more places rebuilt: \(reasons) rows=\(places.count)")
@@ -573,7 +583,7 @@ private struct MorePlacesSection: View {
         let previous = replacing ? nil : places.last.flatMap(BundledPlaceArt.genericGroup(for:))
         let previousPlace = replacing ? nil : places.last
         let page = await Task.detached(priority: .userInitiated) {
-            catalog.restOfPlaces(in: k.scope, homeCountry: k.home, kind: nil, interests: k.interests, hiddenBase: k.hiddenBase,
+            catalog.restOfPlaces(in: k.scope, homeCountry: k.home, kind: nil, enabled: k.enabled,
                                  excluding: excluded, offset: offset, limit: Self.pageSize, visitedIDs: k.umbrellas)
         }.value
         let spreadPage = ArtSpread.spread(page, after: previous, key: BundledPlaceArt.genericGroup(for:))

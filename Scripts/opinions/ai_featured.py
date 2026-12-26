@@ -3,7 +3,7 @@
 
   python3 Scripts/opinions/ai_featured.py [--config FILE] [--root DIR]
 
-Reads Scripts/opinions/<model>.json for the models in the config, Roampass/Resources/catalog.json and
+Reads Scripts/opinions/<model>.json for the models in the config, Scripts/data/catalog.json and
 Scripts/overrides.json is no longer read here (there is no featured override). UNESCO, named art and the app's `rps_featured` flag are NOT inputs
 (only reported; the flag is read from the built roampass.sqlite). Writes ai_featured-report.md and ai_featured-preview.json (recommended preset) next to this script.
 Everything is tunable in ai_featured.config.json. Deterministic, standard library only.

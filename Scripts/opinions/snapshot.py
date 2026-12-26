@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # Scripts/ for catalog_io
 import catalog_io
-CATALOG = os.path.join(ROOT, "Roampass", "Resources", "catalog.json")
+CATALOG = os.path.join(ROOT, "Scripts", "data", "catalog.json")
 INPUT = os.path.join(HERE, "input")
 MANIFEST = os.path.join(INPUT, "MANIFEST.json")
 HEADER = ["id", "name", "country", "region", "kind", "subtype", "category"]
@@ -159,7 +159,7 @@ def main():
         manifest["catalogSha256"] = sha
         manifest["addenda"] = manifest.get("addenda", 0) + 1
     else:
-        manifest = {"catalogSha256": sha, "catalog": "Roampass/Resources/catalog.json",
+        manifest = {"catalogSha256": sha, "catalog": "Scripts/data/catalog.json",
                     "columns": HEADER, "addenda": 0, "batches": entries}
     manifest["placeCount"] = sum(b["count"] for b in manifest["batches"])
     manifest["catalogPlaceCount"] = len(cat["places"])

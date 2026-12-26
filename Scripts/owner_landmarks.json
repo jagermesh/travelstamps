@@ -1,5 +1,5 @@
 {
- "comment": "Owner landmarks (2026-12-15): famous squares, plazas and streets (Wikidata, >= 35 sitelinks, not Russia) added as plain landmarks (no interest tag) by Scripts/owner_landmarks.py; ids are stable, names/subtypes of existing places stay pinned. Selection from the squares audit; ai_featured is decided by the opinion models like any other place. Entries may carry `subtype` and `interests` (blog towns 2026-12-16: towns = city + regionalCities, peaks = mountain + mountains). `subtype`/`interests` apply only to places NEW to the catalog (existing ids keep theirs, pinned); unknown values fail the build.",
+ "comment": "Owner landmarks (2026-12-15): famous squares, plazas and streets (Wikidata, >= 35 sitelinks, not Russia) added as plain landmarks (no interest tag) by Scripts/owner_landmarks.py; ids are stable, names/subtypes of existing places stay pinned. Selection from the squares audit; ai_featured is decided by the opinion models like any other place. Entries may carry `subtype` and `interests` (blog towns 2026-12-16: towns = city + regionalCities, peaks = mountain + mountains). `subtype`/`interests` apply only to places NEW to the catalog (existing ids keep theirs, pinned); unknown values fail the build. `details` (owner decision 2026-12-25) is our own text that replaces the whole details record of the place (details_store.save applies it).",
  "places": [
   {
    "qid": "Q11259",
@@ -691,6 +691,24 @@
    "subtype": "city",
    "interests": [
     "regionalCities"
+   ]
+  },
+  {
+   "qid": "Q1374774",
+   "name": "Massanutten",
+   "details": {
+    "summary": "Four-season resort on Massanutten Mountain near Harrisonburg, Virginia, with downhill skiing, snowboarding and snow tubing in winter.",
+    "sources": [
+     {
+      "name": "Roampass",
+      "license": "Original text",
+      "url": ""
+     }
+    ]
+   },
+   "subtype": "ski_resort",
+   "interests": [
+    "skiResorts"
    ]
   }
  ]

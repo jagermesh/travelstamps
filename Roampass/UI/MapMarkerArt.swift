@@ -46,7 +46,7 @@ enum MapMarkerArt {
 
     #if canImport(UIKit)
     /// The marker bitmap at the screen scale. The CALLER caches it, keyed on symbol + visited + selected + scheme (tint follows the symbol's group).
-    /// `symbol` is `PlaceGroup.symbol` (nil for a place without a category: the plain pin).
+    /// `symbol` is `Category.symbol` (nil for a place without a category: the plain pin).
     @MainActor
     static func image(symbol: String?, visited: Bool, selected: Bool, scheme: ColorScheme, tint: Color) -> UIImage {
         let renderer = ImageRenderer(content: view(symbol: symbol, visited: visited, selected: selected, tint: tint).environment(\.colorScheme, scheme))

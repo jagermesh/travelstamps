@@ -1,4 +1,4 @@
-"""The details store: Roampass/Resources/details.sqlite is the single source of truth for place details (no details.json).
+"""The details store: Scripts/data/details.sqlite is the single source of truth for place details (no details.json).
 
 Schema (contract with the Swift side):
   CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID;      rows: schema="1", count, built (ISO date)
@@ -8,9 +8,13 @@ Deterministic: save() leaves the file untouched when the records are unchanged, 
 Python 3 standard library only."""
 import datetime, json, os, sqlite3
 
+import details_blocklist
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PATH = os.path.join(ROOT, "Roampass", "Resources", "details.sqlite")
+PATH = os.path.join(ROOT, "Scripts", "data", "details.sqlite")
 PAGE_SIZE = 8192
+OWNER = os.path.join(ROOT, "Scripts", "owner_landmarks.json")
+FETCHED = ("Wikipedia", "Wikidata", "Roampass")   # source names an override replaces; other credits (boundaries, NPS) stay
 
 
 def _dump(rec):
@@ -29,9 +33,25 @@ def load(path=None):
         db.close()
 
 
+def with_owner_text(records):
+    """A copy of `records` where an owner landmark with `details` has that record (our own text) instead of the fetched one.
+    Only ids already present; applied by save(), so no builder can bring the fetched fields back."""
+    out = dict(records)
+    with open(OWNER, encoding="utf-8") as f:
+        entries = json.load(f)["places"]
+    for e in entries:
+        pid = "wd:" + e["qid"]
+        if "details" in e and pid in out:
+            kept = [s for s in out[pid].get("sources", []) if s["name"] not in FETCHED]
+            out[pid] = dict(e["details"], sources=e["details"]["sources"] + kept)
+    return out
+
+
 def save(records, path=None, built=None):
     """Writes the store; returns (path, changed). Unchanged records keep the existing file byte for byte."""
     path = path or PATH
+    records = with_owner_text(records)
+    details_blocklist.corrections(records)
     old = load(path)
     if old and {i: _dump(r) for i, r in old.items()} == {i: _dump(r) for i, r in records.items()}:
         return path, False

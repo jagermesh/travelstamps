@@ -1,0 +1,313 @@
+{
+  "packet": "V004",
+  "places": [
+    {
+      "id": "wd:Q2509245",
+      "name": "Giza Zoo",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "facts": {
+        "areaSquareKm": 0.32,
+        "inceptionYear": 1891
+      },
+      "paths": [
+        "/rps_country_interest/EG/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/EG/zoosAndGardens": "В 2023 году зоопарк Гизы закрыли на реконструкцию вместе с соседним ботаническим садом Орман. Фактическое возобновление посещений в проверенных материалах не подтверждено.",
+        "/rps_interest/zoosAndGardens": "В 2023 году зоопарк Гизы закрыли на реконструкцию вместе с соседним ботаническим садом Орман. Фактическое возобновление посещений в проверенных материалах не подтверждено."
+      },
+      "coordinates": [
+        30.0245,
+        31.2139
+      ],
+      "region": "Giza Governorate"
+    },
+    {
+      "id": "wd:Q6079183",
+      "name": "Playa de los Bikinis",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "groups": [
+        "beaches",
+        "landmarks"
+      ],
+      "facts": {},
+      "paths": [
+        "/rps_country_interest/ES/beaches",
+        "/rps_interest/beaches"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/ES/beaches": "Лос-Бикинис — пляж Сантандера в Кантабрии, также известный как Playa del Bikini.",
+        "/rps_interest/beaches": "Лос-Бикинис — пляж Сантандера в Кантабрии, также известный как Playa del Bikini."
+      },
+      "coordinates": [
+        43.4677,
+        -3.7699
+      ]
+    },
+    {
+      "id": "wd:Q5175791",
+      "name": "Cottonwood Butte",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "skiResorts"
+      ],
+      "facts": {},
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {
+        "/rps": "Cottonwood Butte расположен западнее города Коттонвуд в Айдахо. Высота вершины около 1 747 м. Это отдельная местная зона, не курорт Колорадо.",
+        "/rps_country/US": "Cottonwood Butte расположен западнее города Коттонвуд в Айдахо. Высота вершины около 1 747 м. Это отдельная местная зона, не курорт Колорадо.",
+        "/rps_country_interest/US/skiResorts": "Cottonwood Butte расположен западнее города Коттонвуд в Айдахо. Высота вершины около 1 747 м. Это отдельная местная зона, не курорт Колорадо.",
+        "/rps_interest/skiResorts": "Cottonwood Butte расположен западнее города Коттонвуд в Айдахо. Высота вершины около 1 747 м. Это отдельная местная зона, не курорт Колорадо."
+      },
+      "coordinates": [
+        46.0755,
+        -116.453
+      ],
+      "region": "Idaho"
+    },
+    {
+      "id": "wd:Q5702508",
+      "name": "Northern Arboretum",
+      "countries": [
+        {
+          "code": "SE",
+          "name": "Sweden"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "garden",
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "facts": {
+        "inceptionYear": 1975
+      },
+      "paths": [
+        "/rps_country_interest/SE/zoosAndGardens",
+        "/rps_interest/zoosAndGardens"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/SE/zoosAndGardens": "В Баггбёле у реки Уме выращивают деревья и кустарники, приспособленные к климату северной Скандинавии. Дендрарий находится примерно в восьми километрах от центра Умео.",
+        "/rps_interest/zoosAndGardens": "В Баггбёле у реки Уме выращивают деревья и кустарники, приспособленные к климату северной Скандинавии. Дендрарий находится примерно в восьми километрах от центра Умео."
+      },
+      "coordinates": [
+        63.84,
+        20.1161
+      ],
+      "region": "Västerbotten County"
+    },
+    {
+      "id": "wd:Q29886508",
+      "name": "Coreca Caves",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "facts": {},
+      "paths": [
+        "/rps_country_interest/IT/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/IT/caves": "Корека — пара карстовых полостей на тирренском побережье Калабрии. В комплекс входят Grotta du ’Scuru и Gruttuni.",
+        "/rps_interest/caves": "Корека — пара карстовых полостей на тирренском побережье Калабрии. В комплекс входят Grotta du ’Scuru и Gruttuni."
+      },
+      "coordinates": [
+        39.0936,
+        16.0842
+      ],
+      "region": "Calabria"
+    },
+    {
+      "id": "wd:Q492760",
+      "name": "Movile Cave",
+      "countries": [
+        {
+          "code": "RO",
+          "name": "Romania"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "facts": {},
+      "paths": [
+        "/rps_country_interest/RO/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/RO/caves": "В пещере Мовиле особая хемосинтетическая экосистема. Вход строго контролируется, исследования разрешены ограниченному числу специалистов.",
+        "/rps_interest/caves": "В пещере Мовиле особая хемосинтетическая экосистема. Вход строго контролируется, исследования разрешены ограниченному числу специалистов."
+      },
+      "coordinates": [
+        43.8267,
+        28.5572
+      ],
+      "region": "Constanța County"
+    },
+    {
+      "id": "wd:Q1322486",
+      "name": "Sibudu Cave",
+      "countries": [
+        {
+          "code": "ZA",
+          "name": "South Africa"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "facts": {},
+      "paths": [
+        "/rps_country_interest/ZA/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/ZA/caves": "Сибуду — скальный навес в Квазулу-Натале с многослойной стоянкой среднего каменного века. Доказательства древнего обитания относятся к раскопкам, наличие туристической экспозиции не подтверждено.",
+        "/rps_interest/caves": "Сибуду — скальный навес в Квазулу-Натале с многослойной стоянкой среднего каменного века. Доказательства древнего обитания относятся к раскопкам, наличие туристической экспозиции не подтверждено."
+      },
+      "coordinates": [
+        -29.5226,
+        31.0859
+      ],
+      "region": "KwaZulu-Natal"
+    },
+    {
+      "id": "wd:Q3490271",
+      "name": "Jaskinia Wielka Śnieżna",
+      "countries": [
+        {
+          "code": "PL",
+          "name": "Poland"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "facts": {},
+      "paths": [
+        "/rps_country_interest/PL/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/PL/caves": "Польское описание допускает спелеологов в систему Велька-Снежна, за исключением отдельной полости Вильча. Обычный прогулочный маршрут этим не подтверждён.",
+        "/rps_interest/caves": "Польское описание допускает спелеологов в систему Велька-Снежна, за исключением отдельной полости Вильча. Обычный прогулочный маршрут этим не подтверждён."
+      },
+      "coordinates": [
+        49.24,
+        19.9231
+      ]
+    },
+    {
+      "id": "wd:Q5054950",
+      "name": "Cave of Euripides",
+      "countries": [
+        {
+          "code": "GR",
+          "name": "Greece"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "facts": {},
+      "paths": [
+        "/rps_country_interest/GR/caves",
+        "/rps_interest/caves"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/GR/caves": "Пещера Еврипида на Саламине обращена к Сароническому заливу. Описаны десять небольших камер. Античное упоминание не устанавливает условия входа сегодня.",
+        "/rps_interest/caves": "Пещера Еврипида на Саламине обращена к Сароническому заливу. Описаны десять небольших камер. Античное упоминание не устанавливает условия входа сегодня."
+      },
+      "coordinates": [
+        37.8822,
+        23.4522
+      ],
+      "region": "Decentralized Administration of Attica"
+    },
+    {
+      "id": "wd:Q578862",
+      "name": "Pico Cristóbal Colón",
+      "countries": [
+        {
+          "code": "CO",
+          "name": "Colombia"
+        }
+      ],
+      "kind": "landmark",
+      "subtype": "mountain",
+      "groups": [
+        "landmarks",
+        "mountains"
+      ],
+      "facts": {
+        "elevationMeters": 5775.0
+      },
+      "paths": [
+        "/rps_country_interest/CO/mountains",
+        "/rps_interest/mountains"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/CO/mountains": "Пик Кристобаль-Колон расположен в Сьерра-Невада-де-Санта-Марта. Его точное превосходство над соседним пиком Симон-Боливар остаётся спорным.",
+        "/rps_interest/mountains": "Пик Кристобаль-Колон расположен в Сьерра-Невада-де-Санта-Марта. Его точное превосходство над соседним пиком Симон-Боливар остаётся спорным."
+      },
+      "coordinates": [
+        10.8383,
+        -73.6867
+      ],
+      "region": "Magdalena Department"
+    }
+  ]
+}

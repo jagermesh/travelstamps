@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Roampass/Resources/geo.json: boundary polygons for the "Check in here" feature (the app tests the device
+"""Build Scripts/data/geo.json: boundary polygons for the "Check in here" feature (the app tests the device
 position against them on the device; nothing here is used at run time over the network).
 
 Sources (only these; redistributable licences recorded in README-catalog.md):
@@ -10,7 +10,7 @@ Sources (only these; redistributable licences recorded in README-catalog.md):
 No OpenStreetMap, no Protected Planet / WDPA, nothing else.
 
 Usage:  python3 Scripts/build_geo.py --probe        read-only: coverage per source/kind, sample, size estimate
-        python3 Scripts/build_geo.py                writes Roampass/Resources/geo.json (about 6 MB budget)
+        python3 Scripts/build_geo.py                writes Scripts/data/geo.json (about 6 MB budget)
 Raw downloads are cached in Scripts/.cache-geo/ (gitignored like .cache); rerun is offline once cached.
 """
 import argparse
@@ -30,7 +30,7 @@ import catalog_io
 
 ROOT = bc.ROOT
 CACHE = Path(__file__).resolve().parent / ".cache-geo"
-OUT = ROOT / "Roampass" / "Resources" / "geo.json"
+OUT = ROOT / "Scripts" / "data" / "geo.json"
 UA = "Roampass-catalog-builder/1.0"
 TOLERANCE_M = 75.0          # Douglas-Peucker tolerance
 MIN_RING_KM2 = 0.02         # drop rings / holes smaller than this (slivers) unless it is the only ring

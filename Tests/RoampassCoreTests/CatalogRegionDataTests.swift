@@ -100,7 +100,7 @@ struct CatalogRegionDataTests {
         // groups; owner decision 2026-12-23). Cities and capitals are not part of it (they have no base group), so no filter is needed.
         // The ratings live in the bundled database, not in catalog.json.
         let c = try BundledRpsCatalog.load()
-        let ranked = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 1_500, excluding: [])
+        let ranked = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 1_500, excluding: [], enabled: Enabled.of())
         #expect(ranked.count == 1_500)
         #expect(ranked.allSatisfy { $0.isFeatured }, "the suggestions list holds featured places only")
         let top = ranked.prefix(400)
@@ -132,7 +132,7 @@ struct CatalogRebuildSpotTests {
         #expect(p.name == row.1 && p.countryCodes == [row.2])
         #expect(p.kind == .landmark && p.subtype == "landmark", "\(row.1): \(p.subtype)")
         #expect(!p.interests.contains(.castles), "\(row.1) carries the castles tag")
-        #expect(p.isFeatured && p.group == .landmarks)
+        #expect(p.isFeatured && p.kindCategory == .landmarks)
     }
 
     @Test func zurichIsAFeaturedSwissCity() throws {

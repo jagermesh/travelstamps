@@ -10,7 +10,7 @@ import details_store
 import catalog_io
 import film_set
 
-CATALOG = os.path.join(details_store.ROOT, "Roampass", "Resources", "catalog.json")
+CATALOG = os.path.join(details_store.ROOT, "Scripts", "data", "catalog.json")
 
 
 def main():

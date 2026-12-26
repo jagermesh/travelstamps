@@ -4,8 +4,8 @@ import Foundation
 
 // Assumed Core API:
 //   AwardSeries gains `case supporter` (LAST in allCases, raw value "supporter").
-//   Awards.compute(visits:catalog:homeCountry:interests:hiddenBase:tips: [TipRecord] = []) and
-//   Awards.compute(dated:interests:hiddenBase:tips: [TipRecord] = [])
+//   Awards.compute(visits:catalog:homeCountry:tips: [TipRecord] = []) and
+//   Awards.compute(dated:tips: [TipRecord] = [])
 //   With at least one distinct tip the result gets one extra AwardSeriesResult, appended after the interest series:
 //     series .supporter, earned [Award(id: "supporter.trailCompanion", series: .supporter, earnedAt: earliest tip date,
 //     progress 1/1)], next nil, interest nil. With no tips there is NO such series and no locked badge.
@@ -21,9 +21,9 @@ struct SupporterAwardTests {
 
     private func catalog() throws -> Catalog { try InterestFixture.catalog((1...4).map { InterestFixture.place("p\($0)") }) }
 
-    private func compute(_ visits: [Visit] = [], tips: [TipRecord], home: String = "US", interests: Set<Interest> = [],
-                         hidden: Set<PlaceGroup> = []) throws -> [AwardSeriesResult] {
-        Awards.compute(visits: visits, catalog: try catalog(), homeCountry: home, interests: interests, hiddenBase: hidden, tips: tips)
+    private func compute(_ visits: [Visit] = [], tips: [TipRecord], home: String = "US", interests: Set<Category> = [],
+                         hidden: Set<Category> = []) throws -> [AwardSeriesResult] {
+        Awards.compute(visits: visits, catalog: try catalog(), homeCountry: home, tips: tips)
     }
 
     private func supporter(_ r: [AwardSeriesResult]) -> AwardSeriesResult? { r.first { $0.series == .supporter } }
@@ -77,10 +77,10 @@ struct SupporterAwardTests {
     @Test func independentOfScopeHomeCountryAndEnabledGroups() throws {
         let v = [A.visit("p1", day: 2), A.visit("p2", day: 3)]
         let tips = [tip("a", day: 5)]
-        let reference = A.snapshot(try compute(v, tips: tips, interests: Set(Interest.allCases)))
+        let reference = A.snapshot(try compute(v, tips: tips, interests: Set(CategorySets.stored)))
         for home in ["US", "FR", "ZZ", ""] {
-            for interests in [Set<Interest>(), [.castles], Set(Interest.allCases)] {
-                for hidden in [Set<PlaceGroup>(), Set(PlaceGroup.baseGroups)] {
+            for interests in [Set<Category>(), [.castles], Set(CategorySets.stored)] {
+                for hidden in [Set<Category>(), Set(Category.kindDerived)] {
                     #expect(A.snapshot(try compute(v, tips: tips, home: home, interests: interests, hidden: hidden)) == reference,
                             "\(home) \(interests) \(hidden)")
                     #expect(supporter(try compute(v, tips: tips, home: home, interests: interests, hidden: hidden))?.earned.map(\.id) == [Self.id])

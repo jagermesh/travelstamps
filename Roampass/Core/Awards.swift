@@ -22,9 +22,9 @@ enum AwardSeries: String, CaseIterable, Sendable {
     case checkIns
     case countries, continents
     case firsts
-    /// One visit in every one of the 21 place groups (5 base groups and the 16 award interests).
+    /// One visit in every one of the 23 categories (the 5 kind-derived ones and the 18 award categories).
     case curiosity
-    /// One series per `Interest` (see `AwardSeriesResult.interest`).
+    /// One series per award category (see `AwardSeriesResult.interest`).
     case interest
     /// The per-item collection medals (see `AwardCollection`); never returned by `Awards.compute`, never archived.
     case collection
@@ -38,7 +38,7 @@ struct AwardSeriesResult: Hashable, Sendable {
     let earned: [Award]
     let next: Award?
     /// The interest of an `.interest` series; nil for the others.
-    var interest: Interest? = nil
+    var interest: Category? = nil
 
     /// Earned medals that stay in the main Awards area: the highest tier of a tiered series, everything of the others.
     var current: [Award] { split.current }
@@ -145,7 +145,6 @@ enum Awards {
 
     /// Medals earned by `visits`, worldwide (scope and featured flags do not matter). Series order is `AwardSeries.allCases`.
     static func compute(visits: [Visit], catalog: Catalog, homeCountry: String,
-                        interests _: Set<Interest> = [], hiddenBase _: Set<PlaceGroup> = [],
                         tips: [TipRecord] = [], remembered: [RememberedCompletion] = []) -> [AwardSeriesResult] {
         compute(dated: datedVisits(visits, catalog: catalog, homeCountry: homeCountry), catalog: catalog,
                 homeCountry: homeCountry, tips: tips, remembered: remembered)
@@ -166,12 +165,10 @@ enum Awards {
         return out.sorted { $0.id < $1.id }
     }
 
-    /// Independent of the enabled groups: `interests` and `hiddenBase` are accepted for source compatibility and ignored.
-    /// Every series except `.supporter` is always present: places, check-ins, countries, continents, firsts, curiosity,
-    /// then one series per interest in `Interest` order. The completion totals (countries, places per interest) come from
-    /// `catalog`: non-retired places only, any featured flag; countries are the distinct `primaryCountry(home:)` codes.
+    /// Independent of the enabled categories. Every series except `.supporter` is always present: places, check-ins, countries,
+    /// continents, firsts, curiosity, then one series per award category in `Category` order. The completion totals (countries, places
+    /// per category) come from `catalog`: non-retired places only, any featured flag; countries are the distinct `primaryCountry(home:)` codes.
     static func compute(dated: [DatedVisit], catalog: Catalog, homeCountry: String,
-                        interests _: Set<Interest> = [], hiddenBase _: Set<PlaceGroup> = [],
                         tips: [TipRecord] = [], remembered: [RememberedCompletion] = []) -> [AwardSeriesResult] {
         // Single pass over the date-sorted places.
         var placeDates: [Date] = []
@@ -179,10 +176,10 @@ enum Awards {
         var countryFirst: [String: Date] = [:]
         var countryDates: [Date] = []
         var continentFirst: [Continent: Date] = [:]
-        var groupFirst: [PlaceGroup: Date] = [:]
+        var groupFirst: [Category: Date] = [:]
         var unescoFirst: Date?
-        var curiosityFirst: [PlaceGroup: Date] = [:]
-        var interestDates: [Interest: [Date]] = [:]
+        var curiosityFirst: [Category: Date] = [:]
+        var interestDates: [Category: [Date]] = [:]
         for v in dated {
             for i in v.place.interests { interestDates[i, default: []].append(v.date) }
             placeDates.append(v.date)
@@ -191,16 +188,10 @@ enum Awards {
                 if countryFirst[code] == nil { countryFirst[code] = v.date; countryDates.append(v.date) }
                 if let c = Continent.of(countryCode: code), continentFirst[c] == nil { continentFirst[c] = v.date }
             }
-            // A city or capital has no base group: it covers neither firsts nor the Curiosity base group.
-            if v.place.hasBaseGroup {
-                let g = v.place.group
-                if groupFirst[g] == nil { groupFirst[g] = v.date }
-                if curiosityFirst[g] == nil { curiosityFirst[g] = v.date }
-            }
+            // A city, capital or airport has no kind-derived category: it covers neither firsts nor that Curiosity category.
+            if let g = v.place.kindCategory, groupFirst[g] == nil { groupFirst[g] = v.date }
             if unescoFirst == nil, v.place.interests.contains(.unesco) { unescoFirst = v.date }
-            for i in v.place.interests {
-                if let ig = PlaceGroup(rawValue: i.rawValue), curiosityFirst[ig] == nil { curiosityFirst[ig] = v.date }
-            }
+            for c in v.place.categories where curiosityFirst[c] == nil { curiosityFirst[c] = v.date }
         }
         checkInDates.sort()
 
@@ -217,10 +208,10 @@ enum Awards {
             remember(completionSeries(.countries, thresholds: countryThresholds, dates: countryDates, total: countryTotal,
                                       idPrefix: "countries", allID: "countries.all"), "countries.all", total: countryTotal, memory),
             remember(continents(continentFirst), "continents.all", total: medalContinents.count, memory),
-            firsts(groupFirst, unescoFirst: unescoFirst, hiddenBase: []),
-            remember(curiosity(curiosityFirst), "curiosity.all", total: PlaceGroup.curiosityGroups.count, memory),
+            firsts(groupFirst, unescoFirst: unescoFirst),
+            remember(curiosity(curiosityFirst), "curiosity.all", total: Category.awarded.count, memory),
         ]
-        for i in Interest.awardInterests {
+        for i in Category.awardInterestCategories {
             var r = completionSeries(.interest, thresholds: interestThresholds, dates: interestDates[i] ?? [],
                                      total: interestTotals[i] ?? 0, idPrefix: "interest.\(i.rawValue)",
                                      allID: "interest.\(i.rawValue).all")
@@ -282,11 +273,11 @@ enum Awards {
         return AwardSeriesResult(series: series, earned: earned, next: next)
     }
 
-    /// One visit in each of the 21 groups: "curiosity.all" dated by the last group to be covered, else the locked
+    /// One visit in each of the 23 awarded categories: "curiosity.all" dated by the last one to be covered, else the locked
     /// "curiosity.next".
-    private static func curiosity(_ first: [PlaceGroup: Date]) -> AwardSeriesResult {
-        let total = PlaceGroup.curiosityGroups.count
-        let covered = PlaceGroup.curiosityGroups.compactMap { first[$0] }
+    private static func curiosity(_ first: [Category: Date]) -> AwardSeriesResult {
+        let total = Category.awarded.count
+        let covered = Category.awarded.compactMap { first[$0] }
         if covered.count == total, let last = covered.max() {
             return AwardSeriesResult(series: .curiosity, earned: [
                 Award(id: "curiosity.all", series: .curiosity, earnedAt: last, progress: .init(current: total, target: total), isCompletion: true)],
@@ -332,17 +323,17 @@ enum Awards {
         return AwardSeriesResult(series: .continents, earned: earned, next: next)
     }
 
-    /// The medal ids in display order: the five base groups with "worldHeritage" (kept id) between natureReserves and
-    /// historicSites. That one is earned by a visit to a place carrying the `unesco` tag, not by a group.
-    private static let firstsOrder = ["nationalParks", "stateAndRegionalParks", "natureReserves", "worldHeritage", "historicSites", "landmarks"]
+    /// The medal for a first visit, by category, in `Category.firstsOrder`. The id of `unesco` is "worldHeritage" (kept id): it is earned
+    /// by a visit to a place carrying the `unesco` tag, not by a kind-derived category.
+    private static func firstsID(_ c: Category) -> String { c == .unesco ? "worldHeritage" : c.rawValue }
 
-    private static func firsts(_ first: [PlaceGroup: Date], unescoFirst: Date?, hiddenBase: Set<PlaceGroup>) -> AwardSeriesResult {
+    private static func firsts(_ first: [Category: Date], unescoFirst: Date?) -> AwardSeriesResult {
         var dates: [String: Date] = [:]
-        for (g, d) in first where !hiddenBase.contains(g) { dates[g.rawValue] = d }
+        for (g, d) in first { dates[g.rawValue] = d }
         if let unescoFirst { dates["worldHeritage"] = unescoFirst }
         let earned = dates.map { Award(id: "firsts.\($0.key)", series: .firsts, earnedAt: $0.value, progress: .init(current: 1, target: 1)) }
             .sorted(by: ordered)
-        let missing = firstsOrder.first { dates[$0] == nil && !(PlaceGroup(rawValue: $0).map(hiddenBase.contains) ?? false) }
+        let missing = Category.firstsOrder.map(firstsID).first { dates[$0] == nil }
         let next = missing.map { Award(id: "firsts.\($0)", series: .firsts, earnedAt: nil, progress: .init(current: 0, target: 1)) }
         return AwardSeriesResult(series: .firsts, earned: earned, next: next)
     }

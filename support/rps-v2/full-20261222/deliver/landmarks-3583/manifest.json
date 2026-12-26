@@ -1,0 +1,39 @@
+{
+  "baseline_sha256": "3a08acf89af5118bad7996bd80262c02cf39a96cdc999754a65c445aeb2d697b",
+  "total_landmarks": 5691,
+  "main": {
+    "total": 3583,
+    "remove": 1247,
+    "keep": 1905,
+    "hold": 431,
+    "landmark_keys_removed": 2527,
+    "existing_rows_removed": 1550,
+    "default_global_category_filter_loss": 1220,
+    "global_landmark_progress_unvisited_loss": 425,
+    "threshold_loss": 0
+  },
+  "conditional": {
+    "total": 78,
+    "remove": 70,
+    "hold": 8,
+    "landmark_keys_removed": 140,
+    "existing_rows_removed": 109,
+    "default_global_category_filter_loss": 69,
+    "global_landmark_progress_unvisited_loss": 8,
+    "threshold_loss": 0
+  },
+  "ski429": {
+    "total": 429,
+    "remove": 313,
+    "hold": 114,
+    "keep": 2,
+    "landmark_keys_removed": 626,
+    "existing_rows_removed": 68,
+    "default_global_category_filter_loss": 313,
+    "global_landmark_progress_unvisited_loss": 25,
+    "threshold_loss": 0
+  },
+  "wiki_main": 3543,
+  "second_main": 1387,
+  "manual": 32
+}

@@ -3,16 +3,16 @@ import Foundation
 @testable import RoampassCore
 
 // Owner decision (variant C of docs/unesco-layout-probe.md): UNESCO World Heritage is a COLLECTION on top of the place type.
-// - `Interest.unesco` (raw "unesco", catalog `interests` tag) sits after waterfalls and BEFORE regionalCities (still last).
-// - `PlaceGroup.worldHeritage` is REMOVED: base groups are 5 (nationalParks, stateAndRegionalParks, natureReserves, historicSites,
-//   landmarks); `PlaceGroup.unesco` is the interest group.
-// - Counts: Interest.allCases 19, awardInterests 18, PlaceGroup.allCases 24, curiosityGroups 23 (5 base + 18).
+// - `Category.unesco` (raw "unesco", catalog `interests` tag) sits after waterfalls and BEFORE regionalCities (still last).
+// - `Category.worldHeritage` is REMOVED: base groups are 5 (nationalParks, stateAndRegionalParks, natureReserves, historicSites,
+//   landmarks); `Category.unesco` is the interest group.
+// - Counts: CategorySets.stored 19, awardInterests 18, Category.allCases 24, curiosityGroups 23 (5 base + 18).
 // - Subtype table: "world_heritage" (leftover) falls into Landmarks; "historic_town" is a Historic site; "cultural_landscape" and
 //   "industrial_heritage" are Landmarks.
 // - A unesco-tagged place has its normal base group by subtype AND the unesco group when the interest is enabled.
 // - Awards: full interest series (interest.unesco.N / .all); the medal id "firsts.worldHeritage" is kept and is earned by a visit to
 //   a place CARRYING the unesco tag (not by a group name); Curiosity's former World Heritage group is the unesco group.
-// Assumed API: `Interest.unesco`, `PlaceGroup.unesco`; nothing else new.
+// Assumed API: `Category.unesco`, `Category.unesco`; nothing else new.
 struct UnescoCollectionTests {
     typealias I = InterestFixture
     typealias A = AwardFixture
@@ -21,35 +21,35 @@ struct UnescoCollectionTests {
     // MARK: Order and counts
 
     @Test func unescoSitsAfterLakesAndBeforeRegionalCities() {
-        #expect(Interest.unesco.rawValue == "unesco" && PlaceGroup.unesco.rawValue == "unesco" && PlaceGroup.unesco.interest == .unesco)
-        let all = Interest.allCases
+        #expect(Category.unesco.rawValue == "unesco" && Category.unesco.rawValue == "unesco" && !Category.unesco.isKindDerived)
+        let all = CategorySets.stored
         #expect(all.count == 19 && all[all.count - 5] == .lakes && all[all.count - 4] == .waterfalls && all[all.count - 3] == .unesco && all[all.count - 2] == .filmLocations && all.last == .regionalCities)
-        let groups = PlaceGroup.allCases
+        let groups = Category.allCases
         #expect(groups.count == 24 && groups[groups.count - 5] == .lakes && groups[groups.count - 4] == .waterfalls && groups[groups.count - 3] == .unesco && groups[groups.count - 2] == .filmLocations && groups.last == .regionalCities)
-        #expect(Interest.awardInterests.count == 18 && Interest.awardInterests.suffix(2) == [.unesco, .filmLocations])
-        #expect(PlaceGroup.curiosityGroups.count == 23 && PlaceGroup.curiosityGroups.suffix(2) == [.unesco, .filmLocations])
+        #expect(CategorySets.award18.count == 18 && CategorySets.award18.suffix(2) == [.unesco, .filmLocations])
+        #expect(Category.awarded.count == 23 && Category.awarded.suffix(2) == [.unesco, .filmLocations])
     }
 
     @Test func worldHeritageIsNoBaseGroupAnyMore() {
-        #expect(PlaceGroup(rawValue: "worldHeritage") == nil)
-        #expect(PlaceGroup.baseGroups == [.nationalParks, .stateAndRegionalParks, .natureReserves, .historicSites, .landmarks])
-        #expect(!PlaceGroup.baseGroups.contains(.unesco) && PlaceGroup.curiosityGroups.prefix(5).elementsEqual(PlaceGroup.baseGroups))
-        #expect(PlaceGroup.groups(enabling: [.unesco]) == PlaceGroup.baseGroups + [.unesco])
-        #expect(PlaceGroup.groups(enabling: [.unesco, .regionalCities]) == PlaceGroup.baseGroups + [.unesco, .regionalCities])
-        #expect(PlaceGroup.groups(enabling: [.unesco], hiddenBase: Set(PlaceGroup.baseGroups)) == [.unesco])
+        #expect(Category(rawValue: "worldHeritage") == nil)
+        #expect(Category.kindDerived == [.nationalParks, .stateAndRegionalParks, .natureReserves, .historicSites, .landmarks])
+        #expect(!Category.kindDerived.contains(.unesco) && Category.awarded.prefix(5).elementsEqual(Category.kindDerived))
+        #expect(Category.ordered(Enabled.of([.unesco])) == Category.kindDerived + [.unesco])
+        #expect(Category.ordered(Enabled.of([.unesco, .regionalCities])) == Category.kindDerived + [.unesco, .regionalCities])
+        #expect(Category.ordered(Enabled.of([.unesco], hidden: Set(Category.kindDerived))) == [.unesco])
     }
 
     // MARK: Subtype table
 
-    @Test(arguments: [("historic_town", PlaceGroup.historicSites), ("archaeological_site", .historicSites), ("castle", .historicSites),
+    @Test(arguments: [("historic_town", Category.historicSites), ("archaeological_site", .historicSites), ("castle", .historicSites),
                       ("temple", .historicSites), ("mosque", .historicSites), ("cathedral", .historicSites), ("basilica", .historicSites),
                       ("gate", .historicSites), ("world_heritage", .landmarks), ("cultural_landscape", .landmarks),
                       ("industrial_heritage", .landmarks), ("monument", .landmarks), ("Historic_town", .landmarks)])
-    func theSubtypeTableAfterTheUnescoCollection(_ row: (String, PlaceGroup)) throws {
+    func theSubtypeTableAfterTheUnescoCollection(_ row: (String, Category)) throws {
         let c = try I.catalog([I.place("p", ["FR"], "landmark", row.0, feat: true)])
-        #expect(try #require(c.place(id: "p")).group == row.1, "\(row.0)")
+        #expect(try #require(c.place(id: "p")).kindCategory == row.1, "\(row.0)")
         let tagged = try I.catalog([I.place("p", ["FR"], "landmark", row.0, feat: true, interests: ["unesco"])])
-        #expect(try #require(tagged.place(id: "p")).group == row.1, "the tag does not change the base group: \(row.0)")
+        #expect(try #require(tagged.place(id: "p")).kindCategory == row.1, "the tag does not change the base group: \(row.0)")
     }
 
     // MARK: Membership
@@ -69,50 +69,54 @@ struct UnescoCollectionTests {
     @Test func aUnescoPlaceHasItsBaseGroupAndTheUnescoGroupWhenEnabled() throws {
         let c = try catalog()
         let town = try #require(c.place(id: "town")), park = try #require(c.place(id: "park"))
-        #expect(town.groups(enabled: [], hiddenBase: []) == [.historicSites], "unesco OFF: only through its base group (featured)")
-        #expect(town.groups(enabled: [.unesco], hiddenBase: []) == [.historicSites, .unesco])
-        #expect(town.groups(enabled: [.unesco], hiddenBase: [.historicSites]) == [.unesco])
-        #expect(park.groups(enabled: [.unesco], hiddenBase: []) == [.nationalParks, .unesco])
+        #expect(town.categories(in: Enabled.of([], hidden: [])) == [.historicSites], "unesco OFF: only through its base group (featured)")
+        #expect(town.categories(in: Enabled.of([.unesco], hidden: [])) == [.historicSites, .unesco])
+        #expect(town.categories(in: Enabled.of([.unesco], hidden: [.historicSites])) == [.unesco])
+        #expect(park.categories(in: Enabled.of([.unesco], hidden: [])) == [.nationalParks, .unesco])
         let castle = try #require(c.place(id: "castle"))
-        #expect(castle.groups(enabled: [.unesco, .castles, .museums], hiddenBase: []) == [.historicSites, .castles, .museums, .unesco])
+        #expect(castle.categories(in: Enabled.of([.unesco, .castles, .museums], hidden: [])) == [.historicSites, .castles, .museums, .unesco])
         #expect(castle.interests == [.castles, .museums, .unesco], "canonical order")
     }
 
     @Test func aNonFeaturedUnescoPlaceIsShownOnlyThroughTheInterest() throws {
         let c = try catalog()
         let hid = try #require(c.place(id: "hid"))
-        #expect(!hid.isShown(enabled: [], hiddenBase: []) && hid.groups(enabled: [], hiddenBase: []).isEmpty)
-        #expect(hid.isShown(enabled: [.unesco], hiddenBase: Set(PlaceGroup.baseGroups)) && hid.groups(enabled: [.unesco], hiddenBase: []) == [.unesco])
-        func list(_ g: PlaceGroup, _ enabled: Set<Interest>) -> [String] {
-            I.ids(c.places(in: .global, homeCountry: "US", group: g, query: "", featuredOnly: true, interests: enabled))
+        let base = try #require(hid.kindCategory)
+        #expect(hid.categories(in: Enabled.of([], hidden: [])) == [base], "not featured: still in its kind category")
+        #expect(!hid.isShown(in: []))
+        #expect(hid.isShown(in: Enabled.of([.unesco], hidden: Set(Category.kindDerived))) && hid.categories(in: Enabled.of([.unesco], hidden: [])) == [base, .unesco])
+        func list(_ g: Category, _ enabled: Set<Category>) -> [String] {
+            I.ids(c.places(in: .global, homeCountry: "US", group: g, query: "", featuredOnly: true, enabled: Enabled.of(enabled)))
         }
         #expect(!list(.landmarks, []).contains("hid") && !list(.landmarks, [.unesco]).contains("hid"), "base group is landmarks and it is not featured")
-        #expect(Set(list(.unesco, [.unesco])) == ["town", "park", "hid", "castle", "city"])
+        #expect(Set(list(.unesco, [.unesco])) == ["town", "park", "castle", "city"], "featured-only: hid is not featured")
+        let every = c.places(in: .global, homeCountry: "US", group: .unesco, query: "", featuredOnly: false, enabled: Enabled.of([.unesco]))
+        #expect(Set(I.ids(every)) == ["town", "park", "hid", "castle", "city"])
         #expect(list(.unesco, []).isEmpty)
     }
 
     @Test func aUnescoCityKeepsTheNoBaseGroupRule() throws {
         let c = try catalog()
         let city = try #require(c.place(id: "city"))
-        #expect(!city.hasBaseGroup && city.groups(enabled: [], hiddenBase: []).isEmpty && !city.isShown(enabled: [], hiddenBase: []))
-        #expect(city.groups(enabled: [.unesco], hiddenBase: []) == [.unesco] && city.groups(enabled: [.cities], hiddenBase: []) == [.cities])
+        #expect(!city.hasKindCategory && city.categories(in: Enabled.of([], hidden: [])).isEmpty && !city.isShown(in: Enabled.of([], hidden: [])))
+        #expect(city.categories(in: Enabled.of([.unesco], hidden: [])) == [.unesco] && city.categories(in: Enabled.of([.cities], hidden: [])) == [.cities])
     }
 
     @Test func aLeftoverWorldHeritageSubtypeIsAnOrdinaryLandmark() throws {
         let c = try catalog()
         let left = try #require(c.place(id: "left"))
-        #expect(left.groups(enabled: [], hiddenBase: []) == [.landmarks])
-        #expect(left.groups(enabled: [.unesco], hiddenBase: []) == [.landmarks], "no tag, no unesco membership")
-        #expect(!(c.places(in: .global, homeCountry: "US", group: .unesco, query: "", featuredOnly: true, interests: [.unesco]).map(\.id)).contains("left"))
+        #expect(left.categories(in: Enabled.of([], hidden: [])) == [.landmarks])
+        #expect(left.categories(in: Enabled.of([.unesco], hidden: [])) == [.landmarks], "no tag, no unesco membership")
+        #expect(!(c.places(in: .global, homeCountry: "US", group: .unesco, query: "", featuredOnly: true, enabled: Enabled.of([.unesco])).map(\.id)).contains("left"))
     }
 
     @Test func suggestionsAndSearchFollowTheUsualRules() throws {
         let c = try catalog()
-        let off = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: []))
+        let off = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: [], enabled: Enabled.of()))
         #expect(!off.contains("hid") && off.contains("town") && off.contains("park"))
-        let on = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: [], interests: [.unesco]))
-        #expect(on.contains("hid"), "a non-featured unesco place needs the interest")
-        #expect(I.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "hid")) == ["hid"])
+        let on = I.ids(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 20, excluding: [], enabled: Enabled.of([.unesco])))
+        #expect(!on.contains("hid") && on.contains("town"), "suggestions need the featured flag: the interest does not lift it")
+        #expect(I.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "hid", enabled: Enabled.of())) == ["hid"])
     }
 
     // MARK: Awards
@@ -133,7 +137,7 @@ struct UnescoCollectionTests {
         #expect(big.earned.map(\.id) == ["interest.unesco.1", "interest.unesco.5", "interest.unesco.10", "interest.unesco.25",
                                          "interest.unesco.50", "interest.unesco.100", "interest.unesco.200"])
         let order = Awards.compute(visits: [], catalog: c, homeCountry: "US").filter { $0.series == .interest }.compactMap(\.interest)
-        #expect(order == Interest.awardInterests && order.suffix(2) == [.unesco, .filmLocations])
+        #expect(order == CategorySets.award18 && order.suffix(2) == [.unesco, .filmLocations])
     }
 
     @Test func aRememberedUnescoCompletionSurvivesCatalogGrowthAndShowsInTheJournal() throws {
@@ -196,11 +200,11 @@ struct UnescoCollectionTests {
 
     @Test func theUnescoRingAlwaysCountsAndNoWorldHeritageRingExists() throws {
         let c = try catalog()
-        let s = Progress.summary(catalog: c, visits: [A.visit("town", day: 1), A.visit("hid", day: 2)], scope: .global, homeCountry: "US")
+        let s = Progress.summary(catalog: c, visits: [A.visit("town", day: 1), A.visit("hid", day: 2)], scope: .global, homeCountry: "US", enabled: Enabled.of())
         let ring = try #require(s.groups.first { $0.group == .unesco })
         #expect(ring.total == 5 && ring.visited == 2, "town, park, hid, castle and city are tagged; the ring counts whatever is enabled")
-        #expect(s.groups.allSatisfy { PlaceGroup.baseGroups.contains($0.group) || Interest.awardInterests.compactMap { PlaceGroup(rawValue: $0.rawValue) }.contains($0.group) })
-        #expect(s.groups.prefix(while: { PlaceGroup.baseGroups.contains($0.group) }).map(\.group) == [.nationalParks, .historicSites, .landmarks])
+        #expect(s.groups.allSatisfy { Category.kindDerived.contains($0.group) || CategorySets.award18.compactMap { Category(rawValue: $0.rawValue) }.contains($0.group) })
+        #expect(s.groups.prefix(while: { Category.kindDerived.contains($0.group) }).map(\.group) == [.nationalParks, .historicSites, .landmarks])
     }
 
     // MARK: Real catalog
@@ -210,7 +214,7 @@ struct UnescoCollectionTests {
         let leftover = c.places.filter { !$0.retired && $0.subtype == "world_heritage" }
         #expect(leftover.allSatisfy { $0.interests.contains(.unesco) }, "a leftover world_heritage place is a UNESCO place and carries the tag")
         let tagged = c.places.filter { !$0.retired && $0.interests.contains(.unesco) }
-        #expect(tagged.allSatisfy { $0.hasBaseGroup || $0.interests.contains { [.cities, .capitals, .regionalCities].contains($0) } },
+        #expect(tagged.allSatisfy { $0.hasKindCategory || $0.interests.contains { [.cities, .capitals, .regionalCities].contains($0) } },
                 "a tagged place without a base group is still visible through another interest")
         #expect(Awards.compute(visits: [], catalog: c, homeCountry: "US").filter { $0.series == .interest }.count == 18)
     }

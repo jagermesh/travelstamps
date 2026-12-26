@@ -8,9 +8,7 @@ import SQLite3
 // Core reads it into `Place.isFeatured`. The legacy `feat` column, JSON key and meta/oldFeaturedCount are gone.
 // Every expected value here is derived independently from the `rps` table through the sqlite3 C API, never from Core.
 
-private let repoRoot = URL(fileURLWithPath: #filePath)
-    .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-private let bundledDB = repoRoot.appendingPathComponent("Roampass/Resources/roampass.sqlite")
+private let bundledDB = RepoPaths.bundledDatabase
 private let threshold = 7.0
 
 private struct SQLError: Error { let message: String }
@@ -86,59 +84,56 @@ struct RpsFeaturedBundledDataTests {
     }
 
     @Test func aPlaceWhoseOnlyHighScoreIsInANonWorldwideContextIsFeatured() throws {
-        // "Any of the four contexts": find places whose worldwide score is below 7 (or missing) but another context reaches 7.
-        let catalog = try Catalog(databaseAt: bundledDB)
-        let viaOther = catalog.places.filter { p in
-            guard let r = p.rps else { return false }
-            let others = Array(r.country.values) + Array(r.interest.values) + r.countryInterest.values.flatMap { Array($0.values) }
-            return (r.global ?? -1) < threshold && (others.max() ?? -1) >= threshold
-        }
+        // "Any of the four contexts", from the tables alone: places whose worldwide row (scope 0) is below 7 or missing but another
+        // context row reaches 7 must carry rps_featured = 1.
+        var globalBest: [String: Double] = [:]
+        try query(bundledDB, "SELECT place_id, MAX(score) FROM rps WHERE scope = 0 GROUP BY place_id") { globalBest[text($0, 0)] = sqlite3_column_double($0, 1) }
+        var otherBest: [String: Double] = [:]
+        try query(bundledDB, "SELECT place_id, MAX(score) FROM rps WHERE scope != 0 GROUP BY place_id") { otherBest[text($0, 0)] = sqlite3_column_double($0, 1) }
+        let viaOther = otherBest.filter { $0.value >= threshold && (globalBest[$0.key] ?? -1) < threshold }.keys.sorted()
         #expect(!viaOther.isEmpty, "the bundled ratings are expected to contain such places")
-        #expect(viaOther.allSatisfy { $0.isFeatured })
+        var flags: [String: Int32] = [:]
+        try query(bundledDB, "SELECT id, rps_featured FROM places") { flags[text($0, 0)] = sqlite3_column_int($0, 1) }
+        let notFlagged = viaOther.filter { flags[$0] != 1 }
+        #expect(notFlagged.isEmpty, "\(notFlagged.count) of \(viaOther.count) places reach 7 only outside the worldwide context but are not featured: \(notFlagged.prefix(5))")
     }
 
-    @Test func noRatedPlaceJustBelowTheThresholdIsFeatured() throws {
+    @Test func theThresholdBoundaryOnTheRealDataIsInclusiveAndNothingJustBelowIsFeatured() throws {
         let best = try bestScores(bundledDB)
         let catalog = try Catalog(databaseAt: bundledDB)
         let below = catalog.places.filter { (best[$0.id] ?? -1) < threshold }
         #expect(!below.isEmpty)
         #expect(below.allSatisfy { !$0.isFeatured })
+        // Just below: best score in [6.9, 7.0) exists and none of those places is featured.
+        let justBelow = catalog.places.filter { (6.9..<threshold).contains(best[$0.id] ?? -1) }
+        try #require(!justBelow.isEmpty, "the data is expected to hold places just under the threshold")
+        #expect(justBelow.allSatisfy { !$0.isFeatured }, "just below 7: \(justBelow.filter(\.isFeatured).prefix(5).map(\.id))")
         // Inclusive boundary on the real data: a best score of exactly 7.0 is featured.
         let exact = catalog.places.filter { best[$0.id] == threshold }
+        try #require(!exact.isEmpty, "the data is expected to hold places at exactly 7.0")
         #expect(exact.allSatisfy { $0.isFeatured }, "exactly 7.00 qualifies (\(exact.count) such places)")
     }
 
-    @Test func progressDenominatorEqualsTheIndependentlyDerivedFeaturedCount() throws {
-        let catalog = try Catalog(databaseAt: bundledDB)
-        let best = try bestScores(bundledDB)
-        let enabled = Set(Interest.awardInterests)
-        // Global scope with no visits (umbrellas are hidden): non-retired, non-umbrella, not country-only, best RPS >= 7, shown through
-        // the base group or an award interest.
-        let expected = catalog.places.filter { p in
-            !p.retired && !p.umbrella && !(p.countryOnly || p.countryCodes.contains("RU"))
-                && (best[p.id] ?? -1) >= threshold && ((p.hasBaseGroup) || p.interests.contains(where: enabled.contains))
-        }.count
-        let s = Progress.summary(catalog: catalog, visits: [], scope: .global, homeCountry: "US")
-        #expect(expected > 0)
-        #expect(s.total == expected, "total \(s.total) vs independent \(expected)")
-    }
+    // The independent progress-denominator check (tables only: places / place_country / place_interest / rps) lives in
+    // FeaturedCategoriesRealDataTests.theGlobalDenominatorIsTheFeaturedPlacesOfAnyCategoryDerivedFromTheTables; the copy that was here used Core's
+    // own parsing (`Place.hasKindCategory`, `interests`), so it is removed rather than duplicated.
 
     @Test func popularFollowsTheWorldwideScoreOnTheRealCatalog() throws {
         let catalog = try Catalog(databaseAt: bundledDB)
-        let got = catalog.popular(in: .global, homeCountry: "US", kind: nil, limit: 60, excluding: [])
+        let got = catalog.popular(in: .global, homeCountry: "US", kind: nil, limit: 60, excluding: [], enabled: Enabled.of())
         #expect(got.count == 60)
         // Non-increasing worldwide scores, all featured, none hidden in Global.
         let scores = got.map { $0.rps?.global ?? -1 }
         #expect(zip(scores, scores.dropFirst()).allSatisfy { $0 >= $1 }, "\(scores.prefix(10))")
         #expect(got.allSatisfy { $0.isFeatured && !$0.retired && !$0.isHidden(in: .global) })
         // The top of the list is the best worldwide score among the places that may be suggested.
-        let eligible = catalog.places.filter { !$0.retired && !$0.umbrella && $0.isFeatured && $0.hasBaseGroup && !$0.isHidden(in: .global) }
+        let eligible = catalog.places.filter { !$0.retired && !$0.umbrella && $0.isFeatured && $0.hasKindCategory && !$0.isHidden(in: .global) }
         let bestWorldwide = eligible.compactMap { $0.rps?.global }.max()
         #expect(got.first?.rps?.global == bestWorldwide)
     }
 
     @Test func catalogJSONCarriesNoFeatKey() throws {
-        let data = try Data(contentsOf: repoRoot.appendingPathComponent("Roampass/Resources/catalog.json"))
+        let data = try Data(contentsOf: RepoPaths.scriptsData("catalog.json"))
         let any = try JSONSerialization.jsonObject(with: data)
         let places: [[String: Any]]
         if let arr = any as? [[String: Any]] { places = arr }
@@ -150,7 +145,7 @@ struct RpsFeaturedBundledDataTests {
     }
 
     @Test func theLegacyFeaturedScriptIsGoneAndNothingCallsIt() throws {
-        let scripts = repoRoot.appendingPathComponent("Scripts")
+        let scripts = RepoPaths.root.appendingPathComponent("Scripts")
         #expect(!FileManager.default.fileExists(atPath: scripts.appendingPathComponent("apply_featured.py").path))
         let files = try FileManager.default.contentsOfDirectory(atPath: scripts.path).filter { $0.hasSuffix(".py") }
         var callers: [String] = []
@@ -246,8 +241,8 @@ struct RpsFeaturedFixtureDatabaseTests {
         let c = try Catalog(databaseAt: url)
         let v = Visit(id: UUID(), placeID: "b", visitedAt: nil, note: "", inscription: "", stampSeed: 0,
                       createdAt: Date(timeIntervalSince1970: 1), updatedAt: Date(timeIntervalSince1970: 1))
-        let s = Progress.summary(catalog: c, visits: [v], scope: .global, homeCountry: "US")
-        #expect(Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US").total == 1)
+        let s = Progress.summary(catalog: c, visits: [v], scope: .global, homeCountry: "US", enabled: Enabled.of())
+        #expect(Progress.summary(catalog: c, visits: [], scope: .global, homeCountry: "US", enabled: Enabled.of()).total == 1)
         #expect(s.total == 2 && s.visited == 1 && s.extraVisited == 0, "the visited non-featured place joins both sides")
     }
 }

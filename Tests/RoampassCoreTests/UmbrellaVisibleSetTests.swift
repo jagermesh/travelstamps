@@ -9,11 +9,11 @@ import Foundation
 ///    user's visits, aliases allowed; the catalog canonicalises them). An umbrella is part of a scope's result / counts only when
 ///    one of `visitedIDs` canonicalises to its id. Added to: `Catalog.places(in:homeCountry:kind:query:...)` (incl. the
 ///    `includingCountryOnly` path), `places(in:homeCountry:group:...)`, `popular`, `restOfPlaces`, `groups`, `activeCount`,
-///    `featuredCount(kind:)`, `featuredCount(group:)`, `categoryPlaces(group:)`.
+///    `featuredCount(kind:)`, `chipCount(group:)`, `categoryPlaces(group:)`.
 ///    Without the argument an umbrella is always hidden.
 struct UmbrellaVisibleSetTests {
     typealias U = UmbrellaFixture
-    private static let all = Set(Interest.allCases)
+    private static let all = Set(CategorySets.stored)
 
     private func cat(aliases: String? = nil) throws -> Catalog { try U.catalog(U.rows(), aliases: aliases) }
 
@@ -50,22 +50,22 @@ struct UmbrellaVisibleSetTests {
         let c = try cat()
         let seen: Set<String> = ["wd:um"]
         for (scope, home) in [(Scope.global, "US"), (.home, "DE"), (.home, "FR"), (.home, "IT")] {
-            #expect(U.ids(c.places(in: scope, homeCountry: home, kind: nil, query: "", visitedIDs: seen)).contains("wd:um"), "\(scope) \(home)")
-            #expect(U.ids(c.places(in: scope, homeCountry: home, kind: .landmark, query: "", visitedIDs: seen)).contains("wd:um"))
+            #expect(U.ids(c.places(in: scope, homeCountry: home, kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen)).contains("wd:um"), "\(scope) \(home)")
+            #expect(U.ids(c.places(in: scope, homeCountry: home, kind: .landmark, query: "", enabled: Enabled.of(), visitedIDs: seen)).contains("wd:um"))
             #expect(U.ids(c.places(in: scope, homeCountry: home, group: .landmarks, query: "", featuredOnly: true,
-                                   interests: Self.all, visitedIDs: seen)).contains("wd:um"))
-            #expect(U.ids(c.places(in: scope, homeCountry: home, kind: nil, query: "Series Umbrella", visitedIDs: seen)) == ["wd:um"])
+                                   enabled: Enabled.of(Self.all), visitedIDs: seen)).contains("wd:um"))
+            #expect(U.ids(c.places(in: scope, homeCountry: home, kind: nil, query: "Series Umbrella", enabled: Enabled.of(), visitedIDs: seen)) == ["wd:um"])
         }
-        #expect(U.ids(c.places(in: .home, homeCountry: "IT", kind: nil, query: "", visitedIDs: seen)) == ["wd:um"])
+        #expect(U.ids(c.places(in: .home, homeCountry: "IT", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen)) == ["wd:um"])
         // Outside its own countries it stays out, like any place.
-        #expect(c.places(in: .home, homeCountry: "US", kind: nil, query: "", visitedIDs: seen).isEmpty)
+        #expect(c.places(in: .home, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen).isEmpty)
     }
 
     @Test func visitedUmbrellaIsReachableThroughTheJourneyPathAndCategoryLists() throws {
         let c = try cat()
-        let journey = c.places(in: .global, homeCountry: "US", kind: nil, query: "", includingCountryOnly: true, visitedIDs: ["wd:um"])
+        let journey = c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), includingCountryOnly: true, visitedIDs: ["wd:um"])
         #expect(U.ids(journey).contains("wd:um"))
-        let cats = c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks, interests: Self.all, visitedIDs: ["wd:um"])
+        let cats = c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks, enabled: Enabled.of(Self.all), visitedIDs: ["wd:um"])
         #expect(U.ids(cats).contains("wd:um"))
     }
 
@@ -74,12 +74,12 @@ struct UmbrellaVisibleSetTests {
         let seen: Set<String> = ["wd:um"]
         #expect(c.activeCount(in: .global, homeCountry: "US", kind: .landmark, visitedIDs: seen) == 3)
         #expect(c.activeCount(in: .home, homeCountry: "IT", kind: .landmark, visitedIDs: seen) == 1)
-        #expect(c.featuredCount(in: .global, homeCountry: "US", kind: .landmark, visitedIDs: seen) == 3)
-        #expect(c.featuredCount(in: .global, homeCountry: "US", group: .landmarks, visitedIDs: seen) == 3)
+        #expect(c.featuredCount(in: .global, homeCountry: "US", kind: .landmark, enabled: Enabled.of(), visitedIDs: seen) == 3)
+        #expect(c.chipCount(in: .global, homeCountry: "US", group: .landmarks, enabled: Enabled.of(), visitedIDs: seen) == 3)
         #expect(c.groups(in: .home, homeCountry: "IT", visitedIDs: seen) == [.landmark])
-        let pop = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [], visitedIDs: seen)
+        let pop = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [], enabled: Enabled.of(), visitedIDs: seen)
         #expect(U.ids(pop) == ["wd:norm", "wd:part2", "wd:part1", "wd:um"], "nothing is rated: folded name (Normal, Part French, Part German, Series)")
-        let rest = c.restOfPlaces(in: .global, homeCountry: "US", kind: nil, interests: Self.all, hiddenBase: [], excluding: [],
+        let rest = c.restOfPlaces(in: .global, homeCountry: "US", kind: nil, enabled: Enabled.of(Self.all, hidden: []), excluding: [],
                                   offset: 0, limit: 10, visitedIDs: seen)
         #expect(Set(U.ids(rest)) == ["wd:um", "wd:part1", "wd:part2", "wd:norm"])
     }
@@ -87,7 +87,7 @@ struct UmbrellaVisibleSetTests {
     @Test func aVisitOnAnAliasIdRevealsTheUmbrella() throws {
         let c = try cat(aliases: "{\"wd:umold\":\"wd:um\"}")
         let seen: Set<String> = ["wd:umold"]
-        #expect(U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", visitedIDs: seen)).contains("wd:um"))
+        #expect(U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen)).contains("wd:um"))
         #expect(c.activeCount(in: .global, homeCountry: "US", kind: .landmark, visitedIDs: seen) == 3)
         #expect(c.activeCount(in: .home, homeCountry: "IT", kind: .landmark, visitedIDs: seen) == 1)
     }
@@ -97,7 +97,7 @@ struct UmbrellaVisibleSetTests {
     @Test func visitsOnOtherPlacesOrUnknownIdsDoNotRevealIt() throws {
         let c = try cat()
         let seen: Set<String> = ["wd:part1", "wd:part2", "wd:norm", "wd:unknown", ""]
-        #expect(!U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", visitedIDs: seen)).contains("wd:um"))
+        #expect(!U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen)).contains("wd:um"))
         #expect(c.activeCount(in: .global, homeCountry: "US", kind: .landmark, visitedIDs: seen) == 2)
         #expect(c.groups(in: .home, homeCountry: "IT", visitedIDs: seen).isEmpty)
     }
@@ -105,17 +105,17 @@ struct UmbrellaVisibleSetTests {
     @Test func visitedIDsDoNotChangeCatalogsWithoutUmbrellas() throws {
         let c = try U.catalog(U.rows(umbrellaValue: nil))
         let seen: Set<String> = ["wd:part1", "wd:um"]
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "", visitedIDs: seen).map(\.id)
-                == c.places(in: .global, homeCountry: "US", kind: nil, query: "").map(\.id))
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen).map(\.id)
+                == c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of()).map(\.id))
         #expect(c.activeCount(in: .global, homeCountry: "US", kind: .landmark, visitedIDs: seen)
                 == c.activeCount(in: .global, homeCountry: "US", kind: .landmark))
     }
 
     @Test func visitedIDsDoNotLeakBetweenCalls() throws {
         let c = try cat()
-        _ = c.places(in: .global, homeCountry: "US", kind: nil, query: "", interests: Self.all, visitedIDs: ["wd:um"])
+        _ = c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(Self.all), visitedIDs: ["wd:um"])
         _ = c.activeCount(in: .global, homeCountry: "US", kind: .landmark, visitedIDs: ["wd:um"])
-        #expect(!U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", interests: Self.all)).contains("wd:um"), "cached buckets must not remember a visit")
+        #expect(!U.ids(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(Self.all))).contains("wd:um"), "cached buckets must not remember a visit")
         #expect(c.activeCount(in: .global, homeCountry: "US", kind: .landmark) == 2)
     }
 }

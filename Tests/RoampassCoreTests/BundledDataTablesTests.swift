@@ -5,7 +5,7 @@ import CryptoKit
 @testable import RoampassCore
 
 // Stage 8 of support/sqlite-migration-plan.md (owner decision 2026-12-22): geo (boundaries), outlines and stories move from
-// geo.json / outlines.json / stories.json INTO the one bundled database Roampass/Resources/roampass.sqlite (schema 2).
+// Scripts/data/geo.json / outlines.json / stories.json INTO the one bundled database Roampass/Resources/roampass.sqlite (schema 2).
 // BadgeArt / RankArt styles.json stay files. The JSON readers stay (tests and tools use them); the database readers must give
 // IDENTICAL results for the whole bundled data.
 //
@@ -60,12 +60,10 @@ import CryptoKit
 
 // MARK: - Locations
 
-private let appRoot: URL = URL(fileURLWithPath: #filePath)
-    .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-private let resources = appRoot.appendingPathComponent("Roampass/Resources", isDirectory: true)
-private let bundledDB = resources.appendingPathComponent("roampass.sqlite")
+private let bundledDB = RepoPaths.bundledDatabase
 
-private func bundledData(_ name: String) throws -> Data { try Data(contentsOf: resources.appendingPathComponent(name)) }
+/// A JSON build source (geo.json, outlines.json, stories.json): they live in Scripts/data/, not in the app bundle.
+private func bundledData(_ name: String) throws -> Data { try Data(contentsOf: RepoPaths.scriptsData(name)) }
 
 // MARK: - SQLite helpers (system C API, independent of the readers)
 
@@ -754,8 +752,8 @@ struct BundledDataTablesTests {
     @Test func schemaStaysTwoAndTheCatalogTablesAreStillThere() throws {
         guard Self.available() else { return }
         #expect(try rows(bundledDB, "SELECT value FROM meta WHERE key='schema'") == [[.text("2")]])
-        #expect(try rows(bundledDB, "SELECT count(*) FROM places") == [[.int(22634)]])
-        #expect(try rows(bundledDB, "SELECT count(*) FROM details") == [[.int(22512)]])  // was 22513 before wd:Q12367079 (Stone Bridge) was retired: retired places carry no details record
+        #expect(try rows(bundledDB, "SELECT count(*) FROM places") == [[.int(22961)]])  // 22,634 + the 327 US ski resorts of 2026-12-23
+        #expect(try rows(bundledDB, "SELECT count(*) FROM details") == [[.int(22839)]])  // 22,512 + 326 new ski resorts with a record (all but wd:Q4735998; Massanutten got one on 2026-12-24 from details_for_new.py) + Mombacho; was 22513 before wd:Q12367079 (Stone Bridge) was retired: retired places carry no details record
     }
 
     @Test func theNewTablesHaveTheDocumentedColumns() throws {

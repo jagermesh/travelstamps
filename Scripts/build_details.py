@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Roampass/Resources/details.sqlite (via details_store.py; the single source of truth for place details, no details.json).
+"""Build Scripts/data/details.sqlite (via details_store.py; the single source of truth for place details, no details.json).
 
 Sources (all redistributable, see Scripts/README-details.md):
   * Wikidata (CC0 1.0)                       wbgetentities API
@@ -30,7 +30,7 @@ import catalog_io
 import details_store
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATALOG = os.path.join(ROOT, "Roampass/Resources/catalog.json")
+CATALOG = os.path.join(ROOT, "Scripts/data/catalog.json")
 CACHE = os.path.join(ROOT, "Scripts/.cache-details")
 UA = "Roampass-details-builder/1.0 (offline iOS data build)"
 TIMEOUT = 60
@@ -662,7 +662,7 @@ def run_extracts(titles, priority=None, on_progress=None, every=20):
     return result
 
 
-GEO_PATH = os.path.join(ROOT, "Roampass/Resources/geo.json")
+GEO_PATH = os.path.join(ROOT, "Scripts/data/geo.json")
 
 
 def load_geo_sources():

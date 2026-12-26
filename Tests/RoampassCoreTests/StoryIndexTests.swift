@@ -254,8 +254,7 @@ struct StoryIndexTests {
 
     // MARK: The bundled file
 
-    private static let storiesURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        .appendingPathComponent("Roampass/Resources/stories.json")
+    private static let storiesURL = RepoPaths.scriptsData("stories.json")
 
     /// The blog stories of the travel blog, attached to catalog places (Scripts/blog/attach_stories.py): 73 stories on 72 places, Baar with two.
     /// Exact pins: they move only when stories are added to the file on purpose.

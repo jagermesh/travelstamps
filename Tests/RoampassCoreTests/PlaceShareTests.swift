@@ -305,17 +305,28 @@ struct PlaceShareTests {
         }
     }
 
+    /// Every real summary gets the Wikipedia credit on the shared image. The one exception is our own text (Massanutten): Core knows no
+    /// share credit for it, so that image carries no description.
     @Test func everyRealRecordWithASummaryHasACredit() throws {
         let details = try DetailsCatalog(sqliteURL: DetailsDataTests.sqliteURL)
         var withSummary = 0
         var missing: [String] = []
+        var ownText = 0
         details.forEachRecord { id, d in
             guard let d, let s = d.summary, !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
             withSummary += 1
+            if id == DetailsDataTests.ownTextID {
+                ownText += 1
+                #expect(d.sources == [DetailsDataTests.ownTextSource])
+                #expect(T.credit(forSources: d.sources) == nil)
+                #expect(T.summaryWithCredit(summary: s, sources: d.sources) == nil)
+                return
+            }
             guard let r = T.summaryWithCredit(summary: s, sources: d.sources) else { missing.append(id); return }
             if r.credit != "Text from Wikipedia, CC BY-SA 4.0" { missing.append("\(id): \(r.credit)") }
         }
         #expect(missing.isEmpty, "\(missing.count) records show text without the Wikipedia credit, e.g. \(missing.prefix(5))")
         #expect(withSummary > 17_000)
+        #expect(ownText == 1)
     }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply Scripts/catalog_fixes_20261223.json to Roampass/Resources/catalog.json offline (the same code path the builder uses).
+"""Apply Scripts/catalog_fixes_20261223.json, the category rules (category_rules.py) and Scripts/landmarks_exclusions.json to Scripts/data/catalog.json offline (the same code path the builder uses).
 
     python3 Scripts/apply_catalog_fixes.py [--catalog F] [--out F] [--expect-sha256 H] [--check]
 
@@ -15,8 +15,10 @@ from pathlib import Path
 
 import catalog_fixes as cf
 import catalog_io
+import category_rules
+import landmarks_exclusions
 
-DEFAULT = cf.ROOT / "Roampass" / "Resources" / "catalog.json"
+DEFAULT = cf.ROOT / "Scripts" / "data" / "catalog.json"
 
 
 def dumps(doc):
@@ -38,6 +40,13 @@ def main(argv=None):
     n_ids = len(doc["places"])
     try:
         changed = cf.apply(doc["places"])
+        for pid in category_rules.apply(doc["places"])[0]:
+            changed.setdefault(pid, []).append("interests")
+        before = {p["id"] for p in doc["places"] if p.get(landmarks_exclusions.KEY)}
+        landmarks_exclusions.apply(doc["places"])
+        after = {p["id"] for p in doc["places"] if p.get(landmarks_exclusions.KEY)}
+        for pid in before ^ after:
+            changed.setdefault(pid, []).append(landmarks_exclusions.KEY)
         counts, doc["countries"] = cf.counts_and_countries(doc["places"], doc["countries"])
         doc["counts"].update(counts)
     except cf.DriftError as e:

@@ -16,7 +16,7 @@ struct UmbrellaRealCatalogTests {
 
     /// `Scripts/serial_parts_selected.json`: the frozen list of parts per umbrella (read by path, like the catalog).
     private static func frozenParts() throws -> [String: [String]] {
-        let url = CatalogDataTests.fileURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let url = RepoPaths.root
             .appendingPathComponent("Scripts/serial_parts_selected.json")
         let f = try JSONDecoder().decode(Frozen.self, from: Data(contentsOf: url))
         return Dictionary(grouping: f.parts, by: \.umbrella).mapValues { $0.map { "wd:" + $0.qid } }
@@ -59,25 +59,25 @@ struct UmbrellaRealCatalogTests {
 
     @Test func noUmbrellaShowsInTheDefaultListsSearchOrFeeds() throws {
         let c = try P.shared()
-        let all = Set(Interest.allCases)
+        let all = Set(CategorySets.stored)
         func clean(_ ps: [Place], _ label: String) { #expect(ps.allSatisfy { !$0.umbrella }, "\(label)") }
-        for interests in [Set<Interest>(), all] {
-            clean(c.places(in: .global, homeCountry: "US", kind: nil, query: "", interests: interests), "global")
-            clean(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", featuredOnly: true, interests: interests), "featured")
-            clean(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 100_000, excluding: [], interests: interests), "popular")
-            clean(c.restOfPlaces(in: .global, homeCountry: "US", kind: nil, interests: interests, hiddenBase: [], excluding: [],
+        for interests in [Set<Category>(), all] {
+            clean(c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of(interests)), "global")
+            clean(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", featuredOnly: true, enabled: Enabled.of(interests)), "featured")
+            clean(c.popular(in: .global, homeCountry: "US", kind: nil, limit: 100_000, excluding: [], enabled: Enabled.of(interests)), "popular")
+            clean(c.restOfPlaces(in: .global, homeCountry: "US", kind: nil, enabled: Enabled.of(interests, hidden: []), excluding: [],
                                  offset: 0, limit: 100_000), "rest")
-            clean(c.categoryPlaces(in: .global, homeCountry: "US", group: .unesco, interests: all), "unesco group")
-            clean(c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks, interests: interests), "landmarks group")
+            clean(c.categoryPlaces(in: .global, homeCountry: "US", group: .unesco, enabled: Enabled.of(all)), "unesco group")
+            clean(c.categoryPlaces(in: .global, homeCountry: "US", group: .landmarks, enabled: Enabled.of(interests)), "landmarks group")
         }
         for id in Self.umbrellaIDs.sorted() {
             let u = try #require(c.place(id: id))
             for q in [u.name, String(u.name.prefix(12))] {
-                #expect(!c.places(in: .global, homeCountry: "US", kind: nil, query: q, interests: all).contains { $0.id == id }, "search \(q)")
+                #expect(!c.places(in: .global, homeCountry: "US", kind: nil, query: q, enabled: Enabled.of(all)).contains { $0.id == id }, "search \(q)")
             }
             for code in u.countryCodes {
-                #expect(!c.places(in: .home, homeCountry: code, kind: nil, query: "", interests: all).contains { $0.id == id }, "\(id) home \(code)")
-                #expect(!c.popular(in: .home, homeCountry: code, kind: nil, limit: 100_000, excluding: [], interests: all).contains { $0.id == id })
+                #expect(!c.places(in: .home, homeCountry: code, kind: nil, query: "", enabled: Enabled.of(all)).contains { $0.id == id }, "\(id) home \(code)")
+                #expect(!c.popular(in: .home, homeCountry: code, kind: nil, limit: 100_000, excluding: [], enabled: Enabled.of(all)).contains { $0.id == id })
             }
         }
     }
@@ -87,16 +87,16 @@ struct UmbrellaRealCatalogTests {
         for id in ["wd:Q55619850", "wd:Q98769058"] {
             let u = try #require(c.place(id: id))
             let seen: Set<String> = [id]
-            #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: u.name, visitedIDs: seen).contains { $0.id == id }, "\(id)")
+            #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: u.name, enabled: Enabled.of(), visitedIDs: seen).contains { $0.id == id }, "\(id)")
             for code in u.countryCodes {
-                #expect(c.places(in: .home, homeCountry: code, kind: nil, query: "", visitedIDs: seen).contains { $0.id == id }, "\(id) \(code)")
+                #expect(c.places(in: .home, homeCountry: code, kind: nil, query: "", enabled: Enabled.of(), visitedIDs: seen).contains { $0.id == id }, "\(id) \(code)")
             }
-            #expect(!c.places(in: .global, homeCountry: "US", kind: nil, query: u.name).contains { $0.id == id })
+            #expect(!c.places(in: .global, homeCountry: "US", kind: nil, query: u.name, enabled: Enabled.of()).contains { $0.id == id })
         }
         // Through the dropped alias id too.
-        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Stone Circles of Senegambia", visitedIDs: ["wd:Q846901"])
+        #expect(c.places(in: .global, homeCountry: "US", kind: nil, query: "Stone Circles of Senegambia", enabled: Enabled.of(), visitedIDs: ["wd:Q846901"])
             .contains { $0.id == "wd:Q98769058" })
-        let s = Progress.summary(catalog: c, visits: [UmbrellaFixture.visit("wd:Q846901")], scope: .global, homeCountry: "US")
+        let s = Progress.summary(catalog: c, visits: [UmbrellaFixture.visit("wd:Q846901")], scope: .global, homeCountry: "US", enabled: Enabled.of())
         #expect(s.visited == 1)
     }
 
@@ -119,7 +119,7 @@ struct UmbrellaRealCatalogTests {
             for kind in [nil, PlaceKind.landmark] {
                 for featured in [false, true] {
                     for q in ["", "a", "park", "national", "saint", "mount"] {
-                        let got = c.places(in: scope, homeCountry: home, kind: kind, query: q, featuredOnly: featured)
+                        let got = c.places(in: scope, homeCountry: home, kind: kind, query: q, featuredOnly: featured, enabled: Enabled.of())
                         let ref = P.referencePlaces(c, scope: scope, home: home, kind: kind, query: q, featuredOnly: featured)
                         let old = P.referencePlaces(c, scope: scope, home: home, kind: kind, query: q, featuredOnly: featured, hideUmbrellas: false)
                         umbrellasSeen.formUnion(prove(old, got, ref, "\(scope) \(home) \(kind?.rawValue ?? "all") '\(q)' featured \(featured)"))
@@ -130,24 +130,24 @@ struct UmbrellaRealCatalogTests {
         #expect(!umbrellasSeen.isEmpty, "the comparison is not vacuous: the old reference listed umbrellas")
         // The unfiltered global list shows all 14 (none is retired or country-only).
         let old = P.referencePlaces(c, scope: .global, home: "US", kind: nil, query: "", hideUmbrellas: false)
-        let got = c.places(in: .global, homeCountry: "US", kind: nil, query: "")
+        let got = c.places(in: .global, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of())
         #expect(Set(old.map(\.id)).subtracting(got.map(\.id)) == Self.umbrellaIDs)
     }
 
     @Test func popularReferencesDifferByUmbrellasOnly() throws {
         let c = try P.shared()
-        let all = Set(Interest.allCases)
+        let all = Set(CategorySets.stored)
         var seen = Set<String>()
         for (scope, home) in [(Scope.global, "US"), (.home, "US"), (.home, "FR")] {
-            for interests in [Set<Interest>(), all] {
+            for interests in [Set<Category>(), all] {
                 for kind in [nil, PlaceKind.landmark] {
-                    let got = c.popular(in: scope, homeCountry: home, kind: kind, limit: 300, excluding: [], interests: interests)
-                    let ref = P.referencePopular(c, scope: scope, home: home, kind: kind, limit: 300, excluding: [], interests: interests)
-                    let old = P.referencePopular(c, scope: scope, home: home, kind: kind, limit: 100_000, excluding: [], interests: interests,
+                    let got = c.popular(in: scope, homeCountry: home, kind: kind, limit: 300, excluding: [], enabled: Enabled.of(interests))
+                    let ref = P.referencePopular(c, scope: scope, home: home, kind: kind, limit: 300, excluding: [], enabled: Enabled.of(interests))
+                    let old = P.referencePopular(c, scope: scope, home: home, kind: kind, limit: 100_000, excluding: [], enabled: Enabled.of(interests),
                                                  hideUmbrellas: false)
-                    let gotAll = c.popular(in: scope, homeCountry: home, kind: kind, limit: 100_000, excluding: [], interests: interests)
+                    let gotAll = c.popular(in: scope, homeCountry: home, kind: kind, limit: 100_000, excluding: [], enabled: Enabled.of(interests))
                     seen.formUnion(prove(old, gotAll, P.referencePopular(c, scope: scope, home: home, kind: kind, limit: 100_000, excluding: [],
-                                                                         interests: interests), "popular \(scope) \(home)"))
+                                                                         enabled: Enabled.of(interests)), "popular \(scope) \(home)"))
                     #expect(got.map(\.id) == ref.map(\.id))
                 }
             }
@@ -158,7 +158,7 @@ struct UmbrellaRealCatalogTests {
     @Test func progressReferenceDiffersByUmbrellasOnly() throws {
         let c = try P.shared()
         for (scope, home) in [(Scope.global, "US"), (.home, "FR"), (.home, "US")] {
-            let got = Progress.summary(catalog: c, visits: [], scope: scope, homeCountry: home)
+            let got = Progress.summary(catalog: c, visits: [], scope: scope, homeCountry: home, enabled: Enabled.of())
             let ref = P.referenceSummary(c, visits: [], scope: scope, home: home)
             let old = P.referenceSummary(c, visits: [], scope: scope, home: home, hideUmbrellas: false)
             #expect(got == ref, "\(scope) \(home)")

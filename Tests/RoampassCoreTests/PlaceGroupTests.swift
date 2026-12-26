@@ -45,55 +45,55 @@ enum GroupFixture {
 
 struct PlaceGroupMappingTests {
     @Test func casesAndRawValuesAreStable() {
-        #expect(PlaceGroup.allCases.map(\.rawValue)
+        #expect(Category.allCases.map(\.rawValue)
                 == ["nationalParks", "stateAndRegionalParks", "natureReserves", "historicSites", "landmarks",
                     "lighthouses", "castles", "mountains", "diveSites", "caves", "capitals", "cities",
                     "beaches", "skiResorts", "sacredPlaces", "airports", "entertainmentParks", "zoosAndGardens", "museums", "lakes", "waterfalls", "unesco", "filmLocations", "regionalCities"])
-        #expect(PlaceGroup.baseGroups.map(\.rawValue)
+        #expect(Category.kindDerived.map(\.rawValue)
                 == ["nationalParks", "stateAndRegionalParks", "natureReserves", "historicSites", "landmarks"])
         // World Heritage is no base group any more: UNESCO is a collection (the unesco interest group).
-        #expect(PlaceGroup(rawValue: "worldHeritage") == nil && PlaceGroup(rawValue: "unesco") == .unesco)
-        #expect(PlaceGroup(rawValue: "WorldHeritage") == nil)
-        let data = try? JSONEncoder().encode(PlaceGroup.historicSites)
+        #expect(Category(rawValue: "worldHeritage") == nil && Category(rawValue: "unesco") == .unesco)
+        #expect(Category(rawValue: "WorldHeritage") == nil)
+        let data = try? JSONEncoder().encode(Category.historicSites)
         #expect(data.flatMap { String(data: $0, encoding: .utf8) } == "\"historicSites\"")
     }
 
     @Test func caseOrderIsFixed() {
-        #expect(PlaceGroup.allCases == [.nationalParks, .stateAndRegionalParks, .natureReserves,
+        #expect(Category.allCases == [.nationalParks, .stateAndRegionalParks, .natureReserves,
                                         .historicSites, .landmarks, .lighthouses, .castles, .mountains, .diveSites, .caves, .capitals, .cities,
                                         .beaches, .skiResorts, .sacredPlaces, .airports, .entertainmentParks, .zoosAndGardens, .museums, .lakes, .waterfalls, .unesco, .filmLocations, .regionalCities])
-        #expect(PlaceGroup.allCases.prefix(5).elementsEqual(PlaceGroup.baseGroups))
+        #expect(Category.allCases.prefix(5).elementsEqual(Category.kindDerived))
     }
 
     @Test(arguments: ["archaeological_site", "castle", "temple", "mosque", "cathedral", "basilica", "gate", "historic_town"])
     func historicLandmarkSubtypesMapToHistoricSites(_ subtype: String) throws {
-        #expect(try GroupFixture.single("landmark", subtype).group == .historicSites)
+        #expect(try GroupFixture.single("landmark", subtype).kindCategory == .historicSites)
     }
 
     @Test(arguments: ["monument", "bridge", "landmark", "tower", "skyscraper", "lighthouse", "waterfall",
                       "tourist_attraction", "", "something_new", "Castle", "castle ", "world-heritage", "world_heritage",
                       "cultural_landscape", "industrial_heritage", "Historic_town"])
     func otherLandmarkSubtypesMapToLandmarks(_ subtype: String) throws {
-        #expect(try GroupFixture.single("landmark", subtype).group == .landmarks, "subtype '\(subtype)'")
+        #expect(try GroupFixture.single("landmark", subtype).kindCategory == .landmarks, "subtype '\(subtype)'")
     }
 
     @Test func aLeftoverWorldHeritageSubtypeFallsIntoLandmarks() throws {
-        #expect(try GroupFixture.single("landmark", "world_heritage").group == .landmarks)
+        #expect(try GroupFixture.single("landmark", "world_heritage").kindCategory == .landmarks)
     }
 
     @Test(arguments: ["national_park", "", "castle", "world_heritage", "lighthouse", "unknown"])
     func nationalKindIsAlwaysNationalParks(_ subtype: String) throws {
-        #expect(try GroupFixture.single("national", subtype).group == .nationalParks)
+        #expect(try GroupFixture.single("national", subtype).kindCategory == .nationalParks)
     }
 
     @Test(arguments: ["state_park", "", "castle", "world_heritage", "gate", "tower", "unknown"])
     func regionalKindWinsOverLandmarkLookingSubtypes(_ subtype: String) throws {
-        #expect(try GroupFixture.single("regional", subtype).group == .stateAndRegionalParks)
+        #expect(try GroupFixture.single("regional", subtype).kindCategory == .stateAndRegionalParks)
     }
 
     @Test(arguments: ["nature_reserve", "", "castle", "world_heritage", "mosque", "unknown"])
     func protectedKindIsAlwaysNatureReserves(_ subtype: String) throws {
-        #expect(try GroupFixture.single("protected", subtype).group == .natureReserves)
+        #expect(try GroupFixture.single("protected", subtype).kindCategory == .natureReserves)
     }
 }
 
@@ -102,79 +102,79 @@ struct PlaceGroupQueryTests {
 
     @Test func homeScopeKeepsOnlyHomeCountryPlacesOfTheGroup() throws {
         let c = try G.mixed()
-        #expect(Set(G.ids(c.places(in: .home, homeCountry: "US", group: .nationalParks, query: ""))) == ["n1", "n2"])
-        #expect(G.ids(c.places(in: .home, homeCountry: "US", group: .stateAndRegionalParks, query: "")) == ["r1"])
-        #expect(G.ids(c.places(in: .home, homeCountry: "US", group: .natureReserves, query: "")) == ["p1"])
-        #expect(Set(G.ids(c.places(in: .home, homeCountry: "US", group: .landmarks, query: ""))) == ["wh1", "l1"], "a leftover world_heritage subtype is a Landmark")
-        #expect(Set(G.ids(c.places(in: .home, homeCountry: "US", group: .historicSites, query: ""))) == ["h1", "h2"])
+        #expect(Set(G.ids(c.places(in: .home, homeCountry: "US", group: .nationalParks, query: "", enabled: Enabled.of()))) == ["n1", "n2"])
+        #expect(G.ids(c.places(in: .home, homeCountry: "US", group: .stateAndRegionalParks, query: "", enabled: Enabled.of())) == ["r1"])
+        #expect(G.ids(c.places(in: .home, homeCountry: "US", group: .natureReserves, query: "", enabled: Enabled.of())) == ["p1"])
+        #expect(Set(G.ids(c.places(in: .home, homeCountry: "US", group: .landmarks, query: "", enabled: Enabled.of()))) == ["wh1", "l1"], "a leftover world_heritage subtype is a Landmark")
+        #expect(Set(G.ids(c.places(in: .home, homeCountry: "US", group: .historicSites, query: "", enabled: Enabled.of()))) == ["h1", "h2"])
         // Multi-country place follows scope for each of its countries.
-        #expect(Set(G.ids(c.places(in: .home, homeCountry: "CH", group: .landmarks, query: ""))) == ["mb"])
-        #expect(Set(G.ids(c.places(in: .home, homeCountry: "FR", group: .landmarks, query: ""))) == ["mb"])
-        #expect(c.places(in: .home, homeCountry: "AQ", group: .landmarks, query: "").isEmpty)
+        #expect(Set(G.ids(c.places(in: .home, homeCountry: "CH", group: .landmarks, query: "", enabled: Enabled.of()))) == ["mb"])
+        #expect(Set(G.ids(c.places(in: .home, homeCountry: "FR", group: .landmarks, query: "", enabled: Enabled.of()))) == ["mb"])
+        #expect(c.places(in: .home, homeCountry: "AQ", group: .landmarks, query: "", enabled: Enabled.of()).isEmpty)
     }
 
     @Test func worldwideScopeIncludesAllCountries() throws {
         let c = try G.mixed()
-        #expect(Set(G.ids(c.places(in: .global, homeCountry: "AQ", group: .landmarks, query: ""))) == ["wh1", "mb", "l1"])
-        #expect(Set(G.ids(c.places(in: .global, homeCountry: "AQ", group: .historicSites, query: ""))) == ["h1", "h2", "c1"])
+        #expect(Set(G.ids(c.places(in: .global, homeCountry: "AQ", group: .landmarks, query: "", enabled: Enabled.of()))) == ["wh1", "mb", "l1"])
+        #expect(Set(G.ids(c.places(in: .global, homeCountry: "AQ", group: .historicSites, query: "", enabled: Enabled.of()))) == ["h1", "h2", "c1"])
     }
 
     @Test func retiredPlacesAreNeverReturned() throws {
         let c = try G.mixed()
-        #expect(Set(c.places(in: .global, homeCountry: "US", group: .landmarks, query: "").map(\.id)) == ["wh1", "mb", "l1"])
-        #expect(c.places(in: .global, homeCountry: "US", group: .landmarks, query: "gone").isEmpty)
+        #expect(Set(c.places(in: .global, homeCountry: "US", group: .landmarks, query: "", enabled: Enabled.of()).map(\.id)) == ["wh1", "mb", "l1"])
+        #expect(c.places(in: .global, homeCountry: "US", group: .landmarks, query: "gone", enabled: Enabled.of()).isEmpty)
     }
 
     @Test func featuredOnlyDropsNonFeatured() throws {
         let c = try G.mixed()
-        #expect(G.ids(c.places(in: .global, homeCountry: "US", group: .nationalParks, query: "", featuredOnly: true)) == ["n1"])
+        #expect(G.ids(c.places(in: .global, homeCountry: "US", group: .nationalParks, query: "", featuredOnly: true, enabled: Enabled.of())) == ["n1"])
         // Ordered by folded name: "Blue Mosque" (c1) before "Old Castle" (h1).
-        #expect(G.ids(c.places(in: .global, homeCountry: "US", group: .historicSites, query: "", featuredOnly: true)) == ["c1", "h1"])
-        #expect(Set(G.ids(c.places(in: .global, homeCountry: "US", group: .nationalParks, query: "", featuredOnly: false))) == ["n1", "n2"])
+        #expect(G.ids(c.places(in: .global, homeCountry: "US", group: .historicSites, query: "", featuredOnly: true, enabled: Enabled.of())) == ["c1", "h1"])
+        #expect(Set(G.ids(c.places(in: .global, homeCountry: "US", group: .nationalParks, query: "", featuredOnly: false, enabled: Enabled.of()))) == ["n1", "n2"])
     }
 
     @Test func queryAndOrderingMatchTheKindVariant() throws {
         let c = try G.mixed()
         for q in ["", "old", "ALPHA", "castle", "zzz"] {
             for scope in [Scope.home, .global] {
-                let viaKind = c.places(in: scope, homeCountry: "US", kind: .landmark, query: q).filter { $0.group == .historicSites }
-                let viaGroup = c.places(in: scope, homeCountry: "US", group: .historicSites, query: q)
+                let viaKind = c.places(in: scope, homeCountry: "US", kind: .landmark, query: q, enabled: Enabled.of()).filter { $0.kindCategory == .historicSites }
+                let viaGroup = c.places(in: scope, homeCountry: "US", group: .historicSites, query: q, enabled: Enabled.of())
                 #expect(viaGroup == viaKind, "q='\(q)' scope=\(scope)")
             }
         }
-        #expect(G.ids(c.places(in: .global, homeCountry: "US", group: .historicSites, query: "old")) == ["h1", "h2"])
-        #expect(c.places(in: .global, homeCountry: "US", group: .historicSites, query: "zzz").isEmpty)
+        #expect(G.ids(c.places(in: .global, homeCountry: "US", group: .historicSites, query: "old", enabled: Enabled.of())) == ["h1", "h2"])
+        #expect(c.places(in: .global, homeCountry: "US", group: .historicSites, query: "zzz", enabled: Enabled.of()).isEmpty)
     }
 
     @Test func groupsPartitionEveryPlaceExactlyOnce() throws {
         let c = try G.mixed()
         for scope in [Scope.home, .global] {
-            let all = c.places(in: scope, homeCountry: "US", kind: nil, query: "").map(\.id).sorted()
-            let split = PlaceGroup.allCases.flatMap { c.places(in: scope, homeCountry: "US", group: $0, query: "").map(\.id) }.sorted()
+            let all = c.places(in: scope, homeCountry: "US", kind: nil, query: "", enabled: Enabled.of()).map(\.id).sorted()
+            let split = Category.allCases.flatMap { c.places(in: scope, homeCountry: "US", group: $0, query: "", enabled: Enabled.of()).map(\.id) }.sorted()
             #expect(split == all, "scope=\(scope)")
         }
     }
 
-    @Test func featuredCountEqualsFeaturedOnlyQueryCount() throws {
+    @Test func chipCountEqualsTheGroupListCount() throws {   // D3: the count is what the chip lists, rated or not
         let c = try G.mixed()
         for scope in [Scope.home, .global] {
             for home in ["US", "CH", "FR", "AQ"] {
-                for g in PlaceGroup.allCases {
-                    #expect(c.featuredCount(in: scope, homeCountry: home, group: g)
-                            == c.places(in: scope, homeCountry: home, group: g, query: "", featuredOnly: true).count,
+                for g in Category.allCases {
+                    #expect(c.chipCount(in: scope, homeCountry: home, group: g, enabled: Enabled.of())
+                            == c.places(in: scope, homeCountry: home, group: g, query: "", featuredOnly: false, enabled: Enabled.of()).count,
                             "\(scope) \(home) \(g)")
                 }
             }
         }
-        #expect(c.featuredCount(in: .global, homeCountry: "US", group: .historicSites) == 2)
-        #expect(c.featuredCount(in: .global, homeCountry: "US", group: .nationalParks) == 1)
+        #expect(c.chipCount(in: .global, homeCountry: "US", group: .historicSites, enabled: Enabled.of()) == 3, "h1, h2, c1")
+        #expect(c.chipCount(in: .global, homeCountry: "US", group: .nationalParks, enabled: Enabled.of()) == 2, "n1, n2")
     }
 
     @Test func emptyCatalogGivesNothing() throws {
         let c = try TestFixtures.catalog(places: [])
-        for g in PlaceGroup.allCases {
-            #expect(c.places(in: .global, homeCountry: "US", group: g, query: "").isEmpty)
-            #expect(c.featuredCount(in: .home, homeCountry: "US", group: g) == 0)
+        for g in Category.allCases {
+            #expect(c.places(in: .global, homeCountry: "US", group: g, query: "", enabled: Enabled.of()).isEmpty)
+            #expect(c.chipCount(in: .home, homeCountry: "US", group: g, enabled: Enabled.of()) == 0)
         }
     }
 }
@@ -183,15 +183,15 @@ struct PlaceGroupProgressTests {
     typealias G = GroupFixture
 
     private func summary(_ c: Catalog, _ ids: [String], _ scope: Scope, _ home: String = "US") -> ProgressSummary {
-        Progress.summary(catalog: c, visits: ids.map(G.visit), scope: scope, homeCountry: home)
+        Progress.summary(catalog: c, visits: ids.map(G.visit), scope: scope, homeCountry: home, enabled: Enabled.of())
     }
 
-    private func entry(_ s: ProgressSummary, _ g: PlaceGroup) -> GroupProgress? { s.groups.first { $0.group == g } }
+    private func entry(_ s: ProgressSummary, _ g: Category) -> GroupProgress? { s.groups.first { $0.group == g } }
 
     @Test func totalsPerGroupInHomeScopeAndOrder() throws {
         let c = try G.mixed()
         let s = summary(c, [], .home)
-        #expect(s.groups.map(\.group) == PlaceGroup.baseGroups)
+        #expect(s.groups.map(\.group) == Category.kindDerived)
         #expect(s.groups.map(\.total) == [1, 1, 1, 1, 2], "landmarks: wh1 (a leftover world_heritage subtype) and l1")
         #expect(s.groups.allSatisfy { $0.visited == 0 })
         #expect(s.total == 6)

@@ -22,7 +22,7 @@ enum Onboarding {
 /// Real featured places with bundled art for the pictures of the tour (the same ones on every page that shows places).
 private enum OnboardingPlaces {
     static func pick(_ catalog: Catalog, count: Int = 3) -> [Place] {
-        catalog.popular(in: .global, homeCountry: "US", kind: nil, limit: 24, excluding: [])
+        catalog.popular(in: .global, homeCountry: "US", kind: nil, limit: 24, excluding: [], enabled: Set(Category.kindDerived))
             .filter { BundledPlaceArt.url(for: $0) != nil }
             .prefix(count).map { $0 }
     }
@@ -186,7 +186,7 @@ private struct FitScaled<Content: View>: View {
 private struct OnboardingExplorePicture: View {
     let places: [Place]
     let catalog: Catalog
-    private static let chips: [PlaceGroup] = [.nationalParks, .landmarks, .filmLocations]
+    private static let chips: [Category] = [.nationalParks, .landmarks, .filmLocations]
 
     var body: some View {
         FitScaled(nominal: CGSize(width: 340, height: 470), margin: 18) {
@@ -232,7 +232,7 @@ private struct OnboardingExplorePicture: View {
 private struct OnboardingMapPicture: View {
     @Environment(\.colorScheme) private var scheme
     private struct Pin { let x: CGFloat; let y: CGFloat; let kind: Kind }
-    private enum Kind { case category(PlaceGroup), cluster(String), visited }
+    private enum Kind { case category(Category), cluster(String), visited }
     private static let pins: [Pin] = [
         Pin(x: 0.16, y: 0.30, kind: .category(.lighthouses)), Pin(x: 0.40, y: 0.22, kind: .cluster("12")),
         Pin(x: 0.72, y: 0.28, kind: .category(.filmLocations)), Pin(x: 0.88, y: 0.18, kind: .category(.castles)),
@@ -263,7 +263,7 @@ private struct OnboardingMapPicture: View {
                 // The same chip row as the real map.
                 VStack {
                     HStack(spacing: 6) {
-                        ForEach([PlaceGroup.nationalParks, .castles, .filmLocations], id: \.self) { g in
+                        ForEach([Category.nationalParks, .castles, .filmLocations], id: \.self) { g in
                             HStack(spacing: 4) {
                                 SymbolIcon(g.symbol).font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.color(for: g))
                                 Text(g.title).font(.caption.weight(.semibold)).foregroundStyle(Theme.ink).lineLimit(1)
@@ -388,7 +388,7 @@ private struct OnboardingSharePicture: View {
     private func card(_ place: Place) -> some View {
         let scale: CGFloat = 0.255
         let model = PlaceShareCard(name: place.name, location: OnboardingPlaces.location(place, catalog: catalog), summary: nil, textCredit: nil,
-                                   interests: place.groups(enabled: Set(Interest.allCases), hiddenBase: []).prefix(6).map {
+                                   interests: place.categories.prefix(6).map {
                                        PlaceShareInterest(id: $0.rawValue, title: $0.title, symbol: $0.symbol, tint: Theme.color(for: $0))
                                    },
                                    facts: [place.typeLabel], picture: images[place.id], fallbackTint: Theme.color(for: place.group))

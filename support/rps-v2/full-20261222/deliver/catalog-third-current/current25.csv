@@ -1,0 +1,26 @@
+﻿id,name,action,gate,categories,field,current_value,target_if_approved,rps_rows,rps_featured
+wd:Q492185,River Gambia National Park,fix,field,nationalParks,details.areaSquareKm,585.0,null,4,0
+wd:Q692174,San Basilio de Palenque,fix,field,historicSites|unesco,catalog.interests,"[""unesco""]",null,6,1
+wd:Q2044535,City Gate,fix,field,historicSites,details.architect,"""Francesco Laparelli, Tumas Dingli""","""Renzo Piano""",4,0
+wd:Q3312744,Sea Life London Aquarium,fix,field,landmarks,details.inceptionYear,2026,null,4,0
+wd:Q5661721,John Tanner State Park,fix,field,stateAndRegionalParks,catalog.name,"""John Tanner State Park""","""John Tanner Park""",4,0
+wd:Q116155241,Raine Island National Park (Scientific),fix,field,nationalParks,details.areaSquareKm,0.36,null,4,0
+wd:Q63751,Rubin Museum of Art,retire,conditional,landmarks|museums,catalog.retired,null,true,4,0
+wd:Q1625335,Holy Land Experience,retire,conditional,landmarks,catalog.retired,null,true,4,0
+wd:Q1898465,Marineland,retire,conditional,filmLocations|landmarks,catalog.retired,null,true,4,0
+wd:Q8031892,Wonderland Amusement Park,retire,conditional,landmarks,catalog.retired,null,true,4,0
+wd:Q181016,Jungfrau Park,policy,format,landmarks,,,,4,0
+wd:Q387771,Lechuguilla Cave,policy,access,landmarks,,,,4,0
+wd:Q4953665,Brackendale Eagles Provincial Park,policy,access,stateAndRegionalParks,,,,4,0
+wd:Q5296018,Dongsha Atoll National Park,policy,access,nationalParks,,,,4,0
+wd:Q5444446,Fern Cave National Wildlife Refuge,policy,access,natureReserves,,,,4,0
+wd:Q5872855,Hiwassee/Ocoee Scenic River State Park,policy,split,stateAndRegionalParks,,,,4,0
+wd:Q6914568,Mortenson Lake National Wildlife Refuge,policy,access,natureReserves,,,,4,0
+wd:Q20898533,Tweedsmuir Provincial Park,policy,split,stateAndRegionalParks,,,,4,1
+wd:Q35778579,Okanogan–Wenatchee National Forest,policy,split,natureReserves,,,,4,0
+wd:Q1018484,Haw Par Villa,hold,no_change,landmarks,,,,4,1
+wd:Q1275123,Museum of Roman Civilization,hold,no_change,landmarks|museums,,,,6,0
+wd:Q1850416,Museu Nacional,hold,no_change,landmarks|museums,,,,6,0
+wd:Q4904293,Bidwell Mansion State Historic Park,hold,no_change,stateAndRegionalParks,,,,4,0
+wd:Q26082,Ishtar Gate,keep,preserve,historicSites,,,,4,1
+wd:Q5137614,Coachella Valley National Wildlife Refuge,keep,preserve,natureReserves,,,,4,0

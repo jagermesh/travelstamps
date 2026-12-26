@@ -164,7 +164,7 @@ struct FilmYearsTests {
         let films = #"["Game of Thrones","Gladiator","Lawrence of Arabia"]"#
         let withYears = try Self.catalog([Self.place("a", films: films, years: years, name: "Alpha"), Self.place("b", films: #"["Skyfall"]"#, years: "[2012]", name: "Beta")])
         let without = try Self.catalog([Self.place("a", films: films, name: "Alpha"), Self.place("b", films: #"["Skyfall"]"#, name: "Beta")])
-        func ids(_ c: Catalog, _ q: String) -> [String] { c.places(in: .global, homeCountry: "US", kind: nil, query: q, interests: [.filmLocations]).map(\.id) }
+        func ids(_ c: Catalog, _ q: String) -> [String] { c.places(in: .global, homeCountry: "US", kind: nil, query: q, enabled: Enabled.of([.filmLocations])).map(\.id) }
         for q in ["2011", "2000", "1962", "2012", "(2011)", "game 2011", "20", "19", "62"] {
             #expect(ids(withYears, q).isEmpty, "'\(q)' must not match by film year: \(ids(withYears, q))")
             #expect(ids(withYears, q) == ids(without, q), "'\(q)'")
@@ -177,7 +177,7 @@ struct FilmYearsTests {
 
     @Test func aYearInAFilmTitleItselfStillSearchesAsTitleText() throws {
         let c = try Self.catalog([Self.place("a", films: #"["2012","Dune (2021)"]"#, years: "[2009,2021]", name: "Alpha")])
-        func ids(_ q: String) -> [String] { c.places(in: .global, homeCountry: "US", kind: nil, query: q, interests: [.filmLocations]).map(\.id) }
+        func ids(_ q: String) -> [String] { c.places(in: .global, homeCountry: "US", kind: nil, query: q, enabled: Enabled.of([.filmLocations])).map(\.id) }
         #expect(ids("2012") == ["a"], "a title that is a number is searchable as before")
         #expect(ids("2009").isEmpty, "its release year is not")
     }

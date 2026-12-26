@@ -3,13 +3,13 @@ import SwiftData
 import MapKit
 import CoreLocation
 
-/// The Map tab: catalog places on a muted Apple map (`MKMapView`) with tiered annotation sets and native clustering;
+/// The Map tab: catalog places on a muted Apple map (`MKMapView`) with the rated places of the visible rectangle (`Catalog.mapPlaces`) and native clustering;
 /// visited places are always shown.
 /// MapKit loads its own tiles; the app makes no network requests. Location is requested only when the user taps the locate button.
 struct MapTabView: View {
     let catalog: Catalog
     /// The Explore category filter (union); empty shows every place.
-    var groups: Set<PlaceGroup> = []
+    var groups: Set<Category> = []
     /// True while a place page is pushed on the map's own stack; the parent hides its header buttons and chips then.
     @Binding var detailShown: Bool
     @Environment(VisitStore.self) private var store
@@ -60,7 +60,7 @@ struct MapTabView: View {
         }
         .onChange(of: path.count) { _, count in detailShown = count > 0 }
         .onAppear { start(visitedIDs) }
-        .task(id: FitKey(scope: settings.scopeTarget(in: catalog).scope, home: settings.scopeTarget(in: catalog).home, interests: settings.interests, hiddenBase: settings.hiddenBase)) { await fitScope() }
+        .task(id: FitKey(scope: settings.scopeTarget(in: catalog).scope, home: settings.scopeTarget(in: catalog).home, enabled: settings.enabledCategories)) { await fitScope() }
         .hostedMilestoneBanners(moment)
         .onChange(of: selectedID) { _, _ in moment.endStamp() }
         .onDisappear { moment.cancel() }
@@ -70,7 +70,8 @@ struct MapTabView: View {
     private func mapView(visits: [String: Visit], visitedIDs: Set<String>) -> some View {
         Color.clear
             .background {
-                PlaceMapView(catalog: catalog, visitedIDs: visitedIDs, interests: settings.interests, hiddenBase: settings.hiddenBase, groups: groups, selectedID: $selectedID, handle: model.handle,
+                PlaceMapView(catalog: catalog, visitedIDs: visitedIDs, enabled: settings.enabledCategories, groups: groups,
+                             scope: settings.scopeTarget(in: catalog).scope, homeCountry: settings.scopeTarget(in: catalog).home, selectedID: $selectedID, handle: model.handle,
                              initialRegion: initialRegion, camera: camera, showsUser: model.locator.isAuthorized,
                              bottomInset: bottomInset, reduceMotion: reduceMotion) { ids in
                     stackedIDs = ids; showingList = true
@@ -178,17 +179,16 @@ struct MapTabView: View {
         started = true
     }
 
-    private struct FitKey: Hashable { let scope: Scope; let home: String; let interests: Set<Interest>; let hiddenBase: Set<PlaceGroup> }
+    private struct FitKey: Hashable { let scope: Scope; let home: String; let enabled: Set<Category> }
 
     /// Fits the camera to the places of the current scope: as the initial region, and again when the scope (or Home)
     /// changes, unless the user has already moved the map away from the last fit.
     private func fitScope() async {
         let target = settings.scopeTarget(in: catalog)
-        let (scope, home, interests, hiddenBase, catalog) = (target.scope, target.home, settings.interests, settings.hiddenBase, catalog)
+        let (scope, home, enabled, catalog) = (target.scope, target.home, settings.enabledCategories, catalog)
         let box = await Task.detached(priority: .userInitiated) { () -> MapBounds? in
             guard scope == .home else { return nil }
-            let ids = catalog.places(in: .home, homeCountry: home, kind: nil, query: "", featuredOnly: true, interests: interests,
-                                       hiddenBase: hiddenBase).map(\.id)
+            let ids = catalog.places(in: .home, homeCountry: home, kind: nil, query: "", featuredOnly: true, enabled: enabled).map(\.id)
             return catalog.mapExtent(of: ids)
         }.value
         if Task.isCancelled { return }

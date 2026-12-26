@@ -46,10 +46,10 @@ enum FinalCatalogSource: String, CaseIterable, Sendable, CustomTestStringConvert
     var testDescription: String { rawValue }
 }
 
-/// The bundled catalog from both of its shipped forms: `Roampass/Resources/catalog.json` and `Roampass/Resources/roampass.sqlite`
+/// The bundled catalog from both of its shipped forms: `Scripts/data/catalog.json` and `Roampass/Resources/roampass.sqlite`
 /// (the app reads the SQLite file; it is rebuilt from catalog.json by `python3 Scripts/build_app_db.py`).
 enum FinalCatalog {
-    static let sqliteURL: URL = CatalogDataTests.fileURL.deletingLastPathComponent().appendingPathComponent("roampass.sqlite")
+    static let sqliteURL: URL = RepoPaths.bundledDatabase
 
     private static let loaded: [FinalCatalogSource: Result<Catalog, any Error>] = [
         .json: Result { try CatalogDataTests.load().aiFeaturedView },
@@ -201,9 +201,9 @@ enum FinalFingerprint {
         func r(_ p: Place) -> String {
             guard let x = p.rps else { return "-" }
             let country = x.country.keys.sorted().map { "\($0)=\(x.country[$0]!)" }.joined(separator: ",")
-            let interest = x.interest.keys.map(\.rawValue).sorted().map { "\($0)=\(x.interest[PlaceGroup(rawValue: $0)!]!)" }.joined(separator: ",")
+            let interest = x.interest.keys.map(\.rawValue).sorted().map { "\($0)=\(x.interest[Category(rawValue: $0)!]!)" }.joined(separator: ",")
             let ci = x.countryInterest.keys.sorted().map { c in
-                c + ":" + x.countryInterest[c]!.keys.map(\.rawValue).sorted().map { "\($0)=\(x.countryInterest[c]![PlaceGroup(rawValue: $0)!]!)" }.joined(separator: ",")
+                c + ":" + x.countryInterest[c]!.keys.map(\.rawValue).sorted().map { "\($0)=\(x.countryInterest[c]![Category(rawValue: $0)!]!)" }.joined(separator: ",")
             }.joined(separator: ";")
             return "\(String(describing: x.global))|\(country)|\(interest)|\(ci)"
         }
@@ -255,6 +255,24 @@ enum SecondExpect {
     static func card(_ id: String) -> Card { cards.first { $0.id == id }! }
 }
 
+/// The 327 US ski resorts added on 2026-12-23 (owner decision: all US ski resorts, tag `skiResorts`, EMPTY ratings and no AI opinions).
+/// A place is one of them when it is a US `ski_resort` with no model opinions at all (every older place has opinions).
+enum NewUSSkiPlaces {
+    static let count = 327
+    /// FNV digest of the sorted ids joined by newlines (captured from Scripts/data/catalog.json: the ids that are not in the pre-change catalog).
+    static let idDigest = "975377cb8348cc7c"
+    /// FNV digest of the sorted ids of the 22,634 places that existed before the US ski resorts (same format as `idDigest`).
+    static let preExistingIDDigest = "2a02a9a97437741e"
+
+    /// Eleven OLDER US places (all real ski resorts; Boyce Park wd:Q4952256 was removed from this set on 2026-12-24) (they have opinions and ratings) that gained the `skiResorts` tag from the US ski rule and nothing else:
+    /// their classification line (which includes interests) differs from the old pinned digest, so that digest excludes them.
+    static let retaggedOlder: Set<String> = ["wd:Q606131", "wd:Q813483", "wd:Q1547750", "wd:Q1548153", "wd:Q1624333", "wd:Q2027196", "wd:Q2362338", "wd:Q2665933", "wd:Q3021172", "wd:Q3285029", "wd:Q3821979"]
+
+    static func ids(_ places: [Place]) -> Set<String> {
+        Set(places.filter { $0.subtype == "ski_resort" && $0.countryCodes == ["US"] && $0.opinions == PlaceOpinions() }.map(\.id))
+    }
+}
+
 /// Both packages together: 19 + 11 ids, no overlap.
 enum AllPackageIDs {
     static let set: Set<String> = FinalExpect.idSet.union(SecondExpect.idSet)
@@ -271,7 +289,7 @@ enum PreviewRPS {
         let rps_country_interest: [String: [String: Double?]?]?
     }
 
-    static let url: URL = CatalogDataTests.fileURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    static let url: URL = RepoPaths.root
         .appendingPathComponent("support/rps-v2/full-20261222/deliver/normalized-preview.json")
 
     static func load() throws -> [String: Entry] {
@@ -283,9 +301,9 @@ enum PreviewRPS {
         var out: [String: Double] = [:]
         if let v = e.rps { out["/rps"] = v }
         for (c, v) in e.rps_country ?? [:] { if let v { out["/rps_country/\(c)"] = v } }
-        for (g, v) in e.rps_interest ?? [:] { if let v, PlaceGroup(rawValue: g) != nil { out["/rps_interest/\(g)"] = v } }
+        for (g, v) in e.rps_interest ?? [:] { if let v, Category(rawValue: g) != nil { out["/rps_interest/\(g)"] = v } }
         for (c, m) in e.rps_country_interest ?? [:] {
-            for (g, v) in m ?? [:] { if let v, PlaceGroup(rawValue: g) != nil { out["/rps_country_interest/\(c)/\(g)"] = v } }
+            for (g, v) in m ?? [:] { if let v, Category(rawValue: g) != nil { out["/rps_country_interest/\(c)/\(g)"] = v } }
         }
         return out
     }
@@ -300,9 +318,9 @@ enum PreviewRPS {
         return out
     }
 
-    static func groups(of p: Place) -> Set<PlaceGroup> {
-        var g = Set(p.interests.compactMap { PlaceGroup(rawValue: $0.rawValue) })
-        if p.hasBaseGroup { g.insert(p.group) }
+    static func groups(of p: Place) -> Set<Category> {
+        var g = Set(p.interests.compactMap { Category(rawValue: $0.rawValue) })
+        if p.hasKindCategory { g.insert(p.kindCategory!) }
         return g
     }
 
@@ -312,9 +330,9 @@ enum PreviewRPS {
         switch parts.first {
         case "rps": return true
         case "rps_country": return p.countryCodes.contains(parts[1])
-        case "rps_interest": return PlaceGroup(rawValue: parts[1]).map(groups(of: p).contains) ?? false
+        case "rps_interest": return Category(rawValue: parts[1]).map(groups(of: p).contains) ?? false
         case "rps_country_interest":
-            return p.countryCodes.contains(parts[1]) && (PlaceGroup(rawValue: parts[2]).map(groups(of: p).contains) ?? false)
+            return p.countryCodes.contains(parts[1]) && (Category(rawValue: parts[2]).map(groups(of: p).contains) ?? false)
         default: return false
         }
     }

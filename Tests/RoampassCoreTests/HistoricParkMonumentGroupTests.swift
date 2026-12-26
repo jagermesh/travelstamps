@@ -23,96 +23,97 @@ struct HistoricParkMonumentGroupTests {
     @Test(arguments: newSubtypes)
     func landmarkWithTheNewSubtypeIsInHistoricSites(_ subtype: String) throws {
         let p = try place("landmark", subtype)
-        #expect(p.group == .historicSites, "\(subtype): \(p.group)")
-        #expect(p.group(enabled: []) == .historicSites)
-        #expect(p.hasBaseGroup)
-        #expect(p.groups(enabled: [], hiddenBase: []) == [.historicSites])
-        #expect(p.isShown(enabled: []))
-        #expect(p.isShown(enabled: [], hiddenBase: []))
+        #expect(p.kindCategory == .historicSites, "\(subtype): \(p.kindCategory)")
+        #expect(p.primaryCategory(enabled: Enabled.of([])) == .historicSites)
+        #expect(p.hasKindCategory)
+        #expect(p.categories(in: Enabled.of([], hidden: [])) == [.historicSites])
+        #expect(p.isShown(in: Enabled.of([])))
+        #expect(p.isShown(in: Enabled.of([], hidden: [])))
     }
 
     @Test(arguments: newSubtypes)
     func theNewSubtypeIsNeverNatureReservesNorASecondBaseGroup(_ subtype: String) throws {
         let p = try place("landmark", subtype)
-        #expect(p.group != .natureReserves && p.group != .landmarks)
-        let all = Set(Interest.allCases)
-        let groups = p.groups(enabled: all, hiddenBase: [])
+        #expect(p.kindCategory != .natureReserves && p.kindCategory != .landmarks)
+        let all = Set(CategorySets.stored)
+        let groups = p.categories(in: Enabled.of(all, hidden: []))
         #expect(groups == [.historicSites], "no accidental interest or second base group: \(groups)")
-        #expect(PlaceGroup.baseGroups.filter(groups.contains) == [.historicSites])
+        #expect(Category.kindDerived.filter(groups.contains) == [.historicSites])
     }
 
     @Test(arguments: newSubtypes)
     func hidingHistoricSitesHidesThePlaceAndHidingAnotherBaseGroupDoesNot(_ subtype: String) throws {
         let p = try place("landmark", subtype)
-        #expect(p.groups(enabled: [], hiddenBase: [.historicSites]).isEmpty)
-        #expect(!p.isShown(enabled: [], hiddenBase: [.historicSites]))
-        for other in [PlaceGroup.landmarks, .natureReserves, .nationalParks, .stateAndRegionalParks] {
-            #expect(p.groups(enabled: [], hiddenBase: [other]) == [.historicSites], "hidden \(other)")
-            #expect(p.isShown(enabled: [], hiddenBase: [other]), "hidden \(other)")
+        #expect(p.categories(in: Enabled.of([], hidden: [.historicSites])).isEmpty)
+        #expect(!p.isShown(in: Enabled.of([], hidden: [.historicSites])))
+        for other in [Category.landmarks, .natureReserves, .nationalParks, .stateAndRegionalParks] {
+            #expect(p.categories(in: Enabled.of([], hidden: [other])) == [.historicSites], "hidden \(other)")
+            #expect(p.isShown(in: Enabled.of([], hidden: [other])), "hidden \(other)")
         }
     }
 
     @Test(arguments: newSubtypes)
-    func aNotFeaturedPlaceKeepsItsGroupButIsNotListedByItsBaseGroup(_ subtype: String) throws {
+    func aNotFeaturedPlaceIsStillAMemberOfItsKindCategory(_ subtype: String) throws {
         let p = try place("landmark", subtype, feat: false)
-        #expect(p.group == .historicSites)
-        #expect(p.groups(enabled: [], hiddenBase: []).isEmpty)
-        #expect(!p.isShown(enabled: []))
+        #expect(p.kindCategory == .historicSites)
+        #expect(p.categories(in: Enabled.of([], hidden: [])) == [.historicSites])
+        #expect(p.isShown(in: Enabled.of([])))
+        #expect(!p.isShown(in: []))
     }
 
     @Test(arguments: newSubtypes)
     func anInterestOfThePlaceAddsItsGroupButNeverReplacesTheBaseGroup(_ subtype: String) throws {
         let p = try place("landmark", subtype, interests: ["museums"])
-        #expect(p.group == .historicSites)
-        #expect(p.groups(enabled: [.museums], hiddenBase: []) == [.historicSites, .museums])
-        #expect(p.groups(enabled: [], hiddenBase: []) == [.historicSites])
+        #expect(p.kindCategory == .historicSites)
+        #expect(p.categories(in: Enabled.of([.museums], hidden: [])) == [.historicSites, .museums])
+        #expect(p.categories(in: Enabled.of([], hidden: [])) == [.historicSites])
         // Hiding the base group leaves the enabled interest.
-        #expect(p.groups(enabled: [.museums], hiddenBase: [.historicSites]) == [.museums])
+        #expect(p.categories(in: Enabled.of([.museums], hidden: [.historicSites])) == [.museums])
     }
 
     @Test(arguments: newSubtypes)
     func theNewSubtypesOnlyApplyToLandmarks(_ subtype: String) throws {
-        #expect(try place("protected", subtype).group == .natureReserves)
-        #expect(try place("national", subtype).group == .nationalParks)
-        #expect(try place("regional", subtype).group == .stateAndRegionalParks)
+        #expect(try place("protected", subtype).kindCategory == .natureReserves)
+        #expect(try place("national", subtype).kindCategory == .nationalParks)
+        #expect(try place("regional", subtype).kindCategory == .stateAndRegionalParks)
     }
 
     @Test(arguments: ["Historical_Park", "historical_Monument", "HISTORICAL_PARK", "historical", "historical_parks",
                       "historical-park", "historical park", " historical_park", "historical_monument ", "historic_monument",
                       "historical_site", "national_historical_park", "park", "monument_historical"])
     func nearMissSubtypesStayLandmarks(_ subtype: String) throws {
-        #expect(try place("landmark", subtype).group == .landmarks, "subtype '\(subtype)'")
+        #expect(try place("landmark", subtype).kindCategory == .landmarks, "subtype '\(subtype)'")
     }
 
     // Nearby cases that must not change.
 
     @Test func nationalMonumentSubtypeKeepsItsClassification() throws {
         // The real national_monument cards are all kind protected (nature reserves); only five ids are moved on the data side.
-        #expect(try place("protected", "national_monument").group == .natureReserves)
-        #expect(try place("landmark", "national_monument").group == .landmarks)
+        #expect(try place("protected", "national_monument").kindCategory == .natureReserves)
+        #expect(try place("landmark", "national_monument").kindCategory == .landmarks)
     }
 
     @Test func historicTownStaysHistoricSitesWithABaseGroup() throws {
         let p = try place("landmark", "historic_town")
-        #expect(p.group == .historicSites && p.hasBaseGroup)
-        #expect(p.groups(enabled: [], hiddenBase: []) == [.historicSites])
+        #expect(p.kindCategory == .historicSites && p.hasKindCategory)
+        #expect(p.categories(in: Enabled.of([], hidden: [])) == [.historicSites])
         // Case-sensitive, as before.
-        #expect(try place("landmark", "Historic_town").group == .landmarks)
+        #expect(try place("landmark", "Historic_town").kindCategory == .landmarks)
     }
 
     @Test(arguments: ["city", "capital", "airport"])
     func citiesCapitalsAndAirportsStillHaveNoBaseGroup(_ subtype: String) throws {
         let p = try place("landmark", subtype)
-        #expect(!p.hasBaseGroup)
-        #expect(p.groups(enabled: [], hiddenBase: []).isEmpty)
+        #expect(!p.hasKindCategory)
+        #expect(p.categories(in: Enabled.of([], hidden: [])).isEmpty)
     }
 
     @Test func existingHistoricSubtypesAreUnchanged() throws {
         for s in ["archaeological_site", "castle", "temple", "mosque", "cathedral", "basilica", "gate", "historic_town"] {
-            #expect(try place("landmark", s).group == .historicSites, "\(s)")
+            #expect(try place("landmark", s).kindCategory == .historicSites, "\(s)")
         }
         for s in ["monument", "tower", "museum", "mountain", "world_heritage", "dive_site", "island"] {
-            #expect(try place("landmark", s).group == .landmarks, "\(s)")
+            #expect(try place("landmark", s).kindCategory == .landmarks, "\(s)")
         }
     }
 }

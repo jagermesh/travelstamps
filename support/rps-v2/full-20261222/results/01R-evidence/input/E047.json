@@ -1,0 +1,530 @@
+{
+  "packet": "E047",
+  "places": [
+    {
+      "id": "wd:Q5594699",
+      "name": "Grand Isle State Park",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "state_park",
+      "region": "Louisiana",
+      "films": [],
+      "coordinates": [
+        29.2586,
+        -89.9547
+      ],
+      "facts": {
+        "shortDescription": "state park in Louisiana, United States"
+      },
+      "paths": [
+        "/rps_country_interest/US/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/stateAndRegionalParks": "Парк занимает восточную оконечность барьерного острова с пляжной полосой."
+      }
+    },
+    {
+      "id": "wd:Q1135017",
+      "name": "Mount Ciremai National Park",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "West Java",
+      "films": [],
+      "coordinates": [
+        -6.9072,
+        108.4158
+      ],
+      "facts": {
+        "shortDescription": "national park",
+        "inceptionYear": 2004,
+        "areaSquareKm": 155.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Парк охватывает территорию вокруг действующего вулкана Чиремай."
+      }
+    },
+    {
+      "id": "wd:Q1263979",
+      "name": "Duffey Lake Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "region": "British Columbia",
+      "films": [],
+      "coordinates": [
+        50.4042,
+        -122.342
+      ],
+      "facts": {
+        "shortDescription": "Canadian provincial park",
+        "inceptionYear": 1993
+      },
+      "paths": [
+        "/rps_country_interest/CA/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/CA/stateAndRegionalParks": "Озеро парка принимает воды Каюш-Крик и отдаёт сток этому же водотоку. Западная граница парка проходит у горы Рор.",
+        "/rps_interest/stateAndRegionalParks": "Озеро парка питается водами Каюш-Крик и имеет сток в тот же ручей. На западной границе парка находится гора Рор."
+      }
+    },
+    {
+      "id": "wd:Q3622007",
+      "name": "Area marina protetta Costa degli Infreschi e della Masseta",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "region": "Campania",
+      "films": [],
+      "coordinates": [
+        39.9992,
+        15.4324
+      ],
+      "facts": {
+        "shortDescription": "protected area in Italy (EUAP1228)",
+        "inceptionYear": 2009,
+        "areaSquareKm": 23.3
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Подводные луга Posidonia oceanica служат средой обитания охраняемого двустворчатого моллюска Pinna nobilis."
+      }
+    },
+    {
+      "id": "wd:Q1971197",
+      "name": "Belfry of Kortrijk",
+      "countries": [
+        {
+          "code": "BE",
+          "name": "Belgium"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "unesco"
+      ],
+      "kind": "landmark",
+      "subtype": "tower",
+      "region": "Flemish Region",
+      "films": [],
+      "coordinates": [
+        50.8276,
+        3.2656
+      ],
+      "facts": {
+        "shortDescription": "medieval bell tower in Kortrijk, Belgium"
+      },
+      "paths": [
+        "/rps_country_interest/BE/unesco",
+        "/rps_interest/unesco"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/BE/unesco": "С 1999 года башня входит в объект Всемирного наследия ЮНЕСКО, объединяющий колокольни Бельгии и Франции.",
+        "/rps_interest/unesco": "С 1999 года башня входит в объект Всемирного наследия ЮНЕСКО, объединяющий колокольни Бельгии и Франции."
+      }
+    },
+    {
+      "id": "wd:Q787425",
+      "name": "Papahānaumokuākea Marine National Monument",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "marine_protected_area",
+      "region": "Hawaii",
+      "films": [],
+      "coordinates": [
+        25.5,
+        -170.5
+      ],
+      "facts": {
+        "shortDescription": "national monument in the United States",
+        "inceptionYear": 2006,
+        "areaSquareKm": 1508870.0,
+        "managedBy": "United States Fish and Wildlife Service",
+        "unescoYear": 2010
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps": "Около четверти морских видов заповедной территории эндемичны для Гавайских островов.",
+        "/rps_country/US": "Морская охраняемая территория включает десять островов и атоллов северо-западной части Гавайского архипелага."
+      }
+    },
+    {
+      "id": "wd:Q11585",
+      "name": "Tulcea",
+      "countries": [
+        {
+          "code": "RO",
+          "name": "Romania"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Tulcea County",
+      "films": [],
+      "coordinates": [
+        45.1775,
+        28.8036
+      ],
+      "facts": {
+        "shortDescription": "capital of the county of Tulcea, Romania",
+        "inceptionYear": 1506,
+        "areaSquareKm": 200.0,
+        "elevationMeters": 30.0
+      },
+      "paths": [
+        "/rps_country/RO"
+      ],
+      "additional_facts": {
+        "/rps_country/RO": "В Тулче сохранились мечеть Азизие и здание нынешнего художественного музея, возведённые в османский период."
+      }
+    },
+    {
+      "id": "wd:Q154828",
+      "name": "Berlin Zoological Garden",
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "zoosAndGardens"
+      ],
+      "kind": "landmark",
+      "subtype": "zoo",
+      "region": "Berlin",
+      "films": [],
+      "coordinates": [
+        52.5083,
+        13.3375
+      ],
+      "facts": {
+        "shortDescription": "zoo in Germany",
+        "inceptionYear": 1844,
+        "managedBy": "William Schoenlank"
+      },
+      "paths": [
+        "/rps_country/DE"
+      ],
+      "additional_facts": {
+        "/rps_country/DE": "Берлинский зоопарк включает аквариум и имеет статус памятника культурного наследия Берлина."
+      }
+    },
+    {
+      "id": "wd:Q174461",
+      "name": "Ranchi",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Jharkhand",
+      "films": [],
+      "coordinates": [
+        23.3556,
+        85.3347
+      ],
+      "facts": {
+        "shortDescription": "capital of East Indian state Jharkhand",
+        "areaSquareKm": 652.0,
+        "elevationMeters": 651.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "К историческим достопримечательностям Ранчи относятся храм Джаганнатха и дворец Рату."
+      }
+    },
+    {
+      "id": "wd:Q2347510",
+      "name": "Wollumbin National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "New South Wales",
+      "films": [],
+      "coordinates": [
+        -28.3897,
+        153.2686
+      ],
+      "facts": {
+        "shortDescription": "National Park in New South Wales, Australia",
+        "inceptionYear": 1967,
+        "areaSquareKm": 4117.0,
+        "elevationMeters": 964.0,
+        "managedBy": "NSW National Parks and Wildlife Service"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/AU"
+      ],
+      "additional_facts": {
+        "/rps": "Парк Воллумбин окружает гору Уорнинг, часть сохранившейся кальдеры потухшего вулкана Твид.",
+        "/rps_country/AU": "Парк Воллумбин окружает гору Уорнинг, часть сохранившейся кальдеры потухшего вулкана Твид."
+      }
+    },
+    {
+      "id": "wd:Q168954",
+      "name": "Tripoli",
+      "countries": [
+        {
+          "code": "LB",
+          "name": "Lebanon"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "North Governorate",
+      "films": [],
+      "coordinates": [
+        34.4367,
+        35.8344
+      ],
+      "facts": {
+        "shortDescription": "city in northern Lebanon",
+        "areaSquareKm": 14.0,
+        "elevationMeters": 222.0
+      },
+      "paths": [
+        "/rps_country_interest/LB/regionalCities"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/LB/regionalCities": "Триполи включён в предварительный список всемирного наследия. С городом в каталоге связан памятник «Международная ярмарка Рашида Карами»."
+      }
+    },
+    {
+      "id": "wd:Q80484",
+      "name": "Patna",
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Bihar",
+      "films": [],
+      "coordinates": [
+        25.61,
+        85.1414
+      ],
+      "facts": {
+        "shortDescription": "metropolis and state capital of Bihar, India",
+        "areaSquareKm": 99.5,
+        "elevationMeters": 58.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В Кумхраре и Агам-Куане сохранились руины Паталипутры эпохи Ашоки."
+      }
+    },
+    {
+      "id": "wd:Q742598",
+      "name": "Għar Dalam",
+      "countries": [
+        {
+          "code": "MT",
+          "name": "Malta"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "region": "Southern Region",
+      "films": [],
+      "coordinates": [
+        35.8364,
+        14.528
+      ],
+      "facts": {
+        "shortDescription": "cave",
+        "elevationMeters": 23.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Пещера Гхар-Далам является археологическим объектом и музеем, а также относится к участкам сети Natura 2000."
+      }
+    },
+    {
+      "id": "wd:Q112581488",
+      "name": "Nilpena Ediacara National Park",
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "South Australia",
+      "films": [],
+      "coordinates": [
+        -30.8057,
+        138.1348
+      ],
+      "facts": {
+        "shortDescription": "national park in South Australia, Australia",
+        "inceptionYear": 2021,
+        "areaSquareKm": 606.2,
+        "managedBy": "Department for Environment and Water"
+      },
+      "paths": [
+        "/rps_country/AU"
+      ],
+      "additional_facts": {
+        "/rps_country/AU": "В пределах национального парка сосредоточено множество окаменелостей эдиакарского периода."
+      }
+    },
+    {
+      "id": "wd:Q11309665",
+      "name": "Kołobrzeg Lighthouse",
+      "countries": [
+        {
+          "code": "PL",
+          "name": "Poland"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "lighthouse",
+      "region": "West Pomeranian Voivodeship",
+      "films": [],
+      "coordinates": [
+        54.1864,
+        15.5542
+      ],
+      "facts": {
+        "shortDescription": "lighthouse in Poland",
+        "inceptionYear": 1945
+      },
+      "paths": [
+        "/rps_country/PL"
+      ],
+      "additional_facts": {
+        "/rps_country/PL": "Маяк входит в комплекс оборонительных сооружений Колобжега и имеет охранный статус недвижимого памятника."
+      }
+    },
+    {
+      "id": "wd:Q7683812",
+      "name": "Tantalus Provincial Park",
+      "countries": [
+        {
+          "code": "CA",
+          "name": "Canada"
+        }
+      ],
+      "groups": [
+        "stateAndRegionalParks"
+      ],
+      "kind": "regional",
+      "subtype": "nature_park",
+      "region": "British Columbia",
+      "films": [],
+      "coordinates": [
+        49.8417,
+        -123.283
+      ],
+      "facts": {
+        "shortDescription": "provincial park in British Columbia"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/CA",
+        "/rps_country_interest/CA/stateAndRegionalParks",
+        "/rps_interest/stateAndRegionalParks"
+      ],
+      "additional_facts": {
+        "/rps": "В границы парка полностью входят горы Альфа и Омега, а также высокогорное озеро Лавли-Уотер и водопад Мэдден.",
+        "/rps_country/CA": "В границы парка полностью входят горы Альфа и Омега, а также высокогорное озеро Лавли-Уотер и водопад Мэдден.",
+        "/rps_country_interest/CA/stateAndRegionalParks": "Парк создан для охраны участка дикой природы альпийского пояса горного хребта Танталус.",
+        "/rps_interest/stateAndRegionalParks": "Охраняемая территория парка расположена в альпийском поясе хребта Танталус."
+      }
+    }
+  ]
+}

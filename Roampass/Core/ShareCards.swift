@@ -1,6 +1,6 @@
 import Foundation
 
-/// One interest group as the Interests share card needs it.
+/// One category as the Interests share card needs it.
 struct ShareRingInput: Equatable, Sendable {
     let id: String
     let title: String
@@ -151,7 +151,7 @@ enum ShareCaption {
         let middle: String
         switch kind {
         case .countries: middle = "\(plural(c.places, "place", "places")) in \(plural(c.countries, "country", "countries"))"
-        case .interests: middle = "\(plural(c.places, "place", "places")) across \(plural(c.interests, "interest", "interests"))"
+        case .interests: middle = "\(plural(c.places, "place", "places")) across \(plural(c.interests, "category", "categories"))"
         case .medals: middle = "\(plural(c.badges, "badge", "badges")) earned"
         case .regions(let r):
             let label: String

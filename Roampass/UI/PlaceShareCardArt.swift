@@ -11,7 +11,7 @@ import SwiftUI
 struct PlaceShareInterest: Identifiable {
     var id: String
     var title: String
-    var symbol: String      // `PlaceGroup.symbol`
+    var symbol: String      // `Category.symbol`
     var tint: Color         // `Theme.color(for: group)`
 }
 

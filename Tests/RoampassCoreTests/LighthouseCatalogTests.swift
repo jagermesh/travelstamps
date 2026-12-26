@@ -38,13 +38,13 @@ struct LighthouseCatalogTests {
         let c = try CatalogDataTests.load()
         let l = Self.lighthouses(c)
         try #require(!l.isEmpty)
-        let worldwide = Set(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "").map(\.id))
+        let worldwide = Set(c.places(in: .global, homeCountry: "US", kind: .landmark, query: "", enabled: Enabled.of()).map(\.id))
         #expect(l.allSatisfy { worldwide.contains($0.id) || $0.isCountryOnly }, "Global lists every lighthouse except country-only ones (Russian, Saudi)")
         #expect(c.groups(in: .global, homeCountry: "US").contains(.landmark))
         var checked = 0
         for code in Set(l.compactMap { $0.countryCodes.first }).sorted().prefix(15) {
             let expected = Set(l.filter { $0.countryCodes.contains(code) }.map(\.id))
-            let home = Set(c.places(in: .home, homeCountry: code, kind: .landmark, query: "").map(\.id))
+            let home = Set(c.places(in: .home, homeCountry: code, kind: .landmark, query: "", enabled: Enabled.of()).map(\.id))
             #expect(expected.isSubset(of: home), "home \(code) misses \(expected.subtracting(home))")
             checked += 1
         }
@@ -139,29 +139,22 @@ struct LighthouseCatalogTests {
     // Owner 2026-12-22: no limits, all good places are in Explore. The old policy "fewer than half of the lighthouses are featured" is lifted:
     // a lighthouse is featured by its rating like every other place, never by a class rule.
     @Test func aLighthouseIsFeaturedByItsRatingAndNotByAClassRule() throws {
-        let c = try CatalogDataTests.load()
+        // Owner decision 2026-12-23: the featured status is `rps_featured` (best RPS >= 7); ai_rating and the manual overrides play no part.
+        let c = try BundledRpsCatalog.load()   // the real `rps_featured` flag is in the bundled database, not in catalog.json
         let l = Self.lighthouses(c)
         try #require(!l.isEmpty)
-        let root = CatalogDataTests.fileURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        let data = try Data(contentsOf: root.appendingPathComponent("Scripts/overrides.json"))
-        let overrides = try #require((try JSONSerialization.jsonObject(with: data) as? [String: Any])?["places"] as? [String: [String: Any]])
-        // The featured cut: the lowest combined rating among featured places that no override decides (lighthouses left out).
-        let ratings: [Double] = c.places.filter { !$0.retired && $0.isFeatured && $0.subtype != "lighthouse" && overrides[$0.id]?["feat"] == nil }
-            .compactMap(\.aiRating)
-        let cut = try #require(ratings.min())
-        let decided = l.filter { overrides[$0.id]?["feat"] == nil }
-        try #require(decided.count > 30, "lighthouses decided by the rating alone: \(decided.count)")
-        let wrong = decided.filter { $0.isFeatured != (($0.aiRating ?? 0) >= cut) }.map { "\($0.id) \($0.name) rating \(String(describing: $0.aiRating)) featured \($0.isFeatured)" }
-        #expect(wrong.isEmpty, "lighthouses whose flag disagrees with the cut \(cut): \(wrong.prefix(3)) (\(wrong.count))")
+        try #require(l.count > 30, "lighthouses: \(l.count)")
+        let wrong = l.filter { $0.isFeatured != BundledRpsCatalog.isRpsFeatured($0) }.map { "\($0.id) \($0.name) best RPS \(String(describing: BundledRpsCatalog.best($0))) featured \($0.isFeatured)" }
+        #expect(wrong.isEmpty, "lighthouses whose flag disagrees with best RPS >= 7: \(wrong.prefix(3)) (\(wrong.count))")
         // Neither all nor none: the rating decides, not the class.
         let featured = l.filter(\.isFeatured).count
         #expect(featured > 0 && featured < l.count, "featured lighthouses: \(featured) of \(l.count)")   // measured 29 of 58
     }
 
-    // MARK: Interest tags in the real catalog
+    // MARK: Category tags in the real catalog
 
     // Only the top places of each interest carry the tag; the catalog keeps the other popular ones untagged.
-    private static func tagged(_ c: Catalog, _ i: Interest) -> [Place] {
+    private static func tagged(_ c: Catalog, _ i: Category) -> [Place] {
         c.places.filter { !$0.retired && $0.interests.contains(i) }
     }
 
@@ -214,7 +207,7 @@ struct LighthouseCatalogTests {
         let data = try Data(contentsOf: CatalogDataTests.fileURL)
         let root = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let places = try #require(root["places"] as? [[String: Any]])
-        let known = Set(Interest.allCases.map(\.rawValue))
+        let known = Set(CategorySets.stored.map(\.rawValue))
         var values: [String] = []
         for place in places {
             if let v = place["interest"] { #expect(v is String, "legacy interest must be a string"); values += [v as? String].compactMap { $0 } }

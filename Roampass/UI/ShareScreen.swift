@@ -51,8 +51,8 @@ struct ShareCardModels {
             for c in Set(p.countryCodes.map { $0.uppercased() }) { byCountry[c, default: 0] += 1 }
         }
 
-        // Interest rings: the groups of the award interests (not the five base groups).
-        let rings = snapshot.groups.filter { $0.group.interest != nil }.map {
+        // Category rings: the groups of the award categories that are stored per place (not the five kind-derived ones).
+        let rings = snapshot.groups.filter { !$0.group.isKindDerived }.map {
             ShareRingInput(id: $0.group.rawValue, title: $0.group.title, visited: $0.visited, total: $0.total)
         }
         let ringSel = ShareCards.interestRings(rings, limit: ShareCards.maxStoryRings)  // the Feed art view shows the first 8 of these
@@ -69,7 +69,7 @@ struct ShareCardModels {
 
         interests = ringSel.map { sel in
             ShareCardInterests(places: places, countries: countryCodes.count, rings: sel.map { r in
-                let group = PlaceGroup(rawValue: r.id)
+                let group = Category(rawValue: r.id)
                 return ShareCardInterestRing(id: r.id, title: r.title, symbol: group?.symbol ?? "mappin",
                                              tint: group.map(Theme.color(for:)) ?? Theme.accent, visited: r.visited, total: r.total)
             })
@@ -304,7 +304,7 @@ struct ShareScreen: View {
         switch variant {
         case .rank: return "Traveler rank card"
         case .badge: return "Badge card"
-        case .card(.interests): return "Interests card"
+        case .card(.interests): return "Categories card"
         case .card(.medals): return "Badges card"
         case .card(.countries): return "Countries card"
         case .card(.regions(let r)):

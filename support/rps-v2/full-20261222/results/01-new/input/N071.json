@@ -1,0 +1,174 @@
+{
+  "packet": "N071",
+  "places": [
+    {
+      "id": "wd:Q6388924",
+      "name": "Kendall Mountain",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "region": "Colorado",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        37.7933,
+        -107.629
+      ],
+      "facts": {
+        "shortDescription": "ski area in Colorado, United States"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/skiResorts",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q3285029",
+      "name": "Mammoth Mountain Ski Area",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "region": "California",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        37.6507,
+        -119.0374
+      ],
+      "facts": {
+        "shortDescription": "ski resort in California, United States"
+      },
+      "paths": [
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {
+        "/rps_country_interest/US/landmarks": "Перепад высот горнолыжной зоны составляет 940 м, вершина расположена на высоте 3371 м."
+      }
+    },
+    {
+      "id": "wd:Q6804123",
+      "name": "Meany Lodge",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "region": "Washington",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        47.2803,
+        -121.321
+      ],
+      "facts": {
+        "shortDescription": "ski area in Washington, United States"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/skiResorts",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q14711916",
+      "name": "Killington Ski Resort",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "region": "Vermont",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        43.6258,
+        -72.7978
+      ],
+      "facts": {
+        "shortDescription": "ski resort in Vermont, USA"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/US",
+        "/rps_country_interest/US/landmarks",
+        "/rps_country_interest/US/skiResorts",
+        "/rps_interest/landmarks",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {}
+    },
+    {
+      "id": "wd:Q2362338",
+      "name": "Copper Mountain",
+      "kind": "landmark",
+      "subtype": "ski_resort",
+      "groups": [
+        "landmarks",
+        "skiResorts"
+      ],
+      "region": "Colorado",
+      "films": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "coordinates": [
+        39.5017,
+        -106.156
+      ],
+      "facts": {
+        "managedBy": "Powdr",
+        "shortDescription": "Ski resort in Colorado, USA"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country_interest/US/skiResorts",
+        "/rps_interest/skiResorts"
+      ],
+      "additional_facts": {
+        "/rps": "Трассы для новичков сосредоточены на западе курорта, сложные — на востоке и обратной стороне горы. На горе Такер имеются только трассы чёрных категорий."
+      }
+    }
+  ]
+}

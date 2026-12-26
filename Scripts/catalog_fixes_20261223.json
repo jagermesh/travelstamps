@@ -1,6 +1,6 @@
 {
  "version": 1,
- "description": "Owner catalog corrections of 2026-12-23 (packages catalog-final-20261223 and catalog-second-20261223), applied by Scripts/catalog_fixes.py at the END of build_catalog.build() and by Scripts/apply_catalog_fixes.py on catalog.json. Final-state values per stable id: `after` replaces the field (null = the key is absent); `before` is the expected old value (null = absent) and is only checked, never restored. Ids, visits, user settings, feat / ai_featured, art and every field not listed here are never touched.",
+ "description": "Owner catalog corrections of 2026-12-23 (packages catalog-final-20261223 and catalog-second-20261223; third package of 2026-12-25, catalog-third-current; fourth package catalog-fourth-20261225 identity-176 and identity-167 of 2026-12-25; catalog-sixth, which adds its region fields to the existing entry of an id; catalog-eighth of 2026-12-26), applied by Scripts/catalog_fixes.py at the END of build_catalog.build() and by Scripts/apply_catalog_fixes.py on catalog.json. Final-state values per stable id: `after` replaces the field (null = the key is absent); `before` is the expected old value (null = absent) and is only checked, never restored. Ids, visits, user settings, feat / ai_featured, art and every field not listed here are never touched.",
  "catalog_sha256_before": "98b29da6f8d30fffadef7ab284c7732a6d38918182b35935d0728e19141ea57c",
  "places": {
   "wd:Q155246": {
@@ -121,6 +121,17 @@
     "interests": {
      "before": [
       "regionalCities"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q692174": {
+   "package": "catalog-third-current",
+   "fields": {
+    "interests": {
+     "before": [
+      "unesco"
      ],
      "after": null
     }
@@ -262,6 +273,21 @@
     }
    }
   },
+  "wd:Q5661721": {
+   "package": "catalog-third-current",
+   "fields": {
+    "name": {
+     "before": "John Tanner State Park",
+     "after": "John Tanner Park"
+    },
+    "formerNames": {
+     "before": null,
+     "after": [
+      "John Tanner State Park"
+     ]
+    }
+   }
+  },
   "wd:Q5944942": {
    "package": "catalog-second-20261223",
    "fields": {
@@ -369,6 +395,1456 @@
     "subtype": {
      "before": "national_monument",
      "after": "historical_monument"
+    }
+   }
+  },
+  "wd:Q4930619": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "regions": {
+     "before": [
+      "Washington",
+      "Oregon"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q6385971": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "regions": {
+     "before": [
+      "Idaho",
+      "Utah",
+      "Wyoming"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q6730786": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "regions": {
+     "before": [
+      "Idaho",
+      "Utah"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q7158509": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "regions": {
+     "before": [
+      "Idaho",
+      "Utah",
+      "Wyoming"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q7227275": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "regions": {
+     "before": [
+      "Idaho",
+      "Utah"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q7804716": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "regions": {
+     "before": [
+      "Oregon",
+      "British Columbia",
+      "Idaho",
+      "Washington"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q1003394": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1005993": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1058626": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1073123": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    },
+    "region": {
+     "before": "Tianshan Mountains",
+     "after": "Tashkent Region"
+    },
+    "regions": {
+     "before": null,
+     "after": null
+    }
+   }
+  },
+  "wd:Q1137200": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1206060": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1231413": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q13231225": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1335490": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1411685": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1414722": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1502252": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1540224": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1588256": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1629394": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q16602030": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q16953614": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q1806472": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q18180984": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2048727": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2180837": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2274046": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2292116": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2366796": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2367178": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2509456": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q256064": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q257350": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q259613": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2603685": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q265487": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2717359": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2717381": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2747063": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2859512": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q2963663": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q3051592": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q3107623": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    },
+    "region": {
+     "before": "Catalonia",
+     "after": "Aragon"
+    },
+    "regions": {
+     "before": [
+      "Catalonia",
+      "Aragon",
+      "Basque Country",
+      "Navarre",
+      "Nouvelle-Aquitaine",
+      "Occitania"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q3224379": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q3320514": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q3355386": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q3397857": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q3398641": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q3497349": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q3497463": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q3541511": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q3553510": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    },
+    "region": {
+     "before": "La Rioja",
+     "after": "La Rioja"
+    },
+    "regions": {
+     "before": [
+      "La Rioja",
+      "Castile and León"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q3750961": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    },
+    "region": {
+     "before": "Community of Madrid",
+     "after": "Community of Madrid"
+    },
+    "regions": {
+     "before": [
+      "Community of Madrid",
+      "Castile and León"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q3830853": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q383744": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q4251293": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q433534": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q485409": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q4929499": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q498303": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q5038784": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q55639779": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q562341": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q5875140": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q588136": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q625867": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q688964": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q693610": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q7461503": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q746545": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q752368": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    },
+    "region": {
+     "before": "Catalonia",
+     "after": "Aragon"
+    },
+    "regions": {
+     "before": [
+      "Catalonia",
+      "Aragon",
+      "Basque Country",
+      "Navarre",
+      "Nouvelle-Aquitaine",
+      "Occitania"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q762945": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q764229": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q787069": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    },
+    "region": {
+     "before": "Beirut Governorate",
+     "after": "Keserwan-Jbeil Governorate"
+    },
+    "regions": {
+     "before": null,
+     "after": null
+    }
+   }
+  },
+  "wd:Q791858": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q844809": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q859485": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q875914": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q894120": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q969723": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q974478": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    },
+    "region": {
+     "before": "Provence-Alpes-Côte d'Azur",
+     "after": "Auvergne-Rhône-Alpes"
+    },
+    "regions": {
+     "before": [
+      "Provence-Alpes-Côte d'Azur",
+      "Auvergne-Rhône-Alpes"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q980500": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q995986": {
+   "package": "catalog-fourth-20261225",
+   "fields": {
+    "interests": {
+     "before": null,
+     "after": [
+      "skiResorts"
+     ]
+    }
+   }
+  },
+  "wd:Q747987": {
+   "package": "identity-176",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q205842": {
+   "package": "identity-176",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q1641728": {
+   "package": "identity-176",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q766490": {
+   "package": "identity-176",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q983604": {
+   "package": "identity-176",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q911049": {
+   "package": "identity-176",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q7675610": {
+   "package": "identity-176",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q904354": {
+   "package": "identity-176",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q482993": {
+   "package": "identity-176",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q58337": {
+   "package": "identity-167",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts",
+      "regionalCities"
+     ],
+     "after": [
+      "regionalCities"
+     ]
+    }
+   }
+  },
+  "wd:Q1011157": {
+   "package": "identity-167",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q16960629": {
+   "package": "identity-167",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q3643852": {
+   "package": "identity-167",
+   "fields": {
+    "interests": {
+     "before": [
+      "unesco"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q877609": {
+   "package": "identity-167",
+   "fields": {
+    "interests": {
+     "before": [
+      "unesco"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q838691": {
+   "package": "identity-167",
+   "fields": {
+    "interests": {
+     "before": [
+      "zoosAndGardens",
+      "museums"
+     ],
+     "after": [
+      "museums"
+     ]
+    }
+   }
+  },
+  "wd:Q203122": {
+   "package": "identity-167",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts",
+      "regionalCities"
+     ],
+     "after": [
+      "regionalCities"
+     ]
+    }
+   }
+  },
+  "wd:Q291233": {
+   "package": "identity-167",
+   "fields": {
+    "interests": {
+     "before": [
+      "waterfalls"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q142082": {
+   "package": "identity-167",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q18748726": {
+   "package": "identity-167",
+   "fields": {
+    "interests": {
+     "before": [
+      "zoosAndGardens",
+      "unesco"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q1405154": {
+   "package": "catalog-sixth",
+   "fields": {
+    "region": {
+     "before": "Boeny",
+     "after": "Melaky"
+    },
+    "regions": {
+     "before": null,
+     "after": null
+    }
+   }
+  },
+  "wd:Q5532980": {
+   "package": "catalog-sixth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q4735507": {
+   "package": "catalog-sixth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q4905734": {
+   "package": "catalog-sixth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q4929408": {
+   "package": "catalog-sixth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q6436402": {
+   "package": "catalog-sixth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q6924576": {
+   "package": "catalog-sixth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q7060528": {
+   "package": "catalog-sixth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q7534868": {
+   "package": "catalog-sixth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q7596835": {
+   "package": "catalog-sixth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q7680872": {
+   "package": "catalog-sixth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q924944": {
+   "package": "catalog-eighth",
+   "fields": {
+    "name": {
+     "before": "Luna Park",
+     "after": "Luna Park (1903–1944)"
+    },
+    "interests": {
+     "before": [
+      "entertainmentParks"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q14709259": {
+   "package": "catalog-eighth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q8032488": {
+   "package": "catalog-eighth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q7580543": {
+   "package": "catalog-eighth",
+   "fields": {
+    "interests": {
+     "before": [
+      "skiResorts"
+     ],
+     "after": null
+    }
+   }
+  },
+  "wd:Q6602806": {
+   "package": "catalog-eighth",
+   "fields": {
+    "interests": {
+     "before": [
+      "entertainmentParks"
+     ],
+     "after": [
+      "zoosAndGardens"
+     ]
+    },
+    "subtype": {
+     "before": "theme_park",
+     "after": "zoo"
+    },
+    "biome": {
+     "before": "city",
+     "after": "plains"
+    }
+   }
+  },
+  "wd:Q198106": {
+   "package": "catalog-eighth",
+   "fields": {
+    "subtype": {
+     "before": "cathedral",
+     "after": "historical_monument"
+    },
+    "interests": {
+     "before": [
+      "sacredPlaces"
+     ],
+     "after": [
+      "sacredPlaces"
+     ]
+    }
+   }
+  },
+  "wd:Q890652": {
+   "package": "catalog-eighth",
+   "fields": {
+    "name": {
+     "before": "Our Lady of Promise",
+     "after": "Our Lady of Ljeviš"
     }
    }
   }

@@ -88,7 +88,7 @@ enum DemoData {
         }
         settings.setHomeCountry("US")
         // Every category switched on and the scope worldwide, so all rings and lists show the demo places.
-        for group in PlaceGroup.allCases { settings.setGroup(group, enabled: true) }
+        settings.setCategories(Set(Category.allCases))
         settings.setScope(.worldwide, catalog: catalog)
         for (index, seed) in seeds.enumerated() where catalog.place(id: seed.id) != nil {
             let date: Date?

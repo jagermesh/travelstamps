@@ -28,7 +28,7 @@ struct CatalogMultiRegionTests {
     static func ids(_ ps: [Place]) -> [String] { ps.map(\.id) }
 
     static func search(_ c: Catalog, _ q: String, scope: Scope = .global, kind: PlaceKind? = nil) -> [Place] {
-        c.places(in: scope, homeCountry: "US", kind: kind, query: q)
+        c.places(in: scope, homeCountry: "US", kind: kind, query: q, enabled: Enabled.of())
     }
 
     // MARK: decoding
@@ -233,7 +233,7 @@ struct CatalogMultiRegionTests {
             Self.place("wd:2", "Single", region: "Alpha")
                 .replacingOccurrences(of: "\"latitude\"", with: "\"pop\":9,\"latitude\""),
         ])
-        let got = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [])
+        let got = c.popular(in: .global, homeCountry: "US", kind: nil, limit: 10, excluding: [], enabled: Enabled.of())
         #expect(Self.ids(got) == ["wd:1", "wd:2"], "nothing is rated: folded name (Multi, Single); the higher popularity of Single does not rank")
     }
 }
@@ -315,14 +315,14 @@ struct CatalogMultiRegionDataTests {
 
     @Test func searchingMontanaGloballyFindsYellowstone() throws {
         let c = try Self.load()
-        let hits = c.places(in: .global, homeCountry: "US", kind: nil, query: "montana")
+        let hits = c.places(in: .global, homeCountry: "US", kind: nil, query: "montana", enabled: Enabled.of())
         #expect(hits.contains { $0.name == "Yellowstone National Park" })
     }
 
     @Test func searchingIdahoAndWyomingFindsYellowstone() throws {
         let c = try Self.load()
         for q in ["idaho", "wyoming", "IDAHO"] {
-            let hits = c.places(in: .global, homeCountry: "US", kind: nil, query: q)
+            let hits = c.places(in: .global, homeCountry: "US", kind: nil, query: q, enabled: Enabled.of())
             #expect(hits.contains { $0.name == "Yellowstone National Park" }, "query \(q)")
         }
     }

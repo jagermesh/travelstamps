@@ -1,5 +1,5 @@
 {
- "comment": "Details fields that must never be bundled (owner decisions). Key = place id, value = list of record fields to drop. Applied by details_blocklist.apply() before every details.sqlite save (build_details, details_for_new, fill_details).",
+ "comment": "Details fields that must never be bundled (drop: id -> fields) and owner values that replace a fetched one (set: id -> {field: value}). dropArticle: id -> Wikipedia URLs that describe a different object; while the record links one, the link, the summary and the Wikipedia credit are removed together. All are applied by details_store.save(), so every builder (apply_facts too) keeps them.",
  "drop": {
   "wd:Q157065": [
    "website"
@@ -51,6 +51,51 @@
   ],
   "wd:Q4314838": [
    "website"
+  ],
+  "wd:Q492185": [
+   "areaSquareKm"
+  ],
+  "wd:Q116155241": [
+   "areaSquareKm"
+  ],
+  "wd:Q3312744": [
+   "inceptionYear",
+   "inceptionPrecision",
+   "openedYear"
+  ]
+ },
+ "dropValue": {
+  "wd:Q5175791": {
+   "shortDescription": "ski area in Colorado, United States"
+  },
+  "wd:Q1456395": {
+   "shortDescription": "ski resort in Italy"
+  },
+  "wd:Q3393181": {
+   "shortDescription": "neighborhood of Cagliari"
+  },
+  "wd:Q7237754": {
+   "shortDescription": "village in Cape Verde"
+  },
+  "wd:Q5325023": {
+   "shortDescription": "human settlement in Aruba"
+  },
+  "wd:Q1071889": {
+   "shortDescription": "locality in Waikato, New Zealand"
+  }
+ },
+ "set": {
+  "wd:Q2044535": {
+   "architect": "Renzo Piano"
+  }
+ },
+ "dropArticle": {
+  "wd:Q935991": [
+   "https://en.wikipedia.org/wiki/Cave_of_Zeus",
+   "https://en.wikipedia.org/wiki/Psychro_Cave"
+  ],
+  "wd:Q1679526": [
+   "https://en.wikipedia.org/wiki/Teshik-Tash_1"
   ]
  }
 }

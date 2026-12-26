@@ -9,8 +9,9 @@ struct AwardsSnapshot: Sendable {
         /// The country the Progress rings are scoped to (Home, or the chosen country).
         var progressHome: String
         var keys: Set<VisitKey>
-        var interests: Set<Interest> = []
-        var hiddenBase: Set<PlaceGroup> = []
+        /// Whether the Cities layer (`regionalCities`) is switched on: the only Settings choice that reaches the rings, so the only one
+        /// that recomputes the snapshot.
+        var citiesLayer = false
         var tips: [TipRecord] = []
         /// Completion medals remembered by the `CompletionLedger`.
         var remembered: [RememberedCompletion] = []
@@ -28,17 +29,17 @@ struct AwardsSnapshot: Sendable {
     var groups: [GroupProgress]
     var months: [Month]
     var hasVisits: Bool
-    /// Places per interest, with the series umbrellas the visits reveal (the denominators of the interest sections).
-    var interestTotals: [Interest: Int]
+    /// Places per category, with the series umbrellas the visits reveal (the denominators of the category sections).
+    var interestTotals: [Category: Int]
 
     static func compute(_ input: Input, visits: [Visit], catalog: Catalog) -> AwardsSnapshot {
-        let awards = Awards.compute(visits: visits, catalog: catalog, homeCountry: input.home, interests: input.interests,
-                                     hiddenBase: input.hiddenBase, tips: input.tips, remembered: input.remembered)
+        let awards = Awards.compute(visits: visits, catalog: catalog, homeCountry: input.home,
+                                     tips: input.tips, remembered: input.remembered)
         let collections = Awards.collections(visits: visits, catalog: catalog, homeCountry: input.home, remembered: input.remembered)
-        let events = ActivityJournal.build(visits: visits, catalog: catalog, homeCountry: input.home, interests: input.interests,
-                                         hiddenBase: input.hiddenBase, tips: input.tips, remembered: input.remembered)
-        let summary = Progress.summary(catalog: catalog, visits: visits, scope: input.scope, homeCountry: input.progressHome, interests: input.interests,
-                                       hiddenBase: input.hiddenBase)
+        let events = ActivityJournal.build(visits: visits, catalog: catalog, homeCountry: input.home,
+                                         tips: input.tips, remembered: input.remembered)
+        let summary = Progress.summary(catalog: catalog, visits: visits, scope: input.scope, homeCountry: input.progressHome,
+                                       enabled: input.citiesLayer ? [.regionalCities] : [])
         let calendar = Calendar.current
         let formatter = DateFormatter()
         formatter.setLocalizedDateFormatFromTemplate("MMMM yyyy")

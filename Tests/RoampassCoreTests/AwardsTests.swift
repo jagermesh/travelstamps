@@ -58,8 +58,8 @@ struct AwardsTests {
         // Six base series, then one series per AWARD interest (always, whatever is enabled in Settings). The browsing-only
         // `regionalCities` interest has no series.
         #expect(r.map(\.series) == [.places, .checkIns, .countries, .continents, .firsts, .curiosity]
-                + Array(repeating: AwardSeries.interest, count: Interest.awardInterests.count))
-        #expect(r.compactMap(\.interest) == Interest.awardInterests)
+                + Array(repeating: AwardSeries.interest, count: CategorySets.award18.count))
+        #expect(r.compactMap(\.interest) == CategorySets.award18)
         #expect(AwardSeries.allCases == [.places, .checkIns, .countries, .continents, .firsts, .curiosity, .interest, .collection, .supporter])
         #expect(r.allSatisfy { $0.earned.isEmpty })
         let next = r.map(\.next)

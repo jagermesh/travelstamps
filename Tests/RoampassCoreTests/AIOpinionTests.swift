@@ -84,15 +84,15 @@ struct AIOpinionTests {
         }
         let a = try TestFixtures.catalog(places: withAI), b = try TestFixtures.catalog(places: withoutAI)
         #expect(a.places.map(\.id) == b.places.map(\.id) && a.places.map(\.isFeatured) == b.places.map(\.isFeatured))
-        #expect(a.places.map(\.group) == b.places.map(\.group))
+        #expect(a.places.map(\.kindCategory) == b.places.map(\.kindCategory))
         for scope in [Scope.global, .home] {
-            #expect(a.places(in: scope, homeCountry: "US", kind: nil, query: "", featuredOnly: true).map(\.id)
-                    == b.places(in: scope, homeCountry: "US", kind: nil, query: "", featuredOnly: true).map(\.id))
-            #expect(a.places(in: scope, homeCountry: "US", kind: nil, query: "a").map(\.id) == b.places(in: scope, homeCountry: "US", kind: nil, query: "a").map(\.id))
-            #expect(a.popular(in: scope, homeCountry: "US", kind: nil, limit: 10, excluding: []).map(\.id)
-                    == b.popular(in: scope, homeCountry: "US", kind: nil, limit: 10, excluding: []).map(\.id))
+            #expect(a.places(in: scope, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of()).map(\.id)
+                    == b.places(in: scope, homeCountry: "US", kind: nil, query: "", featuredOnly: true, enabled: Enabled.of()).map(\.id))
+            #expect(a.places(in: scope, homeCountry: "US", kind: nil, query: "a", enabled: Enabled.of()).map(\.id) == b.places(in: scope, homeCountry: "US", kind: nil, query: "a", enabled: Enabled.of()).map(\.id))
+            #expect(a.popular(in: scope, homeCountry: "US", kind: nil, limit: 10, excluding: [], enabled: Enabled.of()).map(\.id)
+                    == b.popular(in: scope, homeCountry: "US", kind: nil, limit: 10, excluding: [], enabled: Enabled.of()).map(\.id))
         }
-        #expect(Progress.summary(catalog: a, visits: [], scope: .global, homeCountry: "US") == Progress.summary(catalog: b, visits: [], scope: .global, homeCountry: "US"))
+        #expect(Progress.summary(catalog: a, visits: [], scope: .global, homeCountry: "US", enabled: Enabled.of()) == Progress.summary(catalog: b, visits: [], scope: .global, homeCountry: "US", enabled: Enabled.of()))
         #expect(try #require(a.place(id: "b")).isFeatured == false, "the model's featured opinion does not make a place featured")
     }
 
@@ -113,11 +113,15 @@ struct AIOpinionTests {
     @Test func everyRealPlaceHasAClaudeOpinionAndAGPTOneExactlyWhereTheFileHasIt() throws {
         let c = try CatalogDataTests.load()
         let gptFile = try file("gpt-6.2").places
-        let missingClaude = c.places.filter { $0.opinions.claude == nil }
+        // The 327 US ski resorts of 2026-12-23 are the only places without opinions (owner decision: empty ratings for now); see NewUSSkiPlacesTests.
+        let newSki = NewUSSkiPlaces.ids(c.places)
+        #expect(newSki.count == NewUSSkiPlaces.count)
+        let missingClaude = c.places.filter { $0.opinions.claude == nil && !newSki.contains($0.id) }
         #expect(missingClaude.isEmpty, "\(missingClaude.count) places without a Claude opinion, e.g. \(missingClaude.prefix(3).map(\.id))")
-        let wrongGPT = c.places.filter { ($0.opinions.gpt != nil) != (gptFile[$0.id] != nil) }
+        let wrongGPT = c.places.filter { !newSki.contains($0.id) && ($0.opinions.gpt != nil) != (gptFile[$0.id] != nil) }
         #expect(wrongGPT.isEmpty, "GPT opinion present iff the file has the place: \(wrongGPT.prefix(3).map(\.id)) (\(wrongGPT.count))")
         let withGPT = c.places.filter { $0.opinions.gpt != nil }.count
+        #expect(c.places.filter { newSki.contains($0.id) && ($0.opinions.gpt != nil || gptFile[$0.id] != nil) }.isEmpty, "a new ski resort has a GPT opinion")
         // The opinion files still carry 24 ids the catalog dropped (all aliased: 16 from earlier batches and audit phase 1 plus 8 duplicate pairs merged in phase 2); every other place is in both.
         let dropped = Set(gptFile.keys).subtracting(c.places.map(\.id))
         #expect(dropped.count == 24 && dropped.isSubset(of: Set(c.aliases.keys)), "file ids not in the catalog: \(dropped.sorted())")
@@ -125,10 +129,10 @@ struct AIOpinionTests {
         #expect(withGPT == gptFile.count - dropped.count, "places with a GPT opinion: \(withGPT), file \(gptFile.count), dropped \(dropped.count)")
         #expect((21_900...23_200).contains(live.count), "live places: \(live.count)")   // measured 22,566 after audit phase 2 (21,850 before)
         // Both models cover every live place now (GPT batch 0093 merged, audit phase 3): none is Claude-only any more.
-        let withoutGPT = live.filter { $0.opinions.gpt == nil }.map(\.id)
+        let withoutGPT = live.filter { $0.opinions.gpt == nil && !newSki.contains($0.id) }.map(\.id)
         #expect(withoutGPT.isEmpty, "live places without a GPT opinion: \(withoutGPT.prefix(3)) (\(withoutGPT.count))")
         // Every entry of `c.places` is checked here (retired ones included, if there were any); the counts above are of live places.
-        for p in c.places {
+        for p in c.places where !newSki.contains(p.id) {
             for o in [p.opinions.claude, p.opinions.gpt].compactMap({ $0 }) {
                 let r = [o.globalRating, o.categoryRating, o.countryRating, o.countryCategoryRating]
                 guard r.allSatisfy({ (0...10).contains($0) && abs(($0 * 10).rounded() - $0 * 10) < 1e-9 }) else {
@@ -154,7 +158,9 @@ struct AIOpinionTests {
         let c = try CatalogDataTests.load()
         let claude = try file("claude-sonnet").places, gpt = try file("gpt-6.2").places
         var bad: [String] = []
-        for p in c.places {
+        let newSki = NewUSSkiPlaces.ids(c.places)
+        #expect(claude.keys.allSatisfy { !newSki.contains($0) } && gpt.keys.allSatisfy { !newSki.contains($0) }, "the opinion files know no new ski resort")
+        for p in c.places where !newSki.contains(p.id) {
             // A place missing from the GPT file has no GPT opinion in the catalog either (checked above); only Claude is compared.
             guard let a = p.opinions.claude, let x = claude[p.id] else { bad.append(p.id); continue }
             if gpt[p.id] == nil {

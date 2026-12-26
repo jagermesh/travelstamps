@@ -1,0 +1,536 @@
+{
+  "packet": "E022",
+  "places": [
+    {
+      "id": "wd:Q1571753",
+      "name": "Hallingskarvet National Park",
+      "countries": [
+        {
+          "code": "NO",
+          "name": "Norway"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "region": "Buskerud",
+      "regions": [
+        "Buskerud",
+        "Vestland"
+      ],
+      "films": [],
+      "coordinates": [
+        60.6,
+        7.7
+      ],
+      "facts": {
+        "shortDescription": "national park in Norway",
+        "inceptionYear": 2006,
+        "areaSquareKm": 451.6
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/NO"
+      ],
+      "additional_facts": {
+        "/rps": "На территории парка обитает многочисленная популяция дикого северного оленя, сохранение которой учитывалось при создании парка.",
+        "/rps_country/NO": "В состав парка входят высокогорное плато, ледник Варгебреен и несколько долин, сформированных оледенениями."
+      }
+    },
+    {
+      "id": "wd:Q11445",
+      "name": "Malang",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "East Java",
+      "films": [],
+      "coordinates": [
+        -7.9689,
+        112.6327
+      ],
+      "facts": {
+        "shortDescription": "city in East Java Province, Indonesia",
+        "areaSquareKm": 145.3,
+        "elevationMeters": 476.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Колониальное архитектурное наследие Маланга включает готические церковь Каютанган и собор Иджен."
+      }
+    },
+    {
+      "id": "wd:Q3118982",
+      "name": "Urdaibai",
+      "countries": [
+        {
+          "code": "ES",
+          "name": "Spain"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "nature_reserve",
+      "region": "Basque Country",
+      "films": [],
+      "coordinates": [
+        43.35,
+        -2.68
+      ],
+      "facts": {
+        "shortDescription": "Biosphere reserve in Biscay, Basque Country, Spain",
+        "inceptionYear": 1989,
+        "areaSquareKm": 220.4
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В резервáте формируется обширное солёное болото, в которое впадают небольшие водотоки и которое окружено крутыми скалами."
+      }
+    },
+    {
+      "id": "wd:Q14182",
+      "name": "Banjarmasin",
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "South Kalimantan",
+      "films": [],
+      "coordinates": [
+        -3.3144,
+        114.5923
+      ],
+      "facts": {
+        "shortDescription": "city in South Kalimantan Province, Indonesia",
+        "inceptionYear": 1526,
+        "areaSquareKm": 98.5,
+        "elevationMeters": 1.0
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Банджармасин расположен на Борнео у рек Барито, Мартапура и Алалак и характеризуется как портовый город."
+      }
+    },
+    {
+      "id": "wd:Q13689",
+      "name": "The Battery",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "filmLocations",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "landmark",
+      "region": "New York",
+      "films": [
+        "Superman Returns",
+        "The Adjustment Bureau"
+      ],
+      "coordinates": [
+        40.7036,
+        -74.0161
+      ],
+      "facts": {
+        "shortDescription": "public park in Manhattan, New York City, New York, United States",
+        "inceptionYear": 1823,
+        "areaSquareKm": 0.1
+      },
+      "paths": [
+        "/rps_country/US"
+      ],
+      "additional_facts": {
+        "/rps_country/US": "Значительная часть памятников парка сосредоточена в специально выделенной зоне Monument Walk."
+      }
+    },
+    {
+      "id": "wd:Q5017386",
+      "name": "Cahaba River National Wildlife Refuge",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States"
+        }
+      ],
+      "groups": [
+        "natureReserves"
+      ],
+      "kind": "protected",
+      "subtype": "wildlife_refuge",
+      "region": "Alabama",
+      "films": [],
+      "coordinates": [
+        33.0748,
+        -87.0644
+      ],
+      "facts": {
+        "shortDescription": "national Wildlife Refuge in Alabama, US",
+        "inceptionYear": 2002,
+        "elevationMeters": 149.0,
+        "managedBy": "United States Fish and Wildlife Service"
+      },
+      "paths": [
+        "/rps_country/US",
+        "/rps_country_interest/US/natureReserves"
+      ],
+      "additional_facts": {
+        "/rps_country/US": "На территории заповедника в большом количестве произрастает редкое растение Hymenocallis coronaria, известное как лилия Кахабы.",
+        "/rps_country_interest/US/natureReserves": "Одной из причин создания заповедника стало обилие местной популяции находящегося под угрозой вида Hymenocallis coronaria."
+      }
+    },
+    {
+      "id": "wd:Q679075",
+      "name": "Musée d’Art et d’Histoire Genève",
+      "countries": [
+        {
+          "code": "CH",
+          "name": "Switzerland"
+        }
+      ],
+      "groups": [
+        "landmarks",
+        "museums"
+      ],
+      "kind": "landmark",
+      "subtype": "museum",
+      "region": "Canton of Geneva",
+      "films": [],
+      "coordinates": [
+        46.1993,
+        6.1516
+      ],
+      "facts": {
+        "shortDescription": "museum in Geneva, Switzerland",
+        "inceptionYear": 1910,
+        "openedYear": 1910
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "В составе музея указан музей часового дела. Сам музей отнесён к культурным ценностям Швейцарии категории A."
+      }
+    },
+    {
+      "id": "wd:Q1011711",
+      "name": "Phōnsavan",
+      "countries": [
+        {
+          "code": "LA",
+          "name": "Laos"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Xiangkhouang Province",
+      "films": [],
+      "coordinates": [
+        19.45,
+        103.2
+      ],
+      "facts": {
+        "shortDescription": "town in Laos",
+        "elevationMeters": 1100.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "additional_facts": {
+        "/rps_interest/regionalCities": "Фонсаван построен после окончания боевых действий в 1975 году взамен разрушенной бомбардировками прежней столицы провинции."
+      }
+    },
+    {
+      "id": "wd:Q870476",
+      "name": "Ponte Sant'Angelo",
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "bridge",
+      "region": "Lazio",
+      "films": [],
+      "coordinates": [
+        41.9018,
+        12.4665
+      ],
+      "facts": {
+        "shortDescription": "bridge in Rome",
+        "namedAfter": "Michael",
+        "architect": "Decriannus"
+      },
+      "paths": [
+        "/rps_country/IT"
+      ],
+      "additional_facts": {
+        "/rps_country/IT": "Каменный мост с полотном над арками имеет статус национального наследия Италии."
+      }
+    },
+    {
+      "id": "wd:Q488070",
+      "name": "Hallyeohaesang National Park",
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea"
+        }
+      ],
+      "groups": [
+        "nationalParks"
+      ],
+      "kind": "national",
+      "subtype": "national_park",
+      "films": [],
+      "coordinates": [
+        34.7589,
+        127.9758
+      ],
+      "facts": {
+        "shortDescription": "national park of South Korea",
+        "inceptionYear": 1968,
+        "areaSquareKm": 535.7
+      },
+      "paths": [
+        "/rps_country/KR"
+      ],
+      "additional_facts": {
+        "/rps_country/KR": "Парк объединяет преобладающую по площади морскую акваторию и сухопутные территории, включая горный район Санджу — Кымсан."
+      }
+    },
+    {
+      "id": "wd:Q1730",
+      "name": "Tanauan",
+      "countries": [
+        {
+          "code": "PH",
+          "name": "Philippines"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "films": [],
+      "coordinates": [
+        14.0833,
+        121.15
+      ],
+      "facts": {
+        "shortDescription": "city of the Philippines in the province of Batangas",
+        "inceptionYear": 1754,
+        "areaSquareKm": 107.2,
+        "elevationMeters": 168.0
+      },
+      "paths": [
+        "/rps_country/PH"
+      ],
+      "additional_facts": {
+        "/rps_country/PH": "На территории города находятся руины старой церкви Танауана, где обнаружены человеческие останки колониального периода."
+      }
+    },
+    {
+      "id": "wd:Q850602",
+      "name": "Hira",
+      "countries": [
+        {
+          "code": "SA",
+          "name": "Saudi Arabia"
+        }
+      ],
+      "groups": [
+        "caves",
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "cave",
+      "region": "Mecca Province",
+      "films": [],
+      "coordinates": [
+        21.4576,
+        39.8594
+      ],
+      "facts": {
+        "shortDescription": "cave"
+      },
+      "paths": [
+        "/rps_country/SA",
+        "/rps_interest/caves",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_country/SA": "Хира почитается в исламской традиции как место первых откровений Мухаммаду.",
+        "/rps_interest/caves": "Пещера представляет собой тесную полость длиной 3,7 м и шириной 1,75 м.",
+        "/rps_interest/landmarks": "В исламской традиции Хира связана с началом откровений Мухаммаду."
+      }
+    },
+    {
+      "id": "wd:Q976955",
+      "name": "Skardu",
+      "countries": [
+        {
+          "code": "PK",
+          "name": "Pakistan"
+        }
+      ],
+      "groups": [
+        "regionalCities"
+      ],
+      "kind": "landmark",
+      "subtype": "city",
+      "region": "Gilgit-Baltistan",
+      "films": [],
+      "coordinates": [
+        35.3,
+        75.6167
+      ],
+      "facts": {
+        "shortDescription": "city in Gilgit-Baltistan, Pakistan",
+        "elevationMeters": 2226.0
+      },
+      "paths": [
+        "/rps_interest/regionalCities"
+      ],
+      "additional_facts": {
+        "/rps_interest/regionalCities": "С историей Скарду как столицы местных правителей связано основание городского форта."
+      }
+    },
+    {
+      "id": "wd:Q227190",
+      "name": "Zrće",
+      "countries": [
+        {
+          "code": "HR",
+          "name": "Croatia"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "beach",
+      "region": "Adriatic Croatia",
+      "films": [],
+      "coordinates": [
+        44.5387,
+        14.915
+      ],
+      "facts": {
+        "shortDescription": "beach in Croatia"
+      },
+      "paths": [
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps_interest/landmarks": "Пляж представляет собой протяжённую полосу галечного берега."
+      }
+    },
+    {
+      "id": "wd:Q909488",
+      "name": "Brasilia President Juscelino Kubitschek International Airport",
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil"
+        }
+      ],
+      "groups": [
+        "airports"
+      ],
+      "kind": "landmark",
+      "subtype": "airport",
+      "region": "Federal District",
+      "films": [],
+      "coordinates": [
+        -15.8711,
+        -47.9186
+      ],
+      "facts": {
+        "shortDescription": "airport",
+        "elevationMeters": 1066.0,
+        "openedYear": 1957,
+        "managedBy": "Infraero",
+        "namedAfter": "Juscelino Kubitschek"
+      },
+      "paths": [
+        "/rps"
+      ],
+      "additional_facts": {
+        "/rps": "Пассажирский комплекс включает круглый терминальный павильон дискообразной формы, оборудованный девятью телетрапами."
+      }
+    },
+    {
+      "id": "wd:Q1051476",
+      "name": "KV7",
+      "countries": [
+        {
+          "code": "EG",
+          "name": "Egypt"
+        }
+      ],
+      "groups": [
+        "landmarks"
+      ],
+      "kind": "landmark",
+      "subtype": "monument",
+      "region": "Luxor Governorate",
+      "films": [],
+      "coordinates": [
+        25.7407,
+        32.6017
+      ],
+      "facts": {
+        "shortDescription": "ancient Egyptian tomb"
+      },
+      "paths": [
+        "/rps",
+        "/rps_country/EG",
+        "/rps_country_interest/EG/landmarks",
+        "/rps_interest/landmarks"
+      ],
+      "additional_facts": {
+        "/rps": "KV7 — гробница египетского фараона Рамсеса II.",
+        "/rps_country/EG": "KV7 — гробница египетского фараона Рамсеса II.",
+        "/rps_country_interest/EG/landmarks": "KV7 — гробница египетского фараона Рамсеса II.",
+        "/rps_interest/landmarks": "KV7 — гробница египетского фараона Рамсеса II."
+      }
+    }
+  ]
+}
